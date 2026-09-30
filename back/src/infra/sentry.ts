@@ -24,7 +24,7 @@ export const initialiseSentry = (environnement: AdaptateurEnvironnement) => {
       queues: false,
       graphQL: { document: false, variables: false },
     },
-    integrations: [...Sentry.getAutoPerformanceIntegrations()],
+    integrations: [Sentry.expressIntegration({ shouldHandleError: false })],
   });
   Sentry.setTag('msc-source', 'backend');
 };
@@ -35,12 +35,17 @@ export const rapporteurSentry: Rapporteur = {
   },
 };
 
-export const controleurErreursSentry: ErrorRequestHandler = (erreur, requete, reponse, suite) => {
-  const gestionnaire = Sentry.expressErrorHandler();
-  gestionnaire(
-    erreur,
-    requete as Parameters<typeof gestionnaire>[1],
-    reponse as unknown as Parameters<typeof gestionnaire>[2],
-    suite
-  );
+type ErreurExpress = {
+  status?: number | string;
+  statusCode?: number | string;
+  status_code?: number | string;
+  output?: { statusCode?: number | string };
+};
+
+export const controleurErreursSentry: ErrorRequestHandler = (erreur: ErreurExpress, _requete, _reponse, suite) => {
+  const statut = erreur.status || erreur.statusCode || erreur.status_code || erreur.output?.statusCode || 500;
+  if (Number.parseInt(String(statut), 10) >= 500) {
+    Sentry.captureException(erreur, { mechanism: { type: 'auto.middleware.express', handled: false } });
+  }
+  suite(erreur);
 };
