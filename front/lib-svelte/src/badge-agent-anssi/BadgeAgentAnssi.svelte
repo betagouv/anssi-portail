@@ -1,11 +1,9 @@
 <script lang="ts">
-  import { get } from 'svelte/store';
+  import { utiliseProfil } from '@stores/profil.store';
 
-  import { profilStore } from '@stores/profil.store';
-
-  import Badge from '../ui/Badge.svelte';
+  const profilStore = utiliseProfil();
 </script>
 
-{#if $profilStore && profilStore.utilisateurEstConnecte() && get(profilStore)?.estAgentAnssi}
-  <Badge libellé="Agent ANSSI" accent="blue-ecume" taille="sm" />
+{#if $profilStore?.estAgentAnssi}
+  <dsfr-badge type="accent" accent="blue-ecume" size="sm">Agent ANSSI</dsfr-badge>
 {/if}

@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { DsfrButton, DsfrLink } from '@lab-anssi/ui-kit';
+  import { onMount } from 'svelte';
+
   import { estServeur } from '@plateforme/environnement';
   import { clic } from '@directives/actions.svelte';
 
@@ -46,19 +49,27 @@
     surClic,
   }: Props = $props();
 
+  // L’hydratation Kit démarre avec la même ancre que le rendu serveur.
+  let afficheAncre = $state(estServeur || import.meta.env.MSC_SVELTEKIT === true);
+  onMount(() => {
+    afficheAncre = false;
+  });
+
   const hasIcon = $derived(!!icone);
   const iconPlace = $derived(iconeADroite ? 'right' : 'left');
 
   const kind = $derived(
     type
-      ? {
-          primaire: 'primary',
-          'primaire-inverse': 'inverted-primary',
-          secondaire: 'secondary',
-          'secondaire-inverse': 'inverted-secondary',
-          tertiaire: 'tertiary',
-          'tertiaire-sans-bordure': 'tertiary-no-outline',
-        }[type]
+      ? (
+          {
+            primaire: 'primary',
+            'primaire-inverse': 'inverted-primary',
+            secondaire: 'secondary',
+            'secondaire-inverse': 'inverted-secondary',
+            tertiaire: 'tertiary',
+            'tertiaire-sans-bordure': 'tertiary-no-outline',
+          } as const
+        )[type]
       : 'primary'
   );
   const traceClicVersMatomo = () => {
@@ -78,8 +89,41 @@
   };
 </script>
 
-{#if estServeur}
-  <a {href}>{libelle}</a>
+{#if afficheAncre}
+  {#if apparence === 'bouton'}
+    <DsfrButton
+      markup="a"
+      label={libelle}
+      title={titre}
+      size={taille}
+      {hasIcon}
+      icon={icone}
+      iconPlace={iconeSeule ? 'only' : iconPlace}
+      {id}
+      {href}
+      target={blank ? '_blank' : undefined}
+      {kind}
+      centered={etire}
+      class={classe}
+      data-source={source}
+      data-cible={cible}
+    />
+  {:else}
+    <DsfrLink
+      {blank}
+      title={titre}
+      detail={telechargementDetails}
+      download={telechargement ? '' : undefined}
+      {hasIcon}
+      {href}
+      icon={icone}
+      {iconPlace}
+      {id}
+      label={libelle}
+      neutral={neutre}
+      size={taille}
+    />
+  {/if}
 {:else if apparence == 'lien'}
   <dsfr-link
     {blank}
@@ -109,7 +153,7 @@
     {id}
     markup="a"
     {href}
-    target={blank ? '_blank' : '_self'}
+    target={blank ? '_blank' : undefined}
     {kind}
     use:clic={auClic}
     centered={etire}
