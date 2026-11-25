@@ -39,7 +39,6 @@ export const pagesStatiquesDuSitemap = [
   'reflexes-cyber-en-ligne/parcours',
   'exposition',
   'conseils-cyber',
-  'kit-relais',
   'parcours-securisation',
   'parcours-cyberdepart',
   'parcours-securisation-complet',
