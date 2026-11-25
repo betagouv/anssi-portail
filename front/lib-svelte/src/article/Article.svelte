@@ -2,7 +2,6 @@
   import { PageCrisp } from '@lab-anssi/ui-kit';
   import { onMount, untrack } from 'svelte';
 
-  import { estServeur } from '@plateforme/environnement';
   import { récupèreArticle } from '@passerelles/blog/articles';
   import BoutonsPartagePage from '@test-maturite/BoutonsPartagePage.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -22,6 +21,7 @@
   const { articlePréchargé, slugArticle, masqueTableDesMatières = false, parentFilAriane }: Props = $props();
 
   let article: Article | undefined = $state(untrack(() => articlePréchargé ?? undefined));
+  let affichePageCrisp = $state(false);
 
   const propriétésFilAriane: PropriétésFilAriane = $derived({
     parents: parentFilAriane ? [parentFilAriane] : [],
@@ -29,6 +29,7 @@
   });
 
   onMount(async () => {
+    affichePageCrisp = true;
     if (slugArticle) {
       article = await récupèreArticle(slugArticle);
     }
@@ -71,15 +72,15 @@
       </dsfr-container>
     {/if}
   {:else}
-    {#if estServeur}
+    {#if affichePageCrisp}
+      <PageCrisp tableDesMatieres={tableDesMatières} contenu={article.contenu} />
+    {:else}
       <article class="contenu fr-container fr-py-6w">
         <div class="contenu">
           <!-- eslint-disable-next-line svelte/no-at-html-tags-->
           {@html article.contenu}
         </div>
       </article>
-    {:else}
-      <PageCrisp tableDesMatieres={tableDesMatières} contenu={article.contenu} />
     {/if}
   {/if}
 {/if}

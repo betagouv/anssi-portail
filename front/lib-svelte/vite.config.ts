@@ -76,7 +76,6 @@ export default defineConfig(({ command, mode }) => {
           '404': 'src/main-404.ts',
           'abonnement-infolettre': 'src/main-abonnement-infolettre.ts',
           'apres-authentification': 'src/main-apres-authentification.ts',
-          article: 'src/main-article.ts',
           'avis-utilisateur': 'src/main-avis-utilisateur.ts',
           'bandeau-maintenance': 'src/main-bandeau-maintenance.ts',
           'barometre-simplifie': 'src/main-barometre-simplifie.ts',

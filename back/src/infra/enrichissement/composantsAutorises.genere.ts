@@ -9,7 +9,6 @@ export const composantsAutorisés: string[] = [
   'guide',
   'financements',
   'contacts',
-  'article',
   'fil-ariane',
   'test-maturite',
   'session-groupe',
