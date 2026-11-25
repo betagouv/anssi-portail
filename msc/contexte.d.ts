@@ -3,6 +3,7 @@ import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 
 export interface ContexteMSC {
   chargeKitRelais: () => Promise<KitRelais | undefined>;
+  sessionAuthentifiée: boolean;
   chargeProfilNavigation: () => Promise<ProfilNavigation | undefined>;
   observatoireActivé: boolean;
   maintenance?: { jour: string; heure: string };

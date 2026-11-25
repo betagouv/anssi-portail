@@ -535,9 +535,6 @@ importers:
       '@lab-anssi/ui-kit':
         specifier: 'catalog:'
         version: 2.4.4(svelte@5.60.0(@typescript-eslint/types@8.74.0))
-      '@pdfme/pdf-lib':
-        specifier: ^6.2.8
-        version: 6.2.8
       '@sentry/browser':
         specifier: ^11.0.0
         version: 11.23.0
@@ -550,12 +547,6 @@ importers:
       entities:
         specifier: 'catalog:'
         version: 9.0.0
-      fflate:
-        specifier: ^0.8.3
-        version: 0.8.3
-      pdfjs-dist:
-        specifier: 'catalog:'
-        version: 6.5.438
       qrcode:
         specifier: ^1.5.4
         version: 1.5.4
@@ -636,15 +627,27 @@ importers:
 
   msc:
     dependencies:
+      '@anssi-portail/axios':
+        specifier: workspace:^
+        version: link:../axios
       '@lab-anssi/ui-kit':
         specifier: 'catalog:'
         version: 2.4.4(svelte@5.60.0(@typescript-eslint/types@8.74.0))
+      '@pdfme/pdf-lib':
+        specifier: ^6.2.8
+        version: 6.2.8
       '@sentry/browser':
         specifier: ^11.0.0
         version: 11.23.0
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
       isomorphic-dompurify:
         specifier: 'catalog:'
         version: 4.9.0(@napi-rs/canvas@1.2.1)(@noble/hashes@1.8.0)
+      pdfjs-dist:
+        specifier: 'catalog:'
+        version: 6.5.438
     devDependencies:
       '@sentry/vite-plugin':
         specifier: ^11.0.0

@@ -55,6 +55,7 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
     };
 
     const contexte: ContexteMSC = {
+      sessionAuthentifiée: authentifiée,
       chargeProfilNavigation: () => (profil ??= chargeProfilNavigation()),
       observatoireActivé: configuration.adaptateurEnvironnement.fonctionnalites.observatoire(),
       chargeKitRelais: async () => {
