@@ -19,7 +19,7 @@ export const load: LayoutServerLoad = async ({ locals }) => {
     profil: await locals.chargeProfilNavigation(),
     observatoireActivé: locals.observatoireActivé,
     maintenance: locals.maintenance ?? null,
-    métadonnées,
+    métadonnéesParChemin: métadonnées,
     origine: process.env.URL_BASE_MSC ?? 'https://messervices.cyber.gouv.fr',
     delaiAvis: process.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR,
     matomo: process.env.MATOMO_ID,
