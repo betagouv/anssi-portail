@@ -54,6 +54,19 @@ const pages = [
 
 const nomDeCapture = (url: string) => `${url === '/' ? 'accueil' : url.slice(1).replaceAll('/', '-')}.png`;
 
+test.describe('L’en-tête rendu côté serveur', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('affiche la navigation de bureau dès le premier rendu', async ({ page }) => {
+    await page.goto('/mentions-legales');
+
+    const entête = page.getByRole('banner');
+    await expect(entête.locator('.fr-header__body-row')).toHaveCSS('display', 'flex');
+    await expect(entête.getByRole('link', { name: 'Guides et ressources' })).toBeVisible();
+    await expect(entête.getByRole('button', { name: 'Menu', exact: true, includeHidden: true })).toBeHidden();
+  });
+});
+
 for (const { nom, url } of pages) {
   test(`La page ${nom} n'a aucune violation grave d'accessibilité`, async ({ page }) => {
     await page.goto(url);
