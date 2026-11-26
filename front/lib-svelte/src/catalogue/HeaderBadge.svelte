@@ -1,26 +1,28 @@
 <script lang="ts">
-  import type { ItemCyber } from './Catalogue.types';
+  import type { CouleurDeBadge } from '@ui/badge.type';
+
+  import Badge from '../ui/Badge.svelte';
+  import { Typologie, type ItemCyber } from './Catalogue.types';
   import type { Guide } from './Guide.types';
   import BadgesDeCollections from './guides/BadgesDeCollections.svelte';
 
-  interface Props {
-    item: ItemCyber | Guide;
-    libelleBadge: 'Outil' | 'Service' | 'Contenu' | undefined;
-  }
+  const { item }: { item: ItemCyber | Guide } = $props();
 
-  let { item, libelleBadge }: Props = $props();
+  const libelléBadge = {
+    [Typologie.SERVICE]: 'Service',
+    [Typologie.OUTIL]: 'Outil',
+    [Typologie.CONTENU]: 'Contenu',
+  } as const satisfies Record<Typologie, string>;
 
-  const couleurlibelle = {
-    Outil: 'pink-tuile',
-    Contenu: 'blue-ecume',
-    Service: 'yellow-tournesol',
-  };
-
-  const couleur = $derived(libelleBadge ? couleurlibelle[libelleBadge] : '');
+  const couleurParLibellé = {
+    [Typologie.SERVICE]: 'yellow-tournesol',
+    [Typologie.OUTIL]: 'pink-tuile',
+    [Typologie.CONTENU]: 'blue-ecume',
+  } as const satisfies Record<Typologie, CouleurDeBadge>;
 </script>
 
 {#if item.type === 'Guide'}
-  <BadgesDeCollections guide={item as Guide} />
+  <BadgesDeCollections guide={item} />
 {:else}
-  <dsfr-badge label={libelleBadge} size="sm" type="accent" accent={couleur}></dsfr-badge>
+  <Badge libellé={libelléBadge[item.typologie]} accent={couleurParLibellé[item.typologie]} taille="sm" />
 {/if}
