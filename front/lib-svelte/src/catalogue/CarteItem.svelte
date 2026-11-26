@@ -42,21 +42,6 @@
   // Props analytics
   const dataSource = $derived(estGuide ? 'Guide' : 'Catalogue');
   const dataCible = $derived(item.nom);
-
-  // Badge de type pour ItemCyber
-  const libelleBadge = () => {
-    if (estGuide) return undefined;
-    const itemCyber = item as ItemCyber;
-    switch (itemCyber.typologie) {
-      case 'service':
-        return 'Service';
-      case 'outil':
-        return 'Outil';
-      case 'contenu':
-        return 'Contenu';
-    }
-    return undefined;
-  };
 </script>
 
 <div class="carte-item">
@@ -79,7 +64,7 @@
     title={titreCoupe}
   >
     <div slot="headerbadges">
-      <HeaderBadge {item} libelleBadge={libelleBadge()} />
+      <HeaderBadge {item} />
     </div>
 
     {#if image}
