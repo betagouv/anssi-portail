@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
+  import { DsfrNavigation } from '@lab-anssi/ui-kit';
+
   import { creeLienContactsUtiles } from '@contacts/contacts';
   import { profilStore } from '@stores/profil.store';
   import { détecteRendu } from '@utils/rendu.svelte';
@@ -82,19 +83,17 @@
   ]);
 </script>
 
-<dsfr-navigation items={enPropriétéWebC(menu)}>
-  {#if rendu.estBureau}
-    <a href="/nis2" class="bouton-nis2" slot="afternavigation">
-      <img src="/assets/images/badge-nis2.svg" alt="Directive NIS2" />
-    </a>
-  {/if}
-</dsfr-navigation>
+<DsfrNavigation items={menu} id="barre-navigation" ariaLabel="Navigation principale">
+  <svelte:fragment slot="afternavigation">
+    {#if rendu.estBureau}
+      <a href="/nis2" class="bouton-nis2">
+        <img src="/assets/images/badge-nis2.svg" alt="Directive NIS2" />
+      </a>
+    {/if}
+  </svelte:fragment>
+</DsfrNavigation>
 
 <style lang="scss">
-  dsfr-navigation:not(:defined) .bouton-nis2 {
-    display: none;
-  }
-
   .bouton-nis2 {
     border-top: 1px solid var(--border-default-grey);
     background-color: var(--yellow-moutarde-975, #fef5e8);
