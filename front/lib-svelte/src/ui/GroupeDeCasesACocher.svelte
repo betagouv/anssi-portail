@@ -25,4 +25,4 @@
   );
 </script>
 
-<DsfrCheckboxesGroup {id} hint={astuce} legend={légende} {checkboxes} onvalueschanged={surChangement} />
+<DsfrCheckboxesGroup {id} hint={astuce} legend={légende} {checkboxes} values={[]} onvalueschanged={surChangement} />
