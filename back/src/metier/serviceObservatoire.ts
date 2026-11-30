@@ -12,7 +12,6 @@ import {
 import { departements } from './referentielDepartements.js';
 import { DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER, NOMBRES_DE_DIAGNOSTIC_CYBER } from './statistiques.js';
 
-const SANS_FILTRE = {};
 const source = 'MonServiceSécurisé';
 const sourceMSC = 'MesServicesCyber';
 
@@ -45,11 +44,11 @@ export class ServiceObservatoire {
   async donneesProjets(): Promise<DonneesObservatoireProjets> {
     const [total, cumulMensuel, parNiveauSecurite, mesuresFaitesParMois, cumulMensuelHomologations, date] =
       await Promise.all([
-        this.adaptateurObservatoireMSS.totalServices(SANS_FILTRE),
-        this.adaptateurObservatoireMSS.cumulMensuelServices(SANS_FILTRE),
-        this.adaptateurObservatoireMSS.servicesParNiveauSecurite(SANS_FILTRE),
-        this.adaptateurObservatoireMSS.mesuresFaitesParMois(SANS_FILTRE),
-        this.adaptateurObservatoireMSS.cumulMensuelHomologations(SANS_FILTRE),
+        this.adaptateurObservatoireMSS.totalServices(),
+        this.adaptateurObservatoireMSS.cumulMensuelServices(),
+        this.adaptateurObservatoireMSS.servicesParNiveauSecurite(),
+        this.adaptateurObservatoireMSS.mesuresFaitesParMois(),
+        this.adaptateurObservatoireMSS.cumulMensuelHomologations(),
         this.adaptateurObservatoireMSS.dateDerniereExecution(),
       ]);
 

@@ -1,6 +1,6 @@
 import { Knex } from 'knex';
 
-import { CumulMensuel, FiltresObservatoire, TotalMensuel, TotalParNiveauSecurite } from '@metier/observatoire.js';
+import { CumulMensuel, TotalMensuel, TotalParNiveauSecurite } from '@metier/observatoire.js';
 
 import { AdaptateurObservatoireMSS } from './adaptateurObservatoireMSS.js';
 import { cumulMensuel, total } from './requetesObservatoire.js';
@@ -8,15 +8,15 @@ import { cumulMensuel, total } from './requetesObservatoire.js';
 export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoireMSS {
   constructor(private readonly knex: Knex) {}
 
-  async totalServices(filtres: FiltresObservatoire): Promise<number> {
-    return total(this.services(filtres));
+  async totalServices(): Promise<number> {
+    return total(this.services());
   }
 
-  async cumulMensuelServices(filtres: FiltresObservatoire): Promise<CumulMensuel[]> {
-    return cumulMensuel(this.knex, this.services(filtres), 'date_creation');
+  async cumulMensuelServices(): Promise<CumulMensuel[]> {
+    return cumulMensuel(this.knex, this.services(), 'date_creation');
   }
 
-  async mesuresFaitesParMois(filtres: FiltresObservatoire): Promise<TotalMensuel[]> {
+  async mesuresFaitesParMois(): Promise<TotalMensuel[]> {
     const sql = `
       WITH services AS (:services)
       SELECT to_char(date - interval '1 month', 'YYYY-MM') AS mois,
@@ -26,10 +26,10 @@ export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoire
       GROUP BY date
       ORDER BY date
     `;
-    return this.requete<TotalMensuel>(sql, filtres);
+    return this.requete<TotalMensuel>(sql);
   }
 
-  async servicesParNiveauSecurite(filtres: FiltresObservatoire): Promise<TotalParNiveauSecurite[]> {
+  async servicesParNiveauSecurite(): Promise<TotalParNiveauSecurite[]> {
     const sql = `
       WITH services AS (:services)
       SELECT niveau_securite AS "niveauSecurite",
@@ -43,10 +43,10 @@ export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoire
                  WHEN 'Importants' THEN 3
                END
     `;
-    return this.requete<TotalParNiveauSecurite>(sql, filtres);
+    return this.requete<TotalParNiveauSecurite>(sql);
   }
 
-  async cumulMensuelHomologations(filtres: FiltresObservatoire): Promise<CumulMensuel[]> {
+  async cumulMensuelHomologations(): Promise<CumulMensuel[]> {
     const sql = `
       WITH services AS (:services)
       SELECT to_char(date - interval '1 month', 'YYYY-MM') AS mois,
@@ -56,7 +56,7 @@ export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoire
       GROUP BY date
       ORDER BY date
     `;
-    return this.requete<CumulMensuel>(sql, filtres);
+    return this.requete<CumulMensuel>(sql);
   }
 
   async dateDerniereExecution(): Promise<Date | null> {
@@ -64,25 +64,16 @@ export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoire
       SELECT MAX(date_execution) AS "date"
       FROM mss.executions
     `;
-    const [{ date }] = await this.requete<{ date: Date | null }>(sql, {});
+    const [{ date }] = await this.requete<{ date: Date | null }>(sql);
     return date;
   }
 
-  private services({ region, departement, secteurActivite, typeOrganisation }: FiltresObservatoire) {
-    const criteres = {
-      region,
-      departement,
-      secteur_activite: secteurActivite,
-      type_organisation: typeOrganisation,
-    };
-    const criteresRenseignes = Object.fromEntries(
-      Object.entries(criteres).filter(([, valeur]) => valeur !== undefined)
-    );
-    return this.knex('mss.services_crees').where(criteresRenseignes);
+  private services() {
+    return this.knex('mss.services_crees');
   }
 
-  private async requete<T>(sql: string, filtres: FiltresObservatoire): Promise<T[]> {
-    const { rows } = await this.knex.raw<{ rows: T[] }>(sql, { services: this.services(filtres) });
+  private async requete<T>(sql: string): Promise<T[]> {
+    const { rows } = await this.knex.raw<{ rows: T[] }>(sql, { services: this.services() });
     return rows;
   }
 }

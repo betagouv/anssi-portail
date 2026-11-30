@@ -3,13 +3,6 @@ type DonneeObservatoire<T> = T & {
   date: Date | null;
 };
 
-export type FiltresObservatoire = {
-  region?: string;
-  departement?: string;
-  secteurActivite?: string;
-  typeOrganisation?: string;
-};
-
 export type CumulMensuel = { mois: string; cumul: number };
 
 export type TotalMensuel = { mois: string; total: number };

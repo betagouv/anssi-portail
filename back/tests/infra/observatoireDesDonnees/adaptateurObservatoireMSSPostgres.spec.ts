@@ -34,61 +34,13 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
   });
 
   describe('concernant le total des services', () => {
-    it("compte tous les services en l'absence de filtre", async () => {
+    it('compte tous les services', async () => {
       await trx('mss.services_crees').insert([{ id_hash: 'service-1' }, { id_hash: 'service-2' }]);
       const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
 
-      const total = await adaptateur.totalServices({});
+      const total = await adaptateur.totalServices();
 
       expect(total).toBe(2);
-    });
-
-    it('ne compte que les services de la région filtrée', async () => {
-      await trx('mss.services_crees').insert([
-        { id_hash: 'service-breton', region: 'FR-BRE' },
-        { id_hash: 'service-normand', region: 'FR-NOR' },
-      ]);
-      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
-
-      const total = await adaptateur.totalServices({ region: 'FR-BRE' });
-
-      expect(total).toBe(1);
-    });
-
-    it('ne compte que les services du département filtré', async () => {
-      await trx('mss.services_crees').insert([
-        { id_hash: 'service-finistérien', departement: '29' },
-        { id_hash: 'service-morbihannais', departement: '56' },
-      ]);
-      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
-
-      const total = await adaptateur.totalServices({ departement: '29' });
-
-      expect(total).toBe(1);
-    });
-
-    it("ne compte que les services du secteur d'activité filtré", async () => {
-      await trx('mss.services_crees').insert([
-        { id_hash: 'service-santé', secteur_activite: 'sante' },
-        { id_hash: 'service-énergie', secteur_activite: 'energie' },
-      ]);
-      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
-
-      const total = await adaptateur.totalServices({ secteurActivite: 'sante' });
-
-      expect(total).toBe(1);
-    });
-
-    it("ne compte que les services du type d'organisation filtré", async () => {
-      await trx('mss.services_crees').insert([
-        { id_hash: 'service-d-une-commune', type_organisation: 'commune' },
-        { id_hash: 'service-d-un-ministère', type_organisation: 'ministere' },
-      ]);
-      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
-
-      const total = await adaptateur.totalServices({ typeOrganisation: 'commune' });
-
-      expect(total).toBe(1);
     });
   });
 
@@ -101,7 +53,7 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       ]);
       const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
 
-      const cumul = await adaptateur.cumulMensuelServices({});
+      const cumul = await adaptateur.cumulMensuelServices();
 
       expect(cumul).toStrictEqual([
         { mois: '2026-01', cumul: 2 },
@@ -116,25 +68,13 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       ]);
       const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
 
-      const cumul = await adaptateur.cumulMensuelServices({});
+      const cumul = await adaptateur.cumulMensuelServices();
 
       expect(cumul).toStrictEqual([
         { mois: '2026-01', cumul: 1 },
         { mois: '2026-02', cumul: 1 },
         { mois: '2026-03', cumul: 2 },
       ]);
-    });
-
-    it('applique les filtres', async () => {
-      await trx('mss.services_crees').insert([
-        { id_hash: 'service-breton', date_creation: '2026-01-05', region: 'FR-BRE' },
-        { id_hash: 'service-normand', date_creation: '2026-01-20', region: 'FR-NOR' },
-      ]);
-      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
-
-      const cumul = await adaptateur.cumulMensuelServices({ region: 'FR-BRE' });
-
-      expect(cumul).toStrictEqual([{ mois: '2026-01', cumul: 1 }]);
     });
   });
 
@@ -144,7 +84,7 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       await trx('mss.mesures_faites').insert({ id_hash_service: 'un-service', date: '2026-03-01', total_faites: 4 });
       const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
 
-      const mesures = await adaptateur.mesuresFaitesParMois({});
+      const mesures = await adaptateur.mesuresFaitesParMois();
 
       expect(mesures).toStrictEqual([{ mois: '2026-02', total: 4 }]);
     });
@@ -157,25 +97,9 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       ]);
       const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
 
-      const mesures = await adaptateur.mesuresFaitesParMois({});
+      const mesures = await adaptateur.mesuresFaitesParMois();
 
       expect(mesures).toStrictEqual([{ mois: '2026-02', total: 7 }]);
-    });
-
-    it('applique les filtres', async () => {
-      await trx('mss.services_crees').insert([
-        { id_hash: 'service-breton', region: 'FR-BRE' },
-        { id_hash: 'service-normand', region: 'FR-NOR' },
-      ]);
-      await trx('mss.mesures_faites').insert([
-        { id_hash_service: 'service-breton', date: '2026-03-01', total_faites: 4 },
-        { id_hash_service: 'service-normand', date: '2026-03-01', total_faites: 3 },
-      ]);
-      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
-
-      const mesures = await adaptateur.mesuresFaitesParMois({ region: 'FR-BRE' });
-
-      expect(mesures).toStrictEqual([{ mois: '2026-02', total: 4 }]);
     });
   });
 
@@ -187,7 +111,7 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       ]);
       const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
 
-      const services = await adaptateur.servicesParNiveauSecurite({});
+      const services = await adaptateur.servicesParNiveauSecurite();
 
       expect(services).toStrictEqual([{ niveauSecurite: 'Modérés', total: 2 }]);
     });
@@ -200,7 +124,7 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       ]);
       const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
 
-      const services = await adaptateur.servicesParNiveauSecurite({});
+      const services = await adaptateur.servicesParNiveauSecurite();
 
       expect(services.map(({ niveauSecurite }) => niveauSecurite)).toStrictEqual([
         'Élémentaires',
@@ -216,19 +140,7 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       ]);
       const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
 
-      const services = await adaptateur.servicesParNiveauSecurite({});
-
-      expect(services).toStrictEqual([{ niveauSecurite: 'Modérés', total: 1 }]);
-    });
-
-    it('applique les filtres', async () => {
-      await trx('mss.services_crees').insert([
-        { id_hash: 'service-breton', niveau_securite: 'Modérés', region: 'FR-BRE' },
-        { id_hash: 'service-normand', niveau_securite: 'Modérés', region: 'FR-NOR' },
-      ]);
-      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
-
-      const services = await adaptateur.servicesParNiveauSecurite({ region: 'FR-BRE' });
+      const services = await adaptateur.servicesParNiveauSecurite();
 
       expect(services).toStrictEqual([{ niveauSecurite: 'Modérés', total: 1 }]);
     });
@@ -244,7 +156,7 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       });
       const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
 
-      const homologations = await adaptateur.cumulMensuelHomologations({});
+      const homologations = await adaptateur.cumulMensuelHomologations();
 
       expect(homologations).toStrictEqual([{ mois: '2026-02', cumul: 2 }]);
     });
@@ -257,25 +169,9 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       ]);
       const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
 
-      const homologations = await adaptateur.cumulMensuelHomologations({});
+      const homologations = await adaptateur.cumulMensuelHomologations();
 
       expect(homologations).toStrictEqual([{ mois: '2026-02', cumul: 5 }]);
-    });
-
-    it('applique les filtres', async () => {
-      await trx('mss.services_crees').insert([
-        { id_hash: 'service-breton', region: 'FR-BRE' },
-        { id_hash: 'service-normand', region: 'FR-NOR' },
-      ]);
-      await trx('mss.homologations_realisees').insert([
-        { id_hash_service: 'service-breton', date: '2026-03-01', total_realisees: 2 },
-        { id_hash_service: 'service-normand', date: '2026-03-01', total_realisees: 3 },
-      ]);
-      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
-
-      const homologations = await adaptateur.cumulMensuelHomologations({ region: 'FR-BRE' });
-
-      expect(homologations).toStrictEqual([{ mois: '2026-02', cumul: 2 }]);
     });
   });
 
