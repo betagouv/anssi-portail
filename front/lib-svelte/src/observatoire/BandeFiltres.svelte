@@ -78,99 +78,97 @@
 {/snippet}
 
 <section class="bande-filtres" aria-labelledby="titre-filtres">
-  <dsfr-container>
-    <div class="titre">
-      <lab-anssi-icone nom="filter-line" taille="md"></lab-anssi-icone>
-      <h2 id="titre-filtres">Filtres</h2>
-      {@render compteur(nombreDeFiltres(filtres))}
-    </div>
+  <div class="titre">
+    <lab-anssi-icone nom="filter-line" taille="md"></lab-anssi-icone>
+    <h2 id="titre-filtres">Filtres</h2>
+    {@render compteur(nombreDeFiltres(filtres))}
+  </div>
 
-    <div class="rangee rangee-haute">
-      <div class="groupe" role="group" aria-labelledby="titre-territoire">
-        <p class="entete" id="titre-territoire">Territoire {@render compteur(nombreDeFiltresTerritoire(filtres))}</p>
-        <div class="controles">
-          <dsfr-segmented
-            size="sm"
-            legend="Échelle géographique"
-            elements={enPropriétéWebC(segmentsÉchelle)}
-            value={échelle}
-            onvaluechanged={(e: CustomEvent<ÉchelleGéographique>) => changeÉchelle(e.detail)}
-          ></dsfr-segmented>
-          {#if échelle !== 'national'}
-            <dsfr-select
-              class="liste"
-              id="filtre-region"
-              label="Région"
-              placeholder="Toutes les régions"
-              options={enPropriétéWebC(optionsRégions)}
-              value={filtres.region ?? ''}
-              onvaluechanged={(e: CustomEvent<string>) => changeRégion(e.detail)}
-            ></dsfr-select>
-          {/if}
-          {#if échelle === 'departemental'}
-            <dsfr-select
-              class="liste"
-              id="filtre-departement"
-              label="Département"
-              placeholder="Tous les départements"
-              options={enPropriétéWebC(optionsDépartements)}
-              value={filtres.departement ?? ''}
-              onvaluechanged={(e: CustomEvent<string>) => changeDépartement(e.detail)}
-            ></dsfr-select>
-          {/if}
-        </div>
-      </div>
-
-      <div class="separateur" aria-hidden="true"></div>
-
-      <div class="groupe" role="group" aria-labelledby="titre-activite">
-        <p class="entete" id="titre-activite">Activité {@render compteur(nombreDeFiltresActivité(filtres))}</p>
-        <div class="controles">
+  <div class="rangee rangee-haute">
+    <div class="groupe" role="group" aria-labelledby="titre-territoire">
+      <p class="entete" id="titre-territoire">Territoire {@render compteur(nombreDeFiltresTerritoire(filtres))}</p>
+      <div class="controles">
+        <dsfr-segmented
+          size="sm"
+          legend="Échelle géographique"
+          elements={enPropriétéWebC(segmentsÉchelle)}
+          value={échelle}
+          onvaluechanged={(e: CustomEvent<ÉchelleGéographique>) => changeÉchelle(e.detail)}
+        ></dsfr-segmented>
+        {#if échelle !== 'national'}
           <dsfr-select
-            class="liste liste-large"
-            id="filtre-secteur-activite"
-            label="Secteur d’activité"
-            placeholder="Tous les secteurs"
-            options={enPropriétéWebC(optionsSecteurs)}
-            value={filtres.secteurActivite ?? ''}
-            onvaluechanged={(e: CustomEvent<string>) => changeSecteur(e.detail)}
+            class="liste"
+            id="filtre-region"
+            label="Région"
+            placeholder="Toutes les régions"
+            options={enPropriétéWebC(optionsRégions)}
+            value={filtres.region ?? ''}
+            onvaluechanged={(e: CustomEvent<string>) => changeRégion(e.detail)}
           ></dsfr-select>
-        </div>
+        {/if}
+        {#if échelle === 'departemental'}
+          <dsfr-select
+            class="liste"
+            id="filtre-departement"
+            label="Département"
+            placeholder="Tous les départements"
+            options={enPropriétéWebC(optionsDépartements)}
+            value={filtres.departement ?? ''}
+            onvaluechanged={(e: CustomEvent<string>) => changeDépartement(e.detail)}
+          ></dsfr-select>
+        {/if}
       </div>
     </div>
 
-    <div class="rangee rangee-basse">
-      <div class="groupe" role="group" aria-labelledby="titre-types-organisation">
-        <p class="entete" id="titre-types-organisation">
-          Type d’organisation {@render compteur(filtres.typesOrganisation.length)}
-        </p>
-        <p class="indication">{résuméDesTypes(filtres.typesOrganisation)}</p>
-        <div class="tags">
-          {#each typesOrganisation as { valeur, libellé } (valeur)}
-            <dsfr-tag
-              label={libellé}
-              type="pressable"
-              size="sm"
-              pressed={filtres.typesOrganisation.includes(valeur)}
-              onselected={() => basculeType(valeur, true)}
-              onunselected={() => basculeType(valeur, false)}
-            ></dsfr-tag>
-          {/each}
-        </div>
-      </div>
+    <div class="separateur" aria-hidden="true"></div>
 
-      <dsfr-button
-        label="Réinitialiser les filtres"
-        kind="tertiary"
-        size="sm"
-        has-icon
-        icon="refresh-line"
-        icon-place="left"
-        disabled={nombreDeFiltres(filtres) === 0}
-        use:clic={réinitialise}
-      ></dsfr-button>
+    <div class="groupe" role="group" aria-labelledby="titre-activite">
+      <p class="entete" id="titre-activite">Activité {@render compteur(nombreDeFiltresActivité(filtres))}</p>
+      <div class="controles">
+        <dsfr-select
+          class="liste liste-large"
+          id="filtre-secteur-activite"
+          label="Secteur d’activité"
+          placeholder="Tous les secteurs"
+          options={enPropriétéWebC(optionsSecteurs)}
+          value={filtres.secteurActivite ?? ''}
+          onvaluechanged={(e: CustomEvent<string>) => changeSecteur(e.detail)}
+        ></dsfr-select>
+      </div>
     </div>
-  </dsfr-container>
+  </div>
+
+  <div class="rangee rangee-basse">
+    <div class="groupe" role="group" aria-labelledby="titre-types-organisation">
+      <p class="entete" id="titre-types-organisation">
+        Type d’organisation {@render compteur(filtres.typesOrganisation.length)}
+      </p>
+      <p class="indication">{résuméDesTypes(filtres.typesOrganisation)}</p>
+      <div class="tags">
+        {#each typesOrganisation as { valeur, libellé } (valeur)}
+          <dsfr-tag
+            label={libellé}
+            type="pressable"
+            size="sm"
+            pressed={filtres.typesOrganisation.includes(valeur)}
+            onselected={() => basculeType(valeur, true)}
+            onunselected={() => basculeType(valeur, false)}
+          ></dsfr-tag>
+        {/each}
+      </div>
+    </div>
+
+    <dsfr-button
+      label="Réinitialiser les filtres"
+      kind="tertiary"
+      size="sm"
+      has-icon
+      icon="refresh-line"
+      icon-place="left"
+      disabled={nombreDeFiltres(filtres) === 0}
+      use:clic={réinitialise}
+    ></dsfr-button>
+  </div>
 </section>
 
 <style lang="scss">
@@ -182,8 +180,6 @@
 
   .bande-filtres {
     padding: 1.5rem 0;
-    background: var(--background-default-grey);
-    border-top: 1px solid var(--border-default-grey);
     border-bottom: 1px solid var(--border-default-grey);
   }
 

@@ -1,13 +1,15 @@
 <script lang="ts">
   import CarteDonnees from '@graphiques/CarteDonnees.svelte';
   import GraphiqueCirculaire from '@graphiques/GraphiqueCirculaire.svelte';
-  import { estSecretStatistique, type DonnéesObservatoire } from '@passerelles/observatoire';
+  import BandeFiltres from '@observatoire/BandeFiltres.svelte';
+  import { estSecretStatistique, type DonnéesObservatoire, type FiltresObservatoire } from '@passerelles/observatoire';
 
   import ChiffreCle from './ChiffreCle.svelte';
   import CompletionNiveauComplet from './CompletionNiveauComplet.svelte';
   import DonneesInsuffisantes from './DonneesInsuffisantes.svelte';
   import EtatDuChargement from './EtatDuChargement.svelte';
   import EvolutionMensuelle from './EvolutionMensuelle.svelte';
+  import { résuméDesFiltres, type Référentiels } from './filtres';
   import { formateDate, formateNombre } from './formatage';
   import Onglet from './Onglet.svelte';
   import Rangee from './Rangee.svelte';
@@ -17,15 +19,22 @@
   interface Props {
     données: DonnéesObservatoire['organisations'] | undefined;
     enErreur: boolean;
+    filtres: FiltresObservatoire;
+    référentiels: Référentiels;
+    surChangement: (filtres: FiltresObservatoire) => void;
   }
 
-  let { données, enErreur }: Props = $props();
+  let { données, enErreur, filtres, référentiels, surChangement }: Props = $props();
 </script>
 
 <Onglet
   titre="Organisations"
   introduction="Comment les organisations s’emparent de la cybersécurité&nbsp;: de la découverte du risque avec les tests de sensibilisation cyber jusqu’à la prise en compte des mesures de sécurité."
 >
+  <BandeFiltres {filtres} {référentiels} {surChangement} />
+  <p class="vous-consultez">
+    Vous consultez&nbsp;: <strong>{résuméDesFiltres(filtres, référentiels)}</strong>
+  </p>
   {#if données}
     {@const {
       testsMaturité,
@@ -199,5 +208,16 @@
     width: 100%;
     max-width: 540px;
     margin: 0 auto;
+  }
+
+  .vous-consultez {
+    color: var(--text-mention-grey);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    margin: 28px 0;
+
+    strong {
+      color: var(--text-default-grey);
+    }
   }
 </style>
