@@ -3,9 +3,17 @@
 
   import '@graphiques/dsfrChart';
 
-  import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
-  import { récupèreDonnéesObservatoire, type DonnéesObservatoire } from '@passerelles/observatoire';
+  import axios from 'axios';
 
+  import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
+  import {
+    récupèreDonnéesObservatoire,
+    type DonnéesObservatoire,
+    type FiltresObservatoire,
+  } from '@passerelles/observatoire';
+
+  import BandeFiltres from './BandeFiltres.svelte';
+  import { aucunFiltre, résuméDesFiltres, type Référentiels } from './filtres';
   import OngletMenaceCyber from './OngletMenaceCyber.svelte';
   import OngletOrganisations from './OngletOrganisations.svelte';
   import OngletProjets from './OngletProjets.svelte';
@@ -19,13 +27,39 @@
 
   let données: DonnéesObservatoire | undefined = $state();
   let enErreur = $state(false);
+  let filtres: FiltresObservatoire = $state(aucunFiltre());
+  let référentiels: Référentiels = $state({ régions: [], départements: [], secteurs: [] });
+  let dernierChargement = 0;
 
-  onMount(async () => {
+  const chargeLesDonnées = async () => {
+    const chargement = ++dernierChargement;
     try {
-      données = await récupèreDonnéesObservatoire();
+      const nouvellesDonnées = await récupèreDonnéesObservatoire(filtres);
+      if (chargement !== dernierChargement) return;
+      données = nouvellesDonnées;
+      enErreur = false;
     } catch {
-      enErreur = true;
+      if (chargement === dernierChargement) enErreur = true;
     }
+  };
+
+  const chargeLesRéférentiels = async () => {
+    const [régions, départements, secteurs] = await Promise.all([
+      axios.get<Référentiels['régions']>('/api/annuaire/regions'),
+      axios.get<Référentiels['départements']>('/api/annuaire/departements'),
+      axios.get<Référentiels['secteurs']>('/api/annuaire/secteurs-activite'),
+    ]);
+    référentiels = { régions: régions.data, départements: départements.data, secteurs: secteurs.data };
+  };
+
+  const filtreLesDonnées = (nouveauxFiltres: FiltresObservatoire) => {
+    filtres = nouveauxFiltres;
+    chargeLesDonnées();
+  };
+
+  onMount(() => {
+    chargeLesDonnées();
+    chargeLesRéférentiels().catch(() => {});
   });
 </script>
 
@@ -39,8 +73,17 @@
   </dsfr-container>
 </header>
 
+{#if ongletActif === '#organisations'}
+  <BandeFiltres {filtres} {référentiels} surChangement={filtreLesDonnées} />
+{/if}
+
 <div class="contenu">
   <dsfr-container>
+    {#if ongletActif === '#organisations'}
+      <p class="vous-consultez">
+        Vous consultez&nbsp;: <strong>{résuméDesFiltres(filtres, référentiels)}</strong>
+      </p>
+    {/if}
     <NavigationTertiaire liens={onglets} bind:lienActif={ongletActif} />
 
     {#if ongletActif === '#menace-cyber'}
@@ -94,5 +137,15 @@
   .contenu {
     padding: 2rem 0 5rem;
     background: var(--background-alt-grey);
+  }
+
+  .vous-consultez {
+    color: var(--text-mention-grey);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+
+    strong {
+      color: var(--text-default-grey);
+    }
   }
 </style>

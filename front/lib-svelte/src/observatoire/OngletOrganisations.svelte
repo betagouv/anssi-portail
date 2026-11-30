@@ -1,10 +1,11 @@
 <script lang="ts">
   import CarteDonnees from '@graphiques/CarteDonnees.svelte';
   import GraphiqueCirculaire from '@graphiques/GraphiqueCirculaire.svelte';
-  import type { DonnéesObservatoire } from '@passerelles/observatoire';
+  import { estSecretStatistique, type DonnéesObservatoire } from '@passerelles/observatoire';
 
   import ChiffreCle from './ChiffreCle.svelte';
   import CompletionNiveauComplet from './CompletionNiveauComplet.svelte';
+  import DonneesInsuffisantes from './DonneesInsuffisantes.svelte';
   import EtatDuChargement from './EtatDuChargement.svelte';
   import EvolutionMensuelle from './EvolutionMensuelle.svelte';
   import { formateDate, formateNombre } from './formatage';
@@ -34,66 +35,97 @@
       cyberdépartsValidés,
       complétions,
     } = données}
-    {@const niveaux = testsMaturité.parNiveau}
     <SousSection
       titre="Baromètre de la maturité cyber"
       description="Répartition de la maturité cyber des organisations sur l’ensemble des tests de maturité réalisés."
     >
       <Rangee>
-        <ChiffreCle
-          id="tests-maturite-realises"
-          titre="Tests de maturité réalisés"
-          valeur={formateNombre(testsMaturité.total)}
-          infobulle="Nombre de tests de maturité cyber réalisés sur MesServicesCyber."
-          source={testsMaturité.source}
-          date={testsMaturité.date}
-        />
-        <CarteDonnees
-          id="repartition-niveaux-maturite"
-          titre="Répartition par niveau de maturité"
-          infobulle="Répartition des tests de maturité cyber réalisés selon le niveau obtenu&nbsp;: «&nbsp;Insuffisant&nbsp;», «&nbsp;Émergent&nbsp;», «&nbsp;Intermédiaire&nbsp;», «&nbsp;Confirmé&nbsp;» ou «&nbsp;Optimal&nbsp;»."
-          source={testsMaturité.source}
-          date={testsMaturité.date ? formateDate(testsMaturité.date) : undefined}
-          tableau={{
-            colonnes: ['Niveau de maturité', 'Tests de maturité'],
-            lignes: niveaux.map((niveau) => [niveau.niveau, formateNombre(niveau.total)]),
-          }}
-        >
-          <div class="graphique-circulaire">
-            <GraphiqueCirculaire
-              x={niveaux.map((niveau) => niveau.niveau)}
-              y={niveaux.map((niveau) => niveau.total)}
-              unite="Tests de maturité"
-            />
-          </div>
-        </CarteDonnees>
+        {#if estSecretStatistique(testsMaturité)}
+          <DonneesInsuffisantes
+            id="tests-maturite-realises"
+            titre="Tests de maturité réalisés"
+            source={testsMaturité.source}
+            date={testsMaturité.date}
+          />
+          <DonneesInsuffisantes
+            id="repartition-niveaux-maturite"
+            titre="Répartition par niveau de maturité"
+            source={testsMaturité.source}
+            date={testsMaturité.date}
+          />
+        {:else}
+          {@const niveaux = testsMaturité.parNiveau}
+          <ChiffreCle
+            id="tests-maturite-realises"
+            titre="Tests de maturité réalisés"
+            valeur={formateNombre(testsMaturité.total)}
+            infobulle="Nombre de tests de maturité cyber réalisés sur MesServicesCyber."
+            source={testsMaturité.source}
+            date={testsMaturité.date}
+          />
+          <CarteDonnees
+            id="repartition-niveaux-maturite"
+            titre="Répartition par niveau de maturité"
+            infobulle="Répartition des tests de maturité cyber réalisés selon le niveau obtenu&nbsp;: «&nbsp;Insuffisant&nbsp;», «&nbsp;Émergent&nbsp;», «&nbsp;Intermédiaire&nbsp;», «&nbsp;Confirmé&nbsp;» ou «&nbsp;Optimal&nbsp;»."
+            source={testsMaturité.source}
+            date={testsMaturité.date ? formateDate(testsMaturité.date) : undefined}
+            tableau={{
+              colonnes: ['Niveau de maturité', 'Tests de maturité'],
+              lignes: niveaux.map((niveau) => [niveau.niveau, formateNombre(niveau.total)]),
+            }}
+          >
+            <div class="graphique-circulaire">
+              <GraphiqueCirculaire
+                x={niveaux.map((niveau) => niveau.niveau)}
+                y={niveaux.map((niveau) => niveau.total)}
+                unite="Tests de maturité"
+              />
+            </div>
+          </CarteDonnees>
+        {/if}
       </Rangee>
     </SousSection>
 
     <SousSection titre="Entités sensibilisées" description="Utilisation des tests de sensibilisation cyber.">
       <Rangee>
-        <ChiffreCle
-          id="tests-sensibilisation-realises"
-          titre="Tests de sensibilisation cyber réalisés"
-          valeur={formateNombre(testsSensibilisation.total)}
-          infobulle="Nombre de tests de sensibilisation réalisés sur MesServicesCyber (test de maturité, vrai&nbsp;/&nbsp;faux, hameçonnage, etc.)."
-          source={testsSensibilisation.source}
-          date={testsSensibilisation.date}
-        />
-        <EvolutionMensuelle
-          id="evolution-tests-sensibilisation"
-          série={testsSensibilisation.cumulMensuel}
-          libellé="Tests de sensibilisation cyber réalisés"
-          infobulle="Progression du nombre de tests de sensibilisation cyber réalisés, mois par mois."
-          source={testsSensibilisation.source}
-          date={testsSensibilisation.date}
-        />
+        {#if estSecretStatistique(testsSensibilisation)}
+          <DonneesInsuffisantes
+            id="tests-sensibilisation-realises"
+            titre="Tests de sensibilisation cyber réalisés"
+            source={testsSensibilisation.source}
+            date={testsSensibilisation.date}
+          />
+          <DonneesInsuffisantes
+            id="evolution-tests-sensibilisation"
+            titre="Évolution par mois (cumul)"
+            source={testsSensibilisation.source}
+            date={testsSensibilisation.date}
+          />
+        {:else}
+          <ChiffreCle
+            id="tests-sensibilisation-realises"
+            titre="Tests de sensibilisation cyber réalisés"
+            valeur={formateNombre(testsSensibilisation.total)}
+            infobulle="Nombre de tests de sensibilisation réalisés sur MesServicesCyber (test de maturité, vrai&nbsp;/&nbsp;faux, hameçonnage, etc.)."
+            source={testsSensibilisation.source}
+            date={testsSensibilisation.date}
+          />
+          <EvolutionMensuelle
+            id="evolution-tests-sensibilisation"
+            série={testsSensibilisation.cumulMensuel}
+            libellé="Tests de sensibilisation cyber réalisés"
+            infobulle="Progression du nombre de tests de sensibilisation cyber réalisés, mois par mois."
+            source={testsSensibilisation.source}
+            date={testsSensibilisation.date}
+          />
+        {/if}
       </Rangee>
     </SousSection>
 
     <SousSection
       titre="Entités passées à l’action"
       description="Organisations ayant démarré au moins une démarche de sécurisation."
+      donnéesNationales
     >
       <Rangee colonnesÉgales>
         <ChiffreCle
@@ -120,22 +152,37 @@
       description="Organisations ayant démarré au moins une démarche de sécurisation et leur progression."
     >
       <Rangee>
-        <ChiffreCle
-          id="cyberdeparts-valides"
-          titre="Niveau Cyberdépart validé"
-          valeur={formateNombre(cyberdépartsValidés.total)}
-          infobulle="Nombre d’organisations qui ont validé leur Cyberdépart, c’est-à-dire pris en compte 50&nbsp;% des mesures de sécurité essentielles."
-          source={cyberdépartsValidés.source}
-          date={cyberdépartsValidés.date}
-        />
-        <EvolutionMensuelle
-          id="evolution-cyberdeparts-valides"
-          série={cyberdépartsValidés.cumulMensuel}
-          libellé="Cyberdépart validé"
-          infobulle="Total des organisations ayant validé Cyberdépart, mois par mois. «&nbsp;Cumul&nbsp;» signifie que chaque mois s’ajoute aux précédents&nbsp;: la courbe ne peut que monter."
-          source={cyberdépartsValidés.source}
-          date={cyberdépartsValidés.date}
-        />
+        {#if estSecretStatistique(cyberdépartsValidés)}
+          <DonneesInsuffisantes
+            id="cyberdeparts-valides"
+            titre="Niveau Cyberdépart validé"
+            source={cyberdépartsValidés.source}
+            date={cyberdépartsValidés.date}
+          />
+          <DonneesInsuffisantes
+            id="evolution-cyberdeparts-valides"
+            titre="Évolution par mois (cumul)"
+            source={cyberdépartsValidés.source}
+            date={cyberdépartsValidés.date}
+          />
+        {:else}
+          <ChiffreCle
+            id="cyberdeparts-valides"
+            titre="Niveau Cyberdépart validé"
+            valeur={formateNombre(cyberdépartsValidés.total)}
+            infobulle="Nombre d’organisations qui ont validé leur Cyberdépart, c’est-à-dire pris en compte 50&nbsp;% des mesures de sécurité essentielles."
+            source={cyberdépartsValidés.source}
+            date={cyberdépartsValidés.date}
+          />
+          <EvolutionMensuelle
+            id="evolution-cyberdeparts-valides"
+            série={cyberdépartsValidés.cumulMensuel}
+            libellé="Cyberdépart validé"
+            infobulle="Total des organisations ayant validé Cyberdépart, mois par mois. «&nbsp;Cumul&nbsp;» signifie que chaque mois s’ajoute aux précédents&nbsp;: la courbe ne peut que monter."
+            source={cyberdépartsValidés.source}
+            date={cyberdépartsValidés.date}
+          />
+        {/if}
       </Rangee>
       <CompletionNiveauComplet {complétions} />
       <Rangee pleineLargeur>
