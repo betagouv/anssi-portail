@@ -8,7 +8,7 @@ export const suitLaVisibilité = (cible: () => Element | undefined, { seuil = 0.
 
   $effect(() => {
     const élément = cible();
-    if (!élément) {
+    if (!élément || typeof IntersectionObserver !== 'function') {
       return;
     }
 
