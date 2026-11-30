@@ -3,6 +3,8 @@ import express, { json } from 'express';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
+import { ressourceÉvènements } from '@api/evenements/ressourceEvenements.js';
+
 import { ConfigurationServeur } from '../configurationServeur.js';
 import { ressourceDocumentGuide } from '../guides/ressourceDocumentGuide.js';
 import { ressourceDocumentRessource } from '../ressourceDocumentRessource.js';
@@ -79,6 +81,8 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
 
   enregistreRoute('/documents-guides', ressourceDocumentGuide(configurationServeur));
   enregistreRoute('/documents-ressources', ressourceDocumentRessource(configurationServeur));
+
+  enregistreRoute('/evenements', ressourceÉvènements(configurationServeur));
 
   enregistreRoute('/module-cyberdepart', (_, reponse) => reponse.redirect(HttpStatusCode.SeeOther, '/modules/1'));
   enregistreRoute(
