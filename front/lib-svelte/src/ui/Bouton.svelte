@@ -59,9 +59,9 @@
   size={taille}
   type={boutonType}
   disabled={desactive || undefined}
-  has-icon={hasIcon}
+  {hasIcon}
   icon={icone}
-  icon-place={iconPlace}
+  {iconPlace}
   form={idFormulaire}
   onclick={surClic}
   {preset}
