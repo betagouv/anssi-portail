@@ -43,8 +43,7 @@
           libelle="Informations complémentaires sur {titre}"
           type="tertiaire-sans-bordure"
           taille="sm"
-          icone="question-line"
-          iconeSeule
+          preset="tooltip"
         ></Bouton>
       </dsfr-tooltip>
     {/if}

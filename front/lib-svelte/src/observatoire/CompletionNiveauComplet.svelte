@@ -1,8 +1,9 @@
 <script lang="ts">
   import { enPropriétéWebC } from '@plateforme/webComponent';
-  import type { DonnéesObservatoire, SeuilComplétion } from '@passerelles/observatoire';
+  import { estSecretStatistique, type DonnéesObservatoire, type SeuilComplétion } from '@passerelles/observatoire';
 
   import ChiffreCle from './ChiffreCle.svelte';
+  import DonneesInsuffisantes from './DonneesInsuffisantes.svelte';
   import EvolutionMensuelle from './EvolutionMensuelle.svelte';
   import { formateNombre, libelléDuSeuil } from './formatage';
   import Rangee from './Rangee.svelte';
@@ -36,7 +37,22 @@
   ></dsfr-segmented>
 </div>
 
-{#if complétion}
+{#if complétion && estSecretStatistique(complétion)}
+  <Rangee>
+    <DonneesInsuffisantes
+      id="completion-niveau-complet"
+      titre="Niveau complet&nbsp;: complétion globale"
+      source={complétions.source}
+      date={complétions.date}
+    />
+    <DonneesInsuffisantes
+      id="evolution-completion-niveau-complet"
+      titre="Évolution par mois (cumul)"
+      source={complétions.source}
+      date={complétions.date}
+    />
+  </Rangee>
+{:else if complétion}
   <Rangee>
     <ChiffreCle
       id="completion-niveau-complet"
