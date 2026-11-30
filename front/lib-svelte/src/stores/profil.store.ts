@@ -17,6 +17,7 @@ export type Profil = {
   parcoursSecurisation: {
     parcoursActuel: 'complet' | 'allégé' | null;
   };
+  idDernièreMesurePriseEnCompte?: string;
 };
 
 const { subscribe, set } = writable<Profil | undefined>(undefined);

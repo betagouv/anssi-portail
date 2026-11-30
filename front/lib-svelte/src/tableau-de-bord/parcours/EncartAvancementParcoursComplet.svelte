@@ -6,10 +6,12 @@
   import CarteMesure from '@parcours-securisation/CarteMesure.svelte';
   import type { Mesure, Module } from '@parcours-securisation/mesures/mesure';
   import Progression from '@parcours-securisation/Progression.svelte';
+  import { profilStore } from '@stores/profil.store';
   import Lien from '@ui/Lien.svelte';
   import { détecteMédia, requêteMédiaÀPartirDeSm } from '@utils/rendu.svelte';
 
   import AnneauProgressionTexte from './AnneauProgressionTexte.svelte';
+  import { obtientLaProchaineMesure } from './prochaineMesure';
   import ProgressionParcoursComplet from './ProgressionParcoursComplet.svelte';
 
   type ModulePrésentation = {
@@ -21,7 +23,6 @@
 
   const àPartirDeSm = détecteMédia(requêteMédiaÀPartirDeSm);
   let modules: ModulePrésentation[] = $state([]);
-  let prochaineMesureÀFaire: Mesure | undefined = $state();
   let nombreMesuresPrisesEnCompte: number = $state(0);
   let nombreMesures = $state(0);
   let parcoursTerminé = $state(false);
@@ -30,12 +31,14 @@
     const { data } = await axios.get<{ modules: Module[] }>('/api/parcours/complet');
     modules = data.modules;
     const mesures = data.modules.flatMap((m) => m.mesures);
-    prochaineMesureÀFaire = mesures.find((mesure) => !mesure.estPriseEnCompte);
     nombreMesuresPrisesEnCompte = mesures.filter((mesure) => mesure.estPriseEnCompte).length;
     nombreMesures = mesures.length;
     parcoursTerminé = nombreMesuresPrisesEnCompte === nombreMesures;
   });
 
+  const prochaineMesureÀFaire = $derived(
+    obtientLaProchaineMesure(modules, $profilStore?.idDernièreMesurePriseEnCompte)
+  );
   const pageSource = 'espace-connecté-encart-avancement-parcours-complet';
   const libelléActionRecommandée = $derived(
     nombreMesuresPrisesEnCompte === 0 ? 'première action recommandée' : 'action recommandée'
