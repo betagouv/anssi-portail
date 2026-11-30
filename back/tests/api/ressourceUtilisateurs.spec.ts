@@ -66,6 +66,14 @@ describe('La ressource utilisateur', () => {
       expect(reponse.status).toBe(HttpStatusCode.Created);
     });
 
+    it("répond 204 et ne republie pas l'événement si le compte existe déjà", async () => {
+      await request(serveur).post('/api/utilisateurs').send(donneesUtilisateur).expect(HttpStatusCode.Created);
+
+      await request(serveur).post('/api/utilisateurs').send(donneesUtilisateur).expect(HttpStatusCode.NoContent);
+
+      expect(busEvenements.evenementsRecus.filter((événement) => événement instanceof CompteCree)).toHaveLength(1);
+    });
+
     it("ajoute un utilisateur à l'entrepot", async () => {
       adaptateurRechercheEntreprise.rechercheOrganisation = async () => ({
         nom: '',
