@@ -1,8 +1,10 @@
 import { NodeAddFontBlobs, NodeAddFontPaths, NodeCompiler } from '@myriaddreamin/typst-ts-node-compiler';
 
-export class ErreurTypst extends Error {
+import { Erreur } from '../erreur.js';
+
+export class ErreurTypst extends Erreur {
   constructor(message: string) {
-    super(`[TYPST]: ${message}`);
+    super(message);
   }
 }
 

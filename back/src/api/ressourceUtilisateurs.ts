@@ -6,9 +6,10 @@ import z from 'zod';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { UtilisateurDéjàExistant } from '@metier/entrepotUtilisateur.js';
-import { ErreurChargementOrganisation, Utilisateur } from '@metier/utilisateur.js';
+import { Utilisateur } from '@metier/utilisateur.js';
 import { CompteCree, payloadDeCréationDeCompte } from '@bus/evenements/compteCree.js';
 
+import { Erreur } from '../erreur.js';
 import { ConfigurationServeur } from './configurationServeur.js';
 import { filetRouteAsynchrone } from './middlewares/middleware.js';
 import { schemaRessourceUtilisateurs } from './ressourceUtilisateurs.schema.js';
@@ -17,6 +18,13 @@ import { valideCorpsRequete } from './zod.js';
 const { JsonWebTokenError } = jsonwebtoken;
 
 import CorpsDeRequeteTypee = Express.CorpsDeRequeteTypee;
+
+class ErreurAjoutUtilisateur extends Erreur {
+  constructor(cause?: unknown) {
+    super();
+    this.cause = cause;
+  }
+}
 
 const construitLeSuiviDepuisLaRequête = (
   requête: CorpsDeRequeteTypee<z.output<typeof schemaRessourceUtilisateurs>>
@@ -112,11 +120,9 @@ const ressourceUtilisateurs = ({
             reponse.status(HttpStatusCode.BadRequest).send({ erreur: 'Le token est invalide' });
             return;
           }
-          if (error instanceof ErreurChargementOrganisation) {
-            rapporteur.erreur(error, "[AJOUT UTILISATEUR] Erreur de chargement de l'organisation");
-          } else {
-            rapporteur.erreur(error, "[AJOUT UTILISATEUR] Erreur pendant l'ajout");
-          }
+
+          const erreur = new ErreurAjoutUtilisateur(error);
+          rapporteur.erreur(erreur);
           reponse.sendStatus(HttpStatusCode.InternalServerError);
         }
       }

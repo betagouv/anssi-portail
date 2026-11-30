@@ -1,9 +1,10 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'path';
 
+import { Erreur } from '../erreur.js';
 import { ErreurTraverséeDeChemin } from './erreurs.js';
 
-export class FichierInconnu extends Error {
+export class FichierInconnu extends Erreur {
   constructor(chemin: string) {
     super(`Fichier inconnu ${chemin}`);
   }

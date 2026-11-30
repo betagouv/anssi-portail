@@ -1,6 +1,11 @@
+import { Erreur } from '../erreur.js';
 import { Utilisateur } from './utilisateur.js';
 
-export class UtilisateurDéjàExistant extends Error {}
+export class UtilisateurDéjàExistant extends Erreur {
+  constructor() {
+    super();
+  }
+}
 
 export interface EntrepotUtilisateur {
   ajoute: (utilisateur: Utilisateur) => Promise<void>;
