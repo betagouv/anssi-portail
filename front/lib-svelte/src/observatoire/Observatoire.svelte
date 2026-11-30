@@ -12,8 +12,7 @@
     type FiltresObservatoire,
   } from '@passerelles/observatoire';
 
-  import BandeFiltres from './BandeFiltres.svelte';
-  import { aucunFiltre, résuméDesFiltres, type Référentiels } from './filtres';
+  import { aucunFiltre, type Référentiels } from './filtres';
   import OngletMenaceCyber from './OngletMenaceCyber.svelte';
   import OngletOrganisations from './OngletOrganisations.svelte';
   import OngletProjets from './OngletProjets.svelte';
@@ -73,23 +72,20 @@
   </dsfr-container>
 </header>
 
-{#if ongletActif === '#organisations'}
-  <BandeFiltres {filtres} {référentiels} surChangement={filtreLesDonnées} />
-{/if}
-
 <div class="contenu">
   <dsfr-container>
-    {#if ongletActif === '#organisations'}
-      <p class="vous-consultez">
-        Vous consultez&nbsp;: <strong>{résuméDesFiltres(filtres, référentiels)}</strong>
-      </p>
-    {/if}
     <NavigationTertiaire liens={onglets} bind:lienActif={ongletActif} />
 
     {#if ongletActif === '#menace-cyber'}
       <OngletMenaceCyber données={données?.menaceCyber} {enErreur} />
     {:else if ongletActif === '#organisations'}
-      <OngletOrganisations données={données?.organisations} {enErreur} />
+      <OngletOrganisations
+        données={données?.organisations}
+        {enErreur}
+        {filtres}
+        {référentiels}
+        surChangement={filtreLesDonnées}
+      />
     {:else if ongletActif === '#projets'}
       <OngletProjets données={données?.projets} {enErreur} />
     {/if}
@@ -135,17 +131,7 @@
   }
 
   .contenu {
-    padding: 2rem 0 5rem;
+    padding: 0 0 5rem;
     background: var(--background-alt-grey);
-  }
-
-  .vous-consultez {
-    color: var(--text-mention-grey);
-    font-size: 0.875rem;
-    line-height: 1.5rem;
-
-    strong {
-      color: var(--text-default-grey);
-    }
   }
 </style>
