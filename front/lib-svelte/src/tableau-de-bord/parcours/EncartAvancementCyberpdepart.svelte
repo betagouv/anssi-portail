@@ -6,29 +6,33 @@
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import AnneauProgression from '@parcours-securisation/AnneauProgression.svelte';
   import CarteMesure from '@parcours-securisation/CarteMesure.svelte';
-  import type { Mesure } from '@parcours-securisation/mesures/mesure';
   import BadgeCyberdepart from '@parcours-securisation/module-cyberdepart/BadgeCyberdepart.svelte';
   import BoutonPartageBadgeCyberdepart from '@parcours-securisation/module-cyberdepart/BoutonPartageBadgeCyberdepart.svelte';
   import BoutonTelechargementVisuels from '@parcours-securisation/module-cyberdepart/BoutonTelechargementVisuels.svelte';
   import type { ModuleRéponseApi } from '@parcours-securisation/moduleReponseApi';
+  import { profilStore } from '@stores/profil.store';
   import Lien from '@ui/Lien.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
   import { détecteMédia, requêteMédiaÀPartirDeSm } from '@utils/rendu.svelte';
 
+  import { obtientLaProchaineMesure } from './prochaineMesure';
   import ProgressionCyberdepart from './ProgressionCyberdepart.svelte';
 
   const àPartirDeSm = détecteMédia(requêteMédiaÀPartirDeSm);
 
-  let prochaineMesureÀFaire: Mesure | undefined = $state();
   let moduleCyberdépart: ModuleRéponseApi | undefined = $state();
   let moduleTerminé = $state(false);
   onMount(async () => {
     const { data } = await axios.get<ModuleRéponseApi>(`/api/modules/1`);
     moduleCyberdépart = data;
-    prochaineMesureÀFaire = data.mesures.find((mesure) => !mesure.estPriseEnCompte);
     moduleTerminé = data.mesures.every((mesure) => mesure.estPriseEnCompte);
   });
 
+  const prochaineMesureÀFaire = $derived(
+    moduleCyberdépart
+      ? obtientLaProchaineMesure([moduleCyberdépart], $profilStore?.idDernièreMesurePriseEnCompte)
+      : undefined
+  );
   const nombreMesures = $derived(moduleCyberdépart?.mesures.length ?? 0);
   const cibleBadge = $derived(moduleCyberdépart?.cibleBadge ?? 0);
   const nombreMesuresPrisesEnCompte = $derived(
