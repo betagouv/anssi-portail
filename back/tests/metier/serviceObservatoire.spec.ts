@@ -4,6 +4,9 @@ import { FiltresObservatoire, SeuilCompletion } from '@metier/observatoire.js';
 import { departements } from '@metier/referentielDepartements.js';
 import { ServiceObservatoire } from '@metier/serviceObservatoire.js';
 import { DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER, NOMBRES_DE_DIAGNOSTIC_CYBER } from '@metier/statistiques.js';
+import { AdaptateurObservatoireMSC } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSC.js';
+
+const AUCUNE_ORGANISATION = { total: 0, organisations: 0 };
 
 describe('Le service Observatoire', () => {
   const adaptateurObservatoireMSS = {
@@ -16,20 +19,22 @@ describe('Le service Observatoire', () => {
   };
 
   const adaptateurObservatoireMSC = {
-    totalTestsMaturite: async () => 5,
+    totalTestsMaturite: async () => ({ total: 5, organisations: 5 }),
     testsMaturiteParNiveau: async () => [
       { niveau: 'Émergent', total: 3 },
       { niveau: 'Optimal', total: 2 },
     ],
-    totalTestsSensibilisation: async () => 12,
+    totalTestsSensibilisation: async () => ({ total: 12, organisations: 12 }),
     cumulMensuelTestsSensibilisation: async () => [{ mois: '2026-02', cumul: 12 }],
     totalParcoursRejoints: async () => 7,
-    totalCyberdepartsValides: async () => 4,
+    totalCyberdepartsValides: async () => ({ total: 4, organisations: 4 }),
     cumulMensuelCyberdepartsValides: async () => [{ mois: '2026-02', cumul: 4 }],
-    cyberdepartsValidesParDepartement: async () => [{ departement: '35', total: 2 }],
-    totalCompletions: async (seuil: SeuilCompletion) => 100 - seuil,
+    cyberdepartsValidesParDepartement: async () => [{ departement: '35', total: 2, organisations: 2 }],
+    totalCompletions: async (seuil: SeuilCompletion) => ({ total: 100 - seuil, organisations: 100 - seuil }),
     cumulMensuelCompletions: async (seuil: SeuilCompletion) => [{ mois: '2026-02', cumul: 100 - seuil }],
-    completionsParDepartement: async (seuil: SeuilCompletion) => [{ departement: '2A', total: seuil }],
+    completionsParDepartement: async (seuil: SeuilCompletion) => [
+      { departement: '2A', total: seuil, organisations: seuil },
+    ],
     dateDerniereExecution: async () => new Date('2026-03-01T02:30:00.000Z'),
   };
 
@@ -165,18 +170,26 @@ describe('Le service Observatoire', () => {
 
       const { cyberdepartsValides, completions } = await observatoire.donneesOrganisations({});
 
-      expect(cyberdepartsValides.parDepartement).toHaveLength(departements.length);
-      expect(cyberdepartsValides.parDepartement).toContainEqual({ code: '35', nom: 'Ille-et-Vilaine', total: 2 });
-      expect(cyberdepartsValides.parDepartement).toContainEqual({ code: '01', nom: 'Ain', total: 0 });
-      expect(completions.parSeuil[1].parDepartement).toHaveLength(departements.length);
-      expect(completions.parSeuil[1].parDepartement).toContainEqual({ code: '2A', nom: 'Corse-du-Sud', total: 80 });
+      expect(cyberdepartsValides).toHaveProperty('parDepartement.length', departements.length);
+      expect(cyberdepartsValides).toHaveProperty(
+        'parDepartement',
+        expect.arrayContaining([
+          { code: '35', nom: 'Ille-et-Vilaine', total: 2 },
+          { code: '01', nom: 'Ain', total: 0 },
+        ])
+      );
+      expect(completions.parSeuil[1]).toHaveProperty('parDepartement.length', departements.length);
+      expect(completions.parSeuil[1]).toHaveProperty(
+        'parDepartement',
+        expect.arrayContaining([{ code: '2A', nom: 'Corse-du-Sud', total: 80 }])
+      );
     });
 
     it("transmet les filtres à l'adaptateur MSC", async () => {
-      const totalTestsMaturite = vi.fn(async () => 0);
-      const totalTestsSensibilisation = vi.fn(async () => 0);
-      const totalCyberdepartsValides = vi.fn(async () => 0);
-      const totalCompletions = vi.fn(async () => 0);
+      const totalTestsMaturite = vi.fn(async () => AUCUNE_ORGANISATION);
+      const totalTestsSensibilisation = vi.fn(async () => AUCUNE_ORGANISATION);
+      const totalCyberdepartsValides = vi.fn(async () => AUCUNE_ORGANISATION);
+      const totalCompletions = vi.fn(async () => AUCUNE_ORGANISATION);
       const observatoire = new ServiceObservatoire({
         adaptateurObservatoireMSS,
         adaptateurObservatoireMSC: {
@@ -198,6 +211,105 @@ describe('Le service Observatoire', () => {
       expect(totalCompletions).toHaveBeenCalledWith(50, filtres);
       expect(totalCompletions).toHaveBeenCalledWith(80, filtres);
       expect(totalCompletions).toHaveBeenCalledWith(100, filtres);
+    });
+
+    describe('concernant le secret statistique', () => {
+      const FILTRES: FiltresObservatoire = { region: 'FR-BRE' };
+      const comptage = (organisations: number) => async () => ({ total: organisations * 3, organisations });
+
+      const observatoireAvec = (adaptateur: Partial<AdaptateurObservatoireMSC>) =>
+        new ServiceObservatoire({
+          adaptateurObservatoireMSS,
+          adaptateurObservatoireMSC: { ...adaptateurObservatoireMSC, ...adaptateur },
+          adaptateurObservatoireMenaceCyber,
+        });
+
+      it('masque les indicateurs filtrés concernant moins de 10 organisations distinctes', async () => {
+        const observatoire = observatoireAvec({
+          totalTestsMaturite: comptage(9),
+          totalTestsSensibilisation: comptage(9),
+          totalCyberdepartsValides: comptage(9),
+          totalCompletions: comptage(9),
+        });
+
+        const donnees = await observatoire.donneesOrganisations(FILTRES);
+
+        const dateEtSource = { date: new Date('2026-03-01T02:30:00.000Z'), source: 'MesServicesCyber' };
+        expect(donnees.testsMaturite).toStrictEqual({ ...dateEtSource, secretStatistique: true });
+        expect(donnees.testsSensibilisation).toStrictEqual({ ...dateEtSource, secretStatistique: true });
+        expect(donnees.cyberdepartsValides).toStrictEqual({ ...dateEtSource, secretStatistique: true });
+        expect(donnees.completions.parSeuil).toStrictEqual([
+          { seuil: 50, secretStatistique: true },
+          { seuil: 80, secretStatistique: true },
+          { seuil: 100, secretStatistique: true },
+        ]);
+      });
+
+      it('affiche les indicateurs filtrés concernant au moins 10 organisations distinctes', async () => {
+        const observatoire = observatoireAvec({
+          totalTestsMaturite: comptage(10),
+          totalTestsSensibilisation: comptage(10),
+          totalCyberdepartsValides: comptage(10),
+          totalCompletions: comptage(10),
+        });
+
+        const donnees = await observatoire.donneesOrganisations(FILTRES);
+
+        expect(donnees.testsMaturite).toHaveProperty('total', 30);
+        expect(donnees.testsSensibilisation).toHaveProperty('total', 30);
+        expect(donnees.cyberdepartsValides).toHaveProperty('total', 30);
+        expect(donnees.completions.parSeuil.map((seuil) => 'total' in seuil && seuil.total)).toStrictEqual([
+          30, 30, 30,
+        ]);
+      });
+
+      it('évalue le secret statistique de chaque seuil de complétion indépendamment', async () => {
+        const observatoire = observatoireAvec({
+          totalCompletions: async (seuil) => ({ total: 100, organisations: seuil === 100 ? 3 : 50 }),
+        });
+
+        const { completions } = await observatoire.donneesOrganisations(FILTRES);
+
+        expect(completions.parSeuil[0]).toHaveProperty('total', 100);
+        expect(completions.parSeuil[2]).toStrictEqual({ seuil: 100, secretStatistique: true });
+      });
+
+      it('masque les départements filtrés concernant moins de 10 organisations distinctes', async () => {
+        const observatoire = observatoireAvec({
+          totalCyberdepartsValides: comptage(30),
+          cyberdepartsValidesParDepartement: async () => [
+            { departement: '35', total: 40, organisations: 12 },
+            { departement: '29', total: 20, organisations: 9 },
+          ],
+        });
+
+        const { cyberdepartsValides } = await observatoire.donneesOrganisations(FILTRES);
+
+        expect(cyberdepartsValides).toHaveProperty(
+          'parDepartement',
+          expect.arrayContaining([
+            { code: '35', nom: 'Ille-et-Vilaine', total: 40 },
+            { code: '29', nom: 'Finistère', secretStatistique: true },
+            { code: '01', nom: 'Ain', secretStatistique: true },
+          ])
+        );
+      });
+
+      it("ne masque rien en l'absence de filtre", async () => {
+        const observatoire = observatoireAvec({
+          totalTestsMaturite: comptage(1),
+          totalCyberdepartsValides: comptage(1),
+          cyberdepartsValidesParDepartement: async () => [{ departement: '35', total: 1, organisations: 1 }],
+        });
+
+        const donnees = await observatoire.donneesOrganisations({});
+
+        expect(donnees.testsMaturite).toHaveProperty('total', 3);
+        expect(donnees.cyberdepartsValides).toHaveProperty(
+          'parDepartement',
+          expect.arrayContaining([{ code: '35', nom: 'Ille-et-Vilaine', total: 1 }])
+        );
+      });
     });
 
     const dateDesDemarches = async (dateDerniereExecution: Date | null) => {

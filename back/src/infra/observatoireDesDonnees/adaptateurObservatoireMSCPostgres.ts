@@ -5,7 +5,9 @@ import {
   tousLesIdNiveauMaturite,
 } from '@metier/mini-tests/maturite-cyber/resultatTestMaturite.js';
 import {
+  Comptage,
   CumulMensuel,
+  estFiltre,
   estTailleOrganisation,
   FiltresObservatoire,
   SeuilCompletion,
@@ -20,8 +22,8 @@ import { cumulMensuel, total } from './requetesObservatoire.js';
 export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoireMSC {
   constructor(private readonly knex: Knex) {}
 
-  async totalTestsMaturite(filtres: FiltresObservatoire): Promise<number> {
-    return total(this.testsMaturite(filtres));
+  async totalTestsMaturite(filtres: FiltresObservatoire): Promise<Comptage> {
+    return this.comptage(this.testsMaturite(filtres));
   }
 
   async testsMaturiteParNiveau(filtres: FiltresObservatoire): Promise<TotalParNiveauMaturite[]> {
@@ -36,8 +38,8 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
     return lignes.map(({ niveau, total }) => ({ niveau, total: Number(total) }));
   }
 
-  async totalTestsSensibilisation(filtres: FiltresObservatoire): Promise<number> {
-    return total(this.filtre(this.knex('msc.tests_realises'), filtres));
+  async totalTestsSensibilisation(filtres: FiltresObservatoire): Promise<Comptage> {
+    return this.comptage(this.filtre(this.knex('msc.tests_realises'), filtres));
   }
 
   async cumulMensuelTestsSensibilisation(filtres: FiltresObservatoire): Promise<CumulMensuel[]> {
@@ -48,8 +50,8 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
     return total(this.knex('msc.parcours_rejoints'));
   }
 
-  async totalCyberdepartsValides(filtres: FiltresObservatoire): Promise<number> {
-    return total(this.cyberdepartsValides(filtres));
+  async totalCyberdepartsValides(filtres: FiltresObservatoire): Promise<Comptage> {
+    return this.comptage(this.cyberdepartsValides(filtres));
   }
 
   async cumulMensuelCyberdepartsValides(filtres: FiltresObservatoire): Promise<CumulMensuel[]> {
@@ -60,8 +62,8 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
     return this.parDepartement(this.cyberdepartsValides(filtres));
   }
 
-  async totalCompletions(seuil: SeuilCompletion, filtres: FiltresObservatoire): Promise<number> {
-    return total(this.completions(seuil, filtres));
+  async totalCompletions(seuil: SeuilCompletion, filtres: FiltresObservatoire): Promise<Comptage> {
+    return this.comptage(this.completions(seuil, filtres));
   }
 
   async cumulMensuelCompletions(seuil: SeuilCompletion, filtres: FiltresObservatoire): Promise<CumulMensuel[]> {
@@ -93,9 +95,9 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
   }
 
   private filtre(requeteKnex: Knex.QueryBuilder, filtres: FiltresObservatoire): Knex.QueryBuilder {
+    if (!estFiltre(filtres)) return requeteKnex;
+
     const { region, departement, secteurActivite, typesOrganisation = [] } = filtres;
-    const aucunFiltre = !region && !departement && !secteurActivite && typesOrganisation.length === 0;
-    if (aucunFiltre) return requeteKnex;
 
     const tailles = typesOrganisation.filter(estTailleOrganisation);
     const categories = typesOrganisation.filter((type) => !estTailleOrganisation(type));
@@ -112,14 +114,26 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
     return requeteKnex.whereIn('id_hash_utilisateur', utilisateurs);
   }
 
+  private async comptage(lignes: Knex.QueryBuilder): Promise<Comptage> {
+    const [{ total, organisations }]: { total: string; organisations: string }[] = await lignes
+      .count('* as total')
+      .countDistinct('id_hash_utilisateur as organisations');
+    return { total: Number(total), organisations: Number(organisations) };
+  }
+
   private async parDepartement(lignes: Knex.QueryBuilder): Promise<TotalParDepartement[]> {
-    const totaux: { departement: string; total: string }[] = await lignes
+    const totaux: { departement: string; total: string; organisations: string }[] = await lignes
       .join('msc.utilisateurs', 'msc.utilisateurs.id_hash', 'id_hash_utilisateur')
       .select('departement')
       .count('* as total')
+      .countDistinct('id_hash_utilisateur as organisations')
       .whereNotNull('departement')
       .groupBy('departement')
       .orderBy('departement');
-    return totaux.map(({ departement, total }) => ({ departement, total: Number(total) }));
+    return totaux.map(({ departement, total, organisations }) => ({
+      departement,
+      total: Number(total),
+      organisations: Number(organisations),
+    }));
   }
 }
