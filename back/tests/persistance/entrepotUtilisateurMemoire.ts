@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 
-import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
+import { EntrepotUtilisateur, UtilisateurDéjàExistant } from '@metier/entrepotUtilisateur.js';
 import { Utilisateur } from '@metier/utilisateur.js';
 
 import { EntrepotMemoire } from './entrepotMemoire.js';
@@ -11,13 +11,13 @@ export class EntrepotUtilisateurMemoire extends EntrepotMemoire<Utilisateur> imp
   dernierUtilisateurMisAJour?: Utilisateur;
 
   ajoute = async (utilisateur: Utilisateur) => {
+    // Nous n'importons pas le fauxAdaptateurHachage de api/fauxObjets pour éviter un import cyclique
+    const emailHaché = `${utilisateur.email}-hache`;
+    if (this.utilisateurs.has(emailHaché)) throw new UtilisateurDéjàExistant();
+
     utilisateur.idListeFavoris = randomUUID();
+    this.utilisateurs.set(emailHaché, utilisateur);
     await super.ajoute(utilisateur);
-    this.utilisateurs.set(
-      // Nous n'importons le fauxAdaptateurHachage de api/fauxObjets pour éviter un import cyclique
-      `${utilisateur.email}-hache`,
-      utilisateur
-    );
   };
 
   echoueSurRechercheParMail = () => (this._echoueSurRechercheParMail = true);

@@ -2,7 +2,7 @@ import Knex from 'knex';
 import pThrottle from 'p-throttle';
 
 import { EntrepotMesure } from '@metier/entrepotMesure.js';
-import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
+import { EntrepotUtilisateur, UtilisateurDéjàExistant } from '@metier/entrepotUtilisateur.js';
 import { Parcours } from '@metier/parcours.js';
 import { Rapporteur } from '@metier/rapporteur.js';
 import { Organisation, Role, Utilisateur } from '@metier/utilisateur.js';
@@ -79,20 +79,29 @@ export class EntrepotUtilisateurMPAPostgres implements EntrepotUtilisateur {
   }
 
   async ajoute(utilisateur: Utilisateur) {
-    // Enregistrement dans MPA
-    const organisation = await utilisateur.organisation();
-    const { prenom, nom, telephone, email, domainesSpecialite } = utilisateur;
+    await this.knex.transaction(async (transaction) => {
+      const utilisateursAjoutés = await transaction('utilisateurs')
+        .insert(this.chiffreDonneesUtilisateur(utilisateur))
+        .onConflict('email_hache')
+        .ignore()
+        .returning('email_hache');
 
-    await this.adaptateurProfilAnssi.metsAJour({
-      prenom,
-      nom,
-      telephone,
-      email,
-      domainesSpecialite,
-      organisation,
+      if (utilisateursAjoutés.length === 0) {
+        throw new UtilisateurDéjàExistant();
+      }
+
+      const organisation = await utilisateur.organisation();
+      const { prenom, nom, telephone, email, domainesSpecialite } = utilisateur;
+
+      await this.adaptateurProfilAnssi.metsAJour({
+        prenom,
+        nom,
+        telephone,
+        email,
+        domainesSpecialite,
+        organisation,
+      });
     });
-    // Enregistrement dans la BDD
-    await this.knex('utilisateurs').insert(this.chiffreDonneesUtilisateur(utilisateur));
   }
 
   private async recupereMesuresPrisesEnCompte(utilisateurBDD: UtilisateurBDD) {

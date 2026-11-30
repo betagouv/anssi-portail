@@ -1,5 +1,7 @@
 import { Utilisateur } from './utilisateur.js';
 
+export class UtilisateurDéjàExistant extends Error {}
+
 export interface EntrepotUtilisateur {
   ajoute: (utilisateur: Utilisateur) => Promise<void>;
   parEmailHache: (emailHache: string) => Promise<Utilisateur | undefined>;
