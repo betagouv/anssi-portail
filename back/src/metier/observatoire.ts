@@ -11,7 +11,9 @@ const TAILLES_ORGANISATION = ['TPE', 'PME', 'ETI', 'GE'] as const;
 
 type TailleOrganisation = (typeof TAILLES_ORGANISATION)[number];
 
-export type TypeOrganisation = TailleOrganisation | 'collectivite' | 'etat' | 'association';
+export const TYPES_ORGANISATION = [...TAILLES_ORGANISATION, 'collectivite', 'etat', 'association'] as const;
+
+export type TypeOrganisation = (typeof TYPES_ORGANISATION)[number];
 
 export const estTailleOrganisation = (type: TypeOrganisation): type is TailleOrganisation =>
   (TAILLES_ORGANISATION as readonly string[]).includes(type);
