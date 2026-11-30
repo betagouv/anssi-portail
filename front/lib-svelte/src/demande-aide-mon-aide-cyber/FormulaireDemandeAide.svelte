@@ -37,20 +37,29 @@
     let urlSearchParams = new URLSearchParams(window.location.search);
     let parametreEmailUtilisateurMAC = urlSearchParams.get('email-utilisateur-mac');
     if (parametreEmailUtilisateurMAC) {
-      utilisateurMACPrerempli = true;
-      estEnRelationAvecUnUtilisateur = true;
-      emailUtilisateurMAC = atob(decodeURIComponent(parametreEmailUtilisateurMAC));
+      try {
+        emailUtilisateurMAC = atob(decodeURIComponent(parametreEmailUtilisateurMAC));
+        utilisateurMACPrerempli = true;
+        estEnRelationAvecUnUtilisateur = true;
+      } catch {
+        // Nous ne gérons pas si le décodage du paramètre échoue
+      }
       return;
     }
+
     let nomUsage = urlSearchParams.get('nom-usage');
     identifiantAidant = urlSearchParams.get('identifiant-utilisateur-mac');
     if (nomUsage && identifiantAidant) {
-      libelleChampUtilisateurMAC = "Nom de l'Aidant cyber";
-      utilisateurMACPrerempli = true;
-      estEnRelationAvecUnUtilisateur = true;
-      emailUtilisateurMAC = new TextDecoder().decode(
-        Uint8Array.from(atob(decodeURIComponent(nomUsage)), (car) => car.charCodeAt(0))
-      );
+      try {
+        libelleChampUtilisateurMAC = "Nom de l'Aidant cyber";
+        emailUtilisateurMAC = new TextDecoder().decode(
+          Uint8Array.from(atob(decodeURIComponent(nomUsage)), (car) => car.charCodeAt(0))
+        );
+        utilisateurMACPrerempli = true;
+        estEnRelationAvecUnUtilisateur = true;
+      } catch {
+        // Nous ne gérons pas si le décodage du paramètre échoue
+      }
       return;
     }
   });
