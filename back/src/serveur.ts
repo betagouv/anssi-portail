@@ -8,7 +8,7 @@ import { EntrepotGuideTravail } from '@metier/entrepotGuideTravail.js';
 import { EntrepotMesure } from '@metier/entrepotMesure.js';
 import { GenerateurAleatoireCodeSessionDeGroupe } from '@metier/mini-tests/maturite-cyber/generateurCodeSessionDeGroupe.js';
 import { EntrepotExigence } from '@metier/nis2/entrepotExigence.js';
-import { ServiceObservatoire } from '@metier/serviceObservatoire.js';
+import { ServiceObservatoireAvecCache } from '@metier/serviceObservatoireAvecCache.js';
 import { fabriqueServiceSanteGuides } from '@metier/serviceSanteGuides.js';
 import { adaptateurJWT } from '@api/adaptateurJWT.js';
 import { fournisseurChemin } from '@api/fournisseurChemin.js';
@@ -322,7 +322,7 @@ const host = process.env.HOST;
     },
     adaptateurStatistiqueMiniTests,
     adaptateurStatistiqueParcours,
-    serviceObservatoire: new ServiceObservatoire({
+    serviceObservatoire: new ServiceObservatoireAvecCache({
       adaptateurObservatoireMSS,
       adaptateurObservatoireMSC,
       adaptateurObservatoireMenaceCyber: new AdaptateurObservatoireMenaceCyber(),
