@@ -3,7 +3,7 @@ import type { Mesure, Module } from '@parcours-securisation/mesures/mesure';
 const mesureÀPrendreEnCompte = (m: Mesure): boolean => !m.estPriseEnCompte;
 
 export const obtientLaProchaineMesure = (
-  modules: Module[],
+  modules: Pick<Module, 'mesures'>[],
   idDerniereMesurePriseEnCompte: Mesure['id'] | undefined
 ): Mesure | undefined => {
   const toutesLesMesures = modules.flatMap((m) => m.mesures);
