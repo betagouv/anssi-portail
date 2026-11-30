@@ -35,3 +35,70 @@
     margin: 0;
   }
 }
+
+#barre-navigation {
+  box-sizing: border-box;
+  position: relative;
+  .fr-nav__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    list-style-type: none;
+    padding-inline-start: 0;
+    .fr-nav__item {
+      .fr-nav__link {
+        padding: 1rem;
+        font-size: 0.875rem;
+        line-height: 1.5rem;
+        font-weight: 400;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0;
+        width: auto;
+        text-align: left;
+      }
+      .fr-nav__btn {
+        appearance: none;
+        border: none;
+        margin: 0;
+        color: inherit;
+        background-color: transparent;
+        font-family: inherit;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: auto;
+        height: 100%;
+        text-align: left;
+        padding: 1rem;
+        font-size: 0.875rem;
+        line-height: 1.5rem;
+        font-weight: 400;
+      }
+      .fr-collapse {
+        visibility: hidden;
+        display: none;
+      }
+
+      .bouton-nis2 {
+        border-top: 1px solid var(--border-default-grey);
+        background-color: var(--yellow-moutarde-975, #fef5e8);
+        width: 86px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 56px;
+        padding: 0;
+      }
+
+      &.fr-nav__item--last {
+        margin-left: auto;
+      }
+    }
+  }
+}
