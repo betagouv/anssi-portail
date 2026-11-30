@@ -3,10 +3,10 @@ import { Router } from 'express';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { ConfigurationServeur } from './configurationServeur.js';
-import { filetRouteAsynchrone } from './middlewares/middleware.js';
+import { ConfigurationServeur } from '../configurationServeur.js';
+import { filetRouteAsynchrone } from '../middlewares/middleware.js';
+import { valideRequete } from '../zod.js';
 import { schemaRessourceAnnuaireOrganisations } from './ressourceAnnuaireOrganisations.schema.js';
-import { valideRequete } from './zod.js';
 
 const ressourceAnnuaireOrganisations = ({ adaptateurRechercheEntreprise }: ConfigurationServeur): Router => {
   const routeur = Router();
