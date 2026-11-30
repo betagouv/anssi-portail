@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { SeuilCompletion } from '@metier/observatoire.js';
+import { FiltresObservatoire, SeuilCompletion } from '@metier/observatoire.js';
 import { departements } from '@metier/referentielDepartements.js';
 import { ServiceObservatoire } from '@metier/serviceObservatoire.js';
 import { DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER, NOMBRES_DE_DIAGNOSTIC_CYBER } from '@metier/statistiques.js';
@@ -109,7 +109,7 @@ describe('Le service Observatoire', () => {
         adaptateurObservatoireMenaceCyber,
       });
 
-      const donneesOrganisations = await observatoire.donneesOrganisations();
+      const donneesOrganisations = await observatoire.donneesOrganisations({});
 
       expect(donneesOrganisations).toStrictEqual({
         testsMaturite: {
@@ -163,13 +163,41 @@ describe('Le service Observatoire', () => {
         adaptateurObservatoireMenaceCyber,
       });
 
-      const { cyberdepartsValides, completions } = await observatoire.donneesOrganisations();
+      const { cyberdepartsValides, completions } = await observatoire.donneesOrganisations({});
 
       expect(cyberdepartsValides.parDepartement).toHaveLength(departements.length);
       expect(cyberdepartsValides.parDepartement).toContainEqual({ code: '35', nom: 'Ille-et-Vilaine', total: 2 });
       expect(cyberdepartsValides.parDepartement).toContainEqual({ code: '01', nom: 'Ain', total: 0 });
       expect(completions.parSeuil[1].parDepartement).toHaveLength(departements.length);
       expect(completions.parSeuil[1].parDepartement).toContainEqual({ code: '2A', nom: 'Corse-du-Sud', total: 80 });
+    });
+
+    it("transmet les filtres à l'adaptateur MSC", async () => {
+      const totalTestsMaturite = vi.fn(async () => 0);
+      const totalTestsSensibilisation = vi.fn(async () => 0);
+      const totalCyberdepartsValides = vi.fn(async () => 0);
+      const totalCompletions = vi.fn(async () => 0);
+      const observatoire = new ServiceObservatoire({
+        adaptateurObservatoireMSS,
+        adaptateurObservatoireMSC: {
+          ...adaptateurObservatoireMSC,
+          totalTestsMaturite,
+          totalTestsSensibilisation,
+          totalCyberdepartsValides,
+          totalCompletions,
+        },
+        adaptateurObservatoireMenaceCyber,
+      });
+      const filtres: FiltresObservatoire = { region: 'FR-IDF', typesOrganisation: ['TPE'] };
+
+      await observatoire.donneesOrganisations(filtres);
+
+      expect(totalTestsMaturite).toHaveBeenCalledWith(filtres);
+      expect(totalTestsSensibilisation).toHaveBeenCalledWith(filtres);
+      expect(totalCyberdepartsValides).toHaveBeenCalledWith(filtres);
+      expect(totalCompletions).toHaveBeenCalledWith(50, filtres);
+      expect(totalCompletions).toHaveBeenCalledWith(80, filtres);
+      expect(totalCompletions).toHaveBeenCalledWith(100, filtres);
     });
 
     const dateDesDemarches = async (dateDerniereExecution: Date | null) => {
@@ -181,7 +209,7 @@ describe('Le service Observatoire', () => {
         },
         adaptateurObservatoireMenaceCyber,
       });
-      return (await observatoire.donneesOrganisations()).demarchesInitiees.date;
+      return (await observatoire.donneesOrganisations({})).demarchesInitiees.date;
     };
 
     it('date les démarches initiées du nombre de diagnostics lorsque la mise à jour est plus récente', async () => {

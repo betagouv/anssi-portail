@@ -1,6 +1,28 @@
+import { CodeDepartement } from './referentielDepartements.js';
+import { CodeRégion } from './referentielRegions.js';
+import { CodeSecteur } from './referentielSecteurs.js';
+
 type DonneeObservatoire<T> = T & {
   source: string;
   date: Date | null;
+};
+
+const TAILLES_ORGANISATION = ['TPE', 'PME', 'ETI', 'GE'] as const;
+
+type TailleOrganisation = (typeof TAILLES_ORGANISATION)[number];
+
+const TYPES_ORGANISATION = [...TAILLES_ORGANISATION, 'collectivite', 'etat', 'association'] as const;
+
+export type TypeOrganisation = (typeof TYPES_ORGANISATION)[number];
+
+export const estTailleOrganisation = (type: TypeOrganisation): type is TailleOrganisation =>
+  (TAILLES_ORGANISATION as readonly string[]).includes(type);
+
+export type FiltresObservatoire = {
+  region?: CodeRégion;
+  departement?: CodeDepartement;
+  secteurActivite?: CodeSecteur;
+  typesOrganisation?: TypeOrganisation[];
 };
 
 export type CumulMensuel = { mois: string; cumul: number };
