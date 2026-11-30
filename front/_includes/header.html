@@ -28,8 +28,16 @@
 >
   <div slot="headerbadge" class="badge-agent-anssi"></div>
   <div slot="toolLinks" class="identification"></div>
-  <div slot="modalToolLinks" class="identification"></div>
-  <div slot="beforetoolslinks">
+  <div slot="modalToolLinks" class="liens-modale">
+    {% if site.env.FEATURE_FLAG_OBSERVATOIRE == 'true' %}
+      {% include lien-observatoire.html %}
+    {% endif %}
+    <div class="identification"></div>
+  </div>
+  <div slot="beforetoolslinks" class="acces-rapides">
+    {% if site.env.FEATURE_FLAG_OBSERVATOIRE == 'true' %}
+      {% include lien-observatoire.html %}
+    {% endif %}
     <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
   </div>
   <div slot="beforenavbarbuttons">
