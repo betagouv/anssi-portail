@@ -1,3 +1,4 @@
+import { aujourdhuiÀ, HeureLocale } from './dates.js';
 import { FournisseurHorloge } from './fournisseurHorloge.js';
 
 type EntreeDeCache<T> = {
@@ -5,11 +6,13 @@ type EntreeDeCache<T> = {
   valeur: T;
 };
 
+type ConfigurationCache = { ttl: Temporal.Duration } | { expireChaqueJourÀ: HeureLocale };
+
 export class Cache<T> {
   private readonly cache: Map<string, EntreeDeCache<T>> = new Map();
   private readonly requetesEnVol: Map<string, Promise<T>> = new Map();
 
-  constructor(private readonly configuration?: { ttl: Temporal.Duration }) {}
+  constructor(private readonly configuration?: ConfigurationCache) {}
 
   supprimeTout() {
     this.cache.clear();
@@ -17,12 +20,9 @@ export class Cache<T> {
   }
 
   async get(clefCache: string, fonction: () => Promise<T>): Promise<T> {
-    if (this.cache.has(clefCache)) {
-      const { valeur, expiration } = this.cache.get(clefCache)!;
-      if (expiration && Temporal.Instant.compare(FournisseurHorloge.maintenant(), expiration) > 0) {
-        return await this.metsEnCache(fonction, clefCache);
-      }
-      return valeur;
+    const entree = this.cache.get(clefCache);
+    if (entree && !this.aExpiré(entree)) {
+      return entree.valeur;
     }
 
     if (this.requetesEnVol.has(clefCache)) {
@@ -38,9 +38,7 @@ export class Cache<T> {
         const resultat = await fonction();
         this.cache.set(clefCache, {
           valeur: resultat,
-          ...(this.configuration && {
-            expiration: FournisseurHorloge.maintenant().add(this.configuration.ttl),
-          }),
+          expiration: this.prochaineExpiration(),
         });
         return resultat;
       } catch (erreur: unknown | Error) {
@@ -55,5 +53,23 @@ export class Cache<T> {
 
     this.requetesEnVol.set(clefCache, promesse);
     return promesse;
+  }
+
+  private aExpiré({ expiration }: EntreeDeCache<T>): boolean {
+    return !!expiration && Temporal.Instant.compare(FournisseurHorloge.maintenant(), expiration) > 0;
+  }
+
+  private prochaineExpiration(): Temporal.Instant | undefined {
+    if (!this.configuration) return undefined;
+    const maintenant = FournisseurHorloge.maintenant();
+    return 'ttl' in this.configuration
+      ? maintenant.add(this.configuration.ttl)
+      : this.prochaineOccurrenceDe(this.configuration.expireChaqueJourÀ, maintenant);
+  }
+
+  private prochaineOccurrenceDe(heureLocale: HeureLocale, maintenant: Temporal.Instant): Temporal.Instant {
+    const aujourdhui = aujourdhuiÀ(heureLocale, maintenant);
+    const estPassée = Temporal.Instant.compare(aujourdhui.toInstant(), maintenant) <= 0;
+    return (estPassée ? aujourdhui.add({ days: 1 }) : aujourdhui).toInstant();
   }
 }
