@@ -6,30 +6,18 @@ export const obtientLaProchaineMesure = (
   modules: Module[],
   idDerniereMesurePriseEnCompte: Mesure['id'] | undefined
 ): Mesure | undefined => {
-  if (!modules.length) {
-    return;
-  }
-  if (!idDerniereMesurePriseEnCompte) {
-    return modules.at(0)?.mesures.at(0);
-  }
-  const [positionModule, positionMesure] = modules.reduce(
-    (acc, module, index) => {
-      const positionDernièrePriseEnCompte = module.mesures.findIndex((m) => m.id === idDerniereMesurePriseEnCompte);
-      if (positionDernièrePriseEnCompte > -1) {
-        return [index, positionDernièrePriseEnCompte] satisfies [number, number];
-      }
-      return acc;
-    },
-    [0, 0] satisfies [number, number]
-  );
-  const moduleEnCours = modules[positionModule];
-  const mesuresPrécédentes = moduleEnCours.mesures.slice(0, positionMesure);
-  const mesuresSuivantes = moduleEnCours.mesures.slice(positionMesure);
+  const toutesLesMesures = modules.flatMap((m) => m.mesures);
 
-  const prochaineMesureDuModule =
-    mesuresSuivantes.find(mesureÀPrendreEnCompte) ?? mesuresPrécédentes.find(mesureÀPrendreEnCompte);
-  if (prochaineMesureDuModule) {
-    return prochaineMesureDuModule;
+  const moduleEnCours = modules.find((m) => m.mesures.some((mesure) => mesure.id === idDerniereMesurePriseEnCompte));
+  if (!moduleEnCours) {
+    return toutesLesMesures.find(mesureÀPrendreEnCompte);
   }
-  return modules.flatMap((m) => m.mesures).find(mesureÀPrendreEnCompte);
+
+  const position = moduleEnCours.mesures.findIndex((m) => m.id === idDerniereMesurePriseEnCompte);
+  const mesuresDuModuleRéordonnées = [
+    ...moduleEnCours.mesures.slice(position),
+    ...moduleEnCours.mesures.slice(0, position),
+  ];
+
+  return mesuresDuModuleRéordonnées.find(mesureÀPrendreEnCompte) ?? toutesLesMesures.find(mesureÀPrendreEnCompte);
 };
