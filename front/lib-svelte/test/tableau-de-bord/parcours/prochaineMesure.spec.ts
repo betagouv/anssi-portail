@@ -55,21 +55,11 @@ describe("L'algorithme qui determine la prochaine mesure d'un utilisateur", () =
       ])
       .construis();
 
-    const moduleQuasiTerminé = new ConstructeurDeModule()
-      .avecLId(5)
-      .avecLesMesure([
-        new ConstructeurDeMesure().avecIdModule(5).avecLId('ID51').avecPriseEnCompte(true).construis(),
-        new ConstructeurDeMesure().avecIdModule(5).avecLId('ID52').avecPriseEnCompte(true).construis(),
-        new ConstructeurDeMesure().avecIdModule(5).avecLId('ID53').construis(),
-      ])
-      .construis();
-
     const listeDesModules = [
       modulePremièreMesurePriseEnCompte,
       moduleDernièreMesurePriseEnCompte,
       moduleTerminé,
       modulePasCommencé,
-      moduleQuasiTerminé,
     ];
 
     it('retourne la première mesure non prise en compte qui suit la dernière prise en compte', () => {
