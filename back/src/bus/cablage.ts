@@ -10,6 +10,7 @@ import { consigneRetourAvisMesureDonneDansJournal } from './consigneAvisMesureDo
 import { consigneAvisParcoursDonnéDansJournal } from './consigneAvisParcoursDonneDansJournal.js';
 import { consigneAvisUtilisateurDonneDansJournal } from './consigneAvisUtilisateurDonneDansJournal.js';
 import { consigneBadgeCyberdépartDébloquéDansJournal } from './consigneBadgeCyberdepartDebloqueDansJournal.js';
+import { consigneCampagneDeSensibilisationTéléchargéeDansJournal } from './consigneCampagneDeSensibilisationTelechargeeDansJournal.js';
 import { consigneCompteCreeDansJournal } from './consigneCompteCreeDansJournal.js';
 import { consigneMAJFavorisUtilisateurDansJournal } from './consigneMAJFavorisUtilisateurDansJournal.js';
 import { consigneMesureConsulteeDansJournal } from './consigneMesureConsulteeDansJournal.js';
@@ -41,6 +42,7 @@ import { AvisMesureDonne } from './evenements/avisMesureDonne.js';
 import { AvisParcoursDonné } from './evenements/avisParcoursDonne.js';
 import { AvisUtilisateurDonne } from './evenements/avisUtilisateurDonne.js';
 import { BadgeCyberdépartDébloqué } from './evenements/badgeCyberdepartDebloque.js';
+import { CampagneDeSensibilisationTéléchargée } from './evenements/campagneDeSensibilisationTelechargee.js';
 import { CompteCree } from './evenements/compteCree.js';
 import { MesureConsultee } from './evenements/mesureConsultee.js';
 import { MesurePriseEnCompte } from './evenements/mesurePriseEnCompte.js';
@@ -292,5 +294,10 @@ export const cableTousLesAbonnes = ({
   busEvenements.abonne(
     AvisParcoursDonné,
     consigneAvisParcoursDonnéDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage })
+  );
+
+  busEvenements.abonne(
+    CampagneDeSensibilisationTéléchargée,
+    consigneCampagneDeSensibilisationTéléchargéeDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage })
   );
 };

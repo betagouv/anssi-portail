@@ -53,7 +53,8 @@ export type DonneesEvenement =
   | DonnéesRetourTestHameconnage
   | DonnéesRetourArticle
   | DonneesOutilTéléchargé
-  | DonnéesRetourOutil;
+  | DonnéesRetourOutil
+  | DonnéesCampagneDeSensibilisationTéléchargée;
 
 type Evenement<Type extends string, Donnees extends object> = {
   donnees: Donnees;
@@ -231,4 +232,9 @@ type DonneesTestHameçonnageRéponseSoumise = Evenement<
 type DonneesTestHameçonnageTerminé = Evenement<
   'TEST_HAMECONNAGE_TERMINE',
   Omit<TestHameçonnageTerminé, 'email'> & { idUtilisateur?: string }
+>;
+
+type DonnéesCampagneDeSensibilisationTéléchargée = Evenement<
+  'CAMPAGNE_DE_SENSIBILISATION_TÉLÉCHARGÉE',
+  { avecLogo: boolean; idUtilisateur: string; parcours?: Parcours }
 >;
