@@ -109,13 +109,15 @@ export class EntrepotUtilisateurMPAPostgres implements EntrepotUtilisateur {
       id_mesure: string;
     }>('prises_en_compte')
       .where('email_utilisateur_hache', utilisateurBDD.email_hache)
-      .select(['id_mesure']);
+      .select('id_mesure');
 
     const toutesLesMesures = await this.entrepotMesure.tous();
+    const mesuresParId = new Map(toutesLesMesures.map((m) => [m.id, m]));
 
-    const mesuresPrisesEnCompte = toutesLesMesures.filter((mesure) =>
-      priseEnComptePersistees.some((pec) => pec.id_mesure === mesure.id)
-    );
+    const mesuresPrisesEnCompte = priseEnComptePersistees
+      .map(({ id_mesure }) => mesuresParId.get(id_mesure))
+      .filter((m) => !!m);
+
     return mesuresPrisesEnCompte;
   }
 
