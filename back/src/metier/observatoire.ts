@@ -11,9 +11,7 @@ const TAILLES_ORGANISATION = ['TPE', 'PME', 'ETI', 'GE'] as const;
 
 type TailleOrganisation = (typeof TAILLES_ORGANISATION)[number];
 
-const TYPES_ORGANISATION = [...TAILLES_ORGANISATION, 'collectivite', 'etat', 'association'] as const;
-
-export type TypeOrganisation = (typeof TYPES_ORGANISATION)[number];
+export type TypeOrganisation = TailleOrganisation | 'collectivite' | 'etat' | 'association';
 
 export const estTailleOrganisation = (type: TypeOrganisation): type is TailleOrganisation =>
   (TAILLES_ORGANISATION as readonly string[]).includes(type);
@@ -24,6 +22,13 @@ export type FiltresObservatoire = {
   secteurActivite?: CodeSecteur;
   typesOrganisation?: TypeOrganisation[];
 };
+
+export const estFiltre = ({ region, departement, secteurActivite, typesOrganisation = [] }: FiltresObservatoire) =>
+  !!region || !!departement || !!secteurActivite || typesOrganisation.length > 0;
+
+type SecretStatistique = { secretStatistique: true };
+
+export type Comptage = { total: number; organisations: number };
 
 export type CumulMensuel = { mois: string; cumul: number };
 
@@ -43,33 +48,41 @@ export type DonneesObservatoireProjets = {
 
 export type TotalParNiveauMaturite = { niveau: string; total: number };
 
-export type TotalParDepartement = { departement: string; total: number };
+export type TotalParDepartement = Comptage & { departement: string };
 
-export type RepartitionParDepartement = { code: string; nom: string; total: number }[];
+export type RepartitionParDepartement = ({ code: string; nom: string } & ({ total: number } | SecretStatistique))[];
 
 export const SEUILS_COMPLETION = [50, 80, 100] as const;
 
 export type SeuilCompletion = (typeof SEUILS_COMPLETION)[number];
 
 export type DonneesObservatoireOrganisations = {
-  testsMaturite: DonneeObservatoire<{
-    total: number;
-    parNiveau: TotalParNiveauMaturite[];
-  }>;
-  testsSensibilisation: DonneeObservatoire<{ total: number; cumulMensuel: CumulMensuel[] }>;
+  testsMaturite: DonneeObservatoire<
+    | {
+        total: number;
+        parNiveau: TotalParNiveauMaturite[];
+      }
+    | SecretStatistique
+  >;
+  testsSensibilisation: DonneeObservatoire<{ total: number; cumulMensuel: CumulMensuel[] } | SecretStatistique>;
   demarchesInitiees: DonneeObservatoire<{ total: number }>;
   diagnosticsCyberdepart: DonneeObservatoire<{ total: number }>;
-  cyberdepartsValides: DonneeObservatoire<{
-    total: number;
-    cumulMensuel: CumulMensuel[];
-    parDepartement: RepartitionParDepartement;
-  }>;
+  cyberdepartsValides: DonneeObservatoire<
+    | {
+        total: number;
+        cumulMensuel: CumulMensuel[];
+        parDepartement: RepartitionParDepartement;
+      }
+    | SecretStatistique
+  >;
   completions: DonneeObservatoire<{
-    parSeuil: {
-      seuil: SeuilCompletion;
-      total: number;
-      cumulMensuel: CumulMensuel[];
-      parDepartement: RepartitionParDepartement;
-    }[];
+    parSeuil: ({ seuil: SeuilCompletion } & (
+      | {
+          total: number;
+          cumulMensuel: CumulMensuel[];
+          parDepartement: RepartitionParDepartement;
+        }
+      | SecretStatistique
+    ))[];
   }>;
 };

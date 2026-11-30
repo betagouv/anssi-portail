@@ -3,8 +3,10 @@ import { AdaptateurObservatoireMSC } from '@infra/observatoireDesDonnees/adaptat
 import { AdaptateurObservatoireMSS } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSS.js';
 
 import {
+  Comptage,
   DonneesObservatoireOrganisations,
   DonneesObservatoireProjets,
+  estFiltre,
   FiltresObservatoire,
   RepartitionParDepartement,
   SEUILS_COMPLETION,
@@ -16,9 +18,21 @@ import { DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER, NOMBRES_DE_DIAGNOSTIC_CYBER } fro
 const source = 'MonServiceSécurisé';
 const sourceMSC = 'MesServicesCyber';
 
-const surTousLesDepartements = (totaux: TotalParDepartement[]): RepartitionParDepartement => {
-  const totalParCode = new Map(totaux.map(({ departement, total }) => [departement, total]));
-  return departements.map(({ code, nom }) => ({ code, nom, total: totalParCode.get(code) ?? 0 }));
+const SEUIL_SECRET_STATISTIQUE = 10;
+
+const secretStatistique = { secretStatistique: true } as const;
+
+const AUCUNE_ORGANISATION: Comptage = { total: 0, organisations: 0 };
+
+const surTousLesDepartements = (
+  totaux: TotalParDepartement[],
+  estSecret: (comptage: Comptage) => boolean
+): RepartitionParDepartement => {
+  const comptageParCode = new Map(totaux.map((comptage) => [comptage.departement, comptage]));
+  return departements.map(({ code, nom }) => {
+    const comptage = comptageParCode.get(code) ?? AUCUNE_ORGANISATION;
+    return estSecret(comptage) ? { code, nom, ...secretStatistique } : { code, nom, total: comptage.total };
+  });
 };
 
 const dateLaPlusAncienne = (a: Date, b: Date) => (a < b ? a : b);
@@ -61,13 +75,14 @@ export class ServiceObservatoire {
   }
 
   async donneesOrganisations(filtres: FiltresObservatoire): Promise<DonneesObservatoireOrganisations> {
+    const estSecret = this.estSecret(filtres);
     const [
-      total,
+      testsMaturite,
       parNiveau,
-      totalTestsSensibilisation,
+      testsSensibilisation,
       cumulMensuelTestsSensibilisation,
       totalParcoursRejoints,
-      totalCyberdepartsValides,
+      cyberdepartsValides,
       cumulMensuelCyberdepartsValides,
       cyberdepartsValidesParDepartement,
       completionsParSeuil,
@@ -86,12 +101,17 @@ export class ServiceObservatoire {
     ]);
 
     return {
-      testsMaturite: { date, source: sourceMSC, total, parNiveau },
+      testsMaturite: {
+        date,
+        source: sourceMSC,
+        ...(estSecret(testsMaturite) ? secretStatistique : { total: testsMaturite.total, parNiveau }),
+      },
       testsSensibilisation: {
         date,
         source: sourceMSC,
-        total: totalTestsSensibilisation,
-        cumulMensuel: cumulMensuelTestsSensibilisation,
+        ...(estSecret(testsSensibilisation)
+          ? secretStatistique
+          : { total: testsSensibilisation.total, cumulMensuel: cumulMensuelTestsSensibilisation }),
       },
       demarchesInitiees: {
         date: date && dateLaPlusAncienne(date, DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER),
@@ -106,9 +126,13 @@ export class ServiceObservatoire {
       cyberdepartsValides: {
         date,
         source: sourceMSC,
-        total: totalCyberdepartsValides,
-        cumulMensuel: cumulMensuelCyberdepartsValides,
-        parDepartement: surTousLesDepartements(cyberdepartsValidesParDepartement),
+        ...(estSecret(cyberdepartsValides)
+          ? secretStatistique
+          : {
+              total: cyberdepartsValides.total,
+              cumulMensuel: cumulMensuelCyberdepartsValides,
+              parDepartement: surTousLesDepartements(cyberdepartsValidesParDepartement, estSecret),
+            }),
       },
       completions: { date, source: sourceMSC, parSeuil: completionsParSeuil },
     };
@@ -117,14 +141,25 @@ export class ServiceObservatoire {
   private completionsParSeuil(filtres: FiltresObservatoire) {
     return Promise.all(
       SEUILS_COMPLETION.map(async (seuil) => {
-        const [total, cumulMensuel, parDepartement] = await Promise.all([
+        const [comptage, cumulMensuel, parDepartement] = await Promise.all([
           this.adaptateurObservatoireMSC.totalCompletions(seuil, filtres),
           this.adaptateurObservatoireMSC.cumulMensuelCompletions(seuil, filtres),
           this.adaptateurObservatoireMSC.completionsParDepartement(seuil, filtres),
         ]);
-        return { seuil, total, cumulMensuel, parDepartement: surTousLesDepartements(parDepartement) };
+        const estSecret = this.estSecret(filtres);
+        if (estSecret(comptage)) return { seuil, ...secretStatistique };
+        return {
+          seuil,
+          total: comptage.total,
+          cumulMensuel,
+          parDepartement: surTousLesDepartements(parDepartement, estSecret),
+        };
       })
     );
+  }
+
+  private estSecret(filtres: FiltresObservatoire) {
+    return ({ organisations }: Comptage) => estFiltre(filtres) && organisations < SEUIL_SECRET_STATISTIQUE;
   }
 
   donneesMenaceCyber() {
