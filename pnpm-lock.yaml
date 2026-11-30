@@ -297,8 +297,8 @@ importers:
         specifier: ^1.0.5
         version: 1.2.0
       '@office-kit/xlsx':
-        specifier: ^0.27.0
-        version: 0.27.0
+        specifier: ^0.28.0
+        version: 0.28.0
       '@sentry/node':
         specifier: ^10.0.0
         version: 10.78.0(@opentelemetry/core@2.12.1(@opentelemetry/api@1.9.1))(supports-color@10.2.2)
@@ -1772,8 +1772,8 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@office-kit/xlsx@0.27.0':
-    resolution: {integrity: sha512-WdLi8BzWe3Z4SypAT7l7kOnNWJtDS+krB1W395XpMew/VRErcE5ltxEhSqESps7Aycyg7tjlexTWy7fK53n5VA==}
+  '@office-kit/xlsx@0.28.0':
+    resolution: {integrity: sha512-ST8I74ImTIrVGBMqG884K23myjMYDXeDEXsE3GyRGz5t7JJpeoGU87AYMVBH2ZHQSLY/kD1VMuLSME2xKhVZ+g==}
     engines: {node: '>=22.0.0'}
 
   '@opentelemetry/api-logs@0.220.0':
@@ -6341,7 +6341,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@office-kit/xlsx@0.27.0':
+  '@office-kit/xlsx@0.28.0':
     dependencies:
       fflate: 0.8.3
       saxes: 6.0.0
