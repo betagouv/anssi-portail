@@ -27,10 +27,12 @@ export const ressourceParcoursComplet = ({
           nombreMesuresTotal: module.nombreDeMesures(),
           cibleBadge: module.cibleDéblocageBadgeCyberdépart(),
           nombreMesuresPrisesEnCompte: utilisateur.nombreDeMesuresPrisesEnCompte(module),
-          mesures: module.mesures.map((mesure) => ({
-            ...mesure,
-            estPriseEnCompte: utilisateur.estPriseEnCompte(mesure),
-          })),
+          mesures: module.mesures
+            .map((mesure) => ({
+              ...mesure,
+              estPriseEnCompte: utilisateur.estPriseEnCompte(mesure),
+            }))
+            .toSorted((m1, m2) => m1.ordre - m2.ordre),
         }));
       reponse.send({
         modules: modulesParcoursComplet,
