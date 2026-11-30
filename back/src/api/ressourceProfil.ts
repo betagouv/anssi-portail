@@ -44,6 +44,7 @@ const ressourceProfil = ({ entrepotUtilisateur, middleware, adaptateurHachage }:
           : undefined,
         peutGererLesGuides:
           (requete.session?.connexionAvecMFA && utilisateurConnecte?.peutManipulerLesDocumentsDUnGuide()) ?? false,
+        idDernièreMesurePriseEnCompte: utilisateurConnecte?.mesuresPrisesEnCompte.at(-1)?.id,
       });
     })
   );
