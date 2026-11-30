@@ -5,6 +5,7 @@ import z from 'zod';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
+import { UtilisateurDéjàExistant } from '@metier/entrepotUtilisateur.js';
 import { ErreurChargementOrganisation, Utilisateur } from '@metier/utilisateur.js';
 import { CompteCree, payloadDeCréationDeCompte } from '@bus/evenements/compteCree.js';
 
@@ -103,6 +104,10 @@ const ressourceUtilisateurs = ({
 
           reponse.sendStatus(HttpStatusCode.Created);
         } catch (error) {
+          if (error instanceof UtilisateurDéjàExistant) {
+            reponse.sendStatus(HttpStatusCode.NoContent);
+            return;
+          }
           if (error instanceof JsonWebTokenError) {
             reponse.status(HttpStatusCode.BadRequest).send({ erreur: 'Le token est invalide' });
             return;
