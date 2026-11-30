@@ -1,6 +1,6 @@
 import { Express } from 'express';
 import request from 'supertest';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
@@ -66,6 +66,49 @@ describe('La ressource Observatoire', () => {
         'cyberharcèlements',
         'volsDonnées',
       ]);
+    });
+
+    describe('concernant les filtres des données des organisations', () => {
+      const donneesOrganisationsAvec = async (query: string) => {
+        const donneesOrganisations = vi.spyOn(serviceObservatoire, 'donneesOrganisations');
+        const reponse = await request(serveur).get(`/api/observatoire${query}`);
+        return { reponse, donneesOrganisations };
+      };
+
+      it("n'applique aucun filtre en l'absence de query string", async () => {
+        const { reponse, donneesOrganisations } = await donneesOrganisationsAvec('');
+
+        expect(reponse.status).toBe(HttpStatusCode.Ok);
+        expect(donneesOrganisations).toHaveBeenCalledWith({});
+      });
+
+      it('transmet les filtres de la query string au service', async () => {
+        const { reponse, donneesOrganisations } = await donneesOrganisationsAvec(
+          '?region=FR-IDF&departement=75&secteurActivite=C&typesOrganisation=TPE,collectivite'
+        );
+
+        expect(reponse.status).toBe(HttpStatusCode.Ok);
+        expect(donneesOrganisations).toHaveBeenCalledWith({
+          region: 'FR-IDF',
+          departement: '75',
+          secteurActivite: 'C',
+          typesOrganisation: ['TPE', 'collectivite'],
+        });
+      });
+
+      it.each([
+        ['une région inconnue', '?region=FR-XXX'],
+        ['un département inconnu', '?departement=999'],
+        ["un secteur d'activité inconnu", '?secteurActivite=ZZ'],
+        ["un type d'organisation inconnu", '?typesOrganisation=TPE,multinationale'],
+        ['un filtre inconnu', '?ville=Paris'],
+        ['un filtre répété', '?region=FR-IDF&region=FR-BRE'],
+      ])('répond 400 pour %s', async (_, query) => {
+        const { reponse, donneesOrganisations } = await donneesOrganisationsAvec(query);
+
+        expect(reponse.status).toBe(HttpStatusCode.BadRequest);
+        expect(donneesOrganisations).not.toHaveBeenCalled();
+      });
     });
 
     it('répond 404 lorsque la fonctionnalité est désactivée', async () => {
