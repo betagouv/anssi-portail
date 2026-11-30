@@ -9,6 +9,7 @@ import { ParcoursRejoint } from '@bus/evenements/parcoursRejoint.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
+import { Erreur } from '../erreur.js';
 import { EntrepotMesure } from './entrepotMesure.js';
 import { EntrepotPriseEnCompte } from './entrepotPriseEnCompte.js';
 import { Mesure } from './mesure.js';
@@ -23,7 +24,11 @@ import { Suivi } from './suivi.js';
 
 export type Role = 'GESTION_GUIDES';
 
-export class ErreurChargementOrganisation extends Error {}
+export class ErreurChargementOrganisation extends Erreur {
+  constructor(message?: string) {
+    super(message);
+  }
+}
 
 export class Organisation {
   nom: string;
@@ -142,7 +147,7 @@ export class Utilisateur {
     if (!this._organisation) {
       const organisation = await this.adaptateurRechercheEntreprise.rechercheOrganisation(this.siretEntite, null);
       if (!organisation) {
-        throw new ErreurChargementOrganisation();
+        throw new ErreurChargementOrganisation("Impossible de récupérer via l'API RechercheEntreprise");
       }
       this._organisation = new Organisation(organisation);
     }
