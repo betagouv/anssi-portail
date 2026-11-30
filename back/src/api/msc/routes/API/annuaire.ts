@@ -1,11 +1,11 @@
 import { Express, RequestHandler } from 'express';
 
+import { ressourceAnnuaireDepartements } from '../../../annuaire/ressourceAnnuaireDepartements.js';
+import { ressourceAnnuaireOrganisations } from '../../../annuaire/ressourceAnnuaireOrganisations.js';
+import { ressourceAnnuaireRegions } from '../../../annuaire/ressourceAnnuaireRegions.js';
+import { ressourceAnnuaireSecteursActivite } from '../../../annuaire/ressourceAnnuaireSecteursActivite.js';
+import { ressourceAnnuaireTranchesEffectif } from '../../../annuaire/ressourceAnnuaireTranchesEffectif.js';
 import { ConfigurationServeur } from '../../../configurationServeur.js';
-import { ressourceAnnuaireDepartements } from '../../../ressourceAnnuaireDepartements.js';
-import { ressourceAnnuaireOrganisations } from '../../../ressourceAnnuaireOrganisations.js';
-import { ressourceAnnuaireRegions } from '../../../ressourceAnnuaireRegions.js';
-import { ressourceAnnuaireSecteursActivite } from '../../../ressourceAnnuaireSecteursActivite.js';
-import { ressourceAnnuaireTranchesEffectif } from '../../../ressourceAnnuaireTranchesEffectif.js';
 import { enregistreRouteDansExpress } from '../../enregistreRoutes.js';
 
 export const enregistreLesAnnuaires = (app: Express, configurationServeur: ConfigurationServeur) => {
