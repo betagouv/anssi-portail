@@ -77,5 +77,23 @@ describe("L'algorithme qui determine la prochaine mesure d'un utilisateur", () =
 
       expect(mesure?.id).toBe('ID12');
     });
+
+    it('retourne la première mesure non prise en compte au sein du même module', () => {
+      const mesure = obtientLaProchaineMesure(listeDesModules, 'ID22');
+
+      expect(mesure?.id).toBe('ID21');
+    });
+
+    it('retourne la première mesure non prise en compte au sein du même module', () => {
+      const mesure = obtientLaProchaineMesure(listeDesModules, 'ID22');
+
+      expect(mesure?.id).toBe('ID21');
+    });
+
+    it('retourne la première mesure non prise en compte si toutes les mesures du module courant sont prises en compte', () => {
+      const mesure = obtientLaProchaineMesure(listeDesModules, 'ID31');
+
+      expect(mesure?.id).toBe('ID12');
+    });
   });
 });
