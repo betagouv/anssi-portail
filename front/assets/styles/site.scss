@@ -326,6 +326,12 @@ dsfr-header {
     margin-left: -1rem;
   }
 
+  .acces-rapides {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   &.sans-navigation {
     min-height: 116.5px;
   }
