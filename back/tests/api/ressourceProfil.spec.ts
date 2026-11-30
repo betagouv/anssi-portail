@@ -16,6 +16,7 @@ import {
   fauxAdaptateurHachage,
   fauxAdaptateurRechercheEntreprise,
 } from './fauxObjets.js';
+import { mesureDeTest } from './mesures/constructeurDeMesure.js';
 import { ConstructeurDUtilisateur } from './mesures/constructeurDUtilisateur.js';
 import { hectorDurant, jeanneDupont } from './objetsPretsALEmploi.js';
 
@@ -189,6 +190,24 @@ describe('La ressource Profil', () => {
         const reponse = await request(serveur).get('/api/profil').set('Cookie', [cookie]);
 
         expect(reponse.body.parcoursSecurisation).toEqual({ parcoursActuel: 'complet' });
+      });
+
+      it("renvoie l'identifiant de la dernière mesure prise en compte", async () => {
+        const utilisateur = new ConstructeurDUtilisateur()
+          .avecLEmail('chuck@user.com')
+          .avecLeParcours('complet')
+          .avecUneMesurePriseEnCompte(mesureDeTest().avecLId('MESURE1').construis())
+          .avecUneMesurePriseEnCompte(mesureDeTest().avecLId('MESURE2').construis())
+          .construis();
+        await entrepotUtilisateur.ajoute(utilisateur);
+        const cookie = encodeSession({
+          email: 'chuck@user.com',
+          token: 'valide',
+        });
+
+        const reponse = await request(serveur).get('/api/profil').set('Cookie', cookie);
+
+        expect(reponse.body.idDernièreMesurePriseEnCompte).toBe('MESURE2');
       });
     });
   });
