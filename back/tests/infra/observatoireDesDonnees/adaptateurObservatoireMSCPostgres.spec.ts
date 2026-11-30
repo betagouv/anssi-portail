@@ -1,9 +1,12 @@
 import { Knex } from 'knex';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
+import { FiltresObservatoire } from '@metier/observatoire.js';
 import { AdaptateurObservatoireMSCPostgres } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSCPostgres.js';
 
 import { creeBddObservatoirePourLesTests } from './bddObservatoirePourLesTests.js';
+
+const SANS_FILTRE = {};
 
 describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => {
   let knex: Knex;
@@ -41,7 +44,7 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
       { type_test: 'hameçonnage', niveau: null },
     ]);
 
-    const total = await new AdaptateurObservatoireMSCPostgres(trx).totalTestsMaturite();
+    const total = await new AdaptateurObservatoireMSCPostgres(trx).totalTestsMaturite(SANS_FILTRE);
 
     expect(total).toBe(2);
   });
@@ -56,7 +59,7 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
       { type_test: 'vrai-faux', niveau: 'Optimal' },
     ]);
 
-    const parNiveau = await new AdaptateurObservatoireMSCPostgres(trx).testsMaturiteParNiveau();
+    const parNiveau = await new AdaptateurObservatoireMSCPostgres(trx).testsMaturiteParNiveau(SANS_FILTRE);
 
     expect(parNiveau).toStrictEqual([
       { niveau: 'Insuffisant', total: 1 },
@@ -73,7 +76,7 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
         { id_hash: 'test-2', type_test: 'hameçonnage' },
       ]);
 
-      const total = await new AdaptateurObservatoireMSCPostgres(trx).totalTestsSensibilisation();
+      const total = await new AdaptateurObservatoireMSCPostgres(trx).totalTestsSensibilisation(SANS_FILTRE);
 
       expect(total).toBe(2);
     });
@@ -85,7 +88,7 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
         { id_hash: 'test-3', type_test: 'exposition', date_realisation: '2026-03-01' },
       ]);
 
-      const cumul = await new AdaptateurObservatoireMSCPostgres(trx).cumulMensuelTestsSensibilisation();
+      const cumul = await new AdaptateurObservatoireMSCPostgres(trx).cumulMensuelTestsSensibilisation(SANS_FILTRE);
 
       expect(cumul).toStrictEqual([
         { mois: '2026-01', cumul: 2 },
@@ -95,7 +98,7 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
     });
 
     it("renvoie un cumul vide en l'absence de test", async () => {
-      const cumul = await new AdaptateurObservatoireMSCPostgres(trx).cumulMensuelTestsSensibilisation();
+      const cumul = await new AdaptateurObservatoireMSCPostgres(trx).cumulMensuelTestsSensibilisation(SANS_FILTRE);
 
       expect(cumul).toStrictEqual([]);
     });
@@ -117,13 +120,13 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
     });
 
     it('les compte', async () => {
-      const total = await new AdaptateurObservatoireMSCPostgres(trx).totalCyberdepartsValides();
+      const total = await new AdaptateurObservatoireMSCPostgres(trx).totalCyberdepartsValides(SANS_FILTRE);
 
       expect(total).toBe(3);
     });
 
     it('les cumule mois par mois', async () => {
-      const cumul = await new AdaptateurObservatoireMSCPostgres(trx).cumulMensuelCyberdepartsValides();
+      const cumul = await new AdaptateurObservatoireMSCPostgres(trx).cumulMensuelCyberdepartsValides(SANS_FILTRE);
 
       expect(cumul).toStrictEqual([
         { mois: '2026-01', cumul: 2 },
@@ -145,7 +148,9 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
     it('compte les niveaux Cyberdépart validés de chaque département, sans les utilisateurs sans département', async () => {
       await desDates('msc.badges_cyberdepart', ['2026-01-01', '2026-01-01', '2026-01-01', '2026-01-01']);
 
-      const parDepartement = await new AdaptateurObservatoireMSCPostgres(trx).cyberdepartsValidesParDepartement();
+      const parDepartement = await new AdaptateurObservatoireMSCPostgres(trx).cyberdepartsValidesParDepartement(
+        SANS_FILTRE
+      );
 
       expect(parDepartement).toStrictEqual([
         { departement: '2A', total: 1 },
@@ -157,7 +162,10 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
       await desDates('msc.completions_parcours', ['2026-01-01', '2026-01-01', '2026-01-01'], { seuil: 50 });
       await desDates('msc.completions_parcours', ['2026-02-01'], { seuil: 80 });
 
-      const parDepartement = await new AdaptateurObservatoireMSCPostgres(trx).completionsParDepartement(80);
+      const parDepartement = await new AdaptateurObservatoireMSCPostgres(trx).completionsParDepartement(
+        80,
+        SANS_FILTRE
+      );
 
       expect(parDepartement).toStrictEqual([{ departement: '35', total: 1 }]);
     });
@@ -173,18 +181,118 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
     it('ne compte que celles du seuil demandé', async () => {
       const adaptateur = new AdaptateurObservatoireMSCPostgres(trx);
 
-      expect(await adaptateur.totalCompletions(50)).toBe(2);
-      expect(await adaptateur.totalCompletions(80)).toBe(1);
-      expect(await adaptateur.totalCompletions(100)).toBe(0);
+      expect(await adaptateur.totalCompletions(50, SANS_FILTRE)).toBe(2);
+      expect(await adaptateur.totalCompletions(80, SANS_FILTRE)).toBe(1);
+      expect(await adaptateur.totalCompletions(100, SANS_FILTRE)).toBe(0);
     });
 
     it('ne cumule mois par mois que celles du seuil demandé', async () => {
-      const cumul = await new AdaptateurObservatoireMSCPostgres(trx).cumulMensuelCompletions(50);
+      const cumul = await new AdaptateurObservatoireMSCPostgres(trx).cumulMensuelCompletions(50, SANS_FILTRE);
 
       expect(cumul).toStrictEqual([
         { mois: '2026-01', cumul: 1 },
         { mois: '2026-02', cumul: 2 },
       ]);
+    });
+  });
+
+  describe('concernant les filtres', () => {
+    beforeEach(async () => {
+      await trx('msc.utilisateurs').insert([
+        { id_hash: 'parisien', region: '11', departement: '75', secteur_activite: 'C', taille_organisation: 'TPE' },
+        {
+          id_hash: 'altoséquanais',
+          region: '11',
+          departement: '92',
+          secteur_activite: 'L',
+          taille_organisation: 'PME',
+        },
+        {
+          id_hash: 'breton',
+          region: '53',
+          departement: '35',
+          secteur_activite: 'C',
+          type_organisation: 'collectivite',
+        },
+        { id_hash: 'corse', region: '94', departement: '2A', secteur_activite: 'O', type_organisation: 'association' },
+      ]);
+      await trx('msc.badges_cyberdepart').insert(
+        ['parisien', 'altoséquanais', 'breton', 'corse'].map((id_hash_utilisateur) => ({
+          id_hash_utilisateur,
+          date: '2026-01-01',
+        }))
+      );
+    });
+
+    const cyberdepartsValidesAvec = (filtres: FiltresObservatoire) =>
+      new AdaptateurObservatoireMSCPostgres(trx).totalCyberdepartsValides(filtres);
+
+    it('filtrent par région', async () => {
+      expect(await cyberdepartsValidesAvec({ region: 'FR-IDF' })).toBe(2);
+    });
+
+    it('filtrent par département', async () => {
+      expect(await cyberdepartsValidesAvec({ departement: '92' })).toBe(1);
+    });
+
+    it("filtrent par secteur d'activité", async () => {
+      expect(await cyberdepartsValidesAvec({ secteurActivite: 'C' })).toBe(2);
+    });
+
+    it("filtrent par taille d'organisation", async () => {
+      expect(await cyberdepartsValidesAvec({ typesOrganisation: ['TPE'] })).toBe(1);
+    });
+
+    it("filtrent par catégorie d'organisation", async () => {
+      expect(await cyberdepartsValidesAvec({ typesOrganisation: ['association'] })).toBe(1);
+    });
+
+    it("cumulent les types d'organisation sélectionnés", async () => {
+      expect(await cyberdepartsValidesAvec({ typesOrganisation: ['TPE', 'PME', 'collectivite'] })).toBe(3);
+    });
+
+    it('se combinent entre eux', async () => {
+      expect(await cyberdepartsValidesAvec({ secteurActivite: 'C', typesOrganisation: ['PME', 'collectivite'] })).toBe(
+        1
+      );
+    });
+
+    it('excluent les tests anonymes', async () => {
+      await trx('msc.tests_realises').insert([
+        { id_hash: 'test-parisien', type_test: 'maturité cyber', niveau: 'Optimal', id_hash_utilisateur: 'parisien' },
+        { id_hash: 'test-anonyme', type_test: 'maturité cyber', niveau: 'Optimal' },
+      ]);
+      const adaptateur = new AdaptateurObservatoireMSCPostgres(trx);
+
+      expect(await adaptateur.totalTestsSensibilisation({ region: 'FR-IDF' })).toBe(1);
+      expect(await adaptateur.totalTestsMaturite({ region: 'FR-IDF' })).toBe(1);
+      expect(await adaptateur.testsMaturiteParNiveau({ region: 'FR-IDF' })).toStrictEqual([
+        { niveau: 'Optimal', total: 1 },
+      ]);
+    });
+
+    it("s'appliquent aux complétions du parcours", async () => {
+      await trx('msc.completions_parcours').insert([
+        { id_hash_utilisateur: 'parisien', seuil: 50, date: '2026-01-01' },
+        { id_hash_utilisateur: 'breton', seuil: 50, date: '2026-02-01' },
+      ]);
+      const adaptateur = new AdaptateurObservatoireMSCPostgres(trx);
+
+      expect(await adaptateur.totalCompletions(50, { region: 'FR-BRE' })).toBe(1);
+      expect(await adaptateur.cumulMensuelCompletions(50, { region: 'FR-BRE' })).toStrictEqual([
+        { mois: '2026-02', cumul: 1 },
+      ]);
+      expect(await adaptateur.completionsParDepartement(50, { region: 'FR-BRE' })).toStrictEqual([
+        { departement: '35', total: 1 },
+      ]);
+    });
+
+    it("s'appliquent à la répartition par département des niveaux Cyberdépart validés", async () => {
+      const parDepartement = await new AdaptateurObservatoireMSCPostgres(trx).cyberdepartsValidesParDepartement({
+        typesOrganisation: ['association'],
+      });
+
+      expect(parDepartement).toStrictEqual([{ departement: '2A', total: 1 }]);
     });
   });
 

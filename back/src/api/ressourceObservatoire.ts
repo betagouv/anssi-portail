@@ -12,7 +12,7 @@ export const ressourceObservatoire = ({ serviceObservatoire }: ConfigurationServ
     filetRouteAsynchrone(async (_requete: Request, reponse: Response) => {
       const [projets, organisations] = await Promise.all([
         serviceObservatoire.donneesProjets(),
-        serviceObservatoire.donneesOrganisations(),
+        serviceObservatoire.donneesOrganisations({}),
       ]);
       const menaceCyber = serviceObservatoire.donneesMenaceCyber();
 

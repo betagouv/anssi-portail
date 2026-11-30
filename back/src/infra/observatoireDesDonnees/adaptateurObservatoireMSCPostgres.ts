@@ -4,7 +4,15 @@ import {
   libellésNiveauMaturité,
   tousLesIdNiveauMaturite,
 } from '@metier/mini-tests/maturite-cyber/resultatTestMaturite.js';
-import { CumulMensuel, SeuilCompletion, TotalParDepartement, TotalParNiveauMaturite } from '@metier/observatoire.js';
+import {
+  CumulMensuel,
+  estTailleOrganisation,
+  FiltresObservatoire,
+  SeuilCompletion,
+  TotalParDepartement,
+  TotalParNiveauMaturite,
+} from '@metier/observatoire.js';
+import { regionParCode } from '@metier/referentielRegions.js';
 
 import { AdaptateurObservatoireMSC } from './adaptateurObservatoireMSC.js';
 import { cumulMensuel, total } from './requetesObservatoire.js';
@@ -12,12 +20,12 @@ import { cumulMensuel, total } from './requetesObservatoire.js';
 export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoireMSC {
   constructor(private readonly knex: Knex) {}
 
-  async totalTestsMaturite(): Promise<number> {
-    return total(this.testsMaturite());
+  async totalTestsMaturite(filtres: FiltresObservatoire): Promise<number> {
+    return total(this.testsMaturite(filtres));
   }
 
-  async testsMaturiteParNiveau(): Promise<TotalParNiveauMaturite[]> {
-    const lignes = await this.testsMaturite()
+  async testsMaturiteParNiveau(filtres: FiltresObservatoire): Promise<TotalParNiveauMaturite[]> {
+    const lignes = await this.testsMaturite(filtres)
       .select('niveau')
       .count<{ niveau: string; total: string }[]>('* as total')
       .whereNotNull('niveau')
@@ -28,40 +36,43 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
     return lignes.map(({ niveau, total }) => ({ niveau, total: Number(total) }));
   }
 
-  async totalTestsSensibilisation(): Promise<number> {
-    return total(this.knex('msc.tests_realises'));
+  async totalTestsSensibilisation(filtres: FiltresObservatoire): Promise<number> {
+    return total(this.filtre(this.knex('msc.tests_realises'), filtres));
   }
 
-  async cumulMensuelTestsSensibilisation(): Promise<CumulMensuel[]> {
-    return cumulMensuel(this.knex, this.knex('msc.tests_realises'), 'date_realisation');
+  async cumulMensuelTestsSensibilisation(filtres: FiltresObservatoire): Promise<CumulMensuel[]> {
+    return cumulMensuel(this.knex, this.filtre(this.knex('msc.tests_realises'), filtres), 'date_realisation');
   }
 
   async totalParcoursRejoints(): Promise<number> {
     return total(this.knex('msc.parcours_rejoints'));
   }
 
-  async totalCyberdepartsValides(): Promise<number> {
-    return total(this.knex('msc.badges_cyberdepart'));
+  async totalCyberdepartsValides(filtres: FiltresObservatoire): Promise<number> {
+    return total(this.cyberdepartsValides(filtres));
   }
 
-  async cumulMensuelCyberdepartsValides(): Promise<CumulMensuel[]> {
-    return cumulMensuel(this.knex, this.knex('msc.badges_cyberdepart'), 'date');
+  async cumulMensuelCyberdepartsValides(filtres: FiltresObservatoire): Promise<CumulMensuel[]> {
+    return cumulMensuel(this.knex, this.cyberdepartsValides(filtres), 'date');
   }
 
-  async cyberdepartsValidesParDepartement(): Promise<TotalParDepartement[]> {
-    return this.parDepartement(this.knex('msc.badges_cyberdepart'));
+  async cyberdepartsValidesParDepartement(filtres: FiltresObservatoire): Promise<TotalParDepartement[]> {
+    return this.parDepartement(this.cyberdepartsValides(filtres));
   }
 
-  async totalCompletions(seuil: SeuilCompletion): Promise<number> {
-    return total(this.completions(seuil));
+  async totalCompletions(seuil: SeuilCompletion, filtres: FiltresObservatoire): Promise<number> {
+    return total(this.completions(seuil, filtres));
   }
 
-  async cumulMensuelCompletions(seuil: SeuilCompletion): Promise<CumulMensuel[]> {
-    return cumulMensuel(this.knex, this.completions(seuil), 'date');
+  async cumulMensuelCompletions(seuil: SeuilCompletion, filtres: FiltresObservatoire): Promise<CumulMensuel[]> {
+    return cumulMensuel(this.knex, this.completions(seuil, filtres), 'date');
   }
 
-  async completionsParDepartement(seuil: SeuilCompletion): Promise<TotalParDepartement[]> {
-    return this.parDepartement(this.completions(seuil));
+  async completionsParDepartement(
+    seuil: SeuilCompletion,
+    filtres: FiltresObservatoire
+  ): Promise<TotalParDepartement[]> {
+    return this.parDepartement(this.completions(seuil, filtres));
   }
 
   async dateDerniereExecution(): Promise<Date | null> {
@@ -69,12 +80,36 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
     return resultat?.date ?? null;
   }
 
-  private testsMaturite() {
-    return this.knex('msc.tests_realises').where({ type_test: 'maturité cyber' });
+  private testsMaturite(filtres: FiltresObservatoire) {
+    return this.filtre(this.knex('msc.tests_realises').where({ type_test: 'maturité cyber' }), filtres);
   }
 
-  private completions(seuil: SeuilCompletion) {
-    return this.knex('msc.completions_parcours').where({ seuil });
+  private cyberdepartsValides(filtres: FiltresObservatoire) {
+    return this.filtre(this.knex('msc.badges_cyberdepart'), filtres);
+  }
+
+  private completions(seuil: SeuilCompletion, filtres: FiltresObservatoire) {
+    return this.filtre(this.knex('msc.completions_parcours').where({ seuil }), filtres);
+  }
+
+  private filtre(requeteKnex: Knex.QueryBuilder, filtres: FiltresObservatoire): Knex.QueryBuilder {
+    const { region, departement, secteurActivite, typesOrganisation = [] } = filtres;
+    const aucunFiltre = !region && !departement && !secteurActivite && typesOrganisation.length === 0;
+    if (aucunFiltre) return requeteKnex;
+
+    const tailles = typesOrganisation.filter(estTailleOrganisation);
+    const categories = typesOrganisation.filter((type) => !estTailleOrganisation(type));
+    const utilisateurs = this.knex('msc.utilisateurs').select('id_hash');
+    if (region) utilisateurs.where({ region: regionParCode(region).codeINSEE });
+    if (departement) utilisateurs.where({ departement });
+    if (secteurActivite) utilisateurs.where({ secteur_activite: secteurActivite });
+    if (typesOrganisation.length > 0)
+      utilisateurs.where((requete) => {
+        if (tailles.length > 0) requete.orWhereIn('taille_organisation', tailles);
+        if (categories.length > 0) requete.orWhereIn('type_organisation', categories);
+      });
+
+    return requeteKnex.whereIn('id_hash_utilisateur', utilisateurs);
   }
 
   private async parDepartement(lignes: Knex.QueryBuilder): Promise<TotalParDepartement[]> {

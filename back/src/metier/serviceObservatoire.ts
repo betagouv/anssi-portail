@@ -5,6 +5,7 @@ import { AdaptateurObservatoireMSS } from '@infra/observatoireDesDonnees/adaptat
 import {
   DonneesObservatoireOrganisations,
   DonneesObservatoireProjets,
+  FiltresObservatoire,
   RepartitionParDepartement,
   SEUILS_COMPLETION,
   TotalParDepartement,
@@ -59,7 +60,7 @@ export class ServiceObservatoire {
     };
   }
 
-  async donneesOrganisations(): Promise<DonneesObservatoireOrganisations> {
+  async donneesOrganisations(filtres: FiltresObservatoire): Promise<DonneesObservatoireOrganisations> {
     const [
       total,
       parNiveau,
@@ -72,15 +73,15 @@ export class ServiceObservatoire {
       completionsParSeuil,
       date,
     ] = await Promise.all([
-      this.adaptateurObservatoireMSC.totalTestsMaturite(),
-      this.adaptateurObservatoireMSC.testsMaturiteParNiveau(),
-      this.adaptateurObservatoireMSC.totalTestsSensibilisation(),
-      this.adaptateurObservatoireMSC.cumulMensuelTestsSensibilisation(),
+      this.adaptateurObservatoireMSC.totalTestsMaturite(filtres),
+      this.adaptateurObservatoireMSC.testsMaturiteParNiveau(filtres),
+      this.adaptateurObservatoireMSC.totalTestsSensibilisation(filtres),
+      this.adaptateurObservatoireMSC.cumulMensuelTestsSensibilisation(filtres),
       this.adaptateurObservatoireMSC.totalParcoursRejoints(),
-      this.adaptateurObservatoireMSC.totalCyberdepartsValides(),
-      this.adaptateurObservatoireMSC.cumulMensuelCyberdepartsValides(),
-      this.adaptateurObservatoireMSC.cyberdepartsValidesParDepartement(),
-      this.completionsParSeuil(),
+      this.adaptateurObservatoireMSC.totalCyberdepartsValides(filtres),
+      this.adaptateurObservatoireMSC.cumulMensuelCyberdepartsValides(filtres),
+      this.adaptateurObservatoireMSC.cyberdepartsValidesParDepartement(filtres),
+      this.completionsParSeuil(filtres),
       this.adaptateurObservatoireMSC.dateDerniereExecution(),
     ]);
 
@@ -113,13 +114,13 @@ export class ServiceObservatoire {
     };
   }
 
-  private completionsParSeuil() {
+  private completionsParSeuil(filtres: FiltresObservatoire) {
     return Promise.all(
       SEUILS_COMPLETION.map(async (seuil) => {
         const [total, cumulMensuel, parDepartement] = await Promise.all([
-          this.adaptateurObservatoireMSC.totalCompletions(seuil),
-          this.adaptateurObservatoireMSC.cumulMensuelCompletions(seuil),
-          this.adaptateurObservatoireMSC.completionsParDepartement(seuil),
+          this.adaptateurObservatoireMSC.totalCompletions(seuil, filtres),
+          this.adaptateurObservatoireMSC.cumulMensuelCompletions(seuil, filtres),
+          this.adaptateurObservatoireMSC.completionsParDepartement(seuil, filtres),
         ]);
         return { seuil, total, cumulMensuel, parDepartement: surTousLesDepartements(parDepartement) };
       })
