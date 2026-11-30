@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import { UtilisateurDéjàExistant } from '@metier/entrepotUtilisateur.js';
 import { ObjetChiffre } from '@infra/adaptateurChiffrement.js';
 import { AdaptateurProfilAnssi } from '@infra/adaptateurProfilAnssi.js';
 import { EntrepotUtilisateurMPAPostgres } from '@infra/entrepotUtilisateurMPAPostgres.js';
@@ -13,19 +14,47 @@ import {
 import { jeanneDupont } from '../api/objetsPretsALEmploi.js';
 import { EntrepotMesureMemoire } from '../persistance/entrepotMesureMemoire.js';
 
-const { insert, first, select } = vi.hoisted(() => ({
+const { insert, first, select, returning } = vi.hoisted(() => ({
   insert: vi.fn().mockResolvedValue(undefined),
   first: vi.fn().mockResolvedValue(undefined),
   select: vi.fn().mockResolvedValue([]),
+  returning: vi.fn().mockResolvedValue([{ email_hache: 'hache' }]),
 }));
 
 vi.mock('knex', () => ({
-  default: vi.fn(() =>
-    Object.assign(
+  default: vi.fn(() => {
+    const requêteTransactionnelle = (prépareInsertion: (données: unknown) => void) => () => ({
+      insert: (données: unknown) => ({
+        onConflict: () => ({
+          ignore: () => ({
+            returning: async () => {
+              const lignes = await returning();
+              if (lignes.length) prépareInsertion(données);
+              return lignes;
+            },
+          }),
+        }),
+      }),
+    });
+
+    return Object.assign(
       vi.fn(() => ({ insert, where: vi.fn(() => ({ first, select })) })),
-      { raw: vi.fn() }
-    )
-  ),
+      {
+        raw: vi.fn(),
+        transaction: async (exécute: (requête: ReturnType<typeof requêteTransactionnelle>) => Promise<void>) => {
+          let donnéesÀInsérer: unknown;
+          await exécute(
+            requêteTransactionnelle((données) => {
+              donnéesÀInsérer = données;
+            })
+          );
+
+          // Le mock n’enregistre l’insertion qu’à la validation de la transaction.
+          if (donnéesÀInsérer !== undefined) await insert(donnéesÀInsérer);
+        },
+      }
+    );
+  }),
 }));
 
 describe("L'entrepôt utilisateur MPA Postgres", () => {
@@ -54,6 +83,22 @@ describe("L'entrepôt utilisateur MPA Postgres", () => {
     await expect(entrepôt.ajoute(jeanneDupont)).rejects.toThrow();
 
     expect(insert).not.toHaveBeenCalled();
+  });
+
+  it('ne met pas à jour MPA si le compte existe déjà', async () => {
+    returning.mockResolvedValueOnce([]);
+    const metsAJour = vi.fn();
+    const entrepôt = new EntrepotUtilisateurMPAPostgres({
+      adaptateurProfilAnssi: { ...fauxAdaptateurProfilAnssi, metsAJour },
+      adaptateurRechercheEntreprise: fauxAdaptateurRechercheEntreprise,
+      adaptateurHachage: fauxAdaptateurHachage,
+      adaptateurChiffrement,
+      entrepotMesure: new EntrepotMesureMemoire(),
+      rapporteur: fauxRapporteur,
+    });
+
+    await expect(entrepôt.ajoute(jeanneDupont)).rejects.toBeInstanceOf(UtilisateurDéjàExistant);
+    expect(metsAJour).not.toHaveBeenCalled();
   });
 
   it("hydrate l'utilisateur sans codes d'organisation si la recherche d'organisations ne renvoie rien", async () => {
