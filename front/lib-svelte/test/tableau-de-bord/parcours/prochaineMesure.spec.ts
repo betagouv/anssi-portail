@@ -25,4 +25,57 @@ describe("L'algorithme qui determine la prochaine mesure d'un utilisateur", () =
       expect(mesure?.id).toBe('ID11');
     });
   });
+  describe("lorsque l'utilisateur a déjà pris en compte de mesure", () => {
+    const modulePremièreMesurePriseEnCompte = new ConstructeurDeModule()
+      .avecLId(1)
+      .avecLesMesure([
+        new ConstructeurDeMesure().avecIdModule(1).avecLId('ID11').avecPriseEnCompte(true).construis(),
+        new ConstructeurDeMesure().avecIdModule(1).avecLId('ID12').construis(),
+      ])
+      .construis();
+    const moduleDernièreMesurePriseEnCompte = new ConstructeurDeModule()
+      .avecLId(2)
+      .avecLesMesure([
+        new ConstructeurDeMesure().avecIdModule(2).avecLId('ID21').construis(),
+        new ConstructeurDeMesure().avecIdModule(2).avecLId('ID22').avecPriseEnCompte(true).construis(),
+      ])
+      .construis();
+    const moduleTerminé = new ConstructeurDeModule()
+      .avecLId(3)
+      .avecLesMesure([
+        new ConstructeurDeMesure().avecIdModule(3).avecLId('ID31').avecPriseEnCompte(true).construis(),
+        new ConstructeurDeMesure().avecIdModule(3).avecLId('ID32').avecPriseEnCompte(true).construis(),
+      ])
+      .construis();
+    const modulePasCommencé = new ConstructeurDeModule()
+      .avecLId(4)
+      .avecLesMesure([
+        new ConstructeurDeMesure().avecIdModule(4).avecLId('ID41').construis(),
+        new ConstructeurDeMesure().avecIdModule(4).avecLId('ID42').construis(),
+      ])
+      .construis();
+
+    const moduleQuasiTerminé = new ConstructeurDeModule()
+      .avecLId(5)
+      .avecLesMesure([
+        new ConstructeurDeMesure().avecIdModule(5).avecLId('ID51').avecPriseEnCompte(true).construis(),
+        new ConstructeurDeMesure().avecIdModule(5).avecLId('ID52').avecPriseEnCompte(true).construis(),
+        new ConstructeurDeMesure().avecIdModule(5).avecLId('ID53').construis(),
+      ])
+      .construis();
+
+    const listeDesModules = [
+      modulePremièreMesurePriseEnCompte,
+      moduleDernièreMesurePriseEnCompte,
+      moduleTerminé,
+      modulePasCommencé,
+      moduleQuasiTerminé,
+    ];
+
+    it('retourne la première mesure non prise en compte qui suit la dernière prise en compte', () => {
+      const mesure = obtientLaProchaineMesure(listeDesModules, 'ID11');
+
+      expect(mesure?.id).toBe('ID12');
+    });
+  });
 });
