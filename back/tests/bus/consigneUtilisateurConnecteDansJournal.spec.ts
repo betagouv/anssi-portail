@@ -1,27 +1,22 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { consigneUtilisateurConnecteDansJournal } from '@bus/consigneUtilisateurConnecteDansJournal.js';
 import { UtilisateurConnecte } from '@bus/evenements/utilisateurConnecte.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
 describe("L'abonnement qui consigne la connexion d'un utilisateur dans le journal", () => {
   it('consigne un évènement UtilisateurConnecte', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
 
     await consigneUtilisateurConnecteDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
     })(new UtilisateurConnecte('u1@example.com-hache', true));
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'UTILISATEUR_CONNECTE',
       donnees: {
         idUtilisateur: 'u1@example.com-hache',

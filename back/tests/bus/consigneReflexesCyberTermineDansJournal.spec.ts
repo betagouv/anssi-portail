@@ -1,21 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { consigneRéflexesCyberTerminéDansJournal } from '@bus/consigneReflexesCyberReponseTermineDansJournal.js';
 import { SimulationRéflexesCyberTerminé } from '@bus/evenements/simulationReflexesCyberTermine.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fauxAdaptateurHachage } from '../api/fauxObjets.js';
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
 describe('L’abonnement qui consigne la fin d’une simulation réflexes cyber dans le journal', () => {
   it('consigne un évènement SimulationRéflexesCyberTermine pour un utilisateur identifié', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
     const adaptateurHachage: AdaptateurHachage = {
       ...fauxAdaptateurHachage,
@@ -23,7 +18,7 @@ describe('L’abonnement qui consigne la fin d’une simulation réflexes cyber 
     };
 
     await consigneRéflexesCyberTerminéDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage,
     })(
@@ -38,7 +33,7 @@ describe('L’abonnement qui consigne la fin d’une simulation réflexes cyber 
       })
     );
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'SIMULATION_REFLEXES_CYBER_TERMINEE',
       donnees: {
         idCorrélation: 'id-correlation',
@@ -54,16 +49,11 @@ describe('L’abonnement qui consigne la fin d’une simulation réflexes cyber 
   });
 
   it('consigne un évènement SimulationRéflexesCyberTermine pour un utilisateur anonyme', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
 
     await consigneRéflexesCyberTerminéDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage: fauxAdaptateurHachage,
     })(
@@ -74,7 +64,7 @@ describe('L’abonnement qui consigne la fin d’une simulation réflexes cyber 
       })
     );
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'SIMULATION_REFLEXES_CYBER_TERMINEE',
       donnees: {
         idCorrélation: 'id-correlation',

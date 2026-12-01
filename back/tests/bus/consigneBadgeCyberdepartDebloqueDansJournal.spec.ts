@@ -1,21 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { consigneBadgeCyberdépartDébloquéDansJournal } from '@bus/consigneBadgeCyberdepartDebloqueDansJournal.js';
 import { BadgeCyberdépartDébloqué } from '@bus/evenements/badgeCyberdepartDebloque.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fauxAdaptateurHachage } from '../api/fauxObjets.js';
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
 describe("L'abonnement qui consigne le déblocage du badge cyberdépart par un utilisateur dans le journal", () => {
   it('consigne un évènement ModuleTermine', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
 
     const adaptateurHachage: AdaptateurHachage = {
@@ -24,12 +19,12 @@ describe("L'abonnement qui consigne le déblocage du badge cyberdépart par un u
     };
 
     await consigneBadgeCyberdépartDébloquéDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage,
     })(new BadgeCyberdépartDébloqué('u1@example.com', 8, 10));
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'BADGE_CYBERDEPART_DEBLOQUE',
       donnees: {
         idUtilisateur: 'u1@example.com-hacheHMAC',

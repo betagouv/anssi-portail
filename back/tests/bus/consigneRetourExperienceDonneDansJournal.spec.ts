@@ -1,22 +1,21 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { consigneRetourExperienceDonneDansJournal } from '@bus/consigneRetourExperienceDonneDansJournal.js';
 import { RetourExperienceDonne } from '@bus/evenements/retourExperienceDonne.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
 import { AdaptateurHorloge } from '@infra/adaptateurHorloge.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fauxAdaptateurHachage } from '../api/fauxObjets.js';
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
 describe("L'abonnement qui consigne le don d'un retour d’expérience dans le journal", () => {
   let adaptateurHorloge: AdaptateurHorloge;
-  let adaptateurJournal: AdaptateurJournal;
   let adaptateurHachage: AdaptateurHachage;
 
   const consigneEvenementDansJournal = () => {
     return consigneRetourExperienceDonneDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage,
     });
@@ -31,12 +30,7 @@ describe("L'abonnement qui consigne le don d'un retour d’expérience dans le j
   });
 
   it('consigne un évènement de RetourExperienceDonne', async () => {
-    let evenementRecu;
-    adaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
 
     await consigneEvenementDansJournal()(
@@ -46,19 +40,17 @@ describe("L'abonnement qui consigne le don d'un retour d’expérience dans le j
       })
     );
 
-    expect(evenementRecu).toBeDefined();
-    expect(evenementRecu!.type).toBe('RETOUR_EXPERIENCE_DONNE');
-    expect(evenementRecu!.donnees.raison).toBe('pas-besoin');
-    expect(evenementRecu!.date).toEqual(Temporal.Instant.from('2025-03-10T00:00:00Z'));
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        type: 'RETOUR_EXPERIENCE_DONNE',
+        donnees: expect.objectContaining({ raison: 'pas-besoin' }),
+        date: Temporal.Instant.from('2025-03-10T00:00:00Z'),
+      })
+    );
   });
 
   it("hache l'email de l'utilisateur", async () => {
-    let evenementRecu;
-    adaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
 
     await consigneEvenementDansJournal()(
       new RetourExperienceDonne({
@@ -67,19 +59,22 @@ describe("L'abonnement qui consigne le don d'un retour d’expérience dans le j
       })
     );
 
-    expect(evenementRecu!.donnees.idUtilisateur).toBe(`jean@dupont.fr-hacheHMAC`);
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        donnees: expect.objectContaining({ idUtilisateur: 'jean@dupont.fr-hacheHMAC' }),
+      })
+    );
   });
 
   it("ne consigne pas d'email si celui-ci est absent", async () => {
-    let evenementRecu;
-    adaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
 
     await consigneEvenementDansJournal()(new RetourExperienceDonne({ raison: 'x' }));
 
-    expect(evenementRecu!.donnees.idUtilisateur).toBeUndefined();
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        donnees: expect.objectContaining({ idUtilisateur: undefined }),
+      })
+    );
   });
 });

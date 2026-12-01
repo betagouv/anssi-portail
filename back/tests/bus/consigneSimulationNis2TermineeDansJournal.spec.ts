@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { EtatQuestionnaire } from '@metier/nis2-simulateur/EtatQuestionnaire.js';
 import { consigneSimulationNis2TermineeDansJournal } from '@bus/consigneSimulationNis2TermineeDansJournal.js';
 import { SimulationNis2Terminee } from '@bus/evenements/simulationNis2Terminee.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
@@ -27,16 +27,11 @@ describe("L'abonnement qui consigne une simulation NIS2 terminée dans le journa
   });
 
   it('consigne un évènement SimulationNis2Terminee', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2026-03-24T00:00:00Z');
 
     await consigneSimulationNis2TermineeDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
     })(
       new SimulationNis2Terminee({
@@ -52,7 +47,7 @@ describe("L'abonnement qui consigne une simulation NIS2 terminée dans le journa
       })
     );
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'SIMULATION_NIS2_TERMINEE',
       donnees: {
         reponses: {

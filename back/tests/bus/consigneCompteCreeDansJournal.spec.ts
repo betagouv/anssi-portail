@@ -1,21 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { consigneCompteCreeDansJournal } from '@bus/consigneCompteCreeDansJournal.js';
 import { CompteCree } from '@bus/evenements/compteCree.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fauxAdaptateurHachage } from '../api/fauxObjets.js';
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
 describe("L'abonnement qui consigne la création d'un compte utilisateur dans le journal", () => {
   it("consigne un évènement avec les données de l'utilisateur", async () => {
-    let évènementReçu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donnéesÉvÈnement: unknown) => {
-        évènementReçu = donnéesÉvÈnement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
 
     const adaptateurHachage: AdaptateurHachage = {
@@ -24,7 +19,7 @@ describe("L'abonnement qui consigne la création d'un compte utilisateur dans le
     };
 
     await consigneCompteCreeDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage,
     })(
@@ -37,19 +32,17 @@ describe("L'abonnement qui consigne la création d'un compte utilisateur dans le
       })
     );
 
-    expect(évènementReçu).toBeDefined();
-    expect(évènementReçu!.type).toBe('NOUVEL_UTILISATEUR_INSCRIT');
-    expect(évènementReçu!.donnees?.idUtilisateur).toBe('u1@mail.com-hacheHMAC');
-    expect(évènementReçu!.date).toEqual(Temporal.Instant.from('2025-03-10T00:00:00Z'));
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        type: 'NOUVEL_UTILISATEUR_INSCRIT',
+        donnees: expect.objectContaining({ idUtilisateur: 'u1@mail.com-hacheHMAC' }),
+        date: Temporal.Instant.from('2025-03-10T00:00:00Z'),
+      })
+    );
   });
 
   it("consigne un évènement avec la provenance de l'utilisateur", async () => {
-    let évènementReçu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donnéesÉvÈnement: unknown) => {
-        évènementReçu = donnéesÉvÈnement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
 
     const adaptateurHachage: AdaptateurHachage = {
@@ -58,7 +51,7 @@ describe("L'abonnement qui consigne la création d'un compte utilisateur dans le
     };
 
     await consigneCompteCreeDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage,
     })(
@@ -76,8 +69,16 @@ describe("L'abonnement qui consigne la création d'un compte utilisateur dans le
       })
     );
 
-    expect(évènementReçu!.donnees?.suivi.campagne).toBe('campagne_aout_2026');
-    expect(évènementReçu!.donnees?.suivi.source).toBe('/parcours-securisation');
-    expect(évènementReçu!.donnees?.suivi.parcoursDestination).toBe('/parcours-complet');
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        donnees: expect.objectContaining({
+          suivi: expect.objectContaining({
+            campagne: 'campagne_aout_2026',
+            source: '/parcours-securisation',
+            parcoursDestination: '/parcours-complet',
+          }),
+        }),
+      })
+    );
   });
 });

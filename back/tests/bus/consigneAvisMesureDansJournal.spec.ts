@@ -1,23 +1,18 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { consigneRetourAvisMesureDonneDansJournal } from '@bus/consigneAvisMesureDonneDansJournal.js';
 import { AvisMesureDonne } from '@bus/evenements/avisMesureDonne.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
 describe("L'abonnement qui consigne un avis sur une mesure dans le journal", () => {
   it('consigne un évènement AvisMesureDonne', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
 
     await consigneRetourAvisMesureDonneDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
     })(
       new AvisMesureDonne({
@@ -30,7 +25,7 @@ describe("L'abonnement qui consigne un avis sur une mesure dans le journal", () 
       })
     );
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'AVIS_MESURE_DONNE',
       donnees: {
         idMesure: 'AUTH.5',

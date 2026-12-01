@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { AvisMesureDonne } from '@bus/evenements/avisMesureDonne.js';
 import { notifieCommentaireAvisMesureDonneDansMessagerie } from '@bus/notifieCommentaireAvisMesureDonneDansMessagerie.js';
@@ -7,13 +7,8 @@ import { fausseMessagerieInstantanee } from '../api/fauxObjets.js';
 
 describe("L'abonnement qui consigne un avis négatif sur une mesure dans la messagerie", () => {
   it('consigne un évènement AvisMesureDonne', async () => {
-    let evenementRecu;
-    const messagerieInstantanee = {
-      ...fausseMessagerieInstantanee,
-      notifieUnAvisNegatifSurUneMesure: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const messagerieInstantanee = { ...fausseMessagerieInstantanee };
+    const notificationAvisNégatif = vi.spyOn(messagerieInstantanee, 'notifieUnAvisNegatifSurUneMesure');
     await notifieCommentaireAvisMesureDonneDansMessagerie({ messagerieInstantanee })(
       new AvisMesureDonne({
         commentaire: 'Pas satisfait de cette mesure',
@@ -26,7 +21,7 @@ describe("L'abonnement qui consigne un avis négatif sur une mesure dans la mess
       })
     );
 
-    expect(evenementRecu).toEqual({
+    expect(notificationAvisNégatif).toHaveBeenCalledExactlyOnceWith({
       commentaire: 'Pas satisfait de cette mesure',
       idMesure: 'AUTH.5',
       titreMesure:

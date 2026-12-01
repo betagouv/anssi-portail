@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { consigneMAJFavorisUtilisateurDansJournal } from '@bus/consigneMAJFavorisUtilisateurDansJournal.js';
 import { MiseAJourFavorisUtilisateur } from '@bus/miseAJourFavorisUtilisateur.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fauxAdaptateurHachage } from '../api/fauxObjets.js';
 import { jeanneDupont } from '../api/objetsPretsALEmploi.js';
@@ -12,12 +12,7 @@ import { EntrepotFavoriMemoire } from '../persistance/entrepotFavoriMemoire.js';
 
 describe("L'abonnement qui consigne la mise à jour des favoris de l'utilisateur dans le journal", () => {
   it('consigne un évènement de MAJFavorisUtilisateur', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-04-16T00:00:00Z');
 
     const adaptateurHachage: AdaptateurHachage = {
@@ -36,7 +31,7 @@ describe("L'abonnement qui consigne la mise à jour des favoris de l'utilisateur
     });
 
     await consigneMAJFavorisUtilisateurDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage,
       entrepotFavori,
@@ -46,10 +41,13 @@ describe("L'abonnement qui consigne la mise à jour des favoris de l'utilisateur
       })
     );
 
-    expect(evenementRecu).toBeDefined();
-    expect(evenementRecu!.type).toBe('MISE_A_JOUR_FAVORIS_UTILISATEUR');
-    expect(evenementRecu!.donnees.idUtilisateur).toBe('jeanne.dupont@user.com-hacheHMAC');
-    expect(evenementRecu!.donnees.listeIdFavoris).toHaveLength(2);
-    expect(evenementRecu!.date).toEqual(Temporal.Instant.from('2025-04-16T00:00:00Z'));
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        type: 'MISE_A_JOUR_FAVORIS_UTILISATEUR',
+        donnees: expect.objectContaining({ idUtilisateur: 'jeanne.dupont@user.com-hacheHMAC' }),
+        date: Temporal.Instant.from('2025-04-16T00:00:00Z'),
+      })
+    );
+    expect(consigneÉvènement.mock.lastCall?.[0]).toHaveProperty('donnees.listeIdFavoris.length', 2);
   });
 });

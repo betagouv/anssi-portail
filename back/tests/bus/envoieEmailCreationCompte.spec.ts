@@ -1,22 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { AdaptateurEmail } from '@metier/adaptateurEmail.js';
 import { envoieEmailCreationCompte } from '@bus/envoieEmailCreationCompte.js';
 import { CompteCree } from '@bus/evenements/compteCree.js';
 
 import { fauxAdaptateurEmail } from '../api/fauxObjets.js';
 
 describe("L'abonnement qui envoie un email de création de compte", () => {
-  it('envoie un email de bienvenue', () => {
-    let donneesRecues;
-    const adaptateurEmail: AdaptateurEmail = {
-      ...fauxAdaptateurEmail,
-      envoieEmailBienvenue: async ({ email, prenom }) => {
-        donneesRecues = { email, prenom };
-      },
-    };
+  it('envoie un email de bienvenue', async () => {
+    const adaptateurEmail = { ...fauxAdaptateurEmail };
+    const envoiEmailBienvenue = vi.spyOn(adaptateurEmail, 'envoieEmailBienvenue');
 
-    envoieEmailCreationCompte({ adaptateurEmail })(
+    await envoieEmailCreationCompte({ adaptateurEmail })(
       new CompteCree({
         email: 'jeanne.dupond@mail.fr',
         prenom: 'Jeanne',
@@ -26,8 +20,9 @@ describe("L'abonnement qui envoie un email de création de compte", () => {
       })
     );
 
-    expect(donneesRecues).toBeDefined();
-    expect(donneesRecues!.email).toBe('jeanne.dupond@mail.fr');
-    expect(donneesRecues!.prenom).toBe('Jeanne');
+    expect(envoiEmailBienvenue).toHaveBeenCalledExactlyOnceWith({
+      email: 'jeanne.dupond@mail.fr',
+      prenom: 'Jeanne',
+    });
   });
 });
