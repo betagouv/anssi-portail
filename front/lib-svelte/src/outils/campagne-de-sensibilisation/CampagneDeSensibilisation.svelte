@@ -1,5 +1,6 @@
 <script lang="ts">
   import { DsfrUpload } from '@lab-anssi/ui-kit';
+  import axios from 'axios';
 
   import Bouton from '@ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -27,6 +28,8 @@
       téléchargeFichierDansNavigateur(archive, 'ANSSI-Campagne-de-sensibilisation.zip');
     } finally {
       téléchargementEnCours = false;
+      const avecLogo = archiveCampagne.logo !== null;
+      await axios.post('/evenements/campagne-de-sensibilisation-telechargee', { avecLogo });
     }
   };
 
