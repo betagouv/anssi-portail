@@ -34,6 +34,10 @@
       <EnteteAutonome {urlBase} />
     {/if}
     <h1 class="fr-h6">Hameçonnage&nbsp;: saurez-vous distinguer le mail légitime du faux&#8239;?</h1>
+    <p class="texte-standard-md">
+      Ouvrez les 9 emails de la boîte de réception. Pour chacun, indiquez s’il est légitime ou s’il s’agit d’une
+      tentative de hameçonnage.
+    </p>
     <div class="conteneur">
       <PanneauLateral {urlBase} />
       {#if $mailOuvert}
@@ -60,6 +64,12 @@
 
     &.zone-test {
       padding-bottom: 1.5rem;
+      h1 {
+        margin-bottom: 1.5rem;
+      }
+      p {
+        margin-bottom: 2.5rem;
+      }
     }
 
     &.bonne-reponse {

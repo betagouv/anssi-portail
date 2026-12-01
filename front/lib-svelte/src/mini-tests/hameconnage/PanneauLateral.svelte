@@ -19,12 +19,6 @@
   </div>
   {#if $mailOuvert}
     <PanneauActionsMail mode="bureau" {urlBase} />
-  {:else}
-    <div class="panneau">
-      <p class="texte-detail-sm">
-        Ouvrez un à un les emails et tentez de déterminer lesquels sont légitimes et lesquels ne le sont pas
-      </p>
-    </div>
   {/if}
 </aside>
 
