@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { consigneCampagneDeSensibilisationTéléchargéeDansJournal } from '@bus/consigneCampagneDeSensibilisationTelechargeeDansJournal.js';
+import { consigneCampagneDeSensibilisationTéléchargée } from '@bus/consigneCampagneDeSensibilisationTelechargee.js';
 import { CampagneDeSensibilisationTéléchargée } from '@bus/evenements/campagneDeSensibilisationTelechargee.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
 import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
@@ -15,7 +15,7 @@ describe("L'abonnement qui consigne le téléchargement de la campagne de sensib
 
     const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
 
-    await consigneCampagneDeSensibilisationTéléchargéeDansJournal({
+    await consigneCampagneDeSensibilisationTéléchargée({
       adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage,

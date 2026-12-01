@@ -6,36 +6,36 @@ import { AdaptateurHorloge } from '@infra/adaptateurHorloge.js';
 import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
 
 import { BusEvenements } from './busEvenements.js';
-import { consigneRetourAvisMesureDonneDansJournal } from './consigneAvisMesureDonneDansJournal.js';
-import { consigneAvisParcoursDonnéDansJournal } from './consigneAvisParcoursDonneDansJournal.js';
-import { consigneAvisUtilisateurDonneDansJournal } from './consigneAvisUtilisateurDonneDansJournal.js';
-import { consigneBadgeCyberdépartDébloquéDansJournal } from './consigneBadgeCyberdepartDebloqueDansJournal.js';
-import { consigneCampagneDeSensibilisationTéléchargéeDansJournal } from './consigneCampagneDeSensibilisationTelechargeeDansJournal.js';
-import { consigneCompteCreeDansJournal } from './consigneCompteCreeDansJournal.js';
-import { consigneMAJFavorisUtilisateurDansJournal } from './consigneMAJFavorisUtilisateurDansJournal.js';
-import { consigneMesureConsulteeDansJournal } from './consigneMesureConsulteeDansJournal.js';
-import { consigneMesurePriseEnCompteDansJournal } from './consigneMesurePriseEnCompteDansJournal.js';
-import { consigneModuleTerminéDansJournal } from './consigneModuleTerminéDansJournal.js';
-import { consigneOutilTéléchargéDansJournal } from './consigneOutilTelechargeDansJournal.js';
-import { consigneParcoursAllégéTerminéDansJournal } from './consigneParcoursAllegeTermineDansJournal.js';
-import { consigneParcoursChangéDansJournal } from './consigneParcoursChangeDansJournal.js';
-import { consigneParcoursCompletTerminéDansJournal } from './consigneParcoursCompletTermineDansJournal.js';
-import { consigneParcoursRejointDansJournal } from './consigneParcoursRejointDansJournal.js';
-import { consigneProprieteTestRevendiqueeDansJournal } from './consigneProprieteTestRevendiqueeDansJournal.js';
-import { consigneQuestionnaireVraiFauxReponseSoumiseDansJournal } from './consigneQuestionnaireVraiFauxReponseSoumiseDansJournal.js';
-import { consigneQuestionnaireVraiFauxTermineDansJournal } from './consigneQuestionnaireVraiFauxTermineDansJournal.js';
-import { consigneRéflexesCyberReponseSoumiseDansJournal } from './consigneReflexesCyberReponseSoumiseDansJournal.js';
-import { consigneRéflexesCyberTerminéDansJournal } from './consigneReflexesCyberReponseTermineDansJournal.js';
-import { consigneRetourArticleDonnéDansJournal } from './consigneRetourArticleDonneDansJournal.js';
-import { consigneRetourExperienceDonneDansJournal } from './consigneRetourExperienceDonneDansJournal.js';
-import { consigneRetourMiniTestDonnéDansJournal } from './consigneRetourMiniTestDonneDansJournal.js';
-import { consigneRetourOutilDonnéDansJournal } from './consigneRetourOutilDonneDansJournal.js';
-import { consigneSimulationNis2TermineeDansJournal } from './consigneSimulationNis2TermineeDansJournal.js';
-import { consigneTestExpositionRealiseDansJournal } from './consigneTestExpositionRealiseDansJournal.js';
-import { consigneTestHameconnageReponseSoumiseDansJournal } from './consigneTestHameconnageReponseSoumiseDansJournal.js';
-import { consigneTestHameconnageTermineDansJournal } from './consigneTestHameconnageTermineDansJournal.js';
-import { consigneTestRealiseDansJournal } from './consigneTestRealiseDansJournal.js';
-import { consigneUtilisateurConnecteDansJournal } from './consigneUtilisateurConnecteDansJournal.js';
+import { consigneRetourAvisMesureDonne } from './consigneAvisMesureDonne.js';
+import { consigneAvisParcoursDonné } from './consigneAvisParcoursDonne.js';
+import { consigneAvisUtilisateurDonne } from './consigneAvisUtilisateurDonne.js';
+import { consigneBadgeCyberdépartDébloqué } from './consigneBadgeCyberdepartDebloque.js';
+import { consigneCampagneDeSensibilisationTéléchargée } from './consigneCampagneDeSensibilisationTelechargee.js';
+import { consigneCompteCree } from './consigneCompteCree.js';
+import { consigneMAJFavorisUtilisateur } from './consigneMAJFavorisUtilisateur.js';
+import { consigneMesureConsultee } from './consigneMesureConsultee.js';
+import { consigneMesurePriseEnCompte } from './consigneMesurePriseEnCompte.js';
+import { consigneModuleTerminé } from './consigneModuleTermine.js';
+import { consigneOutilTéléchargé } from './consigneOutilTelecharge.js';
+import { consigneParcoursAllégéTerminé } from './consigneParcoursAllegeTermine.js';
+import { consigneParcoursChangé } from './consigneParcoursChange.js';
+import { consigneParcoursCompletTerminé } from './consigneParcoursCompletTermine.js';
+import { consigneParcoursRejoint } from './consigneParcoursRejoint.js';
+import { consigneProprieteTestRevendiquee } from './consigneProprieteTestRevendiquee.js';
+import { consigneQuestionnaireVraiFauxReponseSoumise } from './consigneQuestionnaireVraiFauxReponseSoumise.js';
+import { consigneQuestionnaireVraiFauxTermine } from './consigneQuestionnaireVraiFauxTermine.js';
+import { consigneRéflexesCyberReponseSoumise } from './consigneReflexesCyberReponseSoumise.js';
+import { consigneRéflexesCyberTerminé } from './consigneReflexesCyberReponseTermine.js';
+import { consigneRetourArticleDonné } from './consigneRetourArticleDonne.js';
+import { consigneRetourExperienceDonne } from './consigneRetourExperienceDonne.js';
+import { consigneRetourMiniTestDonné } from './consigneRetourMiniTestDonne.js';
+import { consigneRetourOutilDonné } from './consigneRetourOutilDonne.js';
+import { consigneSimulationNis2Terminee } from './consigneSimulationNis2Terminee.js';
+import { consigneTestExpositionRealise } from './consigneTestExpositionRealise.js';
+import { consigneTestHameconnageReponseSoumise } from './consigneTestHameconnageReponseSoumise.js';
+import { consigneTestHameconnageTermine } from './consigneTestHameconnageTermine.js';
+import { consigneTestRealise } from './consigneTestRealise.js';
+import { consigneUtilisateurConnecte } from './consigneUtilisateurConnecte.js';
 import { creeContactBrevo } from './creeContactBrevo.js';
 import { envoieEmailCreationCompte } from './envoieEmailCreationCompte.js';
 import { AvisMesureDonne } from './evenements/avisMesureDonne.js';
@@ -92,14 +92,14 @@ export const cableTousLesAbonnes = ({
 }) => {
   busEvenements.abonne(
     TestRealise,
-    consigneTestRealiseDansJournal({
+    consigneTestRealise({
       adaptateurJournal,
       adaptateurHorloge,
     })
   );
   busEvenements.abonne(
     TestExpositionRéalisé,
-    consigneTestExpositionRealiseDansJournal({
+    consigneTestExpositionRealise({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -107,7 +107,7 @@ export const cableTousLesAbonnes = ({
   );
   busEvenements.abonne(
     ProprieteTestRevendiquee,
-    consigneProprieteTestRevendiqueeDansJournal({
+    consigneProprieteTestRevendiquee({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -120,7 +120,7 @@ export const cableTousLesAbonnes = ({
     creeContactBrevo({
       adaptateurEmail,
     }),
-    consigneCompteCreeDansJournal({
+    consigneCompteCree({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -128,7 +128,7 @@ export const cableTousLesAbonnes = ({
   ]);
   busEvenements.abonne(
     MiseAJourFavorisUtilisateur,
-    consigneMAJFavorisUtilisateurDansJournal({
+    consigneMAJFavorisUtilisateur({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -137,7 +137,7 @@ export const cableTousLesAbonnes = ({
   );
   busEvenements.abonne(
     RetourExperienceDonne,
-    consigneRetourExperienceDonneDansJournal({
+    consigneRetourExperienceDonne({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -145,7 +145,7 @@ export const cableTousLesAbonnes = ({
   );
   busEvenements.abonne(
     AvisUtilisateurDonne,
-    consigneAvisUtilisateurDonneDansJournal({
+    consigneAvisUtilisateurDonne({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -154,7 +154,7 @@ export const cableTousLesAbonnes = ({
 
   busEvenements.abonne(
     UtilisateurConnecte,
-    consigneUtilisateurConnecteDansJournal({
+    consigneUtilisateurConnecte({
       adaptateurJournal,
       adaptateurHorloge,
     })
@@ -162,70 +162,70 @@ export const cableTousLesAbonnes = ({
 
   busEvenements.abonne(
     SimulationNis2Terminee,
-    consigneSimulationNis2TermineeDansJournal({
+    consigneSimulationNis2Terminee({
       adaptateurJournal,
       adaptateurHorloge,
     })
   );
 
   busEvenements.abonnePlusieurs(MesureConsultee, [
-    consigneMesureConsulteeDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
+    consigneMesureConsultee({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
     adaptateurEmail.metsÀJourMesureConsultée,
   ]);
 
   busEvenements.abonnePlusieurs(AvisMesureDonne, [
-    consigneRetourAvisMesureDonneDansJournal({ adaptateurJournal, adaptateurHorloge }),
+    consigneRetourAvisMesureDonne({ adaptateurJournal, adaptateurHorloge }),
     notifieCommentaireAvisMesureDonneDansMessagerie({ messagerieInstantanee }),
   ]);
 
   busEvenements.abonnePlusieurs(MesurePriseEnCompte, [
-    consigneMesurePriseEnCompteDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
+    consigneMesurePriseEnCompte({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
     adaptateurEmail.metsÀJourMesurePriseEnCompte,
   ]);
 
   busEvenements.abonnePlusieurs(ModuleTermine, [
-    consigneModuleTerminéDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
+    consigneModuleTerminé({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
     adaptateurEmail.metsÀJourModuleTerminé,
   ]);
 
   busEvenements.abonnePlusieurs(BadgeCyberdépartDébloqué, [
-    consigneBadgeCyberdépartDébloquéDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
+    consigneBadgeCyberdépartDébloqué({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
     adaptateurEmail.metsÀJourBadgeCyberdépartDébloqué,
   ]);
 
   busEvenements.abonnePlusieurs(ParcoursRejoint, [
-    consigneParcoursRejointDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
+    consigneParcoursRejoint({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
     adaptateurEmail.metsÀJourParcoursRejoint,
   ]);
 
   busEvenements.abonnePlusieurs(ParcoursChangé, [
-    consigneParcoursChangéDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
+    consigneParcoursChangé({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
     adaptateurEmail.metsÀJourParcoursChangé,
   ]);
 
   busEvenements.abonnePlusieurs(ParcoursAllégéTerminé, [
-    consigneParcoursAllégéTerminéDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
+    consigneParcoursAllégéTerminé({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
     adaptateurEmail.metsÀJourParcoursAllégéTerminé,
   ]);
 
   busEvenements.abonnePlusieurs(ParcoursCompletTerminé, [
-    consigneParcoursCompletTerminéDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
+    consigneParcoursCompletTerminé({ adaptateurJournal, adaptateurHorloge, adaptateurHachage }),
     adaptateurEmail.metsÀJourParcoursCompletTerminé,
   ]);
 
   busEvenements.abonnePlusieurs(RetourMiniTestDonné, [
-    consigneRetourMiniTestDonnéDansJournal({ adaptateurJournal, adaptateurHorloge }),
+    consigneRetourMiniTestDonné({ adaptateurJournal, adaptateurHorloge }),
     notifieUnRetourNégatifSurMiniTest({ messagerieInstantanee }),
   ]);
 
   busEvenements.abonnePlusieurs(RetourArticleDonné, [
-    consigneRetourArticleDonnéDansJournal({ adaptateurJournal, adaptateurHorloge }),
+    consigneRetourArticleDonné({ adaptateurJournal, adaptateurHorloge }),
     notifieUnRetourNégatifSurArticle({ messagerieInstantanee }),
   ]);
 
   busEvenements.abonne(
     QuestionnaireVraiFauxRéponseSoumise,
-    consigneQuestionnaireVraiFauxReponseSoumiseDansJournal({
+    consigneQuestionnaireVraiFauxReponseSoumise({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -234,7 +234,7 @@ export const cableTousLesAbonnes = ({
 
   busEvenements.abonne(
     QuestionnaireVraiFauxTerminé,
-    consigneQuestionnaireVraiFauxTermineDansJournal({
+    consigneQuestionnaireVraiFauxTermine({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -243,7 +243,7 @@ export const cableTousLesAbonnes = ({
 
   busEvenements.abonne(
     SimulationRéflexesCyberRéponseSoumise,
-    consigneRéflexesCyberReponseSoumiseDansJournal({
+    consigneRéflexesCyberReponseSoumise({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -252,7 +252,7 @@ export const cableTousLesAbonnes = ({
 
   busEvenements.abonne(
     SimulationRéflexesCyberTerminé,
-    consigneRéflexesCyberTerminéDansJournal({
+    consigneRéflexesCyberTerminé({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -261,7 +261,7 @@ export const cableTousLesAbonnes = ({
 
   busEvenements.abonne(
     TestHameçonnageRéponseSoumise,
-    consigneTestHameconnageReponseSoumiseDansJournal({
+    consigneTestHameconnageReponseSoumise({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -270,7 +270,7 @@ export const cableTousLesAbonnes = ({
 
   busEvenements.abonne(
     TestHameçonnageTerminé,
-    consigneTestHameconnageTermineDansJournal({
+    consigneTestHameconnageTermine({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -279,7 +279,7 @@ export const cableTousLesAbonnes = ({
 
   busEvenements.abonne(
     OutilTéléchargé,
-    consigneOutilTéléchargéDansJournal({
+    consigneOutilTéléchargé({
       adaptateurJournal,
       adaptateurHorloge,
       adaptateurHachage,
@@ -287,17 +287,17 @@ export const cableTousLesAbonnes = ({
   );
 
   busEvenements.abonnePlusieurs(RetourOutilDonné, [
-    consigneRetourOutilDonnéDansJournal({ adaptateurJournal, adaptateurHorloge }),
+    consigneRetourOutilDonné({ adaptateurJournal, adaptateurHorloge }),
     notifieUnRetourNégatifSurOutil({ messagerieInstantanee }),
   ]);
 
   busEvenements.abonne(
     AvisParcoursDonné,
-    consigneAvisParcoursDonnéDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage })
+    consigneAvisParcoursDonné({ adaptateurJournal, adaptateurHorloge, adaptateurHachage })
   );
 
   busEvenements.abonne(
     CampagneDeSensibilisationTéléchargée,
-    consigneCampagneDeSensibilisationTéléchargéeDansJournal({ adaptateurJournal, adaptateurHorloge, adaptateurHachage })
+    consigneCampagneDeSensibilisationTéléchargée({ adaptateurJournal, adaptateurHorloge, adaptateurHachage })
   );
 };
