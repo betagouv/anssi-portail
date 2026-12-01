@@ -37,7 +37,7 @@
   });
 
   const prochaineMesureÀFaire = $derived(
-    obtientLaProchaineMesure(modules, $profilStore?.idDernièreMesurePriseEnCompte)
+    parcoursTerminé ? undefined : obtientLaProchaineMesure(modules, $profilStore?.idDernièreMesurePriseEnCompte)
   );
   const pageSource = 'espace-connecté-encart-avancement-parcours-complet';
   const libelléActionRecommandée = $derived(
