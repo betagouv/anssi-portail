@@ -13,10 +13,11 @@
 
   const réponseUtilisateur = $derived($mailOuvert?.réponseUtilisateur);
   let { urlBase = '', mode: modeWebc }: { urlBase?: string; mode?: 'autonome' } = $props();
+  const classeAvecRéponseUtilisateur = $derived(réponseUtilisateur ? `${réponseUtilisateur}-reponse` : '');
 </script>
 
 {#if modeWebc !== 'autonome'}
-  <dsfr-container class={$scoreFinalAffiché ? 'score-final' : `${réponseUtilisateur}-reponse`}>
+  <dsfr-container class={$scoreFinalAffiché ? 'score-final' : classeAvecRéponseUtilisateur}>
     <FilAriane
       segments={fabriqueFilAriane({
         feuille: 'Hameçonnage : saurez-vous distinguer le mail légitime du faux&nbsp;?',
@@ -29,7 +30,7 @@
 {#if $scoreFinalAffiché}
   <ScoreFinalHameconnage {urlBase} mode={modeWebc} />
 {:else}
-  <dsfr-container class={['zone-test', `${réponseUtilisateur}-reponse`]}>
+  <dsfr-container class={['zone-test', classeAvecRéponseUtilisateur, $mailOuvert ? 'mail-ouvert' : '']}>
     {#if modeWebc === 'autonome'}
       <EnteteAutonome {urlBase} />
     {/if}
@@ -63,12 +64,21 @@
     flex-direction: column;
 
     &.zone-test {
-      padding-bottom: 1.5rem;
-      h1 {
-        margin-bottom: 1.5rem;
+      padding-bottom: 3rem;
+      @include a-partir-de(md) {
+        padding-bottom: 4.5rem;
       }
+      &.mail-ouvert {
+        padding-bottom: 1.5rem;
+      }
+
+      h1,
       p {
-        margin-bottom: 2.5rem;
+        margin-bottom: 1.5rem;
+
+        @include a-partir-de(lg) {
+          margin-bottom: 2rem;
+        }
       }
     }
 
@@ -86,11 +96,13 @@
   }
 
   .conteneur {
+    display: flex;
+    gap: 1.5rem;
+    flex-direction: column;
+
     @include a-partir-de(lg) {
-      display: flex;
       flex-direction: row-reverse;
       align-items: flex-start;
-      gap: 1.5rem;
     }
   }
 

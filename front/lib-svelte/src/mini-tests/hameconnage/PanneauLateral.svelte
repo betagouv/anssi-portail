@@ -33,11 +33,12 @@
 
     p {
       margin-bottom: 0;
+      font-weight: 500;
     }
 
     .panneau {
       background-color: white;
-      border-bottom: 1px solid var(--border-default-grey);
+      border: 1px solid var(--border-default-grey);
       padding: 1.5rem;
     }
 

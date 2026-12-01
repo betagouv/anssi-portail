@@ -9,4 +9,9 @@ export type MailHameçonnage = {
   heuresMinutesRéception: string;
   réponseUtilisateur?: 'bonne' | 'mauvaise';
   type: 'Légitime' | 'Hameçonnage';
+  logo: {
+    acronyme: string;
+    couleurFond: string;
+    couleurTexte: string;
+  };
 };

@@ -12,11 +12,7 @@
 
 <div class="boite-mail">
   <div class="entete">
-    <h2 class="fr-h3">Ma boîte mail</h2>
-    <div class="champ-recherche">
-      <lab-anssi-icone nom="search-line" taille="sm"></lab-anssi-icone>
-      <input name="recherche-email" placeholder="Chercher votre mail" />
-    </div>
+    <h2 class="fr-h3">Boîte de réception</h2>
   </div>
   <div class="mails">
     {#each $tousLesMails as mail (mail.id)}
@@ -26,22 +22,27 @@
         class:non-lu={!mail.réponseUtilisateur}
         use:clic={() => ouvreLeMail(mail)}
       >
-        <div class="libelles">
-          <span class="expediteur">{mail.expediteur.nom}</span>
-          <span class="objet">{mail.objet}</span>
+        <div class={['logo', mail.logo.couleurFond]}>
+          <span class={mail.logo.couleurTexte}>
+            {mail.logo.acronyme}
+          </span>
         </div>
-        <div class="infos">
-          <span class="heure">{mail.heuresMinutesRéception}</span>
-          {#if !mail.réponseUtilisateur}
-            <lab-anssi-icone nom="arrow-right-line" taille="sm"></lab-anssi-icone>
-          {:else}
+        <div class="description">
+          <div class="entete">
+            <span class="texte-standard-md expediteur">{mail.expediteur.nom}</span>
+            <span class="texte-mention-xs heure">{mail.heuresMinutesRéception}</span>
+          </div>
+          <span class="texte-detail-sm objet">{mail.objet}</span>
+        </div>
+        {#if Boolean(mail.réponseUtilisateur)}
+          <div class="infos">
             {#if mail.réponseUtilisateur === 'bonne'}
               <img src="{dossierIcones}/coche-verte.svg" alt="Bonne réponse" />
-            {:else}
+            {:else if mail.réponseUtilisateur === 'mauvaise'}
               <img src="{dossierIcones}/croix-rouge.svg" alt="Mauvaise réponse" />
             {/if}
-          {/if}
-        </div>
+          </div>
+        {/if}
       </button>
     {/each}
   </div>
@@ -51,44 +52,26 @@
   @use '../../../../assets/styles/responsive' as *;
   .boite-mail {
     background-color: white;
-    padding-top: 2rem;
-    border-radius: 0.5rem;
     box-shadow: 0 2px 6px 0 rgba(0, 0, 18, 0.16);
     display: flex;
     flex: 1;
     flex-direction: column;
-    font-family: Roboto, serif;
     min-width: 0;
 
-    .entete {
+    > .entete {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-      gap: 3rem;
-      padding-inline: 2.5rem;
+      padding: 1.5rem 1rem;
+
+      @include a-partir-de(md) {
+        padding: 2rem;
+      }
 
       h2 {
-        display: none;
         margin-bottom: 0;
-        @include a-partir-de(sm) {
-          display: block;
-        }
-      }
-      .champ-recherche {
-        border-radius: 6.5rem;
-        background-color: var(--background-alt-blue-france);
-        display: flex;
-        gap: 1rem;
-        align-items: center;
-        padding: 0.75rem 1rem;
-        flex: 1;
-        input {
-          border: none;
-          background: none;
-          display: inline;
-          width: 8rem;
-          height: 1rem;
+        margin-inline: auto;
+
+        @include a-partir-de(md) {
+          margin-inline: unset;
         }
       }
     }
@@ -99,31 +82,102 @@
       justify-content: space-between;
       width: 100%;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.75rem;
       border: none;
       background: transparent;
       cursor: pointer;
       text-align: left;
       border-bottom: 1px solid var(--border-default-grey);
+      border-left: 0.25rem solid var(--background-default-grey);
 
-      @include a-partir-de(sm) {
-        gap: 2.5rem;
+      .logo {
+        display: inline-grid;
+        flex-shrink: 0;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        vertical-align: middle;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 2.5rem;
+
+        > span {
+          transform: translateY(-1px);
+          color: black;
+          text-align: center;
+
+          &.pink-macaron-sun-406 {
+            color: var(--pink-macaron-sun-406-moon-833);
+          }
+          &.beige-gris-galet-sun-407 {
+            color: var(--beige-gris-galet-sun-407-moon-821);
+          }
+          &.blue-cumulus-sun-368 {
+            color: var(--blue-cumulus-sun-368-moon-732);
+          }
+          &.blue-ecume-sun-247 {
+            color: var(--blue-ecume-sun-247-moon-675);
+          }
+          &.yellow-moutarde-sun-348 {
+            color: var(--yellow-moutarde-sun-348-moon-860);
+          }
+          &.green-bourgeon-sun-425 {
+            color: var(--green-bourgeon-sun-425-moon-759);
+          }
+          &.pink-tuile-sun-425 {
+            color: var(--pink-tuile-sun-425-moon-750);
+          }
+          &.green-archipel-sun-391 {
+            color: var(--green-archipel-sun-391-moon-716);
+          }
+          &.purple-glycine-sun-319 {
+            color: var(--purple-glycine-sun-319-moon-630);
+          }
+        }
       }
 
-      .libelles {
+      .description {
         display: flex;
         flex-direction: column;
-        white-space: nowrap;
+        align-items: flex-start;
+        gap: 0.25rem;
+
         overflow: hidden;
+        flex-grow: 1;
+        .entete {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.62rem;
+          width: 100%;
+
+          .expediteur {
+            flex-shrink: 1;
+            margin: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+          }
+
+          .heure {
+            margin: 0;
+            width: max-content;
+            flex-shrink: 0;
+            color: var(--text-mention-grey);
+          }
+        }
+        .objet {
+          width: 100%;
+          margin: 0;
+          color: var(--text-mention-grey);
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+        }
         span {
           overflow: hidden;
           text-overflow: ellipsis;
-        }
-        @include a-partir-de(sm) {
-          display: grid;
-          grid-template-columns: 0.5fr 1fr;
-          width: 100%;
-          gap: 1.5rem;
         }
       }
 
@@ -132,36 +186,22 @@
         align-items: center;
         gap: 1.5rem;
 
-        .heure {
-          position: relative;
-          &:after {
-            position: absolute;
-            content: '';
-            background-color: var(--border-default-grey);
-            width: 1px;
-            top: 0;
-            right: -0.75rem;
-            bottom: 0;
-          }
-        }
         :global(dsfr-button) {
           min-height: 2rem;
         }
       }
 
       &.non-lu {
-        border-left: 3px solid var(--border-active-blue-france);
-        .libelles {
+        padding-right: 1.5rem;
+        border-left: 0.25rem solid var(--border-default-blue-france);
+        .description {
           .expediteur {
-            font-weight: 800;
+            font-weight: bold;
           }
-
-          .objet {
-            font-weight: 500;
+          .heure {
+            color: var(--text-title-grey);
+            font-weight: bold;
           }
-        }
-        .infos .heure {
-          font-weight: 800;
         }
 
         &:hover {
@@ -170,18 +210,14 @@
       }
 
       &.lu {
-        background-color: var(--grey-975-75);
-        .libelles {
+        .description {
           .expediteur {
-            font-weight: bold;
+            font-weight: normal;
           }
 
           .objet {
             font-weight: normal;
           }
-        }
-        .infos .heure {
-          font-weight: normal;
         }
 
         &:hover {
