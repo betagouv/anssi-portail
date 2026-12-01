@@ -1,29 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { AdaptateurEmail } from '@metier/adaptateurEmail.js';
 import { creeContactBrevo } from '@bus/creeContactBrevo.js';
 import { CompteCree } from '@bus/evenements/compteCree.js';
 
 import { fauxAdaptateurEmail } from '../api/fauxObjets.js';
 
 describe("L'abonnement qui crée un contact Brevo", () => {
-  it('crée un contact dans Brevo', () => {
-    let contactCree;
-    const adaptateurEmail: AdaptateurEmail = {
-      ...fauxAdaptateurEmail,
-      creeContactBrevo: async (donneesRecues: {
-        email: string;
-        nom: string;
-        prenom: string;
-        infoLettre: boolean;
-        pixelDeSuiviAccepté: boolean;
-        telephone?: string;
-      }) => {
-        contactCree = { ...donneesRecues };
-      },
-    };
+  it('crée un contact dans Brevo', async () => {
+    const adaptateurEmail = { ...fauxAdaptateurEmail };
+    const créationContact = vi.spyOn(adaptateurEmail, 'creeContactBrevo');
 
-    creeContactBrevo({ adaptateurEmail })(
+    await creeContactBrevo({ adaptateurEmail })(
       new CompteCree({
         email: 'jeanne.dupond@mail.fr',
         prenom: 'Jeanne',
@@ -34,8 +21,7 @@ describe("L'abonnement qui crée un contact Brevo", () => {
       })
     );
 
-    expect(contactCree).toBeDefined();
-    expect(contactCree).toEqual({
+    expect(créationContact).toHaveBeenCalledExactlyOnceWith({
       email: 'jeanne.dupond@mail.fr',
       prenom: 'Jeanne',
       nom: 'Dupont',

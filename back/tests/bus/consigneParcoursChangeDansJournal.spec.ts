@@ -1,21 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { consigneParcoursChangéDansJournal } from '@bus/consigneParcoursChangeDansJournal.js';
 import { ParcoursChangé } from '@bus/evenements/parcoursChange.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fauxAdaptateurHachage } from '../api/fauxObjets.js';
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
 describe("L'abonnement qui consigne l'évènement de changement de parcours dans le journal", () => {
   it("consigne l'évènement ParcoursChangé", async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
     const suivi = {
       campagne: 'campagne_2026_NA',
@@ -29,11 +24,11 @@ describe("L'abonnement qui consigne l'évènement de changement de parcours dans
 
     await consigneParcoursChangéDansJournal({
       adaptateurHorloge,
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHachage,
     })(new ParcoursChangé('test@email', 'allégé', 'complet', 'prise-en-compte-mesure', suivi));
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'PARCOURS_CHANGÉ',
       donnees: {
         idUtilisateur: 'test@email-hacheHMAC',

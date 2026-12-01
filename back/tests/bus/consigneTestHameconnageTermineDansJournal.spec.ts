@@ -1,24 +1,19 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { consigneTestHameconnageTermineDansJournal } from '@bus/consigneTestHameconnageTermineDansJournal.js';
 import { TestHameçonnageTerminé } from '@bus/evenements/testHameconnageTermine.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fauxAdaptateurHachage } from '../api/fauxObjets.js';
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
 describe("L'abonnement qui consigne la fin du test d'hameçonnage dans le journal", () => {
   it('consigne un évènement TestHameçonnageTerminé pour un utilisateur identifié', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
 
     await consigneTestHameconnageTermineDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage: fauxAdaptateurHachage,
     })(
@@ -32,7 +27,7 @@ describe("L'abonnement qui consigne la fin du test d'hameçonnage dans le journa
       })
     );
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'TEST_HAMECONNAGE_TERMINE',
       donnees: {
         idCorrélation: 'id-correlation',
@@ -47,16 +42,11 @@ describe("L'abonnement qui consigne la fin du test d'hameçonnage dans le journa
   });
 
   it('consigne un évènement TestHameçonnageTerminé pour un utilisateur anonyme', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
 
     await consigneTestHameconnageTermineDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage: fauxAdaptateurHachage,
     })(
@@ -65,7 +55,7 @@ describe("L'abonnement qui consigne la fin du test d'hameçonnage dans le journa
       })
     );
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'TEST_HAMECONNAGE_TERMINE',
       donnees: {
         idCorrélation: 'id-correlation',

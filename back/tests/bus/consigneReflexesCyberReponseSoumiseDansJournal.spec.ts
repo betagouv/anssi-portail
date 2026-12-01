@@ -1,21 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { consigneRéflexesCyberReponseSoumiseDansJournal } from '@bus/consigneReflexesCyberReponseSoumiseDansJournal.js';
 import { SimulationRéflexesCyberRéponseSoumise } from '@bus/evenements/simulationReflexesCyberReponseSoumise.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fauxAdaptateurHachage } from '../api/fauxObjets.js';
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
 describe('L’abonnement qui consigne une réponse à une question de la simulation réflexes cyber dans le journal', () => {
   it('consigne un évènement SimulationRéflexesCyberRéponseSoumise pour un utilisateur identifié', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
     const adaptateurHachage: AdaptateurHachage = {
       ...fauxAdaptateurHachage,
@@ -23,7 +18,7 @@ describe('L’abonnement qui consigne une réponse à une question de la simulat
     };
 
     await consigneRéflexesCyberReponseSoumiseDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage,
     })(
@@ -40,7 +35,7 @@ describe('L’abonnement qui consigne une réponse à une question de la simulat
       })
     );
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'SIMULATION_REFLEXES_CYBER_REPONSE_SOUMISE',
       donnees: {
         idCorrélation: 'id-correlation',
@@ -58,16 +53,11 @@ describe('L’abonnement qui consigne une réponse à une question de la simulat
   });
 
   it('consigne un évènement SimulationRéflexesCyberRéponseSoumise pour un utilisateur anonyme', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
 
     await consigneRéflexesCyberReponseSoumiseDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage: fauxAdaptateurHachage,
     })(
@@ -80,7 +70,7 @@ describe('L’abonnement qui consigne une réponse à une question de la simulat
       })
     );
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'SIMULATION_REFLEXES_CYBER_REPONSE_SOUMISE',
       donnees: {
         idCorrélation: 'id-correlation',

@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { RetourNégatifSurMiniTest } from '@metier/messagerieInstantanee.js';
 import { RetourMiniTestDonné } from '@bus/evenements/retourMiniTestDonne.js';
 import { notifieUnRetourNégatifSurMiniTest } from '@bus/notifieRetourNegatifSurMiniTest.js';
 
@@ -8,13 +7,8 @@ import { fausseMessagerieInstantanee } from '../api/fauxObjets.js';
 
 describe("L'abonnement qui notifie un retour de test de maturité négatif", () => {
   it('consigne un évènement retour test maturité pour un retour négatif', async () => {
-    let évènementReçu: RetourNégatifSurMiniTest;
-    const messagerieInstantanee = {
-      ...fausseMessagerieInstantanee,
-      notifieUnRetourNégatifSurMiniTest: async (donneesEvenement: RetourNégatifSurMiniTest) => {
-        évènementReçu = donneesEvenement;
-      },
-    };
+    const messagerieInstantanee = { ...fausseMessagerieInstantanee };
+    const notifieUnRetourNégatif = vi.spyOn(messagerieInstantanee, 'notifieUnRetourNégatifSurMiniTest');
     await notifieUnRetourNégatifSurMiniTest({ messagerieInstantanee })(
       new RetourMiniTestDonné({
         miniTest: 'test-maturité',
@@ -23,8 +17,10 @@ describe("L'abonnement qui notifie un retour de test de maturité négatif", () 
       })
     );
 
-    expect(évènementReçu!.miniTest).toBe('test-maturité');
-    expect(évènementReçu!.commentaire).toBe("J'aime pas");
+    expect(notifieUnRetourNégatif).toHaveBeenCalledExactlyOnceWith({
+      miniTest: 'test-maturité',
+      commentaire: "J'aime pas",
+    });
   });
 
   it('ne consigne un évènement pour un retour positif', async () => {

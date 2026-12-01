@@ -1,21 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { consigneTestExpositionRealiseDansJournal } from '@bus/consigneTestExpositionRealiseDansJournal.js';
 import { TestExpositionRéalisé } from '@bus/evenements/TestExpositionRealise.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
 
 import { fauxAdaptateurHachage } from '../api/fauxObjets.js';
 import { fabriqueAdaptateurHorloge } from '../infra/adaptateurHorlogePourLesTests.js';
 
 describe("L'abonnement qui consigne la réalisation d'un test d'exposition dans le journal", () => {
   it('consigne un évènement de TestExpositionRéalisé pour un utilisateur identifié', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
     const adaptateurHachage: AdaptateurHachage = {
       ...fauxAdaptateurHachage,
@@ -23,7 +18,7 @@ describe("L'abonnement qui consigne la réalisation d'un test d'exposition dans 
     };
 
     await consigneTestExpositionRealiseDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage,
     })(
@@ -38,7 +33,7 @@ describe("L'abonnement qui consigne la réalisation d'un test d'exposition dans 
       )
     );
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'TEST_EXPOSITION_REALISE',
       donnees: {
         typeOrganisation: 'tpe-pme-eti',
@@ -54,12 +49,7 @@ describe("L'abonnement qui consigne la réalisation d'un test d'exposition dans 
   });
 
   it('consigne un évènement de TestExpositionRéalisé pour un utilisateur anonyme', async () => {
-    let evenementRecu;
-    const adaptateurJournal: AdaptateurJournal = {
-      consigneEvenement: async (donneesEvenement: unknown) => {
-        evenementRecu = donneesEvenement;
-      },
-    };
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
     const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
     const adaptateurHachage: AdaptateurHachage = {
       ...fauxAdaptateurHachage,
@@ -67,12 +57,12 @@ describe("L'abonnement qui consigne la réalisation d'un test d'exposition dans 
     };
 
     await consigneTestExpositionRealiseDansJournal({
-      adaptateurJournal,
+      adaptateurJournal: adaptateurJournalMemoire,
       adaptateurHorloge,
       adaptateurHachage,
     })(new TestExpositionRéalisé('tpe-pme-eti', 'sante', ['reputation', 'geo']));
 
-    expect(evenementRecu).toEqual({
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith({
       type: 'TEST_EXPOSITION_REALISE',
       donnees: {
         typeOrganisation: 'tpe-pme-eti',
