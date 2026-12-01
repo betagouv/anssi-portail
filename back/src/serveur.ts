@@ -71,6 +71,7 @@ import { GenerateurImageAvif } from '@infra/generateurImage.js';
 import { messagerieMattermost } from '@infra/messagerieMattermost.js';
 import { EntrepotExigenceGrist } from '@infra/nis2/entrepotExigenceGrist.js';
 import { AdaptateurObservatoireMenaceCyber } from '@infra/observatoireDesDonnees/adaptateurObservatoireMenaceCyberMemoire.js';
+import { fabriqueAdaptateurObservatoireMAC } from '@infra/observatoireDesDonnees/fabriqueAdaptateurObservatoireMAC.js';
 import { fabriqueAdaptateurObservatoireMSC } from '@infra/observatoireDesDonnees/fabriqueAdaptateurObservatoireMSC.js';
 import { fabriqueAdaptateurObservatoireMSS } from '@infra/observatoireDesDonnees/fabriqueAdaptateurObservatoireMSS.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
@@ -100,6 +101,7 @@ const adaptateurStatistiqueParcours = adaptateurEnvironnement.journal.baseDeDonn
 
 const adaptateurObservatoireMSS = fabriqueAdaptateurObservatoireMSS(adaptateurEnvironnement);
 const adaptateurObservatoireMSC = fabriqueAdaptateurObservatoireMSC(adaptateurEnvironnement);
+const adaptateurObservatoireMAC = fabriqueAdaptateurObservatoireMAC(adaptateurEnvironnement);
 
 const entrepotFavori = new EntrepotFavoriPostgres({ adaptateurHachage });
 const entrepotFinancement = new EntrepotFinancementGrist({
@@ -325,6 +327,7 @@ const host = process.env.HOST;
     serviceObservatoire: new ServiceObservatoireAvecCache({
       adaptateurObservatoireMSS,
       adaptateurObservatoireMSC,
+      adaptateurObservatoireMAC,
       adaptateurObservatoireMenaceCyber: new AdaptateurObservatoireMenaceCyber(),
     }),
   });
