@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, Mock, vi } from 'vitest';
 
+import { Utilisateur } from '@metier/utilisateur.js';
 import { fabriqueAttributionParcours } from '@api/middlewares/attributionParcours.js';
 import { ParcoursChangé } from '@bus/evenements/parcoursChange.js';
 import { ParcoursRejoint } from '@bus/evenements/parcoursRejoint.js';
@@ -13,18 +14,25 @@ import { ConstructeurDUtilisateur } from '../mesures/constructeurDUtilisateur.js
 describe("Le middleware d'attribution de parcours", () => {
   let busEvenements: MockBusEvenement;
   let entrepotUtilisateur: EntrepotUtilisateurMemoire;
+  let attributionParcours: ReturnType<typeof fabriqueAttributionParcours>;
+  let suite: Mock;
+  let utilisateur: Utilisateur;
+
   beforeEach(() => {
     entrepotUtilisateur = new EntrepotUtilisateurMemoire();
-
     busEvenements = fabriqueBusPourLesTests(fauxRapporteur);
+    attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
+    suite = vi.fn();
   });
+
   describe("lorsque l'utilisateur n'a pas de parcours", () => {
+    beforeEach(async () => {
+      utilisateur = new ConstructeurDUtilisateur().avecLEmail('chuck@yopmail.com').construis();
+      await entrepotUtilisateur.ajoute(utilisateur);
+    });
+
     describe('le rattache à un parcours', () => {
       it('en se basant sur le chemin visité', async () => {
-        const utilisateur = new ConstructeurDUtilisateur().avecLEmail('chuck@yopmail.com').construis();
-        await entrepotUtilisateur.ajoute(utilisateur);
-        const attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
-        const suite = vi.fn();
         const requête = {
           originalUrl: '/',
           query: {
@@ -49,10 +57,6 @@ describe("Le middleware d'attribution de parcours", () => {
       });
 
       it('en se basant sur le paramètre parcoursCible en priorité', async () => {
-        const utilisateur = new ConstructeurDUtilisateur().avecLEmail('chuck@yopmail.com').construis();
-        await entrepotUtilisateur.ajoute(utilisateur);
-        const attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
-        const suite = vi.fn();
         const requête = {
           originalUrl: '/',
           query: {
@@ -78,33 +82,26 @@ describe("Le middleware d'attribution de parcours", () => {
   });
 
   describe("Lorsque l'utilisateur à déjà un parcours", () => {
-    it("sait gérer l'absence de données de suivi", async () => {
-      const utilisateur = new ConstructeurDUtilisateur()
-        .avecLEmail('chuck@yopmail.com')
-        .avecLeParcours('allégé')
-        .construis();
+    beforeEach(async () => {
+      utilisateur = new ConstructeurDUtilisateur().avecLEmail('chuck@yopmail.com').avecLeParcours('allégé').construis();
       await entrepotUtilisateur.ajoute(utilisateur);
-      const attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
+    });
+
+    it("sait gérer l'absence de données de suivi", async () => {
       const requête = {
         originalUrl: '/',
         utilisateur,
         query: {},
       } as Partial<Request>;
 
-      await attributionParcours('complet')(requête as Request, {} as Response, () => {});
+      await attributionParcours('complet')(requête as Request, {} as Response, suite);
 
       const evenement = busEvenements.recupereEvenement(ParcoursChangé);
 
       expect(evenement?.suivi).toBeUndefined();
     });
+
     it('le change de parcours', async () => {
-      const utilisateur = new ConstructeurDUtilisateur()
-        .avecLEmail('chuck@yopmail.com')
-        .avecLeParcours('allégé')
-        .construis();
-      await entrepotUtilisateur.ajoute(utilisateur);
-      const attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
-      const suite = vi.fn();
       const requête = {
         originalUrl: '/',
         utilisateur,
