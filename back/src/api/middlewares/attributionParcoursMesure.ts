@@ -22,7 +22,7 @@ export const fabriqueAttributionParcoursMesure =
     if (!idMesure.estValide()) return suite();
 
     const mesure = await entrepotMesure.parId(paramètreIdMesure);
-    if (!mesure?.idModule) return suite();
+    if (!mesure) return suite();
 
     const module = await entrepôtModule.pourLaMesure(mesure);
     const parcours = module.estCyberdépart() ? 'allégé' : 'complet';

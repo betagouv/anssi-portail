@@ -1,7 +1,7 @@
 import { Request } from 'express';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
-import { MotifChangementParcours, Parcours } from '@metier/parcours.js';
+import { estUnParcours, MotifChangementParcours, Parcours } from '@metier/parcours.js';
 import { Suivi } from '@metier/suivi.js';
 import { Utilisateur } from '@metier/utilisateur.js';
 import { BusEvenements } from '@bus/busEvenements.js';
@@ -30,12 +30,16 @@ export const fabriqueAttributionParcours =
   }): GestionnaireRequêtesComplémentaires['attributionParcours'] =>
   (parcours: Parcours) =>
   async (requête, _réponse, suite) => {
+    const parcoursCible = requête.query.parcoursCible as string | undefined;
+    const parcoursFinal = estUnParcours(parcoursCible) ? parcoursCible : parcours;
+
     const motif: MotifChangementParcours = requête.originalUrl.startsWith('/mesures')
       ? 'visite-page-mesure'
       : 'visite-page-module';
+
     const utilisateur = requête.utilisateur as Utilisateur;
-    const suivi = construitLeSuiviDepuisLaRequête(requête);
-    await utilisateur.rejoinsParcours(parcours, busEvenements, motif, suivi);
+
+    await utilisateur.rejoinsParcours(parcoursFinal, busEvenements, motif, construitLeSuiviDepuisLaRequête(requête));
     await entrepotUtilisateur.metsAJour(utilisateur);
     suite();
   };
