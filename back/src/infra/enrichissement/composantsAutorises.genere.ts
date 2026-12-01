@@ -3,7 +3,6 @@ export const composantsAutorisés: string[] = [
   '404',
   'entreprises',
   'associations',
-  'navigation',
   'collectivites',
   'catalogue',
   'page-directive-nis2',
