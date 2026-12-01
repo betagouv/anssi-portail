@@ -6,16 +6,12 @@
 
   const nombreTotalMails = $derived($tousLesMails.length);
   const nombreTotalMailRépondu = $derived($tousLesMails.filter((mail) => mail.réponseUtilisateur).length);
-  const score = $derived($tousLesMails.filter((mail) => mail.réponseUtilisateur === 'bonne').length);
 </script>
 
 <aside>
   <div class="carte-score panneau">
-    <p class="texte-article-lg">{`email ${nombreTotalMailRépondu} sur ${nombreTotalMails}`}</p>
-    <div class="score">
-      <lab-anssi-icone nom="shield-fill" taille="md"></lab-anssi-icone>
-      <p class="texte-article-lg">{score}</p>
-    </div>
+    <lab-anssi-icone nom="mail-open-line" taille="md"></lab-anssi-icone>
+    <p class="texte-article-lg">{`Emails traités\u00a0: ${nombreTotalMailRépondu} sur ${nombreTotalMails}`}</p>
   </div>
   {#if $mailOuvert}
     <PanneauActionsMail mode="bureau" {urlBase} />
@@ -29,8 +25,7 @@
   aside {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: 1.5rem;
 
     @include a-partir-de(lg) {
       width: taille-pour-colonnes(4);
@@ -48,30 +43,13 @@
 
     .carte-score {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-
+      gap: 0.75rem;
       p {
-        font-weight: bold;
-        color: var(--text-label-blue-france);
+        color: var(--text-label-grey);
       }
 
-      .score {
-        display: flex;
-        align-items: center;
-        padding-inline: 0.5rem;
-        justify-content: space-between;
-        border: 1px solid var(--border-action-low-blue-france);
-        border-radius: 0.25rem;
-
-        lab-anssi-icone {
-          color: var(--artwork-minor-blue-france);
-        }
-
-        p {
-          width: 2rem;
-          text-align: right;
-        }
+      lab-anssi-icone {
+        color: var(--artwork-major-blue-france);
       }
     }
   }

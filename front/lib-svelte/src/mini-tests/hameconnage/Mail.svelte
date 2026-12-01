@@ -66,7 +66,6 @@
     }
     .mail-ouvert {
       background-color: white;
-      border-radius: 0.5rem;
       box-shadow: 0 2px 6px 0 rgba(0, 0, 18, 0.16);
       display: flex;
       flex: 1;
