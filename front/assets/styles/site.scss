@@ -318,32 +318,6 @@ img[src$='.svg'] {
 
 // On règle les CLS (Content Layout Shift) liés à l'utilisation des composants du DSFR.
 
-dsfr-header {
-  display: block;
-  min-height: 165px;
-
-  #navigation {
-    margin-left: -1rem;
-  }
-
-  .acces-rapides {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  &.sans-navigation {
-    min-height: 116.5px;
-  }
-
-  // Correction du bug d'affichage de la Suite Cyber sur mobile iOS
-  &:has(lab-anssi-bouton-suite-cyber-navigation[data-open]) {
-    @media (max-width: 992px) {
-      --brand-top-overflow: visible;
-    }
-  }
-}
-
 dsfr-footer {
   display: block;
   min-height: 338px;

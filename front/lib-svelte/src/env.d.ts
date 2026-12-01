@@ -7,5 +7,6 @@ declare global {
     readonly APP_ENV: AppEnv;
     readonly FEATURE_FLAG_BADGE_CYBERDEPART: string;
     readonly FEATURE_FLAG_ESPACE_CONNECTE: string;
+    readonly FEATURE_FLAG_OBSERVATOIRE: string;
   }
 }

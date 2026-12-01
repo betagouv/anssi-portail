@@ -50,6 +50,9 @@ export default defineConfig(({ command, mode }) => {
       'import.meta.env.FEATURE_FLAG_ESPACE_CONNECTE': JSON.stringify(
         env.FEATURE_FLAG_ESPACE_CONNECTE ?? process.env.FEATURE_FLAG_ESPACE_CONNECTE ?? 'false'
       ),
+      'import.meta.env.FEATURE_FLAG_OBSERVATOIRE': JSON.stringify(
+        env.FEATURE_FLAG_OBSERVATOIRE ?? process.env.FEATURE_FLAG_OBSERVATOIRE ?? 'false'
+      ),
 
       'import.meta.env.APP_ENV': JSON.stringify(appEnvDepuisValeur(env.APP_ENV)),
     },
@@ -88,6 +91,7 @@ export default defineConfig(({ command, mode }) => {
           'creation-compte': 'src/main-creation-compte.ts',
           'demande-aide-mon-aide-cyber': 'src/main-demande-aide-mon-aide-cyber.ts',
           'demande-diagnostic': 'src/main-demande-diagnostic.ts',
+          'entete-site': 'src/main-entete-site.ts',
           'equipe-biz-dev': 'src/main-equipe-biz-dev.ts',
           'favoris-partages': 'src/main-favoris-partages.ts',
           'fil-ariane': 'src/main-fil-ariane.ts',

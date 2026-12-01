@@ -1,3 +1,5 @@
+<script lang="ts"></script>
+
 <dsfr-button
   label="Data cyber"
   kind="tertiary-no-outline"
