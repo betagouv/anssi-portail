@@ -237,10 +237,10 @@
   .logos {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
+    flex-wrap: wrap balance;
     align-items: center;
     margin-block: 48px 24px;
-    gap: 32px 72px;
+    gap: 32px;
 
     @include a-partir-de(lg) {
       justify-content: space-around;
