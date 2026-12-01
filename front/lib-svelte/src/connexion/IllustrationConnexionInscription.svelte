@@ -1,28 +1,35 @@
 <script lang="ts">
-  import IllustrationAnimee from '@accueil/animation/IllustrationAnimee.svelte';
+  import { onMount } from 'svelte';
 
-  import ConnexionInscription from './animation/ConnexionInscription.svelte';
+  import ConnexionCyberdepart from './ConnexionCyberdepart.svelte';
+  import ConnexionGenerique from './ConnexionGenerique.svelte';
 
-  const scènes = [ConnexionInscription];
+  let parcours = $state('');
+  onMount(() => {
+    const urlRedirection = new URLSearchParams(window.location.search).get('urlRedirection');
+    const pageSource = new URL(urlRedirection ?? '/', 'https://msc').pathname;
+    parcours = pageSource === '/modules/1' ? 'allégé' : pageSource === '/parcours-complet' ? 'complet' : '';
+  });
 </script>
 
 <div class="illustration">
-  <IllustrationAnimee
-    {scènes}
-    étiquette="Deux collègues consultent MesServicesCyber sur un ordinateur portable. Bon réflexe&nbsp;: garder la maîtrise de son environnement numérique."
-  />
+  {#if parcours === 'allégé'}
+    <ConnexionCyberdepart />
+  {:else if parcours === 'complet'}
+    illustration parcours complet
+  {:else}
+    <ConnexionGenerique />
+  {/if}
 </div>
 
 <style lang="scss">
-  .illustration {
-    border-radius: 0.5rem;
-    background: {
-      image: url('/assets/images/motif-fond-heros-bleu.avif');
-      repeat: no-repeat;
-      position: calc(50% + 60px) -41px;
-      color: var(--background-flat-blue-france);
-    }
+  @use '../../../assets/styles/responsive' as *;
 
+  .illustration {
+    @include a-partir-de(lg) {
+      max-width: 588px;
+      margin-left: auto;
+    }
     :global(.illustration-animee) {
       max-width: 490px;
       margin: auto;
