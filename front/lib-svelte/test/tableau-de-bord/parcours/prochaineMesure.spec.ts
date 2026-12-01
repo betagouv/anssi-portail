@@ -85,5 +85,11 @@ describe("L'algorithme qui determine la prochaine mesure d'un utilisateur", () =
 
       expect(mesure?.id).toBe('ID12');
     });
+
+    it('ne retourne rien si toutes les mesures sont prises en compte', () => {
+      const mesure = obtientLaProchaineMesure([moduleTerminé], 'ID31');
+
+      expect(mesure).toBeUndefined();
+    });
   });
 });
