@@ -65,6 +65,10 @@
     background-color: white;
     padding: 1rem;
     gap: 1rem;
+    @include a-partir-de(lg) {
+      background-color: unset;
+      padding: unset;
+    }
     h3 {
       display: none;
     }

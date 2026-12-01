@@ -99,9 +99,10 @@
     }
 
     @include a-partir-de(lg) {
+      justify-content: flex-start;
       border-radius: 1.5rem;
-      flex-direction: column;
-      padding-block: 1.25rem;
+      padding: 2.5rem 3rem;
+      gap: 1rem;
     }
   }
 </style>
