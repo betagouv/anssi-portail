@@ -90,5 +90,11 @@ export const creeBddObservatoirePourLesTests = async () => {
       table.primary(['id_hash_utilisateur', 'seuil']);
     });
 
+  await knex.schema.createSchema('mac');
+  await knex.schema.withSchema('mac').createTable('diagnostics', (table) => {
+    table.integer('nombre_de_diags').notNullable();
+    table.date('date_donnee').notNullable();
+  });
+
   return knex;
 };
