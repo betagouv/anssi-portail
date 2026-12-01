@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="{{ page.lang | default: site.lang | default: 'fr' }}">
   {% include head.html extra-js=layout.script %}
-  <body data-themeable="true">
+  <body data-themeable="true" class="ssr">
+
     {% if site.env.MATOMO_ID != '' and site.env.MATOMO_ID != undefined %}
     <script
       type="module"
@@ -49,5 +50,6 @@
       {{ content }}
     </main>
     {% include footer.html %}
+    <script type="module" src="/scripts/no-ssr.js" defer></script>
   </body>
 </html>
