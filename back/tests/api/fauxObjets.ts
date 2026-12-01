@@ -34,6 +34,7 @@ import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatist
 import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMémoire.js';
 import { AdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
+import { AdaptateurObservatoireMACMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMACMemoire.js';
 import { AdaptateurObservatoireMenaceCyber } from '@infra/observatoireDesDonnees/adaptateurObservatoireMenaceCyberMemoire.js';
 import { AdaptateurObservatoireMSCMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSCMemoire.js';
 import { AdaptateurObservatoireMSSMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSSMemoire.js';
@@ -471,6 +472,7 @@ export const configurationDeTestDuServeur: ConfigurationServeur = {
   entrepôtRésultatTestRéflexesCyber: new EntrepôtRésultatTestRéflexesCyberMémoire(),
   serviceObservatoire: new ServiceObservatoire({
     adaptateurObservatoireMSS: new AdaptateurObservatoireMSSMemoire(),
+    adaptateurObservatoireMAC: new AdaptateurObservatoireMACMemoire(),
     adaptateurObservatoireMSC: new AdaptateurObservatoireMSCMemoire(),
     adaptateurObservatoireMenaceCyber: new AdaptateurObservatoireMenaceCyber(),
   }),

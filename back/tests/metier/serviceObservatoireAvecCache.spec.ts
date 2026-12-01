@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ServiceObservatoireAvecCache } from '@metier/serviceObservatoireAvecCache.js';
+import { AdaptateurObservatoireMACMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMACMemoire.js';
 import { AdaptateurObservatoireMenaceCyber } from '@infra/observatoireDesDonnees/adaptateurObservatoireMenaceCyberMemoire.js';
 import { AdaptateurObservatoireMSCMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSCMemoire.js';
 import { AdaptateurObservatoireMSSMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSSMemoire.js';
@@ -20,6 +21,7 @@ describe('Le service Observatoire avec cache', () => {
     observatoire = new ServiceObservatoireAvecCache({
       adaptateurObservatoireMSS,
       adaptateurObservatoireMSC,
+      adaptateurObservatoireMAC: new AdaptateurObservatoireMACMemoire(),
       adaptateurObservatoireMenaceCyber: new AdaptateurObservatoireMenaceCyber(),
     });
   });

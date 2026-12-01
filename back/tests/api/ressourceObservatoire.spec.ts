@@ -6,6 +6,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { ServiceObservatoire } from '@metier/serviceObservatoire.js';
 import { creeServeur } from '@api/msc/index.js';
+import { AdaptateurObservatoireMACMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMACMemoire.js';
 import { AdaptateurObservatoireMenaceCyber } from '@infra/observatoireDesDonnees/adaptateurObservatoireMenaceCyberMemoire.js';
 import { AdaptateurObservatoireMSCMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSCMemoire.js';
 
@@ -40,6 +41,7 @@ describe('La ressource Observatoire', () => {
           dateDerniereExecution: async () => new Date('2026-02-01T08:00:00.000Z'),
         },
         adaptateurObservatoireMSC: new AdaptateurObservatoireMSCMemoire(),
+        adaptateurObservatoireMAC: new AdaptateurObservatoireMACMemoire(),
         adaptateurObservatoireMenaceCyber: new AdaptateurObservatoireMenaceCyber(),
       });
       serveur = serveurAvecObservatoire(true);

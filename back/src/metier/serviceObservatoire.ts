@@ -1,3 +1,4 @@
+import { AdaptateurObservatoireMAC } from '@infra/observatoireDesDonnees/adaptateurObservatoireMAC.js';
 import { AdaptateurObservatoireMenaceCyber } from '@infra/observatoireDesDonnees/adaptateurObservatoireMenaceCyberMemoire.js';
 import { AdaptateurObservatoireMSC } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSC.js';
 import { AdaptateurObservatoireMSS } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSS.js';
@@ -13,7 +14,6 @@ import {
   TotalParDepartement,
 } from './observatoire.js';
 import { departements } from './referentielDepartements.js';
-import { DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER, NOMBRES_DE_DIAGNOSTIC_CYBER } from './statistiques.js';
 
 const source = 'MonServiceSécurisé';
 const sourceMSC = 'MesServicesCyber';
@@ -40,19 +40,23 @@ const dateLaPlusAncienne = (a: Date, b: Date) => (a < b ? a : b);
 export class ServiceObservatoire {
   private adaptateurObservatoireMSS: AdaptateurObservatoireMSS;
   private adaptateurObservatoireMSC: AdaptateurObservatoireMSC;
+  private adaptateurObservatoireMAC: AdaptateurObservatoireMAC;
   private adaptateurObservatoireMenaceCyber: AdaptateurObservatoireMenaceCyber;
 
   constructor({
     adaptateurObservatoireMSS,
     adaptateurObservatoireMSC,
+    adaptateurObservatoireMAC,
     adaptateurObservatoireMenaceCyber,
   }: {
     adaptateurObservatoireMSS: AdaptateurObservatoireMSS;
     adaptateurObservatoireMSC: AdaptateurObservatoireMSC;
+    adaptateurObservatoireMAC: AdaptateurObservatoireMAC;
     adaptateurObservatoireMenaceCyber: AdaptateurObservatoireMenaceCyber;
   }) {
     this.adaptateurObservatoireMSS = adaptateurObservatoireMSS;
     this.adaptateurObservatoireMSC = adaptateurObservatoireMSC;
+    this.adaptateurObservatoireMAC = adaptateurObservatoireMAC;
     this.adaptateurObservatoireMenaceCyber = adaptateurObservatoireMenaceCyber;
   }
 
@@ -87,6 +91,7 @@ export class ServiceObservatoire {
       cyberdepartsValidesParDepartement,
       completionsParSeuil,
       date,
+      diagnostics,
     ] = await Promise.all([
       this.adaptateurObservatoireMSC.totalTestsMaturite(filtres),
       this.adaptateurObservatoireMSC.testsMaturiteParNiveau(filtres),
@@ -98,6 +103,7 @@ export class ServiceObservatoire {
       this.adaptateurObservatoireMSC.cyberdepartsValidesParDepartement(filtres),
       this.completionsParSeuil(filtres),
       this.adaptateurObservatoireMSC.dateDerniereExecution(),
+      this.adaptateurObservatoireMAC.dernierNombreDeDiagnostics(),
     ]);
 
     return {
@@ -114,14 +120,14 @@ export class ServiceObservatoire {
           : { total: testsSensibilisation.total, cumulMensuel: cumulMensuelTestsSensibilisation }),
       },
       demarchesInitiees: {
-        date: date && dateLaPlusAncienne(date, DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER),
+        date: date && diagnostics ? dateLaPlusAncienne(date, diagnostics.date) : date,
         source: sourceMSC,
-        total: totalParcoursRejoints + NOMBRES_DE_DIAGNOSTIC_CYBER,
+        total: totalParcoursRejoints + (diagnostics?.total ?? 0),
       },
       diagnosticsCyberdepart: {
-        date: DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER,
+        date: diagnostics?.date ?? null,
         source: sourceMSC,
-        total: NOMBRES_DE_DIAGNOSTIC_CYBER,
+        total: diagnostics?.total ?? 0,
       },
       cyberdepartsValides: {
         date,

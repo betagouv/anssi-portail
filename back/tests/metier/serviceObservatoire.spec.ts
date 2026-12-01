@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { FiltresObservatoire, SeuilCompletion } from '@metier/observatoire.js';
 import { departements } from '@metier/referentielDepartements.js';
 import { ServiceObservatoire } from '@metier/serviceObservatoire.js';
-import { DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER, NOMBRES_DE_DIAGNOSTIC_CYBER } from '@metier/statistiques.js';
 import { AdaptateurObservatoireMSC } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSC.js';
 
 const AUCUNE_ORGANISATION = { total: 0, organisations: 0 };
@@ -36,6 +35,10 @@ describe('Le service Observatoire', () => {
       { departement: '2A', total: seuil, organisations: seuil },
     ],
     dateDerniereExecution: async () => new Date('2026-03-01T02:30:00.000Z'),
+  };
+
+  const adaptateurObservatoireMAC = {
+    dernierNombreDeDiagnostics: async () => ({ total: 1234, date: new Date('2026-02-15') }),
   };
 
   const donneesMenaceCyber = {
@@ -78,6 +81,7 @@ describe('Le service Observatoire', () => {
     it("agrège les résultats de l'adaptateur MSS, en y ajoutant la source et la date", async () => {
       const observatoire = new ServiceObservatoire({
         adaptateurObservatoireMSS,
+        adaptateurObservatoireMAC,
         adaptateurObservatoireMSC,
         adaptateurObservatoireMenaceCyber,
       });
@@ -110,6 +114,7 @@ describe('Le service Observatoire', () => {
     it("agrège les résultats de l'adaptateur MSC, en y ajoutant la source et la date", async () => {
       const observatoire = new ServiceObservatoire({
         adaptateurObservatoireMSS,
+        adaptateurObservatoireMAC,
         adaptateurObservatoireMSC,
         adaptateurObservatoireMenaceCyber,
       });
@@ -134,13 +139,13 @@ describe('Le service Observatoire', () => {
         },
         demarchesInitiees: {
           source: 'MesServicesCyber',
-          date: new Date('2026-03-01T02:30:00.000Z'),
-          total: 7 + NOMBRES_DE_DIAGNOSTIC_CYBER,
+          date: new Date('2026-02-15'),
+          total: 7 + 1234,
         },
         diagnosticsCyberdepart: {
           source: 'MesServicesCyber',
-          date: DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER,
-          total: NOMBRES_DE_DIAGNOSTIC_CYBER,
+          date: new Date('2026-02-15'),
+          total: 1234,
         },
         cyberdepartsValides: {
           source: 'MesServicesCyber',
@@ -164,6 +169,7 @@ describe('Le service Observatoire', () => {
     it('répartit les niveaux validés sur tous les départements, à zéro pour ceux sans donnée', async () => {
       const observatoire = new ServiceObservatoire({
         adaptateurObservatoireMSS,
+        adaptateurObservatoireMAC,
         adaptateurObservatoireMSC,
         adaptateurObservatoireMenaceCyber,
       });
@@ -192,6 +198,7 @@ describe('Le service Observatoire', () => {
       const totalCompletions = vi.fn(async () => AUCUNE_ORGANISATION);
       const observatoire = new ServiceObservatoire({
         adaptateurObservatoireMSS,
+        adaptateurObservatoireMAC,
         adaptateurObservatoireMSC: {
           ...adaptateurObservatoireMSC,
           totalTestsMaturite,
@@ -220,6 +227,7 @@ describe('Le service Observatoire', () => {
       const observatoireAvec = (adaptateur: Partial<AdaptateurObservatoireMSC>) =>
         new ServiceObservatoire({
           adaptateurObservatoireMSS,
+          adaptateurObservatoireMAC,
           adaptateurObservatoireMSC: { ...adaptateurObservatoireMSC, ...adaptateur },
           adaptateurObservatoireMenaceCyber,
         });
@@ -315,6 +323,7 @@ describe('Le service Observatoire', () => {
     const dateDesDemarches = async (dateDerniereExecution: Date | null) => {
       const observatoire = new ServiceObservatoire({
         adaptateurObservatoireMSS,
+        adaptateurObservatoireMAC,
         adaptateurObservatoireMSC: {
           ...adaptateurObservatoireMSC,
           dateDerniereExecution: async () => dateDerniereExecution,
@@ -325,17 +334,44 @@ describe('Le service Observatoire', () => {
     };
 
     it('date les démarches initiées du nombre de diagnostics lorsque la mise à jour est plus récente', async () => {
-      expect(await dateDesDemarches(new Date('2999-01-01'))).toStrictEqual(DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER);
+      expect(await dateDesDemarches(new Date('2999-01-01'))).toStrictEqual(new Date('2026-02-15'));
     });
 
     it("ne date pas les démarches initiées tant que la mise à jour n'a jamais été exécutée", async () => {
       expect(await dateDesDemarches(null)).toBeNull();
+    });
+
+    describe("lorsqu'aucun nombre de diagnostics n'est connu", () => {
+      const observatoireSansDiagnostics = () =>
+        new ServiceObservatoire({
+          adaptateurObservatoireMSS,
+          adaptateurObservatoireMSC,
+          adaptateurObservatoireMAC: { dernierNombreDeDiagnostics: async () => null },
+          adaptateurObservatoireMenaceCyber,
+        });
+
+      it('affiche zéro diagnostic, sans date', async () => {
+        const { diagnosticsCyberdepart } = await observatoireSansDiagnostics().donneesOrganisations({});
+
+        expect(diagnosticsCyberdepart).toStrictEqual({ source: 'MesServicesCyber', date: null, total: 0 });
+      });
+
+      it('ne compte que les parcours rejoints dans les démarches initiées, datées de la mise à jour MSC', async () => {
+        const { demarchesInitiees } = await observatoireSansDiagnostics().donneesOrganisations({});
+
+        expect(demarchesInitiees).toStrictEqual({
+          source: 'MesServicesCyber',
+          date: new Date('2026-03-01T02:30:00.000Z'),
+          total: 7,
+        });
+      });
     });
   });
 
   it('retourne les données de la cyber menace', () => {
     const observatoire = new ServiceObservatoire({
       adaptateurObservatoireMSS,
+      adaptateurObservatoireMAC,
       adaptateurObservatoireMSC,
       adaptateurObservatoireMenaceCyber,
     });
