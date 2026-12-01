@@ -54,7 +54,7 @@
           <Lien
             apparence="bouton"
             libelle="Passez à l'action"
-            href="/mesures/CONTINU.1?pageSource=${pageSource}-allégé"
+            href={`/mesures/CONTINU.1?pageSource=${pageSource}-allégé`}
             etire
           />
         </div>
@@ -96,7 +96,7 @@
         <Lien
           apparence="bouton"
           libelle="Accéder aux mesures"
-          href="/modules/1?pageSource=${pageSource}-complet"
+          href={`/modules/1?pageSource=${pageSource}-complet&parcoursCible=complet`}
           etire
           type="secondaire"
         />
