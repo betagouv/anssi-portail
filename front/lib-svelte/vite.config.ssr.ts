@@ -10,7 +10,6 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     '404': 'src/ui/404.svelte',
     entreprises: 'src/protection/entreprises/PresentationEntreprises.svelte',
     associations: 'src/protection/associations/PresentationAssociations.svelte',
-    navigation: 'src/navigation/Navigation.svelte',
     collectivites: 'src/protection/collectivites/PresentationCollectivites.svelte',
     catalogue: 'src/catalogue/Catalogue.svelte',
     'page-directive-nis2': '/src/nis2/PageNis2.svelte',
