@@ -1,0 +1,66 @@
+<script lang="ts">
+  import { DsfrHeader } from '@lab-anssi/ui-kit';
+
+  import { observatoireActivé } from '@plateforme/environnement';
+  import BadgeAgentAnssi from '@badge-agent-anssi/BadgeAgentAnssi.svelte';
+  import ZoneIdentification from '@identification/ZoneIdentification.svelte';
+  import LienObservatoire from '@navigation/LienObservatoire.svelte';
+  import Navigation from '@navigation/Navigation.svelte';
+
+  const { sansNavigation = false }: { sansNavigation?: boolean } = $props();
+</script>
+
+<DsfrHeader
+  id="haut-de-page"
+  brandLinkHref="/"
+  brandLinkTitle="Retour à l'accueil du site MesServicesCyber - République Française"
+  brandLogoTitle="République<br>française"
+  hasBrandOperator
+  brandOperatorSrc="/assets/images/logo-anssi.svg"
+  brandOperatorAlt="MesServicesCyber"
+  brandOperatorStyle="height:4rem"
+  brandService="MesServicesCyber"
+  hasBrandTagline
+  brandTagline="Innovation ANSSI"
+  hasToolLinks
+  menuId="menu-burger-mobile"
+  hasNavigation={!sansNavigation}
+  navigationId="menu-principal"
+>
+  <svelte:fragment slot="headerbadge">
+    <BadgeAgentAnssi />
+  </svelte:fragment>
+  <svelte:fragment slot="toolLinks">
+    <ZoneIdentification />
+  </svelte:fragment>
+  <svelte:fragment slot="modalToolLinks">
+    {#if observatoireActivé}
+      <LienObservatoire />
+    {/if}
+    <ZoneIdentification />
+  </svelte:fragment>
+  <div slot="beforetoolslinks" class="acces-rapides">
+    {#if observatoireActivé}
+      <LienObservatoire />
+    {/if}
+    <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
+  </div>
+  <div slot="beforenavbarbuttons">
+    <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
+  </div>
+  <svelte:fragment slot="navigation">
+    {#if !sansNavigation}
+      <div id="navigation">
+        <Navigation />
+      </div>
+    {/if}
+  </svelte:fragment>
+</DsfrHeader>
+
+<style lang="scss">
+  .acces-rapides {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+</style>
