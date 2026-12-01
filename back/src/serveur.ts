@@ -264,6 +264,7 @@ const host = process.env.HOST;
     entrepotFavori,
     entrepotSessionDeGroupe,
     adaptateurMonAideCyber,
+    adaptateurObservatoireMAC,
     adaptateurEnvironnement,
     generateurCodeSessionDeGroupe: new GenerateurAleatoireCodeSessionDeGroupe(entrepotSessionDeGroupe),
     adaptateurHachage,
