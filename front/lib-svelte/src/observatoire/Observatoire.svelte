@@ -64,7 +64,7 @@
 
 <header class="bandeau">
   <dsfr-container>
-    <h1>Observatoire de la cybersécurité des organisations</h1>
+    <h1>Les données de la cybersécurité des organisations</h1>
     <p class="chapo">La menace, la maturité et l’engagement des organisations françaises dans leur sécurisation.</p>
     <p class="mention">
       Les données sont issues des usages de MesServicesCyber, de MonServiceSécurisé et du Panorama de la menace 2025.
