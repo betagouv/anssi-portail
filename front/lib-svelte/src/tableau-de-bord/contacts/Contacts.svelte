@@ -141,7 +141,7 @@
       font-weight: 400;
       line-height: 1.2rem;
       color: var(--text-action-high-grey, #161616);
-      background: var(--_background-default-grey, #fff);
+      background: var(--background-default-grey, #fff);
 
       &.actif {
         color: var(--text-inverted-grey, #fff);
