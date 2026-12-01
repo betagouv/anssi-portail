@@ -8,7 +8,7 @@
   text-align: center;
 
   @include a-partir-de(lg) {
-    padding: 0;
+    padding: 2rem 0;
   }
 
   .contenu-principal {
@@ -58,7 +58,7 @@
         align-self: stretch;
         justify-content: center;
         align-items: center;
-        padding: 178px 0;
+        padding: 5.375rem 0;
       }
 
       .contenu-secondaire {
@@ -66,6 +66,7 @@
         display: flex;
         justify-content: center;
         flex-direction: column;
+        border-radius: 0.5rem;
         background: {
           image: url('/assets/images/motif-fond-heros-bleu.avif');
           repeat: no-repeat;
