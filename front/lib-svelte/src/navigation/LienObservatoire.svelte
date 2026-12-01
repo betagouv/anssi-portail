@@ -1,12 +1,12 @@
-<script lang="ts"></script>
+<script lang="ts">
+  import Lien from '@ui/Lien.svelte';
+</script>
 
-<dsfr-button
-  label="Data cyber"
-  kind="tertiary-no-outline"
-  size="sm"
-  has-icon
-  icon="line-chart-line"
-  icon-place="left"
-  markup="a"
+<Lien
+  apparence="bouton"
+  libelle="Data cyber"
+  type="tertiaire-sans-bordure"
+  taille="sm"
+  icone="line-chart-line"
   href="/observatoire"
-></dsfr-button>
+></Lien>
