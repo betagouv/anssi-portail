@@ -446,6 +446,7 @@ export const configurationDeTestDuServeur: ConfigurationServeur = {
   adaptateurHorloge: fauxAdaptateurHorloge,
   adaptateurJWT: fauxAdaptateurJWT,
   adaptateurMonAideCyber: fauxAdaptateurMonAideCyber,
+  adaptateurObservatoireMAC: new AdaptateurObservatoireMACMemoire(),
   adaptateurOIDC: fauxAdaptateurOIDC,
   adaptateurProfilAnssi: fauxAdaptateurProfilAnssi,
   adaptateurRechercheEntreprise: fauxAdaptateurRechercheEntreprise,

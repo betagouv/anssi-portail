@@ -8,6 +8,7 @@ import { filetRouteAsynchrone } from './middlewares/middleware.js';
 import { corpsVide, valideCorpsRequete } from './zod.js';
 
 export const ressourceStatistiques = ({
+  adaptateurObservatoireMAC,
   adaptateurStatistiqueMiniTests,
   adaptateurStatistiqueParcours,
   entrepotUtilisateur,
@@ -20,6 +21,7 @@ export const ressourceStatistiques = ({
     valideCorpsRequete(corpsVide),
     filetRouteAsynchrone(async (_requete: Request, reponse: Response) => {
       const statistiques = await calculeStatistiques({
+        adaptateurObservatoireMAC,
         entrepôtRésultatTestMaturité,
         entrepotUtilisateur,
         adaptateurStatistiqueMiniTests,

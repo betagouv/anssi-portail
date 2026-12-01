@@ -1,3 +1,5 @@
+import { AdaptateurObservatoireMAC } from '@infra/observatoireDesDonnees/adaptateurObservatoireMAC.js';
+
 import { AdaptateurStatistiqueParcours } from './adaptateurStatistiqueParcours.js';
 import { EntrepotUtilisateur } from './entrepotUtilisateur.js';
 import { AdaptateurStatistiqueMiniTests } from './mini-tests/adaptateurStatistiqueMiniTests.js';
@@ -32,11 +34,13 @@ export type Statistiques = {
 };
 
 export const calculeStatistiques = async ({
+  adaptateurObservatoireMAC,
   adaptateurStatistiqueMiniTests,
   adaptateurStatistiqueParcours,
   entrepôtRésultatTestMaturité,
   entrepotUtilisateur,
 }: {
+  adaptateurObservatoireMAC: AdaptateurObservatoireMAC;
   adaptateurStatistiqueMiniTests: AdaptateurStatistiqueMiniTests;
   adaptateurStatistiqueParcours: AdaptateurStatistiqueParcours;
   entrepôtRésultatTestMaturité: EntrepôtRésultatTestMaturité;
@@ -73,13 +77,14 @@ export const calculeStatistiques = async ({
   );
   const miniTests = await adaptateurStatistiqueMiniTests.nombreDeMiniTestsRéalisés();
   const nombreDeParcoursDémarrés = await adaptateurStatistiqueParcours.nombreDeParcoursDémarrés();
+  const diagnostics = await adaptateurObservatoireMAC.dernierNombreDeDiagnostics();
   return {
     utilisateursInscrits: await entrepotUtilisateur.taille(),
     testsMaturite: {
       total: await entrepôtRésultatTestMaturité.taille(),
       parNiveau,
     },
-    diagnosticsCyber: 7280,
+    diagnosticsCyber: diagnostics?.total ?? 0,
     satisfactionUtilisateur: SATISFACTION_UTILISATEUR,
     miniTests,
     parcoursSécurisation: {

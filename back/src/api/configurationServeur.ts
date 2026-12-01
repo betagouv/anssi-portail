@@ -37,6 +37,7 @@ import { AdaptateurMonAideCyber } from '@infra/adaptateurMonAideCyber.js';
 import { AdaptateurProfilAnssi } from '@infra/adaptateurProfilAnssi.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 import { GenerateurImage } from '@infra/generateurImage.js';
+import { AdaptateurObservatoireMAC } from '@infra/observatoireDesDonnees/adaptateurObservatoireMAC.js';
 
 import { AdaptateurJWT } from './adaptateurJWT.js';
 import { FournisseurChemin } from './fournisseurChemin.js';
@@ -63,6 +64,7 @@ export type ConfigurationServeur = {
   adaptateurHorloge: AdaptateurHorloge;
   adaptateurJWT: AdaptateurJWT;
   adaptateurMonAideCyber: AdaptateurMonAideCyber;
+  adaptateurObservatoireMAC: AdaptateurObservatoireMAC;
   adaptateurOIDC: AdaptateurOIDC;
   adaptateurProfilAnssi: AdaptateurProfilAnssi;
   adaptateurRechercheEntreprise: AdaptateurRechercheEntreprise;

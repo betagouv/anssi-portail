@@ -78,10 +78,28 @@ describe('La ressource Statistiques', () => {
       expect(reponse.body.testsMaturite.total).toBe(3);
     });
 
-    it('renvoie le nombre de diagnostics cyber', async () => {
+    it('renvoie le dernier nombre de diagnostics cyber connu', async () => {
+      serveur = creeServeur({
+        ...configurationDeTestDuServeur,
+        adaptateurObservatoireMAC: {
+          dernierNombreDeDiagnostics: async () => ({ total: 1234, date: new Date('2026-11-30') }),
+        },
+      });
+
       const reponse = await request(serveur).get('/api/statistiques');
 
-      expect(Number.isInteger(reponse.body.diagnosticsCyber)).toBe(true);
+      expect(reponse.body.diagnosticsCyber).toBe(1234);
+    });
+
+    it("renvoie zéro diagnostic cyber lorsqu'aucun nombre n'est connu", async () => {
+      serveur = creeServeur({
+        ...configurationDeTestDuServeur,
+        adaptateurObservatoireMAC: { dernierNombreDeDiagnostics: async () => null },
+      });
+
+      const reponse = await request(serveur).get('/api/statistiques');
+
+      expect(reponse.body.diagnosticsCyber).toBe(0);
     });
 
     it('renvoie la satisfaction utilisateur', async () => {
