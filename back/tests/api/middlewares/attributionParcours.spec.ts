@@ -19,32 +19,61 @@ describe("Le middleware d'attribution de parcours", () => {
     busEvenements = fabriqueBusPourLesTests(fauxRapporteur);
   });
   describe("lorsque l'utilisateur n'a pas de parcours", () => {
-    it('le rattache à un parcours', async () => {
-      const utilisateur = new ConstructeurDUtilisateur().avecLEmail('chuck@yopmail.com').construis();
-      await entrepotUtilisateur.ajoute(utilisateur);
-      const attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
-      const suite = vi.fn();
-      const requête = {
-        originalUrl: '/parcours-complet',
-        query: {
-          mtm_campaign: 'campagne_2026_NA',
-          pageSource: 'landing-parcours-securisation-bandeau',
-        },
-        utilisateur,
-      } as Partial<Request>;
+    describe('le rattache à un parcours', () => {
+      it('en se basant sur le chemin visité', async () => {
+        const utilisateur = new ConstructeurDUtilisateur().avecLEmail('chuck@yopmail.com').construis();
+        await entrepotUtilisateur.ajoute(utilisateur);
+        const attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
+        const suite = vi.fn();
+        const requête = {
+          originalUrl: '/',
+          query: {
+            mtm_campaign: 'campagne_2026_NA',
+            pageSource: 'landing-parcours-securisation-bandeau',
+          },
+          utilisateur,
+        } as Partial<Request>;
 
-      await attributionParcours('complet')(requête as Request, {} as Response, suite);
+        await attributionParcours('complet')(requête as Request, {} as Response, suite);
 
-      const utilisateurMitÀJour = await entrepotUtilisateur.parEmailHache(utilisateur.emailHache());
+        const utilisateurMitÀJour = await entrepotUtilisateur.parEmailHache(utilisateur.emailHache());
 
-      const evenement = busEvenements.recupereEvenement(ParcoursRejoint);
-      expect(utilisateurMitÀJour?.parcoursActuel()).toBe('complet');
-      expect(evenement?.email).toBe('chuck@yopmail.com');
-      expect(evenement?.parcours).toBe('complet');
-      expect(evenement?.motif).toBe('visite-page-module');
-      expect(evenement?.suivi?.campagne).toBe('campagne_2026_NA');
-      expect(evenement?.suivi?.source).toBe('landing-parcours-securisation-bandeau');
-      expect(suite).toHaveBeenCalledOnce();
+        const evenement = busEvenements.recupereEvenement(ParcoursRejoint);
+        expect(utilisateurMitÀJour?.parcoursActuel()).toBe('complet');
+        expect(evenement?.email).toBe('chuck@yopmail.com');
+        expect(evenement?.parcours).toBe('complet');
+        expect(evenement?.motif).toBe('visite-page-module');
+        expect(evenement?.suivi?.campagne).toBe('campagne_2026_NA');
+        expect(evenement?.suivi?.source).toBe('landing-parcours-securisation-bandeau');
+        expect(suite).toHaveBeenCalledOnce();
+      });
+
+      it('en se basant sur le paramètre parcoursCible en priorité', async () => {
+        const utilisateur = new ConstructeurDUtilisateur().avecLEmail('chuck@yopmail.com').construis();
+        await entrepotUtilisateur.ajoute(utilisateur);
+        const attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
+        const suite = vi.fn();
+        const requête = {
+          originalUrl: '/',
+          query: {
+            pageSource: 'espace-connecté-encart-présentation-parcours-complet',
+            parcoursCible: 'complet',
+          },
+          utilisateur,
+        } as Partial<Request>;
+
+        await attributionParcours('allégé')(requête as Request, {} as Response, suite);
+
+        const utilisateurMitÀJour = await entrepotUtilisateur.parEmailHache(utilisateur.emailHache());
+
+        const evenement = busEvenements.recupereEvenement(ParcoursRejoint);
+        expect(utilisateurMitÀJour?.parcoursActuel()).toBe('complet');
+        expect(evenement?.email).toBe('chuck@yopmail.com');
+        expect(evenement?.parcours).toBe('complet');
+        expect(evenement?.motif).toBe('visite-page-module');
+        expect(evenement?.suivi?.source).toBe('espace-connecté-encart-présentation-parcours-complet');
+        expect(suite).toHaveBeenCalledOnce();
+      });
     });
   });
 
@@ -57,7 +86,7 @@ describe("Le middleware d'attribution de parcours", () => {
       await entrepotUtilisateur.ajoute(utilisateur);
       const attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
       const requête = {
-        originalUrl: '/parcours-complet',
+        originalUrl: '/',
         utilisateur,
         query: {},
       } as Partial<Request>;
@@ -77,7 +106,7 @@ describe("Le middleware d'attribution de parcours", () => {
       const attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
       const suite = vi.fn();
       const requête = {
-        originalUrl: '/parcours-complet',
+        originalUrl: '/',
         utilisateur,
         query: {
           campagne: 'campagne_2026_NA',
