@@ -11,6 +11,7 @@ strictDepBuilds: false
 
 overrides:
   'body-parser@>=2.0.0 <2.4.0': ^2.4.0
+  axios: '>=1.21.0'
 
 allowBuilds:
   '@lab-anssi/lib': false
@@ -23,7 +24,7 @@ allowBuilds:
 catalog:
   '@lab-anssi/ui-kit': 2.2.0
   '@types/node': ^26.0.0
-  axios: ^1.18.0
+  axios: ^1.21.0
   entities: ^9.0.0
   isomorphic-dompurify: ^4.0.0
   pdfjs-dist: ^6.2.108
