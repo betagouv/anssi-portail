@@ -45,7 +45,7 @@ import { fabriqueAdaptateurProfilAnssi } from '@infra/adaptateurProfilAnssi.js';
 import { AdaptateurRechercheEntrepriseGouv } from '@infra/adaptateurRechercheEntrepriseGouv.js';
 import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMemoire.js';
 import { AdaptateurStatistiqueMiniTestsPostgres } from '@infra/adaptateurStatistiqueMiniTestsPostgres.js';
-import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMémoire.js';
+import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMemoire.js';
 import { AdaptateurStatistiqueParcoursPostgres } from '@infra/adaptateurStatistiqueParcoursPostgres.js';
 import { EntrepôtArticleCrisp } from '@infra/blog/entrepotArticleCrisp.js';
 import { fabriqueAdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
