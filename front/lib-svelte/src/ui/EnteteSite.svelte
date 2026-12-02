@@ -26,34 +26,41 @@
   hasNavigation={!sansNavigation}
   navigationId="menu-principal"
 >
-  <svelte:fragment slot="headerbadge">
+  {#snippet headerbadge()}
     <BadgeAgentAnssi />
-  </svelte:fragment>
-  <svelte:fragment slot="toolLinks">
+  {/snippet}
+  {#snippet toolLinks()}
     <ZoneIdentification />
-  </svelte:fragment>
-  <svelte:fragment slot="modalToolLinks">
+  {/snippet}
+  {#snippet toolLinksSlot()}
+    <ZoneIdentification />
+  {/snippet}
+  {#snippet modalToolLinks()}
     {#if observatoireActivé}
       <LienObservatoire />
     {/if}
     <ZoneIdentification />
-  </svelte:fragment>
-  <div slot="beforetoolslinks" class="acces-rapides">
-    {#if observatoireActivé}
-      <LienObservatoire />
-    {/if}
-    <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
-  </div>
-  <div slot="beforenavbarbuttons">
-    <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
-  </div>
-  <svelte:fragment slot="navigation">
+  {/snippet}
+  {#snippet beforetoolslinks()}
+    <div class="acces-rapides">
+      {#if observatoireActivé}
+        <LienObservatoire />
+      {/if}
+      <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
+    </div>
+  {/snippet}
+  {#snippet beforenavbarbuttons()}
+    <div>
+      <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
+    </div>
+  {/snippet}
+  {#snippet navigation()}
     {#if !sansNavigation}
       <div id="navigation">
         <Navigation />
       </div>
     {/if}
-  </svelte:fragment>
+  {/snippet}
 </DsfrHeader>
 
 <style lang="scss">
