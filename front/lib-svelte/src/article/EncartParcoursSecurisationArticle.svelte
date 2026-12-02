@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
 
   import { afficheBadgeCyberdépart } from '@plateforme/environnement';
-  import BadgeOrganisationsAccompagnes from '@demande-aide-mon-aide-cyber/BadgeOrganisationsAccompagnées.svelte';
+  import BadgeOrganisationsAccompagnes from '@demande-aide-mon-aide-cyber/BadgeOrganisationsAccompagnees.svelte';
   import IllustrationHerosParcoursBasique from '@parcours-securisation/animation/IllustrationHerosParcoursBasique.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import Lien from '@ui/Lien.svelte';
