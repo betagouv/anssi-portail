@@ -28,7 +28,8 @@ export type BlocMesuré =
 
 /** Partie d'un bloc posée sur une page. `début` et `fin` (exclue) désignent des éléments de liste ou des lignes. */
 type FragmentPage =
-  { indexBloc: number; sorte: 'bloc' } | { indexBloc: number; sorte: 'plage'; début: number; fin: number };
+  | { indexBloc: number; sorte: 'bloc' }
+  | { indexBloc: number; sorte: 'plage'; début: number; fin: number };
 
 export type PagePaginée = {
   fragments: FragmentPage[];
