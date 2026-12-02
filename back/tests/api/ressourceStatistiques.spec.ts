@@ -11,7 +11,7 @@ import { EntrepôtRésultatTestMaturité } from '@metier/mini-tests/maturite-cyb
 import { Statistiques } from '@metier/statistiques.js';
 import { creeServeur } from '@api/msc/index.js';
 import { AdaptateurMonAideCyber } from '@infra/adaptateurMonAideCyber.js';
-import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMémoire.js';
+import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMemoire.js';
 import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMémoire.js';
 
 import { ResultatTestMaturiteCreateur } from '../metier/mini-tests/maturite-cyber/ResultatTestMaturiteCreateur.js';

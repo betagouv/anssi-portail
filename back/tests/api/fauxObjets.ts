@@ -30,7 +30,7 @@ import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
 import { adaptateurMonAideCyberVide } from '@infra/adaptateurMonAideCyberVide.js';
 import { AdaptateurProfilAnssi } from '@infra/adaptateurProfilAnssi.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
-import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMémoire.js';
+import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMemoire.js';
 import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMémoire.js';
 import { AdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';

@@ -43,7 +43,7 @@ import { fabriqueAdaptateurJournal } from '@infra/adaptateurJournal.js';
 import { fabriqueAdaptateurMonAideCyber } from '@infra/adaptateurMonAideCyber.js';
 import { fabriqueAdaptateurProfilAnssi } from '@infra/adaptateurProfilAnssi.js';
 import { AdaptateurRechercheEntrepriseGouv } from '@infra/adaptateurRechercheEntrepriseGouv.js';
-import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMémoire.js';
+import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMemoire.js';
 import { AdaptateurStatistiqueMiniTestsPostgres } from '@infra/adaptateurStatistiqueMiniTestsPostgres.js';
 import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMémoire.js';
 import { AdaptateurStatistiqueParcoursPostgres } from '@infra/adaptateurStatistiqueParcoursPostgres.js';
