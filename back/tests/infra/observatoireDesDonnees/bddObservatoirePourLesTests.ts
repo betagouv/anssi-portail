@@ -19,6 +19,7 @@ export const creeBddObservatoirePourLesTests = async () => {
       table.string('departement');
       table.string('secteur_activite');
       table.string('type_organisation');
+      table.boolean('supprime').notNullable().defaultTo(false);
     })
     .createTable('mesures_faites', (table) => {
       table.string('id_hash_service').references('id_hash').inTable('mss.services_crees').notNullable();

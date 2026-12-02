@@ -9,11 +9,11 @@ export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoire
   constructor(private readonly knex: Knex) {}
 
   async totalServices(): Promise<number> {
-    return total(this.services());
+    return total(this.servicesNonSupprimés());
   }
 
   async cumulMensuelServices(): Promise<CumulMensuel[]> {
-    return cumulMensuel(this.knex, this.services(), 'date_creation');
+    return cumulMensuel(this.knex, this.servicesNonSupprimés(), 'date_creation');
   }
 
   async mesuresFaitesParMois(): Promise<TotalMensuel[]> {
@@ -26,7 +26,7 @@ export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoire
       GROUP BY date
       ORDER BY date
     `;
-    return this.requete<TotalMensuel>(sql);
+    return this.requête<TotalMensuel>(sql);
   }
 
   async servicesParNiveauSecurite(): Promise<TotalParNiveauSecurite[]> {
@@ -43,7 +43,7 @@ export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoire
                  WHEN 'Importants' THEN 3
                END
     `;
-    return this.requete<TotalParNiveauSecurite>(sql);
+    return this.requête<TotalParNiveauSecurite>(sql, this.servicesNonSupprimés());
   }
 
   async cumulMensuelHomologations(): Promise<CumulMensuel[]> {
@@ -56,7 +56,7 @@ export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoire
       GROUP BY date
       ORDER BY date
     `;
-    return this.requete<CumulMensuel>(sql);
+    return this.requête<CumulMensuel>(sql);
   }
 
   async dateDerniereExecution(): Promise<Date | null> {
@@ -64,7 +64,7 @@ export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoire
       SELECT MAX(date_execution) AS "date"
       FROM mss.executions
     `;
-    const [{ date }] = await this.requete<{ date: Date | null }>(sql);
+    const [{ date }] = await this.requête<{ date: Date | null }>(sql);
     return date;
   }
 
@@ -72,8 +72,12 @@ export class AdaptateurObservatoireMSSPostgres implements AdaptateurObservatoire
     return this.knex('mss.services_crees');
   }
 
-  private async requete<T>(sql: string): Promise<T[]> {
-    const { rows } = await this.knex.raw<{ rows: T[] }>(sql, { services: this.services() });
+  private servicesNonSupprimés() {
+    return this.services().where({ supprime: false });
+  }
+
+  private async requête<T>(sql: string, services = this.services()): Promise<T[]> {
+    const { rows } = await this.knex.raw<{ rows: T[] }>(sql, { services });
     return rows;
   }
 }
