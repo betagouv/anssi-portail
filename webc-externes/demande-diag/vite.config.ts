@@ -6,9 +6,9 @@ import { defineConfig } from 'vite';
 
 import { remplaceVersionsDansPhp } from './plugin/remplaceVersionsDansPhp';
 
-const rootPkgPath = resolve(__dirname, '..', '..', 'package.json');
-const pkg = JSON.parse(readFileSync(rootPkgPath, 'utf-8'));
-const version_lab_ui_kit = pkg.devDependencies?.['@lab-anssi/ui-kit'];
+const espaceDeTravail = readFileSync(resolve(__dirname, '..', '..', 'pnpm-workspace.yaml'), 'utf-8');
+const catalogue = new RegExp(/^catalog:\n((?: {2}.*\n?)+)/m).exec(espaceDeTravail)?.[1] ?? '';
+const version_lab_ui_kit = new RegExp(/^\s*['"]?@lab-anssi\/ui-kit['"]?:\s*['"]?([^\s'"#]+)/m).exec(catalogue)?.[1];
 
 export default defineConfig({
   build: {
