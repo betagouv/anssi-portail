@@ -8,6 +8,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.spec.ts'],
     environment: 'node',
+    pool: 'vmForks',
     allowOnly: false,
     restoreMocks: true,
     unstubEnvs: true,
