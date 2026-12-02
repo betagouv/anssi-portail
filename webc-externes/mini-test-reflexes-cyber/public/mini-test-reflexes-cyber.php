@@ -8,6 +8,13 @@ function lab_anssi_ajoute_assets_mini_test_reflexes_cyber() {
         '<VERSION_UI_KIT>',
         'screen'
     );
+    wp_enqueue_style(
+        'lab-anssi-ui-kit-icons-styles',
+        'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com/<VERSION_UI_KIT>/dsfr-icons.css',
+        array( 'lab-anssi-ui-kit-styles' ),
+        '<VERSION_UI_KIT>',
+        'screen'
+    );
     wp_enqueue_script(
         'lab-anssi-ui-kit-script',
         'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com/<VERSION_UI_KIT>/lab-anssi-ui-kit.iife.js',
