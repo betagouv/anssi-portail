@@ -12,7 +12,7 @@ import { Statistiques } from '@metier/statistiques.js';
 import { creeServeur } from '@api/msc/index.js';
 import { AdaptateurMonAideCyber } from '@infra/adaptateurMonAideCyber.js';
 import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMemoire.js';
-import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMémoire.js';
+import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMemoire.js';
 
 import { ResultatTestMaturiteCreateur } from '../metier/mini-tests/maturite-cyber/ResultatTestMaturiteCreateur.js';
 import { EntrepôtRésultatTestMaturitéMémoire } from '../persistance/entrepotResultatTestMaturiteMemoire.js';
