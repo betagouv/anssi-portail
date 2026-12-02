@@ -29,6 +29,37 @@ require_once( get_stylesheet_directory() . '/lab-anssi/mini-test-expostion.php' 
 
 ## Intégration dans les pages HTML
 
+Dans la balise `<head>` de la page, ajouter les feuilles de style et scripts nécessaires (remplacer `prod` par `demo`
+pour l'environnement de démonstration) :
+
 ```html
-<lab-anssi-mini-test-expostion></lab-anssi-mini-test-expostion>
+<link
+  rel="stylesheet"
+  href="https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com/2.2.0/dsfr-variables.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com/2.2.0/dsfr-icons.css"
+/>
+<script
+  defer
+  src="https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com/2.2.0/lab-anssi-ui-kit.iife.js"
+></script>
+<link
+  rel="stylesheet"
+  href="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/prod/mini-test-exposition.css"
+/>
+<script
+  defer
+  src="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/prod/mini-test-exposition.iife.js"
+></script>
+```
+
+Les feuilles `dsfr-variables.css` et `dsfr-icons.css` du ui-kit sont toutes deux nécessaires : sans `dsfr-icons.css`,
+les icônes des boutons ne s'affichent pas.
+
+Dans le `<body>`, à l'endroit où afficher le composant :
+
+```html
+<lab-anssi-mini-test-exposition></lab-anssi-mini-test-exposition>
 ```
