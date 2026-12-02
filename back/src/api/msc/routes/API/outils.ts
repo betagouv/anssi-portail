@@ -17,7 +17,7 @@ import { ressourceModeleAnnuaireDeCrise } from '../../../outils/modeleAnnuaireDe
 import { ressourceModèleXslxGénérique } from '../../../outils/modeleXslxGenerique/ressourceModeleXslx.js';
 import { ServiceModèleXslx } from '../../../outils/modeleXslxGenerique/serviceModeleXslx.js';
 import { ressourceRappelIcsGénérique } from '../../../outils/rappelIcsGenerique/ressourceRappelIcs.js';
-import { ressourceModèleDocx } from '../../../outils/ressourceModèleDocx.js';
+import { ressourceModèleDocx } from '../../../outils/ressourceModeleDocx.js';
 import { ressourceRetoursSurOutil } from '../../../outils/ressourceRetoursSurOutil.js';
 import { enregistreRouteDansExpress } from '../../enregistreRoutes.js';
 
