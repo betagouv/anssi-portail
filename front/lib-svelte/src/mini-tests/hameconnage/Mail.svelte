@@ -4,12 +4,18 @@
   import { mailOuvert } from './hameconnage.store';
   import ReponseMail from './ReponseMail.svelte';
 
-  const corpsDeMails = import.meta.glob<{ default: Component } | undefined>('./corps-de-mail/CorpsMail*.svelte');
+  const corpsDeMails = import.meta.glob<Component<{ urlBase?: string }> | undefined>(
+    './corps-de-mail/CorpsMail*.svelte',
+    {
+      eager: true,
+      import: 'default',
+    }
+  );
   let { urlBase = '' }: { urlBase?: string } = $props();
 
-  const chargeCorpsDeMail = $derived.by(async () => {
+  const CorpsDeMail = $derived.by(() => {
     const id = $mailOuvert?.id.replaceAll('.', '');
-    return (await corpsDeMails[`./corps-de-mail/CorpsMail${id}.svelte`]?.())?.default;
+    return corpsDeMails[`./corps-de-mail/CorpsMail${id}.svelte`];
   });
 </script>
 
@@ -38,11 +44,9 @@
           <p>{$mailOuvert?.destinataire}</p>
         </div>
 
-        {#await chargeCorpsDeMail then CorpsDeMail}
-          {#if CorpsDeMail}
-            <CorpsDeMail {urlBase} />
-          {/if}
-        {/await}
+        {#if CorpsDeMail}
+          <CorpsDeMail {urlBase} />
+        {/if}
       </div>
     </div>
     <p class="texte-mention-xs">

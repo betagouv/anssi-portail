@@ -5,11 +5,14 @@
 
   import { mailOuvert } from './hameconnage.store';
 
-  const contenusDeRéponse = import.meta.glob<{ default: Component } | undefined>('./reponses-mail/ReponseMail*.svelte');
+  const contenusDeRéponse = import.meta.glob<Component | undefined>('./reponses-mail/ReponseMail*.svelte', {
+    eager: true,
+    import: 'default',
+  });
 
-  const chargeContenuDeRéponse = $derived.by(async () => {
+  const ContenuDeRéponse = $derived.by(() => {
     const id = $mailOuvert?.id.replaceAll('.', '');
-    return (await contenusDeRéponse[`./reponses-mail/ReponseMail${id}.svelte`]?.())?.default;
+    return contenusDeRéponse[`./reponses-mail/ReponseMail${id}.svelte`];
   });
 
   const bonneRéponse = $derived($mailOuvert?.réponseUtilisateur === 'bonne');
@@ -27,11 +30,9 @@
     {/if}
   </div>
 
-  {#await chargeContenuDeRéponse then ContenuDeRéponse}
-    {#if ContenuDeRéponse}
-      <ContenuDeRéponse />
-    {/if}
-  {/await}
+  {#if ContenuDeRéponse}
+    <ContenuDeRéponse />
+  {/if}
 </div>
 
 <style lang="scss">
