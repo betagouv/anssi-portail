@@ -197,7 +197,7 @@ catalogs:
       version: 9.0.0
     isomorphic-dompurify:
       specifier: ^4.0.0
-      version: 4.8.0
+      version: 4.9.0
     pdfjs-dist:
       specifier: ^6.2.108
       version: 6.5.438
@@ -353,7 +353,7 @@ importers:
         version: 3.12.1
       isomorphic-dompurify:
         specifier: 'catalog:'
-        version: 4.8.0(@napi-rs/canvas@1.2.0)(@noble/hashes@1.8.0)
+        version: 4.9.0(@napi-rs/canvas@1.2.0)(@noble/hashes@1.8.0)
       jsdom:
         specifier: ^31.0.0
         version: 31.0.1(@napi-rs/canvas@1.2.0)(@noble/hashes@1.8.0)
@@ -505,7 +505,7 @@ importers:
         version: 9.0.0
       isomorphic-dompurify:
         specifier: 'catalog:'
-        version: 4.8.0(@napi-rs/canvas@1.2.0)(@noble/hashes@1.8.0)
+        version: 4.9.0(@napi-rs/canvas@1.2.0)(@noble/hashes@1.8.0)
       svelte:
         specifier: 'catalog:'
         version: 5.59.1(@typescript-eslint/types@8.74.0)
@@ -612,7 +612,7 @@ importers:
         version: 9.0.0
       isomorphic-dompurify:
         specifier: 'catalog:'
-        version: 4.8.0(@napi-rs/canvas@1.2.0)(@noble/hashes@1.8.0)
+        version: 4.9.0(@napi-rs/canvas@1.2.0)(@noble/hashes@1.8.0)
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -3742,8 +3742,8 @@ packages:
   iso8601-duration@2.1.4:
     resolution: {integrity: sha512-2TuWcuR6W0OhFZQDAY+jDUp9FC2fVTDgxTtbN0nFBfwmUA6HTqXc0wx2tIBVd/FhRp4CnJbDgCv3sCeTPMQbew==}
 
-  isomorphic-dompurify@4.8.0:
-    resolution: {integrity: sha512-NeJbMkmJQ72DudwaDP5OvMTmRTv0Rgp8oRIEpbGtxzIgKoALAE0D7lpvRRiX4fpnGrlIIGjrh92bl3XdsqYDQw==}
+  isomorphic-dompurify@4.9.0:
+    resolution: {integrity: sha512-gTO8ioZ3RBtX8PBPHkJdwe01tmNP/BGZpyIO5MC6Uf/R6lPOwYanX62JjabQIv2d2QyTTaOWdGx2GvQ9/eKNAw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
   isomorphic-git@1.41.9:
@@ -8233,7 +8233,7 @@ snapshots:
 
   iso8601-duration@2.1.4: {}
 
-  isomorphic-dompurify@4.8.0(@napi-rs/canvas@1.2.0)(@noble/hashes@1.8.0):
+  isomorphic-dompurify@4.9.0(@napi-rs/canvas@1.2.0)(@noble/hashes@1.8.0):
     dependencies:
       dompurify: 3.5.0
       jsdom: 31.0.1(@napi-rs/canvas@1.2.0)(@noble/hashes@1.8.0)
