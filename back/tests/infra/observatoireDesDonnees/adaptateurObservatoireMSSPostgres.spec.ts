@@ -42,6 +42,18 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
 
       expect(total).toBe(2);
     });
+
+    it('ne compte pas les services supprimés de MSS', async () => {
+      await trx('mss.services_crees').insert([
+        { id_hash: 'service-actif' },
+        { id_hash: 'service-supprimé', supprime: true },
+      ]);
+      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
+
+      const total = await adaptateur.totalServices();
+
+      expect(total).toBe(1);
+    });
   });
 
   describe('concernant le cumul mensuel des services', () => {
@@ -76,6 +88,18 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
         { mois: '2026-03', cumul: 2 },
       ]);
     });
+
+    it('ignore les services supprimés de MSS', async () => {
+      await trx('mss.services_crees').insert([
+        { id_hash: 'service-actif', date_creation: '2026-01-05' },
+        { id_hash: 'service-supprimé', date_creation: '2026-01-20', supprime: true },
+      ]);
+      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
+
+      const cumul = await adaptateur.cumulMensuelServices();
+
+      expect(cumul).toStrictEqual([{ mois: '2026-01', cumul: 1 }]);
+    });
   });
 
   describe('concernant les mesures faites par mois', () => {
@@ -100,6 +124,20 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       const mesures = await adaptateur.mesuresFaitesParMois();
 
       expect(mesures).toStrictEqual([{ mois: '2026-02', total: 7 }]);
+    });
+
+    it('compte les mesures des services supprimés de MSS, pour ne pas perdre leurs faiblesses corrigées', async () => {
+      await trx('mss.services_crees').insert({ id_hash: 'service-supprimé', supprime: true });
+      await trx('mss.mesures_faites').insert({
+        id_hash_service: 'service-supprimé',
+        date: '2026-03-01',
+        total_faites: 4,
+      });
+      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
+
+      const mesures = await adaptateur.mesuresFaitesParMois();
+
+      expect(mesures).toStrictEqual([{ mois: '2026-02', total: 4 }]);
     });
   });
 
@@ -144,6 +182,18 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
 
       expect(services).toStrictEqual([{ niveauSecurite: 'Modérés', total: 1 }]);
     });
+
+    it('ignore les services supprimés de MSS', async () => {
+      await trx('mss.services_crees').insert([
+        { id_hash: 'service-actif', niveau_securite: 'Modérés' },
+        { id_hash: 'service-supprimé', niveau_securite: 'Modérés', supprime: true },
+      ]);
+      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
+
+      const services = await adaptateur.servicesParNiveauSecurite();
+
+      expect(services).toStrictEqual([{ niveauSecurite: 'Modérés', total: 1 }]);
+    });
   });
 
   describe('concernant le cumul mensuel des homologations', () => {
@@ -172,6 +222,20 @@ describe("L'adaptateur de l'observatoire des données PostgreSQL", () => {
       const homologations = await adaptateur.cumulMensuelHomologations();
 
       expect(homologations).toStrictEqual([{ mois: '2026-02', cumul: 5 }]);
+    });
+
+    it('compte les homologations des services supprimés de MSS', async () => {
+      await trx('mss.services_crees').insert({ id_hash: 'service-supprimé', supprime: true });
+      await trx('mss.homologations_realisees').insert({
+        id_hash_service: 'service-supprimé',
+        date: '2026-03-01',
+        total_realisees: 2,
+      });
+      const adaptateur = new AdaptateurObservatoireMSSPostgres(trx);
+
+      const homologations = await adaptateur.cumulMensuelHomologations();
+
+      expect(homologations).toStrictEqual([{ mois: '2026-02', cumul: 2 }]);
     });
   });
 
