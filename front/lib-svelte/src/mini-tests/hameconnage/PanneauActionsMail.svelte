@@ -6,6 +6,7 @@
   import {
     idCorrélation,
     mailOuvert,
+    nAPasEncoreRépondu,
     nombreDeBonnesRéponses,
     nombreDeQuestions,
     scoreFinalAffiché,
@@ -38,7 +39,10 @@
     );
   };
   const tousLesMailsOntUneRéponse = $derived($tousLesMails.every((mail) => mail.réponseUtilisateur));
-  const refermeLeMail = () => ($mailOuvert = undefined);
+  const refermeLeMail = () => {
+    $mailOuvert = undefined;
+    $nAPasEncoreRépondu = false;
+  };
   const obtenirLeRésultat = () => ($scoreFinalAffiché = true);
 </script>
 

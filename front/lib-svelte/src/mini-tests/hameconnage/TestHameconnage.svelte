@@ -1,11 +1,12 @@
 <script lang="ts">
+  import Alerte from '@ui/Alerte.svelte';
   import CanonAConfetti from '@ui/CanonAConfetti.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
   import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
 
   import BoiteMail from './BoiteMail.svelte';
-  import { mailOuvert, scoreFinalAffiché } from './hameconnage.store';
+  import { mailOuvert, nAPasEncoreRépondu, scoreFinalAffiché } from './hameconnage.store';
   import Mail from './Mail.svelte';
   import PanneauActionsMail from './PanneauActionsMail.svelte';
   import PanneauLateral from './PanneauLateral.svelte';
@@ -35,10 +36,21 @@
       <EnteteAutonome {urlBase} />
     {/if}
     <h1 class="fr-h6">Hameçonnage&nbsp;: saurez-vous distinguer le mail légitime du faux&#8239;?</h1>
-    <p class="texte-standard-md">
-      Ouvrez les 9 emails de la boîte de réception. Pour chacun, indiquez s’il est légitime ou s’il s’agit d’une
-      tentative de hameçonnage.
-    </p>
+    {#if $mailOuvert}
+      {#if $nAPasEncoreRépondu}
+        <div class="note-informative">
+          <Alerte type="information" estRejetable taille="md" titre="Astuce sur mobile et tablette">
+            Maintenez votre doigt quelques instants sur le lien pour vérifier la redirection. Une astuce à garder pour
+            vos e-mails et messages du quotidien.
+          </Alerte>
+        </div>
+      {/if}
+    {:else}
+      <p class="texte-standard-md">
+        Ouvrez les 9 emails de la boîte de réception. Pour chacun, indiquez s’il est légitime ou s’il s’agit d’une
+        tentative de hameçonnage.
+      </p>
+    {/if}
     <div class="conteneur">
       <PanneauLateral {urlBase} />
       {#if $mailOuvert}
@@ -78,6 +90,13 @@
 
         @include a-partir-de(lg) {
           margin-bottom: 2rem;
+        }
+      }
+
+      .note-informative {
+        margin-bottom: 1.5rem;
+        @include a-partir-de(lg) {
+          display: none;
         }
       }
     }
