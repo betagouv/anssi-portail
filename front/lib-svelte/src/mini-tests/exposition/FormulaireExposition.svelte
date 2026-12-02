@@ -1,6 +1,6 @@
 <script lang="ts">
   import { enPropriétéWebC } from '@plateforme/webComponent';
-  import { publieRéponseQuestionnaireExposition } from '@passerelles/mini-tests/publicationRéponses';
+  import { publieRéponseQuestionnaireExposition } from '@passerelles/mini-tests/publicationReponses';
   import Bouton from '@ui/Bouton.svelte';
   import GroupeDeCasesACocher from '@ui/GroupeDeCasesACocher.svelte';
 
