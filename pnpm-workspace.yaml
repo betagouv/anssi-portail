@@ -1,23 +1,23 @@
 color: always
 packages:
-  - '*'
+  - "*"
   - front/lib-svelte
   - webc-externes/*
-  - '!_site'
+  - "!_site"
 
 minimumReleaseAge: 10080 # 7 jours (exprimé en minutes)
 preferFrozenLockfile: true
 strictDepBuilds: false
 
 overrides:
-  'body-parser@>=2.0.0 <2.4.0': ^2.4.0
-  axios: '>=1.21.0'
+  "body-parser@>=2.0.0 <2.4.0": ^2.4.0
+  axios: ">=1.21.0"
 
 allowBuilds:
-  '@lab-anssi/lib': false
-  '@lab-anssi/ui-kit': false
-  '@parcel/watcher': false
-  '@sentry/cli': false
+  "@lab-anssi/lib": false
+  "@lab-anssi/ui-kit": false
+  "@parcel/watcher": false
+  "@sentry/cli": false
   bcrypt: false
   esbuild: false
 
@@ -28,12 +28,11 @@ catalog:
   entities: ^9.0.0
   isomorphic-dompurify: ^4.0.0
   pdfjs-dist: ^6.2.108
-  prettier: 3.10.2
   svelte: 5.60.2
   tsx: ^4.23.12
   uuid: ^14.0.1
   vitest: ^5.0.0
 
 minimumReleaseAgeExclude:
-  - '@lab-anssi/ui-kit'
-  - '@lab-anssi/lib'
+  - "@lab-anssi/ui-kit"
+  - "@lab-anssi/lib"
