@@ -14,7 +14,7 @@
   import InterlocuteursParcoursSecurisation from '../InterlocuteursParcoursSecurisation.svelte';
   import RetourUtilisateurSurParcours from '../RetourUtilisateurSurParcours.svelte';
   import BoiteAOutils from './boite-a-outils/BoiteAOutils.svelte';
-  import CartesLiensProcédures from './CartesLiensProcédures.svelte';
+  import CartesLiensProcédures from './CartesLiensProcedures.svelte';
   import type { Mesure } from './mesure';
   import PriseEnCompteMesure from './PriseEnCompteMesure.svelte';
 
