@@ -8,7 +8,7 @@ import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { creeServeur } from '@api/msc/index.js';
 
 import { EntrepotMesureMemoire } from '../../persistance/entrepotMesureMemoire.js';
-import { EntrepôtModuleMémoire } from '../../persistance/entrepôtModuleMémoire.js';
+import { EntrepôtModuleMémoire } from '../../persistance/entrepotModuleMemoire.js';
 import { EntrepotUtilisateurMemoire } from '../../persistance/entrepotUtilisateurMemoire.js';
 import { encodeSession } from '../cookie.js';
 import { configurationDeTestDuServeur } from '../fauxObjets.js';
