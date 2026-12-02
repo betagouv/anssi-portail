@@ -15,9 +15,7 @@
 </script>
 
 <div>
-  <code>
-    {code}
-  </code>
+  <code>{code}</code>
 
   <Bouton
     icone="clipboard-line"
@@ -38,6 +36,8 @@
 
     code {
       background-color: var(--background-alt-grey);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
   }
 </style>

@@ -8,8 +8,9 @@
     lienDémo: string;
     lienProd: string;
     nomDuWebComponent: string;
+    codeHead?: string;
   };
-  const { fichierPhp, lienDémo, lienProd, nomDuWebComponent }: Props = $props();
+  const { fichierPhp, lienDémo, lienProd, nomDuWebComponent, codeHead }: Props = $props();
 </script>
 
 <h2 class="fr-h4">Installation</h2>
@@ -30,6 +31,13 @@
 
 <hr />
 <h3 class="texte-article-lg">Intégration dans les pages HTML</h3>
+{#if codeHead}
+  <p>
+    Dans la balise <code>&lt;head&gt;</code> de la page, ajouter les feuilles de style et scripts nécessaires&nbsp;:
+  </p>
+  <BlocDeCode code={codeHead} />
+  <p>Dans le <code>&lt;body&gt;</code>, à l'endroit où afficher le composant&nbsp;:</p>
+{/if}
 <BlocDeCode code={`<${nomDuWebComponent}></${nomDuWebComponent}>`} />
 
 <style lang="scss">
