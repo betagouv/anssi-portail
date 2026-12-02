@@ -6,6 +6,7 @@ import type { MailHameçonnage } from './hameconnage';
 export const idCorrélation = uuidv7();
 export const mailOuvert = writable<MailHameçonnage | undefined>();
 export const scoreFinalAffiché = writable(false);
+export const nAPasEncoreRépondu = writable(true);
 export const tousLesMails = writable<MailHameçonnage[]>([
   {
     id: 'ENEDIS',
