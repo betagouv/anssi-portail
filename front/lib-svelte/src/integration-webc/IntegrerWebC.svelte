@@ -8,14 +8,14 @@
   import SectionWebCAccordeon from './SectionWebCAccordeon.svelte';
 
   const urlUiKit = 'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com/2.2.0';
-  const urlWebC = 'https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/prod';
-  const codeHead = (nomMiniTest: string) =>
+  const urlWebC = 'https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com';
+  const codeHead = (nomWebC: string, version = '1.0.0') =>
     [
       `<link rel="stylesheet" href="${urlUiKit}/dsfr-variables.css" />`,
       `<link rel="stylesheet" href="${urlUiKit}/dsfr-icons.css" />`,
       `<script defer src="${urlUiKit}/lab-anssi-ui-kit.iife.js"><\/script>`,
-      `<link rel="stylesheet" href="${urlWebC}/${nomMiniTest}.css" />`,
-      `<script defer src="${urlWebC}/${nomMiniTest}.iife.js"><\/script>`,
+      `<link rel="stylesheet" href="${urlWebC}/${version}/prod/${nomWebC}.css" />`,
+      `<script defer src="${urlWebC}/${version}/prod/${nomWebC}.iife.js"><\/script>`,
     ].join('\n');
 
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Intégrer nos dispositifs' };
@@ -82,6 +82,7 @@
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.2/demo/demande-diag.php"
         lienProd="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.2/prod/demande-diag.php"
         nomDuWebComponent="lab-anssi-demande-diagnostic"
+        codeHead={codeHead('demande-diag', '1.1.2')}
       />
 
       <p>Pour ajouter un SIRET d’aidant, utile pour flécher la demande d’aide&nbsp;:</p>
