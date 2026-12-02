@@ -11,7 +11,7 @@ import { creeServeur } from '@api/msc/index.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 
 import { EntrepotMesureMemoire } from '../../persistance/entrepotMesureMemoire.js';
-import { EntrepôtModuleMémoire } from '../../persistance/entrepôtModuleMémoire.js';
+import { EntrepôtModuleMémoire } from '../../persistance/entrepotModuleMemoire.js';
 import { EntrepotUtilisateurMemoire } from '../../persistance/entrepotUtilisateurMemoire.js';
 import { encodeSession } from '../cookie.js';
 import { configurationDeTestDuServeur, fauxAdaptateurEnvironnement } from '../fauxObjets.js';

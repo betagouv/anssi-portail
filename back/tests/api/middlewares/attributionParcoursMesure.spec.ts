@@ -7,7 +7,7 @@ import { fabriqueAttributionParcoursMesure } from '@api/middlewares/attributionP
 
 import { fabriqueBusPourLesTests, MockBusEvenement } from '../../bus/busPourLesTests.js';
 import { EntrepotMesureMemoire } from '../../persistance/entrepotMesureMemoire.js';
-import { EntrepôtModuleMémoire } from '../../persistance/entrepôtModuleMémoire.js';
+import { EntrepôtModuleMémoire } from '../../persistance/entrepotModuleMemoire.js';
 import { EntrepotUtilisateurMemoire } from '../../persistance/entrepotUtilisateurMemoire.js';
 import { fauxRapporteur } from '../fauxObjets.js';
 import { ConstructeurDeMesure } from '../mesures/constructeurDeMesure.js';

@@ -9,7 +9,7 @@ import { Module } from '@metier/module.js';
 import { Utilisateur } from '@metier/utilisateur.js';
 import { creeServeur } from '@api/msc/index.js';
 
-import { EntrepôtModuleMémoire } from '../../persistance/entrepôtModuleMémoire.js';
+import { EntrepôtModuleMémoire } from '../../persistance/entrepotModuleMemoire.js';
 import { EntrepotUtilisateurMemoire } from '../../persistance/entrepotUtilisateurMemoire.js';
 import { encodeSession } from '../cookie.js';
 import {
