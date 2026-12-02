@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
 
   import { afficheBadgeCyberdépart } from '@plateforme/environnement';
-  import BadgeOrganisationsAccompagnées from '@demande-aide-mon-aide-cyber/BadgeOrganisationsAccompagnées.svelte';
+  import BadgeOrganisationsAccompagnées from '@demande-aide-mon-aide-cyber/BadgeOrganisationsAccompagnees.svelte';
   import Lien from '@ui/Lien.svelte';
   import Popover from '@ui/Popover.svelte';
 
