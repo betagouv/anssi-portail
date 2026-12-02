@@ -3,12 +3,13 @@
 
   import ConnexionCyberdepart from './ConnexionCyberdepart.svelte';
   import ConnexionGenerique from './ConnexionGenerique.svelte';
+  import ConnexionParcoursComplet from './ConnexionParcoursComplet.svelte';
 
   let parcours = $state('');
   onMount(() => {
     const urlRedirection = new URLSearchParams(window.location.search).get('urlRedirection');
     const pageSource = new URL(urlRedirection ?? '/', 'https://msc').pathname;
-    parcours = pageSource === '/modules/1' ? 'allégé' : pageSource === '/parcours-complet' ? 'complet' : '';
+    parcours = pageSource === '/modules/1' ? 'allégé' : pageSource === '/parcours-complet' ? 'complet' : 'générique';
   });
 </script>
 
@@ -16,8 +17,8 @@
   {#if parcours === 'allégé'}
     <ConnexionCyberdepart />
   {:else if parcours === 'complet'}
-    illustration parcours complet
-  {:else}
+    <ConnexionParcoursComplet />
+  {:else if parcours === 'générique'}
     <ConnexionGenerique />
   {/if}
 </div>
