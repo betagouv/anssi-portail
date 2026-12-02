@@ -18,7 +18,6 @@
   hasBrandOperator
   brandOperatorSrc="/assets/images/logo-anssi.svg"
   brandOperatorAlt="MesServicesCyber"
-  brandOperatorStyle="height:4rem"
   brandService="MesServicesCyber"
   hasBrandTagline
   brandTagline="Innovation ANSSI"
@@ -58,6 +57,9 @@
 </DsfrHeader>
 
 <style lang="scss">
+  :global(.fr-header__operator img) {
+    height: 4rem;
+  }
   .acces-rapides {
     display: flex;
     align-items: center;
