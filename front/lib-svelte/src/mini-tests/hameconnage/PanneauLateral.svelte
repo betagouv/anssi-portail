@@ -25,7 +25,7 @@
   aside {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1rem;
 
     @include a-partir-de(lg) {
       width: taille-pour-colonnes(4);

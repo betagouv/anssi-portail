@@ -43,6 +43,9 @@
     $mailOuvert = undefined;
     $nAPasEncoreRépondu = false;
   };
+  const passeAuMailSuivant = () => {
+    $mailOuvert = $tousLesMails.find((mail) => !mail.réponseUtilisateur);
+  };
   const obtenirLeRésultat = () => ($scoreFinalAffiché = true);
 </script>
 
@@ -51,7 +54,14 @@
     {#if tousLesMailsOntUneRéponse}
       <Bouton libelle="Obtenir mon résultat" surClic={obtenirLeRésultat} etire />
     {:else}
-      <Bouton libelle="Retourner à la liste de mails" surClic={refermeLeMail} etire />
+      <Bouton iconeADroite icone="arrow-right-line" libelle="Email suivant" surClic={passeAuMailSuivant} etire />
+      <Bouton
+        icone="arrow-go-back-line"
+        type="secondaire"
+        libelle="Retourner à la liste"
+        surClic={refermeLeMail}
+        etire
+      />
     {/if}
   {:else}
     <h3 class="fr-h6">Vrai ou faux mail&#8239;?</h3>
@@ -68,8 +78,9 @@
     display: flex;
     background-color: white;
     padding: 1rem;
-    gap: 1rem;
+    gap: 0.5rem;
     @include a-partir-de(lg) {
+      gap: 1rem;
       background-color: unset;
       padding: unset;
     }

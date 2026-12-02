@@ -15,6 +15,13 @@
   const réponseUtilisateur = $derived($mailOuvert?.réponseUtilisateur);
   let { urlBase = '', mode: modeWebc }: { urlBase?: string; mode?: 'autonome' } = $props();
   const classeAvecRéponseUtilisateur = $derived(réponseUtilisateur ? `${réponseUtilisateur}-reponse` : '');
+  let élémentTitre: HTMLElement | undefined = $state();
+
+  $effect(() => {
+    $mailOuvert;
+    if (!élémentTitre) return;
+    élémentTitre.scrollIntoView({ behavior: 'smooth' });
+  });
 </script>
 
 {#if modeWebc !== 'autonome'}
@@ -35,7 +42,9 @@
     {#if modeWebc === 'autonome'}
       <EnteteAutonome {urlBase} />
     {/if}
-    <h1 class="fr-h6">Hameçonnage&nbsp;: saurez-vous distinguer le mail légitime du faux&#8239;?</h1>
+    <h1 class="fr-h6" bind:this={élémentTitre}>
+      Hameçonnage&nbsp;: saurez-vous distinguer le mail légitime du faux&#8239;?
+    </h1>
     {#if $mailOuvert}
       {#if $nAPasEncoreRépondu}
         <div class="note-informative">
