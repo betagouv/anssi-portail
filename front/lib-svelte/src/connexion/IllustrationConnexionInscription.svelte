@@ -30,10 +30,6 @@
   @use '../../../assets/styles/responsive' as *;
 
   .illustration {
-    @include a-partir-de(lg) {
-      max-width: 588px;
-      margin-left: auto;
-    }
     :global(.illustration-animee) {
       max-width: 490px;
       margin: auto;
