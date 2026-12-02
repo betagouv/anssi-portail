@@ -17,7 +17,7 @@
   import { onMount } from 'svelte';
   import { v7 as uuidv7 } from 'uuid';
 
-  import { publieRéponseQuestionnaireVraiFaux } from '@passerelles/mini-tests/publicationRéponses';
+  import { publieRéponseQuestionnaireVraiFaux } from '@passerelles/mini-tests/publicationReponses';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
   import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';

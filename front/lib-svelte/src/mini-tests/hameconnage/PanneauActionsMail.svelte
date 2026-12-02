@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { publieRéponseTestHameçonnage } from '@passerelles/mini-tests/publicationRéponses';
+  import { publieRéponseTestHameçonnage } from '@passerelles/mini-tests/publicationReponses';
   import Bouton from '@ui/Bouton.svelte';
 
   import BoutonDeVoteHameconnage, { type Réponse } from './BoutonDeVoteHameconnage.svelte';
