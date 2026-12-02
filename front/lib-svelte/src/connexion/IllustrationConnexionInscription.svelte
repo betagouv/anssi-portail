@@ -4,22 +4,25 @@
   import ConnexionCyberdepart from './ConnexionCyberdepart.svelte';
   import ConnexionGenerique from './ConnexionGenerique.svelte';
   import ConnexionParcoursComplet from './ConnexionParcoursComplet.svelte';
+  import { parcoursDepuisUrlRedirection, type ParcoursConnexion } from './parcoursConnexion';
 
-  let parcours = $state('');
+  const encarts = {
+    cyberdepart: ConnexionCyberdepart,
+    complet: ConnexionParcoursComplet,
+    generique: ConnexionGenerique,
+  };
+
+  let parcours: ParcoursConnexion | undefined = $state();
   onMount(() => {
-    const urlRedirection = new URLSearchParams(window.location.search).get('urlRedirection');
-    const pageSource = new URL(urlRedirection ?? '/', 'https://msc').pathname;
-    parcours = pageSource === '/modules/1' ? 'allégé' : pageSource === '/parcours-complet' ? 'complet' : 'générique';
+    parcours = parcoursDepuisUrlRedirection(new URLSearchParams(window.location.search).get('urlRedirection'));
   });
+
+  const Encart = $derived(parcours && encarts[parcours]);
 </script>
 
 <div class="illustration">
-  {#if parcours === 'allégé'}
-    <ConnexionCyberdepart />
-  {:else if parcours === 'complet'}
-    <ConnexionParcoursComplet />
-  {:else if parcours === 'générique'}
-    <ConnexionGenerique />
+  {#if Encart}
+    <Encart />
   {/if}
 </div>
 
