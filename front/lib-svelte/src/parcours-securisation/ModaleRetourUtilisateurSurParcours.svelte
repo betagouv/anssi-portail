@@ -43,9 +43,14 @@
   ] as const;
 
   const recommandations = [
-    { id: 'recommandation-parcours-oui', label: 'Oui', value: 'oui' as const },
-    { id: 'recommandation-parcours-peut-etre', label: 'Peut-être', value: 'peut-être' as const },
-    { id: 'recommandation-parcours-non', label: 'Non', value: 'non' as const },
+    { id: 'recommandation-parcours-oui', name: 'recommandation-parcours', label: 'Oui', value: 'oui' as const },
+    {
+      id: 'recommandation-parcours-peut-etre',
+      name: 'recommandation-parcours',
+      label: 'Peut-être',
+      value: 'peut-être' as const,
+    },
+    { id: 'recommandation-parcours-non', name: 'recommandation-parcours', label: 'Non', value: 'non' as const },
   ];
 
   type NiveauDUtilité = (typeof niveauxDUtilité)[number]['valeur'];
