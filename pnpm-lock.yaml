@@ -663,8 +663,8 @@ importers:
         specifier: ^5.0.8
         version: 5.0.9
       cssnano:
-        specifier: ^9.0.0
-        version: 9.9.0(postcss@8.5.33)
+        specifier: ^10.0.0
+        version: 10.0.0(postcss@8.5.33)
       sass:
         specifier: ^1.98.0
         version: 1.108.2
@@ -688,8 +688,8 @@ importers:
         specifier: ^5.0.8
         version: 5.0.9
       cssnano:
-        specifier: ^9.0.4
-        version: 9.9.0(postcss@8.5.33)
+        specifier: ^10.0.0
+        version: 10.0.0(postcss@8.5.33)
       sass:
         specifier: ^1.104.0
         version: 1.108.2
@@ -713,8 +713,8 @@ importers:
         specifier: ^5.0.8
         version: 5.0.9
       cssnano:
-        specifier: ^9.0.4
-        version: 9.9.0(postcss@8.5.33)
+        specifier: ^10.0.0
+        version: 10.0.0(postcss@8.5.33)
       sass:
         specifier: ^1.104.0
         version: 1.108.2
@@ -738,8 +738,8 @@ importers:
         specifier: ^5.0.8
         version: 5.0.9
       cssnano:
-        specifier: ^9.0.4
-        version: 9.9.0(postcss@8.5.33)
+        specifier: ^10.0.0
+        version: 10.0.0(postcss@8.5.33)
       sass:
         specifier: ^1.104.0
         version: 1.108.2
@@ -763,8 +763,8 @@ importers:
         specifier: ^5.0.8
         version: 5.0.9
       cssnano:
-        specifier: ^9.0.4
-        version: 9.9.0(postcss@8.5.33)
+        specifier: ^10.0.0
+        version: 10.0.0(postcss@8.5.33)
       sass:
         specifier: ^1.104.0
         version: 1.108.2
@@ -788,8 +788,8 @@ importers:
         specifier: ^5.0.8
         version: 5.0.9
       cssnano:
-        specifier: ^9.0.4
-        version: 9.9.0(postcss@8.5.33)
+        specifier: ^10.0.0
+        version: 10.0.0(postcss@8.5.33)
       sass:
         specifier: ^1.104.0
         version: 1.108.2
@@ -944,8 +944,9 @@ packages:
     peerDependencies:
       zod: ^4
 
-  '@colordx/core@7.3.0':
-    resolution: {integrity: sha512-LVzTTPhX7wpy7TkGjouA9zbbCBIw92RGm7ZQqSKFE0oYE3sMx2FGXz90eVpgw7k/+wrrY+qJ86nHXifZWMS5jA==}
+  '@colordx/core@7.5.0':
+    resolution: {integrity: sha512-RikRlLV2j5QR6Jj5NrJn/CxqZzuWgfya/OuDLng7ZG/ZYQ73drvDGjE0ad8oNk/02/E3W8kQv0hL5LjIK2H0/g==}
+    engines: {node: '>=18'}
 
   '@csstools/css-tokenizer@4.0.3':
     resolution: {integrity: sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA==}
@@ -2809,11 +2810,8 @@ packages:
     resolution: {integrity: sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg==}
     engines: {node: '>=6'}
 
-  caniuse-api@4.0.0:
-    resolution: {integrity: sha512-B0hQ1OLyJuHTQSOWXvwibWqM6DCoqJdvBA6X1S/53bd4XU7LJ1yurIPlrsouol3mw1jh9pGI4ivubSpmJeIqCA==}
-
-  caniuse-lite@1.0.30001826:
-    resolution: {integrity: sha512-wTB+9tIbLro/BCXwLuNV1meHE4L9dS6dArMDwgYfNBPMYScqClHyGunhkCSDtHhe/69Xl0sHlKgBVZ+fNsYtWA==}
+  caniuse-lite@1.0.30001828:
+    resolution: {integrity: sha512-7MWeT+3DlrpuDybTWHl4Zb1Z80Z1fLLnOXuBjDXebzDVcqnEWUlV8JcbASg8B8BhcW8QT2UiR1KAtzYFIZHZYA==}
 
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
@@ -2987,8 +2985,8 @@ packages:
     resolution: {integrity: sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0}
 
-  cssnano@9.9.0:
-    resolution: {integrity: sha512-JS914Th2NRk2979JHJvbE3UjPtLmyXtPnr23NNul9BOQwEt9r/A2aM1STrKtKHAPc3XRaUDwMoqkXnjEpgHkAw==}
+  cssnano@10.0.0:
+    resolution: {integrity: sha512-Ic7KNIMa4syYihwK6OwjdTuqi/XuYUMHeOi1rwFT40wkPhlQ6XOPc3rGcooGdinq0eJIKZh1YSmt5mCySs9wQg==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0}
     peerDependencies:
       postcss: ^8.5.29
@@ -5611,7 +5609,7 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@colordx/core@7.3.0': {}
+  '@colordx/core@7.5.0': {}
 
   '@csstools/css-tokenizer@4.0.3': {}
 
@@ -7063,7 +7061,7 @@ snapshots:
   browserslist@4.29.6:
     dependencies:
       baseline-browser-mapping: 2.11.38
-      caniuse-lite: 1.0.30001826
+      caniuse-lite: 1.0.30001828
       electron-to-chromium: 1.5.491
       node-releases: 2.0.65
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
@@ -7112,12 +7110,7 @@ snapshots:
 
   camelcase@5.3.1: {}
 
-  caniuse-api@4.0.0:
-    dependencies:
-      browserslist: 4.29.6
-      caniuse-lite: 1.0.30001826
-
-  caniuse-lite@1.0.30001826: {}
+  caniuse-lite@1.0.30001828: {}
 
   chai@6.3.0: {}
 
@@ -7319,12 +7312,12 @@ snapshots:
       mdn-data: 2.27.1
       source-map-js: 1.2.4
 
-  cssnano@9.9.0(postcss@8.5.33):
+  cssnano@10.0.0(postcss@8.5.33):
     dependencies:
-      '@colordx/core': 7.3.0
+      '@colordx/core': 7.5.0
       '@csstools/css-tokenizer': 4.0.3
       browserslist: 4.29.6
-      caniuse-api: 4.0.0
+      caniuse-lite: 1.0.30001828
       postcss: 8.5.33
       postcss-calc: 11.3.0(postcss@8.5.33)
 

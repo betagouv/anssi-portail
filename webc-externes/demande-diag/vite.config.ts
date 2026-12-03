@@ -28,15 +28,11 @@ export default defineConfig({
     postcss: {
       plugins: [
         cssnano({
-          preset: [
-            'default',
-            {
-              discardEmpty: true,
-              discardComments: {
-                removeAll: true,
-              },
+          options: {
+            discardComments: {
+              removeAll: true,
             },
-          ],
+          },
         }),
       ],
     },
