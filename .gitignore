@@ -26,5 +26,6 @@ mise-a-jour-financements/rapports
 
 # Tests d’accessibilité Playwright
 back/test-accessibilite/rapport
+back/test-accessibilite/screenshots
 back/test-results
 back/playwright-report
