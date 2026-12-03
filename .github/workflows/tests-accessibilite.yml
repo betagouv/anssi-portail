@@ -64,3 +64,10 @@ jobs:
           curl -X POST "$MATTERMOST_WEBHOOK_URL" \
             -H "Content-Type: application/json" \
             -d "$(jq -n --arg text "$MESSAGE" '{"text": $text}')"
+
+      - name: Publie les captures d'écran en artefact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: screenshots
+          path: back/test-accessibilite/screenshots/
