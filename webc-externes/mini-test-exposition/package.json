@@ -16,7 +16,7 @@
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.0",
     "@tsconfig/svelte": "^5.0.8",
-    "cssnano": "^9.0.4",
+    "cssnano": "^10.0.0",
     "sass": "^1.104.0",
     "svelte": "catalog:",
     "vite": "^8.2.2"
