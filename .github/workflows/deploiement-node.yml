@@ -71,16 +71,8 @@ jobs:
               echo "$key=$value" >> "$GITHUB_ENV"
             done
 
-      - name: Construis la lib Svelte
-        run: |
-          pnpm --filter @anssi-portail/svelte build
-
-      - name: Construis avec Jekyll
-        run: |
-          bundle config set --local path './front/vendor/bundle'
-          bundle exec --gemfile=./front/Gemfile jekyll build -s ./front -d ./front/_site
-        env:
-          JEKYLL_ENV: production
+      - name: Construis le Portail
+        run: pnpm build
 
       - name: Déployer sur Clever Cloud
         env:
@@ -90,6 +82,7 @@ jobs:
         run: |
           git config --global user.email "contact@messervicescyber.beta.gouv.fr"
           git config --global user.name "MesServicesCyber"
-          git add --force front/_site
-          git commit -m "Ajoute le site généré"
+          git add --force front/_site back/dist axios/dist contacts-sectoriels/dist
+          git commit -m "Ajoute les artefacts compilés du Portail"
+          pnpm exec clever env set PNPM_CONFIG_ENABLE_PRE_POST_SCRIPTS false
           pnpm exec clever deploy --force --same-commit-policy=rebuild
