@@ -2,7 +2,7 @@
 
 ## WordPress
 
-Télécharger le fichier `mini-test-expostion.php` en fonction de l'envrionnement cible :
+Télécharger le fichier `mini-test-expostion.php` en fonction de l'environnement cible :
 
 <details>
 <summary>Démo</summary>

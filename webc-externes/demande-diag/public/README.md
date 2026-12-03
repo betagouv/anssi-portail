@@ -2,7 +2,7 @@
 
 ## WordPress
 
-Télécharger le fichier `demande-diag.php` en fonction de l'envrionnement cible :
+Télécharger le fichier `demande-diag.php` en fonction de l'environnement cible :
 
 <details>
 <summary>Démo</summary>
