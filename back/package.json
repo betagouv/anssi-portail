@@ -9,7 +9,7 @@
     "dev:bdd": "docker compose up db",
     "dev:server": "sleep 3 && pnpm migre-bdd && node --conditions=anssi-portail:source --import tsx --env-file ../.env --watch src/serveur.ts",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "lint:fix": "pnpm lint --fix",
     "format": "prettier --write .",
     "migre-bdd": "node --env-file=../.env --import tsx ./node_modules/knex/bin/cli.js migrate:latest --knexfile knexfile.ts",
     "migre-bdd:clever": "node ./node_modules/knex/bin/cli.js migrate:latest --knexfile dist/knexfile.js",
