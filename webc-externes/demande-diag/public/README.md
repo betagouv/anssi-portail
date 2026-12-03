@@ -7,14 +7,14 @@ Télécharger le fichier `demande-diag.php` en fonction de l'envrionnement cible
 <details>
 <summary>Démo</summary>
 
-> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.2/demo/demande-diag.php
+> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.3/demo/demande-diag.php
 
 </details>
 
 <details open>
 <summary>Prod</summary>
 
-> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.2/prod/demande-diag.php
+> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.3/prod/demande-diag.php
 
 </details>
 
@@ -47,11 +47,11 @@ pour l'environnement de démonstration) :
 ></script>
 <link
   rel="stylesheet"
-  href="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.2/prod/demande-diag.css"
+  href="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.3/prod/demande-diag.css"
 />
 <script
   defer
-  src="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.2/prod/demande-diag.iife.js"
+  src="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.3/prod/demande-diag.iife.js"
 ></script>
 ```
 
