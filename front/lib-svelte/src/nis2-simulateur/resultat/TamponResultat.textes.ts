@@ -5,38 +5,34 @@ import type {
 
 export const titres: Record<RegulationEntite, Record<TypeEntite, string>> = {
   Regule: {
-    EntiteEssentielle: `Votre entité sera régulée par NIS 2<br/>en tant qu'entité essentielle (EE)`,
-    EntiteImportante: `Votre entité sera régulée par NIS 2<br/>en tant qu'entité importante (EI)`,
-    EnregistrementUniquement: `Votre entité sera régulée par NIS 2<br/>avec pour seule nécessité de s'enregistrer`,
-    AutreEtatMembreUE: 'Votre entité sera régulée par NIS 2',
+    EntiteEssentielle: `Votre entité sera régulée par NIS&nbsp;2 en tant qu'Entité Essentielle (EE)`,
+    EntiteImportante: `Votre entité sera régulée par NIS&nbsp;2 en tant qu'Entité Importante (EI)`,
+    EnregistrementUniquement: `Votre entité sera régulée par NIS&nbsp;2 avec pour seule nécessité de s'enregistrer`,
+    AutreEtatMembreUE: 'Votre entité sera régulée par NIS&nbsp;2',
   },
   NonRegule: {
-    EntiteEssentielle: 'Votre entité ne sera pas régulée par NIS 2',
-    EntiteImportante: 'Votre entité ne sera pas régulée par NIS 2',
-    EnregistrementUniquement: 'Votre entité ne sera pas régulée par NIS 2',
-    AutreEtatMembreUE: 'Votre entité ne sera pas régulée par NIS 2',
+    EntiteEssentielle: 'Votre entité ne sera pas régulée par NIS&nbsp;2',
+    EntiteImportante: 'Votre entité ne sera pas régulée par NIS&nbsp;2',
+    EnregistrementUniquement: 'Votre entité ne sera pas régulée par NIS&nbsp;2',
+    AutreEtatMembreUE: 'Votre entité ne sera pas régulée par NIS&nbsp;2',
   },
   Incertain: {
-    EntiteEssentielle: "Votre entité relève de la compétence<br/>d'un autre État membre vis-à-vis de NIS 2",
-    EntiteImportante: "Votre entité relève de la compétence<br/>d'un autre État membre vis-à-vis de NIS 2",
-    EnregistrementUniquement: "Votre entité relève de la compétence<br/>d'un autre État membre vis-à-vis de NIS 2",
-    AutreEtatMembreUE: "Votre entité relève de la compétence<br/>d'un autre État membre vis-à-vis de NIS 2",
+    EntiteEssentielle: "Votre entité relève de la compétence d'un autre État membre vis-à-vis de NIS&nbsp;2",
+    EntiteImportante: "Votre entité relève de la compétence d'un autre État membre vis-à-vis de NIS&nbsp;2",
+    EnregistrementUniquement: "Votre entité relève de la compétence d'un autre État membre vis-à-vis de NIS&nbsp;2",
+    AutreEtatMembreUE: "Votre entité relève de la compétence d'un autre État membre vis-à-vis de NIS&nbsp;2",
   },
 };
 
 const indicatifEtChangeant = `Ce résultat se base sur les éléments saisis et est
-<u>strictement indicatif</u> et <u>susceptible d'évoluer</u> dans le
+strictement indicatif et susceptible d'évoluer dans le
 cadre de l'adoption prochaine des textes législatifs et réglementaires
-de transposition de la directive NIS 2.<br/> Ce simulateur ne se
-substitue pas à une <u>analyse</u> approfondie (notamment d’ordre juridique)
-<u>dont la responsabilité revient à l’entité elle-même</u>.`;
+de transposition de la directive NIS&nbsp;2.`;
 
 const indicatifSeulement = `Ce résultat se base sur les éléments saisis et est
-<u>strictement indicatif</u>.<br/> Ce simulateur ne se substitue pas à
-une <u>analyse</u> approfondie (notamment d’ordre juridique)
-<u>dont la responsabilité revient à l’entité elle-même</u>.`;
+strictement indicatif.`;
 
-export const sousTitre: Record<RegulationEntite, string> = {
+export const description: Record<RegulationEntite, string> = {
   Regule: indicatifEtChangeant,
   NonRegule: indicatifEtChangeant,
   Incertain: indicatifSeulement,
