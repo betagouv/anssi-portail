@@ -4,7 +4,7 @@
   "description": "",
   "type": "module",
   "scripts": {
-    "build": "tsc && tsc-alias --no-resolve-package-subpaths",
+    "build": "tsc --project tsconfig.build.json && tsc-alias --project tsconfig.build.json --no-resolve-package-subpaths",
     "dev": "npm-run-all --parallel --race dev:bdd dev:server",
     "dev:bdd": "docker compose up db",
     "dev:server": "sleep 3 && pnpm migre-bdd && node --conditions=anssi-portail:source --import tsx --env-file ../.env --watch src/serveur.ts",
