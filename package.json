@@ -27,7 +27,7 @@
     "test:a11y": "pnpm --filter @anssi-portail/back test:a11y",
     "typecheck": "pnpm --reporter=append-only -r typecheck",
     "migre-bdd": "pnpm --filter @anssi-portail/back migre-bdd",
-    "start": "node back/dist/src/serveur.js",
+    "start": "pnpm --filter @anssi-portail/back migre-bdd:clever && exec node back/dist/src/serveur.js",
     "prestart": "pnpm --filter @anssi-portail/axios build && pnpm --filter @anssi-portail/back prestart",
     "unused:check": "pnpm knip"
   },

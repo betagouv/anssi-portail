@@ -14,7 +14,7 @@
     "migre-bdd": "node --env-file=../.env --import tsx ./node_modules/knex/bin/cli.js migrate:latest --knexfile knexfile.ts",
     "migre-bdd:clever": "node ./node_modules/knex/bin/cli.js migrate:latest --knexfile dist/knexfile.js",
     "prelint": "[ -d ../regles-eslint/dist ] || pnpm -F regles-eslint build",
-    "prestart": "pnpm build && pnpm migre-bdd:clever",
+    "prestart": "pnpm build",
     "pretest": "npm-run-all --parallel typecheck lint",
     "test": "vitest run",
     "test:a11y": "playwright test --config=playwright.accessibilite.config.ts",
