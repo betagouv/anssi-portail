@@ -1,11 +1,32 @@
 <script lang="ts">
-  import { DsfrHeader } from '@lab-anssi/ui-kit';
+  import { DsfrHeader as DsfrHeaderUiKit } from '@lab-anssi/ui-kit';
+  import type { Component, ComponentProps, Snippet } from 'svelte';
 
   import { observatoireActivé } from '@plateforme/environnement';
   import BadgeAgentAnssi from '@badge-agent-anssi/BadgeAgentAnssi.svelte';
   import ZoneIdentification from '@identification/ZoneIdentification.svelte';
   import LienObservatoire from '@navigation/LienObservatoire.svelte';
   import Navigation from '@navigation/Navigation.svelte';
+
+  // Les types de l'ui kit déclarent des slots, que le build client passe tels quels et que le build serveur
+  // (plugin `retireCustomElementUiKit`) convertit en snippets. Le slot `toolLinks` porte le même nom qu'une prop
+  // (la liste de liens) : côté client on passe donc `toolLinks`, côté serveur `toolLinksSlot`.
+  type PropsUiKit = ComponentProps<typeof DsfrHeaderUiKit>;
+  type SnippetsEntete = Partial<
+    Record<
+      | 'beforenavbarbuttons'
+      | 'headerbadge'
+      | 'beforetoolslinks'
+      | 'toolLinksSlot'
+      | 'translate'
+      | 'searchbar'
+      | 'modalToolLinks'
+      | 'aftermodaltoollinks'
+      | 'navigation',
+      Snippet
+    >
+  > & { toolLinks?: PropsUiKit['toolLinks'] | Snippet };
+  const DsfrHeader = DsfrHeaderUiKit as unknown as Component<Omit<PropsUiKit, 'toolLinks'> & SnippetsEntete>;
 
   const { sansNavigation = false }: { sansNavigation?: boolean } = $props();
 </script>
