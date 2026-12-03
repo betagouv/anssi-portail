@@ -1,1 +1,1 @@
-export const ValeursRegulationEntite = ['NonRegule', 'Regule', 'Incertain'] as const;
+export type RégulationEntité = 'NonRegule' | 'Regule' | 'Incertain';

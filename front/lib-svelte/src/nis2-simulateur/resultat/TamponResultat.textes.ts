@@ -1,9 +1,7 @@
-import type {
-  RegulationEntite,
-  TypeEntite,
-} from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
+import type { TypeEntite } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
+import type { RégulationEntité } from '../../../../../back/src/metier/nis2-simulateur/RegulationEntite.valeurs';
 
-export const titres: Record<RegulationEntite, Record<TypeEntite, string>> = {
+export const titres: Record<RégulationEntité, Record<TypeEntite, string>> = {
   Regule: {
     EntiteEssentielle: `Votre entité sera régulée par NIS&nbsp;2 en tant qu'Entité Essentielle (EE)`,
     EntiteImportante: `Votre entité sera régulée par NIS&nbsp;2 en tant qu'Entité Importante (EI)`,
@@ -32,7 +30,7 @@ de transposition de la directive NIS&nbsp;2.`;
 const indicatifSeulement = `Ce résultat se base sur les éléments saisis et est
 strictement indicatif.`;
 
-export const description: Record<RegulationEntite, string> = {
+export const description: Record<RégulationEntité, string> = {
   Regule: indicatifEtChangeant,
   NonRegule: indicatifEtChangeant,
   Incertain: indicatifSeulement,

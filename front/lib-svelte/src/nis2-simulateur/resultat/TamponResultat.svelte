@@ -3,10 +3,7 @@
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
 
-  import {
-    Regulation,
-    type ResultatEligibilite,
-  } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
+  import { type ResultatEligibilite } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
   import { description, titres } from './TamponResultat.textes';
 
   interface Props {
@@ -16,7 +13,7 @@
   let { resultat }: Props = $props();
 </script>
 
-<div class="tampon" class:eligible={resultat.regulation === Regulation.Regule}>
+<div class="tampon" class:eligible={resultat.regulation === 'Regule'}>
   <h4 class="resume">
     {@html aseptiseHtml(titres[resultat.regulation][resultat.typeEntite])}
   </h4>
