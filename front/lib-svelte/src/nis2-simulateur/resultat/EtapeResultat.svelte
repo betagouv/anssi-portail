@@ -23,9 +23,10 @@
 </script>
 
 <div class="resultat" {@attach quiScroll}>
-  <TamponResultat {resultat} />
-
-  <PointsAttention resumes={resultat.pointsAttention.resumes} precisions={resultat.pointsAttention.precisions} />
+  <div class="section-haute">
+    <TamponResultat {resultat} />
+    <PointsAttention resumes={resultat.pointsAttention.resumes} precisions={resultat.pointsAttention.precisions} />
+  </div>
 
   {#if resultat.regulation === 'Regule'}
     <LigneEtMaintenant />
@@ -55,21 +56,27 @@
 
   .resultat {
     box-sizing: border-box;
-    padding: 40px taille-pour-colonnes(1);
-    margin: 40px auto;
+    padding: 0 taille-pour-colonnes(1);
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 12px;
 
     @include a-partir-de(lg) {
       max-width: taille-pour-colonnes(8);
+    }
+
+    .section-haute {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 2rem 0;
     }
 
     .cartes {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      margin-top: 36px;
+      padding: 3rem 0;
 
       dsfr-card {
         min-height: auto;
@@ -79,7 +86,6 @@
         flex-direction: row;
         justify-content: center;
         gap: 24px;
-        padding: 0 16px;
 
         width: 100vw;
         margin-left: calc(50% - 50vw);
