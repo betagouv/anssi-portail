@@ -13,8 +13,18 @@ const articleConseilCyber = {
   dateDePublication: new Date('2026-01-15'),
 };
 
+// En production, le kit relais vient de Crisp ; le faux entrepôt en mémoire le renvoie vide.
+const kitRelais = {
+  titre: 'Le kit relais',
+  description: 'Tout ce qu’il faut pour faire connaître MesServicesCyber autour de vous.',
+  contenu:
+    '<h2 id="presenter-messervicescyber">Présenter MesServicesCyber</h2><p>Des supports prêts à l’emploi pour vos présentations.</p>',
+  tableDesMatières: [{ profondeur: 2, texte: 'Présenter MesServicesCyber', id: 'presenter-messervicescyber' }],
+};
+
 export const donneesTestsAccessibilite = {
   guides: [guideZeroTrust(), guideDevsecops()],
   financements: [financementCyberPME],
   articles: [articleConseilCyber],
+  kitRelais,
 };
