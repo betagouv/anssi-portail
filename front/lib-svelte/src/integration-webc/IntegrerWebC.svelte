@@ -52,8 +52,8 @@
     <Accordeon libelle="Test • Quels types de cyber&ZeroWidthSpace;attaques peuvent cibler mon organisation&#8239;?">
       <SectionWebCAccordeon
         fichierPhp="mini-test-expostion.php"
-        lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-expostion.php"
-        lienProd="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/prod/mini-test-expostion.php"
+        lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-exposition.php"
+        lienProd="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/prod/mini-test-exposition.php"
         nomDuWebComponent="lab-anssi-mini-test-exposition"
         codeHead={codeHead('mini-test-exposition')}
       />
