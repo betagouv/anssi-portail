@@ -10,7 +10,14 @@
   const valide = (evenement: CustomEvent) => (recherche = evenement.detail);
 </script>
 
-<dsfr-search placeholder="Rechercher" value={requete} buttonType="button" onsearch={valide}></dsfr-search>
+<dsfr-search
+  placeholder="Rechercher"
+  value={requete}
+  buttonType="button"
+  buttonLabel="Rechercher"
+  buttonTitle="Rechercher"
+  onsearch={valide}
+></dsfr-search>
 
 <style lang="scss">
   dsfr-search {
