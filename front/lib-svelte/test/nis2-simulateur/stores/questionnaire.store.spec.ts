@@ -2,14 +2,14 @@ import { get } from 'svelte/store';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import {
-  valideActivites,
-  valideEtapeAppartenanceUE,
-  valideEtapeDesignation,
-  valideLocalisationEtablissementPrincipal,
-  valideLocalisationServicesNumeriques,
-  valideSecteursActivite,
-  valideSousSecteursActivite,
-  valideTailleEntitePrivee,
+  valideActivités,
+  valideÉtapeAppartenanceUE,
+  valideÉtapeDésignation,
+  valideLocalisationÉtablissementPrincipal,
+  valideLocalisationServicesNumériques,
+  valideSecteursActivité,
+  valideSousSecteursActivité,
+  valideTailleEntitePrivée,
   valideTypeStructure,
 } from '@nis2-simulateur/stores/actions';
 import { questionnaireStore } from '@nis2-simulateur/stores/questionnaire.store';
@@ -33,7 +33,7 @@ describe('le store du questionnaire NIS2', () => {
   describe("à la validation de l'étape « Désignation »", () => {
     beforeEach(() => {
       questionnaireStore.reset();
-      questionnaireStore.repond(valideEtapeDesignation(['oui']));
+      questionnaireStore.repond(valideÉtapeDésignation(['oui']));
     });
 
     it("sauvegarde les informations de l'étape", () => {
@@ -48,7 +48,7 @@ describe('le store du questionnaire NIS2', () => {
   describe("à la validation de l'étape « Appartenance UE »", () => {
     beforeEach(() => {
       questionnaireStore.reset();
-      questionnaireStore.repond(valideEtapeAppartenanceUE(['france']));
+      questionnaireStore.repond(valideÉtapeAppartenanceUE(['france']));
     });
 
     it("sauvegarde les informations de l'étape", () => {
@@ -79,7 +79,7 @@ describe('le store du questionnaire NIS2', () => {
     beforeEach(() => {
       questionnaireStore.reset();
 
-      questionnaireStore.repond(valideTailleEntitePrivee(['petit'], ['moyen'], ['grand']));
+      questionnaireStore.repond(valideTailleEntitePrivée(['petit'], ['moyen'], ['grand']));
     });
 
     it("sauvegarde les informations de l'étape", () => {
@@ -101,14 +101,14 @@ describe('le store du questionnaire NIS2', () => {
     });
 
     it("sauvegarde les informations de l'étape", () => {
-      questionnaireStore.repond(valideSecteursActivite(['energie']));
+      questionnaireStore.repond(valideSecteursActivité(['energie']));
 
       const etat = get(questionnaireStore);
       expect(etat.secteurActivite).toEqual(['energie']);
     });
 
     it("passe à l'étape « Résultat » s'il n'y a que des secteurs classés « Autre »", () => {
-      questionnaireStore.repond(valideSecteursActivite(['autreSecteurActivite']));
+      questionnaireStore.repond(valideSecteursActivité(['autreSecteurActivite']));
 
       const etat = get(questionnaireStore);
       expect(etat.etapeCourante).toBe('resultat');
@@ -117,14 +117,14 @@ describe('le store du questionnaire NIS2', () => {
     it("passe à l'étape « Sous secteurs d'activité » si certains secteurs ont des sous-secteurs", () => {
       const secteurSansSousSecteur = 'sante';
       const secteurAvecSousSecteur = 'energie';
-      questionnaireStore.repond(valideSecteursActivite([secteurSansSousSecteur, secteurAvecSousSecteur]));
+      questionnaireStore.repond(valideSecteursActivité([secteurSansSousSecteur, secteurAvecSousSecteur]));
 
       const etat = get(questionnaireStore);
       expect(etat.etapeCourante).toBe('sousSecteursActivite');
     });
 
     it("passe à l'étape « Activités » dans les autres cas", () => {
-      questionnaireStore.repond(valideSecteursActivite(['banqueSecteurBancaire']));
+      questionnaireStore.repond(valideSecteursActivité(['banqueSecteurBancaire']));
 
       const etat = get(questionnaireStore);
       expect(etat.etapeCourante).toBe('activites');
@@ -137,7 +137,7 @@ describe('le store du questionnaire NIS2', () => {
     });
 
     it("sauvegarde les informations de l'étape", () => {
-      questionnaireStore.repond(valideSousSecteursActivite(['electricite']));
+      questionnaireStore.repond(valideSousSecteursActivité(['electricite']));
 
       const etat = get(questionnaireStore);
       expect(etat.sousSecteurActivite).toEqual(['electricite']);
@@ -145,8 +145,8 @@ describe('le store du questionnaire NIS2', () => {
 
     it("passe à l'etape « Résultat » si tous les secteurs & sous-secteurs sont du « Autre » (donc aucun intérêt à aller vers « Activités »)", () => {
       const secteurAvecSousSecteur = 'fabrication';
-      questionnaireStore.repond(valideSecteursActivite(['autreSecteurActivite', secteurAvecSousSecteur]));
-      questionnaireStore.repond(valideSousSecteursActivite(['autreSousSecteurFabrication']));
+      questionnaireStore.repond(valideSecteursActivité(['autreSecteurActivite', secteurAvecSousSecteur]));
+      questionnaireStore.repond(valideSousSecteursActivité(['autreSousSecteurFabrication']));
 
       const etat = get(questionnaireStore);
       expect(etat.etapeCourante).toBe('resultat');
@@ -155,15 +155,15 @@ describe('le store du questionnaire NIS2', () => {
     it("passe à l'étape « Activités » s'il y a un secteur qui n'est pas du « Autre » (même si tous les sous-secteurs sont « Autres ») car on va vouloir ses activités", () => {
       const necessiteEtapeActivite = 'eauxUsees';
 
-      questionnaireStore.repond(valideSecteursActivite(['transports', necessiteEtapeActivite]));
-      questionnaireStore.repond(valideSousSecteursActivite(['autreSousSecteurTransports']));
+      questionnaireStore.repond(valideSecteursActivité(['transports', necessiteEtapeActivite]));
+      questionnaireStore.repond(valideSousSecteursActivité(['autreSousSecteurTransports']));
 
       const avecUnSecteurATraiter = get(questionnaireStore);
       expect(avecUnSecteurATraiter.etapeCourante).toBe('activites');
     });
 
     it("passe à l'étape « Activités » s'il y a des sous-secteurs qui ne sont pas du « Autre »", () => {
-      questionnaireStore.repond(valideSousSecteursActivite(['electricite']));
+      questionnaireStore.repond(valideSousSecteursActivité(['electricite']));
 
       const etat = get(questionnaireStore);
       expect(etat.etapeCourante).toBe('activites');
@@ -176,7 +176,7 @@ describe('le store du questionnaire NIS2', () => {
     });
 
     it("sauvegarde les informations de l'étape", () => {
-      questionnaireStore.repond(valideActivites(['etablissementCredit']));
+      questionnaireStore.repond(valideActivités(['etablissementCredit']));
 
       const etat = get(questionnaireStore);
       expect(etat.activites).toEqual(['etablissementCredit']);
@@ -186,8 +186,8 @@ describe('le store du questionnaire NIS2', () => {
       const secteurs: SecteurActivite[] = ['gestionServicesTic', 'fournisseursNumeriques'];
 
       it.each(secteurs)("... si le secteur d'activité « %s » est présent", (secteur) => {
-        questionnaireStore.repond(valideSecteursActivite([secteur]));
-        questionnaireStore.repond(valideActivites(['autreActiviteHydrogene']));
+        questionnaireStore.repond(valideSecteursActivité([secteur]));
+        questionnaireStore.repond(valideActivités(['autreActiviteHydrogene']));
 
         const etat = get(questionnaireStore);
         expect(etat.etapeCourante).toBe('localisationEtablissementPrincipal');
@@ -203,7 +203,7 @@ describe('le store du questionnaire NIS2', () => {
       ];
 
       it.each(activites)("... si l'activité « %s » est présente", (activite) => {
-        questionnaireStore.repond(valideActivites([activite]));
+        questionnaireStore.repond(valideActivités([activite]));
 
         const etat = get(questionnaireStore);
         expect(etat.etapeCourante).toBe('localisationEtablissementPrincipal');
@@ -217,7 +217,7 @@ describe('le store du questionnaire NIS2', () => {
       ];
 
       it.each(activites)("... si l'activité « %s » est présente", (activite) => {
-        questionnaireStore.repond(valideActivites([activite]));
+        questionnaireStore.repond(valideActivités([activite]));
 
         const etat = get(questionnaireStore);
         expect(etat.etapeCourante).toBe('localisationFournitureServicesNumeriques');
@@ -226,7 +226,7 @@ describe('le store du questionnaire NIS2', () => {
 
     it("navigue en priorité vers l'étape « Localisation de l'établissement principal » si les 2 sont possibles", () => {
       questionnaireStore.repond(
-        valideActivites(['fournisseurReseauxCommunicationElectroniquesPublics', 'registresNomsDomainesPremierNiveau'])
+        valideActivités(['fournisseurReseauxCommunicationElectroniquesPublics', 'registresNomsDomainesPremierNiveau'])
       );
 
       const etat = get(questionnaireStore);
@@ -234,7 +234,7 @@ describe('le store du questionnaire NIS2', () => {
     });
 
     it("navigue vers l'étape « Résultat » sinon", () => {
-      questionnaireStore.repond(valideActivites(['acteurDuMarche']));
+      questionnaireStore.repond(valideActivités(['acteurDuMarche']));
 
       const etat = get(questionnaireStore);
       expect(etat.etapeCourante).toBe('resultat');
@@ -247,7 +247,7 @@ describe('le store du questionnaire NIS2', () => {
     });
 
     it("sauvegarde les informations de l'étape", () => {
-      questionnaireStore.repond(valideLocalisationEtablissementPrincipal(['horsue'], ['autre'], ['france']));
+      questionnaireStore.repond(valideLocalisationÉtablissementPrincipal(['horsue'], ['autre'], ['france']));
 
       const etat = get(questionnaireStore);
       expect(etat.paysDecisionsCyber).toEqual(['horsue']);
@@ -262,9 +262,9 @@ describe('le store du questionnaire NIS2', () => {
       ];
 
       it.each(activites)("... si l'activité « %s » est présente", (activite) => {
-        questionnaireStore.repond(valideActivites(['fournisseurServicesDNS', activite]));
+        questionnaireStore.repond(valideActivités(['fournisseurServicesDNS', activite]));
 
-        questionnaireStore.repond(valideLocalisationEtablissementPrincipal(['france'], [], []));
+        questionnaireStore.repond(valideLocalisationÉtablissementPrincipal(['france'], [], []));
 
         const etat = get(questionnaireStore);
         expect(etat.etapeCourante).toBe('localisationFournitureServicesNumeriques');
@@ -272,7 +272,7 @@ describe('le store du questionnaire NIS2', () => {
     });
 
     it('sinon navigue vers « Résultat »', () => {
-      questionnaireStore.repond(valideLocalisationEtablissementPrincipal(['france'], [], []));
+      questionnaireStore.repond(valideLocalisationÉtablissementPrincipal(['france'], [], []));
 
       const etat = get(questionnaireStore);
       expect(etat.etapeCourante).toBe('resultat');
@@ -285,14 +285,14 @@ describe('le store du questionnaire NIS2', () => {
     });
 
     it("sauvegarde les informations de l'étape", () => {
-      questionnaireStore.repond(valideLocalisationServicesNumeriques(['france']));
+      questionnaireStore.repond(valideLocalisationServicesNumériques(['france']));
 
       const etat = get(questionnaireStore);
       expect(etat.localisationFournitureServicesNumeriques).toEqual(['france']);
     });
 
     it("navigue vers l'étape « Résultat »", () => {
-      questionnaireStore.repond(valideLocalisationServicesNumeriques(['france']));
+      questionnaireStore.repond(valideLocalisationServicesNumériques(['france']));
 
       const etat = get(questionnaireStore);
       expect(etat.etapeCourante).toBe('resultat');

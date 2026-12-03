@@ -1,31 +1,31 @@
 <script lang="ts">
   import type { PropriétésFilAriane } from '@ui/filAriane';
-  import Heros from '@ui/Heros.svelte';
+  import Héros from '@ui/Heros.svelte';
 
-  import EtapeActivites from './etapes/EtapeActivites.svelte';
-  import EtapeAppartenanceUE from './etapes/EtapeAppartenanceUE.svelte';
-  import EtapeDesignation from './etapes/EtapeDesignation.svelte';
-  import EtapeLocalisationEtablissementPrincipal from './etapes/EtapeLocalisationEtablissementPrincipal.svelte';
-  import EtapeLocalisationServicesNumeriques from './etapes/EtapeLocalisationServicesNumeriques.svelte';
-  import EtapePrealable from './etapes/EtapePrealable.svelte';
-  import EtapeSecteursActivite from './etapes/EtapeSecteursActivite.svelte';
-  import EtapeSousSecteursActivite from './etapes/EtapeSousSecteursActivite.svelte';
-  import EtapeTailleEntitePrivee from './etapes/EtapeTailleEntitePrivee.svelte';
-  import EtapeTypeStructure from './etapes/EtapeTypeStructure.svelte';
-  import EtapeResultat from './resultat/EtapeResultat.svelte';
+  import ÉtapeActivités from './etapes/EtapeActivites.svelte';
+  import ÉtapeAppartenanceUE from './etapes/EtapeAppartenanceUE.svelte';
+  import ÉtapeDésignation from './etapes/EtapeDesignation.svelte';
+  import ÉtapeLocalisationÉtablissementPrincipal from './etapes/EtapeLocalisationEtablissementPrincipal.svelte';
+  import ÉtapeLocalisationServicesNumériques from './etapes/EtapeLocalisationServicesNumeriques.svelte';
+  import ÉtapePréalable from './etapes/EtapePrealable.svelte';
+  import ÉtapeSecteursActivité from './etapes/EtapeSecteursActivite.svelte';
+  import ÉtapeSousSecteursActivité from './etapes/EtapeSousSecteursActivite.svelte';
+  import ÉtapeTailleEntitéPrivée from './etapes/EtapeTailleEntitePrivee.svelte';
+  import ÉtapeTypeStructure from './etapes/EtapeTypeStructure.svelte';
+  import ÉtapeRésultat from './resultat/EtapeResultat.svelte';
   import {
-    valideActivites,
-    valideEtapeAppartenanceUE,
-    valideEtapeDesignation,
-    valideEtapePrealable,
-    valideLocalisationEtablissementPrincipal,
-    valideLocalisationServicesNumeriques,
-    valideSecteursActivite,
-    valideSousSecteursActivite,
-    valideTailleEntitePrivee,
+    valideActivités,
+    valideÉtapeAppartenanceUE,
+    valideÉtapeDésignation,
+    valideÉtapePréalable,
+    valideLocalisationÉtablissementPrincipal,
+    valideLocalisationServicesNumériques,
+    valideSecteursActivité,
+    valideSousSecteursActivité,
+    valideTailleEntitePrivée,
     valideTypeStructure,
   } from './stores/actions';
-  import { selectSecteursPourSaisieActivites } from './stores/questionnaire.selecteurs.ts';
+  import { sélectionneSecteursPourSaisieActivités } from './stores/questionnaire.selecteurs.ts';
   import { questionnaireStore } from './stores/questionnaire.store';
   import { questionnaireAvecUndo } from './stores/questionnaireAvecUndo.store';
   import { estUnSecteurAvecDesSousSecteurs } from './stores/SecteurActivite.predicats';
@@ -36,7 +36,7 @@
   };
 </script>
 
-<Heros
+<Héros
   description="Déterminez si votre entité est régulée par la directive NIS&nbsp;2."
   format="banniere"
   {propriétésFilAriane}
@@ -46,53 +46,53 @@
 
 <dsfr-container>
   {#if $questionnaireAvecUndo.etapeCourante === 'prealable'}
-    <EtapePrealable onsuivant={() => questionnaireAvecUndo.repond(valideEtapePrealable())} />
+    <ÉtapePréalable onsuivant={() => questionnaireAvecUndo.répond(valideÉtapePréalable())} />
   {:else if $questionnaireAvecUndo.etapeCourante === 'designationOperateurServicesEssentiels'}
-    <EtapeDesignation onsuivant={(reponse) => questionnaireAvecUndo.repond(valideEtapeDesignation([reponse]))} />
+    <ÉtapeDésignation onsuivant={(réponse) => questionnaireAvecUndo.répond(valideÉtapeDésignation([réponse]))} />
   {:else if $questionnaireAvecUndo.etapeCourante === 'appartenanceUnionEuropeenne'}
-    <EtapeAppartenanceUE onsuivant={(reponse) => questionnaireAvecUndo.repond(valideEtapeAppartenanceUE([reponse]))} />
+    <ÉtapeAppartenanceUE onsuivant={(réponse) => questionnaireAvecUndo.répond(valideÉtapeAppartenanceUE([réponse]))} />
   {:else if $questionnaireAvecUndo.etapeCourante === 'typeStructure'}
-    <EtapeTypeStructure onsuivant={(reponse) => questionnaireAvecUndo.repond(valideTypeStructure([reponse]))} />
+    <ÉtapeTypeStructure onsuivant={(réponse) => questionnaireAvecUndo.répond(valideTypeStructure([réponse]))} />
   {:else if $questionnaireAvecUndo.etapeCourante === 'tailleEntitePrivee'}
-    <EtapeTailleEntitePrivee
-      onsuivant={(reponse) =>
-        questionnaireAvecUndo.repond(
-          valideTailleEntitePrivee(
-            [reponse.nombre],
-            [reponse.chiffreAffaire],
-            reponse.bilanFinancier ? [reponse.bilanFinancier] : []
+    <ÉtapeTailleEntitéPrivée
+      onsuivant={(réponse) =>
+        questionnaireAvecUndo.répond(
+          valideTailleEntitePrivée(
+            [réponse.nombre],
+            [réponse.chiffreAffaire],
+            réponse.bilanFinancier ? [réponse.bilanFinancier] : []
           )
         )}
     />
   {:else if $questionnaireAvecUndo.etapeCourante === 'secteursActivite'}
-    <EtapeSecteursActivite onsuivant={(reponse) => questionnaireAvecUndo.repond(valideSecteursActivite(reponse))} />
+    <ÉtapeSecteursActivité onsuivant={(réponse) => questionnaireAvecUndo.répond(valideSecteursActivité(réponse))} />
   {:else if $questionnaireAvecUndo.etapeCourante === 'sousSecteursActivite'}
-    <EtapeSousSecteursActivite
+    <ÉtapeSousSecteursActivité
       secteursChoisis={$questionnaireAvecUndo.secteurActivite.filter((s) => estUnSecteurAvecDesSousSecteurs(s))}
-      onsuivant={(reponse) => questionnaireAvecUndo.repond(valideSousSecteursActivite(reponse))}
+      onsuivant={(réponse) => questionnaireAvecUndo.répond(valideSousSecteursActivité(réponse))}
     />
   {:else if $questionnaireAvecUndo.etapeCourante === 'activites'}
-    <EtapeActivites
-      secteursChoisis={selectSecteursPourSaisieActivites($questionnaireAvecUndo)}
-      onsuivant={(reponse) => questionnaireAvecUndo.repond(valideActivites(reponse))}
+    <ÉtapeActivités
+      secteursChoisis={sélectionneSecteursPourSaisieActivités($questionnaireAvecUndo)}
+      onsuivant={(réponse) => questionnaireAvecUndo.répond(valideActivités(réponse))}
     />
   {:else if $questionnaireAvecUndo.etapeCourante === 'localisationEtablissementPrincipal'}
-    <EtapeLocalisationEtablissementPrincipal
-      onsuivant={(reponse) =>
-        questionnaireAvecUndo.repond(
-          valideLocalisationEtablissementPrincipal(
-            [reponse.paysDecision],
-            reponse.paysOperation ? [reponse.paysOperation] : [],
-            reponse.paysSalaries ? [reponse.paysSalaries] : []
+    <ÉtapeLocalisationÉtablissementPrincipal
+      onsuivant={(réponse) =>
+        questionnaireAvecUndo.répond(
+          valideLocalisationÉtablissementPrincipal(
+            [réponse.paysDecision],
+            réponse.paysOperation ? [réponse.paysOperation] : [],
+            réponse.paysSalaries ? [réponse.paysSalaries] : []
           )
         )}
     />
   {:else if $questionnaireAvecUndo.etapeCourante === 'localisationFournitureServicesNumeriques'}
-    <EtapeLocalisationServicesNumeriques
-      onsuivant={(reponse) => questionnaireAvecUndo.repond(valideLocalisationServicesNumeriques(reponse))}
+    <ÉtapeLocalisationServicesNumériques
+      onsuivant={(réponse) => questionnaireAvecUndo.répond(valideLocalisationServicesNumériques(réponse))}
     />
   {:else if $questionnaireAvecUndo.etapeCourante === 'resultat'}
-    <EtapeResultat reponses={$questionnaireStore} />
+    <ÉtapeRésultat reponses={$questionnaireStore} />
   {/if}
 </dsfr-container>
 

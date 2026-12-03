@@ -9,7 +9,7 @@ export function quiSupporteUndo(wrappe: typeof questionnaireStore) {
   return {
     subscribe: wrappe.subscribe,
 
-    repond: (reponse: ActionQuestionnaire) => {
+    répond: (reponse: ActionQuestionnaire) => {
       const courant = get(wrappe);
       historique.push(courant);
       wrappe.repond(reponse);

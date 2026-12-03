@@ -5,8 +5,10 @@ import type { SousSecteurActivite } from '../../../../../back/src/metier/nis2-si
 import { estUnSecteurAvecDesSousSecteurs } from './SecteurActivite.predicats';
 import { estSousSecteurListe } from './SousSecteurActivite.predicats';
 
-export const selectSecteursPourSaisieActivites = (etat: EtatQuestionnaire): (SecteurSimple | SousSecteurActivite)[] => {
-  const elements = [...etat.secteurActivite, ...etat.sousSecteurActivite];
+export const sélectionneSecteursPourSaisieActivités = (
+  état: EtatQuestionnaire
+): (SecteurSimple | SousSecteurActivite)[] => {
+  const elements = [...état.secteurActivite, ...état.sousSecteurActivite];
   const sansSousSecteurs = elements.filter(non(estUnSecteurAvecDesSousSecteurs)).filter(estSousSecteurListe);
 
   return sansSousSecteurs as (SecteurSimple | SousSecteurActivite)[];
