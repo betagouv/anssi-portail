@@ -32,6 +32,7 @@ const entrepôtArticle = new EntrepôtArticleMémoire();
 for (const guide of donneesTestsAccessibilite.guides) await entrepotGuide.ajoute(guide);
 for (const financement of donneesTestsAccessibilite.financements) await entrepotFinancement.ajoute(financement);
 for (const article of donneesTestsAccessibilite.articles) await entrepôtArticle.ajoute(article);
+entrepôtArticle.kitRelais = async () => donneesTestsAccessibilite.kitRelais;
 
 const { entrepotExigence, entrepôtContact } = configurationDeTestDuServeur;
 
