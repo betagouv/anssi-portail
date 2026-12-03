@@ -11,7 +11,7 @@
 </script>
 
 <h3 class="fr-h6">
-  {estLégitime ? 'Cet email est un mail légitime.' : 'Cet email est bien une tentative de hameçonnage.'}<br />
+  {estLégitime ? 'Cet email est un mail légitime.' : "Cet email est bien une tentative d'hameçonnage."}<br />
   Les indices clés à retenir&nbsp;:
 </h3>
 <ul class="texte-article-lg">

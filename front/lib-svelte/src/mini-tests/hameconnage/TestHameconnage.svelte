@@ -57,7 +57,7 @@
     {:else}
       <p class="texte-standard-md">
         Ouvrez les 9 emails de la boîte de réception. Pour chacun, indiquez s’il est légitime ou s’il s’agit d’une
-        tentative de hameçonnage.
+        tentative d’hameçonnage.
       </p>
     {/if}
     <div class="conteneur">
