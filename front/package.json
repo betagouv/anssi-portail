@@ -7,7 +7,7 @@
     "node": ">=26.0.0"
   },
   "scripts": {
-    "prelint": "pnpm -F regles-eslint build",
+    "prelint": "[ -d ../regles-eslint/dist ] || pnpm -F regles-eslint build",
     "lint": "eslint '**/*.{html,md}'",
     "lint:fix": "pnpm lint --fix",
     "pretest": "pnpm lint",
