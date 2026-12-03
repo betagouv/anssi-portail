@@ -46,7 +46,7 @@
       iconeSeule
     />
 
-    <Bouton type="tertiaire" icone="links-line" iconeSeule surClic={partageLien} />
+    <Bouton titre="Copier le lien de la page" type="tertiaire" icone="links-line" iconeSeule surClic={partageLien} />
   </div>
 </div>
 
