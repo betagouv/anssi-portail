@@ -135,11 +135,7 @@
   }
 
   h1 {
-    text-align: center;
     margin-bottom: 1rem;
-    @include a-partir-de(sm) {
-      text-align: left;
-    }
     @include a-partir-de(lg) {
       margin-bottom: 2.5rem;
     }
