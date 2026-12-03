@@ -31,12 +31,6 @@ jobs:
       - name: Exécute les tests
         run: pnpm test
 
-      - name: Construis le back
-        run: pnpm --filter @anssi-portail/back build
-
-      - name: Construis la lib Svelte
-        run: pnpm --filter @anssi-portail/svelte build
-
       - name: Setup Ruby
         uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         env:
@@ -45,9 +39,5 @@ jobs:
           bundler-cache: true
           cache-version: 0
 
-      - name: Construis avec Jekyll
-        run: |
-          bundle config set --local path './front/vendor/bundle'
-          bundle exec --gemfile=./front/Gemfile jekyll build -s ./front -d ./front/_site
-        env:
-          JEKYLL_ENV: production
+      - name: Construis le Portail
+        run: pnpm build
