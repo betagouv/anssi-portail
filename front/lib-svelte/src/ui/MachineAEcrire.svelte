@@ -8,18 +8,32 @@
   const lettres = $derived(texte.split('').concat('\u00A0'));
 </script>
 
-<span class="machine-a-ecrire" class:en-pause={enPause} aria-label={texte}>
+<span class="machine-a-ecrire" class:en-pause={enPause}>
   {#each lettres as lettre, i (`${texte}-${i}`)}
     {@const estDernièreLettre = i === lettres.length - 1}
     <span aria-hidden="true" class="lettre" class:curseur={estDernièreLettre}>
       {lettre}
     </span>
   {/each}
+  <span class="texte-lu">{texte}</span>
 </span>
 
 <style lang="scss">
   .machine-a-ecrire {
     display: inline;
+  }
+
+  // Le texte n'est lu que par les lecteurs d'écran : les lettres animées leur sont masquées.
+  .texte-lu {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .en-pause .lettre,
