@@ -13,7 +13,7 @@ describe("Le store du questionnaire qui permet de faire de l'UNDO", () => {
   it('permet de revenir en arrière après une réponse', () => {
     const store = questionnaireAvecUndo;
 
-    store.repond({ type: 'VALIDE_ETAPE_PREALABLE' });
+    store.répond({ type: 'VALIDE_ETAPE_PREALABLE' });
     expect(get(store).etapeCourante).toBe('designationOperateurServicesEssentiels');
 
     store.undo();

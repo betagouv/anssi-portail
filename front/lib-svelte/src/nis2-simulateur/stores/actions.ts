@@ -12,31 +12,31 @@ import type { SousSecteurActivite } from '../../../../../back/src/metier/nis2-si
 
 export type ActionQuestionnaire =
   | ActionVide
-  | ActionSuivantEtapePrealable
-  | ActionValideEtapeDesignation
-  | ActionValideEtapeAppartenanceUE
+  | ActionSuivantÉtapePréalable
+  | ActionValideÉtapeDésignation
+  | ActionValideÉtapeAppartenanceUE
   | ActionValideTypeStructure
-  | ActionValideTailleEntitePrivee
-  | ActionValideSecteursActivite
-  | ActionValideSousSecteursActivite
-  | ActionValideActivites
-  | ActionValideLocalisationEtablissementPrincipal
-  | ActionValideLocalisationServicesNumeriques;
+  | ActionValideTailleEntitePrivée
+  | ActionValideSecteursActivité
+  | ActionValideSousSecteursActivité
+  | ActionValideActivités
+  | ActionValideLocalisationÉtablissementPrincipal
+  | ActionValideLocalisationServicesNumériques;
 
 interface ActionVide {
   type: 'VIDE';
 }
 
-interface ActionSuivantEtapePrealable {
+interface ActionSuivantÉtapePréalable {
   type: 'VALIDE_ETAPE_PREALABLE';
 }
 
-interface ActionValideEtapeDesignation {
+interface ActionValideÉtapeDésignation {
   type: 'VALIDE_ETAPE_DESIGNATION';
   designations: DesignationOperateurServicesEssentiels[];
 }
 
-interface ActionValideEtapeAppartenanceUE {
+interface ActionValideÉtapeAppartenanceUE {
   type: 'VALIDE_ETAPE_APPARTENANCE_UE';
   appartenances: AppartenancePaysUnionEuropeenne[];
 }
@@ -46,54 +46,54 @@ interface ActionValideTypeStructure {
   types: TypeStructure[];
 }
 
-interface ActionValideTailleEntitePrivee {
+interface ActionValideTailleEntitePrivée {
   type: 'VALIDE_ETAPE_TAILLE_ENTITE_PRIVEE';
   nombreEmployes: TrancheNombreEmployes[];
   chiffreAffaire: TrancheChiffreAffaire[];
   bilanFinancier: TrancheBilanFinancier[];
 }
 
-interface ActionValideSecteursActivite {
+interface ActionValideSecteursActivité {
   type: 'VALIDE_ETAPE_SECTEURS_ACTIVITE';
   secteurs: SecteurActivite[];
 }
 
-interface ActionValideSousSecteursActivite {
+interface ActionValideSousSecteursActivité {
   type: 'VALIDE_ETAPE_SOUS_SECTEURS_ACTIVITE';
   sousSecteurs: SousSecteurActivite[];
 }
 
-interface ActionValideActivites {
+interface ActionValideActivités {
   type: 'VALIDE_ETAPE_ACTIVITES';
   activites: Activite[];
 }
 
-interface ActionValideLocalisationEtablissementPrincipal {
+interface ActionValideLocalisationÉtablissementPrincipal {
   type: 'VALIDE_ETAPE_LOCALISATION_ETABLISSEMENT_PRINCIPAL';
   paysDecision: AppartenancePaysUnionEuropeenne[];
   paysOperation: AppartenancePaysUnionEuropeenne[];
   paysSalaries: AppartenancePaysUnionEuropeenne[];
 }
 
-interface ActionValideLocalisationServicesNumeriques {
+interface ActionValideLocalisationServicesNumériques {
   type: 'VALIDE_ETAPE_LOCALISATION_SERVICES_NUMERIQUES';
   pays: AppartenancePaysUnionEuropeenne[];
 }
 
-export const valideEtapePrealable = (): ActionSuivantEtapePrealable => ({
+export const valideÉtapePréalable = (): ActionSuivantÉtapePréalable => ({
   type: 'VALIDE_ETAPE_PREALABLE',
 });
 
-export const valideEtapeDesignation = (
+export const valideÉtapeDésignation = (
   designations: DesignationOperateurServicesEssentiels[]
-): ActionValideEtapeDesignation => ({
+): ActionValideÉtapeDésignation => ({
   type: 'VALIDE_ETAPE_DESIGNATION',
   designations,
 });
 
-export const valideEtapeAppartenanceUE = (
+export const valideÉtapeAppartenanceUE = (
   appartenances: AppartenancePaysUnionEuropeenne[]
-): ActionValideEtapeAppartenanceUE => ({
+): ActionValideÉtapeAppartenanceUE => ({
   type: 'VALIDE_ETAPE_APPARTENANCE_UE',
   appartenances,
 });
@@ -103,46 +103,46 @@ export const valideTypeStructure = (types: TypeStructure[]): ActionValideTypeStr
   types,
 });
 
-export const valideTailleEntitePrivee = (
+export const valideTailleEntitePrivée = (
   nombreEmployes: TrancheNombreEmployes[],
   chiffreAffaire: TrancheChiffreAffaire[],
   bilanFinancier: TrancheBilanFinancier[]
-): ActionValideTailleEntitePrivee => ({
+): ActionValideTailleEntitePrivée => ({
   type: 'VALIDE_ETAPE_TAILLE_ENTITE_PRIVEE',
   nombreEmployes,
   chiffreAffaire,
   bilanFinancier,
 });
 
-export const valideSecteursActivite = (secteurs: SecteurActivite[]): ActionValideSecteursActivite => ({
+export const valideSecteursActivité = (secteurs: SecteurActivite[]): ActionValideSecteursActivité => ({
   type: 'VALIDE_ETAPE_SECTEURS_ACTIVITE',
   secteurs,
 });
 
-export const valideSousSecteursActivite = (sousSecteurs: SousSecteurActivite[]): ActionValideSousSecteursActivite => ({
+export const valideSousSecteursActivité = (sousSecteurs: SousSecteurActivite[]): ActionValideSousSecteursActivité => ({
   type: 'VALIDE_ETAPE_SOUS_SECTEURS_ACTIVITE',
   sousSecteurs,
 });
 
-export const valideActivites = (activites: Activite[]): ActionValideActivites => ({
+export const valideActivités = (activites: Activite[]): ActionValideActivités => ({
   type: 'VALIDE_ETAPE_ACTIVITES',
   activites,
 });
 
-export const valideLocalisationEtablissementPrincipal = (
+export const valideLocalisationÉtablissementPrincipal = (
   paysDecision: AppartenancePaysUnionEuropeenne[],
   paysOperation: AppartenancePaysUnionEuropeenne[],
   paysSalaries: AppartenancePaysUnionEuropeenne[]
-): ActionValideLocalisationEtablissementPrincipal => ({
+): ActionValideLocalisationÉtablissementPrincipal => ({
   type: 'VALIDE_ETAPE_LOCALISATION_ETABLISSEMENT_PRINCIPAL',
   paysDecision,
   paysOperation,
   paysSalaries,
 });
 
-export const valideLocalisationServicesNumeriques = (
+export const valideLocalisationServicesNumériques = (
   pays: AppartenancePaysUnionEuropeenne[]
-): ActionValideLocalisationServicesNumeriques => ({
+): ActionValideLocalisationServicesNumériques => ({
   type: 'VALIDE_ETAPE_LOCALISATION_SERVICES_NUMERIQUES',
   pays,
 });
