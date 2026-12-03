@@ -1,0 +1,66 @@
+name: Tests d'accessibilité
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7 * * 1'
+
+jobs:
+  accessibilite:
+    name: Tests d'accessibilité Playwright
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Cloner le dépôt Git
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: (TOUS) Installe les dépendances
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          require-lockfile: true
+
+      - name: Construis la lib Svelte
+        run: pnpm --filter @anssi-portail/svelte build
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        env:
+          BUNDLE_GEMFILE: ${{ github.workspace }}/front/Gemfile
+        with:
+          bundler-cache: true
+          cache-version: 0
+
+      - name: Construis avec Jekyll
+        run: |
+          bundle config set --local path './front/vendor/bundle'
+          bundle exec --gemfile=./front/Gemfile jekyll build -s ./front -d ./front/_site
+        env:
+          JEKYLL_ENV: production
+
+      - name: Installe les navigateurs Playwright
+        run: pnpm --filter @anssi-portail/back exec playwright install --with-deps chromium
+
+      - name: Exécute les tests d'accessibilité
+        run: pnpm test:a11y
+
+      - name: Publie le rapport d'accessibilité dans le summary Github
+        if: ${{ !cancelled() }}
+        run: cat back/test-accessibilite/rapport/rapport-accessibilite.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Publie le rapport d'accessibilité sur Mattermost
+        if: ${{ !cancelled() }}
+        env:
+          MATTERMOST_WEBHOOK_URL: ${{ secrets.ACCESSIBILITE_MATTERMOST_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          RESUME=$(awk '/^## Résumé/{found=1} found && /^## Violations/{exit} found{print}' back/test-accessibilite/rapport/rapport-accessibilite.md)
+          MESSAGE="$(printf '%s\n\n[Voir le rapport complet sur Github](%s)' "$RESUME" "$RUN_URL")"
+          curl -X POST "$MATTERMOST_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg text "$MESSAGE" '{"text": $text}')"
