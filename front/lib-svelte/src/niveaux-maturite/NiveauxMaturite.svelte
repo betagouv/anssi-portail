@@ -33,7 +33,11 @@
   <div class="contenu-section">
     <div class="selecteurs">
       {#each { length: COLONNES } as _, i (i)}
-        <SelectNiveauMaturite libelle="" bind:idNiveauSelectionne={idNiveauxSelectionnes[i]} />
+        <SelectNiveauMaturite
+          libelle={`Niveau de maturité ${i + 1}`}
+          libelleMasque
+          bind:idNiveauSelectionne={idNiveauxSelectionnes[i]}
+        />
       {/each}
     </div>
     <div class="grille-haute">
