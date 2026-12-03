@@ -25,7 +25,7 @@
 
 <div class="barometre-simplifie">
   <GraphiqueAnneau {serie} nomDeLaDonnee="tests réalisés" />
-  <div class="legende">
+  <div class="legende" role="list">
     {#each serie as element, index (index)}
       <LegendeLigne
         actif={false}

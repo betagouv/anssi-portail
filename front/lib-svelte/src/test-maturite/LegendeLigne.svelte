@@ -13,8 +13,14 @@
   const pourcentageLisible = $derived(pourcentage ? `${Math.round(pourcentage)}%` : '');
 </script>
 
-<div class="ligne-legende ligne-legende-{index}" class:actif class:avec-valeur={valeur || pourcentage}>
-  <span role="listitem" class="libelle" aria-label={`${libelle} ${pourcentageLisible}`}>
+<div
+  role="listitem"
+  aria-label={`${libelle} ${pourcentageLisible}`}
+  class="ligne-legende ligne-legende-{index}"
+  class:actif
+  class:avec-valeur={valeur || pourcentage}
+>
+  <span class="libelle">
     {libelle}
   </span>
   {#if valeur || (pourcentage && affichePourcentages)}
