@@ -29,7 +29,6 @@
     width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
-    margin-top: 24px;
   }
 
   .et-maintenant {

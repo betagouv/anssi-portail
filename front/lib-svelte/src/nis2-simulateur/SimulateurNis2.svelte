@@ -95,9 +95,3 @@
     <ÉtapeRésultat reponses={$questionnaireStore} />
   {/if}
 </dsfr-container>
-
-<style lang="scss">
-  dsfr-container {
-    padding-bottom: 20px;
-  }
-</style>
