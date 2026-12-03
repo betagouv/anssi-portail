@@ -7,14 +7,14 @@ Télécharger le fichier `mini-test-hameconnage.php` en fonction de l'envrionnem
 <details>
 <summary>Démo</summary>
 
-> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/demo/mini-test-hameconnage.php
+> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-hameconnage.php
 
 </details>
 
 <details open>
 <summary>Prod</summary>
 
-> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/prod/mini-test-hameconnage.php
+> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/prod/mini-test-hameconnage.php
 
 </details>
 
@@ -47,11 +47,11 @@ pour l'environnement de démonstration) :
 ></script>
 <link
   rel="stylesheet"
-  href="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/prod/mini-test-hameconnage.css"
+  href="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/prod/mini-test-hameconnage.css"
 />
 <script
   defer
-  src="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/prod/mini-test-hameconnage.iife.js"
+  src="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/prod/mini-test-hameconnage.iife.js"
 ></script>
 ```
 

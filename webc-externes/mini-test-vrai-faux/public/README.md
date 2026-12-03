@@ -7,14 +7,14 @@ Télécharger le fichier `mini-test-vrai-faux.php` en fonction de l'envrionnemen
 <details>
 <summary>Démo</summary>
 
-> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/demo/mini-test-vrai-faux.php
+> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-vrai-faux.php
 
 </details>
 
 <details open>
 <summary>Prod</summary>
 
-> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/prod/mini-test-vrai-faux.php
+> https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/prod/mini-test-vrai-faux.php
 
 </details>
 
@@ -47,11 +47,11 @@ pour l'environnement de démonstration) :
 ></script>
 <link
   rel="stylesheet"
-  href="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/prod/mini-test-vrai-faux.css"
+  href="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/prod/mini-test-vrai-faux.css"
 />
 <script
   defer
-  src="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.0/prod/mini-test-vrai-faux.iife.js"
+  src="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/prod/mini-test-vrai-faux.iife.js"
 ></script>
 ```
 
