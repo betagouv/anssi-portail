@@ -3,7 +3,7 @@
 </script>
 
 <ReponseMailGenerique
-  résumé="En résumé&nbsp;: une tentative de hameçonnage peut avoir pour objectif d'usurper l'accès à vos comptes professionnels ou personnels. Réflexe&nbsp;: ne communiquez jamais ces informations via un lien, connectez-vous directement à votre espace client."
+  résumé="En résumé&nbsp;: une tentative d'hameçonnage peut avoir pour objectif d'usurper l'accès à vos comptes professionnels ou personnels. Réflexe&nbsp;: ne communiquez jamais ces informations via un lien, connectez-vous directement à votre espace client."
 >
   <li>
     Jamais une organisation légitime ne vous demandera par mail de renseigner votre numéro de téléphone et un code à

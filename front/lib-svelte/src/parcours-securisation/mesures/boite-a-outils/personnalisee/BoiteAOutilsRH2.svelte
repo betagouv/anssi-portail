@@ -65,7 +65,7 @@
             </div>
           </li>
           <li>
-            Réaliser une campagne de faux mails de hameçonnage (phishing) consistant à «&nbsp;tester&nbsp;» la capacité
+            Réaliser une campagne de faux mails d'hameçonnage (phishing) consistant à «&nbsp;tester&nbsp;» la capacité
             des utilisateurs à détecter un mail piégé.
             <div class="outil-liste">
               <OutilMiniTestHameconnage />
@@ -90,7 +90,7 @@
         <ul>
           <li>Un mail par mois couvrant les thèmes suivants&nbsp;: mot de passe, phishing, sauvegardes…</li>
           <li>
-            Un test de hameçonnage (phishing) tous les 2 ou 3 mois, à intervalle irrégulier (un test prévisible perd
+            Un test d'hameçonnage (phishing) tous les 2 ou 3 mois, à intervalle irrégulier (un test prévisible perd
             toute valeur)&#8239;;
           </li>
           <li>
