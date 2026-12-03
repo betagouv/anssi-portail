@@ -32,6 +32,7 @@
     "npm-run-all2": "^9.0.0",
     "prettier": "catalog:",
     "prettier-plugin-svelte": "^4.0.0",
+    "regles-eslint": "workspace:^",
     "sass": "^1.102.0",
     "svelte": "catalog:",
     "svelte-check": "^4.4.5",
@@ -50,8 +51,7 @@
     "entities": "catalog:",
     "fflate": "^0.8.3",
     "pdfjs-dist": "catalog:",
-    "qrcode": "^1.5.4",
-    "regles-eslint": "workspace:^"
+    "qrcode": "^1.5.4"
   },
   "main": "svelte.config.js",
   "directories": {
