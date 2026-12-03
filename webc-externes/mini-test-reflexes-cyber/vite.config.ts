@@ -1,6 +1,4 @@
-import { readFileSync } from 'node:fs';
-import { findPackageJSON } from 'node:module';
-import { resolve } from 'node:path';
+import path, { resolve } from 'node:path';
 import { svelte, vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import cssnano from 'cssnano';
 import { defineConfig } from 'vite';
@@ -8,11 +6,8 @@ import { defineConfig } from 'vite';
 import { remplaceVersionsDansPhp } from './plugin/remplaceVersionsDansPhp.js';
 
 const dirname = import.meta.dirname;
-const bibliothèqueSvelte = resolve(dirname, '../../front/lib-svelte');
-const cheminPaquetKit = findPackageJSON('@lab-anssi/ui-kit', resolve(bibliothèqueSvelte, 'package.json'));
-if (!cheminPaquetKit) throw new Error('Paquet @lab-anssi/ui-kit introuvable');
-const { version: versionUiKit } = JSON.parse(readFileSync(cheminPaquetKit, 'utf-8'));
-const { version } = JSON.parse(readFileSync(resolve(dirname, 'package.json'), 'utf-8'));
+
+const versionLabUiKit = '2.2.0';
 
 export default defineConfig({
   build: {
@@ -25,13 +20,11 @@ export default defineConfig({
     outDir: 'dist-' + (process.env.ENV ?? 'prod'),
   },
   resolve: {
-    alias: [
-      { find: '/assets', replacement: resolve(dirname, '../../front/assets') },
-      {
-        find: /^\$plateforme\/(.+)$/,
-        replacement: resolve(bibliothèqueSvelte, 'src/plateforme/$1.client.ts'),
-      },
-    ],
+    alias: {
+      '/assets': path.resolve(dirname, '../../front/assets'),
+      src: path.resolve(dirname, 'src'),
+      $lib: path.resolve(dirname, 'src/lib'),
+    },
   },
   css: {
     postcss: {
@@ -67,6 +60,6 @@ export default defineConfig({
       emitCss: true,
       preprocess: vitePreprocess(),
     }),
-    remplaceVersionsDansPhp(versionUiKit, process.env.VERSION ?? version, process.env.ENV ?? 'prod'),
+    remplaceVersionsDansPhp(versionLabUiKit, process.env.VERSION ?? '1.0', process.env.ENV ?? 'prod'),
   ],
 });

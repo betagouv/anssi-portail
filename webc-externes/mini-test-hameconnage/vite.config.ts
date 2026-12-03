@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import path, { resolve } from 'node:path';
 import { svelte, vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import cssnano from 'cssnano';
@@ -8,9 +7,7 @@ import { remplaceVersionsDansPhp } from './plugin/remplaceVersionsDansPhp.js';
 
 const dirname = import.meta.dirname;
 
-const espaceDeTravail = readFileSync(resolve(dirname, '..', '..', 'pnpm-workspace.yaml'), 'utf-8');
-const catalogue = new RegExp(/^catalog:\n((?: {2}.*\n?)+)/m).exec(espaceDeTravail)?.[1] ?? '';
-const version_lab_ui_kit = new RegExp(/^\s*['"]?@lab-anssi\/ui-kit['"]?:\s*['"]?([^\s'"#]+)/m).exec(catalogue)?.[1];
+const versionLabUiKit = '2.2.0';
 
 export default defineConfig({
   build: {
@@ -63,6 +60,6 @@ export default defineConfig({
       emitCss: true,
       preprocess: vitePreprocess(),
     }),
-    remplaceVersionsDansPhp(version_lab_ui_kit ?? '1.0', process.env.VERSION ?? '1.0', process.env.ENV ?? 'prod'),
+    remplaceVersionsDansPhp(versionLabUiKit, process.env.VERSION ?? '1.0', process.env.ENV ?? 'prod'),
   ],
 });
