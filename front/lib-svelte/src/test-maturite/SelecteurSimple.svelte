@@ -6,6 +6,7 @@
   type Props = {
     id?: string;
     libelle: string;
+    libelleMasque?: boolean;
     options: Option[];
     valeurSelectionnee: string | object;
     optionDefautIntitule?: string;
@@ -15,6 +16,7 @@
   let {
     id = `select-${Math.random().toString(36).substring(2, 15)}`,
     libelle,
+    libelleMasque = false,
     options,
     valeurSelectionnee = $bindable(),
     optionDefautIntitule = 'Sélectionner une option',
@@ -25,6 +27,7 @@
 <dsfr-select
   {id}
   label={libelle}
+  hideLabel={libelleMasque}
   placeholder={optionDefautIntitule}
   placeholderDisabled={!optionDefautSelectionnable}
   options={enPropriétéWebC(options.map((o) => ({ label: o.libelle, value: o.valeur })))}

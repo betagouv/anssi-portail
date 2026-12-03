@@ -55,7 +55,7 @@ p {
   display: grid;
   gap: 16px;
   grid-template-columns: 1fr;
-  padding: 24px 0;
+  padding: 32px 0 24px;
   z-index: 10;
 
   @include a-partir-de(xs2) {
