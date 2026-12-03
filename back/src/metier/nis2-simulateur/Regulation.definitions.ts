@@ -1,12 +1,4 @@
-import type { ValeursRegulationEntite } from './RegulationEntite.valeurs.js';
-
-export type RegulationEntite = (typeof ValeursRegulationEntite)[number];
-
-export const Regulation: Record<RegulationEntite, RegulationEntite> = {
-  Regule: 'Regule',
-  NonRegule: 'NonRegule',
-  Incertain: 'Incertain',
-};
+import { type RégulationEntité } from './RegulationEntite.valeurs.js';
 
 export type TypeEntite = 'EntiteImportante' | 'EntiteEssentielle' | 'AutreEtatMembreUE' | 'EnregistrementUniquement';
 
@@ -18,7 +10,7 @@ export const TypeEntite: Record<TypeEntite, TypeEntite> = {
 };
 
 export type ResultatEligibilite = {
-  regulation: RegulationEntite;
+  regulation: RégulationEntité;
   typeEntite: TypeEntite;
   pointsAttention: {
     resumes: ResumesPointsAttention[];
