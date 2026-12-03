@@ -23,3 +23,8 @@ mise-a-jour-financements/rapports
 
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# Tests d’accessibilité Playwright
+back/test-accessibilite/rapport
+back/test-results
+back/playwright-report

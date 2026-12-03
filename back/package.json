@@ -17,6 +17,7 @@
     "prestart": "pnpm build && pnpm migre-bdd:clever",
     "pretest": "npm-run-all --parallel typecheck lint",
     "test": "vitest run",
+    "test:a11y": "playwright test --config=playwright.accessibilite.config.ts",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
@@ -24,7 +25,9 @@
   },
   "private": true,
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@electric-sql/pglite": "^0.6.0",
+    "@playwright/test": "^1.65.1",
     "@types/bcrypt": "^6.0.0",
     "@types/compression": "^1.8.1",
     "@types/cookie-parser": "^1.4.10",
@@ -54,7 +57,7 @@
     "@anssi-portail/contacts-sectoriels": "workspace:^",
     "@aws-sdk/client-s3": "^3.1112.0",
     "@aws-sdk/credential-providers": "^3.1112.0",
-    "@lab-anssi/lib": "^3.2.2",
+    "@lab-anssi/lib": "^3.3.0",
     "@myriaddreamin/typst-ts-node-compiler": "^0.7.0",
     "@napi-rs/canvas": "^1.0.5",
     "@office-kit/xlsx": "^0.28.0",
