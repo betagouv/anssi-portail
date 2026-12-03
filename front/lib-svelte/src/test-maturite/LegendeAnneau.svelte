@@ -12,7 +12,7 @@
   const pourcentages = $derived(pourcentagesSerie(serie));
 </script>
 
-<div class="legende">
+<div class="legende" role="list">
   {#each pourcentages as pourcentage, index (index)}
     {@const element = serie[index]}
     <LegendeLigne
