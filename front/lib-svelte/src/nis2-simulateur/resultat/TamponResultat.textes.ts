@@ -1,7 +1,7 @@
-import type { TypeEntite } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
+import type { TypeEntité } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
 import type { RégulationEntité } from '../../../../../back/src/metier/nis2-simulateur/RegulationEntite.valeurs';
 
-export const titres: Record<RégulationEntité, Record<TypeEntite, string>> = {
+export const titres: Record<RégulationEntité, Record<TypeEntité, string>> = {
   Regule: {
     EntiteEssentielle: `Votre entité sera régulée par NIS&nbsp;2 en tant qu'Entité Essentielle (EE)`,
     EntiteImportante: `Votre entité sera régulée par NIS&nbsp;2 en tant qu'Entité Importante (EI)`,
