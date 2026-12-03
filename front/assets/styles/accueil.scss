@@ -240,10 +240,12 @@
     flex-wrap: wrap;
     align-items: center;
     margin-block: 48px 24px;
-    gap: 32px;
+    row-gap: 2rem;
+    column-gap: 2rem;
 
     @include a-partir-de(lg) {
       justify-content: space-around;
+      column-gap: 3.25rem;
     }
   }
 }
