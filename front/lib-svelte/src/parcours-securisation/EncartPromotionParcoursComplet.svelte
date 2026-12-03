@@ -32,9 +32,9 @@
       rich: true,
     },
     {
-      titre: 'Basé sur ReCyf',
+      titre: 'Basé sur ReCyF',
       description:
-        "Simplifiée et accompagnée d'explications pédagogiques, chaque mesure prend racine dans le référentiel cyber français (ReCyF).",
+        "Simplifiée et accompagnée d'explications pédagogiques, chaque mesure prend racine dans le Référentiel Cyber France (ReCyF).",
       id: 'recyf',
       rich: true,
     },
