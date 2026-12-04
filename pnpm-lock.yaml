@@ -630,6 +630,9 @@ importers:
       '@anssi-portail/axios':
         specifier: workspace:^
         version: link:../axios
+      '@anssi-portail/contacts-sectoriels':
+        specifier: workspace:^
+        version: link:../contacts-sectoriels
       '@lab-anssi/ui-kit':
         specifier: 'catalog:'
         version: 2.4.4(svelte@5.60.0(@typescript-eslint/types@8.74.0))

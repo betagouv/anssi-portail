@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@anssi-portail/axios": "workspace:^",
+    "@anssi-portail/contacts-sectoriels": "workspace:^",
     "@lab-anssi/ui-kit": "catalog:",
     "isomorphic-dompurify": "catalog:",
     "@sentry/browser": "^11.0.0",

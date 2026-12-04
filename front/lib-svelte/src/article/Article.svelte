@@ -1,8 +1,7 @@
 <script lang="ts">
-  import { PageCrisp } from '@lab-anssi/ui-kit';
-  import { onMount, untrack } from 'svelte';
+  import { DsfrContainer, PageCrisp } from '@lab-anssi/ui-kit';
+  import { onMount } from 'svelte';
 
-  import { récupèreArticle } from '@passerelles/blog/articles';
   import BoutonsPartagePage from '@test-maturite/BoutonsPartagePage.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
@@ -12,45 +11,32 @@
   import EncartParcoursSecurisationArticle from './EncartParcoursSecurisationArticle.svelte';
 
   type Props = {
-    articlePréchargé?: Article;
+    article: Article;
     masqueTableDesMatières?: boolean;
     parentFilAriane?: NonNullable<PropriétésFilAriane['parents']>[number];
     slugArticle?: string;
   };
 
-  const { articlePréchargé, slugArticle, masqueTableDesMatières = false, parentFilAriane }: Props = $props();
+  const { article, slugArticle, masqueTableDesMatières = false, parentFilAriane }: Props = $props();
 
-  let article: Article | undefined = $state(untrack(() => articlePréchargé ?? undefined));
   let affichePageCrisp = $state(false);
 
   const propriétésFilAriane: PropriétésFilAriane = $derived({
     parents: parentFilAriane ? [parentFilAriane] : [],
-    feuille: article ? article.titre : '',
+    feuille: article.titre,
   });
 
-  onMount(async () => {
+  onMount(() => {
     affichePageCrisp = true;
-    if (slugArticle) {
-      article = await récupèreArticle(slugArticle);
-    }
   });
-
-  let tableDesMatières = $derived(
-    articlePréchargé ? articlePréchargé.tableDesMatières.filter((e) => e.profondeur === 2) : []
-  );
+  const tableDesMatières = $derived(article.tableDesMatières.filter((e) => e.profondeur === 2));
 </script>
 
-{#if article}
-  <Heros
-    description={article.description}
-    format="banniere"
-    {propriétésFilAriane}
-    theme="clair"
-    titre={article.titre}
-  />
+<Heros description={article.description} format="banniere" {propriétésFilAriane} theme="clair" titre={article.titre} />
 
-  {#if masqueTableDesMatières}
-    <dsfr-container class="contenu">
+{#if masqueTableDesMatières}
+  <div class="contenu">
+    <DsfrContainer>
       <p class="date-article texte-mention-xs">{article.publicationOuMiseÀJourFormattée()}</p>
 
       <article>
@@ -58,9 +44,11 @@
         {@html article.contenu}
       </article>
       <EncartParcoursSecurisationArticle />
-    </dsfr-container>
-    {#if slugArticle}
-      <dsfr-container class="partage">
+    </DsfrContainer>
+  </div>
+  {#if slugArticle}
+    <div class="partage">
+      <DsfrContainer>
         <div class="contenu-partage">
           <div class="retour">
             <RetourUtilisateurSurContenu identifiantCible={slugArticle} typeDeRetour="article">
@@ -69,19 +57,19 @@
           </div>
           <BoutonsPartagePage cheminPartagé={`/conseils-cyber/${slugArticle}`} sujetMail={article.titre} />
         </div>
-      </dsfr-container>
-    {/if}
+      </DsfrContainer>
+    </div>
+  {/if}
+{:else}
+  {#if affichePageCrisp}
+    <PageCrisp tableDesMatieres={tableDesMatières} contenu={article.contenu} />
   {:else}
-    {#if affichePageCrisp}
-      <PageCrisp tableDesMatieres={tableDesMatières} contenu={article.contenu} />
-    {:else}
-      <article class="contenu fr-container fr-py-6w">
-        <div class="contenu">
-          <!-- eslint-disable-next-line svelte/no-at-html-tags-->
-          {@html article.contenu}
-        </div>
-      </article>
-    {/if}
+    <article class="contenu fr-container fr-py-6w">
+      <div class="contenu">
+        <!-- eslint-disable-next-line svelte/no-at-html-tags-->
+        {@html article.contenu}
+      </div>
+    </article>
   {/if}
 {/if}
 

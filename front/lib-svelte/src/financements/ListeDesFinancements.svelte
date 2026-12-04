@@ -2,7 +2,7 @@
   import axios from 'axios';
   import { onMount, untrack } from 'svelte';
 
-  import { profilStore } from '@stores/profil.store';
+  import { utiliseProfil } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import FiltresBureau from '@ui/FiltresBureau.svelte';
@@ -21,6 +21,8 @@
   import { rechercheParTypeFinancement } from './stores/rechercheParTypeFinancement.store';
   import { rechercheParTypeOrganisation } from './stores/rechercheParTypeOrganisation.store';
 
+  const profil = utiliseProfil();
+
   type Props = {
     financementsInitiaux?: RésuméFinancement[];
   };
@@ -31,7 +33,7 @@
   let financements = $state<RésuméFinancement[]>([]);
   let chargement = $state(false);
 
-  const estConnecte = profilStore.utilisateurEstConnecte();
+  const estConnecte = $derived(!!$profil);
 
   const reinitialiseFiltres = () => {
     rechercheParRegion.reinitialise();

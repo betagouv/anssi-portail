@@ -60,6 +60,25 @@ test.describe('L’en-tête rendu côté serveur', () => {
   });
 });
 
+test('Le menu Contacts et financements se ferme au clic extérieur et à la sélection d’un lien', async ({ page }) => {
+  await page.goto('/mentions-legales');
+  await page.waitForFunction(() => sessionStorage.getItem('pageSource') === '/mentions-legales');
+  const bouton = page.getByRole('button', { name: 'Contacts et financements' });
+  const lien = page.getByRole('link', { name: 'Financements', exact: true });
+
+  await bouton.click();
+  await expect(lien).toBeVisible();
+  await page.getByRole('heading', { level: 1 }).click({ position: { x: 1, y: 1 } });
+  await expect(bouton).toHaveAttribute('aria-expanded', 'false');
+  await expect(lien).toBeHidden();
+
+  await bouton.click();
+  await lien.click();
+  await expect(page).toHaveURL('/financements');
+  await expect(bouton).toHaveAttribute('aria-expanded', 'false');
+  await expect(lien).toBeHidden();
+});
+
 test('Un code de session inconnu ramène au formulaire sans recharger le document', async ({ page }) => {
   await page.goto('/mentions-legales');
   await page.route('**/api/sessions-groupe/ABC123', (route) => route.fulfill({ status: 404 }));

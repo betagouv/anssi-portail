@@ -1,8 +1,7 @@
 <script lang="ts">
-  import Lien from '@ui/Lien.svelte';
-
-  import type { Guide } from '../Guide.types';
-  import { decodeEntitesHtml } from './guide';
+  import type { Guide } from '$msc/catalogue/Guide.types';
+  import { decodeEntitesHtml } from '$msc/catalogue/guides/guide';
+  import Lien from '$msc/ui/Lien.svelte';
 
   interface Props {
     guide: Guide;
@@ -43,7 +42,7 @@
 {/if}
 
 <style lang="scss">
-  @use '../../../../assets/styles/responsive.scss' as *;
+  @use '../../../../../front/assets/styles/responsive.scss' as *;
 
   .documents {
     display: flex;

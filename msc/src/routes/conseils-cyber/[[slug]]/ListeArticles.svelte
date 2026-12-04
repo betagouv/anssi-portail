@@ -1,22 +1,12 @@
 <script lang="ts">
-  import { onMount, untrack } from 'svelte';
+  import { DsfrCard, DsfrContainer } from '@lab-anssi/ui-kit';
+  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
+  import Heros from '$msc/ui/Heros.svelte';
 
-  import { récupèreRésumésDArticle, type RésuméArticleAPI } from '@passerelles/blog/articles';
-  import type { PropriétésFilAriane } from '@ui/filAriane';
-  import Heros from '@ui/Heros.svelte';
+  import type { RésuméArticle } from '../../../../../back/src/metier/blog/resumeArticle.js';
 
-  type Props = {
-    résumésPréchargés?: RésuméArticleAPI[];
-  };
-
-  const { résumésPréchargés = [] }: Props = $props();
+  const { résumés }: { résumés: RésuméArticle[] } = $props();
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Conseils cyber' };
-
-  let résumés: RésuméArticleAPI[] = $state(untrack(() => résumésPréchargés));
-
-  onMount(async () => {
-    résumés = await récupèreRésumésDArticle();
-  });
 </script>
 
 <Heros
@@ -26,29 +16,23 @@
   theme="clair"
   titre="Conseils cyber"
 />
-<dsfr-container>
+<DsfrContainer>
   <div class="grille">
     {#each résumés as résumé (résumé.slug)}
-      <dsfr-card
+      <DsfrCard
         actionMarkup="a"
-        enlarge="true"
+        enlarge
         href={`/conseils-cyber/${résumé.slug}`}
         markup="h2"
         title={résumé.titre}
         size="sm"
-      >
-        <div slot="seo">
-          <h2>
-            <a href={`/conseils-cyber/${résumé.slug}`}>{résumé.titre}</a>
-          </h2>
-        </div>
-      </dsfr-card>
+      />
     {/each}
   </div>
-</dsfr-container>
+</DsfrContainer>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../front/assets/styles/responsive' as *;
   .grille {
     display: grid;
     grid-template-columns: 1fr;
@@ -66,10 +50,6 @@
 
     @include a-partir-de(xl) {
       grid-template-columns: repeat(4, 1fr);
-    }
-
-    dsfr-card {
-      min-height: initial;
     }
   }
 </style>
