@@ -1,6 +1,6 @@
 import { sequence, type Handle, type HandleServerError } from '@sveltejs/kit/hooks';
 import { gèreCors } from '#server/cors';
-import { vérifieAccès } from '#server/politiquesHttp';
+import { prépareNavigation, vérifieAccès } from '#server/politiquesHttp';
 
 import type { ContexteMSC } from '../contexte';
 
@@ -38,7 +38,7 @@ const rendPage: Handle = async ({ event, resolve }) => {
   }
   return réponse;
 };
-export const handle = sequence(initialiseContexte, gèreCors, vérifieAccès, rendPage);
+export const handle = sequence(initialiseContexte, gèreCors, vérifieAccès, prépareNavigation, rendPage);
 
 export const handleError: HandleServerError = ({ error, event, kind }) => {
   if (kind === 'unknown' || (kind === 'framework' && error.status >= 500))

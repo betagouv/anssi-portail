@@ -1,8 +1,7 @@
-import { Request, Response } from 'express';
-import { beforeEach, describe, expect, it, Mock, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { Utilisateur } from '@metier/utilisateur.js';
-import { fabriqueAttributionParcours } from '@api/middlewares/attributionParcours.js';
+import { fabriqueAttributionParcours } from '@api/navigation/attributionParcours.js';
 import { ParcoursChangé } from '@bus/evenements/parcoursChange.js';
 import { ParcoursRejoint } from '@bus/evenements/parcoursRejoint.js';
 
@@ -15,14 +14,12 @@ describe("Le middleware d'attribution de parcours", () => {
   let busEvenements: MockBusEvenement;
   let entrepotUtilisateur: EntrepotUtilisateurMemoire;
   let attributionParcours: ReturnType<typeof fabriqueAttributionParcours>;
-  let suite: Mock;
   let utilisateur: Utilisateur;
 
   beforeEach(() => {
     entrepotUtilisateur = new EntrepotUtilisateurMemoire();
     busEvenements = fabriqueBusPourLesTests(fauxRapporteur);
     attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
-    suite = vi.fn();
   });
 
   describe("lorsque l'utilisateur n'a pas de parcours", () => {
@@ -33,16 +30,12 @@ describe("Le middleware d'attribution de parcours", () => {
 
     describe('le rattache à un parcours', () => {
       it('en se basant sur le chemin visité', async () => {
-        const requête = {
-          originalUrl: '/',
-          query: {
-            mtm_campaign: 'campagne_2026_NA',
-            pageSource: 'landing-parcours-securisation-bandeau',
-          },
-          utilisateur,
-        } as Partial<Request>;
-
-        await attributionParcours('complet')(requête as Request, {} as Response, suite);
+        await attributionParcours('complet')(
+          new URL(
+            'http://localhost/modules/1?mtm_campaign=campagne_2026_NA&pageSource=landing-parcours-securisation-bandeau'
+          ),
+          utilisateur
+        );
 
         const utilisateurMitÀJour = await entrepotUtilisateur.parEmailHache(utilisateur.emailHache());
 
@@ -53,20 +46,15 @@ describe("Le middleware d'attribution de parcours", () => {
         expect(evenement?.motif).toBe('visite-page-module');
         expect(evenement?.suivi?.campagne).toBe('campagne_2026_NA');
         expect(evenement?.suivi?.source).toBe('landing-parcours-securisation-bandeau');
-        expect(suite).toHaveBeenCalledOnce();
       });
 
       it('en se basant sur le paramètre parcoursCible en priorité', async () => {
-        const requête = {
-          originalUrl: '/',
-          query: {
-            pageSource: 'espace-connecté-encart-présentation-parcours-complet',
-            parcoursCible: 'complet',
-          },
-          utilisateur,
-        } as Partial<Request>;
-
-        await attributionParcours('allégé')(requête as Request, {} as Response, suite);
+        await attributionParcours('allégé')(
+          new URL(
+            'http://localhost/modules/1?pageSource=espace-connect%C3%A9-encart-pr%C3%A9sentation-parcours-complet&parcoursCible=complet'
+          ),
+          utilisateur
+        );
 
         const utilisateurMitÀJour = await entrepotUtilisateur.parEmailHache(utilisateur.emailHache());
 
@@ -76,7 +64,6 @@ describe("Le middleware d'attribution de parcours", () => {
         expect(evenement?.parcours).toBe('complet');
         expect(evenement?.motif).toBe('visite-page-module');
         expect(evenement?.suivi?.source).toBe('espace-connecté-encart-présentation-parcours-complet');
-        expect(suite).toHaveBeenCalledOnce();
       });
     });
   });
@@ -88,13 +75,7 @@ describe("Le middleware d'attribution de parcours", () => {
     });
 
     it("sait gérer l'absence de données de suivi", async () => {
-      const requête = {
-        originalUrl: '/',
-        utilisateur,
-        query: {},
-      } as Partial<Request>;
-
-      await attributionParcours('complet')(requête as Request, {} as Response, suite);
+      await attributionParcours('complet')(new URL('http://localhost/modules/1'), utilisateur);
 
       const evenement = busEvenements.recupereEvenement(ParcoursChangé);
 
@@ -102,16 +83,12 @@ describe("Le middleware d'attribution de parcours", () => {
     });
 
     it('le change de parcours', async () => {
-      const requête = {
-        originalUrl: '/',
-        utilisateur,
-        query: {
-          campagne: 'campagne_2026_NA',
-          pageSource: 'landing-parcours-securisation-bandeau',
-        },
-      } as Partial<Request>;
-
-      await attributionParcours('complet')(requête as Request, {} as Response, suite);
+      await attributionParcours('complet')(
+        new URL(
+          'http://localhost/modules/1?campagne=campagne_2026_NA&pageSource=landing-parcours-securisation-bandeau'
+        ),
+        utilisateur
+      );
 
       const utilisateurMitÀJour = await entrepotUtilisateur.parEmailHache(utilisateur.emailHache());
 
@@ -122,7 +99,6 @@ describe("Le middleware d'attribution de parcours", () => {
       expect(evenement?.motif).toBe('visite-page-module');
       expect(evenement?.suivi?.campagne).toBe('campagne_2026_NA');
       expect(evenement?.suivi?.source).toBe('landing-parcours-securisation-bandeau');
-      expect(suite).toHaveBeenCalledOnce();
     });
   });
 });

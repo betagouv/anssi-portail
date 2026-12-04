@@ -22,10 +22,9 @@ import { apiNis2 } from '../../nis2/apiNis2.js';
 import { proConnect } from '../../oidc/proConnect.js';
 import { apiOutils } from '../../outils/apiOutils.js';
 import { previsionMaintenance } from '../../previsionMaintenance.js';
-import { préparePageConnexion } from '../../ressourcePageConnexion.js';
+import { estUrlRedirectionApresConnexionAutorisee } from '../../routesPagesConnectees.js';
 import { detruisSession } from '../../session.js';
 import { sitemap } from '../../sitemap.js';
-import { corpsVide, valideCorpsRequete } from '../../zod.js';
 import { apiComptes } from '../apiComptes.js';
 import { chargeObservatoire } from '../chargeObservatoire.js';
 import { contenus } from '../contenus.js';
@@ -48,12 +47,6 @@ export const enregistreLesAssetsKit = (app: Express) => {
       setHeaders: (res) => res.setHeader('Cache-Control', process.env.CACHE_CONTROL_FICHIERS_STATIQUES || 'no-store'),
     })
   );
-};
-
-const canonique: RequestHandler = (req, res, next) => {
-  const chemin = req.path.replace(/\/+$/u, '') || '/';
-  if (req.path !== chemin) return res.redirect(308, chemin + req.originalUrl.slice(req.path.length));
-  next();
 };
 
 export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
@@ -129,6 +122,36 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
 
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
+      prépareConnexion: (destinations) => {
+        if (
+          destinations.length > 1 ||
+          (destinations.length === 1 && !estUrlRedirectionApresConnexionAutorisee(destinations[0]))
+        ) {
+          return new Response(null, { status: 302, headers: { Location: '/connexion' } });
+        }
+        detruisSession(req, res);
+        authentifiée = false;
+        contexte.sessionAuthentifiée = false;
+        utilisateurCourant = undefined;
+        lectureUtilisateur = undefined;
+      },
+      consulteParcours: async (url, id) => {
+        const chemin = url.pathname;
+        const mesure = chemin.startsWith('/mesures/') && id;
+        const module = chemin.startsWith('/modules/') || chemin === '/parcours-complet';
+        if (!mesure && !module) return;
+        utilisateurCourant ??= await chercheUtilisateur();
+        if (!utilisateurCourant) return new Response('Internal Server Error', { status: 500 });
+
+        const { attributionParcours, attributionParcoursMesure, publieMesureConsultée } =
+          configuration.gestionnairesRequêtesComplémentaires;
+        if (mesure) {
+          await publieMesureConsultée(mesure, utilisateurCourant);
+          await attributionParcoursMesure(mesure, url, utilisateurCourant);
+        } else {
+          await attributionParcours(chemin === '/modules/1' ? 'allégé' : 'complet')(url, utilisateurCourant);
+        }
+      },
       chargeUtilisateurAPI,
       nis2,
       comptes,
@@ -240,42 +263,3 @@ export const rendUnePageDeStatut =
     réponse.status(statut);
     return délègue(requête, réponse, suite);
   };
-
-export const enregistreConnexionSvelteKit = (app: Express, délègue: RequestHandler) => {
-  app.get(
-    ['/connexion', '/connexion/__data.json'],
-    valideCorpsRequete(corpsVide),
-    canonique,
-    préparePageConnexion,
-    délègue
-  );
-  app.get(
-    /^\/oidc\/(?:connexion|deconnexion|apres-authentification|apres-deconnexion)\/?$/u,
-    valideCorpsRequete(corpsVide),
-    canonique,
-    délègue
-  );
-};
-
-export const enregistreSvelteKit = (app: Express, configuration: ConfigurationServeur, délègue: RequestHandler) => {
-  const chargeAvantRendu = (chemins: string[], ...gestionnaires: RequestHandler[]) =>
-    app.get(
-      chemins.flatMap((chemin) => [chemin, chemin + '/__data.json']),
-      valideCorpsRequete(corpsVide),
-      canonique,
-      configuration.middleware.verifieJWTNavigation,
-      configuration.middleware.ajouteUtilisateurARequete(
-        configuration.entrepotUtilisateur,
-        configuration.adaptateurHachage
-      ),
-      ...gestionnaires,
-      délègue
-    );
-  const { attributionParcours, attributionParcoursMesure, publieMesureConsultée } =
-    configuration.gestionnairesRequêtesComplémentaires;
-  chargeAvantRendu(['/modules/1'], attributionParcours('allégé'));
-  chargeAvantRendu(['/parcours-complet', '/modules/:id'], attributionParcours('complet'));
-  chargeAvantRendu(['/mesures/:id'], publieMesureConsultée, attributionParcoursMesure);
-
-  app.use(délègue);
-};
