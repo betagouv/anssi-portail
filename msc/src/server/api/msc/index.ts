@@ -1,13 +1,13 @@
 import { createServer } from 'node:http';
 import compression from 'compression';
 
+import { gestionnaireSvelteKit } from '../../http/gestionnaireSvelteKit.js';
 import type { ConfigurationServeur } from '../configurationServeur.js';
 import { chargeSession } from '../session.js';
 import { ancienneRoute } from './anciennesUrls.js';
 import { empêcheLaMiseEnCache, estRessourceStatique, prépareEntêtesStatiques, protègeLesEntêtes } from './entetes.js';
 import { détermineProtocole, type MiddlewareNode, type RequêteMSC } from './requete.js';
 import { contrôleRéseau } from './reseau.js';
-import { délégationSvelteKit } from './routes/svelteKit.js';
 
 const cheminsConnexion = new Set([
   '/connexion',
@@ -25,7 +25,7 @@ export const creeServeur = (configuration: ConfigurationServeur) => {
   const autorise = contrôleRéseau(reseau);
   const session = chargeSession(adaptateurEnvironnement);
   const serveur = createServer();
-  const délègue = délégationSvelteKit(configuration, serveur);
+  const délègue = gestionnaireSvelteKit(configuration, serveur);
 
   return serveur.on('request', (requête: RequêteMSC, réponse) => {
     const signale = (erreur: unknown) => {

@@ -5,10 +5,14 @@ import type { ProfilNavigation } from './src/lib/stores/profil.js';
 import type { Article } from './src/server/metier/blog/article.js';
 import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
 
+export interface RequêteAvecContexte {
+  msc?: { statutRendu: number; readonly contexte: ContexteMSC };
+}
+
 export interface ContexteMSC {
   prépareConnexion: (destinations: string[]) => Response | undefined;
   consulteParcours: (url: URL, id?: string) => Promise<Response | undefined>;
-  chargeUtilisateurAPI: () => Promise<Response | undefined>;
+  vérifieSessionFacultative: () => Response | undefined;
   chargeSitemap: () => Promise<Response>;
   campagneTéléchargée: (requête: Request) => Promise<Response>;
   chargeDocumentPublic: (
@@ -101,7 +105,7 @@ export interface ContexteMSC {
   chargeSantéGuides: () => Promise<unknown>;
   chargeObservatoire: (paramètres: URLSearchParams) => Promise<{ erreurs: unknown } | { données: unknown }>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;
-  sessionAuthentifiée: boolean;
+  sessionAuthentifiée: () => boolean;
   proConnect: {
     commenceConnexion: () => Promise<{ url: string; state: string; nonce: string }>;
     commenceDéconnexion: () => Promise<{ url: string; state: string }>;

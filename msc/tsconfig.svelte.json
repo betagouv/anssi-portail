@@ -6,6 +6,8 @@
     "src/serveur.ts",
     "src/server/api",
     "src/server/bus",
+    "src/server/contexteRequete.ts",
+    "src/server/http",
     "src/server/infra",
     "src/server/metier",
     "src/server/presentation",

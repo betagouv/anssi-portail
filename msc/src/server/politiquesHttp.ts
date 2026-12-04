@@ -5,23 +5,13 @@ import { exigeAuthentification } from '#server/http/gardes';
 const appartientAuGroupe = (id: string | null | undefined, groupe: 'connecte' | 'authentifie') =>
   id?.split('/').includes(`(${groupe})`);
 
-export const vérifieAccès: Handle = async ({ event, resolve }) => {
+export const vérifieAccès: Handle = ({ event, resolve }) => {
   const { locals, route, url } = event;
-  if (appartientAuGroupe(route.id, 'connecte') && !locals.sessionAuthentifiée) {
+  if (appartientAuGroupe(route.id, 'connecte') && !locals.sessionAuthentifiée()) {
     redirect(302, '/connexion?urlRedirection=' + encodeURIComponent(url.pathname + url.search));
   }
-  const lecture = event.request.method === 'GET' || event.request.method === 'HEAD';
-  const requiertConnexion =
-    appartientAuGroupe(route.id, 'authentifie') || (lecture && route.id === '/api/(profil)/resultats-test');
-  if (requiertConnexion) {
+  if (appartientAuGroupe(route.id, 'authentifie')) {
     const refus = exigeAuthentification(locals);
-    if (refus) return refus;
-  }
-  if (
-    route.id?.includes('/(profil)/') ||
-    (requiertConnexion && url.pathname !== '/api/mesures.csv' && !url.pathname.startsWith('/api/outils/retours/'))
-  ) {
-    const refus = await locals.chargeUtilisateurAPI();
     if (refus) return refus;
   }
   return resolve(event);

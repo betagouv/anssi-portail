@@ -14,5 +14,5 @@ export const load: PageServerLoad = async ({ locals }) => ({
   itemsCyber: itemsCyber as ItemCyber[],
   repartition,
   guides: ((await locals.contenus.guidesPubliés([])) ?? []) as Guide[],
-  favoris: locals.sessionAuthentifiée ? ((await locals.favoris.liste())?.ids ?? []) : [],
+  favoris: locals.sessionAuthentifiée() ? ((await locals.favoris.liste())?.ids ?? []) : [],
 });
