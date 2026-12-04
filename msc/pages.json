@@ -79,5 +79,41 @@
     "titre": "Hameçonnage : saurez-vous distinguer le mail légitime du faux ?",
     "titreHtml": "Hameçonnage : saurez-vous distinguer le mail légitime du faux ? | MesServicesCyber",
     "modifiéLe": "2026-10-20"
+  },
+  "associations": {
+    "titre": "Protéger mon association",
+    "titreHtml": "Protéger mon association | MesServicesCyber",
+    "modifiéLe": "2026-08-18"
+  },
+  "entreprises": {
+    "titre": "Protéger mon entreprise",
+    "titreHtml": "Protéger mon entreprise | MesServicesCyber",
+    "modifiéLe": "2026-08-18"
+  },
+  "parcours-cyberdepart": {
+    "titre": "Parcours Cyberdépart - Votre cybersécurité décolle en 12 mesures",
+    "titreHtml": "Parcours Cyberdépart - Votre cybersécurité décolle en 12 mesures | MesServicesCyber",
+    "modifiéLe": "2026-08-18"
+  },
+  "parcours-securisation-complet": {
+    "titre": "Parcours de sécurisation complet - Engagez votre organisation dans une démarche cyber complète",
+    "titreHtml": "Parcours de sécurisation complet - Engagez votre organisation dans une démarche cyber complète | MesServicesCyber",
+    "modifiéLe": "2026-09-10"
+  },
+  "parcours-securisation": {
+    "titre": "Protéger mon organisation contre les cyberattaques",
+    "titreHtml": "Protéger mon organisation contre les cyberattaques | MesServicesCyber",
+    "modifiéLe": "2026-09-10"
+  },
+  "sante": {
+    "titre": "Santé du service",
+    "titreHtml": "Santé du service | MesServicesCyber",
+    "modifiéLe": "2026-02-27",
+    "noindex": true
+  },
+  "simulateur-nis2": {
+    "titre": "Simulateur NIS2",
+    "titreHtml": "Simulateur NIS2 | MesServicesCyber",
+    "modifiéLe": "2026-04-03"
   }
 }
