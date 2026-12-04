@@ -6,6 +6,7 @@ import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMin
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
+  chargeSitemap: () => Promise<Response>;
   campagneTéléchargée: (requête: Request) => Promise<Response>;
   chargeDocumentPublic: (
     requête: Request,
