@@ -2,9 +2,6 @@ import { Express, RequestHandler } from 'express';
 
 import { ressourceAvisArticle } from '../../../blog/ressourceAvisArticle.js';
 import { ConfigurationServeur } from '../../../configurationServeur.js';
-import { ressourceFavori } from '../../../favoris/ressourceFavori.js';
-import { ressourceFavoris } from '../../../favoris/ressourceFavoris.js';
-import { ressourceFavorisPartages } from '../../../favoris/ressourceFavorisPartages.js';
 import { ressourceDocumentsGuide } from '../../../guides/ressourceDocumentsGuide.js';
 import { ressourceAvisMesure } from '../../../mesures/ressourceAvisMesure.js';
 import { ressourceMesure } from '../../../mesures/ressourceMesure.js';
@@ -28,7 +25,6 @@ import { ressourceSimulateurNis2 } from '../../../nis2/ressourceSimulateurNis2.j
 import { ressourceAvisParcours } from '../../../ressourceAvisParcours.js';
 import { ressourceFinancements } from '../../../ressourceFinancements.js';
 import { ressourceInformationsCreationCompte } from '../../../ressourceInformationsCreationCompte.js';
-import { ressourceProfil } from '../../../ressourceProfil.js';
 import { ressourceUtilisateurs } from '../../../ressourceUtilisateurs.js';
 import { enregistreRouteDansExpress } from '../../enregistreRoutes.js';
 import { enregistreLesMiniTests } from './miniTests.js';
@@ -41,15 +37,9 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
   enregistreLesOutils(app, configurationServeur);
   enregistreLesMiniTests(app, configurationServeur);
 
-  enregistreRoute('/profil', ressourceProfil(configurationServeur));
-
   enregistreRoute('/utilisateurs', ressourceUtilisateurs(configurationServeur));
 
   enregistreRoute('/mon-aide-cyber/demandes-aide', ressourceDemandesAide(configurationServeur));
-
-  enregistreRoute('/favoris', ressourceFavoris(configurationServeur), ressourceFavori(configurationServeur));
-
-  enregistreRoute('/favoris-partages', ressourceFavorisPartages(configurationServeur));
 
   enregistreRoute('/informations-creation-compte', ressourceInformationsCreationCompte(configurationServeur));
 
