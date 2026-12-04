@@ -1,5 +1,5 @@
 import compression from 'compression';
-import express, { json } from 'express';
+import express from 'express';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
@@ -15,9 +15,6 @@ import {
   enregistreConnexionSvelteKit,
   enregistreLesAssetsKit,
   enregistreSvelteKit,
-  estDeleteSvelteKit,
-  estPostSvelteKit,
-  estPutSvelteKit,
   rendUnePageDeStatut,
 } from './routes/svelteKit.js';
 
@@ -27,18 +24,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   const { fournisseurChemin } = configurationServeur;
 
   app.use(compression());
-  const parseLeJsonExpress = json();
-  app.use((requête, réponse, suite) => {
-    if (
-      (requête.method === 'POST' && estPostSvelteKit(requête.path)) ||
-      (requête.method === 'PUT' && estPutSvelteKit(requête.path)) ||
-      (requête.method === 'DELETE' && estDeleteSvelteKit(requête.path))
-    ) {
-      return suite();
-    }
-    return parseLeJsonExpress(requête, réponse, suite);
-  });
-
   const { middleware } = configurationServeur;
   app.use(middleware.positionneLesCsp());
   app.use(middleware.interdisLaMiseEnCache);
@@ -57,11 +42,11 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
     }
     suite();
   });
-  enregistreSvelteKit(app, configurationServeur, délègue);
 
   const enregistreRoute = enregistreRouteDansExpress(app);
 
   enregistreRoute('/module-cyberdepart', (_, reponse) => reponse.redirect(HttpStatusCode.SeeOther, '/modules/1'));
+  enregistreSvelteKit(app, configurationServeur, délègue);
 
   // À laisser à la fin de la fonction
   configureLaGestionDErreur(app, configurationServeur, rendUnePageDeStatut(délègue, HttpStatusCode.NotFound));

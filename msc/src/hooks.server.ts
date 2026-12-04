@@ -1,19 +1,20 @@
-import { redirect } from '@sveltejs/kit';
-import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import { sequence, type Handle, type HandleServerError } from '@sveltejs/kit/hooks';
+import { gèreCors } from '#server/cors';
+import { vérifieAccès } from '#server/politiquesHttp';
 
 import type { ContexteMSC } from '../contexte';
 
 // Empreinte du seul attribut style de #svelte-announcer dans le composant racine de SvelteKit.
 const styleAnnonceNavigation = "'sha256-S8qMpvofolR8Mpjy4kQvEm7m1q8clzU4dfDH0AmvZjo='";
 
-export const handle: Handle = async ({ event, resolve }) => {
+const initialiseContexte: Handle = ({ event, resolve }) => {
   const requête = event.platform?.req;
   if (!requête || !('msc' in requête)) throw new Error('La requête doit passer par Express');
   Object.assign(event.locals, requête.msc as ContexteMSC);
-  if (event.route.id?.startsWith('/(connecte)/') && !event.locals.sessionAuthentifiée) {
-    const destination = event.url.pathname + event.url.search;
-    redirect(302, '/connexion?urlRedirection=' + encodeURIComponent(destination));
-  }
+  return resolve(event);
+};
+
+const rendPage: Handle = async ({ event, resolve }) => {
   const réponse = await resolve(event, {
     transformPageChunk: ({ html }) => html.replace('__VERSION_KIT_UI__', import.meta.env.VERSION_KIT_UI),
   });
@@ -37,6 +38,8 @@ export const handle: Handle = async ({ event, resolve }) => {
   }
   return réponse;
 };
+export const handle = sequence(initialiseContexte, gèreCors, vérifieAccès, rendPage);
+
 export const handleError: HandleServerError = ({ error, event, kind }) => {
   if (kind === 'unknown' || (kind === 'framework' && error.status >= 500))
     event.locals.rapporteur?.erreur(error, 'SvelteKit');
