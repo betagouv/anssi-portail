@@ -17,6 +17,7 @@ import { préparePageConnexion } from '../../ressourcePageConnexion.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
 import { chargeObservatoire } from '../chargeObservatoire.js';
 import { contenus } from '../contenus.js';
+import { cheminsPublications, publications } from '../publications.js';
 
 export const pagesDuSitemapKit = Object.entries(pages).map(([url, page]) => ({
   url,
@@ -41,6 +42,7 @@ const canonique: RequestHandler = (req, res, next) => {
 
 export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
+  const publicationsMSC = publications(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
   const authentifieProConnect = proConnect(configuration);
   const délègue: RequestHandler = async (req, res, next) => {
@@ -66,6 +68,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
 
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
+      publications: publicationsMSC,
       annuaire: annuaireMSC,
       proConnect: {
         commenceConnexion: configuration.adaptateurOIDC.genereDemandeAutorisation,
@@ -166,6 +169,9 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   chargeAvantRendu(['/modules/1'], attributionParcours('allégé'));
   chargeAvantRendu(['/parcours-complet', '/modules/:id'], attributionParcours('complet'));
   chargeAvantRendu(['/mesures/:id'], publieMesureConsultée, attributionParcoursMesure);
+
+  // eslint-disable-next-line regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit.
+  app.post(cheminsPublications, canonique, délègue);
 
   app.get(
     [
