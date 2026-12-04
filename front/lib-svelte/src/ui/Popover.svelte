@@ -83,12 +83,8 @@
     }
 
     @include a-partir-de(lg) {
-      max-width: taille-pour-colonnes(6);
+      max-width: 34.5rem;
       margin: 2rem;
-    }
-
-    @include a-partir-de(xxl) {
-      max-width: taille-pour-colonnes(4);
     }
 
     &[popover] {
