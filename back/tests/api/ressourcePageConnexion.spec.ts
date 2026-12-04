@@ -4,22 +4,16 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { FournisseurChemin } from '@api/fournisseurChemin.js';
 import { creeServeur } from '@api/msc/index.js';
 
 import { encodeSession, enObjet } from './cookie.js';
-import { configurationDeTestDuServeur, fauxFournisseurDeChemin, ressourceFactice } from './fauxObjets.js';
+import { configurationDeTestDuServeur } from './fauxObjets.js';
 
 describe('La ressource de la page connexion', () => {
   let serveur: Express;
-  let fournisseurChemin: FournisseurChemin;
 
   beforeEach(() => {
-    fournisseurChemin = fauxFournisseurDeChemin;
-    serveur = creeServeur({
-      ...configurationDeTestDuServeur,
-      fournisseurChemin,
-    });
+    serveur = creeServeur(configurationDeTestDuServeur);
   });
 
   describe('sur demande de la page', () => {
@@ -36,16 +30,9 @@ describe('La ressource de la page connexion', () => {
       expect(reponse.headers['content-type']).toMatch(/html/);
     });
 
-    it('sers le fichier html de jekyll', async () => {
-      let nomPageDemande: string;
-      fournisseurChemin.jekyll.page = (nomPage: string) => {
-        nomPageDemande = nomPage;
-        return ressourceFactice();
-      };
-
-      await request(serveur).get('/connexion');
-
-      expect(nomPageDemande!).toBe('connexion');
+    it('affiche le bouton de connexion ProConnect', async () => {
+      const réponse = await request(serveur).get('/connexion');
+      expect(réponse.text).toContain('href="/oidc/connexion"');
     });
 
     it('accepte une URL de redirection vers une page connectée', async () => {

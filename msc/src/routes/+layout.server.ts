@@ -14,13 +14,15 @@ const métadonnées = Object.fromEntries(
       image: 'image' in page ? page.image : undefined,
       noindex: 'noindex' in page ? page.noindex : undefined,
       sansCadre: 'sansCadre' in page && page.sansCadre,
+      sansMenu: 'sansMenu' in page && page.sansMenu,
       sansNavigation: 'sansNavigation' in page && page.sansNavigation,
       filAriane: 'filAriane' in page ? page.filAriane : undefined,
       description: descriptionsMSC['/' + nom + '/'] ?? descriptionsMSC['/' + nom] ?? '',
     },
   ])
 );
-export const load: LayoutServerLoad = async ({ locals }) => {
+export const load: LayoutServerLoad = async ({ depends, locals }) => {
+  depends('msc:profil-navigation');
   return {
     profil: await locals.chargeProfilNavigation(),
     observatoireActivé: locals.observatoireActivé,

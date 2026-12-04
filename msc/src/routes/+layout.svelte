@@ -78,17 +78,21 @@
 {#if data.métadonnéesParChemin[page.url.pathname.slice(1)]?.sansCadre}
   <main id="contenu">{@render children()}</main>
 {:else}
-  <div class="entete-msc" class:sans-navigation={data.métadonnéesParChemin[page.url.pathname.slice(1)]?.sansNavigation}>
+  {@const métadonnées = data.métadonnéesParChemin[page.url.pathname.slice(1)]}
+  <div class="entete-msc" class:sans-navigation={métadonnées?.sansNavigation || métadonnées?.sansMenu}>
     <Entete
       chemin={page.url.pathname}
       observatoireActivé={data.observatoireActivé}
-      sansNavigation={data.métadonnéesParChemin[page.url.pathname.slice(1)]?.sansNavigation}
+      sansNavigation={métadonnées?.sansNavigation || métadonnées?.sansMenu}
+      sansMenu={métadonnées?.sansMenu}
     />
   </div>
   <main id="contenu">
-    <BandeauMaintenance prevision={data.maintenance} />
-    {#if avisVisible}<AvisUtilisateur />{/if}
-    <CentreAide />
+    {#if !métadonnées?.sansMenu}
+      <BandeauMaintenance prevision={data.maintenance} />
+      {#if avisVisible}<AvisUtilisateur />{/if}
+      <CentreAide />
+    {/if}
     {@render children()}
   </main>
   <div class="pied-de-page-msc"><PiedDePage /></div>
