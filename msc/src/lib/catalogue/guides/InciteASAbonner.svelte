@@ -1,22 +1,20 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { onMount } from 'svelte';
 
   import Lien from '$lib/ui/Lien.svelte';
 
-  let cibleAbonnementInfolettre = $state('');
-
-  const changeLAdresseDeRetour = () => {
-    const url = new URL(window.location.href);
-    const adresseRetour = encodeURIComponent(url.pathname + url.search + url.hash);
-    cibleAbonnementInfolettre = `/abonnement-infolettre?adresseRetour=${adresseRetour}`;
+  let fragment = $state('');
+  const actualiseFragment = () => {
+    fragment = window.location.hash;
   };
-
-  onMount(() => {
-    changeLAdresseDeRetour();
-    window.addEventListener('hashchange', changeLAdresseDeRetour);
-    return () => window.removeEventListener('hashchange', changeLAdresseDeRetour);
-  });
+  onMount(actualiseFragment);
+  const cibleAbonnementInfolettre = $derived(
+    '/abonnement-infolettre?adresseRetour=' + encodeURIComponent(page.url.pathname + page.url.search + fragment)
+  );
 </script>
+
+<svelte:window onhashchange={actualiseFragment} />
 
 <p class="note-information">
   <strong>Newsletter MesServicesCyber.</strong>
