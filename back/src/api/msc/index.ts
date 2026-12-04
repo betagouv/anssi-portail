@@ -71,7 +71,10 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
 
   enregistreRoute(
     '/sitemap.xml',
-    ressourceSitemapXml(pagesStatiquesDuSitemap, configurationServeur, pagesDuSitemapKit)
+    ressourceSitemapXml(
+      pagesDuSitemapKit.filter(({ url }) => pagesStatiquesDuSitemap.includes(url)),
+      configurationServeur
+    )
   );
 
   // À laisser à la fin de la fonction

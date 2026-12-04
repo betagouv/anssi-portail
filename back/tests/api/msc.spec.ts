@@ -1,4 +1,3 @@
-import { join } from 'node:path';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 
@@ -8,23 +7,12 @@ import { creeServeur } from '@api/msc/index.js';
 
 import { EntrepotUtilisateurMemoire } from '../persistance/entrepotUtilisateurMemoire.js';
 import { encodeSession } from './cookie.js';
-import { configurationDeTestDuServeur, fauxFournisseurDeChemin } from './fauxObjets.js';
+import { configurationDeTestDuServeur } from './fauxObjets.js';
 import { jeanneDupont } from './objetsPretsALEmploi.js';
 
 describe('La configuration de notre serveur', () => {
   it('compresse les réponses', async () => {
-    const serveur = creeServeur({
-      ...configurationDeTestDuServeur,
-      fournisseurChemin: {
-        ...fauxFournisseurDeChemin,
-        jekyll: {
-          ...fauxFournisseurDeChemin.jekyll,
-          page: () =>
-            // On a besoin d'un gros fichier pour que 'compression' décide de compresser (defaut 1024 o)
-            join(process.cwd(), 'tests', 'ressources', 'factice-gros.html'),
-        },
-      },
-    });
+    const serveur = creeServeur(configurationDeTestDuServeur);
 
     const { headers: entetes } = await request(serveur).get('/').set('Accept-Encoding', 'gzip, deflate, br, zstd');
 

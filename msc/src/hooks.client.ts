@@ -1,6 +1,8 @@
 import { captureException } from '@sentry/browser';
 import type { HandleClientError } from '@sveltejs/kit/hooks';
 
+import '$msc/main-composants-ui';
+
 export const init = async () => {
   // Les web components DSFR ajoutent target="_self". SvelteKit laisse alors le navigateur recharger le document.
   window.addEventListener(

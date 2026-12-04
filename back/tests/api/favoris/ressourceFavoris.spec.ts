@@ -14,10 +14,8 @@ import { EntrepotUtilisateurMemoire } from '../../persistance/entrepotUtilisateu
 import { encodeSession } from '../cookie.js';
 import {
   configurationDeTestDuServeur,
-  fauxAdaptateurEnrichissement,
   fauxAdaptateurEnvironnement,
   fauxAdaptateurJWT,
-  fauxFournisseurDeChemin,
   fauxMiddleware,
   fauxRapporteur,
 } from '../fauxObjets.js';
@@ -43,9 +41,7 @@ describe('La ressource des services et ressources favoris', () => {
       ...configurationDeTestDuServeur,
       middleware: fabriqueMiddleware({
         adaptateurJWT: fauxAdaptateurJWT,
-        fournisseurChemin: fauxFournisseurDeChemin,
         adaptateurEnvironnement: fauxAdaptateurEnvironnement,
-        adaptateurEnrichissement: { ...fauxAdaptateurEnrichissement },
       }),
       busEvenements,
       entrepotFavori,

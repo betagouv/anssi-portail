@@ -48,7 +48,6 @@ import { AdaptateurStatistiqueMiniTestsPostgres } from '@infra/adaptateurStatist
 import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMemoire.js';
 import { AdaptateurStatistiqueParcoursPostgres } from '@infra/adaptateurStatistiqueParcoursPostgres.js';
 import { EntrepôtArticleCrisp } from '@infra/blog/entrepotArticleCrisp.js';
-import { fabriqueAdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
 import { EntrepotFavoriPostgres } from '@infra/entrepotFavoriPostgres.js';
 import { EntrepotFinancementGrist } from '@infra/entrepotFinancementGrist.js';
@@ -182,17 +181,6 @@ const cellar = adaptateurCellar(adaptateurEnvironnement);
 const serviceSanteGuides = fabriqueServiceSanteGuides(cellar);
 
 const entrepôtArticle = new EntrepôtArticleCrisp(cmsCrisp, adaptateurEnvironnement, rapporteur);
-const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
-  adaptateurEnvironnement,
-  fournisseurChemin,
-  entrepotGuide,
-  entrepotExigence,
-  entrepotFinancement,
-  entrepôtArticle,
-  entrepôtContact,
-  rapporteur
-);
-
 const attributionParcours = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
 const attributionParcoursMesure = fabriqueAttributionParcoursMesure({
   entrepotMesure,
@@ -240,9 +228,7 @@ const host = process.env.HOST;
     fournisseurChemin,
     middleware: fabriqueMiddleware({
       adaptateurJWT: adaptateurJWT(adaptateurEnvironnement),
-      fournisseurChemin,
       adaptateurEnvironnement,
-      adaptateurEnrichissement,
     }),
     adaptateurOIDC,
     adaptateurJWT: adaptateurJWT(adaptateurEnvironnement),

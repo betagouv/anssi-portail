@@ -1,5 +1,3 @@
-import { randomBytes } from 'node:crypto';
-import fs from 'node:fs';
 import { NextFunction, Request, RequestHandler, Response } from 'express';
 import helmet from 'helmet';
 import jsonwebtoken from 'jsonwebtoken';
@@ -11,10 +9,8 @@ import { Parcours } from '@metier/parcours.js';
 import { Utilisateur } from '@metier/utilisateur.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
 
 import { AdaptateurJWT, sessionAuthentifiée } from '../adaptateurJWT.js';
-import { FournisseurChemin } from '../fournisseurChemin.js';
 import { detruisSession } from '../session.js';
 
 const { JsonWebTokenError, TokenExpiredError } = jsonwebtoken;
@@ -31,25 +27,19 @@ export type Middleware = {
   interdisLaMiseEnCache: FonctionMiddleware;
   verifieJWT: FonctionMiddleware;
   verifieJWTNavigation: FonctionMiddleware;
-  ajouteMethodeEnrichissement: FonctionMiddleware;
   positionneLesCsp: () => FonctionMiddleware;
   ajouteUtilisateurARequete: (
     entrepotUtilisateur: EntrepotUtilisateur,
     adaptateurHachage: AdaptateurHachage
   ) => FonctionMiddleware;
-  verifieModeMaintenance: FonctionMiddleware;
 };
 
 export const fabriqueMiddleware = ({
   adaptateurJWT,
-  fournisseurChemin,
   adaptateurEnvironnement,
-  adaptateurEnrichissement,
 }: {
   adaptateurJWT: AdaptateurJWT;
-  fournisseurChemin: FournisseurChemin;
   adaptateurEnvironnement: AdaptateurEnvironnement;
-  adaptateurEnrichissement: AdaptateurEnrichissement;
 }): Middleware => {
   const interdisLaMiseEnCache = async (_requete: Request, reponse: Response, suite: NextFunction) => {
     reponse.set({
@@ -85,32 +75,6 @@ export const fabriqueMiddleware = ({
     else reponse.redirect(`/connexion?urlRedirection=${encodeURIComponent(requete.originalUrl)}`);
   };
 
-  const ajouteMethodeEnrichissement = async (requête: Request, reponse: Response, suite: NextFunction) => {
-    const nonceAleatoire = randomBytes(16).toString('base64');
-    reponse.locals.nonce = nonceAleatoire;
-    reponse.envoieFichierEnrichi = async (chemin: string) => {
-      try {
-        const fichier = fs.readFileSync(chemin, 'utf-8');
-        const contenuPage = await adaptateurEnrichissement.enrichisAvecComposants(fichier, requête.originalUrl);
-        const avecNonce = contenuPage.replaceAll('%%NONCE%%', nonceAleatoire);
-        const avecNonceEtVersion = avecNonce.replaceAll('%%VERSION%%', adaptateurEnvironnement.versionDeConstruction());
-        const portSvelte = process.env.SVELTE_DEV_PORT ?? '3001';
-        const avecHoteSvelte = avecNonceEtVersion.replaceAll(
-          `http://localhost:${portSvelte}`,
-          `http://${requête.hostname}:${portSvelte}`
-        );
-
-        reponse.send(avecHoteSvelte);
-      } catch {
-        await reponse
-          .status(HttpStatusCode.NotFound)
-          .set('Content-Type', 'text/html')
-          .envoieFichierEnrichi(fournisseurChemin.jekyll.page404());
-      }
-    };
-    suite();
-  };
-
   const positionneLesCsp = () => async (requete: Request, reponse: Response, suite: NextFunction) =>
     helmet({
       contentSecurityPolicy: {
@@ -139,18 +103,11 @@ export const fabriqueMiddleware = ({
           ],
           scriptSrc: [
             "'self'",
-            ...(process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true' ? [`'nonce-${reponse.locals.nonce}'`] : []),
             'https://stats.beta.gouv.fr',
             'https://browser.sentry-cdn.com',
             'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com',
           ],
-          styleSrc: [
-            "'self'",
-            ...(process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true'
-              ? [`'unsafe-inline'`]
-              : [`'nonce-${reponse.locals.nonce}'`]),
-            'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com',
-          ],
+          styleSrc: ["'self'", 'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com'],
           'upgrade-insecure-requests': process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true' ? null : [],
         },
       },
@@ -187,25 +144,12 @@ export const fabriqueMiddleware = ({
       }
     };
 
-  const verifieModeMaintenance = async (_requete: Request, reponse: Response, suite: NextFunction) => {
-    if (adaptateurEnvironnement.maintenance.actif()) {
-      await reponse
-        .status(HttpStatusCode.ServiceUnavailable)
-        .set('Content-Type', 'text/html')
-        .envoieFichierEnrichi(fournisseurChemin.jekyll.pageMaintenance());
-    } else {
-      suite();
-    }
-  };
-
   return {
     verifieJWT,
     verifieJWTNavigation,
     interdisLaMiseEnCache,
-    ajouteMethodeEnrichissement,
     positionneLesCsp,
     ajouteUtilisateurARequete,
-    verifieModeMaintenance,
   };
 };
 

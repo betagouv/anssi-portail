@@ -8,9 +8,7 @@
     "node": ">=26.0.0"
   },
   "scripts": {
-    "build": "npm-run-all --parallel build:client build:serveur",
-    "build:client": "vite build",
-    "build:serveur": "vite build --ssr --config vite.config.ssr.ts",
+    "build": "vite build",
     "build:dev": "vite build --watch --mode=development",
     "dev": "vite dev",
     "prelint": "[ -d ../../regles-eslint/dist ] || pnpm -F regles-eslint build",
@@ -20,8 +18,7 @@
     "pretest": "npm-run-all --parallel typecheck lint",
     "test": "vitest run",
     "typecheck": "svelte-check --tsconfig tsconfig.json --fail-on-warnings",
-    "watch": "npm-run-all --parallel dev watch:serveur",
-    "watch:serveur": "vite build --ssr --config vite.config.ssr.ts --watch"
+    "watch": "vite dev"
   },
   "devDependencies": {
     "@sentry/vite-plugin": "^11.0.0",

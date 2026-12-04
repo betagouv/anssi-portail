@@ -34,6 +34,11 @@ export default defineConfig(({ mode }) => {
       aliasSvelte(),
       sveltekit({
         preprocess: [vitePreprocess(), kitUiPourLeSsr],
+        dynamicCompileOptions({ filename, compileOptions }) {
+          if (compileOptions.generate === 'client' && filename.endsWith('/ui/Lien.svelte')) {
+            return { customElement: true };
+          }
+        },
         adapter: adapter({ out: 'dist', precompress: false }),
         csp: { mode: 'nonce', directives: { 'script-src': ['self'], 'style-src': ['self'] } },
       }),

@@ -1,5 +1,4 @@
-import fs, { writeFileSync } from 'fs';
-import matter from '@11ty/gray-matter';
+import { writeFileSync } from 'node:fs';
 import { Request, Response, Router } from 'express';
 import { SitemapStream, streamToPromise } from 'sitemap';
 
@@ -13,56 +12,13 @@ interface LienSitemap {
   modifiéLe?: string;
 }
 
-const récupèreLiens = (
-  pages: string[],
-  { fournisseurChemin }: ConfigurationServeur,
-  pagesKit: LienSitemap[]
-): LienSitemap[] => {
-  const pagesRenommées = {
-    '/front.html': '/front/accueil.html',
-    '/prestataires-labellises.html': '/prestataires.html',
-    '/faire-le-test.html': '/mini-tests.html',
-    '/vrai-faux.html': '/mini-test-vrai-faux.html',
-    '/vrai-faux/quiz.html': '/mini-test-vrai-faux-quiz.html',
-    '/reflexes-cyber-en-ligne.html': '/mini-test-reflexe-cyber.html',
-    '/reflexes-cyber-en-ligne/parcours.html': '/mini-test-reflexe-cyber-parcours.html',
-    '/hameconnage.html': '/mini-test-hameconnage.html',
-    '/hameconnage/test.html': '/mini-test-hameconnage-test.html',
-  };
-
-  return pages.map((page): LienSitemap => {
-    const pageKit = pagesKit.find(({ url }) => url === page);
-    if (pageKit) return pageKit;
-    const cheminFichier = fournisseurChemin.jekyll.page(page);
-    let cheminOriginel = cheminFichier.replace('/_site/', '/');
-    cheminOriginel = cheminOriginel.replace('/index.', '.');
-    for (const [pageRenomméParJekyll, nomFichierOriginel] of Object.entries(pagesRenommées)) {
-      if (cheminOriginel.endsWith(pageRenomméParJekyll)) {
-        cheminOriginel = cheminOriginel.replace(pageRenomméParJekyll, nomFichierOriginel);
-        break;
-      }
-    }
-
-    const données = matter(fs.readFileSync(cheminOriginel, 'utf-8')).data;
-    return {
-      url: page,
-      modifiéLe: données.modifiéLe ? new Date(données.modifiéLe).toISOString() : undefined,
-    };
-  });
-};
-
-export const ressourceSitemapXml = (
-  pagesStatiques: string[],
-  configurationServeur: ConfigurationServeur,
-  pagesKit: LienSitemap[] = []
-) => {
+export const ressourceSitemapXml = (liensStatiques: LienSitemap[], configurationServeur: ConfigurationServeur) => {
   const cheminVersSitemapXml = configurationServeur.fournisseurChemin.front.sitemapXml();
   const rapporteur = configurationServeur.rapporteur;
   if (cheminVersSitemapXml.length === 0) return () => {};
   try {
     const sitemapStream = new SitemapStream({ hostname: 'https://messervices.cyber.gouv.fr' });
 
-    const liensStatiques = récupèreLiens(pagesStatiques, configurationServeur, pagesKit);
     liensStatiques.forEach((lien) => {
       sitemapStream.write({
         url: lien.url,

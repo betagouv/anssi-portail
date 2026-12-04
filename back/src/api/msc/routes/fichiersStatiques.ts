@@ -4,9 +4,7 @@ import express, { Express, Response } from 'express';
 import { FournisseurChemin } from '../../fournisseurChemin.js';
 import { enregistreRouteDansExpress } from '../enregistreRoutes.js';
 
-const sertLesFichiersStatiques = (
-  fournisseurChemin: FournisseurChemin['jekyll']['assets' | 'scripts' | 'libSvelte' | 'favicon']
-) =>
+const sertLesFichiersStatiques = (fournisseurChemin: FournisseurChemin['statique']['assets' | 'scripts' | 'favicon']) =>
   express.static(fournisseurChemin(), {
     setHeaders: (réponse: Response) => {
       réponse.setHeader('cache-control', process.env.CACHE_CONTROL_FICHIERS_STATIQUES || 'no-store');
@@ -16,8 +14,7 @@ const sertLesFichiersStatiques = (
 
 export const enregistreLesFichiersStatiques = (app: Express, fournisseurChemin: FournisseurChemin) => {
   const enregistreRoute = enregistreRouteDansExpress(app);
-  enregistreRoute(`/assets`, cors(), sertLesFichiersStatiques(fournisseurChemin.jekyll.assets));
-  enregistreRoute('/scripts', sertLesFichiersStatiques(fournisseurChemin.jekyll.scripts));
-  enregistreRoute('/lib-svelte', sertLesFichiersStatiques(fournisseurChemin.jekyll.libSvelte));
-  enregistreRoute('/favicon.ico', sertLesFichiersStatiques(fournisseurChemin.jekyll.favicon));
+  enregistreRoute(`/assets`, cors(), sertLesFichiersStatiques(fournisseurChemin.statique.assets));
+  enregistreRoute('/scripts', sertLesFichiersStatiques(fournisseurChemin.statique.scripts));
+  enregistreRoute('/favicon.ico', sertLesFichiersStatiques(fournisseurChemin.statique.favicon));
 };
