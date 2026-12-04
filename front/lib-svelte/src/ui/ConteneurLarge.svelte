@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { DsfrContainer } from '@lab-anssi/ui-kit';
   import type { Snippet } from 'svelte';
 
   type Mode = 'STANDARD' | 'LARGE';
@@ -9,14 +10,16 @@
   const { mode = 'STANDARD', children }: Props = $props();
 </script>
 
-<dsfr-container fluid={mode === 'LARGE'}>
-  <div class="marges" class:large={mode === 'LARGE'}>
-    {@render children()}
-  </div>
-</dsfr-container>
+<div class="conteneur">
+  <DsfrContainer fluid={mode === 'LARGE'}>
+    <div class="marges" class:large={mode === 'LARGE'}>
+      {@render children()}
+    </div>
+  </DsfrContainer>
+</div>
 
 <style lang="scss">
-  dsfr-container {
+  .conteneur {
     padding-bottom: 72px;
   }
 

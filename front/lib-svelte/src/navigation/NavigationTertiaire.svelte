@@ -1,9 +1,8 @@
 <script lang="ts">
+  import { DsfrTabnav } from '@lab-anssi/ui-kit';
   import { onMount } from 'svelte';
 
-  import { enPropriétéWebC } from '@plateforme/webComponent';
-
-  import { extraisSegmentsDuFragment } from './fragmentDeNavigation.svelte';
+  import { extraisSegmentsDuFragment, réécritFragmentDepuis } from '@navigation/fragmentDeNavigation.svelte';
 
   type Lien = { emoji?: string; label: string; fragment: string };
   type Props = {
@@ -15,10 +14,12 @@
   let { liens, lienActif = $bindable(), centré }: Props = $props();
 
   const changeLeLienCourant = () => {
+    réécritFragmentDepuis(
+      liens.map((lien) => lien.fragment),
+      '&'
+    );
     const [section] = extraisSegmentsDuFragment(window.location.hash);
-    if (section) {
-      lienActif = liens.find((lien) => lien.fragment === `#${section}`)?.fragment ?? liens[0].fragment;
-    }
+    lienActif = liens.find((lien) => lien.fragment === `#${section}`)?.fragment ?? liens[0].fragment;
   };
 
   onMount(() => {
@@ -28,11 +29,8 @@
   });
 </script>
 
-<dsfr-tabnav
+<DsfrTabnav
   centered={centré}
-  links={enPropriétéWebC(
-    liens.map((lien) => ({ label: `${lien.emoji ? lien.emoji + ' ' : ''}${lien.label}`, href: lien.fragment }))
-  )}
+  links={liens.map((lien) => ({ label: `${lien.emoji ? lien.emoji + ' ' : ''}${lien.label}`, href: lien.fragment }))}
   activeIndex={liens.findIndex((lien) => lien.fragment === lienActif)}
->
-</dsfr-tabnav>
+></DsfrTabnav>

@@ -9,9 +9,7 @@ import { retireCustomElementUiKit } from './src/utils/retireCustomElementUiKit.p
 const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
   input: {
     '404': 'src/ui/404.svelte',
-    collectivites: 'src/protection/collectivites/PresentationCollectivites.svelte',
     catalogue: 'src/catalogue/Catalogue.svelte',
-    'page-directive-nis2': '/src/nis2/PageNis2.svelte',
     'fil-ariane': 'src/ui/FilAriane.svelte',
     'demande-diagnostic': 'src/demande-aide-mon-aide-cyber/DemandeDiagnosticSimplifiee.svelte',
     'carrousel-des-interlocuteurs': 'src/interlocuteurs/CarrouselDesInterlocuteurs.svelte',

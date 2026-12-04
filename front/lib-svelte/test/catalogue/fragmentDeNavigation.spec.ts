@@ -139,9 +139,9 @@ describe('la fonction réécritFragmentDepuis', () => {
   });
 
   it('redirige pour une URL avec une esperluette', () => {
-    vi.stubGlobal('window', { location: { hash: '#section&soussecction' } });
+    vi.stubGlobal('window', { location: { hash: '#section&sous-section', replace: vi.fn() } });
     réécritFragmentDepuis(['#section'], '&');
 
-    expect(window.location.hash).toEqual('#section/soussecction');
+    expect(window.location.replace).toHaveBeenCalledWith('#section/sous-section');
   });
 });

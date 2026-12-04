@@ -1,11 +1,13 @@
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 
+import { ExigenceNIS2 } from '@metier/nis2/exigence.js';
 import { fabriqueMiddleware } from '@api/middlewares/middleware.js';
 import { creeServeur } from '@api/msc/index.js';
 import { EntrepôtArticleCrisp } from '@infra/blog/entrepotArticleCrisp.js';
 
 import { MockCmsCrisp } from '../mockCmsCrisp.js';
+import { EntrepotExigenceMemoire } from '../persistance/entrepotExigenceMemoire.js';
 import { EntrepotUtilisateurMemoire } from '../persistance/entrepotUtilisateurMemoire.js';
 import { encodeSession } from './cookie.js';
 import { configurationDeTestDuServeur, fauxAdaptateurEnrichissement } from './fauxObjets.js';
@@ -31,6 +33,26 @@ describe('La cohabitation de SvelteKit avec Express', () => {
     expect(réponse.text).toContain('<code>conseil.technique [at] ssi.gouv.fr</code>');
     expect(réponse.text).toContain('Le service conseil technique est accessible à tous.');
     await request(serveur).get('/services/conseil-technique.html').expect('Location', '/services/conseil-technique');
+  });
+
+  it('sert la page NIS 2 et ses données de navigation avec une exigence du référentiel', async () => {
+    const entrepotExigence = new EntrepotExigenceMemoire();
+    const exigence = new ExigenceNIS2({
+      reference: '1.1',
+      contenu: 'Recenser les systèmes d’information',
+      contenuEnAnglais: 'List information systems',
+      objectifSecurite: 'Recensement',
+      thematique: 'Inventaire',
+      entitesCible: ['EntiteEssentielle'],
+    });
+    await entrepotExigence.ajoute(exigence);
+    const serveur = creeServeur({ ...configuration, middleware, entrepotExigence });
+
+    const page = await request(serveur).get('/nis2').expect(200);
+    const données = await request(serveur).get('/nis2/__data.json').expect(200);
+
+    expect(page.text).toContain(exigence.contenu);
+    expect(données.text).toContain(exigence.contenu);
   });
 
   it('redirige le document et la navigation cliente vers ProConnect en conservant la destination', async () => {

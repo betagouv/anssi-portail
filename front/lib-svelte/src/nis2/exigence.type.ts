@@ -109,38 +109,30 @@ export const formateContenuExigence = ({ contenu }: ExigenceBase | ExigenceCompa
 
   let niveauCourant = -1;
 
-  const ouvreListe = () => {
-    htmlParts.push('<ul>');
-    niveauCourant++;
-  };
-
-  const fermeListe = () => {
-    htmlParts.push('</ul>');
-    niveauCourant--;
+  const fermeListesJusquÀ = (niveau: number) => {
+    while (niveauCourant > niveau) {
+      htmlParts.push('</li></ul>');
+      niveauCourant--;
+    }
   };
 
   for (const ligne of lignes) {
-    let niveau = -1;
-    let texte = ligne.trim();
-
-    if (ligne.startsWith('•')) {
-      niveau = 0;
-      texte = ligne.slice(1).trim();
-    } else if (ligne.startsWith('o\t')) {
-      niveau = 1;
-      texte = ligne.slice(2).trim();
+    const niveau = ligne.startsWith('•') ? 0 : ligne.startsWith('o\t') ? 1 : -1;
+    fermeListesJusquÀ(niveau);
+    if (niveau === -1) {
+      htmlParts.push(`<p>${ligne.trim()}</p>`);
+      continue;
     }
 
-    if (niveau >= 0) {
-      while (niveauCourant < niveau) ouvreListe();
-      while (niveauCourant > niveau) fermeListe();
-
-      htmlParts.push(`<li>${texte}</li>`);
-    } else {
-      while (niveauCourant >= 0) fermeListe();
-      htmlParts.push(`<p>${texte}</p>`);
+    if (niveauCourant === niveau) htmlParts.push('</li><li>');
+    while (niveauCourant < niveau) {
+      htmlParts.push('<ul><li>');
+      niveauCourant++;
     }
+    htmlParts.push(ligne.slice(niveau + 1).trim());
   }
+
+  fermeListesJusquÀ(-1);
   return htmlParts.join('');
 };
 

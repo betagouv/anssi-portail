@@ -179,5 +179,21 @@
   "financements": {
     "titre": "Financements Cyber",
     "modifiéLe": "2025-08-21"
+  },
+  "nis2": {
+    "titreHtml": "NIS 2 | MesServicesCyber",
+    "modifiéLe": "2026-08-28"
+  },
+  "collectivites": {
+    "titreHtml": "Protéger ma collectivité | MesServicesCyber"
+  },
+  "prestataires-labellises": {
+    "titreHtml": "Prestataires qualifiés et labellisés | MesServicesCyber",
+    "modifiéLe": "2026-09-10"
+  },
+  "partage-cyberdepart": {
+    "titreHtml": "Mon organisation a pris son Cyberdépart !",
+    "image": "/assets/images/banniere-cyberdepart-generique.png",
+    "sansCadre": true
   }
 }

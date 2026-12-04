@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { onMount, untrack, type Snippet } from 'svelte';
+  import { untrack, type Snippet } from 'svelte';
+
+  import { creeLeFragmentDeNavigation, type FragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
 
   import ControleSegmente from './ControleSegmente.svelte';
-  import { creeLeFragmentDeNavigation, type FragmentDeNavigation } from './fragmentDeNavigation.svelte';
 
   type Props = {
     elements: {
@@ -11,23 +12,29 @@
       ancre?: string;
       icone?: string;
     }[];
+    actif: boolean;
     selecteurSections: string;
     fragmentDeNavigation?: FragmentDeNavigation;
     children?: Snippet;
   };
-  let { elements, selecteurSections, fragmentDeNavigation = creeLeFragmentDeNavigation(), children }: Props = $props();
+  let {
+    actif,
+    elements,
+    selecteurSections,
+    fragmentDeNavigation = creeLeFragmentDeNavigation(),
+    children,
+  }: Props = $props();
 
   // Non-reactive flag : supprime l'observateur pendant les scrolls programmatiques
   let scrollProgrammatique = false;
   let composant = $state<HTMLDivElement | undefined>(undefined);
-  let observateurDIntersection: IntersectionObserver;
 
   const idInitial = () => {
     const ancreCourante = fragmentDeNavigation.section;
     const élémentCorrespondant = elements.find((e) => (e.ancre ?? e.id) === ancreCourante);
     return (élémentCorrespondant ?? elements[0])?.id;
   };
-  let idÉlémentSélectionné = $state(untrack(idInitial));
+  let idÉlémentSélectionné = $derived(elements[0]?.id);
   const indexActif = $derived(elements.findIndex((e) => e.id === idÉlémentSélectionné));
 
   const sectionsDuComposant = () => composant?.querySelectorAll(selecteurSections);
@@ -57,7 +64,7 @@
   };
 
   const observeLesSections = () => {
-    observateurDIntersection = new IntersectionObserver(
+    const observateurDIntersection = new IntersectionObserver(
       (entries) => {
         if (scrollProgrammatique) return;
         for (const entry of entries) {
@@ -74,9 +81,15 @@
       { rootMargin: '-30% 0% -62% 0%' }
     );
     sectionsDuComposant()?.forEach((s) => observateurDIntersection.observe(s));
+    return observateurDIntersection;
   };
 
-  onMount(() => {
+  $effect(() => {
+    if (!actif) return;
+    idÉlémentSélectionné = untrack(idInitial);
+    let observateur: IntersectionObserver | undefined;
+    let minuterie: ReturnType<typeof setTimeout>;
+
     // Désactive la restauration automatique du scroll par le navigateur pour que notre
     // scroll programmatique vers la section cible ne soit pas écrasé par la position
     // sauvegardée dans l'historique (cause du léger scroll vers le haut à l'entrée).
@@ -89,17 +102,17 @@
       scrollProgrammatique = true;
       const sections = sectionsDuComposant();
       if (sections) {
-        (sections[indexActif] as HTMLElement).scrollIntoView({ behavior: 'instant', block: 'start' });
+        (sections[indexActif] as HTMLElement | undefined)?.scrollIntoView({ behavior: 'instant', block: 'start' });
       }
       // Démarre l'observateur ; le flag supprime les faux déclenchements initiaux
-      observeLesSections();
-      setTimeout(() => {
+      observateur = observeLesSections();
+      minuterie = setTimeout(() => {
         scrollProgrammatique = false;
       }, 100);
     };
 
     if (document.readyState === 'complete') {
-      initApresChargement();
+      untrack(initApresChargement);
     } else {
       window.addEventListener('load', initApresChargement, { once: true });
     }
@@ -107,7 +120,9 @@
     return () => {
       window.removeEventListener('load', initApresChargement);
       history.scrollRestoration = scrollRestorationPrecedente;
-      sectionsDuComposant()?.forEach((s) => observateurDIntersection?.unobserve(s));
+      clearTimeout(minuterie);
+      observateur?.disconnect();
+      scrollProgrammatique = false;
     };
   });
 </script>

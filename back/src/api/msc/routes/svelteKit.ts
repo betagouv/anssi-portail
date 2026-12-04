@@ -66,6 +66,16 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       chargeProfilNavigation: () => (profil ??= chargeProfilNavigation()),
       espaceConnectéActivé: configuration.adaptateurEnvironnement.fonctionnalites.espaceConnecté(),
       observatoireActivé: configuration.adaptateurEnvironnement.fonctionnalites.observatoire(),
+      chargeExigencesNis2: async () => {
+        const exigences = await configuration.entrepotExigence.parReferentiel('NIS2');
+        return exigences.map(({ reference, contenu, objectifSecurite, thematique, entitesCible }) => ({
+          reference,
+          contenu,
+          objectifSecurite,
+          thematique,
+          entitesCible,
+        }));
+      },
       chargeGuidesCatalogue: async () =>
         (await configuration.entrepotGuide.tous()).filter((guide) => guide.estPublie()).map(guidePresentation(configuration.adaptateurEnvironnement)),
       chargeKitRelais: async () => {

@@ -18,6 +18,7 @@ const composants = new Set([
   'DsfrSegmented',
   'DsfrSkipLink',
   'DsfrTag',
+  'DsfrTabnav',
   'Reactions',
 ]);
 

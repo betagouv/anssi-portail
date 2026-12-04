@@ -1,9 +1,7 @@
 // Fichier généré automatiquement au build Svelte (emetComposantsAutorisés). Ne pas modifier à la main.
 export const composantsAutorisés: string[] = [
   '404',
-  'collectivites',
   'catalogue',
-  'page-directive-nis2',
   'fil-ariane',
   'demande-diagnostic',
   'carrousel-des-interlocuteurs',

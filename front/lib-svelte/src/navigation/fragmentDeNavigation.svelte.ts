@@ -38,7 +38,7 @@ export const réécritFragmentDepuis = (fragments: string[], ancienSéparateur: 
   );
 
   if (fragmentActuelContientAncienSéparateur) {
-    window.location.hash = fragmentActuel.replace(ancienSéparateur, '/');
+    window.location.replace(fragmentActuel.replace(ancienSéparateur, '/'));
   }
 };
 
@@ -51,12 +51,14 @@ export const creeLeFragmentDeNavigation = (hash?: string): FragmentDeNavigation 
   }
 
   let section = $state<string | undefined>(undefined);
-  const filtres: Record<string, string[]> = $state({});
+  let filtres: Record<string, string[]> = $state({});
   const initialise = (hash: string) => {
     const [sectionActive, reste = ''] = nettoie(hash).split('?');
-    for (const [cle, valeur] of new SvelteURLSearchParams(reste).entries()) {
-      if (valeur) filtres[cle] = valeur.split(',').filter(Boolean);
-    }
+    filtres = Object.fromEntries(
+      [...new SvelteURLSearchParams(reste)]
+        .filter(([, valeur]) => valeur)
+        .map(([cle, valeur]) => [cle, valeur.split(',').filter(Boolean)])
+    );
     section = sectionActive || undefined;
   };
   initialise(hash ?? window.location.hash);

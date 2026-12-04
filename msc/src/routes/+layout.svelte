@@ -75,11 +75,15 @@
   {#if data.sentry}<meta id="script-sentry" data-dsn={data.sentry} data-environnement={data.environnementSentry} />{/if}
 </svelte:head>
 <Metadonnees origine={data.origine} />
-<div class="entete-msc"><Entete chemin={page.url.pathname} observatoireActivé={data.observatoireActivé} /></div>
-<main id="contenu">
-  <BandeauMaintenance prevision={data.maintenance} />
-  {#if avisVisible}<AvisUtilisateur />{/if}
-  <CentreAide />
-  {@render children()}
-</main>
-<div class="pied-de-page-msc"><PiedDePage /></div>
+{#if data.métadonnéesParChemin[page.url.pathname.slice(1)]?.sansCadre}
+  <main id="contenu">{@render children()}</main>
+{:else}
+  <div class="entete-msc"><Entete chemin={page.url.pathname} observatoireActivé={data.observatoireActivé} /></div>
+  <main id="contenu">
+    <BandeauMaintenance prevision={data.maintenance} />
+    {#if avisVisible}<AvisUtilisateur />{/if}
+    <CentreAide />
+    {@render children()}
+  </main>
+  <div class="pied-de-page-msc"><PiedDePage /></div>
+{/if}
