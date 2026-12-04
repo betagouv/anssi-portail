@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
 
   import { estServeur } from '@plateforme/environnement';
-  import EncartLienVersParcoursComplet from '@catalogue/guides/EncartLienVersParcoursComplet.svelte';
+  import PopoverLienVersParcoursComplet from '@catalogue/guides/PopoverLienVersParcoursComplet.svelte';
   import { réécritFragmentDepuis } from '@navigation/fragmentDeNavigation.svelte';
   import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -92,7 +92,7 @@
 {/if}
 
 {#if aConsultéLesExigences}
-  <EncartLienVersParcoursComplet />
+  <PopoverLienVersParcoursComplet />
 {/if}
 
 <style lang="scss">
