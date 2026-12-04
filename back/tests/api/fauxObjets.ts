@@ -120,6 +120,8 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
       join(process.cwd(), 'src', 'api', 'outils', 'modeleListeInterconnexions', 'modele-liste-interconnexions.xlsx'),
     modèleAnalyseDeConformité: () =>
       join(process.cwd(), 'src', 'api', 'outils', 'modeleAnalyseDeConformite', 'modele-analyse-de-conformite.xlsx'),
+    planDActionDeConformité: () =>
+      join(process.cwd(), 'src', 'api', 'outils', 'planDActionDeConformite', 'plan-daction-de-conformite.xlsx'),
     modèleCartographie: () =>
       join(process.cwd(), 'src', 'api', 'outils', 'modeleCartographie', 'modele-cartographie.xlsx'),
     modèleInventaireDesComposantsObsolètes: () =>
