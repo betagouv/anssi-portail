@@ -1,10 +1,9 @@
 <script lang="ts">
-  import axios from '@anssi-portail/axios';
+  import { DsfrContainer } from '@lab-anssi/ui-kit';
+  import { onMount } from 'svelte';
 
-  import ClientConnecté from '$lib/ClientConnecte.svelte';
   import { creeLeFragmentDeNavigation as créeLeFragmentDeNavigation } from '$lib/navigation/fragmentDeNavigation.svelte';
   import ÉvènementsViaModaleParcoursComplet from '$lib/parcours-securisation/evenementsViaModaleParcoursComplet.svelte';
-  import type { Mesure, Module } from '$lib/parcours-securisation/mesures/mesure';
   import Progression from '$lib/parcours-securisation/Progression.svelte';
   import RetourUtilisateurSurParcours from '$lib/parcours-securisation/RetourUtilisateurSurParcours.svelte';
   import BadgeBêta from '$lib/ui/BadgeBeta.svelte';
@@ -13,30 +12,16 @@
   import Lien from '$lib/ui/Lien.svelte';
   import ContrôleSegmenté from '$lib/ui/navigation/ControleSegmente.svelte';
 
+  import type { PageProps } from './$types';
   import VueListeMesures from './VueListeMesures.svelte';
   import VueModule from './VueModule.svelte';
 
-  type ModulePrésentation = {
-    id: number;
-    titre: string;
-    description: string;
-    cibleBadge?: number;
-    nombreMesuresTotal: number;
-    nombreMesuresPrisesEnCompte: number;
-    mesures: Mesure[];
-  };
-
-  let modules: ModulePrésentation[] = $state([]);
-
-  async function chargeModules(signal: AbortSignal) {
-    const réponse = await axios.get<{ modules: Module[] }>('/api/parcours/complet');
-    if (signal.aborted) return;
-    modules = réponse.data.modules.map((module) => ({
-      ...module,
-      titre: module.nom,
-      description: module.description,
-    }));
-  }
+  let { data }: PageProps = $props();
+  const modules = $derived(data.modules);
+  let monté = $state(false);
+  onMount(() => {
+    monté = true;
+  });
 
   const totalMesures = $derived(modules.reduce((total, { nombreMesuresTotal }) => (total += nombreMesuresTotal), 0));
   const totalMesuresPrisesEnCompte = $derived(
@@ -45,65 +30,63 @@
 
   let fragmentDeNavigation = créeLeFragmentDeNavigation();
 
-  let vueCourante = $derived(fragmentDeNavigation.section);
+  let vueCourante = $derived(monté ? (fragmentDeNavigation.section ?? 'modules') : 'modules');
 
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Protéger mon organisation' };
 </script>
 
 <div id="parcours-complet">
-  <ClientConnecté surProfilChargé={chargeModules}>
-    <Héros
-      cacheActions={true}
-      cacheIllustration={true}
-      cacheTags={true}
-      description="6 modules conçus pour protéger votre organisation contre les principaux risques cyber et vous accompagner dans votre mise en conformité avec NIS 2, si vous êtes concerné."
-      format="banniere"
-      illustrationAlt=""
-      illustrationSource=""
-      titre="Parcours de sécurisation"
-      theme="pastel"
-      {propriétésFilAriane}
-    >
-      {#snippet tags()}
-        <BadgeBêta />
-      {/snippet}
-    </Héros>
-    <dsfr-container>
-      <div class="progression-totale">
-        <Progression actuel={totalMesuresPrisesEnCompte} max={totalMesures} />
-      </div>
+  <Héros
+    cacheActions={true}
+    cacheIllustration={true}
+    cacheTags={true}
+    description="6 modules conçus pour protéger votre organisation contre les principaux risques cyber et vous accompagner dans votre mise en conformité avec NIS 2, si vous êtes concerné."
+    format="banniere"
+    illustrationAlt=""
+    illustrationSource=""
+    titre="Parcours de sécurisation"
+    theme="pastel"
+    {propriétésFilAriane}
+  >
+    {#snippet tags()}
+      <BadgeBêta />
+    {/snippet}
+  </Héros>
+  <DsfrContainer>
+    <div class="progression-totale">
+      <Progression actuel={totalMesuresPrisesEnCompte} max={totalMesures} />
+    </div>
 
-      <div class="conteneur-controle-segmente">
-        <ContrôleSegmenté
-          elements={[
-            { id: 'modules', titre: 'Modules', icone: 'layout-grid-line', ancre: 'modules' },
-            { id: 'mesures', titre: 'Liste des mesures', icone: 'list-check', ancre: 'mesures' },
-          ]}
-          bind:idÉlémentSélectionné={vueCourante}
-          {fragmentDeNavigation}
-        ></ContrôleSegmenté>
-
-        {#if vueCourante === 'mesures'}
-          <Lien
-            apparence="bouton"
-            type="secondaire"
-            icone="download-line"
-            libelle="Exporter la liste"
-            href="/api/mesures.csv"
-          />
-        {/if}
-      </div>
+    <div class="conteneur-controle-segmente">
+      <ContrôleSegmenté
+        elements={[
+          { id: 'modules', titre: 'Modules', icone: 'layout-grid-line', ancre: 'modules' },
+          { id: 'mesures', titre: 'Liste des mesures', icone: 'list-check', ancre: 'mesures' },
+        ]}
+        bind:idÉlémentSélectionné={vueCourante}
+        {fragmentDeNavigation}
+      ></ContrôleSegmenté>
 
       {#if vueCourante === 'mesures'}
-        <VueListeMesures {modules} />
-      {:else}
-        <VueModule {modules} />
+        <Lien
+          apparence="bouton"
+          type="secondaire"
+          icone="download-line"
+          libelle="Exporter la liste"
+          href="/api/mesures.csv"
+        />
       {/if}
-    </dsfr-container>
+    </div>
 
-    <ÉvènementsViaModaleParcoursComplet peutOuvrir={modules.length > 0} />
-    <RetourUtilisateurSurParcours />
-  </ClientConnecté>
+    {#if vueCourante === 'mesures'}
+      <VueListeMesures {modules} />
+    {:else}
+      <VueModule {modules} />
+    {/if}
+  </DsfrContainer>
+
+  <ÉvènementsViaModaleParcoursComplet peutOuvrir={modules.length > 0} />
+  <RetourUtilisateurSurParcours />
 </div>
 
 <style lang="scss">

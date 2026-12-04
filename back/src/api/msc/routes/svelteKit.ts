@@ -13,6 +13,7 @@ import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
+import { apiParcours } from '../../mesures/apiParcours.js';
 import { apiMiniTests } from '../../mini-tests/apiMiniTests.js';
 import { apiMaturité } from '../../mini-tests/maturite-cyber/apiMaturite.js';
 import { apiNis2 } from '../../nis2/apiNis2.js';
@@ -33,8 +34,11 @@ const routesPostSvelteKit = [
   '/api/simulateur-nis2',
   '/api/resultats-test',
   '/api/sessions-groupe',
+  '/api/avis-parcours',
 ];
-export const estPutSvelteKit = (chemin: string) => cheminRésultatMaturité.test(chemin);
+const priseEnCompte = /^\/api\/mesures\/[^/]+\/prise-en-compte\/?$/u;
+const avisMesure = /^\/api\/mesures\/[^/]+\/avis\/?$/u;
+export const estPutSvelteKit = (chemin: string) => cheminRésultatMaturité.test(chemin) || priseEnCompte.test(chemin);
 const cheminRésultatMaturité = /^\/api\/resultats-test\/[^/]+\/?$/u;
 const cheminRetourOutil = /^\/api\/outils\/retours\/[^/]+\/?$/u;
 const cheminRetourMiniTest = /^\/api\/retour-mini-tests\/[^/]+\/?$/u;
@@ -48,6 +52,7 @@ const réponsesMiniTests = [
 export const estPostSvelteKit = (chemin: string) =>
   routesPostSvelteKit.includes(chemin.toLowerCase().replace(/\/+$/u, '')) ||
   réponsesMiniTests.some(([route]) => route === chemin.toLowerCase().replace(/\/+$/u, '')) ||
+  avisMesure.test(chemin) ||
   cheminRetourOutil.test(chemin) ||
   cheminRetourMiniTest.test(chemin) ||
   cheminRéactionMiniTest.test(chemin);
@@ -80,6 +85,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
+  const parcours = apiParcours(configuration);
   const miniTests = apiMiniTests(configuration);
   const maturité = apiMaturité(configuration);
   const outilsMSC = apiOutils(configuration);
@@ -115,6 +121,16 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
       nis2,
+      parcours: {
+        exporteCsv: parcours.exporteCsv,
+        mesure: (id) => parcours.mesure(id, req.utilisateur),
+        module: (id) => parcours.module(id, req.utilisateur),
+        parcoursComplet: () => parcours.parcoursComplet(req.utilisateur),
+        prendEnCompte: (requête, id) => parcours.prendEnCompte(requête, id, req.utilisateur),
+        avisMesure: (requête, id) => parcours.avisMesure(requête, id, req.utilisateur),
+        avisParcours: (requête, page) => parcours.avisParcours(requête, page, req.utilisateur),
+        récompenses: (format) => parcours.récompenses(format, req.utilisateur),
+      },
       maturité: {
         ...maturité,
         dernierRésultat: () => maturité.dernierRésultat(req.utilisateur),
@@ -285,6 +301,24 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   app.post('/api/resultats-test', canonique, cors(), ajouteUtilisateur, délègue);
   app.put(cheminRésultatMaturité, canonique, verifieJWT, ajouteUtilisateur, délègue);
   app.post('/api/sessions-groupe', canonique, délègue);
+  /* eslint-enable regles-eslint/route-sans-validation */
+  app.get(
+    [
+      '/api/parcours/complet',
+      '/api/cyberdepart/attestation_badge_cyberdepart.zip',
+      '/api/cyberdepart/visuels_cyberdepart.zip',
+      /^\/api\/(?:mesures|modules)\/[^/]+\/?$/u,
+    ],
+    canonique,
+    verifieJWT,
+    valideCorpsRequete(corpsVide),
+    ajouteUtilisateur,
+    délègue
+  );
+  app.get('/api/mesures.csv', canonique, verifieJWT, valideCorpsRequete(corpsVide), délègue);
+  /* eslint-disable regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit. */
+  app.put(priseEnCompte, canonique, verifieJWT, ajouteUtilisateur, délègue);
+  app.post([avisMesure, '/api/avis-parcours'], canonique, verifieJWT, ajouteUtilisateur, délègue);
   /* eslint-enable regles-eslint/route-sans-validation */
   app.get('/api/profil', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   app.get('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);

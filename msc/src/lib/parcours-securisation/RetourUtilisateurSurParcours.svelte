@@ -1,13 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { profilStore } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/stores/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
   import { détecteRendu } from '$lib/utils/rendu.svelte';
 
   import { évènementsDuParcours } from './evenementsDuParcours';
   import ModaleRetourUtilisateurSurParcours from './ModaleRetourUtilisateurSurParcours.svelte';
 
+  const profilStore = utiliseProfil();
   const tempsdAttenteAvantAffichageEnMs = 350;
   const tempsdAffichageAutomatiqueEnMs = 3500;
   let pageChargée = $state(false);
