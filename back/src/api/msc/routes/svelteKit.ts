@@ -8,6 +8,7 @@ import pages from '@anssi-portail/msc/pages.json' with { type: 'json' };
 import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
 import { guidePresentation } from '../../../presentation/guides/guidePresentation.js';
+import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { previsionMaintenance } from '../../ressourceInfosSite.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
@@ -28,6 +29,7 @@ export const enregistreLesAssetsKit = (app: Express) => {
 };
 
 export const enregistreSvelteKit = (app: Express, configuration: ConfigurationServeur) => {
+  const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
   const chemins = Object.keys(pages).map((page) => '/' + page);
   const canonique: RequestHandler = (req, res, next) => {
     const chemin = req.path.replace(/\/+$/u, '');
@@ -56,6 +58,7 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
     };
 
     const contexte: ContexteMSC = {
+      annuaire: annuaireMSC,
       sessionAuthentifiée: authentifiée,
       chargeProfilNavigation: () => (profil ??= chargeProfilNavigation()),
       observatoireActivé: configuration.adaptateurEnvironnement.fonctionnalites.observatoire(),
@@ -81,6 +84,7 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   app.get(
     [
       ...chemins,
+      /^\/api\/annuaire\/(?:regions|departements|secteurs-activite|tranches-effectif|organisations)\/?$/u,
       ...chemins.map((chemin) => chemin + '/__data.json'),
       /^\/(?:services|ressources)\/[^/]+(?:\/__data\.json)?\/?$/u,
     ],
