@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { TLSSocket } from 'node:tls';
 
-import type { ContexteMSC } from '@anssi-portail/msc/contexte';
+import type { RequêteAvecContexte } from '@anssi-portail/msc/contexte';
 
 type Session = {
   email?: string;
@@ -10,11 +10,10 @@ type Session = {
   AgentConnectIdToken?: string;
 };
 
-export type RequêteMSC = IncomingMessage & {
+export interface RequêteMSC extends IncomingMessage, RequêteAvecContexte {
   protocol?: 'http' | 'https';
   session?: Session | null;
-  msc?: ContexteMSC;
-};
+}
 
 export type MiddlewareNode = (requête: RequêteMSC, réponse: ServerResponse, suite: (erreur?: unknown) => void) => void;
 

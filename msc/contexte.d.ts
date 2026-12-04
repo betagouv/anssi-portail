@@ -5,6 +5,10 @@ import type { ProfilNavigation } from './src/lib/stores/profil.js';
 import type { Article } from './src/server/metier/blog/article.js';
 import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
 
+export interface RequêteAvecContexte {
+  msc?: { statutRendu: number; readonly contexte: ContexteMSC };
+}
+
 export interface ContexteMSC {
   prépareConnexion: (destinations: string[]) => Response | undefined;
   consulteParcours: (url: URL, id?: string) => Promise<Response | undefined>;

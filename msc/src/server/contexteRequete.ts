@@ -1,47 +1,39 @@
-import type { Server, ServerResponse } from 'node:http';
+import type { ServerResponse } from 'node:http';
 import jsonwebtoken from 'jsonwebtoken';
 
 import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
 import type { ContexteMSC } from '@anssi-portail/msc/contexte';
-import { créeRendu } from '@anssi-portail/msc/rendu';
 
 import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
-
-import { annuaire } from '../../annuaire/annuaire.js';
-import { chargeDocumentPublic } from '../../chargeDocumentPublic.js';
-import type { ConfigurationServeur } from '../../configurationServeur.js';
-import { campagneTéléchargée } from '../../evenements/campagneTelechargee.js';
-import { apiDocumentsGuide } from '../../guides/apiDocumentsGuide.js';
-import { listeFinancements } from '../../listeFinancements.js';
-import { apiParcours } from '../../mesures/apiParcours.js';
-import { apiMiniTests } from '../../mini-tests/apiMiniTests.js';
-import { apiMaturité } from '../../mini-tests/maturite-cyber/apiMaturite.js';
-import { creeDemandeAide } from '../../mon-aide-cyber/creeDemandeAide.js';
-import { apiNis2 } from '../../nis2/apiNis2.js';
-import { proConnect } from '../../oidc/proConnect.js';
-import { apiOutils } from '../../outils/apiOutils.js';
-import { previsionMaintenance } from '../../previsionMaintenance.js';
-import { estUrlRedirectionApresConnexionAutorisee } from '../../routesPagesConnectees.js';
-import { detruisSession } from '../../session.js';
-import { sitemap } from '../../sitemap.js';
-import { apiComptes } from '../apiComptes.js';
-import { chargeObservatoire } from '../chargeObservatoire.js';
-import { contenus } from '../contenus.js';
-import { favoris } from '../favoris.js';
-import { chargeProfil } from '../profil.js';
-import { publications } from '../publications.js';
-import type { RequêteMSC } from '../requete.js';
+import { annuaire } from '@api/annuaire/annuaire.js';
+import { chargeDocumentPublic } from '@api/chargeDocumentPublic.js';
+import type { ConfigurationServeur } from '@api/configurationServeur.js';
+import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
+import { apiDocumentsGuide } from '@api/guides/apiDocumentsGuide.js';
+import { listeFinancements } from '@api/listeFinancements.js';
+import { apiParcours } from '@api/mesures/apiParcours.js';
+import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
+import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
+import { creeDemandeAide } from '@api/mon-aide-cyber/creeDemandeAide.js';
+import { apiComptes } from '@api/msc/apiComptes.js';
+import { chargeObservatoire } from '@api/msc/chargeObservatoire.js';
+import { contenus } from '@api/msc/contenus.js';
+import { favoris } from '@api/msc/favoris.js';
+import { chargeProfil } from '@api/msc/profil.js';
+import { publications } from '@api/msc/publications.js';
+import type { RequêteMSC } from '@api/msc/requete.js';
+import { apiNis2 } from '@api/nis2/apiNis2.js';
+import { proConnect } from '@api/oidc/proConnect.js';
+import { apiOutils } from '@api/outils/apiOutils.js';
+import { previsionMaintenance } from '@api/previsionMaintenance.js';
+import { estUrlRedirectionApresConnexionAutorisee } from '@api/routesPagesConnectees.js';
+import { detruisSession } from '@api/session.js';
+import { sitemap } from '@api/sitemap.js';
 
 const { TokenExpiredError } = jsonwebtoken;
 
-const entêteProtocoleInterne = 'x-msc-proto';
-process.env.PROTOCOL_HEADER ??= entêteProtocoleInterne;
-// Le dépôt de PDF conserve la taille acceptée avant la migration. Les formulaires JSON ont leur propre limite.
-process.env.BODY_SIZE_LIMIT ??= 'Infinity';
-
-export const délégationSvelteKit = (configuration: ConfigurationServeur, serveur: Server) => {
-  let rendu: ReturnType<typeof créeRendu>;
+export const initialiseContexteRequête = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
@@ -59,16 +51,8 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur, serve
   const publicationsMSC = publications(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
   const authentifieProConnect = proConnect(configuration);
-  return async (req: RequêteMSC, res: ServerResponse) => {
-    const url = res.statusCode === 503 ? '/maintenance' : (req.url ?? '/');
-    const racineAvecPlusieursSlashs = /^\/{2,}(?:\?(.*))?$/su.exec(url);
-    if (racineAvecPlusieursSlashs) {
-      const [, paramètres] = racineAvecPlusieursSlashs;
-      res.statusCode = 308;
-      res.setHeader('Location', paramètres === undefined ? '/' : `/?${paramètres}`);
-      res.end();
-      return;
-    }
+
+  return (req: RequêteMSC, res: ServerResponse, statutRendu: number): ContexteMSC => {
     const session = req.session;
     let authentifiée = false;
     let erreurSession: unknown;
@@ -242,14 +226,8 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur, serve
       maintenance: previsionMaintenance(configuration.adaptateurEnvironnement),
       rapporteur: configuration.rapporteur,
       politiqueDeSécurité: String(res.getHeader('content-security-policy') ?? ''),
-      statutRendu: res.statusCode,
+      statutRendu,
     };
-    req.msc = contexte;
-    req.headers[entêteProtocoleInterne] = req.protocol;
-    const handler = await (rendu ??= créeRendu(serveur));
-    await handler(req, res, () => {
-      res.statusCode = 404;
-      res.end('Not Found');
-    });
+    return contexte;
   };
 };
