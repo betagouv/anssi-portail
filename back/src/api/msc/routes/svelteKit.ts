@@ -5,15 +5,17 @@ import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
 import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 import pages from '@anssi-portail/msc/pages.json' with { type: 'json' };
 
+import { calculeStatistiques } from '@metier/statistiques.js';
 import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
 import { guidePresentation } from '../../../presentation/guides/guidePresentation.js';
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { prépareAprèsAuthentification } from '../../oidc/ressourceApresAuthentificationOIDC.js';
-import { previsionMaintenance } from '../../ressourceInfosSite.js';
+import { previsionMaintenance } from '../../previsionMaintenance.js';
 import { préparePageConnexion } from '../../ressourcePageConnexion.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
+import { chargeObservatoire } from '../chargeObservatoire.js';
 import { contenus } from '../contenus.js';
 
 export const pagesDuSitemapKit = Object.entries(pages).map(([url, page]) => ({
@@ -78,6 +80,10 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
           entitesCible,
         }));
       },
+      chargeStatistiques: () => calculeStatistiques(configuration),
+      chargeSantéGuides: async () =>
+        configuration.serviceSanteGuides.calculeSante(await configuration.entrepotGuide.tous()),
+      chargeObservatoire: chargeObservatoire(configuration.serviceObservatoire),
       chargeGuidesCatalogue: async () =>
         (await configuration.entrepotGuide.tous()).filter((guide) => guide.estPublie()).map(guidePresentation(configuration.adaptateurEnvironnement)),
       chargeKitRelais: async () => {
@@ -159,6 +165,10 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       /^\/{2,}$/u,
       '/robots.txt',
       '/llms.txt',
+      '/api/statistiques',
+      '/api/contacts',
+      '/api/sante-guides',
+      '/api/observatoire',
       /^\/(?:contacts|guides|financements|conseils-cyber)\/[^/]+(?:\/__data\.json)?\/?$/u,
       /^\/api\/annuaire\/(?:regions|departements|secteurs-activite|tranches-effectif|organisations)\/?$/u,
       ...chemins.map((chemin) => `${chemin === '/' ? '' : chemin}/__data.json`),
