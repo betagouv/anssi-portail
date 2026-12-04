@@ -13,6 +13,7 @@ import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
+import { apiDocumentsGuide } from '../../guides/apiDocumentsGuide.js';
 import { listeFinancements } from '../../listeFinancements.js';
 import { apiParcours } from '../../mesures/apiParcours.js';
 import { apiMiniTests } from '../../mini-tests/apiMiniTests.js';
@@ -42,6 +43,9 @@ const routesPostSvelteKit = [
   '/api/avis-parcours',
 ];
 const priseEnCompte = /^\/api\/mesures\/[^/]+\/prise-en-compte\/?$/u;
+const cheminDocuments = /^\/api\/guides\/[^/]+\/documents\/?$/u;
+const cheminDocument = /^\/api\/guides\/[^/]+\/documents\/[^/]+\/?$/u;
+export const estDeleteSvelteKit = (chemin: string) => cheminDocument.test(chemin);
 const avisArticle = /^\/api\/articles\/[^/]+\/avis\/?$/u;
 const avisMesure = /^\/api\/mesures\/[^/]+\/avis\/?$/u;
 export const estPutSvelteKit = (chemin: string) => cheminRésultatMaturité.test(chemin) || priseEnCompte.test(chemin);
@@ -60,12 +64,15 @@ export const estPostSvelteKit = (chemin: string) =>
   réponsesMiniTests.some(([route]) => route === chemin.toLowerCase().replace(/\/+$/u, '')) ||
   avisMesure.test(chemin) ||
   avisArticle.test(chemin) ||
+  cheminDocuments.test(chemin) ||
   cheminRetourOutil.test(chemin) ||
   cheminRetourMiniTest.test(chemin) ||
   cheminRéactionMiniTest.test(chemin);
 
 const entêteProtocoleInterne = 'x-msc-proto';
 process.env.PROTOCOL_HEADER ??= entêteProtocoleInterne;
+// Le dépôt de PDF conserve la taille acceptée avant la migration. Les formulaires JSON ont leur propre limite.
+process.env.BODY_SIZE_LIMIT ??= 'Infinity';
 
 export const pagesDuSitemapKit = Object.entries(pages).map(([url, page]) => ({
   url,
@@ -93,6 +100,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
   const comptes = apiComptes(configuration);
+  const documentsGuide = apiDocumentsGuide(configuration);
   const créeDemandeAide = creeDemandeAide(configuration);
   const financements = listeFinancements(configuration);
   const parcours = apiParcours(configuration);
@@ -132,6 +140,12 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
       contenus: contenusMSC,
       nis2,
       comptes,
+      documentsGuide: {
+        liste: (id) => documentsGuide.liste(id, req.utilisateur, session?.connexionAvecMFA),
+        ajoute: (requête, id) => documentsGuide.ajoute(requête, id, req.utilisateur, session?.connexionAvecMFA),
+        supprime: (requête, id, nom) =>
+          documentsGuide.supprime(requête, id, nom, req.utilisateur, session?.connexionAvecMFA),
+      },
       créeDemandeAide,
       listeFinancements: async () => financements(req.utilisateur ?? (await chercheUtilisateur())),
       parcours: {
@@ -342,6 +356,11 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   app.get('/api/financements', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le retour est validé par le handler Kit.
   app.post(avisArticle, canonique, délègue);
+  app.get(cheminDocuments, canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
+  /* eslint-disable regles-eslint/route-sans-validation -- Le document est validé par le handler Kit. */
+  app.post(cheminDocuments, canonique, verifieJWT, ajouteUtilisateur, délègue);
+  app.delete(cheminDocument, canonique, verifieJWT, ajouteUtilisateur, délègue);
+  /* eslint-enable regles-eslint/route-sans-validation */
   app.get('/api/profil', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   app.get('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le corps est validé par le handler Kit.

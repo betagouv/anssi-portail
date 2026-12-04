@@ -19,6 +19,7 @@ import { guideDevsecops, hectorDurant, jeanneDupont } from '../objetsPretsALEmpl
 
 describe('La ressource de gestion des documents des guides', () => {
   let serveur: Express;
+  const requête = () => request.agent(serveur).set('Host', 'msc.test').set('Origin', 'http://msc.test');
   let entrepotGuideTravail: EntrepotGuideTravailMemoire;
   let entrepotUtilisateur: EntrepotUtilisateur;
   let adaptateurCellar: AdaptateurCellar;
@@ -59,7 +60,7 @@ describe('La ressource de gestion des documents des guides', () => {
 
   describe('sur un POST', () => {
     it('répond 201', async () => {
-      const reponse = await request(serveur)
+      const reponse = await requête()
         .post('/api/guides/zero-trust/documents')
         .set('Cookie', [cookieJeanneDupont])
         .field('libelleDuLien', 'Cliquez pour télécharger le document')
@@ -80,7 +81,7 @@ describe('La ressource de gestion des documents des guides', () => {
         cleDuBucketFournie = cleDuBucket;
       };
 
-      await request(serveur)
+      await requête()
         .post('/api/guides/zero-trust/documents')
         .set('Cookie', [cookieJeanneDupont])
         .field('libelleDuLien', 'Cliquez pour télécharger le document')
@@ -93,7 +94,7 @@ describe('La ressource de gestion des documents des guides', () => {
     });
 
     it('ajoute le document dans Grist', async () => {
-      await request(serveur)
+      await requête()
         .post('/api/guides/zero-trust/documents')
         .set('Cookie', [cookieJeanneDupont])
         .field('libelleDuLien', 'Cliquez pour télécharger le document')
@@ -116,7 +117,7 @@ describe('La ressource de gestion des documents des guides', () => {
         return fichier;
       };
 
-      await request(serveur)
+      await requête()
         .post('/api/guides/zero-trust/documents')
         .set('Cookie', [cookieJeanneDupont])
         .field('libelleDuLien', 'Cliquez pour télécharger le document')
@@ -142,7 +143,7 @@ describe('La ressource de gestion des documents des guides', () => {
       ];
       await entrepotGuideTravail.ajoute(guide);
 
-      const reponse = await request(serveur)
+      const reponse = await requête()
         .post('/api/guides/devsecops/documents')
         .set('Cookie', [cookieJeanneDupont])
         .field('libelleDuLien', 'Cliquez pour télécharger le document')
@@ -152,7 +153,7 @@ describe('La ressource de gestion des documents des guides', () => {
     });
 
     it('répond 401 si l’utilisateur n’est pas authentifié', async () => {
-      const reponse = await request(serveur).post('/api/guides/zero-trust/documents');
+      const reponse = await requête().post('/api/guides/zero-trust/documents');
 
       expect(reponse.status).toBe(HttpStatusCode.Unauthorized);
     });
@@ -163,7 +164,7 @@ describe('La ressource de gestion des documents des guides', () => {
         token: 'token',
       });
 
-      const reponse = await request(serveur)
+      const reponse = await requête()
         .post('/api/guides/zero-trust/documents')
         .set('Cookie', [cookieHectorDurant])
         .field('libelleDuLien', 'Cliquez pour télécharger le document')
@@ -178,7 +179,7 @@ describe('La ressource de gestion des documents des guides', () => {
         token: 'token',
       });
 
-      const reponse = await request(serveur)
+      const reponse = await requête()
         .post('/api/guides/zero-trust/documents')
         .set('Cookie', [cookieHectorDurant])
         .field('libelleDuLien', 'Cliquez pour télécharger le document')
@@ -189,7 +190,7 @@ describe('La ressource de gestion des documents des guides', () => {
 
     describe('avec un corps de requête', () => {
       it('rejette les requêtes sans fichier', async () => {
-        const reponse = await request(serveur)
+        const reponse = await requête()
           .post('/api/guides/zero-trust/documents')
           .set('Cookie', [cookieJeanneDupont])
           .field('libelleDuLien', 'Cliquez pour télécharger le document');
@@ -198,7 +199,7 @@ describe('La ressource de gestion des documents des guides', () => {
       });
 
       it('rejette les requêtes sans libelle de lien', async () => {
-        const reponse = await request(serveur)
+        const reponse = await requête()
           .post('/api/guides/zero-trust/documents')
           .set('Cookie', [cookieJeanneDupont])
           .attach('document-guide', Buffer.from('un-texte'), 'document.pdf');
@@ -207,7 +208,7 @@ describe('La ressource de gestion des documents des guides', () => {
       });
 
       it('rejette les requêtes demandant de générer un visuel sans fournir de PDF', async () => {
-        const reponse = await request(serveur)
+        const reponse = await requête()
           .post('/api/guides/zero-trust/documents')
           .set('Cookie', [cookieJeanneDupont])
           .field('libelleDuLien', 'Cliquez pour télécharger le document')
@@ -218,7 +219,7 @@ describe('La ressource de gestion des documents des guides', () => {
       });
 
       it('rejette un nom de fichier dépassant 256 caractères', async () => {
-        const reponse = await request(serveur)
+        const reponse = await requête()
           .post('/api/guides/zero-trust/documents')
           .set('Cookie', [cookieJeanneDupont])
           .field('libelleDuLien', 'Cliquez pour télécharger le document')
@@ -230,7 +231,7 @@ describe('La ressource de gestion des documents des guides', () => {
 
     describe("avec un identifiant de guide qui n'existe pas", () => {
       it('rejette la requête', async () => {
-        const reponse = await request(serveur)
+        const reponse = await requête()
           .post('/api/guides/guide-inexistant/documents')
           .set('Cookie', [cookieJeanneDupont])
           .field('libelleDuLien', 'Cliquez pour télécharger le document')
@@ -244,15 +245,13 @@ describe('La ressource de gestion des documents des guides', () => {
 
   describe('sur un GET', async () => {
     it('répond 200', async () => {
-      const reponse = await request(serveur)
-        .get('/api/guides/zero-trust/documents')
-        .set('Cookie', [cookieJeanneDupont]);
+      const reponse = await requête().get('/api/guides/zero-trust/documents').set('Cookie', [cookieJeanneDupont]);
 
       expect(reponse.status).toBe(HttpStatusCode.Ok);
     });
 
     it('répond 401 si l’utilisateur n’est pas authentifié', async () => {
-      const reponse = await request(serveur).get('/api/guides/zero-trust/documents');
+      const reponse = await requête().get('/api/guides/zero-trust/documents');
 
       expect(reponse.status).toBe(HttpStatusCode.Unauthorized);
     });
@@ -263,17 +262,13 @@ describe('La ressource de gestion des documents des guides', () => {
         token: 'token',
       });
 
-      const reponse = await request(serveur)
-        .get('/api/guides/zero-trust/documents')
-        .set('Cookie', [cookieHectorDurant]);
+      const reponse = await requête().get('/api/guides/zero-trust/documents').set('Cookie', [cookieHectorDurant]);
 
       expect(reponse.status).toBe(HttpStatusCode.Forbidden);
     });
 
     it("répond 404 si le guide n'existe pas", async () => {
-      const reponse = await request(serveur)
-        .get('/api/guides/guide-inexistant/documents')
-        .set('Cookie', [cookieJeanneDupont]);
+      const reponse = await requête().get('/api/guides/guide-inexistant/documents').set('Cookie', [cookieJeanneDupont]);
 
       expect(reponse.status).toBe(HttpStatusCode.NotFound);
     });
@@ -288,7 +283,7 @@ describe('La ressource de gestion des documents des guides', () => {
       ];
       await entrepotGuideTravail.ajoute(guide);
 
-      const reponse = await request(serveur).get('/api/guides/devsecops/documents').set('Cookie', [cookieJeanneDupont]);
+      const reponse = await requête().get('/api/guides/devsecops/documents').set('Cookie', [cookieJeanneDupont]);
 
       expect(reponse.body).toHaveLength(1);
       expect(reponse.body[0]).toEqual({
@@ -308,7 +303,7 @@ describe('La ressource de gestion des documents des guides', () => {
         },
       ];
       await entrepotGuideTravail.ajoute(guideZeroTrust);
-      const reponse = await request(serveur)
+      const reponse = await requête()
         .delete('/api/guides/zero-trust/documents/mon-fichier.pdf')
         .set('Cookie', [cookieJeanneDupont]);
 
@@ -316,7 +311,7 @@ describe('La ressource de gestion des documents des guides', () => {
     });
 
     it('répond 401 si l’utilisateur n’est pas authentifié', async () => {
-      const reponse = await request(serveur).delete('/api/guides/zero-trust/documents/mon-fichier.pdf');
+      const reponse = await requête().delete('/api/guides/zero-trust/documents/mon-fichier.pdf');
 
       expect(reponse.status).toBe(HttpStatusCode.Unauthorized);
     });
@@ -327,7 +322,7 @@ describe('La ressource de gestion des documents des guides', () => {
         token: 'token',
       });
 
-      const reponse = await request(serveur)
+      const reponse = await requête()
         .delete('/api/guides/zero-trust/documents/mon-fichier.pdf')
         .set('Cookie', [cookieHectorDurant]);
 
@@ -335,7 +330,7 @@ describe('La ressource de gestion des documents des guides', () => {
     });
 
     it("répond 404 si le guide n'existe pas", async () => {
-      const reponse = await request(serveur)
+      const reponse = await requête()
         .delete('/api/guides/guide-inexistant/documents/mon-fichier.pdf')
         .set('Cookie', [cookieJeanneDupont]);
 
@@ -343,7 +338,7 @@ describe('La ressource de gestion des documents des guides', () => {
     });
 
     it("répond 404 si le document n'existe pas", async () => {
-      const reponse = await request(serveur)
+      const reponse = await requête()
         .delete('/api/guides/zero-trust/documents/fichier-inexistant.pdf')
         .set('Cookie', [cookieJeanneDupont]);
 
@@ -360,7 +355,7 @@ describe('La ressource de gestion des documents des guides', () => {
       ];
       await entrepotGuideTravail.ajoute(guide);
 
-      await request(serveur)
+      await requête()
         .delete('/api/guides/devsecops/documents/anssi_essentiels_devsecops_v1.0.pdf')
         .set('Cookie', [cookieJeanneDupont]);
 
@@ -384,7 +379,7 @@ describe('La ressource de gestion des documents des guides', () => {
       ];
       await entrepotGuideTravail.ajoute(guide);
 
-      await request(serveur)
+      await requête()
         .delete('/api/guides/devsecops/documents/anssi_essentiels_devsecops_v1.0.pdf')
         .set('Cookie', [cookieJeanneDupont]);
 
