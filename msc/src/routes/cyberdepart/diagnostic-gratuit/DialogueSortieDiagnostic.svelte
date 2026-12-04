@@ -1,12 +1,12 @@
 <script lang="ts">
-  import axios from 'axios';
+  import Bouton from '$msc/ui/Bouton.svelte';
+  import ChampTexte from '$msc/ui/ChampTexte.svelte';
+  import Formulaire from '$msc/ui/Formulaire.svelte';
+  import Lien from '$msc/ui/Lien.svelte';
+  import Modale from '$msc/ui/Modale.svelte';
+  import ZoneTexte from '$msc/ui/ZoneTexte.svelte';
 
-  import Bouton from '@ui/Bouton.svelte';
-  import ChampTexte from '@ui/ChampTexte.svelte';
-  import Formulaire from '@ui/Formulaire.svelte';
-  import Lien from '@ui/Lien.svelte';
-  import Modale from '@ui/Modale.svelte';
-  import ZoneTexte from '@ui/ZoneTexte.svelte';
+  import axios from '@anssi-portail/axios';
 
   let etape: 'formulaire' | 'merci' = $state('formulaire');
   let afficheDialogue = $state(false);
@@ -139,7 +139,7 @@
 </Modale>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../front/assets/styles/responsive' as *;
 
   .contenu {
     display: flex;

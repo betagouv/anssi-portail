@@ -100,6 +100,15 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   return délègue;
 };
 
+export const rendUnePageDeStatut =
+  (délègue: RequestHandler, statut: HttpStatusCode.NotFound | HttpStatusCode.ServiceUnavailable): RequestHandler =>
+  (requête, réponse, suite) => {
+    requête.url = statut === HttpStatusCode.NotFound ? '/404.html' : '/maintenance';
+    if (requête.method !== 'HEAD') requête.method = 'GET';
+    réponse.status(statut);
+    return délègue(requête, réponse, suite);
+  };
+
 export const enregistreConnexionSvelteKit = (
   app: Express,
   configuration: ConfigurationServeur,
@@ -123,7 +132,7 @@ export const enregistreConnexionSvelteKit = (
 
 export const enregistreSvelteKit = (app: Express, configuration: ConfigurationServeur, délègue: RequestHandler) => {
   const chemins = Object.keys(pages)
-    .filter((page) => page !== 'connexion')
+    .filter((page) => !['connexion', 'oidc/apres-authentification', '404.html', 'maintenance'].includes(page))
     .map((page) => '/' + page);
   const chargeAvantRendu = (chemins: string[], ...gestionnaires: RequestHandler[]) =>
     app.get(
@@ -148,6 +157,8 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
     [
       ...chemins,
       /^\/{2,}$/u,
+      '/robots.txt',
+      '/llms.txt',
       /^\/(?:contacts|guides|financements|conseils-cyber)\/[^/]+(?:\/__data\.json)?\/?$/u,
       /^\/api\/annuaire\/(?:regions|departements|secteurs-activite|tranches-effectif|organisations)\/?$/u,
       ...chemins.map((chemin) => `${chemin === '/' ? '' : chemin}/__data.json`),

@@ -8,7 +8,7 @@ const dossierStatique = new URL('./static/', import.meta.url);
 await rm(dossierStatique, { recursive: true, force: true });
 await mkdir(dossierStatique, { recursive: true });
 await Promise.all(
-  ['assets', 'scripts', 'favicon.ico'].map((chemin) =>
+  ['assets', 'scripts', 'favicon.ico', 'llms.txt', 'robots.txt'].map((chemin) =>
     cp(new URL(chemin, racineFront), new URL(chemin, dossierStatique), { recursive: true })
   )
 );

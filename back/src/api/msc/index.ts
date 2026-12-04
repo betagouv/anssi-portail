@@ -2,18 +2,13 @@ import compression from 'compression';
 import express, { json } from 'express';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
-import pagesKit from '@anssi-portail/msc/pages.json' with { type: 'json' };
 
 import { ressourceÉvènements } from '@api/evenements/ressourceEvenements.js';
 
 import { ConfigurationServeur } from '../configurationServeur.js';
 import { ressourceDocumentGuide } from '../guides/ressourceDocumentGuide.js';
 import { ressourceDocumentRessource } from '../ressourceDocumentRessource.js';
-import { ressourceLlmsTxt } from '../ressourceLlmsTxt.js';
-import { ressourcePagesJekyllConnectees } from '../ressourcePagesJekyllConnectees.js';
-import { ressourceRobotsTxt } from '../ressourceRobotsTxt.js';
 import { ressourceSitemapXml } from '../ressourceSitemapXml.js';
-import { routesPagesConnectéesStatiques } from '../routesPagesConnectees.js';
 import { enregistreRouteDansExpress } from './enregistreRoutes.js';
 import { configureLesCookies } from './middlewares/cookies.js';
 import { configureLaGestionDErreur } from './middlewares/gestionDErreurs.js';
@@ -22,13 +17,14 @@ import { enregistreLesRoutesAPI } from './routes/API/index.js';
 import { enregistreLAuthentification } from './routes/authentification.js';
 import { enregistreLesFichiersStatiques } from './routes/fichiersStatiques.js';
 import { enregistreLesRedirections } from './routes/redirections.js';
-import { enregistreLesRoutesStatiques, pagesStatiquesDuSitemap } from './routes/statiques.js';
+import { pagesStatiquesDuSitemap } from './routes/statiques.js';
 import {
   délégationSvelteKit,
   enregistreConnexionSvelteKit,
   enregistreLesAssetsKit,
   enregistreSvelteKit,
   pagesDuSitemapKit,
+  rendUnePageDeStatut,
 } from './routes/svelteKit.js';
 import { enregistreLesVisas } from './routes/visas.js';
 
@@ -41,7 +37,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   app.use(json());
 
   const { middleware } = configurationServeur;
-  app.use(middleware.ajouteMethodeEnrichissement);
   app.use(middleware.positionneLesCsp());
   app.use(middleware.interdisLaMiseEnCache);
 
@@ -54,18 +49,18 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   enregistreLAuthentification(app, configurationServeur);
   enregistreLesFichiersStatiques(app, fournisseurChemin);
   enregistreLesAssetsKit(app);
-  app.use(middleware.verifieModeMaintenance); // doit être après les fichiers statiques
+  app.use((requête, réponse, suite) => {
+    if (configurationServeur.adaptateurEnvironnement.maintenance.actif()) {
+      return rendUnePageDeStatut(délègue, HttpStatusCode.ServiceUnavailable)(requête, réponse, suite);
+    }
+    suite();
+  });
   enregistreSvelteKit(app, configurationServeur, délègue);
   enregistreLesRoutesAPI(app, configurationServeur);
 
   const enregistreRoute = enregistreRouteDansExpress(app);
 
-  enregistreLesRoutesStatiques(app, configurationServeur);
   enregistreLesVisas(app, configurationServeur);
-
-  routesPagesConnectéesStatiques
-    .filter((page) => !Object.hasOwn(pagesKit, page))
-    .forEach((page) => enregistreRoute(`/${page}`, ressourcePagesJekyllConnectees(configurationServeur, page)));
 
   enregistreRoute('/documents-guides', ressourceDocumentGuide(configurationServeur));
   enregistreRoute('/documents-ressources', ressourceDocumentRessource(configurationServeur));
@@ -74,15 +69,13 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
 
   enregistreRoute('/module-cyberdepart', (_, reponse) => reponse.redirect(HttpStatusCode.SeeOther, '/modules/1'));
 
-  enregistreRoute('/robots.txt', ressourceRobotsTxt(configurationServeur));
-  enregistreRoute('/llms.txt', ressourceLlmsTxt(configurationServeur));
   enregistreRoute(
     '/sitemap.xml',
     ressourceSitemapXml(pagesStatiquesDuSitemap, configurationServeur, pagesDuSitemapKit)
   );
 
   // À laisser à la fin de la fonction
-  configureLaGestionDErreur(app, configurationServeur);
+  configureLaGestionDErreur(app, configurationServeur, rendUnePageDeStatut(délègue, HttpStatusCode.NotFound));
 
   return app;
 };
