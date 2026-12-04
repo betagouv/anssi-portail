@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { Express, RequestHandler } from 'express';
 
 import { Outil } from '@metier/outils/outils.js';
@@ -45,6 +46,10 @@ export const enregistreLesOutils = (app: Express, configurationServeur: Configur
       ['modele-liste-interconnexions.xlsx', configurationServeur.serviceModeleListeInterconnexions],
       ['modele-inventaire-composants-obsoletes.xlsx', configurationServeur.serviceModeleInventaireComposantsObsoletes],
       ['modele-analyse-de-conformite.xlsx', configurationServeur.serviceModèleAnalyseDeConformité],
+      [
+        'plan-daction-de-conformite.xlsx',
+        { génèreModèle: () => readFile(configurationServeur.fournisseurChemin.back.planDActionDeConformité()) },
+      ],
       ['modele-cartographie.xlsx', configurationServeur.serviceModèleCartographie],
     ] satisfies [Outil, ServiceModèleXslx][]
   ).forEach(([outil, serviceXslx]) => {

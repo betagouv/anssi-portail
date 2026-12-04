@@ -22,6 +22,7 @@ export interface FournisseurChemin {
     banniereSvgRécompenseCyberdepart: () => string;
     modèleAnnuaireDeCrise: () => string;
     modèleAnalyseDeConformité: () => string;
+    planDActionDeConformité: () => string;
     modèleCartographie: () => string;
     modèleListeDActivités: () => string;
     modèleRACI: () => string;
@@ -99,6 +100,7 @@ export const fournisseurChemin: FournisseurChemin = {
     modèleAnnuaireDeCrise: () => cheminBackDepuisOutils('modeleAnnuaireDeCrise', 'modele-annuaire-de-crise.xlsx'),
     modèleAnalyseDeConformité: () =>
       cheminBackDepuisOutils('modeleAnalyseDeConformite', 'modele-analyse-de-conformite.xlsx'),
+    planDActionDeConformité: () => cheminBackDepuisOutils('planDActionDeConformite', 'plan-daction-de-conformite.xlsx'),
     modèleCartographie: () => cheminBackDepuisOutils('modeleCartographie', 'modele-cartographie.xlsx'),
     modèleListeDActivités: () => cheminBackDepuisOutils('modeleListeDActivites', 'modele-liste-d-activites.xlsx'),
     modèleRACI: () => cheminBackDepuisOutils('modeleRaci', 'modele-raci.xlsx'),
