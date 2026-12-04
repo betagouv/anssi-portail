@@ -35,14 +35,6 @@ jobs:
         with:
           require-lockfile: true
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38 # v1.347.0
-        env:
-          BUNDLE_GEMFILE: ${{ github.workspace }}/front/Gemfile
-        with:
-          bundler-cache: true
-          cache-version: 0
-
       - name: Connecter à Clever
         env:
           CLEVER_SECRET: ${{ secrets.CLEVER_CLOUD_SECRET }}
@@ -65,6 +57,7 @@ jobs:
               -e '^APP_ENV=' \
               -e '^FEATURE_FLAG_ESPACE_CONNECTE=' \
               -e '^FEATURE_FLAG_OBSERVATOIRE=' \
+              -e '^FEATURE_FLAG_BADGE_CYBERDEPART=' \
               -e '^SENTRY_ENVIRONNEMENT=' |
             tr -d '"' | while IFS='=' read -r key value; do
               echo "::add-mask::$value"
@@ -82,7 +75,7 @@ jobs:
         run: |
           git config --global user.email "contact@messervicescyber.beta.gouv.fr"
           git config --global user.name "MesServicesCyber"
-          git add --force front/_site back/dist axios/dist contacts-sectoriels/dist msc/dist
+          git add --force back/dist axios/dist contacts-sectoriels/dist msc/dist
           git commit -m "Ajoute les artefacts compilés du Portail"
           pnpm exec clever env set PNPM_CONFIG_ENABLE_PRE_POST_SCRIPTS false
           pnpm exec clever deploy --force --same-commit-policy=rebuild

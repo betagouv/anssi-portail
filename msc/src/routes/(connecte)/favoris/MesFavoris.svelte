@@ -1,14 +1,15 @@
 <script lang="ts">
-  import { chargeGuidesDansLeStore } from '$msc/catalogue/stores/guides/guides.store';
-  import { itemsCatalogueEnFavori } from '$msc/catalogue/stores/itemsCatalogueEnFavori';
-  import ContenuFavoris from '$msc/favoris/ContenuFavoris.svelte';
-  import { profilStore } from '$msc/stores/profil.store';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import Heros from '$msc/ui/Heros.svelte';
-  import IllustrationDragonPasDeResultat from '$msc/ui/IllustrationDragonPasDeResultat.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import { copieDansLePressePapier } from '$msc/ui/presse-papier';
   import { onMount } from 'svelte';
+
+  import { chargeGuidesDansLeStore } from '$lib/catalogue/stores/guides/guides.store';
+  import { itemsCatalogueEnFavori } from '$lib/catalogue/stores/itemsCatalogueEnFavori';
+  import ContenuFavoris from '$lib/favoris/ContenuFavoris.svelte';
+  import { profilStore } from '$lib/stores/profil.store';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import Heros from '$lib/ui/Heros.svelte';
+  import IllustrationDragonPasDeResultat from '$lib/ui/IllustrationDragonPasDeResultat.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import { copieDansLePressePapier } from '$lib/ui/presse-papier';
 
   const partageLien = async () => {
     const hote = new URL(window.location.href).origin;
@@ -48,7 +49,7 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   dsfr-container {
     padding: 16px 0;

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { afterNavigate, invalidate } from '$app/navigation';
   import { page } from '$app/state';
+
   import AccesCompte from '$lib/authentification/AccesCompte.svelte';
 
   import type { PageProps } from './$types';

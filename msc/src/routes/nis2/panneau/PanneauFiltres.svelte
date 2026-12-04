@@ -1,21 +1,20 @@
 <script lang="ts">
+  import { enPropriétéWebC } from '@plateforme/webComponent';
   import type {
     Correspondance,
     CyFun23Fonction,
     CyFun23NiveauAssurance,
     Referentiel,
     ReferentielSelectionne,
-  } from '$msc/nis2/exigence.type';
-  import { exigencesFiltrees } from '$msc/nis2/stores/exigencesFiltrees.store';
-  import { rechercheParCorrespondance } from '$msc/nis2/stores/rechercheParCorrespondance';
-  import { rechercheParEntiteNis2 } from '$msc/nis2/stores/rechercheParEntiteNis2';
-  import { rechercheParFonctionCyFun23 } from '$msc/nis2/stores/rechercheParFonctionCyFun23';
-  import { rechercheParNiveauAssuranceCyFun23 } from '$msc/nis2/stores/rechercheParNiveauAssuranceCyFun23';
-  import { rechercheParNormeISO } from '$msc/nis2/stores/rechercheParNormeISO';
-  import { rechercheParObjectifNis2 } from '$msc/nis2/stores/rechercheParObjectifNis2';
-  import { rechercheParThematiqueNis2 } from '$msc/nis2/stores/rechercheParThematiqueNis2';
-
-  import { enPropriétéWebC } from '@plateforme/webComponent';
+  } from '$lib/nis2/exigence.type';
+  import { exigencesFiltrees } from '$lib/nis2/stores/exigencesFiltrees.store';
+  import { rechercheParCorrespondance } from '$lib/nis2/stores/rechercheParCorrespondance';
+  import { rechercheParEntiteNis2 } from '$lib/nis2/stores/rechercheParEntiteNis2';
+  import { rechercheParFonctionCyFun23 } from '$lib/nis2/stores/rechercheParFonctionCyFun23';
+  import { rechercheParNiveauAssuranceCyFun23 } from '$lib/nis2/stores/rechercheParNiveauAssuranceCyFun23';
+  import { rechercheParNormeISO } from '$lib/nis2/stores/rechercheParNormeISO';
+  import { rechercheParObjectifNis2 } from '$lib/nis2/stores/rechercheParObjectifNis2';
+  import { rechercheParThematiqueNis2 } from '$lib/nis2/stores/rechercheParThematiqueNis2';
 
   type Props = {
     estBureau: boolean;

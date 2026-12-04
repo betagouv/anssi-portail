@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Bouton from '@ui/Bouton.svelte';
-  import Modale from '@ui/Modale.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import Modale from '$lib/ui/Modale.svelte';
 
   import type { creeArchiveCampagne } from './archiveCampagne.svelte';
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ChampTexte from '$msc/ui/ChampTexte.svelte';
+  import ChampTexte from '$lib/ui/ChampTexte.svelte';
 
   const domaines = [
     { id: 'RSSI', libelle: 'Cybersécurité / SSI' },

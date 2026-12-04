@@ -1,7 +1,6 @@
 <script lang="ts">
-  import type { ItemCyber } from '$msc/catalogue/Catalogue.types';
-  import { catalogueStore } from '$msc/catalogue/stores/catalogue.store';
-
+  import type { ItemCyber } from '$lib/catalogue/Catalogue.types';
+  import { catalogueStore } from '$lib/catalogue/stores/catalogue.store';
   import ClientConnecté from '$lib/ClientConnecte.svelte';
   import { itemsCyber } from '$lib/fiches/registre';
 

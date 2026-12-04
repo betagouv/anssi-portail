@@ -1,7 +1,9 @@
 <script lang="ts">
   import { DsfrCard, DsfrContainer } from '@lab-anssi/ui-kit';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Heros from '$msc/ui/Heros.svelte';
+  import { resolve } from '$app/paths';
+
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import Heros from '$lib/ui/Heros.svelte';
 
   import type { RésuméArticle } from '../../../../../back/src/metier/blog/resumeArticle.js';
 
@@ -22,7 +24,7 @@
       <DsfrCard
         actionMarkup="a"
         enlarge
-        href={`/conseils-cyber/${résumé.slug}`}
+        href={resolve('/conseils-cyber/[[slug]]', { slug: résumé.slug })}
         markup="h2"
         title={résumé.titre}
         size="sm"
@@ -32,7 +34,7 @@
 </DsfrContainer>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
   .grille {
     display: grid;
     grid-template-columns: 1fr;

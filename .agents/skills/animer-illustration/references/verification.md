@@ -10,12 +10,12 @@ Les contrôles ci-dessous sont objectifs et rapides.
 ## Monter une page d'essai
 
 Le serveur Vite de `front/lib-svelte` sert la racine du paquet, pas
-`front/assets`. Exposer les images sous `front/lib-svelte/public/assets/…` le
+`front/assets`. Exposer les images sous `front/lib-svelte/static/assets/…` le
 temps du test, puis supprimer ce dossier.
 
 ```bash
 cd front/lib-svelte
-mkdir -p public/assets/images && cp -r ../assets/images/<domaine> public/assets/images/
+mkdir -p static/assets/images && cp -r ../assets/images/<domaine> static/assets/images/
 pnpm exec vite --port 3099 --strictPort
 ```
 

@@ -7,7 +7,7 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use 'responsive' as *;
+  @use '../../styles/responsive' as *;
 
   dsfr-container {
     padding: 96px 0;

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import { copieDansLePressePapier } from '$msc/ui/presse-papier';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import { copieDansLePressePapier } from '$lib/ui/presse-papier';
 
   type Props = {
     code: string;

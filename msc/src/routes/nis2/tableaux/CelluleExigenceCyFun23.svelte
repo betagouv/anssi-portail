@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { badgesExigence, type ExigenceCyFun23 } from '$msc/nis2/exigence.type';
-  import ContenuExigenceFormate from '$msc/nis2/tableaux/ContenuExigenceFormate.svelte';
-  import GroupeDeBadges from '$msc/ui/GroupeDeBadges.svelte';
+  import { badgesExigence, type ExigenceCyFun23 } from '$lib/nis2/exigence.type';
+  import ContenuExigenceFormate from '$lib/nis2/tableaux/ContenuExigenceFormate.svelte';
+  import GroupeDeBadges from '$lib/ui/GroupeDeBadges.svelte';
 
   interface Props {
     exigence: ExigenceCyFun23;

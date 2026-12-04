@@ -6,10 +6,10 @@
     type ExigenceCyFun23,
     type ExigenceISO,
     type ExigenceNis2,
-  } from '$msc/nis2/exigence.type';
-  import { exigencesFiltrees } from '$msc/nis2/stores/exigencesFiltrees.store';
-  import CelluleExigenceNis2 from '$msc/nis2/tableaux/CelluleExigenceNis2.svelte';
-  import type { Comparaison, ConfigurationTableauComparaison } from '$msc/nis2/tableaux/configuration.type';
+  } from '$lib/nis2/exigence.type';
+  import { exigencesFiltrees } from '$lib/nis2/stores/exigencesFiltrees.store';
+  import CelluleExigenceNis2 from '$lib/nis2/tableaux/CelluleExigenceNis2.svelte';
+  import type { Comparaison, ConfigurationTableauComparaison } from '$lib/nis2/tableaux/configuration.type';
 
   import AucunResultat from './AucunResultat.svelte';
   import CelluleExigenceAE from './CelluleExigenceAE.svelte';

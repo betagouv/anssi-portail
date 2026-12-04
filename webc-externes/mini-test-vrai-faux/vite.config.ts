@@ -22,9 +22,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '/assets': path.resolve(dirname, '../../front/assets'),
+      '/assets': path.resolve(dirname, '../../msc/static/assets'),
       src: path.resolve(dirname, 'src'),
-      $lib: path.resolve(dirname, 'src/lib'),
+      $lib: path.resolve(dirname, '../../msc/src/lib'),
     },
   },
   css: {
@@ -42,10 +42,10 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         loadPaths: [
-          '../../front/assets/fonts',
-          '../../front/assets/icones',
-          '../../front/assets/images',
-          '../../front/assets/styles',
+          '../../msc/static/assets/fonts',
+          '../../msc/static/assets/icones',
+          '../../msc/static/assets/images',
+          '../../msc/src/styles',
         ],
         quietDeps: true,
       },

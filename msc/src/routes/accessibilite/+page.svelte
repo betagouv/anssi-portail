@@ -1,6 +1,6 @@
 <script lang="ts">
   import PageEditoriale from '$lib/editorial/PageEditoriale.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 </script>
 
 <PageEditoriale titre="Déclaration d'accessibilité">

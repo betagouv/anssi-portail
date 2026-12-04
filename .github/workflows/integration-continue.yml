@@ -31,13 +31,5 @@ jobs:
       - name: Exécute les tests
         run: pnpm test
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38 # v1.347.0
-        env:
-          BUNDLE_GEMFILE: ${{ github.workspace }}/front/Gemfile
-        with:
-          bundler-cache: true
-          cache-version: 0
-
       - name: Construis le Portail
         run: pnpm build

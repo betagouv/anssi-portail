@@ -1,8 +1,7 @@
 <script lang="ts">
-  import type { ReferentielSelectionne } from '$msc/nis2/exigence.type';
-  import Bouton from '$msc/ui/Bouton.svelte';
-
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import type { ReferentielSelectionne } from '$lib/nis2/exigence.type';
+  import Bouton from '$lib/ui/Bouton.svelte';
 
   import BoutonReinitialisation from './BoutonReinitialisation.svelte';
 

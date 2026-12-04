@@ -1,6 +1,7 @@
 <script lang="ts">
-  import Financements from '$msc/financements/Financements.svelte';
   import type { ComponentProps } from 'svelte';
+
+  import Financements from '$lib/financements/Financements.svelte';
 
   import type { PageProps } from './$types';
 

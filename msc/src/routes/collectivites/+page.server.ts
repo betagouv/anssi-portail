@@ -1,4 +1,4 @@
-import type { Guide } from '$msc/catalogue/Guide.types';
+import type { Guide } from '$lib/catalogue/Guide.types';
 
 import type { PageServerLoad } from './$types';
 

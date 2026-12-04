@@ -1,12 +1,11 @@
 <script lang="ts">
-  import type { ItemCyber } from '$msc/catalogue/Catalogue.types';
-  import OngletsDePage from '$msc/navigation/OngletsDePage.svelte';
-  import Proteger from '$msc/protection/Proteger.svelte';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import HerosRiche from '$msc/ui/HerosRiche.svelte';
-  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
-
+  import type { ItemCyber } from '$lib/catalogue/Catalogue.types';
   import { itemsCyber } from '$lib/fiches/registre';
+  import Proteger from '$lib/protection/Proteger.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import HerosRiche from '$lib/ui/HerosRiche.svelte';
+  import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
+  import OngletsDePage from '$lib/ui/navigation/OngletsDePage.svelte';
 
   import type { PageProps } from './$types';
   import IllustrationHerosCollectivites from './animation/IllustrationHerosCollectivites.svelte';

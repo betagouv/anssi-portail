@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { envoyerReponses } from '$msc/nis2-simulateur/simulateurNis2.api';
-  import { quiScroll } from '$msc/ui/quiScroll.attachment';
+  import { quiScroll } from '$lib/ui/quiScroll.attachment';
 
   import type { EtatQuestionnaire } from '../../../../../back/src/metier/nis2-simulateur/EtatQuestionnaire';
   import { evalueEligibilite } from '../../../../../back/src/metier/nis2-simulateur/questionnaire/evalueEligibilite';
   import SpecificationsCompletes from '../../../../../back/src/metier/nis2-simulateur/questionnaire/specifications-completes.csv?raw';
+  import { envoyerReponses } from '../simulateurNis2.api';
   import EtMaintenant from './et-maintenant/EtMaintenant.svelte';
   import PointsAttention from './PointsAttention.svelte';
   import TamponResultat from './TamponResultat.svelte';
@@ -54,8 +54,8 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
-  @use '../../../../../front/assets/styles/grille' as *;
+  @use '../../../styles/responsive' as *;
+  @use '../../../styles/grille' as *;
 
   .resultat {
     box-sizing: border-box;

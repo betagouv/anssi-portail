@@ -1,11 +1,12 @@
 <script lang="ts">
   import { DsfrBadge } from '@lab-anssi/ui-kit';
-  import { récupèreStatistiquesMSC } from '$msc/passerelles/statistiquesMSC';
-  import Lien from '$msc/ui/Lien.svelte';
-  import { détecteMédia, requêteMédiaMouvementRéduit } from '$msc/utils/rendu.svelte';
   import { onMount } from 'svelte';
   import { cubicOut } from 'svelte/easing';
   import { Tween } from 'svelte/motion';
+
+  import { récupèreStatistiquesMSC } from '$lib/passerelles/statistiquesMSC';
+  import Lien from '$lib/ui/Lien.svelte';
+  import { détecteMédia, requêteMédiaMouvementRéduit } from '$lib/utils/rendu.svelte';
 
   import IllustrationRégulé from './IllustrationRegule.svelte';
 
@@ -78,7 +79,7 @@
 </ol>
 
 <style lang="scss">
-  @use '../../../../../../front/assets/styles/responsive' as *;
+  @use '../../../../styles/responsive' as *;
 
   ol {
     counter-reset: etape;

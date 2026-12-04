@@ -1,10 +1,10 @@
 <script lang="ts">
-  import CarteDepartements from '$msc/graphiques/CarteDepartements.svelte';
-  import CarteDonnees from '$msc/graphiques/CarteDonnees.svelte';
-  import { formateDate, formateNombre, libelléDuSeuil } from '$msc/observatoire/formatage';
-  import { estSecretStatistique, type DonnéesObservatoire, type TotalDépartement } from '$msc/passerelles/observatoire';
-
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import { estSecretStatistique, type DonnéesObservatoire, type TotalDépartement } from '$lib/passerelles/observatoire';
+  import CarteDepartements from '$lib/ui/graphiques/CarteDepartements.svelte';
+  import CarteDonnees from '$lib/ui/graphiques/CarteDonnees.svelte';
+
+  import { formateDate, formateNombre, libelléDuSeuil } from './formatage';
 
   interface Props {
     cyberdépartsValidés: DonnéesObservatoire['organisations']['cyberdépartsValidés'];

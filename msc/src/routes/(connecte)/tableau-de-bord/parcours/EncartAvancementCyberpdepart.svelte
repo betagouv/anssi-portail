@@ -1,22 +1,22 @@
 <script lang="ts">
   import { DsfrBadge } from '@lab-anssi/ui-kit';
-  import CarteMesure from '$msc/parcours-securisation/CarteMesure.svelte';
-  import BadgeCyberdepart from '$msc/parcours-securisation/module-cyberdepart/BadgeCyberdepart.svelte';
-  import BoutonPartageBadgeCyberdepart from '$msc/parcours-securisation/module-cyberdepart/BoutonPartageBadgeCyberdepart.svelte';
-  import BoutonTelechargementVisuels from '$msc/parcours-securisation/module-cyberdepart/BoutonTelechargementVisuels.svelte';
-  import type { ModuleRéponseApi } from '$msc/parcours-securisation/moduleReponseApi';
-  import { profilStore } from '$msc/stores/profil.store';
-  import { obtientLaProchaineMesure } from '$msc/tableau-de-bord/parcours/prochaineMesure';
-  import Lien from '$msc/ui/Lien.svelte';
-  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
-  import { détecteMédia, requêteMédiaÀPartirDeSm } from '$msc/utils/rendu.svelte';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
 
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import CarteMesure from '$lib/parcours-securisation/CarteMesure.svelte';
+  import BadgeCyberdepart from '$lib/parcours-securisation/module-cyberdepart/BadgeCyberdepart.svelte';
+  import BoutonPartageBadgeCyberdepart from '$lib/parcours-securisation/module-cyberdepart/BoutonPartageBadgeCyberdepart.svelte';
+  import BoutonTelechargementVisuels from '$lib/parcours-securisation/module-cyberdepart/BoutonTelechargementVisuels.svelte';
+  import type { ModuleRéponseApi } from '$lib/parcours-securisation/moduleReponseApi';
+  import { profilStore } from '$lib/stores/profil.store';
+  import Lien from '$lib/ui/Lien.svelte';
+  import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
+  import { détecteMédia, requêteMédiaÀPartirDeSm } from '$lib/utils/rendu.svelte';
 
   import AnneauProgression from '../AnneauProgression.svelte';
+  import { obtientLaProchaineMesure } from './prochaineMesure';
   import ProgressionCyberdepart from './ProgressionCyberdepart.svelte';
 
   const àPartirDeSm = détecteMédia(requêteMédiaÀPartirDeSm);
@@ -136,7 +136,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../../front/assets/styles/responsive' as *;
+  @use '../../../../styles/responsive' as *;
 
   .bascule {
     display: flex;

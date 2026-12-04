@@ -3,12 +3,13 @@
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
-  import type { DernierResultatTest } from '$msc/test-maturite/ResultatsTest.type';
-  import ResultatsTestMaturite from '$msc/test-maturite/ResultatsTestMaturite.svelte';
-  import { verifieResultatTestARevendiquer } from '$msc/test-maturite/resultatTest';
   import { onMount } from 'svelte';
 
   import axios, { AxiosError } from '@anssi-portail/axios';
+
+  import type { DernierResultatTest } from '$lib/test-maturite/ResultatsTest.type';
+  import ResultatsTestMaturite from '$lib/test-maturite/ResultatsTestMaturite.svelte';
+  import { verifieResultatTestARevendiquer } from '$lib/test-maturite/resultatTest';
 
   let dernierRésultatTest: DernierResultatTest | undefined = $state();
 

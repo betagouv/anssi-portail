@@ -3,26 +3,6 @@
   sources ? import ./npins,
 }:
 let
-  # Utilise .ruby-version comme source de vérité pour la version majeure et mineure de Ruby.
-  rubyVersion = pkgs.lib.strings.trim (builtins.readFile ./.ruby-version);
-  rubyAttribute = "ruby_${
-    builtins.replaceStrings [ "." ] [ "_" ] (pkgs.lib.versions.majorMinor rubyVersion)
-  }";
-  ruby =
-    let
-      package =
-        pkgs.${rubyAttribute} or (throw "Unsupported Ruby version in .ruby-version: ${rubyVersion}");
-    in
-    if toString package.version == rubyVersion then
-      package
-    else
-      throw "Ruby version ${rubyVersion} in .ruby-version resolves to ${package.version} in nixpkgs";
-  bundler = pkgs.bundler.override { inherit ruby; };
-  rubyLspSerena = pkgs.writeShellScriptBin "ruby-lsp" ''
-    export BUNDLE_GEMFILE=/dev/null
-    exec ${ruby.gems.ruby-lsp}/bin/ruby-lsp "$@"
-  '';
-
   playwrightCli = pkgs.buildNpmPackage {
     pname = "playwright-cli";
     inherit ((builtins.fromJSON (builtins.readFile (sources."playwright-cli" + "/package.json"))))
@@ -39,9 +19,6 @@ in
       nodejs_26
       pnpm_12
       uv
-      ruby
-      rubyLspSerena
-      bundler
       bash-language-server
       marksman
       nixd
@@ -56,15 +33,11 @@ in
     ];
 
     shellHook = ''
-      # Keep project-local Ruby state out of $HOME.
-      # Native gems are Ruby-ABI-specific; never share them across Ruby versions.
-      export GEM_HOME="$PWD/.gems/${rubyVersion}"
       export UV_CACHE_DIR="$PWD/.uv-cache"
       export UV_TOOL_DIR="$PWD/.uv-tools"
       export UV_PYTHON_INSTALL_DIR="$PWD/.uv-python"
-      export PATH="${rubyLspSerena}/bin:$GEM_HOME/bin:$PATH"
 
-      mkdir -p "$GEM_HOME" "$UV_CACHE_DIR" "$UV_TOOL_DIR" "$UV_PYTHON_INSTALL_DIR"
+      mkdir -p "$UV_CACHE_DIR" "$UV_TOOL_DIR" "$UV_PYTHON_INSTALL_DIR"
     '';
   };
 }

@@ -1,20 +1,19 @@
 <script lang="ts">
-  import CelluleExigenceNis2 from '$msc/nis2/tableaux/CelluleExigenceNis2.svelte';
-  import InterlocuteursParcoursSecurisation from '$msc/parcours-securisation/InterlocuteursParcoursSecurisation.svelte';
-  import type { Mesure } from '$msc/parcours-securisation/mesures/mesure';
-  import RetourUtilisateurSurParcours from '$msc/parcours-securisation/RetourUtilisateurSurParcours.svelte';
-  import { profilStore, type Profil } from '$msc/stores/profil.store';
-  import Page404 from '$msc/ui/404.svelte';
-  import Accordeon from '$msc/ui/Accordeon.svelte';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Heros from '$msc/ui/Heros.svelte';
-  import RetourUtilisateurSurContenu from '$msc/ui/RetourUtilisateurSurContenu.svelte';
-
   import axios from '@anssi-portail/axios';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import ClientConnecté from '$lib/ClientConnecte.svelte';
+  import CelluleExigenceNis2 from '$lib/nis2/tableaux/CelluleExigenceNis2.svelte';
+  import InterlocuteursParcoursSecurisation from '$lib/parcours-securisation/InterlocuteursParcoursSecurisation.svelte';
+  import type { Mesure } from '$lib/parcours-securisation/mesures/mesure';
+  import RetourUtilisateurSurParcours from '$lib/parcours-securisation/RetourUtilisateurSurParcours.svelte';
+  import { profilStore, type Profil } from '$lib/stores/profil.store';
+  import Page404 from '$lib/ui/404.svelte';
+  import Accordeon from '$lib/ui/Accordeon.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import Heros from '$lib/ui/Heros.svelte';
+  import RetourUtilisateurSurContenu from '$lib/ui/RetourUtilisateurSurContenu.svelte';
 
   import type { PageProps } from './$types';
   import BoiteAOutils from './boite-a-outils/BoiteAOutils.svelte';
@@ -175,8 +174,8 @@
 </div>
 
 <style lang="scss">
-  @use 'responsive' as *;
-  @use 'grille' as *;
+  @use '../../../../styles/responsive' as *;
+  @use '../../../../styles/grille' as *;
 
   :where(#mesure) * {
     box-sizing: border-box;

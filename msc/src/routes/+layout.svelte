@@ -1,23 +1,24 @@
 <script lang="ts">
   import { afterNavigate } from '$app/navigation';
-  import { page } from '$app/state';
-  import Entete from '$lib/Entete.svelte';
-  import Metadonnees from '$lib/Metadonnees.svelte';
-  import PiedDePage from '$lib/PiedDePage.svelte';
-  import AvisUtilisateur from '$msc/avis-utilisateur/AvisUtilisateur.svelte';
+  import { onMount, setContext } from 'svelte';
+  import { toStore } from 'svelte/store';
+
+  import AvisUtilisateur from '$lib/avis-utilisateur/AvisUtilisateur.svelte';
   import {
     ControleAvisUtilisateur,
     entrepotNavigateurAvisUtilisateur,
-  } from '$msc/avis-utilisateur/ControleAvisUtilisateur';
-  import CentreAide from '$msc/centre-aide/CentreAide.svelte';
-  import BandeauMaintenance from '$msc/maintenance/BandeauMaintenance.svelte';
-  import { verifieResultatTestARevendiquer } from '$msc/test-maturite/resultatTest';
-  import { onMount, setContext } from 'svelte';
-  import { toStore } from 'svelte/store';
+  } from '$lib/avis-utilisateur/ControleAvisUtilisateur';
+  import CentreAide from '$lib/centre-aide/CentreAide.svelte';
+  import Entete from '$lib/Entete.svelte';
+  import BandeauMaintenance from '$lib/maintenance/BandeauMaintenance.svelte';
+  import Metadonnees from '$lib/Metadonnees.svelte';
+  import PiedDePage from '$lib/PiedDePage.svelte';
+  import { verifieResultatTestARevendiquer } from '$lib/test-maturite/resultatTest';
 
   import type { LayoutProps } from './$types';
 
   let { data, children }: LayoutProps = $props();
+  const métadonnées = $derived(data.métadonnées);
   setContext(
     'profilMSC',
     toStore(() => data.profil)
@@ -78,13 +79,12 @@
   {#if data.sentry}<meta id="script-sentry" data-dsn={data.sentry} data-environnement={data.environnementSentry} />{/if}
 </svelte:head>
 <Metadonnees origine={data.origine} />
-{#if data.statutRendu === 200 && data.métadonnéesParChemin[page.url.pathname.slice(1)]?.sansCadre}
+{#if data.statutRendu === 200 && métadonnées?.sansCadre}
   <main id="contenu">{@render children()}</main>
 {:else}
-  {@const métadonnées = data.métadonnéesParChemin[page.url.pathname.slice(1)]}
   <div class="entete-msc" class:sans-navigation={métadonnées?.sansNavigation || métadonnées?.sansMenu}>
     <Entete
-      chemin={page.url.pathname}
+      chemin={data.chemin}
       observatoireActivé={data.observatoireActivé}
       sansNavigation={métadonnées?.sansNavigation || métadonnées?.sansMenu}
       sansMenu={métadonnées?.sansMenu}

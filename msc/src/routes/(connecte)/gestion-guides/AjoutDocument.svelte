@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Alerte from '$msc/ui/Alerte.svelte';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import CaseACocher from '$msc/ui/CaseACocher.svelte';
-
   import axios, { AxiosError } from '@anssi-portail/axios';
+
+  import Alerte from '$lib/ui/Alerte.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import CaseACocher from '$lib/ui/CaseACocher.svelte';
 
   type Props = {
     identifiantGuide: string;
@@ -107,7 +107,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/grille' as *;
+  @use '../../../styles/grille' as *;
 
   .formulaire-ajout {
     display: flex;

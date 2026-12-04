@@ -6,12 +6,11 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig, loadEnv } from 'vite';
 
-import { aliasSvelte } from '../front/lib-svelte/alias.plugin.ts';
-import { appEnvDepuisValeur } from '../front/lib-svelte/src/app-env.ts';
-import { injecteNonce } from '../front/lib-svelte/src/utils/injecteNonce.plugin.ts';
+import { résoutPlateforme } from './plateforme.plugin.ts';
+import { appEnvDepuisValeur } from './src/lib/app-env.ts';
+import { injecteNonce } from './src/lib/utils/injecteNonce.plugin.ts';
 import { kitUiPourLeSsr } from './UiKitSSR.preprocess.ts';
 
-const composants = path.resolve(import.meta.dirname, '../front/lib-svelte/src');
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, '..', ['APP_ENV', 'FEATURE_FLAG_']), ...process.env };
   const kitUI = JSON.parse(
@@ -19,19 +18,20 @@ export default defineConfig(({ mode }) => {
   );
   return {
     css: {
-      preprocessorOptions: { scss: { loadPaths: [path.resolve(import.meta.dirname, '../front/assets/styles')] } },
+      preprocessorOptions: { scss: { loadPaths: [path.resolve(import.meta.dirname, 'src/styles')] } },
     },
     ssr: { external: ['isomorphic-dompurify'] },
-    resolve: { alias: { $msc: composants, $lib: path.resolve(import.meta.dirname, 'src/lib') }, dedupe: ['svelte'] },
+    resolve: { alias: { $lib: path.resolve(import.meta.dirname, 'src/lib') }, dedupe: ['svelte'] },
     define: {
       'import.meta.env.MSC_SVELTEKIT': 'true',
       'import.meta.env.VERSION_KIT_UI': JSON.stringify(kitUI.version),
+      'import.meta.env.FEATURE_FLAG_BADGE_CYBERDEPART': JSON.stringify(env.FEATURE_FLAG_BADGE_CYBERDEPART ?? 'false'),
       'import.meta.env.FEATURE_FLAG_ESPACE_CONNECTE': JSON.stringify(env.FEATURE_FLAG_ESPACE_CONNECTE ?? 'false'),
       'import.meta.env.APP_ENV': JSON.stringify(appEnvDepuisValeur(env.APP_ENV)),
     },
     plugins: [
       injecteNonce(),
-      aliasSvelte(),
+      résoutPlateforme(),
       sveltekit({
         preprocess: [vitePreprocess(), kitUiPourLeSsr],
         dynamicCompileOptions({ filename, compileOptions }) {

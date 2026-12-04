@@ -1,10 +1,10 @@
 <script lang="ts">
-  import BadgeOrganisationsAccompagnées from '$msc/demande-aide-mon-aide-cyber/BadgeOrganisationsAccompagnees.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import Popover from '$msc/ui/Popover.svelte';
   import { onMount } from 'svelte';
 
   import { afficheBadgeCyberdépart } from '@plateforme/environnement';
+  import BadgeOrganisationsAccompagnées from '$lib/demande-aide-mon-aide-cyber/BadgeOrganisationsAccompagnees.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import Popover from '$lib/ui/Popover.svelte';
 
   let hrefCTA = $state('/modules/1');
 

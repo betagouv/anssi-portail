@@ -2,8 +2,8 @@
   import { page } from '$app/state';
 
   let { origine }: { origine: string } = $props();
-  const rubrique = $derived(page.url.pathname.split('/')[1]);
-  const meta = $derived(page.data.métadonnéesParChemin?.[page.url.pathname.slice(1)]);
+  const rubrique = $derived(page.data.chemin.split('/')[1]);
+  const meta = $derived(page.data.métadonnées);
   const seo = $derived(page.data.seo);
   const nom = $derived(seo?.nom ?? meta?.titre ?? 'MesServicesCyber');
   const titreErreur = $derived(
@@ -15,7 +15,7 @@
   );
   const titre = $derived(titreErreur ?? seo?.titre ?? meta?.titreHtml ?? nom + ' | MesServicesCyber');
   const description = $derived(seo?.description ?? meta?.description ?? '');
-  const canonique = $derived(origine + page.url.pathname);
+  const canonique = $derived(origine + page.data.chemin);
   const image = $derived(origine + (meta?.image ?? '/assets/images/logo-anssi.png'));
   const données = $derived([
     {

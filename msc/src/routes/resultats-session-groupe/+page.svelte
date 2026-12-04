@@ -1,18 +1,19 @@
 <script lang="ts">
-  import { couleursDeNiveau, niveauxMaturite } from '$msc/niveaux-maturite/NiveauxMaturite.donnees';
-  import type { IdNiveau } from '$msc/niveaux-maturite/NiveauxMaturite.type';
-  import GraphiqueAnneau from '$msc/test-maturite/GraphiqueAnneau.svelte';
-  import LegendeAnneau from '$msc/test-maturite/LegendeAnneau.svelte';
-  import RadarSessionGroupe from '$msc/test-maturite/RadarSessionGroupe.svelte';
-  import type { RéponsesResultatTest } from '$msc/test-maturite/ResultatsTest.type';
-  import type { Serie, SerieRadar } from '$msc/test-maturite/Serie';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Heros from '$msc/ui/Heros.svelte';
-  import IllustrationDragonPasDeResultat from '$msc/ui/IllustrationDragonPasDeResultat.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import { couleursDeNiveau, niveauxMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.donnees';
+  import type { IdNiveau } from '$lib/niveaux-maturite/NiveauxMaturite.type';
+  import RadarSessionGroupe from '$lib/test-maturite/RadarSessionGroupe.svelte';
+  import type { RéponsesResultatTest, SerieRadar } from '$lib/test-maturite/ResultatsTest.type';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import GraphiqueAnneau from '$lib/ui/graphiques/GraphiqueAnneau.svelte';
+  import LegendeAnneau from '$lib/ui/graphiques/LegendeAnneau.svelte';
+  import type { Serie } from '$lib/ui/graphiques/Serie';
+  import Heros from '$lib/ui/Heros.svelte';
+  import IllustrationDragonPasDeResultat from '$lib/ui/IllustrationDragonPasDeResultat.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   import LegendeRadarSessionGroupe from './LegendeRadarSessionGroupe.svelte';
   import TuilesMaturiteSessionGroupe from './TuilesMaturiteSessionGroupe.svelte';
@@ -128,7 +129,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
+  @use '../../styles/responsive' as *;
 
   dsfr-container {
     padding: 48px 0 0;

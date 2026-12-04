@@ -1,5 +1,5 @@
-import type { Guide } from '$msc/catalogue/Guide.types';
-import type { Exigence } from '$msc/nis2/exigence.type';
+import type { Guide } from '$lib/catalogue/Guide.types';
+import type { Exigence } from '$lib/nis2/exigence.type';
 
 import type { PageServerLoad } from './$types';
 

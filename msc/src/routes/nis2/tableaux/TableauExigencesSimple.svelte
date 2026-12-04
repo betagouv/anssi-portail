@@ -1,9 +1,8 @@
 <script lang="ts">
-  import { type Exigence, type ExigenceNis2 } from '$msc/nis2/exigence.type';
-  import { exigencesFiltrees } from '$msc/nis2/stores/exigencesFiltrees.store';
-  import CelluleExigenceNis2 from '$msc/nis2/tableaux/CelluleExigenceNis2.svelte';
-
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import { type Exigence, type ExigenceNis2 } from '$lib/nis2/exigence.type';
+  import { exigencesFiltrees } from '$lib/nis2/stores/exigencesFiltrees.store';
+  import CelluleExigenceNis2 from '$lib/nis2/tableaux/CelluleExigenceNis2.svelte';
 
   import AucunResultat from './AucunResultat.svelte';
 

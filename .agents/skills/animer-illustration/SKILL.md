@@ -11,7 +11,7 @@ description: >-
 # Animer une illustration
 
 Toutes les illustrations animées partagent un composant orchestrateur,
-`front/lib-svelte/src/accueil/animation/IllustrationAnimee.svelte`, et une
+`msc/src/lib/ui/IllustrationAnimee.svelte`, et une
 convention de nommage de calques. Une scène est un SVG inliné dont les calques
 portent des classes ; l'orchestrateur y accroche la chorégraphie.
 
@@ -67,7 +67,7 @@ Une enveloppe par illustration, à côté des scènes :
 
 ```svelte
 <script lang="ts">
-  import IllustrationAnimee from '<...>/accueil/animation/IllustrationAnimee.svelte';
+  import IllustrationAnimee from '$lib/ui/IllustrationAnimee.svelte';
   import SectionMachin from './SectionMachin.svelte';
 
   const scènes = [SectionMachin];
