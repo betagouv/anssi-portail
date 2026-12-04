@@ -136,5 +136,31 @@
     "titreHtml": "Test de maturité cyber | MesServicesCyber",
     "modifiéLe": "2026-08-13",
     "image": "/assets/images/test-maturite/personne-avec-micro-consultant-des-sites-cyber.png"
+  },
+  "abonnement-infolettre": {
+    "titre": "Abonnement à l'infolettre",
+    "titreHtml": "Abonnement à l'infolettre | MesServicesCyber",
+    "modifiéLe": "2026-04-03"
+  },
+  "confirmation-abonnement-infolettre": {
+    "titre": "Abonnement à l'infolettre",
+    "titreHtml": "Abonnement à l'infolettre | MesServicesCyber",
+    "modifiéLe": "2026-04-03",
+    "noindex": true
+  },
+  "integrer-webc": {
+    "titre": "Intégrer nos dispositifs",
+    "titreHtml": "Intégrer nos dispositifs | MesServicesCyber",
+    "modifiéLe": "2026-10-23"
+  },
+  "statistiques": {
+    "titre": "Statistiques",
+    "titreHtml": "Statistiques | MesServicesCyber",
+    "modifiéLe": "2026-09-04"
+  },
+  "observatoire": {
+    "titre": "Observatoire",
+    "titreHtml": "Observatoire | MesServicesCyber",
+    "modifiéLe": "2026-11-23"
   }
 }

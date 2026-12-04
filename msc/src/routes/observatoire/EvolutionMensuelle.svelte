@@ -1,9 +1,8 @@
 <script lang="ts">
-  import CarteDonnees from '@graphiques/CarteDonnees.svelte';
-  import GraphiqueLineaire from '@graphiques/GraphiqueLineaire.svelte';
-  import type { PointMensuel } from '@passerelles/observatoire';
-
-  import { formateDate, formateNombre, libelleDuMois } from './formatage';
+  import CarteDonnees from '$msc/graphiques/CarteDonnees.svelte';
+  import GraphiqueLineaire from '$msc/graphiques/GraphiqueLineaire.svelte';
+  import { formateDate, formateNombre, libelleDuMois } from '$msc/observatoire/formatage';
+  import type { PointMensuel } from '$msc/passerelles/observatoire';
 
   interface Props {
     id: string;

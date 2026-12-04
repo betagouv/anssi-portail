@@ -17,6 +17,5 @@ export const composantsAutorisés: string[] = [
   'proteger-organisation',
   'illustration-connexion-inscription',
   'conseils-cyber',
-  'integrer-webc',
   'entete-site',
 ];
