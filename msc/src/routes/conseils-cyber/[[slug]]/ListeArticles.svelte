@@ -2,10 +2,9 @@
   import { DsfrCard, DsfrContainer } from '@lab-anssi/ui-kit';
   import { resolve } from '$app/paths';
 
+  import type { RésuméArticle } from '@metier/blog/resumeArticle.js';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
   import Heros from '$lib/ui/Heros.svelte';
-
-  import type { RésuméArticle } from '../../../../../back/src/metier/blog/resumeArticle.js';
 
   const { résumés }: { résumés: RésuméArticle[] } = $props();
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Conseils cyber' };

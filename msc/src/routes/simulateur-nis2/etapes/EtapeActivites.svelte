@@ -2,17 +2,17 @@
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 
   import { clic } from '$lib/directives/actions.svelte';
+  import type { Activite } from '$lib/nis2-simulateur/metier/Activite.definitions';
+  import { activitesParSecteurEtSousSecteur } from '$lib/nis2-simulateur/metier/Activite.operations';
+  import { libellesActivites } from '$lib/nis2-simulateur/metier/LibellesActivites';
+  import { libellesSecteursActivite } from '$lib/nis2-simulateur/metier/LibellesSecteursActivite';
+  import { libellesSousSecteursActivite } from '$lib/nis2-simulateur/metier/LibellesSousSecteursActivite';
+  import { listeDescriptionsActivites } from '$lib/nis2-simulateur/metier/ListeDescriptionsActivites';
+  import type { SecteurSimple } from '$lib/nis2-simulateur/metier/SecteurActivite.definitions';
+  import type { SousSecteurActivite } from '$lib/nis2-simulateur/metier/SousSecteurActivite.definitions';
+  import { secteurDe } from '$lib/nis2-simulateur/metier/SousSecteurActivite.operations';
   import CaseACocher from '$lib/ui/CaseACocher.svelte';
 
-  import type { Activite } from '../../../../../back/src/metier/nis2-simulateur/Activite.definitions';
-  import { activitesParSecteurEtSousSecteur } from '../../../../../back/src/metier/nis2-simulateur/Activite.operations';
-  import { libellesActivites } from '../../../../../back/src/metier/nis2-simulateur/LibellesActivites';
-  import { libellesSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSecteursActivite';
-  import { libellesSousSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSousSecteursActivite';
-  import { listeDescriptionsActivites } from '../../../../../back/src/metier/nis2-simulateur/ListeDescriptionsActivites';
-  import type { SecteurSimple } from '../../../../../back/src/metier/nis2-simulateur/SecteurActivite.definitions';
-  import type { SousSecteurActivite } from '../../../../../back/src/metier/nis2-simulateur/SousSecteurActivite.definitions';
-  import { secteurDe } from '../../../../../back/src/metier/nis2-simulateur/SousSecteurActivite.operations';
   import DescriptionActivite from './DescriptionActivite.svelte';
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';

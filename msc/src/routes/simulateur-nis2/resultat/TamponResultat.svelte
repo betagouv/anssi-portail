@@ -2,8 +2,8 @@
   /* eslint-disable svelte/no-at-html-tags */
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
+  import { type ResultatEligibilite } from '$lib/nis2-simulateur/metier/Regulation.definitions';
 
-  import { type ResultatEligibilite } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
   import { description, titres } from './TamponResultat.textes';
 
   interface Props {

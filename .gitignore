@@ -26,10 +26,10 @@ mise-a-jour-financements/rapports
 .playwright-cli/
 
 # Tests d’accessibilité Playwright
-back/test-accessibilite/rapport
-back/test-accessibilite/screenshots
-back/test-results
-back/playwright-report
+msc/test-accessibilite/rapport
+msc/test-accessibilite/screenshots
+msc/test-results
+msc/playwright-report
 
 # Assets générés pour SvelteKit
 /msc/static/assets/styles/

@@ -1,4 +1,4 @@
-import type { PointsAttentionPrecis } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
+import type { PointsAttentionPrecis } from '$lib/nis2-simulateur/metier/Regulation.definitions';
 
 export const Precisions: Record<PointsAttentionPrecis, { titre: string; texte: string }> = {
   MecanismeExemptionSecuriteNationale: {

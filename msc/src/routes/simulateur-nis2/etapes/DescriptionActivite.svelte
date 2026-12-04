@@ -1,8 +1,7 @@
 <script lang="ts">
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
-
-  import type { Activite } from '../../../../../back/src/metier/nis2-simulateur/Activite.definitions';
-  import { listeDescriptionsActivites } from '../../../../../back/src/metier/nis2-simulateur/ListeDescriptionsActivites';
+  import type { Activite } from '$lib/nis2-simulateur/metier/Activite.definitions';
+  import { listeDescriptionsActivites } from '$lib/nis2-simulateur/metier/ListeDescriptionsActivites';
 
   interface Props {
     activite: Activite;

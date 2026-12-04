@@ -1,6 +1,7 @@
 import { get } from 'svelte/store';
 
-import type { EtatQuestionnaire } from '../../../../../back/src/metier/nis2-simulateur/EtatQuestionnaire';
+import type { EtatQuestionnaire } from '$lib/nis2-simulateur/metier/EtatQuestionnaire';
+
 import type { ActionQuestionnaire } from './actions';
 import type { questionnaireStore } from './questionnaire.store';
 

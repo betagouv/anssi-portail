@@ -3,7 +3,7 @@ name: revue-impact-renovate
 description: >-
   Analyse une pull request Renovate (montée de version npm ou GitHub Actions) et poste
   un commentaire de synthèse sur les risques : contenu du changelog des dépendances concernées,
-  breaking changes, usage réel dans le code d'anssi-portail (msc/, back/, webc-externes/, workflows),
+  breaking changes, usage réel dans le code d'anssi-portail (msc/, webc-externes/, workflows),
   niveau de risque par dépendance. À utiliser quand on demande de « relire », « analyser »,
   « évaluer l'impact » ou « faire un résumé de risque » d'une PR Renovate, avant de la merger.
   Prend en argument un numéro ou une URL de PR ; sans argument, cible la PR de la branche courante.
@@ -14,8 +14,8 @@ description: >-
 Analyse le contenu réel d'une pull request Renovate (pas juste le numéro de version) et publie
 un commentaire de synthèse sur GitHub pour aider à décider si elle peut être mergée sans risque.
 
-Contexte projet : voir `AGENTS.md` à la racine et ceux des modules (monorepo pnpm : portail SvelteKit dans `msc/`, serveur Express/TypeScript et PostgreSQL dans
-`back/`, web components dans
+Contexte projet : voir `AGENTS.md` à la racine et ceux des modules (monorepo pnpm : portail SvelteKit, serveur Node.js/TypeScript et PostgreSQL dans
+`msc/`, web components dans
 `webc-externes/`, utilitaires `mise-a-jour-financements/`, `comparaison-grist/`…).
 
 Configuration Renovate : `renovate.json` à la racine. Managers activés : `npm` et `github-actions`. Certaines dépendances sont groupées (AWS SDK, Sentry,

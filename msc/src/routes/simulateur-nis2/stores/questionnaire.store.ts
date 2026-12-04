@@ -1,10 +1,8 @@
 import { writable } from 'svelte/store';
 
-import { ou } from '../../../../../back/src/metier/nis2-simulateur/commun.predicats';
-import {
-  EtatQuestionnaireVide,
-  type EtatQuestionnaire,
-} from '../../../../../back/src/metier/nis2-simulateur/EtatQuestionnaire';
+import { ou } from '$lib/nis2-simulateur/metier/commun.predicats';
+import { EtatQuestionnaireVide, type EtatQuestionnaire } from '$lib/nis2-simulateur/metier/EtatQuestionnaire';
+
 import type { ActionQuestionnaire } from './actions';
 import { certains, tous } from './arrays.predicats';
 import {
