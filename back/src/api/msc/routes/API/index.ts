@@ -30,14 +30,11 @@ import { ressourceDemandesAide } from '../../../mon-aide-cyber/ressourceDemandes
 import { ressourceExigencesNis2 } from '../../../nis2/ressourceExigencesNis2.js';
 import { ressourceExigencesNis2Csv } from '../../../nis2/ressourceExigencesNis2Csv.js';
 import { ressourceSimulateurNis2 } from '../../../nis2/ressourceSimulateurNis2.js';
-import { ressourceAbonnementInfolettre } from '../../../ressourceAbonnementInfolettre.js';
 import { ressourceAvisParcours } from '../../../ressourceAvisParcours.js';
-import { ressourceAvisUtilisateur } from '../../../ressourceAvisUtilisateur.js';
 import { ressourceFinancement } from '../../../ressourceFinancement.js';
 import { ressourceFinancements } from '../../../ressourceFinancements.js';
 import { ressourceInformationsCreationCompte } from '../../../ressourceInformationsCreationCompte.js';
 import { ressourceProfil } from '../../../ressourceProfil.js';
-import { ressourceRetoursExperience } from '../../../ressourceRetoursExperience.js';
 import { ressourceUtilisateurs } from '../../../ressourceUtilisateurs.js';
 import { enregistreRouteDansExpress } from '../../enregistreRoutes.js';
 import { enregistreLesMiniTests } from './miniTests.js';
@@ -76,11 +73,7 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
     ressourceResultatsSessionDeGroupe(configurationServeur)
   );
 
-  enregistreRoute('/retours-experience', ressourceRetoursExperience(configurationServeur));
-
   enregistreRoute('/repartition-resultats-test', ressourceRepartitionDesResultatsDeTest(configurationServeur));
-
-  enregistreRoute('/avis-utilisateur', ressourceAvisUtilisateur(configurationServeur));
 
   enregistreRoute('/avis-parcours', ressourceAvisParcours(configurationServeur));
 
@@ -102,8 +95,6 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
   enregistreRoute('/exigences-nis2.csv', ressourceExigencesNis2Csv(configurationServeur));
 
   enregistreRoute('/simulateur-nis2', ressourceSimulateurNis2(configurationServeur));
-
-  enregistreRoute('/abonnement-infolettre', ressourceAbonnementInfolettre(configurationServeur));
 
   enregistreRoute(
     '/cyberdepart/attestation_badge_cyberdepart.zip',
