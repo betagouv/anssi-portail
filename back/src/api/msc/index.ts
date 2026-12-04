@@ -10,7 +10,6 @@ import { ConfigurationServeur } from '../configurationServeur.js';
 import { ressourceDocumentGuide } from '../guides/ressourceDocumentGuide.js';
 import { ressourceDocumentRessource } from '../ressourceDocumentRessource.js';
 import { ressourceLlmsTxt } from '../ressourceLlmsTxt.js';
-import { ressourcePageAccueil } from '../ressourcePageAccueil.js';
 import { ressourcePageContact } from '../ressourcePageContact.js';
 import { ressourcePagesJekyll } from '../ressourcePagesJekyll.js';
 import { ressourcePagesJekyllConnectees } from '../ressourcePagesJekyllConnectees.js';
@@ -58,7 +57,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
 
   const enregistreRoute = enregistreRouteDansExpress(app);
 
-  enregistreRoute('/', ressourcePageAccueil(configurationServeur));
   enregistreLesRoutesStatiques(app, configurationServeur);
   enregistreLesVisas(app, configurationServeur);
   enregistreLesFinancements(app, configurationServeur);

@@ -32,7 +32,7 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
   const chemins = Object.keys(pages).map((page) => '/' + page);
   const canonique: RequestHandler = (req, res, next) => {
-    const chemin = req.path.replace(/\/+$/u, '');
+    const chemin = req.path.replace(/\/+$/u, '') || '/';
     if (req.path !== chemin) return res.redirect(308, chemin + req.originalUrl.slice(req.path.length));
     next();
   };
@@ -61,6 +61,7 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       annuaire: annuaireMSC,
       sessionAuthentifiée: authentifiée,
       chargeProfilNavigation: () => (profil ??= chargeProfilNavigation()),
+      espaceConnectéActivé: configuration.adaptateurEnvironnement.fonctionnalites.espaceConnecté(),
       observatoireActivé: configuration.adaptateurEnvironnement.fonctionnalites.observatoire(),
       chargeGuidesCatalogue: async () =>
         (await configuration.entrepotGuide.tous()).filter((guide) => guide.estPublie()).map(guidePresentation(configuration.adaptateurEnvironnement)),
@@ -84,8 +85,9 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   app.get(
     [
       ...chemins,
+      /^\/{2,}$/u,
       /^\/api\/annuaire\/(?:regions|departements|secteurs-activite|tranches-effectif|organisations)\/?$/u,
-      ...chemins.map((chemin) => chemin + '/__data.json'),
+      ...chemins.map((chemin) => `${chemin === '/' ? '' : chemin}/__data.json`),
       /^\/(?:services|ressources)\/[^/]+(?:\/__data\.json)?\/?$/u,
     ],
     valideCorpsRequete(corpsVide),
