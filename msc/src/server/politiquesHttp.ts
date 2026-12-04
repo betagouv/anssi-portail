@@ -36,10 +36,13 @@ export const ajouteCors = ({ request, url }: RequestEvent, réponse: Response) =
   return réponse;
 };
 
-export const vérifieAccès = async ({ locals, route, url, request }: RequestEvent) => {
+export const vérifieAccès = async ({ locals, route, url, request, params }: RequestEvent) => {
   const chemin = route.id;
-  if (chemin?.startsWith('/(connecte)/') && !locals.sessionAuthentifiée) {
-    redirect(302, '/connexion?urlRedirection=' + encodeURIComponent(url.pathname + url.search));
+  if (chemin === '/connexion') return locals.prépareConnexion(url.searchParams.getAll('urlRedirection'));
+  if (chemin?.startsWith('/(connecte)/')) {
+    if (!locals.sessionAuthentifiée)
+      redirect(302, '/connexion?urlRedirection=' + encodeURIComponent(url.pathname + url.search));
+    return locals.consulteParcours(url, params.id);
   }
 
   const lecture = request.method === 'GET' || request.method === 'HEAD';

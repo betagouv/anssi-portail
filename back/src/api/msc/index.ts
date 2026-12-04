@@ -10,13 +10,7 @@ import { configureLaGestionDErreur } from './middlewares/gestionDErreurs.js';
 import { configureLeRateLimit } from './middlewares/rateLimit.js';
 import { enregistreLesFichiersStatiques } from './routes/fichiersStatiques.js';
 import { enregistreLesRedirections } from './routes/redirections.js';
-import {
-  délégationSvelteKit,
-  enregistreConnexionSvelteKit,
-  enregistreLesAssetsKit,
-  enregistreSvelteKit,
-  rendUnePageDeStatut,
-} from './routes/svelteKit.js';
+import { délégationSvelteKit, enregistreLesAssetsKit, rendUnePageDeStatut } from './routes/svelteKit.js';
 
 const creeServeur = (configurationServeur: ConfigurationServeur) => {
   const app = express();
@@ -33,11 +27,19 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
 
   enregistreLesRedirections(app);
   const délègue = délégationSvelteKit(configurationServeur);
-  enregistreConnexionSvelteKit(app, délègue);
   enregistreLesFichiersStatiques(app, fournisseurChemin);
   enregistreLesAssetsKit(app);
   app.use((requête, réponse, suite) => {
-    if (configurationServeur.adaptateurEnvironnement.maintenance.actif()) {
+    const chemin = requête.path.replace(/\/+$/u, '');
+    const connexion = [
+      '/connexion',
+      '/connexion/__data.json',
+      '/oidc/connexion',
+      '/oidc/deconnexion',
+      '/oidc/apres-authentification',
+      '/oidc/apres-deconnexion',
+    ].includes(chemin);
+    if (!connexion && configurationServeur.adaptateurEnvironnement.maintenance.actif()) {
       return rendUnePageDeStatut(délègue, HttpStatusCode.ServiceUnavailable)(requête, réponse, suite);
     }
     suite();
@@ -46,7 +48,7 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   const enregistreRoute = enregistreRouteDansExpress(app);
 
   enregistreRoute('/module-cyberdepart', (_, reponse) => reponse.redirect(HttpStatusCode.SeeOther, '/modules/1'));
-  enregistreSvelteKit(app, configurationServeur, délègue);
+  app.use(délègue);
 
   // À laisser à la fin de la fonction
   configureLaGestionDErreur(app, configurationServeur, rendUnePageDeStatut(délègue, HttpStatusCode.NotFound));
