@@ -16,6 +16,7 @@ export const composantsAutorisés: string[] = [
   'demande-diagnostic',
   'carrousel-des-interlocuteurs',
   'equipe-biz-dev',
+  'encart-parcours-cyberdepart-pour-rc',
   'demande-aide-mon-aide-cyber',
   'heros-accueil',
   'proteger-organisation',

@@ -24,6 +24,7 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     'demande-diagnostic': 'src/demande-aide-mon-aide-cyber/DemandeDiagnosticSimplifiee.svelte',
     'carrousel-des-interlocuteurs': 'src/interlocuteurs/CarrouselDesInterlocuteurs.svelte',
     'equipe-biz-dev': 'src/interlocuteurs/EquipeBizDev.svelte',
+    'encart-parcours-cyberdepart-pour-rc': 'src/catalogue/guides/EncartLienVersParcoursCyberDepartPourRC.svelte',
     'demande-aide-mon-aide-cyber': 'src/demande-aide-mon-aide-cyber/DemandeAideMAC.svelte',
     'heros-accueil': 'src/accueil/HerosAccueil.svelte',
     'proteger-organisation': 'src/accueil/ProtegerOrganisation.svelte',
