@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 import { createConfig } from '../eslint.config.base.mjs';
 
 export default defineConfig(
-  globalIgnores(['.svelte-kit/**', 'dist/**']),
+  globalIgnores(['.svelte-kit/**', 'dist/**', 'static/**']),
   createConfig(import.meta.dirname),
   ...svelte.configs.recommended,
   { files: ['**/*.svelte.ts'], languageOptions: { parser: tseslint.parser } },
