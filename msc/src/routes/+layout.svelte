@@ -1,5 +1,6 @@
 <script lang="ts">
   import { afterNavigate } from '$app/navigation';
+  import { page } from '$app/state';
   import { onMount, setContext } from 'svelte';
   import { toStore } from 'svelte/store';
 
@@ -79,7 +80,7 @@
   {#if data.sentry}<meta id="script-sentry" data-dsn={data.sentry} data-environnement={data.environnementSentry} />{/if}
 </svelte:head>
 <Metadonnees origine={data.origine} />
-{#if data.statutRendu === 200 && métadonnées?.sansCadre}
+{#if page.status === 200 && data.statutRendu === 200 && métadonnées?.sansCadre}
   <main id="contenu">{@render children()}</main>
 {:else}
   <div class="entete-msc" class:sans-navigation={métadonnées?.sansNavigation || métadonnées?.sansMenu}>

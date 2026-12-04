@@ -32,6 +32,20 @@ export interface ContexteMSC {
   chargeGuidesCatalogue: () => Promise<unknown[]>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;
   sessionAuthentifiée: boolean;
+  proConnect: {
+    commenceConnexion: () => Promise<{ url: string; state: string; nonce: string }>;
+    commenceDéconnexion: () => Promise<{ url: string; state: string }>;
+    authentifie: (
+      url: URL,
+      état: { state: string; nonce: string }
+    ) => Promise<
+      | { type: 'session' }
+      | { type: 'mfa-insuffisante' }
+      | { type: 'création-compte'; token: string }
+      | { type: 'refusée' }
+    >;
+    fermeSession: () => void;
+  };
   chargeProfilNavigation: () => Promise<ProfilNavigation | undefined>;
   espaceConnectéActivé: boolean;
   observatoireActivé: boolean;
