@@ -1,7 +1,5 @@
-front/**/*.html
-!front/lib-svelte/**/*.html
-
 # Fichiers générés ou métadonnées d'outillage, hors périmètre du formatage du code.
+msc/static/assets/styles/**
 **/.svelte-kit/**
 **/dist/**
 **/dist-*/**

@@ -1,15 +1,16 @@
 <script lang="ts">
-  import NavigationTertiaire from '$msc/navigation/NavigationTertiaire.svelte';
-  import { aucunFiltre, type Référentiels } from '$msc/observatoire/filtres';
-  import {
-    récupèreDonnéesObservatoire,
-    type DonnéesObservatoire,
-    type FiltresObservatoire,
-  } from '$msc/passerelles/observatoire';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
 
+  import {
+    récupèreDonnéesObservatoire,
+    type DonnéesObservatoire,
+    type FiltresObservatoire,
+  } from '$lib/passerelles/observatoire';
+  import NavigationTertiaire from '$lib/ui/navigation/NavigationTertiaire.svelte';
+
+  import { aucunFiltre, type Référentiels } from './filtres';
   import OngletMenaceCyber from './OngletMenaceCyber.svelte';
   import OngletOrganisations from './OngletOrganisations.svelte';
   import OngletProjets from './OngletProjets.svelte';
@@ -56,7 +57,7 @@
   let graphiquesPrêts = $state(false);
   onMount(() => {
     let monté = true;
-    void import('$msc/graphiques/dsfrChart').then(() => {
+    void import('$lib/ui/graphiques/dsfrChart').then(() => {
       if (!monté) return;
       graphiquesPrêts = true;
       void chargeLesDonnées();
@@ -104,7 +105,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
+  @use '../../styles/responsive' as *;
 
   p {
     margin: 0;

@@ -1,22 +1,21 @@
 <script lang="ts">
-  import { évènementsDuParcours } from '$msc/parcours-securisation/evenementsDuParcours';
-  import ÉvènementsViaModaleParcoursComplet from '$msc/parcours-securisation/evenementsViaModaleParcoursComplet.svelte';
-  import InterlocuteursParcoursSecurisation from '$msc/parcours-securisation/InterlocuteursParcoursSecurisation.svelte';
-  import LienRetourAuxModules from '$msc/parcours-securisation/LienRetourAuxModules.svelte';
-  import MesuresDeModule from '$msc/parcours-securisation/MesuresDeModule.svelte';
-  import type { ModuleRéponseApi } from '$msc/parcours-securisation/moduleReponseApi';
-  import Progression from '$msc/parcours-securisation/Progression.svelte';
-  import RetourUtilisateurSurParcours from '$msc/parcours-securisation/RetourUtilisateurSurParcours.svelte';
-  import { profilStore } from '$msc/stores/profil.store';
-  import BadgeBêta from '$msc/ui/BadgeBeta.svelte';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Héros from '$msc/ui/Heros.svelte';
-  import { toasterStore } from '$msc/ui/toasts/toaster.store';
-  import Toaster from '$msc/ui/toasts/Toaster.svelte';
-
   import axios from '@anssi-portail/axios';
 
   import ClientConnecté from '$lib/ClientConnecte.svelte';
+  import { évènementsDuParcours } from '$lib/parcours-securisation/evenementsDuParcours';
+  import ÉvènementsViaModaleParcoursComplet from '$lib/parcours-securisation/evenementsViaModaleParcoursComplet.svelte';
+  import InterlocuteursParcoursSecurisation from '$lib/parcours-securisation/InterlocuteursParcoursSecurisation.svelte';
+  import LienRetourAuxModules from '$lib/parcours-securisation/LienRetourAuxModules.svelte';
+  import MesuresDeModule from '$lib/parcours-securisation/MesuresDeModule.svelte';
+  import type { ModuleRéponseApi } from '$lib/parcours-securisation/moduleReponseApi';
+  import Progression from '$lib/parcours-securisation/Progression.svelte';
+  import RetourUtilisateurSurParcours from '$lib/parcours-securisation/RetourUtilisateurSurParcours.svelte';
+  import { profilStore } from '$lib/stores/profil.store';
+  import BadgeBêta from '$lib/ui/BadgeBeta.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import Héros from '$lib/ui/Heros.svelte';
+  import { toasterStore } from '$lib/ui/toasts/toaster.store';
+  import Toaster from '$lib/ui/toasts/Toaster.svelte';
 
   import type { PageProps } from './$types';
   import ModaleModuleTerminé from './ModaleModuleTermine.svelte';

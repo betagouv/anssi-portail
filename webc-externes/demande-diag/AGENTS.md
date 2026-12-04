@@ -90,7 +90,7 @@ Key dev dependencies:
 
 Runtime:
 
-- `@anssi-portail/svelte` - Shared Svelte components from main portal
+- `@anssi-portail/msc` - Shared Svelte components from main portal
 - `axios` - HTTP requests
 
 ## Testing

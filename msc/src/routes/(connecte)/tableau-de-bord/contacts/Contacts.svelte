@@ -1,22 +1,23 @@
 <script lang="ts">
   import { DsfrTabs } from '@lab-anssi/ui-kit';
-  import CarteContactCampus from '$msc/contacts/CarteContactCampus.svelte';
-  import CarteContactCOT from '$msc/contacts/CarteContactCOT.svelte';
-  import CarteContactCSIRT from '$msc/contacts/CarteContactCSIRT.svelte';
-  import CarteContactNational from '$msc/contacts/CarteContactNational.svelte';
-  import CarteContactSectoriel from '$msc/contacts/CarteContactSectoriel.svelte';
+  import { onMount, type ComponentProps } from 'svelte';
+
+  import axios from '@anssi-portail/axios';
+  import { calculeCodeSecteurContact } from '@anssi-portail/contacts-sectoriels';
+
+  import CarteContactCampus from '$lib/contacts/CarteContactCampus.svelte';
+  import CarteContactCOT from '$lib/contacts/CarteContactCOT.svelte';
+  import CarteContactCSIRT from '$lib/contacts/CarteContactCSIRT.svelte';
+  import CarteContactNational from '$lib/contacts/CarteContactNational.svelte';
+  import CarteContactSectoriel from '$lib/contacts/CarteContactSectoriel.svelte';
   import {
     estCodeRegion,
     type ContactNational,
     type ContactSectoriel,
     type ContactsInitiaux,
     type ContactsRegionaux,
-  } from '$msc/contacts/contacts.type';
-  import { profilStore } from '$msc/stores/profil.store';
-  import { onMount, type ComponentProps } from 'svelte';
-
-  import axios from '@anssi-portail/axios';
-  import { calculeCodeSecteurContact } from '@anssi-portail/contacts-sectoriels';
+  } from '$lib/contacts/contacts.type';
+  import { profilStore } from '$lib/stores/profil.store';
 
   import TitreDeSection from '../TitreDeSection.svelte';
   import CarteContactTableauDeBord from './CarteContactTableauDeBord.svelte';

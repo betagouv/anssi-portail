@@ -1,6 +1,7 @@
 <script lang="ts">
-  import CarteDonnees from '$msc/graphiques/CarteDonnees.svelte';
-  import { formateDate } from '$msc/observatoire/formatage';
+  import CarteDonnees from '$lib/ui/graphiques/CarteDonnees.svelte';
+
+  import { formateDate } from './formatage';
 
   interface Props {
     id: string;

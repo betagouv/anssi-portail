@@ -1,10 +1,11 @@
 <script lang="ts">
-  import type { Guide } from '$msc/catalogue/Guide.types';
-  import { clic } from '$msc/directives/actions.svelte';
-  import ChampTexte from '$msc/ui/ChampTexte.svelte';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import type { Guide } from '$lib/catalogue/Guide.types';
+  import { clic } from '$lib/directives/actions.svelte';
+  import ChampTexte from '$lib/ui/ChampTexte.svelte';
 
   type Props = {
     valeur: string;

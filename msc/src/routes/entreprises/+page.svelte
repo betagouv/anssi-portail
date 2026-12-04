@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Proteger from '$msc/protection/Proteger.svelte';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import HerosRiche from '$msc/ui/HerosRiche.svelte';
-  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
+  import Proteger from '$lib/protection/Proteger.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import HerosRiche from '$lib/ui/HerosRiche.svelte';
+  import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
 
   import IllustrationHerosEntreprises from './animation/IllustrationHerosEntreprises.svelte';
 

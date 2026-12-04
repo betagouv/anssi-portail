@@ -2,7 +2,7 @@
 
 ## Architecture
 
-Ce site est construit avec Jekyll.
+Le portail utilise SvelteKit pour le rendu des pages.
 
 ## Développement
 

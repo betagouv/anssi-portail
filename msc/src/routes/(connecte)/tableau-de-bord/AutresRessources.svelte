@@ -1,6 +1,7 @@
 <script lang="ts">
   import { DsfrCard } from '@lab-anssi/ui-kit';
-  import { détecteRendu } from '$msc/utils/rendu.svelte';
+
+  import { détecteRendu } from '$lib/utils/rendu.svelte';
 
   const rendu = détecteRendu();
   const estBureau = $derived(rendu.estBureau);
@@ -37,7 +38,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .cartes {
     display: flex;

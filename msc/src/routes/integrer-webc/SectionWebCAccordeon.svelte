@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Lien from '$msc/ui/Lien.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   import BlocDeCode from './BlocDeCode.svelte';
 

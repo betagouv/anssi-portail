@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Mesure } from '$msc/parcours-securisation/mesures/mesure';
   import type { Component } from 'svelte';
 
   import { estEnvProduction } from '@plateforme/environnement';
+  import type { Mesure } from '$lib/parcours-securisation/mesures/mesure';
 
   import Procedure from './Procedure.svelte';
 

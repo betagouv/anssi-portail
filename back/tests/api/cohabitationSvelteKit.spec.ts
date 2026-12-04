@@ -22,6 +22,7 @@ describe('La cohabitation de SvelteKit avec Express', () => {
     const réponse = await request(serveur).get('/mentions-legales').expect('Content-Type', /html/u).expect(200);
 
     expect(réponse.text).toContain('<h2>Éditeur</h2>');
+    expect(réponse.text).toContain('<meta name="description" content="Consultez les mentions légales');
     expect(réponse.text).toMatch(/<link rel="canonical" href="[^"]*\/mentions-legales"/u);
   });
 

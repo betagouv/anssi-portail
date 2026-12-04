@@ -6,8 +6,8 @@
 />
 
 <script lang="ts">
-  import LandingVraiFaux from '@anssi-portail/svelte/src/mini-tests/vrai-faux/LandingVraiFaux.svelte';
-  import QuizVraiFaux from '@anssi-portail/svelte/src/mini-tests/vrai-faux/moteur-de-jeu/QuizVraiFaux.svelte';
+  import LandingVraiFaux from '@anssi-portail/msc/LandingVraiFaux.svelte';
+  import QuizVraiFaux from '@anssi-portail/msc/QuizVraiFaux.svelte';
 
   let quizAffiché = $state(false);
 

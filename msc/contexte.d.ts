@@ -1,7 +1,7 @@
 import type { Article } from '../back/src/metier/blog/article.js';
 import type { RésuméArticle } from '../back/src/metier/blog/resumeArticle.js';
-import type { ProfilNavigation } from '../front/lib-svelte/src/stores/profil.js';
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
+import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
   contenus: {

@@ -2,7 +2,7 @@
   import { BandeauPage } from '@lab-anssi/ui-kit';
 
   import ContenuEditorial from '$lib/editorial/ContenuEditorial.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 </script>
 
 <BandeauPage type="simple" theme="clair" avecFilAriane titre="Mentions légales" />

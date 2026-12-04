@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { TitresEtapes } from '$msc/nis2-simulateur/etapes/TitresEtapes';
-  import GroupeDeCasesACocher from '$msc/ui/GroupeDeCasesACocher.svelte';
+  import GroupeDeCasesACocher from '$lib/ui/GroupeDeCasesACocher.svelte';
 
   import type { AppartenancePaysUnionEuropeenne } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
+  import { TitresEtapes } from './TitresEtapes';
 
   interface Props {
     onsuivant: (reponse: AppartenancePaysUnionEuropeenne[]) => void;

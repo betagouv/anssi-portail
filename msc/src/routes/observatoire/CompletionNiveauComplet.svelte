@@ -1,12 +1,11 @@
 <script lang="ts">
-  import { formateNombre, libelléDuSeuil } from '$msc/observatoire/formatage';
-  import { estSecretStatistique, type DonnéesObservatoire, type SeuilComplétion } from '$msc/passerelles/observatoire';
-
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import { estSecretStatistique, type DonnéesObservatoire, type SeuilComplétion } from '$lib/passerelles/observatoire';
 
   import ChiffreCle from './ChiffreCle.svelte';
   import DonneesInsuffisantes from './DonneesInsuffisantes.svelte';
   import EvolutionMensuelle from './EvolutionMensuelle.svelte';
+  import { formateNombre, libelléDuSeuil } from './formatage';
   import Rangee from './Rangee.svelte';
 
   interface Props {

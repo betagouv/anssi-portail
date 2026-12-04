@@ -1,14 +1,15 @@
 <script lang="ts">
-  import IllustrationModules from '$msc/parcours-securisation/animation/IllustrationModules.svelte';
-  import IllustrationPedagogique from '$msc/parcours-securisation/animation/IllustrationPedagogique.svelte';
-  import IllustrationProgression from '$msc/parcours-securisation/animation/IllustrationProgression.svelte';
-  import IllustrationRecyf from '$msc/parcours-securisation/animation/IllustrationRecyf.svelte';
-  import { récupèreStatistiquesMSC } from '$msc/passerelles/statistiquesMSC';
-  import BlocContenuLanding from '$msc/ui/BlocContenuLanding.svelte';
-  import HeroLandingPage from '$msc/ui/HeroLandingPage.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
   import { onMount, type Component } from 'svelte';
+
+  import IllustrationModules from '$lib/parcours-securisation/animation/IllustrationModules.svelte';
+  import IllustrationPedagogique from '$lib/parcours-securisation/animation/IllustrationPedagogique.svelte';
+  import IllustrationProgression from '$lib/parcours-securisation/animation/IllustrationProgression.svelte';
+  import IllustrationRecyf from '$lib/parcours-securisation/animation/IllustrationRecyf.svelte';
+  import { récupèreStatistiquesMSC } from '$lib/passerelles/statistiquesMSC';
+  import BlocContenuLanding from '$lib/ui/BlocContenuLanding.svelte';
+  import HeroLandingPage from '$lib/ui/HeroLandingPage.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
 
   import IllustrationHerosParcoursComplet from './animation/IllustrationHerosParcoursComplet.svelte';
 

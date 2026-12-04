@@ -1,18 +1,18 @@
 <script lang="ts">
-  import CarteContactCampus from '$msc/contacts/CarteContactCampus.svelte';
-  import CarteContactCOT from '$msc/contacts/CarteContactCOT.svelte';
-  import CarteContactCSIRT from '$msc/contacts/CarteContactCSIRT.svelte';
-  import CarteContactNational from '$msc/contacts/CarteContactNational.svelte';
-  import CarteContactSectoriel from '$msc/contacts/CarteContactSectoriel.svelte';
-  import { estCodeRegion, type ContactsInitiaux } from '$msc/contacts/contacts.type';
-  import { creeLeFragmentDeNavigation } from '$msc/navigation/fragmentDeNavigation.svelte';
-  import { utiliseProfil } from '$msc/stores/profil.store';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import FiltresBureau from '$msc/ui/FiltresBureau.svelte';
-  import FiltresMobile from '$msc/ui/FiltresMobile.svelte';
-  import Heros from '$msc/ui/Heros.svelte';
-
   import { estCodeSecteurContact } from '@anssi-portail/contacts-sectoriels';
+
+  import CarteContactCampus from '$lib/contacts/CarteContactCampus.svelte';
+  import CarteContactCOT from '$lib/contacts/CarteContactCOT.svelte';
+  import CarteContactCSIRT from '$lib/contacts/CarteContactCSIRT.svelte';
+  import CarteContactNational from '$lib/contacts/CarteContactNational.svelte';
+  import CarteContactSectoriel from '$lib/contacts/CarteContactSectoriel.svelte';
+  import { estCodeRegion, type ContactsInitiaux } from '$lib/contacts/contacts.type';
+  import { creeLeFragmentDeNavigation } from '$lib/navigation/fragmentDeNavigation.svelte';
+  import { utiliseProfil } from '$lib/stores/profil.store';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import FiltresBureau from '$lib/ui/FiltresBureau.svelte';
+  import FiltresMobile from '$lib/ui/FiltresMobile.svelte';
+  import Heros from '$lib/ui/Heros.svelte';
 
   import type { PageProps } from './$types';
   import FiltresContacts from './FiltresContacts.svelte';
@@ -125,8 +125,8 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
-  @use '../../../../../front/assets/styles/grille' as *;
+  @use '../../../styles/responsive' as *;
+  @use '../../../styles/grille' as *;
 
   :where(#contacts) * {
     box-sizing: border-box;

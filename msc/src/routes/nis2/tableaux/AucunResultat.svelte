@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { exigencesFiltrees } from '$msc/nis2/stores/exigencesFiltrees.store';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import IllustrationPasDeResultatDeRecherche from '$msc/ui/IllustrationPasDeResultatDeRecherche.svelte';
+  import { exigencesFiltrees } from '$lib/nis2/stores/exigencesFiltrees.store';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import IllustrationPasDeResultatDeRecherche from '$lib/ui/IllustrationPasDeResultatDeRecherche.svelte';
 </script>
 
 <div class="aucun-resultat">

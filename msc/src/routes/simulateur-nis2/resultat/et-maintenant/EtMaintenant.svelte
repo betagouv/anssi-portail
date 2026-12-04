@@ -22,8 +22,8 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../../../../../front/assets/styles/responsive' as *;
-  @use '../../../../../../front/assets/styles/grille' as *;
+  @use '../../../../styles/responsive' as *;
+  @use '../../../../styles/grille' as *;
 
   dsfr-container {
     display: block;

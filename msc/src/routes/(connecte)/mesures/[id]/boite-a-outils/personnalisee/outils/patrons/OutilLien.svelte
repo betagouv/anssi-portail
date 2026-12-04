@@ -1,6 +1,7 @@
 <script lang="ts">
   import { DsfrBadge, DsfrCard } from '@lab-anssi/ui-kit';
-  import type { CouleurDeBadge } from '$msc/ui/badge.type';
+
+  import type { CouleurDeBadge } from '$lib/ui/badge.type';
 
   import IllustrationOutil from './IllustrationOutil.svelte';
 

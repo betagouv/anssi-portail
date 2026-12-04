@@ -1,13 +1,14 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
-  import { évènementsDuParcours } from '$msc/parcours-securisation/evenementsDuParcours';
-  import type { Mesure, PriseEnCompteRéponseApi } from '$msc/parcours-securisation/mesures/mesure';
-  import { profilStore } from '$msc/stores/profil.store';
-  import Bouton from '$msc/ui/Bouton.svelte';
   import { untrack } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import { évènementsDuParcours } from '$lib/parcours-securisation/evenementsDuParcours';
+  import type { Mesure, PriseEnCompteRéponseApi } from '$lib/parcours-securisation/mesures/mesure';
+  import { profilStore } from '$lib/stores/profil.store';
+  import Bouton from '$lib/ui/Bouton.svelte';
 
   type Props = {
     mesure: Mesure;
@@ -81,7 +82,7 @@
 {/if}
 
 <style lang="scss">
-  @use 'responsive' as *;
+  @use '../../../../styles/responsive' as *;
 
   :global(dsfr-footer) {
     margin-bottom: 192px;

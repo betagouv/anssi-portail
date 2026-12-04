@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { niveauxMaturite } from '$msc/niveaux-maturite/NiveauxMaturite.donnees';
-  import type { IdNiveau, NiveauMaturite } from '$msc/niveaux-maturite/NiveauxMaturite.type';
-  import { récupèreStatistiquesMSC, type Statistiques } from '$msc/passerelles/statistiquesMSC';
   import { onMount } from 'svelte';
+
+  import { niveauxMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.donnees';
+  import type { IdNiveau, NiveauMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.type';
+  import { récupèreStatistiquesMSC, type Statistiques } from '$lib/passerelles/statistiquesMSC';
 
   type Props = {
     niveau: IdNiveau;

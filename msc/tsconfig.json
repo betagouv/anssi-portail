@@ -6,13 +6,11 @@
     "target": "ESNext",
     "paths": {
       "$lib/*": ["./src/lib/*"],
-      "$msc/*": ["../front/lib-svelte/src/*"],
-      "@plateforme/*": ["../front/lib-svelte/src/plateforme/*.client", "../front/lib-svelte/src/plateforme/*.serveur"],
-      "@*": ["../front/lib-svelte/src/*"]
+      "@plateforme/*": ["./src/lib/plateforme/*.client", "./src/lib/plateforme/*.serveur"]
     },
     "allowImportingTsExtensions": true,
     "checkJs": false
   },
-  "include": ["src", "test", "*", "../front/lib-svelte/src/global.d.ts", "../front/lib-svelte/src/vite-env.d.ts"],
+  "include": ["src", "tests", "*"],
   "exclude": ["src/service-worker", "dist"]
 }

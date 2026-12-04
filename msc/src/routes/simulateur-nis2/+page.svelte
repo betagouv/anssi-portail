@@ -1,22 +1,6 @@
 <script lang="ts">
-  import {
-    valideActivités,
-    valideÉtapeAppartenanceUE,
-    valideÉtapeDésignation,
-    valideÉtapePréalable,
-    valideLocalisationÉtablissementPrincipal,
-    valideLocalisationServicesNumériques,
-    valideSecteursActivité,
-    valideSousSecteursActivité,
-    valideTailleEntitePrivée,
-    valideTypeStructure,
-  } from '$msc/nis2-simulateur/stores/actions';
-  import { sélectionneSecteursPourSaisieActivités } from '$msc/nis2-simulateur/stores/questionnaire.selecteurs.ts';
-  import { questionnaireStore } from '$msc/nis2-simulateur/stores/questionnaire.store';
-  import { questionnaireAvecUndo } from '$msc/nis2-simulateur/stores/questionnaireAvecUndo.store';
-  import { estUnSecteurAvecDesSousSecteurs } from '$msc/nis2-simulateur/stores/SecteurActivite.predicats';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Héros from '$msc/ui/Heros.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import Héros from '$lib/ui/Heros.svelte';
 
   import ÉtapeActivités from './etapes/EtapeActivites.svelte';
   import ÉtapeAppartenanceUE from './etapes/EtapeAppartenanceUE.svelte';
@@ -29,6 +13,22 @@
   import ÉtapeTailleEntitéPrivée from './etapes/EtapeTailleEntitePrivee.svelte';
   import ÉtapeTypeStructure from './etapes/EtapeTypeStructure.svelte';
   import ÉtapeRésultat from './resultat/EtapeResultat.svelte';
+  import {
+    valideActivités,
+    valideÉtapeAppartenanceUE,
+    valideÉtapeDésignation,
+    valideÉtapePréalable,
+    valideLocalisationÉtablissementPrincipal,
+    valideLocalisationServicesNumériques,
+    valideSecteursActivité,
+    valideSousSecteursActivité,
+    valideTailleEntitePrivée,
+    valideTypeStructure,
+  } from './stores/actions';
+  import { sélectionneSecteursPourSaisieActivités } from './stores/questionnaire.selecteurs.ts';
+  import { questionnaireStore } from './stores/questionnaire.store';
+  import { questionnaireAvecUndo } from './stores/questionnaireAvecUndo.store';
+  import { estUnSecteurAvecDesSousSecteurs } from './stores/SecteurActivite.predicats';
 
   const propriétésFilAriane: PropriétésFilAriane = {
     feuille: 'Simulateur',

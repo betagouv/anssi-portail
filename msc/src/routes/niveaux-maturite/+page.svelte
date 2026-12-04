@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { niveauxMaturite } from '$msc/niveaux-maturite/NiveauxMaturite.donnees';
-  import type { IdNiveau } from '$msc/niveaux-maturite/NiveauxMaturite.type';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Heros from '$msc/ui/Heros.svelte';
+  import { niveauxMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.donnees';
+  import type { IdNiveau } from '$lib/niveaux-maturite/NiveauxMaturite.type';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import Heros from '$lib/ui/Heros.svelte';
 
   import IllustrationNiveauMaturite from './IllustrationNiveauMaturite.svelte';
   import SelectNiveauMaturite from './SelectNiveauMaturite.svelte';
@@ -108,7 +108,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
+  @use 'responsive' as *;
 
   h2,
   h3,

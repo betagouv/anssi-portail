@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Illustration from '$msc/connexion/IllustrationConnexionInscription.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
+  import Illustration from '$lib/connexion/IllustrationConnexionInscription.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   const { inscription }: { inscription: boolean } = $props();
 </script>
@@ -37,7 +37,7 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use 'responsive' as *;
+  @use '../../styles/responsive' as *;
 
   .connexion {
     text-align: center;

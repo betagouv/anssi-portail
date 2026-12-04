@@ -1,9 +1,10 @@
 <script lang="ts">
   import { DsfrCard } from '@lab-anssi/ui-kit';
-  import Badge from '$msc/ui/Badge.svelte';
-  import type { CouleurDeBadge } from '$msc/ui/badge.type';
-  import Reactions from '$msc/ui/Reactions.svelte';
   import { type Snippet } from 'svelte';
+
+  import Badge from '$lib/ui/Badge.svelte';
+  import type { CouleurDeBadge } from '$lib/ui/badge.type';
+  import Reactions from '$lib/ui/Reactions.svelte';
 
   type Props = {
     couleur: 'green-bourgeon' | 'pink-macaron' | 'blue-ecume' | 'purple-glycine';

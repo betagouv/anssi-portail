@@ -51,7 +51,7 @@ Créer un fichier de variables d'environnement, en se basant sur le fichier `.en
 
 ## 4. Installation des dépendances du projet
 
-Installer les dépendances Jekyll et Node du projet :
+Installer les dépendances Node du projet :
 
 ```shell
 pnpm bootstrap

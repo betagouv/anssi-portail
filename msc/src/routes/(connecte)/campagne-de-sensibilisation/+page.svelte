@@ -3,10 +3,10 @@
 
   import axios from '@anssi-portail/axios';
 
-  import Bouton from '@ui/Bouton.svelte';
-  import type { PropriétésFilAriane } from '@ui/filAriane';
-  import HerosRiche from '@ui/HerosRiche.svelte';
-  import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import HerosRiche from '$lib/ui/HerosRiche.svelte';
+  import RetourUtilisateurSurContenu from '$lib/ui/RetourUtilisateurSurContenu.svelte';
 
   import IllustrationHerosKitSensibilisation from './animation/IllustrationHerosCampagneSensibilisation.svelte';
   import { creeArchiveCampagne } from './archiveCampagne.svelte';

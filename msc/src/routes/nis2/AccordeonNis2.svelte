@@ -1,8 +1,7 @@
 <script lang="ts">
-  import Accordeon from '$msc/ui/Accordeon.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import Accordeon from '$lib/ui/Accordeon.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   const tags = [
     { id: 'Administrations publiques', label: 'Administrations publiques', icon: 'bank-line' },

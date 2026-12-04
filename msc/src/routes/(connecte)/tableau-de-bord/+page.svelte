@@ -1,12 +1,12 @@
 <script lang="ts">
   import { DsfrContainer } from '@lab-anssi/ui-kit';
-  import type { ItemCyber } from '$msc/catalogue/Catalogue.types';
-  import { catalogueStore } from '$msc/catalogue/stores/catalogue.store';
-  import { profilStore } from '$msc/stores/profil.store';
-  import Lien from '$msc/ui/Lien.svelte';
 
+  import type { ItemCyber } from '$lib/catalogue/Catalogue.types';
+  import { catalogueStore } from '$lib/catalogue/stores/catalogue.store';
   import ClientConnecté from '$lib/ClientConnecte.svelte';
   import { itemsCyber } from '$lib/fiches/registre';
+  import { profilStore } from '$lib/stores/profil.store';
+  import Lien from '$lib/ui/Lien.svelte';
 
   import type { PageProps } from './$types';
   import AutresRessources from './AutresRessources.svelte';

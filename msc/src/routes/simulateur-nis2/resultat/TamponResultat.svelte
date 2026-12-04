@@ -1,11 +1,10 @@
 <script lang="ts">
   /* eslint-disable svelte/no-at-html-tags */
 
-  import { description, titres } from '$msc/nis2-simulateur/resultat/TamponResultat.textes';
-
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
 
   import { type ResultatEligibilite } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
+  import { description, titres } from './TamponResultat.textes';
 
   interface Props {
     resultat: ResultatEligibilite;
@@ -26,7 +25,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .tampon {
     padding: 1.5rem;

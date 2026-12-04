@@ -1,8 +1,9 @@
 <script lang="ts">
-  import CarrouselDesInterlocuteurs from '$msc/interlocuteurs/CarrouselDesInterlocuteurs.svelte';
-  import EquipeBizDev from '$msc/interlocuteurs/EquipeBizDev.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
   import { onMount } from 'svelte';
+
+  import CarrouselDesInterlocuteurs from '$lib/interlocuteurs/CarrouselDesInterlocuteurs.svelte';
+  import EquipeBizDev from '$lib/interlocuteurs/EquipeBizDev.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   import BarometreSimplifie from './accueil/BarometreSimplifie.svelte';
   import HerosAccueil from './accueil/HerosAccueil.svelte';

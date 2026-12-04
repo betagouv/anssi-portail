@@ -70,7 +70,7 @@ export const typstFactice = (): string => join(process.cwd(), 'tests', 'ressourc
 export const fauxFournisseurDeChemin: FournisseurChemin = {
   front: {
     sitemapXml: () => '',
-    police: (nomDePolice: string) => join(process.cwd(), '..', 'front', 'assets', 'fonts', nomDePolice),
+    police: (nomDePolice: string) => join(process.cwd(), '..', 'msc', 'static', 'assets', 'fonts', nomDePolice),
   },
   back: {
     csvNis2Simulateur: () =>

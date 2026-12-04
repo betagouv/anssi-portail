@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { TitresEtapes } from '$msc/nis2-simulateur/etapes/TitresEtapes';
-
   import type {
     TrancheBilanFinancier,
     TrancheChiffreAffaire,
@@ -8,6 +6,7 @@
   } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
+  import { TitresEtapes } from './TitresEtapes';
 
   function doitDemanderBilanFinancier(nombre: TrancheNombreEmployes, ca: TrancheChiffreAffaire): boolean {
     if (nombre === 'petit' && (ca === 'moyen' || ca === 'grand')) return true;

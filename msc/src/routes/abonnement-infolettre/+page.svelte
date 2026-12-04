@@ -1,13 +1,14 @@
 <script lang="ts">
-  import Alerte from '$msc/ui/Alerte.svelte';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import CaseACocher from '$msc/ui/CaseACocher.svelte';
-  import FilAriane from '$msc/ui/FilAriane.svelte';
-  import Formulaire from '$msc/ui/Formulaire.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import Alerte from '$lib/ui/Alerte.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import CaseACocher from '$lib/ui/CaseACocher.svelte';
+  import FilAriane from '$lib/ui/FilAriane.svelte';
+  import Formulaire from '$lib/ui/Formulaire.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   let adresseRetourNettoyee = $state('#');
   onMount(() => {
@@ -110,8 +111,8 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
-  @use '../../../../front/assets/styles/grille' as *;
+  @use '../../styles/responsive' as *;
+  @use '../../styles/grille' as *;
 
   .lien {
     align-self: center;

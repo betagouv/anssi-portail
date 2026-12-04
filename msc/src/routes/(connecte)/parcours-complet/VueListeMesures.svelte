@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Mesure } from '$msc/parcours-securisation/mesures/mesure';
-  import Badge from '$msc/ui/Badge.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
+  import type { Mesure } from '$lib/parcours-securisation/mesures/mesure';
+  import Badge from '$lib/ui/Badge.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   type ModulePrésentation = {
     id: number;
@@ -40,7 +40,7 @@
 </ul>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
   ul {
     padding: 0;
     margin: 0;

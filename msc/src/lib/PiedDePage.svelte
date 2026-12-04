@@ -1,6 +1,7 @@
 <script lang="ts">
   import { DsfrFooter } from '@lab-anssi/ui-kit';
-  import Lien from '$msc/ui/Lien.svelte';
+
+  import Lien from '$lib/ui/Lien.svelte';
 
   const liens = [
     {

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { TitresEtapes } from '$msc/nis2-simulateur/etapes/TitresEtapes';
-  import CaseACocher from '$msc/ui/CaseACocher.svelte';
   import { SvelteMap } from 'svelte/reactivity';
+
+  import CaseACocher from '$lib/ui/CaseACocher.svelte';
 
   import { libellesSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSecteursActivite';
   import { libellesSousSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSousSecteursActivite';
@@ -13,6 +13,7 @@
   import { sousSecteursParSecteur } from '../../../../../back/src/metier/nis2-simulateur/SousSecteurActivite.valeurs';
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
+  import { TitresEtapes } from './TitresEtapes';
 
   function recupereSousSecteursDe(secteur: SecteurComposite): SousSecteurActivite[] {
     return [secteur, sousSecteursParSecteur[secteur]][1] as SousSecteurActivite[];

@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { profilStore } from '$msc/stores/profil.store';
-
   import ClientConnecté from '$lib/ClientConnecte.svelte';
+  import { profilStore } from '$lib/stores/profil.store';
 
   import AjoutDocument from './AjoutDocument.svelte';
   import ListeDesDocuments, { type Document } from './ListeDesDocuments.svelte';
@@ -51,7 +50,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/grille' as *;
+  @use '../../../styles/grille' as *;
 
   .guide {
     display: flex;

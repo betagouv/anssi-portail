@@ -1,14 +1,15 @@
 <script lang="ts">
-  import { fabriqueDExigence, type Exigence, type ReferentielSelectionne } from '$msc/nis2/exigence.type';
-  import { exigencesStore } from '$msc/nis2/stores/exigences.store';
-  import { exigencesFiltrees } from '$msc/nis2/stores/exigencesFiltrees.store';
-  import type { Comparaison } from '$msc/nis2/tableaux/configuration.type';
-  import ConteneurLarge from '$msc/ui/ConteneurLarge.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import { détecteRendu } from '$msc/utils/rendu.svelte';
   import { untrack } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import { fabriqueDExigence, type Exigence, type ReferentielSelectionne } from '$lib/nis2/exigence.type';
+  import { exigencesStore } from '$lib/nis2/stores/exigences.store';
+  import { exigencesFiltrees } from '$lib/nis2/stores/exigencesFiltrees.store';
+  import type { Comparaison } from '$lib/nis2/tableaux/configuration.type';
+  import ConteneurLarge from '$lib/ui/ConteneurLarge.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import { détecteRendu } from '$lib/utils/rendu.svelte';
 
   import Avertissements from './Avertissements.svelte';
   import Panneau from './panneau/Panneau.svelte';
@@ -145,7 +146,7 @@
 </ConteneurLarge>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
+  @use '../../styles/responsive' as *;
 
   h2 {
     margin-bottom: 0;

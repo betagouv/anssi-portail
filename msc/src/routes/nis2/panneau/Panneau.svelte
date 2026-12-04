@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Referentiel, ReferentielSelectionne } from '$msc/nis2/exigence.type';
-  import { etatPanneau } from '$msc/nis2/stores/etatPanneau.store';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import Modale from '$msc/ui/Modale.svelte';
+  import type { Referentiel, ReferentielSelectionne } from '$lib/nis2/exigence.type';
+  import { etatPanneau } from '$lib/nis2/stores/etatPanneau.store';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import Modale from '$lib/ui/Modale.svelte';
 
   import BoutonReinitialisation from './BoutonReinitialisation.svelte';
   import PanneauComparaison from './PanneauComparaison.svelte';

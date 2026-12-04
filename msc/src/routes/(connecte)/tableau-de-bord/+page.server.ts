@@ -1,7 +1,7 @@
-import type { RepartitionParBesoin } from '$msc/catalogue/Catalogue.types';
 import { load as lireYaml } from 'js-yaml';
 
-import catégories from '../../../../../front/_data/catalogue.yml?raw';
+import type { RepartitionParBesoin } from '$lib/catalogue/Catalogue.types';
+import catégories from '$lib/donnees/catalogue.yml?raw';
 
 const repartition = lireYaml(catégories) as RepartitionParBesoin;
 

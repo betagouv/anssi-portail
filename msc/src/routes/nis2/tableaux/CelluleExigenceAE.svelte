@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { type ExigenceAE } from '$msc/nis2/exigence.type';
-  import ContenuExigenceFormate from '$msc/nis2/tableaux/ContenuExigenceFormate.svelte';
+  import { type ExigenceAE } from '$lib/nis2/exigence.type';
+  import ContenuExigenceFormate from '$lib/nis2/tableaux/ContenuExigenceFormate.svelte';
 
   interface Props {
     exigence: ExigenceAE;

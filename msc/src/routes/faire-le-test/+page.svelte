@@ -1,13 +1,14 @@
 <script lang="ts">
-  import { utiliseProfil } from '$msc/stores/profil.store';
-  import BoutonsPartagePage from '$msc/test-maturite/BoutonsPartagePage.svelte';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import HerosRiche from '$msc/ui/HerosRiche.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import Separateur from '$msc/ui/Separateur.svelte';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import { utiliseProfil } from '$lib/stores/profil.store';
+  import BoutonsPartagePage from '$lib/ui/BoutonsPartagePage.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import HerosRiche from '$lib/ui/HerosRiche.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import Separateur from '$lib/ui/Separateur.svelte';
 
   import HameconnageAnime from './animation/HameconnageAnime.svelte';
   import IllustrationHeroMiniTest from './animation/IllustrationHeroMiniTest.svelte';
@@ -173,7 +174,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
+  @use '../../styles/responsive' as *;
   .contenu-section {
     padding-block: 3rem 1.5rem;
     display: flex;

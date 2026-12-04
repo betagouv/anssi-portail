@@ -1,9 +1,10 @@
 <script lang="ts">
   import { DsfrHeader, DsfrSkipLink } from '@lab-anssi/ui-kit';
-  import BadgeAgentAnssi from '$msc/badge-agent-anssi/BadgeAgentAnssi.svelte';
-  import ZoneIdentification from '$msc/identification/ZoneIdentification.svelte';
-  import LienObservatoire from '$msc/navigation/LienObservatoire.svelte';
-  import Navigation from '$msc/navigation/Navigation.svelte';
+
+  import BadgeAgentAnssi from '$lib/badge-agent-anssi/BadgeAgentAnssi.svelte';
+  import ZoneIdentification from '$lib/identification/ZoneIdentification.svelte';
+  import LienObservatoire from '$lib/navigation/LienObservatoire.svelte';
+  import Navigation from '$lib/navigation/Navigation.svelte';
 
   let {
     chemin,

@@ -13,7 +13,6 @@
         "false"
       ],
       "env": {
-        "GEM_HOME": "${CLAUDE_PROJECT_DIR}/.gems",
         "UV_CACHE_DIR": "${CLAUDE_PROJECT_DIR}/.uv-cache",
         "UV_TOOL_DIR": "${CLAUDE_PROJECT_DIR}/.uv-tools",
         "UV_PYTHON_INSTALL_DIR": "${CLAUDE_PROJECT_DIR}/.uv-python"

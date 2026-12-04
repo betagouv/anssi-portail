@@ -43,8 +43,8 @@ const cheminBackDepuisOutils = (...paths: string[]) => cheminBackDepuisApi('outi
 
 export const fournisseurChemin: FournisseurChemin = {
   front: {
-    sitemapXml: () => join(process.cwd(), 'front', 'assets', 'sitemap.xml'),
-    police: (nomDePolice: string) => join(process.cwd(), 'front', 'assets', 'fonts', nomDePolice),
+    sitemapXml: () => join(process.cwd(), 'msc', 'static', 'assets', 'sitemap.xml'),
+    police: (nomDePolice: string) => join(process.cwd(), 'msc', 'static', 'assets', 'fonts', nomDePolice),
   },
   back: {
     csvNis2Simulateur: () =>

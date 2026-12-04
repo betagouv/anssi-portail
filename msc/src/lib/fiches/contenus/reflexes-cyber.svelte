@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PopoverLienVersParcoursAllégéPourRéflexesCyber from '$msc/catalogue/guides/PopoverLienVersParcoursAllegePourReflexesCyber.svelte';
+  import PopoverLienVersParcoursAllégéPourRéflexesCyber from '$lib/catalogue/guides/PopoverLienVersParcoursAllegePourReflexesCyber.svelte';
 </script>
 
 <p>RÉFLEXES CYBER est un outil permettant d'organiser en autonomie une première simulation de crise d'origine cyber.</p>

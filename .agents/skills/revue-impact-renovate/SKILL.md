@@ -1,9 +1,9 @@
 ---
 name: revue-impact-renovate
 description: >-
-  Analyse une pull request Renovate (montée de version npm, bundler/Gemfile ou GitHub Actions) et poste
+  Analyse une pull request Renovate (montée de version npm ou GitHub Actions) et poste
   un commentaire de synthèse sur les risques : contenu du changelog des dépendances concernées,
-  breaking changes, usage réel dans le code d'anssi-portail (back/, front/, webc-externes/, workflows),
+  breaking changes, usage réel dans le code d'anssi-portail (msc/, back/, webc-externes/, workflows),
   niveau de risque par dépendance. À utiliser quand on demande de « relire », « analyser »,
   « évaluer l'impact » ou « faire un résumé de risque » d'une PR Renovate, avant de la merger.
   Prend en argument un numéro ou une URL de PR ; sans argument, cible la PR de la branche courante.
@@ -14,12 +14,11 @@ description: >-
 Analyse le contenu réel d'une pull request Renovate (pas juste le numéro de version) et publie
 un commentaire de synthèse sur GitHub pour aider à décider si elle peut être mergée sans risque.
 
-Contexte projet : voir `AGENTS.md` à la racine et ceux des modules (monorepo pnpm : back
-Node.js/TypeScript/Express/PostgreSQL, front Jekyll + Svelte, web components dans
+Contexte projet : voir `AGENTS.md` à la racine et ceux des modules (monorepo pnpm : portail SvelteKit dans `msc/`, serveur Express/TypeScript et PostgreSQL dans
+`back/`, web components dans
 `webc-externes/`, utilitaires `mise-a-jour-financements/`, `comparaison-grist/`…).
 
-Configuration Renovate : `renovate.json` à la racine. Managers activés : `npm`, `bundler`
-(`front/Gemfile`), `github-actions`. Certaines dépendances sont groupées (AWS SDK, Sentry,
+Configuration Renovate : `renovate.json` à la racine. Managers activés : `npm` et `github-actions`. Certaines dépendances sont groupées (AWS SDK, Sentry,
 typescript-eslint, Node.js, patchs npm) : une PR peut donc contenir **plusieurs dépendances**.
 
 ## 1. Identifier la PR
@@ -40,23 +39,22 @@ peuvent être dans n'importe quel `package.json` du monorepo **ou dans le `catal
 
 ```bash
 gh pr diff <numero> --name-only
-gh pr diff <numero> | filterdiff -i '*package.json' -i '*pnpm-workspace.yaml' -i '*Gemfile' -i '*.github/workflows/*'
+gh pr diff <numero> | filterdiff -i '*package.json' -i '*pnpm-workspace.yaml' -i '*.github/workflows/*'
 ```
 
-(à défaut de `filterdiff`, lire le diff complet en ignorant `pnpm-lock.yaml` et `Gemfile.lock`).
+(à défaut de `filterdiff`, lire le diff complet en ignorant `pnpm-lock.yaml`).
 
 Si seul le lockfile change (branche `…-lockfile`, plage `^` déjà compatible), la version
 avant/après se lit dans le corps de la PR Renovate (`gh pr view <numero> --json body`).
 
-Pour chaque dépendance, en déduire : nom, version avant → après, manager (npm / bundler /
-github-actions), workspace(s) concerné(s), type de montée (patch / mineure / majeure). S'il y a
+Pour chaque dépendance, en déduire : nom, version avant → après, manager (npm / github-actions), workspace(s) concerné(s), type de montée (patch / mineure / majeure). S'il y a
 beaucoup de dépendances (PR de groupe), toutes les traiter mais garder la synthèse concise.
 
 ## 3. Rechercher le changelog de chaque dépendance
 
 Pour chaque dépendance :
 
-- Trouver le dépôt source (`npm view <pkg> repository.url`, `gem` sur rubygems.org, ou le nom
+- Trouver le dépôt source (`pnpm view <pkg> repository.url` ou le nom
   de l'action GitHub).
 - Récupérer les notes de version entre l'ancienne et la nouvelle version : releases GitHub
   (`gh release list -R <owner>/<repo>` / `gh release view <tag> -R <owner>/<repo>`) ou
@@ -72,12 +70,12 @@ concernés.
 
 ```bash
 grep -rn --include='*.ts' --include='*.js' --include='*.svelte' --include='*.mjs' "'<pkg>" \
-  --exclude-dir=node_modules --exclude-dir=_site --exclude-dir=dist .
+  --exclude-dir=node_modules --exclude-dir=.svelte-kit --exclude-dir=dist .
 grep -rn '"<pkg>"' --include=package.json --exclude-dir=node_modules .
 ```
 
 Pour un outil de dev (CLI dans les `scripts` d'un `package.json`), regarder les scripts et
-fichiers de config qui l'appellent. Pour une gem, regarder `front/Gemfile` et `front/_config.yml`.
+fichiers de config qui l'appellent.
 Pour une action GitHub, regarder le workflow concerné dans `.github/workflows/`.
 
 Si le changelog mentionne un breaking change sur une fonction/config qui n'apparaît nulle part
@@ -91,7 +89,7 @@ Trois niveaux : **faible / moyen / élevé**, en tenant compte de :
 - type de montée (patch < mineure < majeure, mais un patch de sécurité critique peut être plus
   important à traiter vite qu'une mineure anodine),
 - présence de breaking changes touchant du code effectivement utilisé,
-- dépendance critique ou non (ex. Express, Knex, Svelte, Vite, Jekyll, SDK S3, Sentry vs. une
+- dépendance critique ou non (ex. SvelteKit, Knex, Svelte, Vite, SDK S3, Sentry vs. une
   lib de dev annexe),
 - résultat de la CI sur la PR (`gh pr checks <numero>`).
 

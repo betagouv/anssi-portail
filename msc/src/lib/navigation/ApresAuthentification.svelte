@@ -4,8 +4,8 @@
   import { onMount } from 'svelte';
 
   import { espaceConnectéActivé } from '@plateforme/environnement';
-  import { profilStore } from '@stores/profil.store';
-  import { stockageDeSession } from '@utils/stockageDeSession';
+  import { profilStore } from '$lib/stores/profil.store';
+  import { stockageDeSession } from '$lib/utils/stockageDeSession';
 
   let redirectionParDéfaut = $state(false);
   const aprèsConnexion = { replace: true, refreshAll: true };
@@ -53,14 +53,14 @@
     const urlRedirection = (() => {
       switch (parcours) {
         case 'complet':
-          return '/(connecte)/parcours-complet';
+          return resolve('/(connecte)/parcours-complet');
         case 'allégé':
-          return '/(connecte)/modules/1';
+          return resolve('/(connecte)/modules/1');
         default:
-          return '/parcours-securisation';
+          return resolve('/parcours-securisation');
       }
     })();
 
-    void goto(resolve(urlRedirection), aprèsConnexion);
+    void goto(urlRedirection, aprèsConnexion);
   });
 </script>

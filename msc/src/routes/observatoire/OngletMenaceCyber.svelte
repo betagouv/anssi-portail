@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { DonnéesObservatoire } from '$msc/passerelles/observatoire';
+  import type { DonnéesObservatoire } from '$lib/passerelles/observatoire';
 
   import ChiffreCle from './ChiffreCle.svelte';
   import EtatDuChargement from './EtatDuChargement.svelte';
@@ -91,7 +91,7 @@
 </Onglet>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
+  @use '../../styles/responsive' as *;
 
   .chiffres-cles {
     display: grid;

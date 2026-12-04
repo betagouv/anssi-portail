@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { clic } from '$msc/directives/actions.svelte';
-  import { TitresEtapes } from '$msc/nis2-simulateur/etapes/TitresEtapes';
-  import CaseACocher from '$msc/ui/CaseACocher.svelte';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
+
+  import { clic } from '$lib/directives/actions.svelte';
+  import CaseACocher from '$lib/ui/CaseACocher.svelte';
 
   import type { Activite } from '../../../../../back/src/metier/nis2-simulateur/Activite.definitions';
   import { activitesParSecteurEtSousSecteur } from '../../../../../back/src/metier/nis2-simulateur/Activite.operations';
@@ -16,6 +16,7 @@
   import DescriptionActivite from './DescriptionActivite.svelte';
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
+  import { TitresEtapes } from './TitresEtapes';
 
   type SecteurAvecActivite = SecteurSimple | SousSecteurActivite;
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formateContenuExigence, type ExigenceComparee } from '$msc/nis2/exigence.type';
+  import { formateContenuExigence, type ExigenceComparee } from '$lib/nis2/exigence.type';
 
   interface Props {
     exigences: ExigenceComparee[];

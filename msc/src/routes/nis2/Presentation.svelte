@@ -1,8 +1,9 @@
 <script lang="ts">
   import { DsfrContainer } from '@lab-anssi/ui-kit';
-  import EncartPromotionParcoursComplet from '$msc/parcours-securisation/EncartPromotionParcoursComplet.svelte';
-  import TagProgrammeGratuit from '$msc/parcours-securisation/TagProgrammeGratuit.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
+
+  import EncartPromotionParcoursComplet from '$lib/parcours-securisation/EncartPromotionParcoursComplet.svelte';
+  import TagProgrammeGratuit from '$lib/parcours-securisation/TagProgrammeGratuit.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   import AccordeonNis2 from './AccordeonNis2.svelte';
   import Marelle from './Marelle.svelte';
@@ -57,8 +58,8 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
-  @use '../../../../front/assets/styles/grille' as *;
+  @use '../../styles/responsive' as *;
+  @use '../../styles/grille' as *;
 
   .introduction {
     margin-inline: auto;

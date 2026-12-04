@@ -6,7 +6,7 @@
 />
 
 <script lang="ts">
-  import ParcoursReflexeCyber from '@anssi-portail/svelte/src/mini-tests/reflexe-cyber/moteur-de-jeu/ParcoursReflexeCyber.svelte';
+  import ParcoursReflexeCyber from '@anssi-portail/msc/ParcoursReflexeCyber.svelte';
 
   const urlBase = import.meta.env.VITE_API_URL;
 </script>

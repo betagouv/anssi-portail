@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { récupèreStatistiquesMSC } from '$msc/passerelles/statistiquesMSC';
-  import Lien from '$msc/ui/Lien.svelte';
   import { onMount } from 'svelte';
+
+  import { récupèreStatistiquesMSC } from '$lib/passerelles/statistiquesMSC';
+  import Lien from '$lib/ui/Lien.svelte';
 
   import IllustrationNonRégulé from './IllustrationNonRegule.svelte';
 
@@ -56,7 +57,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../../front/assets/styles/responsive' as *;
+  @use '../../../../styles/responsive' as *;
 
   .contenu {
     display: grid;

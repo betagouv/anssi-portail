@@ -1,10 +1,11 @@
 <script lang="ts">
-  import CarteItem from '$msc/catalogue/CarteItem.svelte';
-  import type { Guide } from '$msc/catalogue/Guide.types';
-  import { guidePourCarteItem } from '$msc/catalogue/guides/guide';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import CarteItem from '$lib/catalogue/CarteItem.svelte';
+  import type { Guide } from '$lib/catalogue/Guide.types';
+  import { guidePourCarteItem } from '$lib/catalogue/guides/guide';
 
   import SqueletteCarteGuide from './SqueletteCarteGuide.svelte';
 
@@ -40,7 +41,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive.scss' as *;
+  @use '../../../styles/responsive.scss' as *;
 
   .grille-cartes {
     display: grid;

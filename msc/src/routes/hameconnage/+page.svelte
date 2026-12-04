@@ -1,6 +1,6 @@
 <script lang="ts">
-  import HerosRiche from '$msc/ui/HerosRiche.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
+  import HerosRiche from '$lib/ui/HerosRiche.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   import IllustrationHerosHameconnage from './animation/IllustrationHerosHameconnage.svelte';
 </script>

@@ -1,14 +1,15 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
-  import type { ReponseCreationSessionGroupe } from '$msc/test-maturite/SessionGroupe';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import ChampTexte from '$msc/ui/ChampTexte.svelte';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Formulaire from '$msc/ui/Formulaire.svelte';
-  import Heros from '$msc/ui/Heros.svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import type { ReponseCreationSessionGroupe } from '$lib/test-maturite/SessionGroupe';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import ChampTexte from '$lib/ui/ChampTexte.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import Formulaire from '$lib/ui/Formulaire.svelte';
+  import Heros from '$lib/ui/Heros.svelte';
 
   import ModaleNouvelleSessionGroupe from './ModaleNouvelleSessionGroupe.svelte';
 
@@ -120,7 +121,7 @@
 </div>
 
 <style lang="scss">
-  @use 'responsive' as *;
+  @use '../../styles/responsive' as *;
 
   .contenu-section {
     padding: 56px 0 56px;

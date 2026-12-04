@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import Page404 from '$msc/ui/404.svelte';
+
+  import Page404 from '$lib/ui/404.svelte';
 </script>
 
 {#if page.status === 404}

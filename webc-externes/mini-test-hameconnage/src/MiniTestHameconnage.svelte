@@ -6,7 +6,7 @@
 />
 
 <script lang="ts">
-  import TestHameconnage from '@anssi-portail/svelte/src/mini-tests/hameconnage/TestHameconnage.svelte';
+  import TestHameconnage from '@anssi-portail/msc/TestHameconnage.svelte';
 
   const urlBase = import.meta.env.VITE_API_URL;
 </script>

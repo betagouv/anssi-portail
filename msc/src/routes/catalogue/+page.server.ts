@@ -1,9 +1,10 @@
-import { itemsCyber } from '$lib/fiches/registre';
-import type { ItemCyber, RepartitionParBesoin } from '$msc/catalogue/Catalogue.types';
-import type { Guide } from '$msc/catalogue/Guide.types';
 import { load as lireYaml } from 'js-yaml';
 
-import catégories from '../../../../front/_data/catalogue.yml?raw';
+import type { ItemCyber, RepartitionParBesoin } from '$lib/catalogue/Catalogue.types';
+import type { Guide } from '$lib/catalogue/Guide.types';
+import catégories from '$lib/donnees/catalogue.yml?raw';
+import { itemsCyber } from '$lib/fiches/registre';
+
 import type { PageServerLoad } from './$types';
 
 const repartition = lireYaml(catégories) as RepartitionParBesoin;

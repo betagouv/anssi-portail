@@ -1,8 +1,8 @@
 <script lang="ts">
   import PopoverLienVersParcoursAllégé from '$lib/catalogue/guides/PopoverLienVersParcoursAllege.svelte';
-  import Alerte from '$msc/ui/Alerte.svelte';
-  import FilAriane from '$msc/ui/FilAriane.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
+  import Alerte from '$lib/ui/Alerte.svelte';
+  import FilAriane from '$lib/ui/FilAriane.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 </script>
 
 <div id="confirmation-abonnement-infolettre">
@@ -29,8 +29,8 @@
 <PopoverLienVersParcoursAllégé />
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
-  @use '../../../../front/assets/styles/grille' as *;
+  @use '../../styles/responsive' as *;
+  @use '../../styles/grille' as *;
 
   .lien {
     align-self: center;

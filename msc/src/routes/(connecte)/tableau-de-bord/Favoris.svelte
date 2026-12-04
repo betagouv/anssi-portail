@@ -1,10 +1,11 @@
 <script lang="ts">
-  import CarteItem from '$msc/catalogue/CarteItem.svelte';
-  import { chargeGuidesDansLeStore } from '$msc/catalogue/stores/guides/guides.store';
-  import { itemsCatalogueEnFavori } from '$msc/catalogue/stores/itemsCatalogueEnFavori';
-  import Lien from '$msc/ui/Lien.svelte';
-  import { détecteRendu } from '$msc/utils/rendu.svelte';
   import { onMount } from 'svelte';
+
+  import CarteItem from '$lib/catalogue/CarteItem.svelte';
+  import { chargeGuidesDansLeStore } from '$lib/catalogue/stores/guides/guides.store';
+  import { itemsCatalogueEnFavori } from '$lib/catalogue/stores/itemsCatalogueEnFavori';
+  import Lien from '$lib/ui/Lien.svelte';
+  import { détecteRendu } from '$lib/utils/rendu.svelte';
 
   import TitreDeSection from './TitreDeSection.svelte';
 
@@ -34,7 +35,7 @@
 {/if}
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .favoris {
     display: grid;

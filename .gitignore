@@ -32,4 +32,5 @@ back/test-results
 back/playwright-report
 
 # Assets générés pour SvelteKit
-/msc/static/
+/msc/static/assets/styles/
+/msc/static/assets/sitemap.xml
