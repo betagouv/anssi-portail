@@ -80,6 +80,26 @@ describe('La cohabitation de SvelteKit avec Express', () => {
     await request(serveur).get('/mentions-legales').set('Cookie', cookie).expect(200);
   });
 
+  it('adapte le lien vers la maturité à la session dès le rendu des mini-tests', async () => {
+    const entrepotUtilisateur = new EntrepotUtilisateurMemoire();
+    await entrepotUtilisateur.ajoute(jeanneDupont);
+    const serveur = creeServeur({ ...configuration, middleware, entrepotUtilisateur });
+    const [anonyme, connectée] = await Promise.all([
+      request(serveur).get('/faire-le-test').expect(200),
+      request(serveur)
+        .get('/faire-le-test')
+        .set('Cookie', encodeSession({ email: jeanneDupont.email, token: 'valide' }))
+        .expect(200),
+    ]);
+
+    expect(anonyme.text).toMatch(
+      /data-cible="MaturiteCyber"[^>]*>(?:(?!data-cible=)[\s\S])*?<a[^>]*href="\/test-maturite"/u
+    );
+    expect(connectée.text).toMatch(
+      /data-cible="MaturiteCyber"[^>]*>(?:(?!data-cible=)[\s\S])*?<a[^>]*href="\/ma-maturite"/u
+    );
+  });
+
   it('rend la campagne et isole les identités de deux requêtes concurrentes', async () => {
     const entrepotUtilisateur = new EntrepotUtilisateurMemoire();
     await Promise.all([entrepotUtilisateur.ajoute(jeanneDupont), entrepotUtilisateur.ajoute(hectorDurant)]);

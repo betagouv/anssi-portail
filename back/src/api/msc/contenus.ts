@@ -50,11 +50,12 @@ export const contenus = ({
     };
   },
   async financement(id?: string) {
-    if (!id) return { financementsInitiaux: await entrepotFinancement.tous() };
+    if (!id)
+      return { financementsInitiaux: (await entrepotFinancement.tous()).map((financement) => ({ ...financement })) };
     const financement = await entrepotFinancement.parId(Number(id));
     if (!financement) return;
     return {
-      financementInitial: financement,
+      financementInitial: { ...financement },
       seo: {
         titre: `${financement.nom} | MesServicesCyber`,
         nom: financement.nom,

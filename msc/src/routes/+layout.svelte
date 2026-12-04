@@ -1,7 +1,7 @@
 <script lang="ts">
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
-  import { onMount, setContext } from 'svelte';
+  import { onMount, setContext, untrack } from 'svelte';
   import { toStore } from 'svelte/store';
 
   import AvisUtilisateur from '$lib/avis-utilisateur/AvisUtilisateur.svelte';
@@ -24,6 +24,7 @@
     'profilMSC',
     toStore(() => data.profil)
   );
+  setContext('location', new URL(untrack(() => data.origine)));
   let avisVisible = $state(false);
   const cdn =
     'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com/' + import.meta.env.VERSION_KIT_UI;
