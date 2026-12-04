@@ -31,21 +31,24 @@
   <EtMaintenant niveauDeRégulation={resultat.regulation} />
 
   {#if resultat.regulation === 'Regule'}
-    <div class="cartes">
-      <dsfr-card
-        title="Accéder à la liste d'exigences applicables à ReCyF (NIS&nbsp;2)"
-        description="Découvrez la liste d'exigences applicables à ReCyF (NIS&nbsp;2) pour atteindre les objectifs de sécurité fixés par NIS&nbsp;2 ainsi que l'outil de comparaison de référentiels."
-        hasDescription
-        href="/nis2#exigences"
-        enlarge="true"
-      ></dsfr-card>
-      <dsfr-card
-        title="S'abonner à la Newsletter MesServicesCyber"
-        description="Restez informé des dernières actualités de la directive NIS&nbsp;2 et autres actualités."
-        hasDescription
-        href="/abonnement-infolettre?adresseRetour=/nis2"
-        enlarge="true"
-      ></dsfr-card>
+    <div class="ressources-utiles">
+      <h2 class="fr-h5">Ressources utiles</h2>
+      <div class="cartes">
+        <dsfr-card
+          title="Accéder à la liste d'exigences applicables à ReCyF (NIS&nbsp;2)"
+          description="Découvrez la liste d'exigences applicables à ReCyF (NIS&nbsp;2) pour atteindre les objectifs de sécurité fixés par NIS&nbsp;2 ainsi que l'outil de comparaison de référentiels."
+          hasDescription
+          href="/nis2#exigences"
+          enlarge="true"
+        ></dsfr-card>
+        <dsfr-card
+          title="S'abonner à la Newsletter MesServicesCyber"
+          description="Restez informé des dernières actualités de la directive NIS&nbsp;2 et autres actualités."
+          hasDescription
+          href="/abonnement-infolettre?adresseRetour=/nis2"
+          enlarge="true"
+        ></dsfr-card>
+      </div>
     </div>
   {/if}
 </div>
@@ -62,6 +65,8 @@
     flex-direction: column;
 
     @include a-partir-de(lg) {
+      padding: 0;
+
       max-width: taille-pour-colonnes(8);
     }
 
@@ -72,28 +77,34 @@
       padding: 2rem 0;
     }
 
-    .cartes {
+    .ressources-utiles {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 1.5rem;
       padding: 3rem 0;
 
-      dsfr-card {
-        min-height: auto;
+      h2 {
+        margin: 0;
       }
 
-      @include a-partir-de(lg) {
-        flex-direction: row;
-        justify-content: center;
-        gap: 24px;
-
-        width: 100vw;
-        margin-left: calc(50% - 50vw);
-        margin-right: calc(50% - 50vw);
+      .cartes {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
 
         dsfr-card {
-          width: taille-pour-colonnes(4);
-          max-width: 486px;
+          min-height: auto;
+        }
+
+        @include a-partir-de(lg) {
+          flex-direction: row;
+          justify-content: center;
+          gap: 1.5rem;
+
+          dsfr-card {
+            width: 100%;
+            max-width: 486px;
+          }
         }
       }
     }
