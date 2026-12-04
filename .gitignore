@@ -30,3 +30,6 @@ back/test-accessibilite/rapport
 back/test-accessibilite/screenshots
 back/test-results
 back/playwright-report
+
+# Assets générés pour SvelteKit
+/msc/static/
