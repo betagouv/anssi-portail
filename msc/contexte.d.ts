@@ -6,6 +6,11 @@ import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMin
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
+  documentsGuide: {
+    liste: (id: string) => Promise<Response>;
+    ajoute: (requête: Request, id: string) => Promise<Response>;
+    supprime: (requête: Request, id: string, nom: string) => Promise<Response>;
+  };
   créeDemandeAide: (requête: Request) => Promise<Response>;
   listeFinancements: () => Promise<RésuméFinancement[]>;
   comptes: {

@@ -13,7 +13,6 @@ import { enregistreRouteDansExpress } from './enregistreRoutes.js';
 import { configureLesCookies } from './middlewares/cookies.js';
 import { configureLaGestionDErreur } from './middlewares/gestionDErreurs.js';
 import { configureLeRateLimit } from './middlewares/rateLimit.js';
-import { enregistreLesRoutesAPI } from './routes/API/index.js';
 import { enregistreLesFichiersStatiques } from './routes/fichiersStatiques.js';
 import { enregistreLesRedirections } from './routes/redirections.js';
 import { pagesStatiquesDuSitemap } from './routes/statiques.js';
@@ -22,6 +21,7 @@ import {
   enregistreConnexionSvelteKit,
   enregistreLesAssetsKit,
   enregistreSvelteKit,
+  estDeleteSvelteKit,
   estPostSvelteKit,
   estPutSvelteKit,
   pagesDuSitemapKit,
@@ -39,7 +39,8 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   app.use((requête, réponse, suite) => {
     if (
       (requête.method === 'POST' && estPostSvelteKit(requête.path)) ||
-      (requête.method === 'PUT' && estPutSvelteKit(requête.path))
+      (requête.method === 'PUT' && estPutSvelteKit(requête.path)) ||
+      (requête.method === 'DELETE' && estDeleteSvelteKit(requête.path))
     ) {
       return suite();
     }
@@ -65,7 +66,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
     suite();
   });
   enregistreSvelteKit(app, configurationServeur, délègue);
-  enregistreLesRoutesAPI(app, configurationServeur);
 
   const enregistreRoute = enregistreRouteDansExpress(app);
 
