@@ -12,6 +12,7 @@ import type { Utilisateur } from '@metier/utilisateur.js';
 import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
 import { annuaire } from '../../annuaire/annuaire.js';
+import { chargeDocumentPublic } from '../../chargeDocumentPublic.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { apiDocumentsGuide } from '../../guides/apiDocumentsGuide.js';
 import { listeFinancements } from '../../listeFinancements.js';
@@ -100,6 +101,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
   const comptes = apiComptes(configuration);
+  const documentPublic = chargeDocumentPublic(configuration);
   const documentsGuide = apiDocumentsGuide(configuration);
   const créeDemandeAide = creeDemandeAide(configuration);
   const financements = listeFinancements(configuration);
@@ -140,6 +142,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
       contenus: contenusMSC,
       nis2,
       comptes,
+      chargeDocumentPublic: documentPublic,
       documentsGuide: {
         liste: (id) => documentsGuide.liste(id, req.utilisateur, session?.connexionAvecMFA),
         ajoute: (requête, id) => documentsGuide.ajoute(requête, id, req.utilisateur, session?.connexionAvecMFA),
@@ -373,6 +376,8 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       ...chemins,
       /^\/{2,}$/u,
       '/robots.txt',
+      /^\/documents-guides\/.+/u,
+      /^\/(?:documents-ressources|visas)\/[^/]+\/?$/u,
       '/llms.txt',
       '/api/informations-creation-compte',
       '/api/repartition-resultats-test',

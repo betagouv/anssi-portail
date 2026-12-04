@@ -6,6 +6,11 @@ import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMin
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
+  chargeDocumentPublic: (
+    requête: Request,
+    nom: string,
+    bucket: 'GUIDES' | 'RESSOURCES_CYBER' | 'VISAS'
+  ) => Promise<Response>;
   documentsGuide: {
     liste: (id: string) => Promise<Response>;
     ajoute: (requête: Request, id: string) => Promise<Response>;
