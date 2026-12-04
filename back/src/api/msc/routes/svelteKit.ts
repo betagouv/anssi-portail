@@ -11,6 +11,7 @@ import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
+import { apiNis2 } from '../../nis2/apiNis2.js';
 import { proConnect } from '../../oidc/proConnect.js';
 import { previsionMaintenance } from '../../previsionMaintenance.js';
 import { préparePageConnexion } from '../../ressourcePageConnexion.js';
@@ -21,7 +22,7 @@ import { favoris } from '../favoris.js';
 import { chargeProfil } from '../profil.js';
 import { cheminsPublications, publications } from '../publications.js';
 
-export const routesPostSvelteKit = [...cheminsPublications, '/api/favoris'];
+export const routesPostSvelteKit = [...cheminsPublications, '/api/favoris', '/api/simulateur-nis2'];
 
 const entêteProtocoleInterne = 'x-msc-proto';
 process.env.PROTOCOL_HEADER ??= entêteProtocoleInterne;
@@ -50,6 +51,7 @@ const canonique: RequestHandler = (req, res, next) => {
 export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
   const favorisMSC = favoris(configuration);
+  const nis2 = apiNis2(configuration);
   const publicationsMSC = publications(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
   const authentifieProConnect = proConnect(configuration);
@@ -81,6 +83,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
 
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
+      nis2,
       chargeProfil: () => chargeProfil(req.utilisateur, session?.connexionAvecMFA),
       favoris: {
         liste: async () => favorisMSC.liste(req.utilisateur ?? (await chercheUtilisateur())),
@@ -191,6 +194,8 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
 
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit.
   app.post(cheminsPublications, canonique, délègue);
+  // eslint-disable-next-line regles-eslint/route-sans-validation -- Le questionnaire est validé par le handler Kit.
+  app.post('/api/simulateur-nis2', canonique, délègue);
 
   const { verifieJWT, ajouteUtilisateurARequete } = configuration.middleware;
   const ajouteUtilisateur = ajouteUtilisateurARequete(
@@ -214,6 +219,8 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       '/api/contacts',
       '/api/sante-guides',
       '/api/observatoire',
+      '/api/exigences-nis2',
+      '/api/exigences-nis2.csv',
       /^\/api\/favoris-partages\/[^/]+\/?$/u,
       /^\/api\/guides(?:\/[^/]+(?:\/memes-collections)?)?\/?$/u,
       /^\/api\/articles(?:\/[^/]+)?\/?$/u,
