@@ -6,8 +6,8 @@ puis écriture du composant Svelte.
 
     python3 preparer_illustration.py export.svg \
       --composant SectionModules \
-      --sortie front/lib-svelte/src/parcours-securisation/animation \
-      --images front/assets/images/parcours-securisation/animation
+      --sortie msc/src/lib/parcours-securisation/animation \
+      --images msc/static/assets/images/parcours-securisation/animation
 """
 
 import argparse

@@ -23,7 +23,7 @@ Avant modification, identifier cible :
 - nouvelle page publique.
 
 Pour nouvelle page ou route, utiliser `ajouter-page-publique` pour câblage
-Jekyll/Svelte/Express. Ne pas dupliquer ce câblage ici.
+SvelteKit.
 
 Inspecter code cible, composants voisins et styles existants avant extraction
 Figma. Éviter composant nouveau si variante existante couvre besoin.
@@ -84,8 +84,8 @@ Règles impératives :
 - Placer `<script lang="ts">` avant markup, puis `<style lang="scss">`.
 - Utiliser noms français explicites.
 - Éviter styles inline, `!important` et commentaires évidents.
-- Réutiliser mixins de `front/assets/styles/responsive.scss` et fonctions de
-  `front/assets/styles/grille.scss`.
+- Réutiliser mixins de `msc/src/styles/_responsive.scss` et fonctions de
+  `msc/src/styles/_grille.scss`.
 - Extraire composant local si fragment se répète dans même domaine ; déplacer
   vers `src/ui/` seulement si plusieurs pages le partagent réellement.
 

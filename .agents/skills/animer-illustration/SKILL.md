@@ -42,8 +42,8 @@ vectorisé. Un aplat ne peut pas se dessiner progressivement.
 ```bash
 python3 .agents/skills/animer-illustration/scripts/preparer_illustration.py <export.svg> \
   --composant SectionMachin \
-  --sortie front/lib-svelte/src/<domaine>/animation \
-  --images front/assets/images/<domaine>/animation
+  --sortie msc/src/lib/<domaine>/animation \
+  --images msc/static/assets/images/<domaine>/animation
 ```
 
 Le script nomme les calques en classes, isole les filtres, recolle les tracés,
@@ -57,8 +57,8 @@ Figma.
 Puis formater et contrôler :
 
 ```bash
-pnpm --filter @anssi-portail/svelte exec prettier --write <composant>
-python3 .agents/skills/animer-illustration/scripts/auditer_traces.py front/lib-svelte/src
+pnpm --filter @anssi-portail/msc exec prettier --write <composant>
+python3 .agents/skills/animer-illustration/scripts/auditer_traces.py msc/src/lib
 ```
 
 ### 3. Créer le composant enveloppe
@@ -102,7 +102,7 @@ scènes. Une cinématique d'entrée jouée une fois n'en a pas besoin.
 - vérifier si l'image statique remplacée sert ailleurs avant de la supprimer.
 
 ```bash
-grep -rn "<nom-image>" front back --include="*.svelte" --include="*.html" | grep -v /_site/
+rg -n "<nom-image>" msc back -g "*.svelte" -g "*.html"
 git status --porcelain   # aucun .svg source ne doit rester indexé
 ```
 
@@ -124,6 +124,6 @@ réduit.
 Contrôle minimal avant de rendre la main :
 
 ```bash
-python3 .agents/skills/animer-illustration/scripts/auditer_traces.py front/lib-svelte/src
-pnpm lint && pnpm --filter @anssi-portail/svelte build
+python3 .agents/skills/animer-illustration/scripts/auditer_traces.py msc/src/lib
+pnpm lint && pnpm --filter @anssi-portail/msc build
 ```

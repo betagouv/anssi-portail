@@ -4,19 +4,18 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Project Overview
 
-**anssi-portail** is a monorepo containing the ANSSI web portal: a backend API server (Node.js/Express/TypeScript) with PostgreSQL, and a SvelteKit frontend.
+**anssi-portail** is a monorepo containing the ANSSI web portal: a SvelteKit application served by Node.js, backed by PostgreSQL.
 
 **Tech stack:**
 
-- Backend: Node.js (>=24), TypeScript, Express, PostgreSQL
+- Backend: Node.js 26, TypeScript, PostgreSQL
 - Frontend: SvelteKit
 - Package manager: pnpm
-- Deployment: Docker (multi-stage), CleverCloud
+- Deployment: Clever Cloud
 
 ## Workspace Modules
 
-- [back/](back/AGENTS.md) - Express API server, database, business logic
-- [msc/](msc/AGENTS.md) - SvelteKit routes, shared Svelte components and public assets
+- [msc/](msc/AGENTS.md) - SvelteKit routes, Svelte components, public assets, Node HTTP server and database
 - [mise-a-jour-financements/](mise-a-jour-financements/AGENTS.md) - Data sync utility for financing information
 - [webc-externes/demande-diag/](webc-externes/demande-diag/AGENTS.md) - Web Component for diagnostic questionnaire
 - [comparaison-grist/](comparaison-grist/AGENTS.md) - Utility for comparing content with Grist spreadsheets
@@ -35,7 +34,7 @@ pnpm migre-bdd                        # Database migrations
 pnpm admin:dev                        # Initialize hashing secrets
 
 # Development
-pnpm dev                              # Backend, SvelteKit build watcher and database
+pnpm dev                              # Backend with Vite HMR, public styles and database
 pnpm build && pnpm start              # Production mode
 
 # Quality

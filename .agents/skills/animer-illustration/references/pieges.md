@@ -102,7 +102,7 @@ provisoire doit conserver l'extension finale, et la moulinette vérifie avec
 Contrôler le format, pas seulement l'existence ou le poids du fichier :
 
 ```bash
-identify -format '%f %m %wx%h %b\n' front/assets/images/**/animation/*.avif
+identify -format '%f %m %wx%h %b\n' msc/static/assets/images/**/animation/*.avif
 ```
 
 ## Production
@@ -116,5 +116,4 @@ illustrations invisibles sur Chrome en environnement déployé.
 mégaoctets de base64. Le supprimer après traitement, et vérifier qu'il n'est pas
 resté indexé : `git status --porcelain` ne doit montrer aucun `.svg` source.
 
-**Fichiers tronqués.** Jekyll en mode watch copie les fichiers pendant leur
-écriture. Les AVIF sont écrits de façon atomique par la moulinette.
+**Fichiers tronqués.** Écrire les AVIF de façon atomique pour éviter que le build lise un fichier incomplet.
