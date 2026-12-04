@@ -13,5 +13,5 @@ export const load: PageServerLoad = async ({ locals }) => ({
   afficheEncartParcours: !(await locals.chargeProfilNavigation())?.parcoursSecurisation.parcoursActuel,
   itemsCyber: itemsCyber as ItemCyber[],
   repartition,
-  guides: (await locals.chargeGuidesCatalogue()) as Guide[],
+  guides: ((await locals.contenus.guidesPubliés([])) ?? []) as Guide[],
 });

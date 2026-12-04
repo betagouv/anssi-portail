@@ -11,6 +11,8 @@ export interface ContexteMSC {
   };
   contenus: {
     chargeContacts: () => Promise<unknown>;
+    guidesPubliés: (mode: string[]) => Promise<unknown[] | undefined>;
+    guidesDeMêmesCollections: (slug: string) => Promise<unknown[] | undefined>;
     contacts: (
       région?: string
     ) => Promise<{ contactsInitiaux: unknown; regionInitiale: string; seo?: Métadonnées } | undefined>;
@@ -34,7 +36,6 @@ export interface ContexteMSC {
   chargeObservatoire: (
     paramètres: Record<string, string | string[]>
   ) => Promise<{ erreurs: unknown } | { données: unknown }>;
-  chargeGuidesCatalogue: () => Promise<unknown[]>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;
   sessionAuthentifiée: boolean;
   proConnect: {

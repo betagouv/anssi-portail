@@ -5,5 +5,5 @@ import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => ({
   exigences: (await locals.chargeExigencesNis2()) as Exigence[],
-  guides: (await locals.chargeGuidesCatalogue()) as Guide[],
+  guides: ((await locals.contenus.guidesPubliés([])) ?? []) as Guide[],
 });
