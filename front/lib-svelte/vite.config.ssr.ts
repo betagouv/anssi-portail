@@ -22,8 +22,6 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     'popover-lien-vers-parcours-allege-pour-reflexes-cyber':
       'src/catalogue/guides/PopoverLienVersParcoursAllegePourReflexesCyber.svelte',
     'demande-aide-mon-aide-cyber': 'src/demande-aide-mon-aide-cyber/DemandeAideMAC.svelte',
-    'heros-accueil': 'src/accueil/HerosAccueil.svelte',
-    'proteger-organisation': 'src/accueil/ProtegerOrganisation.svelte',
     'illustration-connexion-inscription': 'src/connexion/IllustrationConnexionInscription.svelte',
     'conseils-cyber': 'src/conseils-cyber/ConseilsCyber.svelte',
     'entete-site': 'src/ui/EnteteSite.svelte',
