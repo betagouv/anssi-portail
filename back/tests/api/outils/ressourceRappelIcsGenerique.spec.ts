@@ -18,6 +18,7 @@ import { jeanneDupont } from '../objetsPretsALEmploi.js';
 
 const rappelRevueComptesUtilisateurs = 'rappel-revue-comptes-utilisateurs.ics';
 const rappelRevueDroitsDAccès = 'rappel-revue-droits-d-acces.ics';
+const rappelMiseAJourCartographie = 'rappel-mise-a-jour-cartographie.ics';
 
 describe('La ressource générique de rappel ICS', () => {
   const outilsIcs = [
@@ -28,6 +29,7 @@ describe('La ressource générique de rappel ICS', () => {
     'rappel-mise-a-jour-inventaire-composants-obsoletes.ics',
     rappelRevueComptesUtilisateurs,
     rappelRevueDroitsDAccès,
+    rappelMiseAJourCartographie,
   ] satisfies Outil[];
 
   let serveur: Express;
@@ -108,6 +110,18 @@ describe('La ressource générique de rappel ICS', () => {
         "Les droits d'administration sont-ils limités aux personnes qui en ont réellement besoin ?",
         'Les responsables de chaque application ou équipement ont-ils validé la liste ?',
         'personnes ayant validé, modifications effectuées.',
+      ],
+    },
+    {
+      outil: rappelMiseAJourCartographie,
+      titre: "MesServicesCyber - Mettre à jour la cartographie du système d'information",
+      alarme: "RAPPEL : mettre à jour la cartographie du système d'information",
+      pointsDeRevue: [
+        "De nouvelles activités ou applications sont-elles apparues, d'autres ont-elles été arrêtées ?",
+        "Les équipements, les serveurs, le réseau ou l'hébergement ont-ils changé ?",
+        "Les flux entre applications et les interconnexions avec l'extérieur sont-ils toujours les mêmes ?",
+        'Le responsable de la cartographie est-il toujours le même ?',
+        "remplacer la version papier conservée à l'abri du système d'information.",
       ],
     },
   ])('programme le rappel annuel $outil avec ses consignes', async ({ outil, titre, alarme, pointsDeRevue }) => {
