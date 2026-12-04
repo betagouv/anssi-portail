@@ -16,19 +16,21 @@
   let { resumes, precisions }: Props = $props();
 </script>
 
-<div class="points-attention">
-  <Accordeon id="points-attention-details" libelle="Points d'attention" estOuvert={true}>
-    {#each resumes as resume, i (i)}
-      <p>{TextesDesResumes[resume]}</p>
-    {/each}
+{#if resumes.length !== 0 || precisions.length !== 0}
+  <div class="points-attention">
+    <Accordeon id="points-attention-details" libelle="Points d'attention" estOuvert={true}>
+      {#each resumes as resume, i (i)}
+        <p>{TextesDesResumes[resume]}</p>
+      {/each}
 
-    {#each precisions as p, i (i)}
-      <h6>{Precisions[p].titre}</h6>
-      <!-- eslint-disable svelte/no-at-html-tags -->
-      <p>{@html aseptiseHtml(Precisions[p].texte)}</p>
-    {/each}
-  </Accordeon>
-</div>
+      {#each precisions as p, i (i)}
+        <h6>{Precisions[p].titre}</h6>
+        <!-- eslint-disable svelte/no-at-html-tags -->
+        <p>{@html aseptiseHtml(Precisions[p].texte)}</p>
+      {/each}
+    </Accordeon>
+  </div>
+{/if}
 
 <style lang="scss">
   .points-attention {
