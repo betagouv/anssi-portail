@@ -4,6 +4,10 @@ import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
+  outils: {
+    télécharge: (nom: string) => Promise<Response>;
+    enregistreRetour: (requête: Request, outil: string) => Promise<Response>;
+  };
   nis2: {
     simulation: (requête: Request) => Promise<Response>;
     exigences: (paramètres: URLSearchParams, format: 'json' | 'csv') => Promise<Response>;

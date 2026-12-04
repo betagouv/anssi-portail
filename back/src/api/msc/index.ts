@@ -22,9 +22,9 @@ import {
   enregistreConnexionSvelteKit,
   enregistreLesAssetsKit,
   enregistreSvelteKit,
+  estPostSvelteKit,
   pagesDuSitemapKit,
   rendUnePageDeStatut,
-  routesPostSvelteKit,
 } from './routes/svelteKit.js';
 import { enregistreLesVisas } from './routes/visas.js';
 
@@ -36,7 +36,7 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   app.use(compression());
   const parseLeJsonExpress = json();
   app.use((requête, réponse, suite) => {
-    if (requête.method === 'POST' && routesPostSvelteKit.includes(requête.path.toLowerCase().replace(/\/+$/u, ''))) {
+    if (requête.method === 'POST' && estPostSvelteKit(requête.path)) {
       return suite();
     }
     return parseLeJsonExpress(requête, réponse, suite);
