@@ -1,10 +1,12 @@
 import type { Article } from '../back/src/metier/blog/article.js';
 import type { RésuméArticle } from '../back/src/metier/blog/resumeArticle.js';
+import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
+  listeFinancements: () => Promise<RésuméFinancement[]>;
   comptes: {
     créeCompte: (requête: Request, paramètres: URLSearchParams) => Promise<Response>;
     informationsCréation: (jetons: string[]) => Promise<Response>;
@@ -59,6 +61,7 @@ export interface ContexteMSC {
     retourExpérience: (requête: Request) => Promise<Response>;
   };
   contenus: {
+    commenteArticle: (requête: Request, slug: string) => Promise<Response>;
     chargeContacts: () => Promise<unknown>;
     guidesPubliés: (mode: string[]) => Promise<unknown[] | undefined>;
     guidesDeMêmesCollections: (slug: string) => Promise<unknown[] | undefined>;
@@ -66,9 +69,7 @@ export interface ContexteMSC {
       région?: string
     ) => Promise<{ contactsInitiaux: unknown; regionInitiale: string; seo?: Métadonnées } | undefined>;
     guide: (id: string) => Promise<{ guideInitial: unknown; seo: Métadonnées } | undefined>;
-    financement: (
-      id?: string
-    ) => Promise<{ financementInitial?: unknown; financementsInitiaux?: unknown; seo?: Métadonnées } | undefined>;
+    financement: (id: string) => Promise<{ financementInitial: Financement; seo: Métadonnées } | undefined>;
     articles: () => Promise<RésuméArticle[]>;
     article: (slug: string) => Promise<{ articlePréchargé: Article; seo: Métadonnées } | undefined>;
   };

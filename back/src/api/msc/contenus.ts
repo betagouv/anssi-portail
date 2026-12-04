@@ -2,11 +2,14 @@ import DOMPurify from 'isomorphic-dompurify';
 
 import { libellesRegionsContacts } from '@metier/contacts/libellesRegions.js';
 import { estCodeRegion } from '@metier/referentielRegions.js';
+import { RetourArticleDonné } from '@bus/evenements/retourArticleDonne.js';
 
 import { guidePresentation } from '../../presentation/guides/guidePresentation.js';
+import { schemaRessourceRetourArticle } from '../blog/ressourceRetourArticle.schema.js';
 import type { ConfigurationServeur } from '../configurationServeur.js';
 import { schemaRessourceGuides } from '../guides/ressourceGuides.schema.js';
 import { schemaParametersRessourceGuidesMemesCollections } from '../guides/ressourceGuidesMemesCollections.schema.js';
+import { valideLeCorpsJSON } from './corpsJson.js';
 
 const contactsDe = async (entrepôt: ConfigurationServeur['entrepôtContact']) => ({
   regionaux: await entrepôt.régionaux(),
@@ -16,6 +19,7 @@ const contactsDe = async (entrepôt: ConfigurationServeur['entrepôtContact']) =
 
 export const contenus = ({
   adaptateurEnvironnement,
+  busEvenements,
   entrepôtContact,
   entrepôtArticle,
   entrepotFinancement,
@@ -64,9 +68,7 @@ export const contenus = ({
       },
     };
   },
-  async financement(id?: string) {
-    if (!id)
-      return { financementsInitiaux: (await entrepotFinancement.tous()).map((financement) => ({ ...financement })) };
+  async financement(id: string) {
     const financement = await entrepotFinancement.parId(Number(id));
     if (!financement) return;
     return {
@@ -77,6 +79,15 @@ export const contenus = ({
         description: `${financement.nom} (${financement.périmètresGéographiques})`,
       },
     };
+  },
+  async commenteArticle(requête: Request, slug: string) {
+    const validation = await valideLeCorpsJSON(requête, schemaRessourceRetourArticle);
+    if ('erreur' in validation) return validation.erreur;
+    if (!(await entrepôtArticle.articleDeBlogExiste(slug))) return new Response('Not Found', { status: 404 });
+
+    const { retour, commentaire } = validation.données;
+    await busEvenements.publie(new RetourArticleDonné({ slug, retour, ...(retour === 'NEGATIF' && { commentaire }) }));
+    return new Response(null, { status: 201 });
   },
   articles: () => entrepôtArticle.tousLesArticlesDeBlog(),
   async article(slug: string) {

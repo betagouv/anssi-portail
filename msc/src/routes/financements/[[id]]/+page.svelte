@@ -1,22 +1,17 @@
 <script lang="ts">
-  import type { ComponentProps } from 'svelte';
-
-  import Financements from '$lib/financements/Financements.svelte';
-
   import type { PageProps } from './$types';
+  import DetailsFinancement from './DetailsFinancement.svelte';
+  import ListeDesFinancements from './ListeDesFinancements.svelte';
 
-  let { data }: PageProps = $props();
+  const { data }: PageProps = $props();
 </script>
 
 <div id="financements">
-  {#key data}
-    <Financements
-      financementInitial={'financementInitial' in data
-        ? (data.financementInitial as ComponentProps<typeof Financements>['financementInitial'])
-        : undefined}
-      financementsInitiaux={'financementsInitiaux' in data
-        ? (data.financementsInitiaux as ComponentProps<typeof Financements>['financementsInitiaux'])
-        : undefined}
-    />
-  {/key}
+  {#if data.financementInitial}
+    {#key data.financementInitial.id}
+      <DetailsFinancement financement={data.financementInitial} />
+    {/key}
+  {:else}
+    <ListeDesFinancements financements={data.financements} />
+  {/if}
 </div>

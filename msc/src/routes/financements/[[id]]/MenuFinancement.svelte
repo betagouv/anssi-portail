@@ -1,11 +1,14 @@
 <script lang="ts">
+  import { DsfrTag } from '@lab-anssi/ui-kit';
+
   interface Props {
-    dictionnaireAncreLibelle: Record<string, string>;
+    sections: { ancre: string; titre: string }[];
+    sectionActive?: string;
     mode: 'desktop' | 'mobile';
     tags: string[] | undefined;
   }
 
-  let { dictionnaireAncreLibelle, mode, tags = [] }: Props = $props();
+  let { sections, sectionActive, mode, tags = [] }: Props = $props();
   let detailsElement: HTMLDetailsElement | undefined = $state();
 
   const fermeSommaire = () => {
@@ -21,14 +24,14 @@
       <summary>
         <div class="entete-filtres">
           <img class="menu" src="/assets/images/icone-menu-lateral.svg" width="16" height="16" alt="" />
-          <span id="section-active" class="titre-menu">Objectifs</span>
+          <span class="titre-menu">{sections.find((s) => s.ancre === sectionActive)?.titre}</span>
           <img class="chevron" src="/assets/images/icone-chevron-bas.svg" width="16" height="16" alt="" />
         </div>
       </summary>
       <ul>
-        {#each Object.entries(dictionnaireAncreLibelle) as [ancre, libelle] (ancre)}
-          <li>
-            <a href={`#${ancre}`} onclick={fermeSommaire}>{libelle}</a>
+        {#each sections as { ancre, titre } (ancre)}
+          <li class:actif={ancre === sectionActive}>
+            <a href={`#${ancre}`} onclick={fermeSommaire}>{titre}</a>
           </li>
         {/each}
       </ul>
@@ -37,18 +40,16 @@
 {:else}
   <div class="sommaire sommaire-deplie">
     <ul>
-      {#each Object.entries(dictionnaireAncreLibelle) as [ancre, libelle] (ancre)}
-        <li>
-          <a href={`#${ancre}`}>{libelle}</a>
+      {#each sections as { ancre, titre } (ancre)}
+        <li class:actif={ancre === sectionActive}>
+          <a href={`#${ancre}`}>{titre}</a>
         </li>
       {/each}
     </ul>
     <p class="titreTags">tags</p>
     <div class="tags">
       {#each tags as tag (tag)}
-        <dsfr-tag type="accent" accent="yellow-tournesol" size="sm" label={tag}>
-          <span slot="seo">{tag}</span>
-        </dsfr-tag>
+        <DsfrTag accent="yellow-tournesol" size="sm" label={tag} />
       {/each}
     </div>
   </div>
@@ -207,7 +208,7 @@
     }
   }
 
-  :global .sommaire ul li {
+  .sommaire ul li {
     a {
       border-left: 2px solid transparent;
     }
