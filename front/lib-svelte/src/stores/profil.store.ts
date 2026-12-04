@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { getContext } from 'svelte';
-import { get, writable, type Readable } from 'svelte/store';
+import { writable, type Readable } from 'svelte/store';
 
 import { verifieResultatTestARevendiquer } from '@test-maturite/resultatTest';
 
@@ -14,13 +14,13 @@ const { subscribe, set } = writable<Profil | undefined>(undefined);
 // scripts build:*) : dans ce contexte, l'utilisateur est toujours anonyme, donc pas de profil à
 // récupérer, et l'appel relatif /api/profil ciblerait de toute façon le mauvais serveur une fois
 // le composant embarqué sur un site tiers.
-if (typeof window !== 'undefined' && !import.meta.env.MSC_SVELTEKIT && !import.meta.env.VITE_API_URL) {
+export const chargeProfilComplet = () =>
   axios
     .get<Profil>('/api/profil')
     .then(async ({ data: profil }) => {
       if (profil.email) {
         set(profil);
-        await verifieResultatTestARevendiquer();
+        if (!import.meta.env.MSC_SVELTEKIT) await verifieResultatTestARevendiquer();
         return;
       }
       set(undefined);
@@ -28,11 +28,11 @@ if (typeof window !== 'undefined' && !import.meta.env.MSC_SVELTEKIT && !import.m
     .catch(() => {
       set(undefined);
     });
+
+if (typeof window !== 'undefined' && !import.meta.env.MSC_SVELTEKIT && !import.meta.env.VITE_API_URL) {
+  void chargeProfilComplet();
 }
 
-export const profilStore = {
-  subscribe,
-  utilisateurEstConnecte: (): boolean => !!get(profilStore)?.email,
-};
+export const profilStore = { subscribe };
 
 export const utiliseProfil = () => getContext<Readable<ProfilNavigation | undefined>>('profilMSC') ?? profilStore;

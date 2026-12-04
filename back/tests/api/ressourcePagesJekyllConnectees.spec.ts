@@ -12,12 +12,7 @@ import { MesureConsultee } from '@bus/evenements/mesureConsultee.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '../bus/busPourLesTests.js';
 import { EntrepotUtilisateurMemoire } from '../persistance/entrepotUtilisateurMemoire.js';
 import { encodeSession } from './cookie.js';
-import {
-  configurationDeTestDuServeur,
-  fauxGestionnaireRequêtesComplémentaires,
-  fauxMiddleware,
-  fauxRapporteur,
-} from './fauxObjets.js';
+import { configurationDeTestDuServeur, fauxGestionnaireRequêtesComplémentaires, fauxRapporteur } from './fauxObjets.js';
 import { jeanneDupont } from './objetsPretsALEmploi.js';
 
 describe("La ressource d'une page Jekyll connectée", () => {
@@ -37,22 +32,11 @@ describe("La ressource d'une page Jekyll connectée", () => {
   });
 
   describe('sur demande de la page', () => {
-    it('utilise le middleware de verification de JWT pour la navigation', async () => {
-      let middelwareAppele = false;
-      serveur = creeServeur({
-        ...configurationDeTestDuServeur,
-        middleware: {
-          ...fauxMiddleware,
-          verifieJWTNavigation: async (_, __, suite) => {
-            middelwareAppele = true;
-            suite();
-          },
-        },
-      });
+    it('redirige un visiteur anonyme vers la connexion', async () => {
       const reponse = await request(serveur).get('/favoris');
 
-      expect(middelwareAppele).toBe(true);
-      expect(reponse.status).toBe(HttpStatusCode.Ok);
+      expect(reponse.status).toBe(HttpStatusCode.Found);
+      expect(reponse.headers.location).toBe('/connexion?urlRedirection=%2Ffavoris');
     });
 
     it("affecte le parcours de l'utilisateur", async () => {

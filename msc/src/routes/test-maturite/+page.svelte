@@ -11,6 +11,7 @@
     navigue={(destination) =>
       goto(resolve(destination), {
         replace: destination === 'session-groupe',
+        refreshAll: destination === 'ma-maturite',
       })}
   />
 </div>

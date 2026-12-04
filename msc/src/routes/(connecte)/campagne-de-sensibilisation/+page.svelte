@@ -1,6 +1,7 @@
 <script lang="ts">
-  import axios from '@anssi-portail/axios';
   import { DsfrUpload } from '@lab-anssi/ui-kit';
+
+  import axios from '@anssi-portail/axios';
 
   import Bouton from '@ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
