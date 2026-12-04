@@ -83,3 +83,18 @@ export const rappelRevueComptesUtilisateurs = unRappelAnnuel()
   )
   .avecDescriptionAlarme('RAPPEL : faire la revue annuelle des comptes utilisateurs')
   .construis();
+
+export const rappelRevueDroitsDAccès = unRappelAnnuel()
+  .avecTitre("MesServicesCyber - Faire la revue annuelle des droits d'accès")
+  .avecDescription(
+    "Il y a un an, vous avez fait la revue des droits d'accès de vos utilisateurs. Au fil des projets et des mobilités, les droits s'accumulent : une revue annuelle permet de vérifier que chacun n'a que les droits justifiés par sa mission.",
+    `Pour qu'elle reste efficace, prenez quelques minutes pour la renouveler :
+- Les personnes qui ont changé de poste ont-elles perdu les droits liés à leur ancienne fonction ?
+- Chaque utilisateur a-t-il toujours besoin des droits qui lui sont attribués, et à ce niveau ?
+- Les droits d'administration sont-ils limités aux personnes qui en ont réellement besoin ?
+- Les responsables de chaque application ou équipement ont-ils validé la liste ?`,
+    'Pensez ensuite à tracer la revue : date, applications et équipements vérifiés, personnes ayant validé, modifications effectuées.',
+    'Retrouvez le modèle et la mesure sur MesServicesCyber : https://messervices.cyber.gouv.fr'
+  )
+  .avecDescriptionAlarme("RAPPEL : faire la revue annuelle des droits d'accès")
+  .construis();
