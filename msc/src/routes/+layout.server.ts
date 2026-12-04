@@ -10,6 +10,7 @@ const métadonnées = Object.fromEntries(
     nom,
     {
       titre: 'titre' in page ? page.titre : undefined,
+      filAriane: 'filAriane' in page ? page.filAriane : undefined,
       description: descriptionsMSC['/' + nom + '/'] ?? descriptionsMSC['/' + nom] ?? '',
     },
   ])
