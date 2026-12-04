@@ -17,6 +17,7 @@ import { configurationDeTestDuServeur, fauxRapporteur } from '../fauxObjets.js';
 import { jeanneDupont } from '../objetsPretsALEmploi.js';
 
 const rappelRevueComptesUtilisateurs = 'rappel-revue-comptes-utilisateurs.ics';
+const rappelRevueDroitsDAccès = 'rappel-revue-droits-d-acces.ics';
 
 describe('La ressource générique de rappel ICS', () => {
   const outilsIcs = [
@@ -26,6 +27,7 @@ describe('La ressource générique de rappel ICS', () => {
     'rappel-mise-a-jour-liste-interconnexions.ics',
     'rappel-mise-a-jour-inventaire-composants-obsoletes.ics',
     rappelRevueComptesUtilisateurs,
+    rappelRevueDroitsDAccès,
   ] satisfies Outil[];
 
   let serveur: Express;
@@ -83,34 +85,56 @@ describe('La ressource générique de rappel ICS', () => {
     });
   });
 
-  it('programme la revue des comptes dans un an et rappelle les points à vérifier', async () => {
+  it.each([
+    {
+      outil: rappelRevueComptesUtilisateurs,
+      titre: 'MesServicesCyber - Faire la revue annuelle des comptes utilisateurs',
+      alarme: 'RAPPEL : faire la revue annuelle des comptes utilisateurs',
+      pointsDeRevue: [
+        "dispose-t-il bien d'un compte individuel ?",
+        'pas de compte partagé à plusieurs',
+        'compte inactif depuis longtemps) sont-ils désactivés ?',
+        'Les comptes à privilèges sont-ils toujours justifiés',
+        'la faire valider par les responsables métiers.',
+      ],
+    },
+    {
+      outil: rappelRevueDroitsDAccès,
+      titre: "MesServicesCyber - Faire la revue annuelle des droits d'accès",
+      alarme: "RAPPEL : faire la revue annuelle des droits d'accès",
+      pointsDeRevue: [
+        'Les personnes qui ont changé de poste ont-elles perdu les droits liés à leur ancienne fonction ?',
+        'Chaque utilisateur a-t-il toujours besoin des droits qui lui sont attribués, et à ce niveau ?',
+        "Les droits d'administration sont-ils limités aux personnes qui en ont réellement besoin ?",
+        'Les responsables de chaque application ou équipement ont-ils validé la liste ?',
+        'personnes ayant validé, modifications effectuées.',
+      ],
+    },
+  ])('programme le rappel annuel $outil avec ses consignes', async ({ outil, titre, alarme, pointsDeRevue }) => {
     const { text } = await request(serveur)
-      .get(`/api/outils/${rappelRevueComptesUtilisateurs}`)
+      .get(`/api/outils/${outil}`)
       .set('Cookie', [encodeSession({ email: jeanneDupont.email, token: 'valide' })]);
 
     const lignes = text.replace(/\r\n[ \t]/g, '').split('\r\n');
     expect(lignes).toEqual(
       expect.arrayContaining([
         'BEGIN:VCALENDAR',
-        'SUMMARY:MesServicesCyber - Faire la revue annuelle des comptes utilisateurs',
+        `SUMMARY:${titre}`,
         'DTSTART:20271014T090000Z',
         'DTEND:20271014T093000Z',
         'RRULE:FREQ=YEARLY',
         'BEGIN:VALARM',
         'ACTION:DISPLAY',
-        'DESCRIPTION:RAPPEL : faire la revue annuelle des comptes utilisateurs',
+        `DESCRIPTION:${alarme}`,
         'TRIGGER:PT0S',
         'END:VALARM',
         'END:VCALENDAR',
       ])
     );
-
     const description = lignes.find((ligne) => ligne.startsWith('DESCRIPTION:Il y a un an'));
-    expect(description).toContain("dispose-t-il bien d'un compte individuel ?");
-    expect(description).toContain('pas de compte partagé à plusieurs');
-    expect(description).toContain('compte inactif depuis longtemps) sont-ils désactivés ?');
-    expect(description).toContain('Les comptes à privilèges sont-ils toujours justifiés');
-    expect(description).toContain('la faire valider par les responsables métiers.');
+    for (const point of pointsDeRevue) {
+      expect(description).toContain(point.replaceAll(',', '\\,'));
+    }
     expect(description).toContain('https://messervices.cyber.gouv.fr');
   });
 });
