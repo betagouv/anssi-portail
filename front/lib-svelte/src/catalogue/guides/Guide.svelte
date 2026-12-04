@@ -17,11 +17,11 @@
   import { chargeGuidesDansLeStore, guidesStore } from '../stores/guides/guides.store';
   import BadgesDeCollections from './BadgesDeCollections.svelte';
   import BoutonsDocumentsGuide from './BoutonsDocumentsGuide.svelte';
-  import EncartLienVersParcoursComplet from './EncartLienVersParcoursComplet.svelte';
   import { decodeEntitesHtml, guidePourCarteItem } from './guide';
   import InciteASAbonner from './InciteASAbonner.svelte';
   import ListeGuideMemeCollection from './ListeGuideMemeCollection.svelte';
   import PopoverLienVersParcoursAllégé from './PopoverLienVersParcoursAllege.svelte';
+  import PopoverLienVersParcoursComplet from './PopoverLienVersParcoursComplet.svelte';
 
   type Props = {
     guideInitial?: Guide;
@@ -104,7 +104,7 @@
     '/guides/essentiels-wifi',
     '/guides/hygiene-numerique-des-telephones-mobiles',
   ]);
-  const guidesAyantUneModaleParcoursComplet = new Set([
+  const guidesAyantUnPopoverParcoursComplet = new Set([
     '/guides/la-methode-ebios-risk-manager-le-guide',
     '/guides/fiches-pratiques-recyf',
     '/guides/recommandations-de-securite-pour-un-systeme-dia-generative',
@@ -217,8 +217,8 @@
   </dsfr-container>
   {#if guidesAyantUnPopoverParcoursAllégé.has(guide.id)}
     <PopoverLienVersParcoursAllégé />
-  {:else if guidesAyantUneModaleParcoursComplet.has(guide.id)}
-    <EncartLienVersParcoursComplet />
+  {:else if guidesAyantUnPopoverParcoursComplet.has(guide.id)}
+    <PopoverLienVersParcoursComplet />
   {/if}
 {:else if !chargementEnCours}
   <dsfr-container>
