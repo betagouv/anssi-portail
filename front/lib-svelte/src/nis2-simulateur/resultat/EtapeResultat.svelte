@@ -5,7 +5,7 @@
   import type { EtatQuestionnaire } from '../../../../../back/src/metier/nis2-simulateur/EtatQuestionnaire';
   import { evalueEligibilite } from '../../../../../back/src/metier/nis2-simulateur/questionnaire/evalueEligibilite';
   import SpecificationsCompletes from '../../../../../back/src/metier/nis2-simulateur/questionnaire/specifications-completes.csv?raw';
-  import LigneEtMaintenant from './LigneEtMaintenant.svelte';
+  import EtMaintenant from './et-maintenant/EtMaintenant.svelte';
   import PointsAttention from './PointsAttention.svelte';
   import TamponResultat from './TamponResultat.svelte';
 
@@ -29,7 +29,7 @@
   </div>
 
   {#if resultat.regulation === 'Regule'}
-    <LigneEtMaintenant />
+    <EtMaintenant />
 
     <div class="cartes">
       <dsfr-card
