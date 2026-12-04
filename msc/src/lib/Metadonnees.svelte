@@ -45,14 +45,14 @@
           areaServed: { '@type': 'Country', name: 'France' },
         }
       : {
-          '@type': rubrique === 'catalogue' ? 'CollectionPage' : 'WebPage',
+          '@type': rubrique === 'catalogue' ? 'CollectionPage' : rubrique === 'a-propos' ? 'AboutPage' : 'WebPage',
           name: nom,
           description,
           url: canonique,
           isPartOf: { '@id': origine + '/#website' },
           inLanguage: 'fr',
         },
-    ...(rubrique === 'mentions-legales' || seo?.service
+    ...(rubrique === 'mentions-legales' || meta?.filAriane || seo?.service
       ? [
           {
             '@type': 'BreadcrumbList',
@@ -61,7 +61,7 @@
               ...(seo?.service
                 ? [{ '@type': 'ListItem', position: 2, name: 'Guides et ressources', item: origine + '/catalogue' }]
                 : []),
-              { '@type': 'ListItem', position: seo?.service ? 3 : 2, name: nom },
+              { '@type': 'ListItem', position: seo?.service ? 3 : 2, name: meta?.filAriane ?? nom },
             ],
           },
         ]
