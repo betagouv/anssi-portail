@@ -69,7 +69,6 @@ const ressourceFactice = (): string => join(process.cwd(), 'tests', 'ressources'
 export const typstFactice = (): string => join(process.cwd(), 'tests', 'ressources', 'factice.typ');
 export const fauxFournisseurDeChemin: FournisseurChemin = {
   front: {
-    sitemapXml: () => '',
     police: (nomDePolice: string) => join(process.cwd(), '..', 'msc', 'static', 'assets', 'fonts', nomDePolice),
   },
   back: {

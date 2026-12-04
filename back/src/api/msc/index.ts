@@ -4,14 +4,12 @@ import express, { json } from 'express';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { ConfigurationServeur } from '../configurationServeur.js';
-import { ressourceSitemapXml } from '../ressourceSitemapXml.js';
 import { enregistreRouteDansExpress } from './enregistreRoutes.js';
 import { configureLesCookies } from './middlewares/cookies.js';
 import { configureLaGestionDErreur } from './middlewares/gestionDErreurs.js';
 import { configureLeRateLimit } from './middlewares/rateLimit.js';
 import { enregistreLesFichiersStatiques } from './routes/fichiersStatiques.js';
 import { enregistreLesRedirections } from './routes/redirections.js';
-import { pagesStatiquesDuSitemap } from './routes/statiques.js';
 import {
   délégationSvelteKit,
   enregistreConnexionSvelteKit,
@@ -20,7 +18,6 @@ import {
   estDeleteSvelteKit,
   estPostSvelteKit,
   estPutSvelteKit,
-  pagesDuSitemapKit,
   rendUnePageDeStatut,
 } from './routes/svelteKit.js';
 
@@ -65,14 +62,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   const enregistreRoute = enregistreRouteDansExpress(app);
 
   enregistreRoute('/module-cyberdepart', (_, reponse) => reponse.redirect(HttpStatusCode.SeeOther, '/modules/1'));
-
-  enregistreRoute(
-    '/sitemap.xml',
-    ressourceSitemapXml(
-      pagesDuSitemapKit.filter(({ url }) => pagesStatiquesDuSitemap.includes(url)),
-      configurationServeur
-    )
-  );
 
   // À laisser à la fin de la fonction
   configureLaGestionDErreur(app, configurationServeur, rendUnePageDeStatut(délègue, HttpStatusCode.NotFound));
