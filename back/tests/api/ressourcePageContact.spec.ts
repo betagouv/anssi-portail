@@ -1,24 +1,18 @@
 import { Express } from 'express';
 import request from 'supertest';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { FournisseurChemin } from '@api/fournisseurChemin.js';
 import { creeServeur } from '@api/msc/index.js';
 
-import { configurationDeTestDuServeur, fauxFournisseurDeChemin, ressourceFactice } from './fauxObjets.js';
+import { configurationDeTestDuServeur } from './fauxObjets.js';
 
 describe('La ressource page Contact', () => {
   let serveur: Express;
-  let fournisseurChemin: FournisseurChemin;
 
   beforeEach(() => {
-    fournisseurChemin = fauxFournisseurDeChemin;
-    serveur = creeServeur({
-      ...configurationDeTestDuServeur,
-      fournisseurChemin,
-    });
+    serveur = creeServeur(configurationDeTestDuServeur);
   });
 
   describe("sur demande d'une page de contact", () => {
@@ -36,11 +30,9 @@ describe('La ressource page Contact', () => {
     });
 
     it('sers la page des contacts', async () => {
-      const espionFournisseurDeChemin = vi.spyOn(fournisseurChemin.jekyll, 'page').mockReturnValue(ressourceFactice());
+      const réponse = await request(serveur).get('/contacts/fr-naq');
 
-      await request(serveur).get('/contacts/fr-naq');
-
-      expect(espionFournisseurDeChemin).toHaveBeenCalledExactlyOnceWith('contacts');
+      expect(réponse.text).toContain('<title>Contacts');
     });
 
     it('accepte le code région quelle que soit la casse', async () => {
@@ -90,12 +82,10 @@ describe('La ressource page Contact', () => {
   );
 
   it('retourne une erreur 404 si la région est inconnue', async () => {
-    const page404 = vi.spyOn(fournisseurChemin.jekyll, 'page404').mockReturnValue(ressourceFactice());
-
     const réponse = await request(serveur).get('/contacts/inconnu').accept('text/html');
 
     expect(réponse.status).toBe(HttpStatusCode.NotFound);
-    expect(réponse.headers['content-type']).toBe('text/html; charset=utf-8');
-    expect(page404).toHaveBeenCalledOnce();
+    expect(réponse.headers['content-type']).toMatch(/^text\/html/u);
+    expect(réponse.text).toContain('page est introuvable');
   });
 });

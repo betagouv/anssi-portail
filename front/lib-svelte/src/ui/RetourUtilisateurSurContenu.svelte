@@ -6,7 +6,7 @@
 
 <script lang="ts">
   import axios from 'axios';
-  import type { Snippet } from 'svelte';
+  import { onMount, type Snippet } from 'svelte';
 
   import { ajouteRetour, récupèreRetour, supprimeRetour } from '@plateforme/retourUtilisateurSurContenu';
 
@@ -59,7 +59,11 @@
     )[typeDeRetour]
   );
 
-  const retourUtilisateur = $derived(clé ? récupèreRetour(clé) : undefined);
+  let monté = $state(false);
+  onMount(() => {
+    monté = true;
+  });
+  const retourUtilisateur = $derived(monté && clé ? récupèreRetour(clé) : undefined);
   let étatBoutons = $derived(retourUtilisateur?.positif);
 
   type Etat = 'Soumis' | 'AfficheCommentaire' | undefined;

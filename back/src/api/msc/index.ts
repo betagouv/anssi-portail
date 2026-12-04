@@ -10,7 +10,6 @@ import { ConfigurationServeur } from '../configurationServeur.js';
 import { ressourceDocumentGuide } from '../guides/ressourceDocumentGuide.js';
 import { ressourceDocumentRessource } from '../ressourceDocumentRessource.js';
 import { ressourceLlmsTxt } from '../ressourceLlmsTxt.js';
-import { ressourcePageContact } from '../ressourcePageContact.js';
 import { ressourcePagesJekyll } from '../ressourcePagesJekyll.js';
 import { ressourcePagesJekyllConnectees } from '../ressourcePagesJekyllConnectees.js';
 import { ressourceRobotsTxt } from '../ressourceRobotsTxt.js';
@@ -23,7 +22,6 @@ import { configureLeRateLimit } from './middlewares/rateLimit.js';
 import { enregistreLesRoutesAPI } from './routes/API/index.js';
 import { enregistreLAuthentification } from './routes/authentification.js';
 import { enregistreLesFichiersStatiques } from './routes/fichiersStatiques.js';
-import { enregistreLesFinancements } from './routes/financements.js';
 import { enregistreLesRedirections } from './routes/redirections.js';
 import { enregistreLesRoutesStatiques, pagesStatiquesDuSitemap } from './routes/statiques.js';
 import { enregistreLesAssetsKit, enregistreSvelteKit, pagesDuSitemapKit } from './routes/svelteKit.js';
@@ -59,21 +57,14 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
 
   enregistreLesRoutesStatiques(app, configurationServeur);
   enregistreLesVisas(app, configurationServeur);
-  enregistreLesFinancements(app, configurationServeur);
 
   enregistreRoute('/favoris-partages/:id', ressourcePagesJekyll(configurationServeur, 'favoris-partages'));
 
-  enregistreRoute('/guides/:slug', ressourcePagesJekyll(configurationServeur, 'guides'));
-
   enregistreRoute(`/partage-cyberdepart`, ressourcePagesJekyll(configurationServeur, 'partage-badge-cyberdepart'));
-
-  enregistreRoute('/conseils-cyber/:slug', ressourcePagesJekyll(configurationServeur, 'conseils-cyber'));
 
   routesPagesConnectéesStatiques
     .filter((page) => !Object.hasOwn(pagesKit, page))
     .forEach((page) => enregistreRoute(`/${page}`, ressourcePagesJekyllConnectees(configurationServeur, page)));
-
-  enregistreRoute(`/contacts`, ressourcePageContact(configurationServeur));
 
   enregistreRoute('/documents-guides', ressourceDocumentGuide(configurationServeur));
   enregistreRoute('/documents-ressources', ressourceDocumentRessource(configurationServeur));

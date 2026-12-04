@@ -4,9 +4,6 @@ export const composantsAutorisés: string[] = [
   'collectivites',
   'catalogue',
   'page-directive-nis2',
-  'guide',
-  'financements',
-  'contacts',
   'fil-ariane',
   'demande-diagnostic',
   'carrousel-des-interlocuteurs',
@@ -14,6 +11,5 @@ export const composantsAutorisés: string[] = [
   'popover-lien-vers-parcours-allege-pour-reflexes-cyber',
   'demande-aide-mon-aide-cyber',
   'illustration-connexion-inscription',
-  'conseils-cyber',
   'entete-site',
 ];

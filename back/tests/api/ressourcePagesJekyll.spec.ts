@@ -22,6 +22,11 @@ describe('La ressource pages jekyll', () => {
     });
   });
 
+  it('redirige l’ancien lien de financement uniquement sur la liste', async () => {
+    await request(serveur).get('/financements?idFinancement=1').expect(301).expect('Location', '/financements/1');
+    await request(serveur).get('/financements/inconnu?idFinancement=1').expect(404);
+  });
+
   describe('sur demande de la page catalogue', () => {
     it('répond 200', async () => {
       const reponse = await request(serveur).get('/catalogue');
@@ -77,18 +82,6 @@ describe('La ressource pages jekyll', () => {
       expect(reponse.headers['content-type']).toBeDefined();
       expect(reponse.headers['content-type']).toMatch(/html/);
     });
-
-    it('sers le fichier html de jekyll', async () => {
-      let nomPageDemande: string;
-      fournisseurChemin.jekyll.page = (nomPage: string) => {
-        nomPageDemande = nomPage;
-        return ressourceFactice();
-      };
-
-      await request(serveur).get('/contacts');
-
-      expect(nomPageDemande!).toBe('contacts');
-    });
   });
 
   describe('sur demande de la page contacts', () => {
@@ -103,33 +96,6 @@ describe('La ressource pages jekyll', () => {
 
       expect(reponse.headers['content-type']).toBeDefined();
       expect(reponse.headers['content-type']).toMatch(/html/);
-    });
-  });
-
-  describe("sur demande d'un guide", () => {
-    it('répond un 200', async () => {
-      const reponse = await request(serveur).get('/guides/zero-trust');
-
-      expect(reponse.status).toBe(HttpStatusCode.Ok);
-    });
-
-    it('renvoie un contenu html', async () => {
-      const reponse = await request(serveur).get('/guides/zero-trust');
-
-      expect(reponse.headers['content-type']).toBeDefined();
-      expect(reponse.headers['content-type']).toMatch(/html/);
-    });
-
-    it('sers le fichier html de jekyll', async () => {
-      let nomPageDemande: string;
-      fournisseurChemin.jekyll.page = (nomPage: string) => {
-        nomPageDemande = nomPage;
-        return ressourceFactice();
-      };
-
-      await request(serveur).get('/guides/zero-trust');
-
-      expect(nomPageDemande!).toBe('guides');
     });
   });
 
