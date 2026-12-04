@@ -1,4 +1,5 @@
 <script lang="ts">
+  import PopoverLienVersParcoursAllégé from '@catalogue/guides/PopoverLienVersParcoursAllege.svelte';
   import Alerte from '@ui/Alerte.svelte';
   import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
@@ -24,6 +25,8 @@
     </div>
   </div>
 </dsfr-container>
+
+<PopoverLienVersParcoursAllégé />
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
