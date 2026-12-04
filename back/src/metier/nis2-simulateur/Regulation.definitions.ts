@@ -11,7 +11,7 @@ export type ResultatEligibilite = {
   };
 };
 
-export const CodesResumesPointsAttention = ['NumeriqueUE', 'EtabliUE', 'RepresentantUE'];
+export const CodesResumesPointsAttention = ['NumeriqueUE', 'RepresentantUE'];
 export type ResumesPointsAttention = (typeof CodesResumesPointsAttention)[number];
 
 export const CodesPrecisionsPointsAttention = [
