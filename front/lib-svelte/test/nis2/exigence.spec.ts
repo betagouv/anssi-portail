@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { fabriqueDExigence, formateContenuExigence, type ExigenceISO, type ExigenceNis2 } from '@nis2/exigence.type';
+import {
+  fabriqueDExigence,
+  formateContenuExigence,
+  type ExigenceISO,
+  type ExigenceNis2,
+} from '@nis2/exigence.type';
 
 import { exigenceNIS2DeNiveauFaible } from './objetsPretsALEmploi';
 
@@ -72,7 +77,7 @@ describe('Le formatteur de contenu', () => {
     expect(contenuFormate).equal('<p>ligne1</p><ul><li>puce1</li><li>puce2</li></ul><p>ligne de fin</p>');
   });
 
-  it('sait transformer les puces à plusieurs niveau dans un texte en', () => {
+  it('imbrique la sous-liste dans sa puce parente', () => {
     const contenuDeBase = 'ligne1\n•puce1\no\tpuce1.1\no\tpuce1.2\n•puce2\nligne de fin';
 
     const contenuFormate = formateContenuExigence({
@@ -81,7 +86,13 @@ describe('Le formatteur de contenu', () => {
     });
 
     expect(contenuFormate).equal(
-      '<p>ligne1</p><ul><li>puce1</li><ul><li>puce1.1</li><li>puce1.2</li></ul><li>puce2</li></ul><p>ligne de fin</p>'
+      '<p>ligne1</p><ul><li>puce1<ul><li>puce1.1</li><li>puce1.2</li></ul></li><li>puce2</li></ul><p>ligne de fin</p>'
+    );
+  });
+
+  it('ferme les listes quand le contenu finit par une sous-puce', () => {
+    expect(formateContenuExigence({ reference: 'R1', contenu: '•puce\no\tsous-puce' })).toBe(
+      '<ul><li>puce<ul><li>sous-puce</li></ul></li></ul>'
     );
   });
 });
