@@ -10,11 +10,7 @@ import { libellesSousSecteursActivite } from '@metier/nis2-simulateur/LibellesSo
 import { FabriqueDeSpecifications } from '@metier/nis2-simulateur/questionnaire/FabriqueDeSpecifications.js';
 import { SpecificationTexte } from '@metier/nis2-simulateur/questionnaire/FormatDesSpecificationsCSV.js';
 import { Specifications } from '@metier/nis2-simulateur/questionnaire/Specifications.js';
-import {
-  PointsAttentionPrecis,
-  ResultatEligibilite,
-  ResumesPointsAttention,
-} from '@metier/nis2-simulateur/Regulation.definitions.js';
+import { PointsAttentionPrecis, ResultatEligibilite } from '@metier/nis2-simulateur/Regulation.definitions.js';
 import { SecteurActivite } from '@metier/nis2-simulateur/SecteurActivite.definitions.js';
 import { SousSecteurActivite } from '@metier/nis2-simulateur/SousSecteurActivite.definitions.js';
 
@@ -675,18 +671,6 @@ describe('La fabrique de spécifications', () => {
   });
 
   describe("pour les « Points d'attention »", () => {
-    const tousLesResumes: [string, ResumesPointsAttention][] = [['#NumeriqueUE', 'NumeriqueUE']];
-
-    it.each(tousLesResumes)(`comprend le résumé $0`, (cleCsv, resumeAttendu) => {
-      const specs: Specifications = fabrique.transforme(
-        uneSpecification({ Resultat: 'Régulée EE', "Points d'attention": cleCsv })
-      );
-
-      const { resumes } = specs.resultat().pointsAttention;
-
-      expect(resumes).toStrictEqual([resumeAttendu]);
-    });
-
     const toutesLesPrecisions: [string, PointsAttentionPrecis][] = [
       ['#MecanismeExemptionSecuriteNationale', 'MecanismeExemptionSecuriteNationale'],
       ['#ResilienceEntiteCritique', 'ResilienceEntiteCritique'],
@@ -709,20 +693,6 @@ describe('La fabrique de spécifications', () => {
       expect(precisions).toStrictEqual([precisionAttendue]);
     });
 
-    it('sait répartir entre les résumés et les précisions', () => {
-      const specs: Specifications = fabrique.transforme(
-        uneSpecification({
-          Resultat: 'Régulée EE',
-          "Points d'attention": '#NumeriqueUE, #DORA',
-        })
-      );
-
-      const { resumes, precisions } = specs.resultat().pointsAttention;
-
-      expect(resumes).toStrictEqual(['NumeriqueUE']);
-      expect(precisions).toStrictEqual(['DORA']);
-    });
-
     it("ne fait rien s'il n'y a pas de points d'attention", () => {
       const specs = fabrique.transforme(
         uneSpecification({
@@ -731,10 +701,7 @@ describe('La fabrique de spécifications', () => {
         })
       );
 
-      const { resumes, precisions } = specs.resultat().pointsAttention;
-
-      expect(resumes).toStrictEqual([]);
-      expect(precisions).toStrictEqual([]);
+      expect(specs.resultat().pointsAttention).toStrictEqual({ precisions: [] });
     });
 
     it("lève une exception si un point d'attention est inconnu", () => {

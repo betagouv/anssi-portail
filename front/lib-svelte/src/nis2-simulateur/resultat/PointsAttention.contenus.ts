@@ -1,17 +1,4 @@
-import type {
-  PointsAttentionPrecis,
-  ResumesPointsAttention,
-} from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
-
-export const TextesDesResumes: Record<ResumesPointsAttention, string> = {
-  NumeriqueUE: `
-    En raison de certaines de vos activités liées aux infrastructures
-    numériques, de gestion des services TIC ou de fourniture de services
-    numériques, nous vous invitons à vous rapprocher de l'autorité
-    nationale compétente NIS&nbsp;2 de l'État membre de l'UE dans
-    lequel se trouve votre établissement principal.
-  `,
-};
+import type { PointsAttentionPrecis } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
 
 export const Precisions: Record<PointsAttentionPrecis, { titre: string; texte: string }> = {
   MecanismeExemptionSecuriteNationale: {

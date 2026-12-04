@@ -2,11 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import {
-  PointsAttentionPrecis,
-  ResultatEligibilite,
-  ResumesPointsAttention,
-} from '@metier/nis2-simulateur/Regulation.definitions.js';
+import { PointsAttentionPrecis, ResultatEligibilite } from '@metier/nis2-simulateur/Regulation.definitions.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -21,25 +17,19 @@ export const leCSVDeProd = () => {
   return readFileSync(chemin).toString('utf-8');
 };
 
-export function reguleEE(
-  resumes: ResumesPointsAttention[] = [],
-  precisions: PointsAttentionPrecis[] = []
-): ResultatEligibilite {
+export function reguleEE(precisions: PointsAttentionPrecis[] = []): ResultatEligibilite {
   return {
     regulation: 'Regule',
     typeEntite: 'EntiteEssentielle',
-    pointsAttention: { resumes: resumes, precisions: precisions },
+    pointsAttention: { precisions },
   };
 }
 
-export function reguleEI(
-  resumes: ResumesPointsAttention[] = [],
-  precisions: PointsAttentionPrecis[] = []
-): ResultatEligibilite {
+export function reguleEI(precisions: PointsAttentionPrecis[] = []): ResultatEligibilite {
   return {
     regulation: 'Regule',
     typeEntite: 'EntiteImportante',
-    pointsAttention: { resumes: resumes, precisions: precisions },
+    pointsAttention: { precisions },
   };
 }
 
@@ -47,7 +37,7 @@ export function reguleSansPrecision(): ResultatEligibilite {
   return {
     regulation: 'Regule',
     typeEntite: 'AutreEtatMembreUE',
-    pointsAttention: { resumes: [], precisions: [] },
+    pointsAttention: { precisions: [] },
   };
 }
 
@@ -55,7 +45,7 @@ export function reguleEnregistrementSeul(): ResultatEligibilite {
   return {
     regulation: 'Regule',
     typeEntite: 'EnregistrementUniquement',
-    pointsAttention: { resumes: [], precisions: [] },
+    pointsAttention: { precisions: [] },
   };
 }
 
@@ -63,6 +53,6 @@ export function nonRegulee(): ResultatEligibilite {
   return {
     regulation: 'NonRegule',
     typeEntite: 'EnregistrementUniquement', // Peu importe le type
-    pointsAttention: { resumes: [], precisions: [] },
+    pointsAttention: { precisions: [] },
   };
 }
