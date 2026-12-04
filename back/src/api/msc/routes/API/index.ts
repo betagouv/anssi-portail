@@ -33,16 +33,11 @@ import { ressourceSimulateurNis2 } from '../../../nis2/ressourceSimulateurNis2.j
 import { ressourceAbonnementInfolettre } from '../../../ressourceAbonnementInfolettre.js';
 import { ressourceAvisParcours } from '../../../ressourceAvisParcours.js';
 import { ressourceAvisUtilisateur } from '../../../ressourceAvisUtilisateur.js';
-import { ressourceContacts } from '../../../ressourceContacts.js';
 import { ressourceFinancement } from '../../../ressourceFinancement.js';
 import { ressourceFinancements } from '../../../ressourceFinancements.js';
 import { ressourceInformationsCreationCompte } from '../../../ressourceInformationsCreationCompte.js';
-import { ressourceInfosSite } from '../../../ressourceInfosSite.js';
-import { ressourceObservatoire } from '../../../ressourceObservatoire.js';
 import { ressourceProfil } from '../../../ressourceProfil.js';
 import { ressourceRetoursExperience } from '../../../ressourceRetoursExperience.js';
-import { ressourceSanteGuides } from '../../../ressourceSanteGuides.js';
-import { ressourceStatistiques } from '../../../ressourceStatistiques.js';
 import { ressourceUtilisateurs } from '../../../ressourceUtilisateurs.js';
 import { enregistreRouteDansExpress } from '../../enregistreRoutes.js';
 import { enregistreLesMiniTests } from './miniTests.js';
@@ -81,23 +76,13 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
     ressourceResultatsSessionDeGroupe(configurationServeur)
   );
 
-  enregistreRoute('/infos-site', ressourceInfosSite(configurationServeur));
-
   enregistreRoute('/retours-experience', ressourceRetoursExperience(configurationServeur));
-
-  enregistreRoute('/statistiques', ressourceStatistiques(configurationServeur));
-
-  if (configurationServeur.adaptateurEnvironnement.fonctionnalites.observatoire()) {
-    enregistreRoute('/observatoire', ressourceObservatoire(configurationServeur));
-  }
 
   enregistreRoute('/repartition-resultats-test', ressourceRepartitionDesResultatsDeTest(configurationServeur));
 
   enregistreRoute('/avis-utilisateur', ressourceAvisUtilisateur(configurationServeur));
 
   enregistreRoute('/avis-parcours', ressourceAvisParcours(configurationServeur));
-
-  enregistreRoute('/contacts', ressourceContacts(configurationServeur));
 
   enregistreRoute(
     '/financements',
@@ -117,8 +102,6 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
   enregistreRoute('/exigences-nis2.csv', ressourceExigencesNis2Csv(configurationServeur));
 
   enregistreRoute('/simulateur-nis2', ressourceSimulateurNis2(configurationServeur));
-
-  enregistreRoute('/sante-guides', ressourceSanteGuides(configurationServeur));
 
   enregistreRoute('/abonnement-infolettre', ressourceAbonnementInfolettre(configurationServeur));
 

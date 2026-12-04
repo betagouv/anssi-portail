@@ -184,7 +184,7 @@ describe('La cohabitation de SvelteKit avec Express', () => {
     });
     await request(serveur).get('/mentions-legales').set('Accept-Encoding', 'gzip').expect('Content-Encoding', 'gzip');
     await request(serveur).get('/api/articles/kit-relais').set('Forwarded', 'for=192.0.2.1').expect(200);
-    await request(serveur).get('/api/infos-site').set('Forwarded', 'for=192.0.2.1').expect(429);
-    await request(serveur).get('/api/infos-site').set('Forwarded', 'for=192.0.2.2').expect(200);
+    await request(serveur).get('/api/annuaire/regions').set('Forwarded', 'for=192.0.2.1').expect(429);
+    await request(serveur).get('/api/annuaire/regions').set('Forwarded', 'for=192.0.2.2').expect(200);
   });
 });

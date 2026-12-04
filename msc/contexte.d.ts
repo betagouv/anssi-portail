@@ -5,6 +5,7 @@ import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
   contenus: {
+    chargeContacts: () => Promise<unknown>;
     contacts: (
       région?: string
     ) => Promise<{ contactsInitiaux: unknown; regionInitiale: string; seo?: Métadonnées } | undefined>;
@@ -23,6 +24,11 @@ export interface ContexteMSC {
     chercheOrganisations: (url: URL) => Promise<{ suggestions: unknown[] } | undefined>;
   };
   chargeExigencesNis2: () => Promise<unknown[]>;
+  chargeStatistiques: () => Promise<unknown>;
+  chargeSantéGuides: () => Promise<unknown>;
+  chargeObservatoire: (
+    paramètres: Record<string, string | string[]>
+  ) => Promise<{ erreurs: unknown } | { données: unknown }>;
   chargeGuidesCatalogue: () => Promise<unknown[]>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;
   sessionAuthentifiée: boolean;

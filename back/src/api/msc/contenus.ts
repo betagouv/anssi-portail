@@ -6,6 +6,12 @@ import { estCodeRegion } from '@metier/referentielRegions.js';
 import { guidePresentation } from '../../presentation/guides/guidePresentation.js';
 import type { ConfigurationServeur } from '../configurationServeur.js';
 
+const contactsDe = async (entrepôt: ConfigurationServeur['entrepôtContact']) => ({
+  regionaux: await entrepôt.régionaux(),
+  sectoriels: await entrepôt.sectoriels(),
+  nationaux: await entrepôt.nationaux(),
+});
+
 export const contenus = ({
   adaptateurEnvironnement,
   entrepôtContact,
@@ -13,15 +19,12 @@ export const contenus = ({
   entrepotFinancement,
   entrepotGuide,
 }: ConfigurationServeur) => ({
+  chargeContacts: () => contactsDe(entrepôtContact),
   async contacts(région?: string) {
     const code = région?.toUpperCase();
     if (code && !estCodeRegion(code)) return;
     return {
-      contactsInitiaux: {
-        regionaux: await entrepôtContact.régionaux(),
-        sectoriels: await entrepôtContact.sectoriels(),
-        nationaux: await entrepôtContact.nationaux(),
-      },
+      contactsInitiaux: await contactsDe(entrepôtContact),
       regionInitiale: code ?? '',
       seo:
         code && estCodeRegion(code)
