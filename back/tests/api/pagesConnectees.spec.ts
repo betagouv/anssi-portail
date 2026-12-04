@@ -10,10 +10,11 @@ import { creeServeur } from '@api/msc/index.js';
 import { MesureConsultee } from '@bus/evenements/mesureConsultee.js';
 
 import { fabriqueBusPourLesTests, MockBusEvenement } from '../bus/busPourLesTests.js';
+import { EntrepotFavoriMemoire } from '../persistance/entrepotFavoriMemoire.js';
 import { EntrepotUtilisateurMemoire } from '../persistance/entrepotUtilisateurMemoire.js';
 import { encodeSession } from './cookie.js';
 import { configurationDeTestDuServeur, fauxGestionnaireRequêtesComplémentaires, fauxRapporteur } from './fauxObjets.js';
-import { jeanneDupont } from './objetsPretsALEmploi.js';
+import { hectorDurant, jeanneDupont } from './objetsPretsALEmploi.js';
 
 describe('Les pages connectées MSC', () => {
   let serveur: Express;
@@ -37,6 +38,28 @@ describe('Les pages connectées MSC', () => {
 
       expect(reponse.status).toBe(HttpStatusCode.Found);
       expect(reponse.headers.location).toBe('/connexion?urlRedirection=%2Ffavoris');
+    });
+
+    it('rend les cartes de favoris propres à chaque session', async () => {
+      const entrepotFavori = new EntrepotFavoriMemoire();
+      await entrepotUtilisateur.ajoute(jeanneDupont);
+      await entrepotUtilisateur.ajoute(hectorDurant);
+      await entrepotFavori.ajoute({ utilisateur: jeanneDupont, idItemCyber: '/ressources/reflexes-cyber' });
+      const serveur = creeServeur({ ...configurationDeTestDuServeur, entrepotUtilisateur, entrepotFavori });
+
+      const [jeanne, hector] = await Promise.all(
+        [jeanneDupont, hectorDurant].map((utilisateur) =>
+          request(serveur)
+            .get('/favoris')
+            .set('Cookie', encodeSession({ email: utilisateur.email, token: 'valide' }))
+            .expect(200)
+        )
+      );
+
+      expect(jeanne.text).toContain('href="/ressources/reflexes-cyber"');
+      expect(jeanne.text).toContain('Retirer le favori');
+      expect(hector.text).not.toContain('href="/ressources/reflexes-cyber"');
+      expect(hector.text).toContain('Explorer le catalogue');
     });
 
     it("affecte le parcours de l'utilisateur", async () => {

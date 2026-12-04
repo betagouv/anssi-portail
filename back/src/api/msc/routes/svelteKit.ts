@@ -6,6 +6,7 @@ import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 import pages from '@anssi-portail/msc/pages.json' with { type: 'json' };
 
 import { calculeStatistiques } from '@metier/statistiques.js';
+import type { Utilisateur } from '@metier/utilisateur.js';
 import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
 import { annuaire } from '../../annuaire/annuaire.js';
@@ -16,7 +17,14 @@ import { préparePageConnexion } from '../../ressourcePageConnexion.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
 import { chargeObservatoire } from '../chargeObservatoire.js';
 import { contenus } from '../contenus.js';
+import { favoris } from '../favoris.js';
+import { chargeProfil } from '../profil.js';
 import { cheminsPublications, publications } from '../publications.js';
+
+export const routesPostSvelteKit = [...cheminsPublications, '/api/favoris'];
+
+const entêteProtocoleInterne = 'x-msc-proto';
+process.env.PROTOCOL_HEADER ??= entêteProtocoleInterne;
 
 export const pagesDuSitemapKit = Object.entries(pages).map(([url, page]) => ({
   url,
@@ -41,18 +49,24 @@ const canonique: RequestHandler = (req, res, next) => {
 
 export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
+  const favorisMSC = favoris(configuration);
   const publicationsMSC = publications(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
   const authentifieProConnect = proConnect(configuration);
   const délègue: RequestHandler = async (req, res, next) => {
     const session = req.session;
     const authentifiée = sessionAuthentifiée(session?.token, configuration.adaptateurJWT);
+    let lectureUtilisateur: Promise<Utilisateur | undefined> | undefined;
+    const chercheUtilisateur = () => {
+      if (!authentifiée || !session?.email) return;
+      const emailHaché = configuration.adaptateurHachage.hache(session.email);
+      return (lectureUtilisateur ??= configuration.entrepotUtilisateur.parEmailHache(emailHaché));
+    };
     let profil: ReturnType<ContexteMSC['chargeProfilNavigation']>;
 
     const chargeProfilNavigation: ContexteMSC['chargeProfilNavigation'] = async () => {
-      if (!authentifiée || !session?.email) return;
-      const emailHaché = configuration.adaptateurHachage.hache(session.email);
-      const utilisateur = await configuration.entrepotUtilisateur.parEmailHache(emailHaché);
+      if (!authentifiée) return;
+      const utilisateur = req.utilisateur ?? (await chercheUtilisateur());
       if (!utilisateur) return;
       const organisation = await utilisateur.organisation();
       return {
@@ -67,6 +81,13 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
 
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
+      chargeProfil: () => chargeProfil(req.utilisateur, session?.connexionAvecMFA),
+      favoris: {
+        liste: async () => favorisMSC.liste(req.utilisateur ?? (await chercheUtilisateur())),
+        ajoute: (requête) => favorisMSC.ajoute(requête, req.utilisateur),
+        retire: (id) => favorisMSC.retire(id, req.utilisateur),
+        partage: favorisMSC.partage,
+      },
       publications: publicationsMSC,
       annuaire: annuaireMSC,
       proConnect: {
@@ -113,6 +134,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
       statutRendu: res.statusCode,
     };
     Object.assign(req, { msc: contexte });
+    req.headers[entêteProtocoleInterne] = req.protocol;
     const { handler } = await import('@anssi-portail/msc/handler');
     handler(req, res, next);
   };
@@ -170,6 +192,18 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit.
   app.post(cheminsPublications, canonique, délègue);
 
+  const { verifieJWT, ajouteUtilisateurARequete } = configuration.middleware;
+  const ajouteUtilisateur = ajouteUtilisateurARequete(
+    configuration.entrepotUtilisateur,
+    configuration.adaptateurHachage
+  );
+  app.get('/api/profil', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
+  app.get('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
+  // eslint-disable-next-line regles-eslint/route-sans-validation -- Le corps est validé par le handler Kit.
+  app.post('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, délègue);
+  // eslint-disable-next-line regles-eslint/route-sans-validation -- L’identifiant est validé par le handler Kit.
+  app.delete(/^\/api\/favoris\/[^/]+\/?$/u, canonique, verifieJWT, ajouteUtilisateur, délègue);
+
   app.get(
     [
       ...chemins,
@@ -180,6 +214,7 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       '/api/contacts',
       '/api/sante-guides',
       '/api/observatoire',
+      /^\/api\/favoris-partages\/[^/]+\/?$/u,
       /^\/api\/guides(?:\/[^/]+(?:\/memes-collections)?)?\/?$/u,
       /^\/api\/articles(?:\/[^/]+)?\/?$/u,
       /^\/api\/financements\/[^/]+\/?$/u,

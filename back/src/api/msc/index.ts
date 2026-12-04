@@ -13,7 +13,6 @@ import { enregistreRouteDansExpress } from './enregistreRoutes.js';
 import { configureLesCookies } from './middlewares/cookies.js';
 import { configureLaGestionDErreur } from './middlewares/gestionDErreurs.js';
 import { configureLeRateLimit } from './middlewares/rateLimit.js';
-import { cheminsPublications } from './publications.js';
 import { enregistreLesRoutesAPI } from './routes/API/index.js';
 import { enregistreLesFichiersStatiques } from './routes/fichiersStatiques.js';
 import { enregistreLesRedirections } from './routes/redirections.js';
@@ -25,6 +24,7 @@ import {
   enregistreSvelteKit,
   pagesDuSitemapKit,
   rendUnePageDeStatut,
+  routesPostSvelteKit,
 } from './routes/svelteKit.js';
 import { enregistreLesVisas } from './routes/visas.js';
 
@@ -36,8 +36,9 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   app.use(compression());
   const parseLeJsonExpress = json();
   app.use((requête, réponse, suite) => {
-    const chemin = requête.path.toLowerCase().replace(/\/+$/u, '');
-    if (requête.method === 'POST' && cheminsPublications.includes(chemin)) return suite();
+    if (requête.method === 'POST' && routesPostSvelteKit.includes(requête.path.toLowerCase().replace(/\/+$/u, ''))) {
+      return suite();
+    }
     return parseLeJsonExpress(requête, réponse, suite);
   });
 

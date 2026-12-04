@@ -5,7 +5,7 @@ import axios from '@anssi-portail/axios';
 
 import { profilStore } from './profil.store';
 
-export type ListeFavoris = string[];
+type ListeFavoris = string[];
 
 const favoris = writable<ListeFavoris>([]);
 

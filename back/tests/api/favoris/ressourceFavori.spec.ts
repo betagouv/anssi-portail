@@ -78,11 +78,22 @@ describe('La ressource des services et ressources favoris', () => {
 
       const reponse = await request(serveur)
         .delete(`/api/favoris/${encodeURIComponent('/services/mon-super-service')}`)
+        .set('Host', 'msc.test')
+        .set('Origin', 'http://msc.test')
         .set('Cookie', [cookieJeanneDupont]);
 
       expect(reponse.statusCode).toBe(HttpStatusCode.Ok);
       const favoris = await entrepotFavori.tousCeuxDeUtilisateur(jeanneDupont);
       expect(favoris).toHaveLength(0);
+    });
+
+    it('refuse la suppression depuis une autre origine', async () => {
+      await request(serveur)
+        .delete(`/api/favoris/${encodeURIComponent('/services/mon-super-service')}`)
+        .set('Host', 'msc.test')
+        .set('Origin', 'https://autre.test')
+        .set('Cookie', [cookieJeanneDupont])
+        .expect(HttpStatusCode.Forbidden);
     });
 
     it('publie un événement de mise à jour de la liste des favoris', async () => {
@@ -93,6 +104,8 @@ describe('La ressource des services et ressources favoris', () => {
 
       await request(serveur)
         .delete(`/api/favoris/${encodeURIComponent('/services/mon-super-service')}`)
+        .set('Host', 'msc.test')
+        .set('Origin', 'http://msc.test')
         .set('Cookie', [cookieJeanneDupont]);
 
       busEvenements.aRecuUnEvenement(MiseAJourFavorisUtilisateur);

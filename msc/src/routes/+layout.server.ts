@@ -7,7 +7,7 @@ export const load: LayoutServerLoad = async ({ depends, locals }) => {
     statutRendu: locals.statutRendu,
     observatoireActivé: locals.observatoireActivé,
     maintenance: locals.maintenance ?? null,
-    origine: process.env.URL_BASE_MSC ?? 'https://messervices.cyber.gouv.fr',
+    origine: process.env.URL_BASE_MSC || 'https://messervices.cyber.gouv.fr',
     delaiAvis: process.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR,
     matomo: process.env.MATOMO_ID,
     tagManager: process.env.MATOMO_URL_TAG_MANAGER,
