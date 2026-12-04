@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import cors from 'cors';
 import express, { type Express, type RequestHandler } from 'express';
 
 import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
@@ -12,6 +13,7 @@ import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
+import { apiMiniTests } from '../../mini-tests/apiMiniTests.js';
 import { apiNis2 } from '../../nis2/apiNis2.js';
 import { proConnect } from '../../oidc/proConnect.js';
 import { apiOutils } from '../../outils/apiOutils.js';
@@ -26,8 +28,20 @@ import { cheminsPublications, publications } from '../publications.js';
 
 const routesPostSvelteKit = [...cheminsPublications, '/api/favoris', '/api/simulateur-nis2'];
 const cheminRetourOutil = /^\/api\/outils\/retours\/[^/]+\/?$/u;
+const cheminRetourMiniTest = /^\/api\/retour-mini-tests\/[^/]+\/?$/u;
+const cheminRéactionMiniTest = /^\/api\/reactions-mini-tests\/[^/]+\/[^/]+\/?$/u;
+const réponsesMiniTests = [
+  ['/api/mini-tests/vrai-faux/reponses', cors()],
+  ['/api/mini-tests/reflexes-cyber/reponses', cors({ methods: ['POST'] })],
+  ['/api/mini-tests/hameconnage/reponses', cors()],
+  ['/api/mini-tests/exposition/tests', cors()],
+] as const;
 export const estPostSvelteKit = (chemin: string) =>
-  routesPostSvelteKit.includes(chemin.toLowerCase().replace(/\/+$/u, '')) || cheminRetourOutil.test(chemin);
+  routesPostSvelteKit.includes(chemin.toLowerCase().replace(/\/+$/u, '')) ||
+  réponsesMiniTests.some(([route]) => route === chemin.toLowerCase().replace(/\/+$/u, '')) ||
+  cheminRetourOutil.test(chemin) ||
+  cheminRetourMiniTest.test(chemin) ||
+  cheminRéactionMiniTest.test(chemin);
 
 const entêteProtocoleInterne = 'x-msc-proto';
 process.env.PROTOCOL_HEADER ??= entêteProtocoleInterne;
@@ -57,6 +71,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
+  const miniTests = apiMiniTests(configuration);
   const outilsMSC = apiOutils(configuration);
   const publicationsMSC = publications(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
@@ -90,6 +105,12 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
       nis2,
+      miniTests: {
+        ...miniTests,
+        soumetRéponse: (requête, test) => miniTests.soumetRéponse(requête, test, req.utilisateur),
+        soumetTestExposition: (requête) => miniTests.soumetTestExposition(requête, req.utilisateur),
+        chargeRésultats: () => miniTests.chargeRésultats(req.utilisateur),
+      },
       outils: {
         télécharge: (nom) => outilsMSC.télécharge(nom, req.utilisateur),
         enregistreRetour: outilsMSC.enregistreRetour,
@@ -222,6 +243,18 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   );
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le retour est validé par le handler Kit.
   app.post(cheminRetourOutil, canonique, verifieJWT, délègue);
+  app.get('/api/info-mini-tests', canonique, cors(), valideCorpsRequete(corpsVide), délègue);
+  app.get('/api/mini-tests/vrai-faux', canonique, cors(), valideCorpsRequete(corpsVide), délègue);
+  app.get('/api/mes-mini-tests', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
+  /* eslint-disable regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit. */
+  for (const [chemin, originesExternes] of réponsesMiniTests) {
+    app.options(chemin, canonique, originesExternes);
+    app.post(chemin, canonique, originesExternes, ajouteUtilisateur, délègue);
+  }
+  app.post(cheminRetourMiniTest, canonique, délègue);
+  app.post(cheminRéactionMiniTest, canonique, délègue);
+  app.delete(cheminRéactionMiniTest, canonique, délègue);
+  /* eslint-enable regles-eslint/route-sans-validation */
   app.get('/api/profil', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   app.get('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le corps est validé par le handler Kit.

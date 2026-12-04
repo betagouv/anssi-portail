@@ -12,6 +12,7 @@ import { configurationDeTestDuServeur } from '../fauxObjets.js';
 
 describe('La ressource d’une réaction à un mini-test', () => {
   let serveur: Express;
+  const requête = () => request.agent(serveur).set('Host', 'msc.test').set('Origin', 'http://msc.test');
   let entrepotReactionMiniTest: EntrepotReactionMiniTestMemoire;
 
   beforeEach(() => {
@@ -26,13 +27,13 @@ describe('La ressource d’une réaction à un mini-test', () => {
     it('renvoie 201', async () => {
       await entrepotReactionMiniTest.ajoute(new RéactionMiniTest('VraiFaux', '❤️', 0));
 
-      const reponse = await request(serveur).post('/api/reactions-mini-tests/VraiFaux/❤️');
+      const reponse = await requête().post('/api/reactions-mini-tests/VraiFaux/❤️');
 
       expect(reponse.status).toBe(HttpStatusCode.Created);
     });
 
     it('crée la réaction concernée si elle n’existe pas', async () => {
-      await request(serveur).post('/api/reactions-mini-tests/VraiFaux/❤️');
+      await requête().post('/api/reactions-mini-tests/VraiFaux/❤️');
 
       const réactions = await entrepotReactionMiniTest.tous();
       expect(réactions).toHaveLength(1);
@@ -44,7 +45,7 @@ describe('La ressource d’une réaction à un mini-test', () => {
     it('incrémente une réaction concernée si elle existe', async () => {
       await entrepotReactionMiniTest.ajoute(new RéactionMiniTest('VraiFaux', '❤️', 10));
 
-      await request(serveur).post('/api/reactions-mini-tests/VraiFaux/❤️');
+      await requête().post('/api/reactions-mini-tests/VraiFaux/❤️');
 
       const réactions = await entrepotReactionMiniTest.tous();
       expect(réactions).toHaveLength(1);
@@ -54,13 +55,13 @@ describe('La ressource d’une réaction à un mini-test', () => {
     });
 
     it('répond 404 si le mini-test est inconnu', async () => {
-      const reponse = await request(serveur).post('/api/reactions-mini-tests/Inconnu/❤️');
+      const reponse = await requête().post('/api/reactions-mini-tests/Inconnu/❤️');
 
       expect(reponse.status).toBe(HttpStatusCode.NotFound);
     });
 
     it('répond 404 si le type de réaction est inconnu', async () => {
-      const reponse = await request(serveur).post('/api/reactions-mini-tests/VraiFaux/❓');
+      const reponse = await requête().post('/api/reactions-mini-tests/VraiFaux/❓');
 
       expect(reponse.status).toBe(HttpStatusCode.NotFound);
     });
@@ -70,7 +71,7 @@ describe('La ressource d’une réaction à un mini-test', () => {
     it('renvoie 200', async () => {
       await entrepotReactionMiniTest.ajoute(new RéactionMiniTest('VraiFaux', '❤️', 1));
 
-      const reponse = await request(serveur).delete('/api/reactions-mini-tests/VraiFaux/❤️');
+      const reponse = await requête().delete('/api/reactions-mini-tests/VraiFaux/❤️');
 
       expect(reponse.status).toBe(HttpStatusCode.Ok);
     });
@@ -78,7 +79,7 @@ describe('La ressource d’une réaction à un mini-test', () => {
     it('décrémente le compteur de la réaction concernée', async () => {
       await entrepotReactionMiniTest.ajoute(new RéactionMiniTest('VraiFaux', '❤️', 2));
 
-      await request(serveur).delete('/api/reactions-mini-tests/VraiFaux/❤️');
+      await requête().delete('/api/reactions-mini-tests/VraiFaux/❤️');
 
       const réactions = await entrepotReactionMiniTest.tous();
       expect(réactions).toHaveLength(1);
@@ -90,7 +91,7 @@ describe('La ressource d’une réaction à un mini-test', () => {
     it('ne décrémente pas un compteur à 0', async () => {
       await entrepotReactionMiniTest.ajoute(new RéactionMiniTest('VraiFaux', '❤️', 0));
 
-      await request(serveur).delete('/api/reactions-mini-tests/VraiFaux/❤️');
+      await requête().delete('/api/reactions-mini-tests/VraiFaux/❤️');
 
       const réactions = await entrepotReactionMiniTest.tous();
       expect(réactions).toHaveLength(1);
@@ -100,13 +101,13 @@ describe('La ressource d’une réaction à un mini-test', () => {
     });
 
     it('répond 404 si le mini-test est inconnu', async () => {
-      const reponse = await request(serveur).delete('/api/reactions-mini-tests/Inconnu/❤️');
+      const reponse = await requête().delete('/api/reactions-mini-tests/Inconnu/❤️');
 
       expect(reponse.status).toBe(HttpStatusCode.NotFound);
     });
 
     it('répond 404 si le type de réaction est inconnu', async () => {
-      const reponse = await request(serveur).delete('/api/reactions-mini-tests/VraiFaux/❓');
+      const reponse = await requête().delete('/api/reactions-mini-tests/VraiFaux/❓');
 
       expect(reponse.status).toBe(HttpStatusCode.NotFound);
     });

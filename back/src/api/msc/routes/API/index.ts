@@ -24,13 +24,10 @@ import { ressourceFinancements } from '../../../ressourceFinancements.js';
 import { ressourceInformationsCreationCompte } from '../../../ressourceInformationsCreationCompte.js';
 import { ressourceUtilisateurs } from '../../../ressourceUtilisateurs.js';
 import { enregistreRouteDansExpress } from '../../enregistreRoutes.js';
-import { enregistreLesMiniTests } from './miniTests.js';
 
 export const enregistreLesRoutesAPI = (app: Express, configurationServeur: ConfigurationServeur) => {
   const enregistreRoute = (suffixe: string, ...gestionnaires: RequestHandler[]) =>
     enregistreRouteDansExpress(app)(`/api${suffixe}`, ...gestionnaires);
-
-  enregistreLesMiniTests(app, configurationServeur);
 
   enregistreRoute('/utilisateurs', ressourceUtilisateurs(configurationServeur));
 
