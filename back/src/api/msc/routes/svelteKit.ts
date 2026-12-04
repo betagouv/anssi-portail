@@ -8,7 +8,6 @@ import pages from '@anssi-portail/msc/pages.json' with { type: 'json' };
 import { calculeStatistiques } from '@metier/statistiques.js';
 import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
-import { guidePresentation } from '../../../presentation/guides/guidePresentation.js';
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { proConnect } from '../../oidc/proConnect.js';
@@ -100,8 +99,6 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
       chargeSantéGuides: async () =>
         configuration.serviceSanteGuides.calculeSante(await configuration.entrepotGuide.tous()),
       chargeObservatoire: chargeObservatoire(configuration.serviceObservatoire),
-      chargeGuidesCatalogue: async () =>
-        (await configuration.entrepotGuide.tous()).filter((guide) => guide.estPublie()).map(guidePresentation(configuration.adaptateurEnvironnement)),
       chargeKitRelais: async () => {
         try {
           return await configuration.entrepôtArticle.kitRelais();
@@ -183,6 +180,9 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       '/api/contacts',
       '/api/sante-guides',
       '/api/observatoire',
+      /^\/api\/guides(?:\/[^/]+(?:\/memes-collections)?)?\/?$/u,
+      /^\/api\/articles(?:\/[^/]+)?\/?$/u,
+      /^\/api\/financements\/[^/]+\/?$/u,
       /^\/(?:contacts|guides|financements|conseils-cyber)\/[^/]+(?:\/__data\.json)?\/?$/u,
       /^\/api\/annuaire\/(?:regions|departements|secteurs-activite|tranches-effectif|organisations)\/?$/u,
       ...chemins.map((chemin) => `${chemin === '/' ? '' : chemin}/__data.json`),

@@ -1,16 +1,11 @@
 import { Express, RequestHandler } from 'express';
 
-import { ressourceArticle } from '../../../blog/ressourceArticle.js';
-import { ressourceArticles } from '../../../blog/ressourceArticles.js';
 import { ressourceAvisArticle } from '../../../blog/ressourceAvisArticle.js';
 import { ConfigurationServeur } from '../../../configurationServeur.js';
 import { ressourceFavori } from '../../../favoris/ressourceFavori.js';
 import { ressourceFavoris } from '../../../favoris/ressourceFavoris.js';
 import { ressourceFavorisPartages } from '../../../favoris/ressourceFavorisPartages.js';
 import { ressourceDocumentsGuide } from '../../../guides/ressourceDocumentsGuide.js';
-import { ressourceGuide } from '../../../guides/ressourceGuide.js';
-import { ressourceGuides } from '../../../guides/ressourceGuides.js';
-import { ressourceGuidesMemesCollections } from '../../../guides/ressourceGuidesMemesCollections.js';
 import { ressourceAvisMesure } from '../../../mesures/ressourceAvisMesure.js';
 import { ressourceMesure } from '../../../mesures/ressourceMesure.js';
 import { ressourceMesureCsv } from '../../../mesures/ressourceMesureCsv.js';
@@ -31,7 +26,6 @@ import { ressourceExigencesNis2 } from '../../../nis2/ressourceExigencesNis2.js'
 import { ressourceExigencesNis2Csv } from '../../../nis2/ressourceExigencesNis2Csv.js';
 import { ressourceSimulateurNis2 } from '../../../nis2/ressourceSimulateurNis2.js';
 import { ressourceAvisParcours } from '../../../ressourceAvisParcours.js';
-import { ressourceFinancement } from '../../../ressourceFinancement.js';
 import { ressourceFinancements } from '../../../ressourceFinancements.js';
 import { ressourceInformationsCreationCompte } from '../../../ressourceInformationsCreationCompte.js';
 import { ressourceProfil } from '../../../ressourceProfil.js';
@@ -77,19 +71,9 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
 
   enregistreRoute('/avis-parcours', ressourceAvisParcours(configurationServeur));
 
-  enregistreRoute(
-    '/financements',
-    ressourceFinancements(configurationServeur),
-    ressourceFinancement(configurationServeur)
-  );
+  enregistreRoute('/financements', ressourceFinancements(configurationServeur));
 
-  enregistreRoute(
-    '/guides',
-    ressourceGuides(configurationServeur),
-    ressourceGuide(configurationServeur),
-    ressourceGuidesMemesCollections(configurationServeur),
-    ressourceDocumentsGuide(configurationServeur)
-  );
+  enregistreRoute('/guides', ressourceDocumentsGuide(configurationServeur));
 
   enregistreRoute('/exigences-nis2', ressourceExigencesNis2(configurationServeur));
   enregistreRoute('/exigences-nis2.csv', ressourceExigencesNis2Csv(configurationServeur));
@@ -114,12 +98,7 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
   );
   enregistreRoute('/parcours/complet', ressourceParcoursComplet(configurationServeur));
 
-  enregistreRoute(
-    '/articles',
-    ressourceArticles(configurationServeur),
-    ressourceArticle(configurationServeur),
-    ressourceAvisArticle(configurationServeur)
-  );
+  enregistreRoute('/articles', ressourceAvisArticle(configurationServeur));
 
   enregistreRoute('/mesures.csv', ressourceMesureCsv(configurationServeur));
   enregistreRoute('/modules', ressourceModule(configurationServeur));

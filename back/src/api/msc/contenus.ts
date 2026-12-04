@@ -5,6 +5,8 @@ import { estCodeRegion } from '@metier/referentielRegions.js';
 
 import { guidePresentation } from '../../presentation/guides/guidePresentation.js';
 import type { ConfigurationServeur } from '../configurationServeur.js';
+import { schemaRessourceGuides } from '../guides/ressourceGuides.schema.js';
+import { schemaParametersRessourceGuidesMemesCollections } from '../guides/ressourceGuidesMemesCollections.schema.js';
 
 const contactsDe = async (entrepôt: ConfigurationServeur['entrepôtContact']) => ({
   regionaux: await entrepôt.régionaux(),
@@ -18,8 +20,21 @@ export const contenus = ({
   entrepôtArticle,
   entrepotFinancement,
   entrepotGuide,
+  entrepotGuideTravail,
 }: ConfigurationServeur) => ({
   chargeContacts: () => contactsDe(entrepôtContact),
+  guidesPubliés: async (mode: string[]) => {
+    const paramètres = schemaRessourceGuides.safeParse({ query: { mode: mode.length > 1 ? mode : mode[0] } });
+    if (!paramètres.success) return;
+    const entrepôt = paramètres.data.query.mode === 'travail' ? entrepotGuideTravail : entrepotGuide;
+    return (await entrepôt.tous()).filter((guide) => guide.estPublie()).map(guidePresentation(adaptateurEnvironnement));
+  },
+  guidesDeMêmesCollections: async (slug: string) => {
+    if (!schemaParametersRessourceGuidesMemesCollections.safeParse({ slug }).success) return;
+    const guide = await entrepotGuide.parId(slug);
+    if (!guide) return;
+    return (await guide.deMemesCollections(entrepotGuide)).map(guidePresentation(adaptateurEnvironnement));
+  },
   async contacts(région?: string) {
     const code = région?.toUpperCase();
     if (code && !estCodeRegion(code)) return;
@@ -37,7 +52,7 @@ export const contenus = ({
     };
   },
   async guide(id: string) {
-    const guide = (await entrepotGuide.tous()).find((g) => g.id === id);
+    const guide = await entrepotGuide.parId(id);
     if (!guide) return;
     const nom = guide.langue === 'EN' ? `${guide.nom} (EN)` : guide.nom;
     return {
