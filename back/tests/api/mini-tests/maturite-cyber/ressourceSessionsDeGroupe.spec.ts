@@ -14,6 +14,7 @@ import { configurationDeTestDuServeur, fauxAdaptateurEnvironnement } from '../..
 
 describe('La ressource qui gère les sessions de groupe', () => {
   let serveur: Express;
+  const requête = () => request.agent(serveur).set('Host', 'msc.test').set('Origin', 'http://msc.test');
   let entrepotSessionDeGroupe: EntrepotSessionDeGroupe;
   let generateurCodeSessionDeGroupe: GenerateurCodeSessionDeGroupe;
   let adaptateurEnvironnement: AdaptateurEnvironnement;
@@ -32,13 +33,13 @@ describe('La ressource qui gère les sessions de groupe', () => {
 
   describe('sur requête POST', () => {
     it('répond 201', async () => {
-      const reponse = await request(serveur).post('/api/sessions-groupe').send({});
+      const reponse = await requête().post('/api/sessions-groupe').send({});
 
       expect(reponse.status).toBe(HttpStatusCode.Created);
     });
 
     it('ajoute une session à l’entrepôt', async () => {
-      await request(serveur).post('/api/sessions-groupe').send({});
+      await requête().post('/api/sessions-groupe').send({});
 
       expect(await entrepotSessionDeGroupe.tous()).toHaveLength(1);
     });
@@ -46,7 +47,7 @@ describe('La ressource qui gère les sessions de groupe', () => {
     it('répond avec le code de la session de groupe', async () => {
       generateurCodeSessionDeGroupe.genere = async () => 'AB1XI5';
 
-      const reponse = await request(serveur).post('/api/sessions-groupe').send({});
+      const reponse = await requête().post('/api/sessions-groupe').send({});
 
       expect(reponse.body.code).toBe('AB1XI5');
     });
@@ -55,7 +56,7 @@ describe('La ressource qui gère les sessions de groupe', () => {
       generateurCodeSessionDeGroupe.genere = async () => 'AB1XI5';
       adaptateurEnvironnement.urlBaseMSC = () => 'https://msc.com';
 
-      const reponse = await request(serveur).post('/api/sessions-groupe').send({});
+      const reponse = await requête().post('/api/sessions-groupe').send({});
 
       expect(reponse.body.lienParticipant).toBe('https://msc.com/test-maturite?session-groupe=AB1XI5');
     });

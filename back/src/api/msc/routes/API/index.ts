@@ -11,13 +11,6 @@ import { ressourceParcoursComplet } from '../../../mesures/ressourceParcoursComp
 import { ressourcePriseEnCompte } from '../../../mesures/ressourcePriseEnCompte.js';
 import { ressourceRécompensesCyberDépart } from '../../../mesures/ressourceRecompensesCyberDepart/ressourceRecompensesCyberDepart.js';
 import { ressourceRécompensesCyberDépartSansBadge } from '../../../mesures/ressourceRecompensesCyberDepart/ressourceRecompensesCyberDepartSansBadge.js';
-import { ressourceDernierResultatDeTest } from '../../../mini-tests/maturite-cyber/ressourceDernierResultatDeTest.js';
-import { ressourceRepartitionDesResultatsDeTest } from '../../../mini-tests/maturite-cyber/ressourceRepartitionDesResultatsDeTest.js';
-import { ressourceResultatDeTest } from '../../../mini-tests/maturite-cyber/ressourceResultatDeTest.js';
-import { ressourceResultatsDeTest } from '../../../mini-tests/maturite-cyber/ressourceResultatsDeTest.js';
-import { ressourceResultatsSessionDeGroupe } from '../../../mini-tests/maturite-cyber/ressourceResultatsSessionDeGroupe.js';
-import { ressourceSessionDeGroupe } from '../../../mini-tests/maturite-cyber/ressourceSessionDeGroupe.js';
-import { ressourceSessionsDeGroupe } from '../../../mini-tests/maturite-cyber/ressourceSessionsDeGroupe.js';
 import { ressourceDemandesAide } from '../../../mon-aide-cyber/ressourceDemandesAide.js';
 import { ressourceAvisParcours } from '../../../ressourceAvisParcours.js';
 import { ressourceFinancements } from '../../../ressourceFinancements.js';
@@ -34,22 +27,6 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
   enregistreRoute('/mon-aide-cyber/demandes-aide', ressourceDemandesAide(configurationServeur));
 
   enregistreRoute('/informations-creation-compte', ressourceInformationsCreationCompte(configurationServeur));
-
-  enregistreRoute(
-    '/resultats-test',
-    ressourceResultatsDeTest(configurationServeur),
-    ressourceResultatDeTest(configurationServeur)
-  );
-  enregistreRoute('/resultats-test/dernier', ressourceDernierResultatDeTest(configurationServeur));
-
-  enregistreRoute(
-    '/sessions-groupe',
-    ressourceSessionsDeGroupe(configurationServeur),
-    ressourceSessionDeGroupe(configurationServeur),
-    ressourceResultatsSessionDeGroupe(configurationServeur)
-  );
-
-  enregistreRoute('/repartition-resultats-test', ressourceRepartitionDesResultatsDeTest(configurationServeur));
 
   enregistreRoute('/avis-parcours', ressourceAvisParcours(configurationServeur));
 
