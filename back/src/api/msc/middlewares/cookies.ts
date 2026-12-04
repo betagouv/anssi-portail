@@ -1,4 +1,3 @@
-import cookieParser from 'cookie-parser';
 import cookieSession from 'cookie-session';
 import { Express } from 'express';
 
@@ -14,6 +13,4 @@ export const configureLesCookies = (app: Express, configurationServeur: Configur
       signed: configurationServeur.adaptateurEnvironnement.nodeEnv() !== 'developpement',
     })
   );
-
-  app.use(cookieParser());
 };

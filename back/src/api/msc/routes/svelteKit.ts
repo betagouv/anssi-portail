@@ -11,7 +11,7 @@ import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 import { guidePresentation } from '../../../presentation/guides/guidePresentation.js';
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
-import { prépareAprèsAuthentification } from '../../oidc/ressourceApresAuthentificationOIDC.js';
+import { proConnect } from '../../oidc/proConnect.js';
 import { previsionMaintenance } from '../../previsionMaintenance.js';
 import { préparePageConnexion } from '../../ressourcePageConnexion.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
@@ -42,6 +42,7 @@ const canonique: RequestHandler = (req, res, next) => {
 export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
+  const authentifieProConnect = proConnect(configuration);
   const délègue: RequestHandler = async (req, res, next) => {
     const session = req.session;
     const authentifiée = sessionAuthentifiée(session?.token, configuration.adaptateurJWT);
@@ -66,6 +67,18 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
       annuaire: annuaireMSC,
+      proConnect: {
+        commenceConnexion: configuration.adaptateurOIDC.genereDemandeAutorisation,
+        commenceDéconnexion: () => configuration.adaptateurOIDC.genereDemandeDeconnexion(session?.AgentConnectIdToken),
+        authentifie: async (url, état) => {
+          const résultat = await authentifieProConnect(url, état);
+          if (résultat.type === 'session') req.session = { ...session, ...résultat.session };
+          return résultat.type === 'session' ? { type: 'session' } : résultat;
+        },
+        fermeSession: () => {
+          req.session = null;
+        },
+      },
       sessionAuthentifiée: authentifiée,
       chargeProfilNavigation: () => (profil ??= chargeProfilNavigation()),
       espaceConnectéActivé: configuration.adaptateurEnvironnement.fonctionnalites.espaceConnecté(),
@@ -115,11 +128,7 @@ export const rendUnePageDeStatut =
     return délègue(requête, réponse, suite);
   };
 
-export const enregistreConnexionSvelteKit = (
-  app: Express,
-  configuration: ConfigurationServeur,
-  délègue: RequestHandler
-) => {
+export const enregistreConnexionSvelteKit = (app: Express, délègue: RequestHandler) => {
   app.get(
     ['/connexion', '/connexion/__data.json'],
     valideCorpsRequete(corpsVide),
@@ -128,10 +137,9 @@ export const enregistreConnexionSvelteKit = (
     délègue
   );
   app.get(
-    '/oidc/apres-authentification',
+    /^\/oidc\/(?:connexion|deconnexion|apres-authentification|apres-deconnexion)\/?$/u,
     valideCorpsRequete(corpsVide),
     canonique,
-    prépareAprèsAuthentification(configuration),
     délègue
   );
 };
