@@ -1,16 +1,16 @@
 <script lang="ts">
-  import IllustrationProtegerOrganisation from '$msc/accueil/animation/proteger-organisation/IllustrationProtegerOrganisation.svelte';
-  import EncartPromotionParcoursBasique from '$msc/parcours-securisation/EncartPromotionParcoursBasique.svelte';
-  import EncartPromotionParcoursComplet from '$msc/parcours-securisation/EncartPromotionParcoursComplet.svelte';
-  import { récupèreStatistiquesMSC } from '$msc/passerelles/statistiquesMSC';
-  import BlocDiagnostic from '$msc/ui/BlocDiagnostic.svelte';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import HeroLandingPage from '$msc/ui/HeroLandingPage.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
   import { onMount } from 'svelte';
 
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import IllustrationProtegerOrganisation from '$lib/accueil/animation/proteger-organisation/IllustrationProtegerOrganisation.svelte';
+  import EncartPromotionParcoursBasique from '$lib/parcours-securisation/EncartPromotionParcoursBasique.svelte';
+  import EncartPromotionParcoursComplet from '$lib/parcours-securisation/EncartPromotionParcoursComplet.svelte';
+  import { récupèreStatistiquesMSC } from '$lib/passerelles/statistiquesMSC';
+  import BlocDiagnostic from '$lib/ui/BlocDiagnostic.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import HeroLandingPage from '$lib/ui/HeroLandingPage.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
 
   let organisationsAccompagnées = $state(0);
 
@@ -191,8 +191,8 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
-  @use '../../../../front/assets/styles/grille' as *;
+  @use '../../styles/responsive' as *;
+  @use '../../styles/grille' as *;
 
   .section-hero-et-tuiles {
     background-color: var(--pink-tuile-850-200);

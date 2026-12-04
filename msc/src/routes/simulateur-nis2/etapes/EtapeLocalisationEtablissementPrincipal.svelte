@@ -1,15 +1,14 @@
 <script lang="ts">
+  import type { AppartenancePaysUnionEuropeenne } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
+  import Etape from './Etape.svelte';
   import {
     optionAutre,
     optionFrance,
     optionHorsUe,
     reponseEstComplete,
-  } from '$msc/nis2-simulateur/etapes/EtapeLocalisationEtablissementPrincipal';
-  import { TitresEtapes } from '$msc/nis2-simulateur/etapes/TitresEtapes';
-
-  import type { AppartenancePaysUnionEuropeenne } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
-  import Etape from './Etape.svelte';
+  } from './EtapeLocalisationEtablissementPrincipal';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
+  import { TitresEtapes } from './TitresEtapes';
 
   interface Props {
     onsuivant: (reponse: {

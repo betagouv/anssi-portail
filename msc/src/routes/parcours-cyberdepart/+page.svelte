@@ -1,18 +1,18 @@
 <script lang="ts">
-  import IllustrationBadge from '$msc/parcours-securisation/animation/IllustrationBadge.svelte';
-  import IllustrationHerosParcoursBasique from '$msc/parcours-securisation/animation/IllustrationHerosParcoursBasique.svelte';
-  import IllustrationMesure from '$msc/parcours-securisation/animation/IllustrationMesure.svelte';
-  import IllustrationPedagogique from '$msc/parcours-securisation/animation/IllustrationPedagogique.svelte';
-  import IllustrationTuto from '$msc/parcours-securisation/animation/IllustrationTuto.svelte';
-  import { récupèreStatistiquesMSC } from '$msc/passerelles/statistiquesMSC';
-  import BlocContenuLanding from '$msc/ui/BlocContenuLanding.svelte';
-  import BlocDiagnostic from '$msc/ui/BlocDiagnostic.svelte';
-  import HeroLandingPage from '$msc/ui/HeroLandingPage.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
   import { onMount, type Component } from 'svelte';
 
   import { afficheBadgeCyberdépart } from '@plateforme/environnement';
+  import IllustrationBadge from '$lib/parcours-securisation/animation/IllustrationBadge.svelte';
+  import IllustrationHerosParcoursBasique from '$lib/parcours-securisation/animation/IllustrationHerosParcoursBasique.svelte';
+  import IllustrationMesure from '$lib/parcours-securisation/animation/IllustrationMesure.svelte';
+  import IllustrationPedagogique from '$lib/parcours-securisation/animation/IllustrationPedagogique.svelte';
+  import IllustrationTuto from '$lib/parcours-securisation/animation/IllustrationTuto.svelte';
+  import { récupèreStatistiquesMSC } from '$lib/passerelles/statistiquesMSC';
+  import BlocContenuLanding from '$lib/ui/BlocContenuLanding.svelte';
+  import BlocDiagnostic from '$lib/ui/BlocDiagnostic.svelte';
+  import HeroLandingPage from '$lib/ui/HeroLandingPage.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
 
   let organisationsAccompagnées = $state(0);
 

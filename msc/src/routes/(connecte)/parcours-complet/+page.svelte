@@ -1,18 +1,17 @@
 <script lang="ts">
-  import ContrôleSegmenté from '$msc/navigation/ControleSegmente.svelte';
-  import { creeLeFragmentDeNavigation as créeLeFragmentDeNavigation } from '$msc/navigation/fragmentDeNavigation.svelte';
-  import ÉvènementsViaModaleParcoursComplet from '$msc/parcours-securisation/evenementsViaModaleParcoursComplet.svelte';
-  import type { Mesure, Module } from '$msc/parcours-securisation/mesures/mesure';
-  import Progression from '$msc/parcours-securisation/Progression.svelte';
-  import RetourUtilisateurSurParcours from '$msc/parcours-securisation/RetourUtilisateurSurParcours.svelte';
-  import BadgeBêta from '$msc/ui/BadgeBeta.svelte';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Héros from '$msc/ui/Heros.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-
   import axios from '@anssi-portail/axios';
 
   import ClientConnecté from '$lib/ClientConnecte.svelte';
+  import { creeLeFragmentDeNavigation as créeLeFragmentDeNavigation } from '$lib/navigation/fragmentDeNavigation.svelte';
+  import ÉvènementsViaModaleParcoursComplet from '$lib/parcours-securisation/evenementsViaModaleParcoursComplet.svelte';
+  import type { Mesure, Module } from '$lib/parcours-securisation/mesures/mesure';
+  import Progression from '$lib/parcours-securisation/Progression.svelte';
+  import RetourUtilisateurSurParcours from '$lib/parcours-securisation/RetourUtilisateurSurParcours.svelte';
+  import BadgeBêta from '$lib/ui/BadgeBeta.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import Héros from '$lib/ui/Heros.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import ContrôleSegmenté from '$lib/ui/navigation/ControleSegmente.svelte';
 
   import VueListeMesures from './VueListeMesures.svelte';
   import VueModule from './VueModule.svelte';
@@ -108,7 +107,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .progression-totale {
     padding-block: 2rem;

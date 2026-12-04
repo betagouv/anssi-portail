@@ -1,10 +1,11 @@
 <script lang="ts">
   import { Icone } from '@lab-anssi/ui-kit';
-  import type { IdNiveau } from '$msc/niveaux-maturite/NiveauxMaturite.type';
-  import Lien from '$msc/ui/Lien.svelte';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import type { IdNiveau } from '$lib/niveaux-maturite/NiveauxMaturite.type';
+  import Lien from '$lib/ui/Lien.svelte';
 
   import TuileNiveauMaturité from './TuileNiveauMaturite.svelte';
 
@@ -110,7 +111,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../../front/assets/styles/responsive' as *;
+  @use '../../../../styles/responsive' as *;
 
   .tests-cyber {
     display: flex;

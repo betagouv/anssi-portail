@@ -7,7 +7,7 @@
 </p>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .note-information {
     align-self: flex-start;

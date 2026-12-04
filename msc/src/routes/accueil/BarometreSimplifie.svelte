@@ -1,10 +1,11 @@
 <script lang="ts">
-  import { niveauxMaturite } from '$msc/niveaux-maturite/NiveauxMaturite.donnees';
-  import { récupèreStatistiquesMSC, type Statistiques } from '$msc/passerelles/statistiquesMSC';
-  import GraphiqueAnneau from '$msc/test-maturite/GraphiqueAnneau.svelte';
-  import LegendeLigne from '$msc/test-maturite/LegendeLigne.svelte';
-  import { pourcentagesSerie, type Serie } from '$msc/test-maturite/Serie';
   import { onMount } from 'svelte';
+
+  import { niveauxMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.donnees';
+  import { récupèreStatistiquesMSC, type Statistiques } from '$lib/passerelles/statistiquesMSC';
+  import GraphiqueAnneau from '$lib/ui/graphiques/GraphiqueAnneau.svelte';
+  import LegendeLigne from '$lib/ui/graphiques/LegendeLigne.svelte';
+  import { pourcentagesSerie, type Serie } from '$lib/ui/graphiques/Serie';
 
   let serie: Serie = $state([]);
 

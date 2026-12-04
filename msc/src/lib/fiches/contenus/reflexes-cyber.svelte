@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PopoverLienVersParcoursAllégéPourRéflexesCyber from '$msc/catalogue/guides/PopoverLienVersParcoursAllegePourReflexesCyber.svelte';
+  import PopoverLienVersParcoursAllégéPourRéflexesCyber from '$lib/catalogue/guides/PopoverLienVersParcoursAllegePourReflexesCyber.svelte';
 </script>
 
 <p>

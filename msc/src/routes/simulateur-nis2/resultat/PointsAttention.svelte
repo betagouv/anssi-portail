@@ -1,10 +1,9 @@
 <script lang="ts">
-  import { Precisions } from '$msc/nis2-simulateur/resultat/PointsAttention.contenus';
-  import Accordeon from '$msc/ui/Accordeon.svelte';
-
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
+  import Accordeon from '$lib/ui/Accordeon.svelte';
 
   import type { PointsAttentionPrecis } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
+  import { Precisions } from './PointsAttention.contenus';
 
   interface Props {
     precisions: PointsAttentionPrecis[];

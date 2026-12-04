@@ -1,0 +1,11 @@
+# Portail SvelteKit
+
+Les pages et les routes API vivent dans `src/routes/`. Déclarer directement dans `+page.svelte` les écrans propres à une route. Ranger leurs sous-composants et modules privés à côté de la page, avec des sous-dossiers si nécessaire. Regrouper dans `src/lib/<fonctionnalité>/` les composants et modules utilisés par plusieurs routes, le serveur ou les Web Components externes. Les composants d’interface génériques partagés entre fonctionnalités vivent dans `src/lib/ui/`.
+Les six paquets de `webc-externes/` importent leurs composants depuis les exports de `@anssi-portail/msc` et construisent leurs propres bundles.
+
+Les fichiers de `static/` sont servis à la racine du portail. Sass compile `src/styles/` dans `static/assets/styles/`.
+Les tests unitaires suivent leurs cibles dans `tests/lib/`, `tests/routes/` et `tests/static/`.
+
+Pour les media queries, utiliser `détecteRendu()` et `détecteMédia()` de `src/lib/utils/rendu.svelte.ts`. La valeur serveur doit rester stable jusqu'au montage pour permettre l'hydratation.
+
+Depuis la racine, lancer `pnpm dev` pour développer, `pnpm --filter @anssi-portail/msc test` pour le typage, le lint et les tests, et `pnpm build` pour construire le portail.

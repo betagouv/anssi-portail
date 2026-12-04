@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { NiveauMaturite } from '$msc/niveaux-maturite/NiveauxMaturite.type';
+  import type { NiveauMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.type';
 
   interface Props {
     niveauSelectionne: NiveauMaturite;
@@ -16,7 +16,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
+  @use 'responsive' as *;
 
   .illustration {
     margin-top: 24px;

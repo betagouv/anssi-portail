@@ -1,15 +1,16 @@
 <script lang="ts">
-  import type { DonneesFormulaireDemandeAide } from '$msc/demande-aide-mon-aide-cyber/DonneesFormulaireDemandeAide';
-  import Alerte from '$msc/ui/Alerte.svelte';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import CaseACocher from '$msc/ui/CaseACocher.svelte';
-  import ChampTexte from '$msc/ui/ChampTexte.svelte';
-  import ControleFormulaire from '$msc/ui/ControleFormulaire.svelte';
-  import Formulaire from '$msc/ui/Formulaire.svelte';
-  import SelectionOrganisation from '$msc/ui/formulaire/SelectionOrganisation.svelte';
-  import type { Organisation } from '$msc/ui/formulaire/SelectionOrganisation.types';
-  import Lien from '$msc/ui/Lien.svelte';
   import { onMount } from 'svelte';
+
+  import type { DonneesFormulaireDemandeAide } from '$lib/demande-aide-mon-aide-cyber/DonneesFormulaireDemandeAide';
+  import Alerte from '$lib/ui/Alerte.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import CaseACocher from '$lib/ui/CaseACocher.svelte';
+  import ChampTexte from '$lib/ui/ChampTexte.svelte';
+  import ControleFormulaire from '$lib/ui/ControleFormulaire.svelte';
+  import Formulaire from '$lib/ui/Formulaire.svelte';
+  import SelectionOrganisation from '$lib/ui/formulaire/SelectionOrganisation.svelte';
+  import type { Organisation } from '$lib/ui/formulaire/SelectionOrganisation.types';
+  import Lien from '$lib/ui/Lien.svelte';
 
   interface Props {
     id?: string;
@@ -204,7 +205,7 @@
 </Formulaire>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   :global(.carte-formulaire) {
     display: flex;

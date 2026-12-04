@@ -1,14 +1,13 @@
 <script lang="ts">
-  import type { ItemCyber } from '$msc/catalogue/Catalogue.types';
-  import PopoverLienVersParcoursComplet from '$msc/catalogue/guides/PopoverLienVersParcoursComplet.svelte';
-  import OngletsDePage from '$msc/navigation/OngletsDePage.svelte';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import HerosRiche from '$msc/ui/HerosRiche.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
-  import Notice from '$msc/ui/Notice.svelte';
-
+  import type { ItemCyber } from '$lib/catalogue/Catalogue.types';
+  import PopoverLienVersParcoursComplet from '$lib/catalogue/guides/PopoverLienVersParcoursComplet.svelte';
   import { itemsCyber } from '$lib/fiches/registre';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import HerosRiche from '$lib/ui/HerosRiche.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
+  import OngletsDePage from '$lib/ui/navigation/OngletsDePage.svelte';
+  import Notice from '$lib/ui/Notice.svelte';
 
   import type { PageProps } from './$types';
   import DocumentationNis2 from './DocumentationNis2.svelte';

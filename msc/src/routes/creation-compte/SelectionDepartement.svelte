@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { clic } from '$msc/directives/actions.svelte';
-  import ChampTexte from '$msc/ui/ChampTexte.svelte';
-  import FermetureSurClicEnDehors from '$msc/ui/FermetureSurClicEnDehors.svelte';
-  import type { Departement } from '$msc/ui/formulaire/SelectionOrganisation.types';
+  import { clic } from '$lib/directives/actions.svelte';
+  import ChampTexte from '$lib/ui/ChampTexte.svelte';
+  import FermetureSurClicEnDehors from '$lib/ui/FermetureSurClicEnDehors.svelte';
+  import type { Departement } from '$lib/ui/formulaire/SelectionOrganisation.types';
 
   interface Props {
     departements: Departement[];

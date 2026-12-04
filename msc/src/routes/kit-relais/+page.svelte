@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ComposantArticle from '$msc/article/Article.svelte';
-  import { Article } from '$msc/article/article.type';
+  import ComposantArticle from '$lib/article/Article.svelte';
+  import { Article } from '$lib/article/article.type';
 
   import type { PageProps } from './$types';
 

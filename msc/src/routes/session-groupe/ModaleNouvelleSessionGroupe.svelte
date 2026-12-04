@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { ReponseCreationSessionGroupe } from '$msc/test-maturite/SessionGroupe';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import Modale from '$msc/ui/Modale.svelte';
-  import { copieDansLePressePapier } from '$msc/ui/presse-papier';
   import { tick } from 'svelte';
 
   import { peintUnQRCode } from '@plateforme/qrcode';
+  import type { ReponseCreationSessionGroupe } from '$lib/test-maturite/SessionGroupe';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import Modale from '$lib/ui/Modale.svelte';
+  import { copieDansLePressePapier } from '$lib/ui/presse-papier';
 
   let codeSession = $state<string>('');
   let canvas = $state<HTMLCanvasElement>();
@@ -93,7 +93,7 @@
 </Modale>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
+  @use '../../styles/responsive' as *;
 
   p {
     margin: 0 0 16px;

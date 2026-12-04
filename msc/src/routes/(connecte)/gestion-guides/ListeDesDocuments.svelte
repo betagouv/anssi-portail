@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Alerte from '$msc/ui/Alerte.svelte';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-
   import axios from '@anssi-portail/axios';
+
+  import Alerte from '$lib/ui/Alerte.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   export type Document = {
     libelle: string;
@@ -110,8 +110,8 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
-  @use '../../../../../front/assets/styles/grille' as *;
+  @use '../../../styles/responsive' as *;
+  @use '../../../styles/grille' as *;
 
   .documents {
     display: flex;

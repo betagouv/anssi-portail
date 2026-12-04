@@ -1,19 +1,18 @@
 <script lang="ts">
-  import type { ItemCyber } from '$msc/catalogue/Catalogue.types';
-  import type { Guide } from '$msc/catalogue/Guide.types';
-  import { catalogueStore } from '$msc/catalogue/stores/catalogue.store';
-  import { chargeGuidesDansLeStore, guidesStore } from '$msc/catalogue/stores/guides/guides.store';
-  import { listeItemsFavoris } from '$msc/catalogue/stores/itemsCatalogueEnFavori';
-  import ContenuFavoris from '$msc/favoris/ContenuFavoris.svelte';
-  import { utiliseProfil } from '$msc/stores/profil.store';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Heros from '$msc/ui/Heros.svelte';
-  import IllustrationDragonPasDeResultat from '$msc/ui/IllustrationDragonPasDeResultat.svelte';
-
   import axios from '@anssi-portail/axios';
 
+  import type { ItemCyber } from '$lib/catalogue/Catalogue.types';
+  import type { Guide } from '$lib/catalogue/Guide.types';
+  import { catalogueStore } from '$lib/catalogue/stores/catalogue.store';
+  import { chargeGuidesDansLeStore, guidesStore } from '$lib/catalogue/stores/guides/guides.store';
+  import { listeItemsFavoris } from '$lib/catalogue/stores/itemsCatalogueEnFavori';
   import ClientConnecté from '$lib/ClientConnecte.svelte';
+  import ContenuFavoris from '$lib/favoris/ContenuFavoris.svelte';
   import { itemsCyber } from '$lib/fiches/registre';
+  import { utiliseProfil } from '$lib/stores/profil.store';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import Heros from '$lib/ui/Heros.svelte';
+  import IllustrationDragonPasDeResultat from '$lib/ui/IllustrationDragonPasDeResultat.svelte';
 
   import type { PageProps } from './$types';
 

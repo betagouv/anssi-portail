@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { détecteRendu } from '$msc/utils/rendu.svelte';
-  import { suitLaVisibilité } from '$msc/utils/visibilite.svelte';
+  import { détecteRendu } from '$lib/utils/rendu.svelte';
+  import { suitLaVisibilité } from '$lib/utils/visibilite.svelte';
 
   const { survol }: { survol?: boolean } = $props();
 

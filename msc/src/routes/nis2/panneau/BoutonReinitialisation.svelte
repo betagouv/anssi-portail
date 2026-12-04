@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { ReferentielSelectionne } from '$msc/nis2/exigence.type';
-  import { exigencesFiltrees } from '$msc/nis2/stores/exigencesFiltrees.store';
-  import Bouton from '$msc/ui/Bouton.svelte';
+  import type { ReferentielSelectionne } from '$lib/nis2/exigence.type';
+  import { exigencesFiltrees } from '$lib/nis2/stores/exigencesFiltrees.store';
+  import Bouton from '$lib/ui/Bouton.svelte';
 
   type Props = {
     langueSelectionnee: 'FR' | 'EN';

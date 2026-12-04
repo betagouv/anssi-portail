@@ -1,8 +1,9 @@
 <script lang="ts">
   import { Icone } from '@lab-anssi/ui-kit';
-  import IllustrationDragonPasDeResultat from '$msc/ui/IllustrationDragonPasDeResultat.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
   import type { Snippet } from 'svelte';
+
+  import IllustrationDragonPasDeResultat from '$lib/ui/IllustrationDragonPasDeResultat.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   type Props = {
     children: Snippet;
@@ -39,7 +40,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../../front/assets/styles/responsive' as *;
+  @use '../../../../styles/responsive' as *;
 
   .contenu {
     display: flex;

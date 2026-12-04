@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Alerte from '$msc/ui/Alerte.svelte';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import Modale from '$msc/ui/Modale.svelte';
+  import Alerte from '$lib/ui/Alerte.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import Modale from '$lib/ui/Modale.svelte';
 
   type Props = {
     estBureau: boolean;

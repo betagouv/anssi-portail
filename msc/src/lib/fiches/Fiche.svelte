@@ -1,10 +1,11 @@
 <script lang="ts">
-  import BoutonFavori from '$msc/favoris/BoutonFavori.svelte';
-  import type { ProfilNavigation } from '$msc/stores/profil';
-  import Lien from '$msc/ui/Lien.svelte';
-  import { détecteRendu } from '$msc/utils/rendu.svelte';
-  import { onMount, setContext, type Component } from 'svelte';
+  import { onMount, setContext } from 'svelte';
   import { writable } from 'svelte/store';
+
+  import BoutonFavori from '$lib/favoris/BoutonFavori.svelte';
+  import type { ProfilNavigation } from '$lib/stores/profil';
+  import Lien from '$lib/ui/Lien.svelte';
+  import { détecteRendu } from '$lib/utils/rendu.svelte';
 
   import { contenus } from './contenus';
   import type { Fiche } from './registre';

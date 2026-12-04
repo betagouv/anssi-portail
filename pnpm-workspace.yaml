@@ -1,7 +1,6 @@
 color: always
 packages:
   - '*'
-  - front/lib-svelte
   - webc-externes/*
   - '!_site'
 

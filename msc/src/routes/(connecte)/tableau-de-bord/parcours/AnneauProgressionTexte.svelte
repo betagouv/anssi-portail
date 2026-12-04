@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { détecteMédia, requêteMédiaMouvementRéduit } from '$msc/utils/rendu.svelte';
   import { cubicInOut } from 'svelte/easing';
   import { Tween } from 'svelte/motion';
+
+  import { détecteMédia, requêteMédiaMouvementRéduit } from '$lib/utils/rendu.svelte';
 
   interface Props {
     actuel: number;

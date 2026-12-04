@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Progression from '$msc/parcours-securisation/Progression.svelte';
+  import Progression from '$lib/parcours-securisation/Progression.svelte';
 
   type Props = {
     nombreMesuresPrisesEnCompte: number;
@@ -63,7 +63,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../../front/assets/styles/responsive' as *;
+  @use '../../../../styles/responsive' as *;
 
   .entete {
     display: grid;

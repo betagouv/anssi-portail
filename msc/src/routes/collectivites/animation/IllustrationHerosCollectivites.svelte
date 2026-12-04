@@ -1,5 +1,5 @@
 <script lang="ts">
-  import IllustrationAnimee from '$msc/accueil/animation/IllustrationAnimee.svelte';
+  import IllustrationAnimee from '$lib/ui/IllustrationAnimee.svelte';
 
   import HerosCollectivites from './HerosCollectivites.svelte';
 

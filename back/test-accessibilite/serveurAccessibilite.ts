@@ -1,10 +1,6 @@
 /* eslint-disable no-console */
 // Serveur entièrement en mémoire pour les tests d'accessibilité : aucune base de données ni service externe
-// (Grist, Crisp, Brevo…). Seuls le site Jekyll construit, l'enrichissement Svelte et les middlewares sont réels,
-// pour analyser des pages au plus près de la production.
-//
-// À lancer depuis la racine du dépôt, comme le vrai serveur : le fournisseur de chemins réel résout le site
-// Jekyll depuis `process.cwd()`.
+// (Grist, Crisp, Brevo…) avec le rendu SvelteKit et les middlewares du portail.
 import { adaptateurJWT } from '@api/adaptateurJWT.js';
 import type { ConfigurationServeur } from '@api/configurationServeur.js';
 import { fournisseurChemin } from '@api/fournisseurChemin.js';

@@ -1,12 +1,13 @@
 <script lang="ts">
   import { DsfrTag } from '@lab-anssi/ui-kit';
-  import CarteFinancement from '$msc/financements/CarteFinancement.svelte';
-  import type { RésuméFinancement } from '$msc/financements/financement';
-  import Lien from '$msc/ui/Lien.svelte';
-  import { détecteRendu } from '$msc/utils/rendu.svelte';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import CarteFinancement from '$lib/financements/CarteFinancement.svelte';
+  import type { RésuméFinancement } from '$lib/financements/financement';
+  import Lien from '$lib/ui/Lien.svelte';
+  import { détecteRendu } from '$lib/utils/rendu.svelte';
 
   import TitreDeSection from './TitreDeSection.svelte';
 
@@ -50,7 +51,7 @@
 {/if}
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .financements {
     display: grid;

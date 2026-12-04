@@ -6,7 +6,7 @@
 />
 
 <script lang="ts">
-  import ExpositionCyberattaques from '@anssi-portail/svelte/src/mini-tests/exposition/ExpositionCyberattaques.svelte';
+  import ExpositionCyberattaques from '@anssi-portail/msc/ExpositionCyberattaques.svelte';
 
   const urlBase = import.meta.env.VITE_API_URL;
 </script>

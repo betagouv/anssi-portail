@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Badge from '$msc/ui/Badge.svelte';
-  import type { CouleurDeBadge } from '$msc/ui/badge.type';
+  import Badge from '$lib/ui/Badge.svelte';
+  import type { CouleurDeBadge } from '$lib/ui/badge.type';
 
   interface Props {
     niveau: string;

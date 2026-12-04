@@ -1,7 +1,6 @@
 <script lang="ts">
-  import Lien from '$msc/ui/Lien.svelte';
-
   import PageEditoriale from '$lib/editorial/PageEditoriale.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   import ConsentementMatomo from './ConsentementMatomo.svelte';
 </script>

@@ -1,24 +1,24 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { CollectionGuide, type Guide } from '$msc/catalogue/Guide.types';
-  import BadgesDeCollections from '$msc/catalogue/guides/BadgesDeCollections.svelte';
-  import { decodeEntitesHtml, guidePourCarteItem } from '$msc/catalogue/guides/guide';
-  import InciteASAbonner from '$msc/catalogue/guides/InciteASAbonner.svelte';
-  import PopoverLienVersParcoursComplet from '$msc/catalogue/guides/PopoverLienVersParcoursComplet.svelte';
-  import { chargeGuidesDansLeStore, guidesStore } from '$msc/catalogue/stores/guides/guides.store';
-  import BoutonFavori from '$msc/favoris/BoutonFavori.svelte';
-  import { utiliseProfil } from '$msc/stores/profil.store';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Heros from '$msc/ui/Heros.svelte';
-  import IllustrationDragonPasDeResultat from '$msc/ui/IllustrationDragonPasDeResultat.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import { copieDansLePressePapier } from '$msc/ui/presse-papier';
-  import Separateur from '$msc/ui/Separateur.svelte';
   import { getAbortSignal } from 'svelte';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import { CollectionGuide, type Guide } from '$lib/catalogue/Guide.types';
+  import BadgesDeCollections from '$lib/catalogue/guides/BadgesDeCollections.svelte';
+  import { decodeEntitesHtml, guidePourCarteItem } from '$lib/catalogue/guides/guide';
+  import InciteASAbonner from '$lib/catalogue/guides/InciteASAbonner.svelte';
+  import PopoverLienVersParcoursComplet from '$lib/catalogue/guides/PopoverLienVersParcoursComplet.svelte';
+  import { chargeGuidesDansLeStore, guidesStore } from '$lib/catalogue/stores/guides/guides.store';
+  import BoutonFavori from '$lib/favoris/BoutonFavori.svelte';
+  import { utiliseProfil } from '$lib/stores/profil.store';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import Heros from '$lib/ui/Heros.svelte';
+  import IllustrationDragonPasDeResultat from '$lib/ui/IllustrationDragonPasDeResultat.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import { copieDansLePressePapier } from '$lib/ui/presse-papier';
+  import Separateur from '$lib/ui/Separateur.svelte';
 
   import type { PageProps } from './$types';
   import BoutonsDocumentsGuide from './BoutonsDocumentsGuide.svelte';
@@ -225,7 +225,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive.scss' as *;
+  @use '../../../styles/responsive.scss' as *;
 
   .badges-collections {
     margin-top: 1.5rem;

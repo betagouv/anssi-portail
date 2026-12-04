@@ -1,20 +1,21 @@
 <script lang="ts">
-  import { niveauxMaturite } from '$msc/niveaux-maturite/NiveauxMaturite.donnees';
-  import { récupèreStatistiquesMSC, type Statistiques } from '$msc/passerelles/statistiquesMSC';
-  import GraphiqueAnneau from '$msc/test-maturite/GraphiqueAnneau.svelte';
-  import LegendeAnneau from '$msc/test-maturite/LegendeAnneau.svelte';
-  import type { RepartitionResultatsTestPourUnNiveau } from '$msc/test-maturite/ResultatsTest.type';
-  import { construisSerie } from '$msc/test-maturite/resultatTest';
-  import SelectRegion from '$msc/test-maturite/SelectRegion.svelte';
-  import SelectSecteurActivite from '$msc/test-maturite/SelectSecteurActivite.svelte';
-  import SelectTailleOrganisation from '$msc/test-maturite/SelectTailleOrganisation.svelte';
-  import type { Serie } from '$msc/test-maturite/Serie';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import Heros from '$msc/ui/Heros.svelte';
-  import IllustrationDragonPasDeResultat from '$msc/ui/IllustrationDragonPasDeResultat.svelte';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import { niveauxMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.donnees';
+  import { récupèreStatistiquesMSC, type Statistiques } from '$lib/passerelles/statistiquesMSC';
+  import type { RepartitionResultatsTestPourUnNiveau } from '$lib/test-maturite/ResultatsTest.type';
+  import { construisSerie } from '$lib/test-maturite/resultatTest';
+  import SelectRegion from '$lib/test-maturite/SelectRegion.svelte';
+  import SelectSecteurActivite from '$lib/test-maturite/SelectSecteurActivite.svelte';
+  import SelectTailleOrganisation from '$lib/test-maturite/SelectTailleOrganisation.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import GraphiqueAnneau from '$lib/ui/graphiques/GraphiqueAnneau.svelte';
+  import LegendeAnneau from '$lib/ui/graphiques/LegendeAnneau.svelte';
+  import type { Serie } from '$lib/ui/graphiques/Serie';
+  import Heros from '$lib/ui/Heros.svelte';
+  import IllustrationDragonPasDeResultat from '$lib/ui/IllustrationDragonPasDeResultat.svelte';
 
   import Tuile from './Tuile.svelte';
 
@@ -176,7 +177,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
+  @use '../../styles/responsive' as *;
 
   .tuiles {
     display: grid;

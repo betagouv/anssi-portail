@@ -1,12 +1,13 @@
 <script lang="ts">
-  import { TitresEtapes } from '$msc/nis2-simulateur/etapes/TitresEtapes';
-  import CaseACocher from '$msc/ui/CaseACocher.svelte';
   import { SvelteSet } from 'svelte/reactivity';
+
+  import CaseACocher from '$lib/ui/CaseACocher.svelte';
 
   import { libellesSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSecteursActivite';
   import type { SecteurActivite } from '../../../../../back/src/metier/nis2-simulateur/SecteurActivite.definitions';
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
+  import { TitresEtapes } from './TitresEtapes';
 
   interface Props {
     onsuivant: (reponse: SecteurActivite[]) => void;

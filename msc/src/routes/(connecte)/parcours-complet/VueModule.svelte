@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Progression from '$msc/parcours-securisation/Progression.svelte';
-  import Badge from '$msc/ui/Badge.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
+  import Progression from '$lib/parcours-securisation/Progression.svelte';
+  import Badge from '$lib/ui/Badge.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   type ModulePrésentation = {
     id: number;
@@ -76,7 +76,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .progression {
     display: flex;

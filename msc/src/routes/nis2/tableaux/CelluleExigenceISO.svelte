@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { type ExigenceISO } from '$msc/nis2/exigence.type';
-  import ContenuExigenceFormate from '$msc/nis2/tableaux/ContenuExigenceFormate.svelte';
-  import Badge from '$msc/ui/Badge.svelte';
+  import { type ExigenceISO } from '$lib/nis2/exigence.type';
+  import ContenuExigenceFormate from '$lib/nis2/tableaux/ContenuExigenceFormate.svelte';
+  import Badge from '$lib/ui/Badge.svelte';
 
   interface Props {
     exigence: ExigenceISO;

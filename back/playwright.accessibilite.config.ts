@@ -2,12 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 3333;
 
-// En CI, le site est construit par les étapes précédentes du workflow, sans nix.
+// En CI, le workflow construit le site avant les tests.
 const enCI = !!process.env.CI;
-const construisLeSite = [
-  'pnpm --filter @anssi-portail/svelte build',
-  "nix-shell --run 'bundle exec --gemfile=./front/Gemfile jekyll build -s ./front -d ./front/_site'",
-];
+const construisLeSite = 'pnpm --filter @anssi-portail/msc build';
 const demarreLeServeur =
   'TSX_TSCONFIG_PATH=back/tsconfig.json node --conditions=anssi-portail:source --import tsx back/test-accessibilite/serveurAccessibilite.ts';
 
@@ -20,17 +17,14 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
   },
   webServer: {
-    // Lancé depuis la racine du dépôt, comme le vrai serveur, pour servir le site Jekyll construit.
-    // En local, Jekyll vient de la toolchain nix : on passe par nix-shell pour que les tests se lancent depuis n'importe quel shell.
     cwd: '..',
-    command: enCI ? demarreLeServeur : [...construisLeSite, demarreLeServeur].join(' && '),
+    command: enCI ? demarreLeServeur : [construisLeSite, demarreLeServeur].join(' && '),
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !enCI,
     env: {
       PORT: `${PORT}`,
       URL_BASE_MSC: `http://localhost:${PORT}`,
       NODE_ENV: 'test-accessibilite',
-      JEKYLL_ENV: 'production',
       SECRET_JWT: 'secret-jwt-des-tests-d-accessibilite',
       SECRET_COOKIE: 'secret-cookie-des-tests-d-accessibilite',
       BASE_DONNEES_JOURNAL_EN_MEMOIRE: 'true',

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import Bouton from '$msc/ui/Bouton.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
 
   import Etape from './Etape.svelte';
 
@@ -52,7 +52,7 @@
 </Etape>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .description {
     display: flex;

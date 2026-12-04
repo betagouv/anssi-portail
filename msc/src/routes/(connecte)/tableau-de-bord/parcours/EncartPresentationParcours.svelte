@@ -1,9 +1,9 @@
 <script lang="ts">
   import { DsfrBadge, DsfrCard } from '@lab-anssi/ui-kit';
-  import Lien from '$msc/ui/Lien.svelte';
-  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
 
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import Lien from '$lib/ui/Lien.svelte';
+  import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
 
   const tagsParcoursAllégé = [
     { label: '12 mesures', id: '12-mesures', icon: 'arrow-right-line', 'has-icon': true },
@@ -112,7 +112,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../../front/assets/styles/responsive' as *;
+  @use '../../../../styles/responsive' as *;
   .presentation-parcours {
     display: flex;
     flex-direction: column;

@@ -79,14 +79,7 @@ export const fabriqueMiddleware = ({
     helmet({
       contentSecurityPolicy: {
         directives: {
-          connectSrc: [
-            "'self'",
-            'https://stats.beta.gouv.fr',
-            'https://sentry.incubateur.net',
-            ...(process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true'
-              ? [`ws://${requete.hostname}:${process.env.SVELTE_DEV_PORT ?? '3001'}`]
-              : []),
-          ],
+          connectSrc: ["'self'", 'https://stats.beta.gouv.fr', 'https://sentry.incubateur.net'],
           imgSrc: [
             "'self'",
             'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com',
@@ -108,7 +101,7 @@ export const fabriqueMiddleware = ({
             'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com',
           ],
           styleSrc: ["'self'", 'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com'],
-          'upgrade-insecure-requests': process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true' ? null : [],
+          'upgrade-insecure-requests': adaptateurEnvironnement.nodeEnv() === 'developpement' ? null : [],
         },
       },
     })(requete, reponse, suite);

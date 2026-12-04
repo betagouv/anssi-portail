@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { profilStore } from '$msc/stores/profil.store';
+  import { profilStore } from '$lib/stores/profil.store';
 
   import EncartAvancementCyberpdepart from './EncartAvancementCyberpdepart.svelte';
   import EncartAvancementParcoursComplet from './EncartAvancementParcoursComplet.svelte';

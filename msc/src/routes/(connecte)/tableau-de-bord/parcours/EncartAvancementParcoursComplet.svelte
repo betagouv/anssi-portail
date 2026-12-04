@@ -1,17 +1,18 @@
 <script lang="ts">
   import { DsfrBadge } from '@lab-anssi/ui-kit';
-  import CarteMesure from '$msc/parcours-securisation/CarteMesure.svelte';
-  import type { Mesure, Module } from '$msc/parcours-securisation/mesures/mesure';
-  import Progression from '$msc/parcours-securisation/Progression.svelte';
-  import { profilStore } from '$msc/stores/profil.store';
-  import { obtientLaProchaineMesure } from '$msc/tableau-de-bord/parcours/prochaineMesure';
-  import Lien from '$msc/ui/Lien.svelte';
-  import { détecteMédia, requêteMédiaÀPartirDeSm } from '$msc/utils/rendu.svelte';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
 
+  import CarteMesure from '$lib/parcours-securisation/CarteMesure.svelte';
+  import type { Mesure, Module } from '$lib/parcours-securisation/mesures/mesure';
+  import Progression from '$lib/parcours-securisation/Progression.svelte';
+  import { profilStore } from '$lib/stores/profil.store';
+  import Lien from '$lib/ui/Lien.svelte';
+  import { détecteMédia, requêteMédiaÀPartirDeSm } from '$lib/utils/rendu.svelte';
+
   import AnneauProgressionTexte from './AnneauProgressionTexte.svelte';
+  import { obtientLaProchaineMesure } from './prochaineMesure';
   import ProgressionParcoursComplet from './ProgressionParcoursComplet.svelte';
 
   type ModulePrésentation = {
@@ -122,7 +123,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../../front/assets/styles/responsive' as *;
+  @use '../../../../styles/responsive' as *;
 
   .avancement {
     display: flex;

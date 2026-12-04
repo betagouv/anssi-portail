@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { questionnaireAvecUndo } from '$msc/nis2-simulateur/stores/questionnaireAvecUndo.store';
-  import Bouton from '$msc/ui/Bouton.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+
+  import { questionnaireAvecUndo } from '../stores/questionnaireAvecUndo.store';
 
   interface Props {
     message: string;

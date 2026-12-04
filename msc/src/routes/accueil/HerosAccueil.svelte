@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { utiliseProfil } from '$msc/stores/profil.store';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import MachineAEcrireRotative from '$msc/ui/MachineAEcrireCyclique.svelte';
-  import Surlignage from '$msc/ui/Surlignage.svelte';
+  import { utiliseProfil } from '$lib/stores/profil.store';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import MachineAEcrireRotative from '$lib/ui/MachineAEcrireCyclique.svelte';
+  import Surlignage from '$lib/ui/Surlignage.svelte';
 
   import IllustrationHeros from './animation/heros/IllustrationHeros.svelte';
 
@@ -74,8 +74,8 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
-  @use '../../../../front/assets/styles/grille' as *;
+  @use '../../styles/responsive' as *;
+  @use '../../styles/grille' as *;
 
   dsfr-container {
     background-color: var(--background-flat-blue-france);

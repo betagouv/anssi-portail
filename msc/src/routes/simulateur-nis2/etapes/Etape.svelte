@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { quiScroll } from '$msc/ui/quiScroll.attachment';
+  import { quiScroll } from '$lib/ui/quiScroll.attachment';
 
   let { children } = $props();
 </script>
@@ -9,8 +9,8 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
-  @use '../../../../../front/assets/styles/grille' as *;
+  @use '../../../styles/responsive' as *;
+  @use '../../../styles/grille' as *;
 
   .etape {
     box-sizing: border-box;

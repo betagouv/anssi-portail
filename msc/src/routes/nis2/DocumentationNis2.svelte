@@ -1,6 +1,7 @@
 <script lang="ts">
   import { DsfrContainer } from '@lab-anssi/ui-kit';
-  import Lien from '$msc/ui/Lien.svelte';
+
+  import Lien from '$lib/ui/Lien.svelte';
 </script>
 
 <DsfrContainer>
@@ -55,8 +56,8 @@
 </DsfrContainer>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/grille' as *;
-  @use '../../../../front/assets/styles/responsive' as *;
+  @use '../../styles/grille' as *;
+  @use '../../styles/responsive' as *;
 
   .contenu-section {
     display: flex;

@@ -1,19 +1,20 @@
 <script lang="ts">
-  import ConfirmationCreationDemandeAide from '$msc/demande-aide-mon-aide-cyber/ConfirmationCreationDemandeAide.svelte';
-  import type {
-    CorpsAPIDemandeAide,
-    DonneesFormulaireDemandeAide,
-  } from '$msc/demande-aide-mon-aide-cyber/DonneesFormulaireDemandeAide';
-  import FoireAuxQuestions from '$msc/demande-aide-mon-aide-cyber/FoireAuxQuestions.svelte';
-  import IllustrationDemandeAide from '$msc/demande-aide-mon-aide-cyber/IllustrationDemandeAide.svelte';
-  import HerosRiche from '$msc/ui/HerosRiche.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
-  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
-  import Separateur from '$msc/ui/Separateur.svelte';
-  import { collecteLesErreurs } from '$msc/utils/erreurApi';
   import { onMount } from 'svelte';
 
   import axios, { isAxiosError } from '@anssi-portail/axios';
+
+  import ConfirmationCreationDemandeAide from '$lib/demande-aide-mon-aide-cyber/ConfirmationCreationDemandeAide.svelte';
+  import type {
+    CorpsAPIDemandeAide,
+    DonneesFormulaireDemandeAide,
+  } from '$lib/demande-aide-mon-aide-cyber/DonneesFormulaireDemandeAide';
+  import FoireAuxQuestions from '$lib/demande-aide-mon-aide-cyber/FoireAuxQuestions.svelte';
+  import IllustrationDemandeAide from '$lib/demande-aide-mon-aide-cyber/IllustrationDemandeAide.svelte';
+  import HerosRiche from '$lib/ui/HerosRiche.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
+  import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
+  import Separateur from '$lib/ui/Separateur.svelte';
+  import { collecteLesErreurs } from '$lib/utils/erreurApi';
 
   import DialogueSortieDiagnostic from './DialogueSortieDiagnostic.svelte';
   import FormulaireDemandeAide from './FormulaireDemandeAide.svelte';
@@ -139,7 +140,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../../front/assets/styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   h6 {
     margin: 0;

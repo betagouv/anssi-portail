@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Accordeon from '$msc/ui/Accordeon.svelte';
-  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
-  import Heros from '$msc/ui/Heros.svelte';
-  import Lien from '$msc/ui/Lien.svelte';
+  import Accordeon from '$lib/ui/Accordeon.svelte';
+  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import Heros from '$lib/ui/Heros.svelte';
+  import Lien from '$lib/ui/Lien.svelte';
 
   import BlocDeCode from './BlocDeCode.svelte';
   import SectionWebCAccordeon from './SectionWebCAccordeon.svelte';
@@ -100,8 +100,8 @@
 </div>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive' as *;
-  @use '../../../../front/assets/styles/grille' as *;
+  @use '../../styles/responsive' as *;
+  @use '../../styles/grille' as *;
   dsfr-container {
     display: flex;
     flex-direction: column;

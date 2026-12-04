@@ -1,19 +1,20 @@
 <script lang="ts">
-  import type { FormulaireInscription, InformationsProfessionnelles } from '$msc/creation-compte/creationCompte';
-  import Alerte from '$msc/ui/Alerte.svelte';
-  import Bouton from '$msc/ui/Bouton.svelte';
-  import CaseACocher from '$msc/ui/CaseACocher.svelte';
-  import ChampTexte from '$msc/ui/ChampTexte.svelte';
-  import ControleFormulaire from '$msc/ui/ControleFormulaire.svelte';
-  import Etapier from '$msc/ui/Etapier.svelte';
-  import Formulaire from '$msc/ui/Formulaire.svelte';
-  import SelectionOrganisation from '$msc/ui/formulaire/SelectionOrganisation.svelte';
-  import type { Departement, Organisation } from '$msc/ui/formulaire/SelectionOrganisation.types.js';
-  import Lien from '$msc/ui/Lien.svelte';
-  import { stockageDeSession } from '$msc/utils/stockageDeSession';
   import { onMount } from 'svelte';
 
   import axios from '@anssi-portail/axios';
+
+  import type { FormulaireInscription, InformationsProfessionnelles } from '$lib/creation-compte/creationCompte';
+  import Alerte from '$lib/ui/Alerte.svelte';
+  import Bouton from '$lib/ui/Bouton.svelte';
+  import CaseACocher from '$lib/ui/CaseACocher.svelte';
+  import ChampTexte from '$lib/ui/ChampTexte.svelte';
+  import ControleFormulaire from '$lib/ui/ControleFormulaire.svelte';
+  import Etapier from '$lib/ui/Etapier.svelte';
+  import Formulaire from '$lib/ui/Formulaire.svelte';
+  import SelectionOrganisation from '$lib/ui/formulaire/SelectionOrganisation.svelte';
+  import type { Departement, Organisation } from '$lib/ui/formulaire/SelectionOrganisation.types.js';
+  import Lien from '$lib/ui/Lien.svelte';
+  import { stockageDeSession } from '$lib/utils/stockageDeSession';
 
   import SelectionDepartement from './SelectionDepartement.svelte';
   import SelectionDomaineSpecialite from './SelectionDomaineSpecialite.svelte';
@@ -299,8 +300,8 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../../../front/assets/styles/responsive.scss' as *;
-  @use '../../../../front/assets/styles/grille.scss' as *;
+  @use '../../styles/responsive.scss' as *;
+  @use '../../styles/grille.scss' as *;
 
   :global(.creation-compte .actions) {
     margin-top: 32px;

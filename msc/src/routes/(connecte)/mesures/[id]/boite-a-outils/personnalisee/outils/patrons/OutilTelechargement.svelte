@@ -1,6 +1,7 @@
 <script lang="ts">
   import { DsfrBadge, DsfrCard } from '@lab-anssi/ui-kit';
-  import RetourUtilisateurSurContenu from '$msc/ui/RetourUtilisateurSurContenu.svelte';
+
+  import RetourUtilisateurSurContenu from '$lib/ui/RetourUtilisateurSurContenu.svelte';
 
   import IllustrationOutil from './IllustrationOutil.svelte';
 

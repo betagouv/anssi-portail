@@ -1,12 +1,12 @@
 <script lang="ts">
-  import CarteDonnees from '$msc/graphiques/CarteDonnees.svelte';
-  import GraphiqueCirculaire from '$msc/graphiques/GraphiqueCirculaire.svelte';
-  import { formateDate, formateNombre } from '$msc/observatoire/formatage';
-  import type { DonnéesObservatoire, PointMensuel } from '$msc/passerelles/observatoire';
+  import type { DonnéesObservatoire, PointMensuel } from '$lib/passerelles/observatoire';
+  import CarteDonnees from '$lib/ui/graphiques/CarteDonnees.svelte';
+  import GraphiqueCirculaire from '$lib/ui/graphiques/GraphiqueCirculaire.svelte';
 
   import ChiffreCle from './ChiffreCle.svelte';
   import EtatDuChargement from './EtatDuChargement.svelte';
   import EvolutionMensuelle from './EvolutionMensuelle.svelte';
+  import { formateDate, formateNombre } from './formatage';
   import Onglet from './Onglet.svelte';
   import Rangee from './Rangee.svelte';
 

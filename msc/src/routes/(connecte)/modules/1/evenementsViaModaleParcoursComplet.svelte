@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { évènementsDuParcours } from '$msc/parcours-securisation/evenementsDuParcours';
-  import ÉvènementsViaModaleParcoursComplet from '$msc/parcours-securisation/evenementsViaModaleParcoursComplet.svelte';
+  import { évènementsDuParcours } from '$lib/parcours-securisation/evenementsDuParcours';
+  import ÉvènementsViaModaleParcoursComplet from '$lib/parcours-securisation/evenementsViaModaleParcoursComplet.svelte';
 
   import ModaleBadgeCyberdepartDebloqué from './ModaleBadgeCyberdepartDebloque.svelte';
   import ModaleModuleCyberdepartTerminé from './ModaleModuleCyberdepartTermine.svelte';

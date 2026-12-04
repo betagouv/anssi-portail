@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type { ItemCyber } from '$msc/catalogue/Catalogue.types';
-  import type { Guide } from '$msc/catalogue/Guide.types';
-  import { guidePourCarteItem } from '$msc/catalogue/guides/guide';
-  import ControleSegmenteAvecSections from '$msc/navigation/ControleSegmenteAvecSections.svelte';
-  import ActionParcoursAvecItems from '$msc/parcours/ActionParcoursAvecItems.svelte';
-  import { versItemsCyberOuGuide } from '$msc/parcours/itemDuParcours';
+  import type { ItemCyber } from '$lib/catalogue/Catalogue.types';
+  import type { Guide } from '$lib/catalogue/Guide.types';
+  import { guidePourCarteItem } from '$lib/catalogue/guides/guide';
+  import ActionParcoursAvecItems from '$lib/parcours/ActionParcoursAvecItems.svelte';
+  import { versItemsCyberOuGuide } from '$lib/parcours/itemDuParcours';
+  import ControleSegmenteAvecSections from '$lib/ui/navigation/ControleSegmenteAvecSections.svelte';
 
   type Props = {
     actif: boolean;

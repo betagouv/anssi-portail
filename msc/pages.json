@@ -1,44 +1,53 @@
 {
   "catalogue": {
-    "titre": "Les services et ressources cyber"
+    "titre": "Les services et ressources cyber",
+    "description": "Explorez le catalogue complet des services et ressources de cybersécurité proposés par l'ANSSI et ses partenaires, adaptés à tous les niveaux de maturité."
   },
   "mentions-legales": {
     "titre": "Mentions légales",
-    "modifiéLe": "2026-04-27"
+    "modifiéLe": "2026-04-27",
+    "description": "Consultez les mentions légales de MesServicesCyber : éditeur, hébergeur, propriété intellectuelle et informations légales obligatoires."
   },
   "services/conseil-technique": {
-    "modifiéLe": "2025-04-04"
+    "modifiéLe": "2025-04-04",
+    "description": "Posez vos questions techniques sur les guides de l'ANSSI et obtenez des conseils d'experts pour mettre en œuvre les bonnes pratiques de cybersécurité."
   },
   "kit-relais": {
     "titre": "Le kit relais"
   },
   "campagne-de-sensibilisation": {
-    "titre": "Campagne de sensibilisation à personnaliser"
+    "titre": "Campagne de sensibilisation à personnaliser",
+    "description": "Bénéficiez d'un plan de sensibilisation avec des thématiques (affiches et courriels) à déployer au rythme de votre organisation."
   },
   "a-propos": {
     "titre": "À propos",
     "modifiéLe": "2026-06-16",
-    "filAriane": "À propos"
+    "filAriane": "À propos",
+    "description": "Découvrez MesServicesCyber, la plateforme de l'ANSSI qui centralise services, guides et outils gratuits pour renforcer la cybersécurité des organisations."
   },
   "accessibilite": {
     "titre": "Déclaration d'accessibilité",
     "modifiéLe": "2026-08-11",
-    "filAriane": "Déclaration d'accessibilité"
+    "filAriane": "Déclaration d'accessibilité",
+    "description": "Consultez la déclaration d'accessibilité de MesServicesCyber et notre engagement pour rendre la plateforme accessible à toutes et tous."
   },
   "cgu": {
     "titre": "Conditions générales d'utilisation",
     "modifiéLe": "2025-03-05",
-    "filAriane": "Conditions générales d'utilisation"
+    "filAriane": "Conditions générales d'utilisation",
+    "description": "Consultez les conditions générales d'utilisation de MesServicesCyber : droits, responsabilités et règles d'usage de la plateforme."
   },
   "confidentialite": {
     "titre": "Politique de confidentialité",
     "modifiéLe": "2026-05-13",
-    "filAriane": "Politique de confidentialité"
+    "filAriane": "Politique de confidentialité",
+    "description": "Découvrez comment l'ANSSI collecte et protège vos données personnelles sur MesServicesCyber, conformément au RGPD et à la loi Informatique et Libertés."
   },
   "securite": {
     "titre": "Sécurité",
     "modifiéLe": "2026-04-15",
-    "filAriane": "Sécurité"
+    "filAriane": "Sécurité",
+    "description": "Consultez les informations d'homologation et les certifications de sécurité de MesServicesCyber, conformes aux référentiels de l'ANSSI."
   },
   "faire-le-test": {
     "titre": "Faire le test !",
@@ -83,12 +92,14 @@
   "associations": {
     "titre": "Protéger mon association",
     "titreHtml": "Protéger mon association | MesServicesCyber",
-    "modifiéLe": "2026-08-18"
+    "modifiéLe": "2026-08-18",
+    "description": "Découvrez les services et ressources pour protéger votre association contre les cybermenaces. Solutions adaptées aux besoins spécifiques du monde associatif."
   },
   "entreprises": {
     "titre": "Protéger mon entreprise",
     "titreHtml": "Protéger mon entreprise | MesServicesCyber",
-    "modifiéLe": "2026-08-18"
+    "modifiéLe": "2026-08-18",
+    "description": "Découvrez les services et ressources pour protéger votre entreprise contre les cybermenaces. Solutions adaptées aux TPE, PME et ETI proposées par l'ANSSI."
   },
   "parcours-cyberdepart": {
     "titre": "Parcours Cyberdépart - Votre cybersécurité décolle en 12 mesures",
@@ -114,33 +125,39 @@
   "simulateur-nis2": {
     "titre": "Simulateur NIS2",
     "titreHtml": "Simulateur NIS2 | MesServicesCyber",
-    "modifiéLe": "2026-04-03"
+    "modifiéLe": "2026-04-03",
+    "description": "Utilisez le simulateur NIS2 pour évaluer si votre organisation est concernée par la directive et identifier vos obligations de mise en conformité."
   },
   "niveaux-maturite": {
     "titre": "5 niveaux de maturité cyber",
     "titreHtml": "5 niveaux de maturité cyber | MesServicesCyber",
-    "modifiéLe": "2025-09-22"
+    "modifiéLe": "2025-09-22",
+    "description": "Comprenez les 5 niveaux de maturité cyber et identifiez où se situe votre organisation pour progresser vers une sécurité numérique renforcée."
   },
   "session-groupe": {
     "titre": "Session de groupe",
     "titreHtml": "Session de groupe | MesServicesCyber",
-    "modifiéLe": "2026-07-24"
+    "modifiéLe": "2026-07-24",
+    "description": "Évaluez la maturité cyber de votre organisation en groupe : réalisez un test collectif de 5 minutes et obtenez des recommandations adaptées à votre équipe."
   },
   "resultats-session-groupe": {
     "titre": "Résultats de session de groupe",
     "titreHtml": "Résultats de session de groupe | MesServicesCyber",
-    "modifiéLe": "2026-08-11"
+    "modifiéLe": "2026-08-11",
+    "description": "Analysez les résultats de votre session de test de maturité cyber en groupe pour définir ensemble votre stratégie de cybersécurité."
   },
   "test-maturite": {
     "titre": "Test de maturité cyber",
     "titreHtml": "Test de maturité cyber | MesServicesCyber",
     "modifiéLe": "2026-08-13",
-    "image": "/assets/images/test-maturite/personne-avec-micro-consultant-des-sites-cyber.png"
+    "image": "/assets/images/test-maturite/personne-avec-micro-consultant-des-sites-cyber.png",
+    "description": "Évaluez la maturité cyber de votre organisation en 5 minutes avec le test ANSSI. Obtenez des recommandations personnalisées pour améliorer votre sécurité."
   },
   "abonnement-infolettre": {
     "titre": "Abonnement à l'infolettre",
     "titreHtml": "Abonnement à l'infolettre | MesServicesCyber",
-    "modifiéLe": "2026-04-03"
+    "modifiéLe": "2026-04-03",
+    "description": "Abonnez-vous à la newsletter MesServicesCyber pour recevoir les dernières actualités sur les services et ressources de cybersécurité de l'ANSSI."
   },
   "confirmation-abonnement-infolettre": {
     "titre": "Abonnement à l'infolettre",
@@ -151,26 +168,31 @@
   "integrer-webc": {
     "titre": "Intégrer nos dispositifs",
     "titreHtml": "Intégrer nos dispositifs | MesServicesCyber",
-    "modifiéLe": "2026-10-23"
+    "modifiéLe": "2026-10-23",
+    "description": "Enrichissez votre site avec des outils et services cyber gratuits, simples à intégrer et accessibles à tous."
   },
   "statistiques": {
     "titre": "Statistiques",
     "titreHtml": "Statistiques | MesServicesCyber",
-    "modifiéLe": "2026-09-04"
+    "modifiéLe": "2026-09-04",
+    "description": "Découvrez les statistiques d'utilisation de MesServicesCyber et mesurez l'impact de la plateforme sur le renforcement de la cybersécurité en France."
   },
   "observatoire": {
     "titre": "Observatoire",
     "titreHtml": "Observatoire | MesServicesCyber",
-    "modifiéLe": "2026-11-23"
+    "modifiéLe": "2026-11-23",
+    "description": "Consultez l’Observatoire de la cybersécurité des organisations : La menace, la maturité et l’engagement des organisations françaises dans leur sécurisation."
   },
   "": {
     "titre": "Accueil",
     "titreHtml": "Accueil | MesServicesCyber",
-    "modifiéLe": "2026-08-25"
+    "modifiéLe": "2026-08-25",
+    "description": "MesServicesCyber : la plateforme de l'ANSSI pour accéder gratuitement à des services, guides et outils de cybersécurité adaptés à votre organisation."
   },
   "contacts": {
     "titre": "Contacts utiles",
-    "modifiéLe": "2026-07-27"
+    "modifiéLe": "2026-07-27",
+    "description": "Contactez l'équipe MesServicesCyber pour toute question sur la plateforme ou les services de cybersécurité proposés par l'ANSSI et ses partenaires."
   },
   "conseils-cyber": {
     "titre": "Conseils cyber",
@@ -178,27 +200,33 @@
   },
   "financements": {
     "titre": "Financements Cyber",
-    "modifiéLe": "2025-08-21"
+    "modifiéLe": "2025-08-21",
+    "description": "Découvrez les aides et dispositifs de financement disponibles pour aider votre organisation à mettre en place des solutions de cybersécurité."
   },
   "nis2": {
     "titreHtml": "NIS 2 | MesServicesCyber",
-    "modifiéLe": "2026-08-28"
+    "modifiéLe": "2026-08-28",
+    "description": "Découvrez les services et ressources pour vous conformer à la directive NIS2. MesServicesCyber vous accompagne dans votre mise en conformité réglementaire."
   },
   "collectivites": {
-    "titreHtml": "Protéger ma collectivité | MesServicesCyber"
+    "titreHtml": "Protéger ma collectivité | MesServicesCyber",
+    "description": "Découvrez les services pour protéger votre collectivité contre les cybermenaces. Solutions adaptées aux collectivités territoriales, proposées par l'ANSSI."
   },
   "prestataires-labellises": {
     "titreHtml": "Prestataires qualifiés et labellisés | MesServicesCyber",
-    "modifiéLe": "2026-09-10"
+    "modifiéLe": "2026-09-10",
+    "description": "Trouvez des prestataires qualifiés et labellisés par l'ANSSI pour vous accompagner dans la mise en place de solutions de cybersécurité adaptées."
   },
   "partage-cyberdepart": {
     "titreHtml": "Mon organisation a pris son Cyberdépart !",
     "image": "/assets/images/banniere-cyberdepart-generique.png",
-    "sansCadre": true
+    "sansCadre": true,
+    "description": "Mon organisation agit pour sa cybersécurité en suivant le parcours de sécurisation proposé sur MesServicesCyber."
   },
   "ma-maturite": {
     "titreHtml": "Votre maturité cyber | MesServicesCyber",
-    "modifiéLe": "2025-12-05"
+    "modifiéLe": "2025-12-05",
+    "description": "Consultez vos résultats de test de maturité cyber et suivez la progression de votre organisation grâce aux recommandations personnalisées de l'ANSSI."
   },
   "gestion-guides": {
     "titreHtml": "Ajout d’un document de guide | MesServicesCyber"
@@ -208,7 +236,8 @@
     "modifiéLe": "2026-08-11"
   },
   "favoris": {
-    "titreHtml": "Vos favoris | MesServicesCyber"
+    "titreHtml": "Vos favoris | MesServicesCyber",
+    "description": "Retrouvez les services et ressources de cybersécurité que vous avez sauvegardés dans vos favoris sur MesServicesCyber."
   },
   "tableau-de-bord": {
     "titreHtml": "Tableau de bord | MesServicesCyber",
@@ -222,20 +251,24 @@
   "connexion": {
     "titreHtml": "Connexion | MesServicesCyber",
     "sansMenu": true,
-    "noindex": true
+    "noindex": true,
+    "description": "Connectez-vous à MesServicesCyber via ProConnect pour accéder à vos services personnalisés, vos résultats de test et vos ressources favorites."
   },
   "inscription": {
     "titreHtml": "Créez votre compte | MesServicesCyber",
     "sansMenu": true,
-    "modifiéLe": "2026-08-13"
+    "modifiéLe": "2026-08-13",
+    "description": "Inscrivez-vous sur MesServicesCyber via ProConnect pour accéder gratuitement à l'ensemble des services, guides et outils de cybersécurité de l'ANSSI."
   },
   "creation-compte": {
     "titreHtml": "Création de compte | MesServicesCyber",
-    "sansMenu": true
+    "sansMenu": true,
+    "description": "Créez votre compte MesServicesCyber via ProConnect pour sauvegarder vos résultats de test de maturité et accéder à des recommandations personnalisées."
   },
   "apres-authentification": {
     "sansCadre": true,
-    "noindex": true
+    "noindex": true,
+    "description": "Vous êtes connecté à MesServicesCyber. Vous allez être redirigé vers votre espace personnel."
   },
   "oidc/apres-authentification": {
     "sansCadre": true,
@@ -243,7 +276,8 @@
   },
   "cyberdepart/diagnostic-gratuit": {
     "titreHtml": "Le diagnostic cyberdépart | MesServicesCyber",
-    "modifiéLe": "2026-10-16"
+    "modifiéLe": "2026-10-16",
+    "description": "Lancez-vous dans la cybersécurité avec CyberDépart : un diagnostic gratuit de 1h30 réalisé par des aidants MonAideCyber pour sécuriser votre organisation."
   },
   "404.html": {
     "titreHtml": "Page introuvable | MesServicesCyber",
