@@ -1,32 +1,27 @@
 <script lang="ts">
+  import { DsfrCard } from '@lab-anssi/ui-kit';
+
+  import type { ModuleDuParcours } from '$lib/parcours-securisation/mesures/mesure';
   import Progression from '$lib/parcours-securisation/Progression.svelte';
   import Badge from '$lib/ui/Badge.svelte';
   import Lien from '$lib/ui/Lien.svelte';
 
-  type ModulePrésentation = {
-    id: number;
-    titre: string;
-    description: string;
-    cibleBadge?: number;
-    nombreMesuresTotal: number;
-    nombreMesuresPrisesEnCompte: number;
-  };
-  const { modules }: { modules: ModulePrésentation[] } = $props();
-  const estTerminé = (module: ModulePrésentation): boolean =>
+  const { modules }: { modules: ModuleDuParcours[] } = $props();
+  const estTerminé = (module: ModuleDuParcours): boolean =>
     module.nombreMesuresPrisesEnCompte === module.nombreMesuresTotal;
 
-  const estEnCours = (module: ModulePrésentation): boolean =>
+  const estEnCours = (module: ModuleDuParcours): boolean =>
     module.nombreMesuresPrisesEnCompte !== module.nombreMesuresTotal && module.nombreMesuresPrisesEnCompte > 0;
-  const typeLienCarte = (module: ModulePrésentation) => {
+  const typeLienCarte = (module: ModuleDuParcours) => {
     if (estTerminé(module)) return 'tertiaire';
     if (estEnCours(module)) return 'secondaire';
     return 'primaire';
   };
 
-  const moduleCyberdépartNonCommencé = (module: ModulePrésentation): boolean =>
+  const moduleCyberdépartNonCommencé = (module: ModuleDuParcours): boolean =>
     module.nombreMesuresPrisesEnCompte === 0 && module.id === 1;
 
-  const libelléLienCarte = (module: ModulePrésentation) => {
+  const libelléLienCarte = (module: ModuleDuParcours) => {
     if (moduleCyberdépartNonCommencé(module)) return 'Prendre mon Cyberdépart';
     if (estEnCours(module)) return 'Continuer ma progression';
     return 'Accéder aux mesures';
@@ -34,22 +29,22 @@
 </script>
 
 <div class="grille">
-  {#each modules as module, index (module.titre)}
+  {#each modules as module, index (module.id)}
     <div class="carte" class:mise-en-avant={index === 0}>
       <p class="texte-standard-md">Notre sélection pour vous lancer</p>
-      <dsfr-card
+      <DsfrCard
         description={module.description}
         enlarge={false}
-        has-buttons={true}
-        has-description="true"
-        has-header-badge={estTerminé(module) || undefined}
-        no-link={true}
+        hasButtons
+        hasDescription
+        hasHeaderBadge={estTerminé(module)}
+        noLink
         src={`/assets/images/parcours-securisation/module-${module.id}.svg`}
-        title={module.titre}
-        has-detail-end={true}
+        title={module.nom}
         markup="h2"
+        hasDetailEnd
       >
-        <div slot="headerbadges">
+        <div class="badge-termine" slot="headerbadges">
           <Badge accent="green-emeraude" icone="checkbox-circle-fill" libellé="Terminé" taille="md"></Badge>
         </div>
         <div class="progression" slot="contentend">
@@ -71,13 +66,19 @@
             etire={true}
           />
         </div>
-      </dsfr-card>
+      </DsfrCard>
     </div>
   {/each}
 </div>
 
 <style lang="scss">
   @use '../../../styles/responsive' as *;
+
+  .badge-termine {
+    position: absolute;
+    inset: 0 auto auto 0;
+    padding: 0.75rem;
+  }
 
   .progression {
     display: flex;
@@ -90,7 +91,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    dsfr-card {
+    :global(.fr-card) {
       flex: 1;
     }
     p {

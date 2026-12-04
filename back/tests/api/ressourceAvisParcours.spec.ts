@@ -17,6 +17,7 @@ import { utilisateurDeTest } from './mesures/constructeurDUtilisateur.js';
 
 describe('La ressource avis parcours', () => {
   let serveur: Express;
+  const requête = () => request.agent(serveur).set('Host', 'msc.test').set('Origin', 'http://msc.test');
   let messagerieInstantanee: MessagerieInstantanee;
   let busEvenements: MockBusEvenement;
   let entrepotUtilisateur: EntrepotUtilisateurMemoire;
@@ -45,7 +46,7 @@ describe('La ressource avis parcours', () => {
   describe('sur demande POST', () => {
     const cookie = encodeSession({ email: 'jeanne.dupont@mail.com', token: 'valide' });
     it("retourne une erreur 401 si l'utilisateur n'est pas connecté", async () => {
-      const réponse = await request(serveur).post('/api/avis-parcours').send({
+      const réponse = await requête().post('/api/avis-parcours').send({
         typeDeRetour: 'spontané',
         niveauDUtilité: 1,
       });
@@ -63,7 +64,7 @@ describe('La ressource avis parcours', () => {
       };
 
       const posteUnAvisParcours = (corps: object | string) =>
-        request(serveur).post('/api/avis-parcours').set('Cookie', cookie).send(corps);
+        requête().post('/api/avis-parcours').set('Cookie', cookie).send(corps);
 
       const sansChamp = (champ: keyof typeof avisValide) => {
         const { [champ]: _, ...reste } = avisValide;
@@ -141,7 +142,7 @@ describe('La ressource avis parcours', () => {
       await utilisateur.rejoinsParcours('allégé', busEvenements, 'visite-page-mesure');
       await entrepotUtilisateur.ajoute(utilisateur);
       const { recommandationAutreOrganisation: _, ...avis } = avisParcoursValide;
-      const réponse = await request(serveur)
+      const réponse = await requête()
         .post('/api/avis-parcours')
         .set('Cookie', encodeSession({ email: utilisateur.email, token: 'valide' }))
         .send({
@@ -157,7 +158,7 @@ describe('La ressource avis parcours', () => {
     it("retourne une erreur 500 si l'utilisateur n'a pas de parcours", async () => {
       const utilisateurSansParcours = utilisateurDeTest().avecLEmail('test@yopmail.com').construis();
       const cookie = encodeSession({ email: utilisateurSansParcours.email, token: 'valide' });
-      const réponse = await request(serveur).post('/api/avis-parcours').set('Cookie', cookie).send(avisParcoursValide);
+      const réponse = await requête().post('/api/avis-parcours').set('Cookie', cookie).send(avisParcoursValide);
 
       expect(réponse.statusCode).toEqual(HttpStatusCode.InternalServerError);
     });
@@ -173,7 +174,7 @@ describe('La ressource avis parcours', () => {
         avisParcoursEnvoyé = avisParcours;
       };
 
-      await request(serveur).post('/api/avis-parcours').set('Cookie', cookie).send(avisParcoursValide);
+      await requête().post('/api/avis-parcours').set('Cookie', cookie).send(avisParcoursValide);
 
       expect(avisParcoursEnvoyé).toEqual({
         typeDeRetour: 'spontané',
@@ -193,7 +194,7 @@ describe('La ressource avis parcours', () => {
       await entrepotUtilisateur.ajoute(utilisateurAvecParcours);
       const cookie = encodeSession({ email: utilisateurAvecParcours.email, token: 'valide' });
 
-      const réponse = await request(serveur).post('/api/avis-parcours').set('Cookie', cookie).send(avisParcoursValide);
+      const réponse = await requête().post('/api/avis-parcours').set('Cookie', cookie).send(avisParcoursValide);
 
       expect(réponse.statusCode).toBe(HttpStatusCode.Created);
       const evenement = busEvenements.recupereEvenement(AvisParcoursDonné);
@@ -220,7 +221,7 @@ describe('La ressource avis parcours', () => {
         avisParcoursEnvoyé = avisParcours;
       };
 
-      await request(serveur)
+      await requête()
         .post('/api/avis-parcours?pageSource=/mesures/CRISE.8')
         .set('Cookie', cookieAvecParcours)
         .send(avisParcoursValide);

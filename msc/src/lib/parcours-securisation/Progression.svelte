@@ -30,7 +30,6 @@
 
   let barre: HTMLElement;
   $effect(() => {
-    barre.style.setProperty('--largeur-actuelle', `${Math.min((actuel / max) * 100, 100)}%`);
     if (cible) {
       barre.style.setProperty('--position-cible', `${Math.min((cible / max) * 100, 100)}%`);
     }
@@ -164,7 +163,7 @@
         width: 32px;
         position: absolute;
         top: -10px;
-        left: calc(var(--position-cible) - 16px);
+        left: calc(var(--position-cible, 50%) - 16px);
         border-radius: 32px;
         background-color: white;
         box-shadow: 0 2px 6px 0 rgba(0, 0, 18, 0.16);

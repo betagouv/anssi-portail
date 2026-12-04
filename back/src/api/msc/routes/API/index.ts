@@ -3,16 +3,7 @@ import { Express, RequestHandler } from 'express';
 import { ressourceAvisArticle } from '../../../blog/ressourceAvisArticle.js';
 import { ConfigurationServeur } from '../../../configurationServeur.js';
 import { ressourceDocumentsGuide } from '../../../guides/ressourceDocumentsGuide.js';
-import { ressourceAvisMesure } from '../../../mesures/ressourceAvisMesure.js';
-import { ressourceMesure } from '../../../mesures/ressourceMesure.js';
-import { ressourceMesureCsv } from '../../../mesures/ressourceMesureCsv.js';
-import { ressourceModule } from '../../../mesures/ressourceModule.js';
-import { ressourceParcoursComplet } from '../../../mesures/ressourceParcoursComplet.js';
-import { ressourcePriseEnCompte } from '../../../mesures/ressourcePriseEnCompte.js';
-import { ressourceRécompensesCyberDépart } from '../../../mesures/ressourceRecompensesCyberDepart/ressourceRecompensesCyberDepart.js';
-import { ressourceRécompensesCyberDépartSansBadge } from '../../../mesures/ressourceRecompensesCyberDepart/ressourceRecompensesCyberDepartSansBadge.js';
 import { ressourceDemandesAide } from '../../../mon-aide-cyber/ressourceDemandesAide.js';
-import { ressourceAvisParcours } from '../../../ressourceAvisParcours.js';
 import { ressourceFinancements } from '../../../ressourceFinancements.js';
 import { ressourceInformationsCreationCompte } from '../../../ressourceInformationsCreationCompte.js';
 import { ressourceUtilisateurs } from '../../../ressourceUtilisateurs.js';
@@ -28,32 +19,9 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
 
   enregistreRoute('/informations-creation-compte', ressourceInformationsCreationCompte(configurationServeur));
 
-  enregistreRoute('/avis-parcours', ressourceAvisParcours(configurationServeur));
-
   enregistreRoute('/financements', ressourceFinancements(configurationServeur));
 
   enregistreRoute('/guides', ressourceDocumentsGuide(configurationServeur));
 
-  enregistreRoute(
-    '/cyberdepart/attestation_badge_cyberdepart.zip',
-    ressourceRécompensesCyberDépart(configurationServeur)
-  );
-
-  enregistreRoute(
-    '/cyberdepart/visuels_cyberdepart.zip',
-    ressourceRécompensesCyberDépartSansBadge(configurationServeur)
-  );
-
-  enregistreRoute(
-    '/mesures',
-    ressourceMesure(configurationServeur),
-    ressourceAvisMesure(configurationServeur),
-    ressourcePriseEnCompte(configurationServeur)
-  );
-  enregistreRoute('/parcours/complet', ressourceParcoursComplet(configurationServeur));
-
   enregistreRoute('/articles', ressourceAvisArticle(configurationServeur));
-
-  enregistreRoute('/mesures.csv', ressourceMesureCsv(configurationServeur));
-  enregistreRoute('/modules', ressourceModule(configurationServeur));
 };

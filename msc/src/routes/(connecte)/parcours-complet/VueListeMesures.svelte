@@ -1,18 +1,9 @@
 <script lang="ts">
-  import type { Mesure } from '$lib/parcours-securisation/mesures/mesure';
+  import type { ModuleDuParcours } from '$lib/parcours-securisation/mesures/mesure';
   import Badge from '$lib/ui/Badge.svelte';
   import Lien from '$lib/ui/Lien.svelte';
 
-  type ModulePrésentation = {
-    id: number;
-    titre: string;
-    description: string;
-    cibleBadge?: number;
-    nombreMesuresTotal: number;
-    nombreMesuresPrisesEnCompte: number;
-    mesures: Mesure[];
-  };
-  const { modules }: { modules: ModulePrésentation[] } = $props();
+  const { modules }: { modules: ModuleDuParcours[] } = $props();
   const mesures = $derived(modules.flatMap((module) => module.mesures));
 </script>
 
