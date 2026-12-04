@@ -8,6 +8,7 @@ const outils = [
   'modele-revue-comptes-utilisateurs.xlsx',
   'rappel-revue-comptes-utilisateurs.ics',
   'modele-revue-droits-d-acces.xlsx',
+  'rappel-revue-droits-d-acces.ics',
   'campagne-de-sensibilisation',
   'modele-liste-prestataires-et-fournisseurs.xlsx',
   'modele-liste-interconnexions.xlsx',

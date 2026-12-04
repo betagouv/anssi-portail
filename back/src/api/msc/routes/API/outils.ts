@@ -10,6 +10,7 @@ import {
   rappelMiseAJourListeInterconnexions,
   rappelMiseAJourListePrestatairesEtFournisseurs,
   rappelRevueComptesUtilisateurs,
+  rappelRevueDroitsDAccès,
 } from '@metier/outils/rappelsDeMiseAJour.js';
 
 import { ConfigurationServeur } from '../../../configurationServeur.js';
@@ -66,6 +67,7 @@ export const enregistreLesOutils = (app: Express, configurationServeur: Configur
       ['rappel-mise-a-jour-liste-interconnexions.ics', rappelMiseAJourListeInterconnexions],
       ['rappel-mise-a-jour-inventaire-composants-obsoletes.ics', rappelMiseAJourInventaireComposantsObsolètes],
       ['rappel-revue-comptes-utilisateurs.ics', rappelRevueComptesUtilisateurs],
+      ['rappel-revue-droits-d-acces.ics', rappelRevueDroitsDAccès],
     ] satisfies [Outil, RappelAnnuel][]
   ).forEach(([outil, rappel]) => {
     enregistreRoute(`/${outil}`, ressourceRappelIcsGénérique(configurationServeur, rappel, outil));
