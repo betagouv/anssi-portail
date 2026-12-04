@@ -22,6 +22,7 @@ export interface ContexteMSC {
     tranchesEffectifEtablissement: unknown;
     chercheOrganisations: (url: URL) => Promise<{ suggestions: unknown[] } | undefined>;
   };
+  chargeExigencesNis2: () => Promise<unknown[]>;
   chargeGuidesCatalogue: () => Promise<unknown[]>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;
   sessionAuthentifiée: boolean;

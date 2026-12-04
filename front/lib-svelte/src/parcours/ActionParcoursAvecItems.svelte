@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { DsfrContainer } from '@lab-anssi/ui-kit';
+
   import CarteItem from '@catalogue/CarteItem.svelte';
   import type { ItemCyber } from '@catalogue/Catalogue.types';
   import type { Guide } from '@catalogue/Guide.types';
@@ -15,25 +17,27 @@
   let { titre, explication, items, ancre, sourceIllustration, classeCss = '' }: Props = $props();
 </script>
 
-<dsfr-container id={ancre} class={`action ${classeCss}`}>
-  <div class="contenu-action">
-    <div class="description">
-      <h2>{titre}</h2>
-      <p class="explication">{explication}</p>
-      {#if sourceIllustration}
-        <img class="illustration" src={sourceIllustration} width="282" height="211" alt="Illustration {titre}" />
-      {/if}
-    </div>
-    <div class="contenu-droite">
-      <h4>Ressources</h4>
-      <div class="cartes">
-        {#each items as item (item.id)}
-          <CarteItem {item} />
-        {/each}
+<div id={ancre} class={`action ${classeCss}`}>
+  <DsfrContainer>
+    <div class="contenu-action">
+      <div class="description">
+        <h2>{titre}</h2>
+        <p class="explication">{explication}</p>
+        {#if sourceIllustration}
+          <img class="illustration" src={sourceIllustration} width="282" height="211" alt="Illustration {titre}" />
+        {/if}
+      </div>
+      <div class="contenu-droite">
+        <h4>Ressources</h4>
+        <div class="cartes">
+          {#each items as item (item.id)}
+            <CarteItem {item} />
+          {/each}
+        </div>
       </div>
     </div>
-  </div>
-</dsfr-container>
+  </DsfrContainer>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
