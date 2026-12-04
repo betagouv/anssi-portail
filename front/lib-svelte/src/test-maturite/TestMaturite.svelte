@@ -4,7 +4,7 @@
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import { calculeIdNiveau } from '@niveaux-maturite/calculeIdNiveau';
-  import { profilStore } from '@stores/profil.store';
+  import { utiliseProfil } from '@stores/profil.store';
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
@@ -20,12 +20,15 @@
   import { questionnaireStore, resultatsQuestionnaire } from './stores/questionnaire.store';
   import { etapesTestMaturite } from './TestMaturite.donnees';
 
+  const profil = utiliseProfil();
+
   interface Props {
     mode?: 'autonome';
     urlBase?: string;
+    navigue?: (destination: 'session-groupe' | `resultats-session-groupe?code=${string}`) => void | Promise<void>;
   }
 
-  let { mode, urlBase = '' }: Props = $props();
+  let { mode, urlBase = '', navigue = (destination) => window.location.assign(`/${destination}`) }: Props = $props();
 
   let afficheResultats = $state(false);
   let introFaite = $state(false);
@@ -73,8 +76,6 @@
     id: string;
   };
 
-  const utilisateurEstConnecte = () => profilStore.utilisateurEstConnecte();
-
   const valideInformationComplémentaires = () => {
     secteurEnErreur = !secteur;
     régionEnErreur = !region;
@@ -96,7 +97,7 @@
       codeSessionGroupe,
     });
     const { id } = reponse.data;
-    const estConnecte = mode !== 'autonome' && utilisateurEstConnecte();
+    const estConnecte = mode !== 'autonome' && !!$profil;
     if (estConnecte) {
       window.location.href = '/ma-maturite';
     } else {
@@ -106,7 +107,7 @@
   }
 
   async function afficheResultatSessionGroupe() {
-    window.location.href = `/resultats-session-groupe?code=${codeSessionGroupe}`;
+    await navigue(`resultats-session-groupe?code=${codeSessionGroupe}`);
   }
 
   const montreProposition = $derived.by(() => {
@@ -123,7 +124,7 @@
         await axios.get(`/api/sessions-groupe/${codeSessionGroupe}`);
       } catch {
         alert('Code de session inconnu, vous allez être redirigé');
-        window.location.href = '/session-groupe';
+        await navigue('session-groupe');
       }
     }
     organisateurSession = parametres.has('organisateur');
@@ -238,7 +239,7 @@
           </div>
         {/if}
       </div>
-      <div class="illustration">
+      <div class="illustration" class:autonome={mode === 'autonome'}>
         <img
           src="{urlBase}/assets/images/test-maturite/illustration-{idQuestionCourante}.svg"
           width="432"
@@ -253,6 +254,83 @@
 {/if}
 
 <style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
+
+  .test-maturite {
+    @include a-partir-de(lg) {
+      padding: 24px 0;
+    }
+    @include a-partir-de(xl) {
+      padding: 48px 0;
+    }
+  }
+
+  .contenu-test {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 48px;
+
+    @include a-partir-de(lg) {
+      flex-direction: row;
+    }
+    @include a-partir-de(xl) {
+      gap: 48px;
+    }
+  }
+
+  .formulaire {
+    width: 100%;
+
+    h2 {
+      font-size: 1.375rem;
+      font-weight: bold;
+      line-height: 1.75rem;
+    }
+  }
+
+  .illustration {
+    display: none;
+    background-color: var(--brown-cafe-creme-975-75);
+    border-radius: 8px;
+
+    @include a-partir-de(lg) {
+      display: flex;
+      flex: 0 0;
+      &.autonome {
+        align-items: center;
+      }
+    }
+
+    img {
+      padding: 0 27px;
+      @include a-partir-de(lg) {
+        width: 261px;
+      }
+      @include a-partir-de(xl) {
+        width: 432px;
+      }
+    }
+  }
+
+  .propositions {
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .commandes {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 16px;
+    text-align: center;
+    @include a-partir-de(sm) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
   .titre-masque {
     position: absolute;
     width: 1px;
@@ -266,6 +344,7 @@
   }
 
   .informations-complementaires {
+    margin-top: 8px;
     display: flex;
     flex-direction: column;
     gap: 16px;

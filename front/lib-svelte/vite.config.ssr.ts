@@ -16,8 +16,6 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     financements: 'src/financements/Financements.svelte',
     contacts: 'src/contacts/Contacts.svelte',
     'fil-ariane': 'src/ui/FilAriane.svelte',
-    'test-maturite': 'src/test-maturite/TestMaturite.svelte',
-    'session-groupe': 'src/test-maturite/SessionGroupe.svelte',
     'demande-diagnostic': 'src/demande-aide-mon-aide-cyber/DemandeDiagnosticSimplifiee.svelte',
     'carrousel-des-interlocuteurs': 'src/interlocuteurs/CarrouselDesInterlocuteurs.svelte',
     'equipe-biz-dev': 'src/interlocuteurs/EquipeBizDev.svelte',

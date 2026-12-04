@@ -4,7 +4,7 @@
   import { extraisSegmentsDuFragment } from '@navigation/fragmentDeNavigation.svelte';
   import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
-  import { profilStore } from '@stores/profil.store';
+  import { utiliseProfil } from '@stores/profil.store';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
 
@@ -12,6 +12,8 @@
   import HistoriqueTests from './HistoriqueTests.svelte';
   import PropositionRefaireTest from './PropositionRefaireTest.svelte';
   import ResultatsMonOrganisation from './ResultatsMonOrganisation.svelte';
+
+  const profil = utiliseProfil();
 
   const clesOnglet = ['#votre-organisation', '#comparaison', '#historique'] as const;
   type CleOnglet = (typeof clesOnglet)[number];
@@ -75,7 +77,7 @@
   <PropositionRefaireTest />
 {/if}
 
-{#if mode !== 'autonome' && $profilStore && lienActif}
+{#if mode !== 'autonome' && $profil && lienActif}
   <dsfr-container>
     <NavigationTertiaire {liens} bind:lienActif />
   </dsfr-container>
@@ -83,8 +85,8 @@
 
 {#if mode === 'autonome' || lienActif === '#votre-organisation'}
   <ResultatsMonOrganisation {animeTuiles} {dateRealisation} {defilementAutomatique} {idNiveau} {mode} {urlBase} />
-{:else if lienActif === '#historique' && $profilStore}
+{:else if lienActif === '#historique' && $profil}
   <HistoriqueTests {idRésultatTest} />
-{:else if $profilStore}
+{:else if $profil}
   <ComparaisonTest />
 {/if}

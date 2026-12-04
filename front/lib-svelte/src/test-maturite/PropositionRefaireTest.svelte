@@ -1,9 +1,11 @@
 <script lang="ts">
-  import { profilStore } from '@stores/profil.store.js';
+  import { utiliseProfil } from '@stores/profil.store.js';
   import Lien from '@ui/Lien.svelte';
+
+  const profil = utiliseProfil();
 </script>
 
-{#if $profilStore}
+{#if $profil}
   <dsfr-container class="refaire-test">
     <p>
       Vous avez mené un plan d'action cyber et souhaitez mesurer vos progrès&#8239;?

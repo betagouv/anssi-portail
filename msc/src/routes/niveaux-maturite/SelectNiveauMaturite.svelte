@@ -1,8 +1,7 @@
 <script lang="ts">
-  import SelecteurSimple from '@test-maturite/SelecteurSimple.svelte';
-
-  import { niveauxMaturite } from './NiveauxMaturite.donnees';
-  import type { IdNiveau } from './NiveauxMaturite.type';
+  import { niveauxMaturite } from '$msc/niveaux-maturite/NiveauxMaturite.donnees';
+  import type { IdNiveau } from '$msc/niveaux-maturite/NiveauxMaturite.type';
+  import SelecteurSimple from '$msc/test-maturite/SelecteurSimple.svelte';
 
   type Props = {
     id?: string;

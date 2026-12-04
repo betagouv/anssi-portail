@@ -63,6 +63,64 @@
 {/if}
 
 <style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
+
+  .resultats-test {
+    padding: 24px 0 48px;
+
+    .contenu-section {
+      padding: 0 0 16px;
+      overflow: hidden;
+
+      h2 {
+        margin: 0 0 40px;
+        font-size: 2rem;
+        line-height: 2.5rem;
+        @include a-partir-de(sm) {
+          font-size: 2.5rem;
+          line-height: 3rem;
+        }
+      }
+
+      :global(a) {
+        margin: 16px 0;
+      }
+    }
+
+    .description-niveau {
+      margin: 32px 0;
+      padding-left: 22px;
+      position: relative;
+
+      @include a-partir-de(sm) {
+        margin-left: 32px;
+      }
+
+      &:before {
+        content: '';
+        display: block;
+        position: absolute;
+        top: 6px;
+        left: 0;
+        height: calc(100% - 6px);
+        background-color: var(--artwork-minor-blue-france);
+        min-width: 4px;
+        border-radius: unset;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        line-height: 2rem;
+        margin-bottom: 8px;
+      }
+
+      p {
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+      }
+    }
+  }
+
   .date-realisation {
     color: #3a3a3a;
     margin-bottom: 4px;
