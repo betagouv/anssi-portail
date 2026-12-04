@@ -53,7 +53,11 @@ describe('La ressource apres authentification OIDC', () => {
     });
 
     const requeteGet = () =>
-      request(serveur).get('/oidc/apres-authentification').set('Cookie', ['AgentConnectInfo={}']);
+      request(serveur)
+        .get('/oidc/apres-authentification')
+        .set('Cookie', [
+          'AgentConnectInfo=' + encodeURIComponent('j:' + JSON.stringify({ state: 'test', nonce: 'test' })),
+        ]);
 
     const récupèreUnJetonValide = () => {
       adaptateurOIDC.recupereJeton = async () => {

@@ -18,7 +18,7 @@ describe('La ressource deconnexion OIDC', () => {
       adaptateurOIDC.genereDemandeDeconnexion = async (idToken: string) => {
         idTokenRecu = idToken;
         return {
-          url: 'une-adresse-proconnect',
+          url: 'https://proconnect.example/logout',
           state: 'un faux state',
         };
       };
@@ -36,7 +36,7 @@ describe('La ressource deconnexion OIDC', () => {
       const reponse = await request(serveur).get('/oidc/deconnexion').set('Cookie', [cookie]);
 
       expect(reponse.status).toBe(HttpStatusCode.Found);
-      expect(reponse.headers.location).toBe('une-adresse-proconnect');
+      expect(reponse.headers.location).toBe('https://proconnect.example/logout');
       expect(idTokenRecu).toBe('idToken');
     });
 

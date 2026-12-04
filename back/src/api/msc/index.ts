@@ -14,7 +14,6 @@ import { configureLesCookies } from './middlewares/cookies.js';
 import { configureLaGestionDErreur } from './middlewares/gestionDErreurs.js';
 import { configureLeRateLimit } from './middlewares/rateLimit.js';
 import { enregistreLesRoutesAPI } from './routes/API/index.js';
-import { enregistreLAuthentification } from './routes/authentification.js';
 import { enregistreLesFichiersStatiques } from './routes/fichiersStatiques.js';
 import { enregistreLesRedirections } from './routes/redirections.js';
 import { pagesStatiquesDuSitemap } from './routes/statiques.js';
@@ -45,8 +44,7 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
 
   enregistreLesRedirections(app);
   const délègue = délégationSvelteKit(configurationServeur);
-  enregistreConnexionSvelteKit(app, configurationServeur, délègue);
-  enregistreLAuthentification(app, configurationServeur);
+  enregistreConnexionSvelteKit(app, délègue);
   enregistreLesFichiersStatiques(app, fournisseurChemin);
   enregistreLesAssetsKit(app);
   app.use((requête, réponse, suite) => {

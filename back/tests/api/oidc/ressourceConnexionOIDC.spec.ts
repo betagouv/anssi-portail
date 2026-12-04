@@ -15,7 +15,7 @@ describe('La ressource connexion OIDC', () => {
     beforeEach(() => {
       const adaptateurOIDC = fauxAdaptateurOIDC;
       adaptateurOIDC.genereDemandeAutorisation = async () => ({
-        url: 'une-adresse-proconnect',
+        url: 'https://proconnect.example/authorize',
         state: 'un faux state',
         nonce: 'un faux nonce',
       });
@@ -29,7 +29,7 @@ describe('La ressource connexion OIDC', () => {
       const reponse = await request(serveur).get('/oidc/connexion');
 
       expect(reponse.status).toBe(HttpStatusCode.Found);
-      expect(reponse.headers.location).toBe('une-adresse-proconnect');
+      expect(reponse.headers.location).toBe('https://proconnect.example/authorize');
     });
 
     it('ecrit un cookie avec le state et le nonce', async () => {

@@ -1,4 +1,3 @@
-import { Request } from 'express';
 import {
   authorizationCodeGrant,
   buildAuthorizationUrl,
@@ -36,7 +35,7 @@ type JetonsOIDC = {
 
 export interface AdaptateurOIDC {
   genereDemandeAutorisation: () => Promise<DemandeAutorisation>;
-  recupereJeton: (requete: Request) => Promise<JetonsOIDC>;
+  recupereJeton: (url: URL, état: { nonce: string; state: string }) => Promise<JetonsOIDC>;
   recupereInformationsUtilisateur: (accessToken: string, sujet: string) => Promise<InformationsUtilisateur>;
   genereDemandeDeconnexion: (idToken: string) => Promise<{ url: string; state: string }>;
 }
@@ -96,11 +95,10 @@ const genereDemandeDeconnexion = async (idToken: string) => {
   };
 };
 
-const recupereJeton = async (requete: Request) => {
+const recupereJeton: AdaptateurOIDC['recupereJeton'] = async (url, { nonce, state }) => {
   const client = await recupereClient();
-  const { nonce, state } = requete.cookies.AgentConnectInfo;
   const callbackUrl = new URL(configurationOidc.urlRedirectionApresAuthentification());
-  callbackUrl.search = new URL(requete.originalUrl, callbackUrl).search;
+  callbackUrl.search = url.search;
   const token = await authorizationCodeGrant(client, callbackUrl, {
     expectedNonce: nonce,
     expectedState: state,
