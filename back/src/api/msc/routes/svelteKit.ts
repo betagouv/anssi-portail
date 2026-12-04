@@ -95,19 +95,24 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
     handler(req, res, next);
   };
 
-  app.get(
-    ['/parcours-complet', '/parcours-complet/__data.json'],
-    valideCorpsRequete(corpsVide),
-    canonique,
-    configuration.middleware.verifieJWTNavigation,
-    configuration.middleware.ajouteUtilisateurARequete(
-      configuration.entrepotUtilisateur,
-      configuration.adaptateurHachage
-    ),
-    (requête, réponse, suite) =>
-      configuration.gestionnairesRequêtesComplémentaires.attributionParcours('complet')(requête, réponse, suite),
-    délègue
-  );
+  const chargeAvantRendu = (chemins: string[], ...gestionnaires: RequestHandler[]) =>
+    app.get(
+      chemins.flatMap((chemin) => [chemin, chemin + '/__data.json']),
+      valideCorpsRequete(corpsVide),
+      canonique,
+      configuration.middleware.verifieJWTNavigation,
+      configuration.middleware.ajouteUtilisateurARequete(
+        configuration.entrepotUtilisateur,
+        configuration.adaptateurHachage
+      ),
+      ...gestionnaires,
+      délègue
+    );
+  const { attributionParcours, attributionParcoursMesure, publieMesureConsultée } =
+    configuration.gestionnairesRequêtesComplémentaires;
+  chargeAvantRendu(['/modules/1'], attributionParcours('allégé'));
+  chargeAvantRendu(['/parcours-complet', '/modules/:id'], attributionParcours('complet'));
+  chargeAvantRendu(['/mesures/:id'], publieMesureConsultée, attributionParcoursMesure);
 
   app.get(
     [

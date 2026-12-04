@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
-  import Lien from '@ui/Lien.svelte';
+  import type { Procédure } from '$msc/parcours-securisation/mesures/mesure';
+  import Lien from '$msc/ui/Lien.svelte';
 
-  import type { Procédure } from '../mesure';
+  import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
+
   import EtapeProcedure from './EtapeProcedure.svelte';
   import EtapesProcedure from './EtapesProcedure.svelte';
 

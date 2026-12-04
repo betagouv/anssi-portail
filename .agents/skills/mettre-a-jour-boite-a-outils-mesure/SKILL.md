@@ -68,7 +68,7 @@ Si le serveur doit récupérer l’outil auprès d’une API distante, demander 
 
 Créer ou modifier :
 
-`front/lib-svelte/src/parcours-securisation/mesures/boite-a-outils/personnalisee/BoiteAOutils<ID_SANS_POINT>.svelte`
+`msc/src/routes/(connecte)/mesures/[id]/boite-a-outils/personnalisee/BoiteAOutils<ID_SANS_POINT>.svelte`
 
 Le chargement est automatique via `import.meta.glob` dans `BoiteAOutils.svelte`.
 Ne pas ajouter de registre manuel si ce contrat reste inchangé.

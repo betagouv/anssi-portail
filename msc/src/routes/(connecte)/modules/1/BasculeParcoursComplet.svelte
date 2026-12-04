@@ -1,9 +1,8 @@
 <script lang="ts">
   import { DsfrCallout } from '@lab-anssi/ui-kit';
+  import Lien from '$msc/ui/Lien.svelte';
+  import MiseEnAvant from '$msc/ui/MiseEnAvant.svelte';
   import { onMount } from 'svelte';
-
-  import Lien from '@ui/Lien.svelte';
-  import MiseEnAvant from '@ui/MiseEnAvant.svelte';
 
   let pageSource = $state('');
 
