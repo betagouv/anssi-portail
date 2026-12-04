@@ -1,5 +1,7 @@
 import { JSDOM } from 'jsdom';
 
+import fiches from '@anssi-portail/msc/fiches.json' with { type: 'json' };
+
 import { EntrepotGuide } from '@metier/entrepotGuide.js';
 
 import { guidePresentation } from '../../../presentation/guides/guidePresentation.js';
@@ -13,12 +15,25 @@ export class ChargeurRessourcesCyber implements ChargeurDeProps {
   ) {}
 
   async charge(dom: JSDOM) {
-    const donnees = dom.window.document.getElementById('donnees-items-cyber')?.textContent;
-    if (!donnees) {
+    const script = dom.window.document.getElementById('donnees-items-cyber');
+    const donnees = script?.textContent;
+    if (!script || !donnees) {
       return;
     }
 
-    const { itemsCyber, repartition } = JSON.parse(donnees);
+    const { repartition } = JSON.parse(donnees);
+    const itemsCyber = Object.entries(fiches).map(([id, fiche]) => ({
+      id,
+      nom: fiche.nom,
+      typologie: fiche.typologie,
+      illustration: fiche.illustration,
+      description: fiche.description,
+      ...('avecFicheDetaillee' in fiche && fiche.avecFicheDetaillee ? { lienInterne: id } : {}),
+      lienExterne: 'lien' in fiche ? fiche.lien : '',
+      sources: fiche.sources,
+      droitsAcces: fiche.droitsAcces,
+    }));
+    script.textContent = JSON.stringify({ itemsCyber, repartition }).replaceAll('<', '\\u003c');
     const guides = await this.entrepotGuide.tous();
     const guidesAvecImages = guides.map(guidePresentation(this.adaptateurEnvironnement));
 

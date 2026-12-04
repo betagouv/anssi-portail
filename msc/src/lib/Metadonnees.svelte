@@ -45,7 +45,7 @@
           areaServed: { '@type': 'Country', name: 'France' },
         }
       : {
-          '@type': 'WebPage',
+          '@type': rubrique === 'catalogue' ? 'CollectionPage' : 'WebPage',
           name: nom,
           description,
           url: canonique,

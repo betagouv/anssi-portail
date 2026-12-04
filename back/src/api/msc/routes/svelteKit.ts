@@ -7,6 +7,7 @@ import pages from '@anssi-portail/msc/pages.json' with { type: 'json' };
 
 import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
+import { guidePresentation } from '../../../presentation/guides/guidePresentation.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { previsionMaintenance } from '../../ressourceInfosSite.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
@@ -58,6 +59,8 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       sessionAuthentifiée: authentifiée,
       chargeProfilNavigation: () => (profil ??= chargeProfilNavigation()),
       observatoireActivé: configuration.adaptateurEnvironnement.fonctionnalites.observatoire(),
+      chargeGuidesCatalogue: async () =>
+        (await configuration.entrepotGuide.tous()).filter((guide) => guide.estPublie()).map(guidePresentation(configuration.adaptateurEnvironnement)),
       chargeKitRelais: async () => {
         try {
           return await configuration.entrepôtArticle.kitRelais();
@@ -76,7 +79,11 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   };
 
   app.get(
-    [...chemins, ...chemins.map((chemin) => chemin + '/__data.json')],
+    [
+      ...chemins,
+      ...chemins.map((chemin) => chemin + '/__data.json'),
+      /^\/(?:services|ressources)\/[^/]+(?:\/__data\.json)?\/?$/u,
+    ],
     valideCorpsRequete(corpsVide),
     canonique,
     délègue

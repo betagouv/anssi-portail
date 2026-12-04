@@ -1,10 +1,9 @@
 <script lang="ts">
+  import { DsfrContainer } from '@lab-anssi/ui-kit';
   import { onMount, untrack } from 'svelte';
 
-  import { estServeur } from '@plateforme/environnement';
-  import ControleSegmente from '@navigation/ControleSegmente.svelte';
   import { creeLeFragmentDeNavigation, type FragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
-  import { profilStore } from '@stores/profil.store';
+  import { utiliseProfil } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import ChampRecherche from '@ui/ChampRecherche.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -12,6 +11,7 @@
   import FiltresMobile from '@ui/FiltresMobile.svelte';
   import Heros from '@ui/Heros.svelte';
   import IllustrationPasDeResultatDeRecherche from '@ui/IllustrationPasDeResultatDeRecherche.svelte';
+  import ControleSegmente from '@navigation/ControleSegmente.svelte';
 
   import CarteItem from './CarteItem.svelte';
   import {
@@ -50,17 +50,12 @@
     guides?: Guide[];
   };
 
+  const profilStore = utiliseProfil();
   let { itemsCyber, repartition, guides }: Props = $props();
-  const itemsCyberInitiaux = untrack(() => itemsCyber);
-  const guidesInitiaux = untrack(() => guides);
-  const repartitionInitiale = untrack(() => repartition);
-
-  if (itemsCyberInitiaux) {
-    catalogueStore.initialise(itemsCyberInitiaux, repartitionInitiale);
-  }
-  if (guidesInitiaux) {
-    guidesStore.initialise(guidesInitiaux.map(guidePourCarteItem));
-  }
+  untrack(() => {
+    if (itemsCyber) catalogueStore.initialise(itemsCyber, repartition);
+    if (guides) guidesStore.initialise(guides.map(guidePourCarteItem));
+  });
 
   const idsCollectionsGuide: Record<CollectionGuide, string> = {
     [CollectionGuide.LES_ESSENTIELS]: 'essentiels',
@@ -84,11 +79,16 @@
     idsCollection.map((i) => nomsCollectionsGuide[i]);
 
   // Gestion du fragment
-  let fragmentDeNavigation = creeLeFragmentDeNavigation();
+  const fragmentDeNavigation = creeLeFragmentDeNavigation();
+  let monté = $state(false);
+  onMount(() => {
+    monté = true;
+    if (!guides) void chargeGuidesDansLeStore();
+  });
 
   // Gestion de la section
   let idÉlémentSélectionné = $derived(
-    fragmentDeNavigation.section === 'ressourcesEtServices' ? 'ressources-et-services' : 'guides'
+    monté && fragmentDeNavigation.section === 'ressourcesEtServices' ? 'ressources-et-services' : 'guides'
   );
 
   // Gestion des filtres
@@ -114,23 +114,9 @@
     fragmentDeNavigation.actualise();
   });
 
-  // Gestion du chargement
-  let chargement = $state(false);
-  onMount(async () => {
-    try {
-      chargement = true;
-      await chargeGuidesDansLeStore();
-    } finally {
-      chargement = false;
-    }
-  });
-
-  const élémentsDuCatalogue = $derived.by(() => {
-    if (estServeur) {
-      return [...$guidesFiltres.resultats, ...$catalogueFiltre.resultats];
-    }
-    return idÉlémentSélectionné === 'guides' ? $guidesFiltres.resultats : $catalogueFiltre.resultats;
-  });
+  const élémentsDuCatalogue = $derived(
+    idÉlémentSélectionné === 'guides' ? $guidesFiltres.resultats : $catalogueFiltre.resultats
+  );
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Guides et ressources' };
 </script>
 
@@ -162,9 +148,11 @@
   <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
 </FiltresMobile>
 
-<dsfr-container class="barre-recherche-mobile">
-  <ChampRecherche bind:recherche={$rechercheTextuelle} />
-</dsfr-container>
+<div class="barre-recherche-mobile">
+  <DsfrContainer>
+    <ChampRecherche bind:recherche={$rechercheTextuelle} />
+  </DsfrContainer>
+</div>
 
 <div class="conteneur-controle-segmente">
   <ControleSegmente
@@ -182,52 +170,132 @@
   ></ControleSegmente>
 </div>
 
-<dsfr-container class="contenu-catalogue">
-  {#if !$profilStore && idÉlémentSélectionné === 'guides'}
-    <div class="entete">
-      <InciteASAbonner />
-    </div>
-  {/if}
-
-  <div class="grille">
-    <FiltresBureau filtreActif={$recherches.filtreActif}>
-      {#snippet avantEntete()}
-        <ChampRecherche bind:recherche={$rechercheTextuelle} />
-      {/snippet}
-      {#if idÉlémentSélectionné === 'guides'}
-        <FiltreLangue />
-        <FiltreCollection />
-      {:else}
-        <FiltreAccessibilite />
-        <FiltreTypologie />
-        <FiltreSource />
-      {/if}
-      <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
-    </FiltresBureau>
-
-    {#if élémentsDuCatalogue.length > 0}
-      <div class="cartes-catalogue">
-        {#each élémentsDuCatalogue as élément (élément.id)}
-          <CarteItem item={élément} avecBoutonFavori />
-        {/each}
-      </div>
-    {:else}
-      <div class="aucun-resultat">
-        <div class="illustration">
-          <IllustrationPasDeResultatDeRecherche />
-        </div>
-        {#if chargement}
-          <p class="fr-h3">Chargement...</p>
-        {:else}
-          <p class="fr-h3">Désolé, aucun résultat trouvé</p>
-          <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
-        {/if}
+<div class="contenu-catalogue">
+  <DsfrContainer>
+    {#if !$profilStore && idÉlémentSélectionné === 'guides'}
+      <div class="entete">
+        <InciteASAbonner />
       </div>
     {/if}
-  </div>
-</dsfr-container>
+
+    <div class="grille">
+      <FiltresBureau filtreActif={$recherches.filtreActif}>
+        {#snippet avantEntete()}
+          <ChampRecherche bind:recherche={$rechercheTextuelle} />
+        {/snippet}
+        {#if idÉlémentSélectionné === 'guides'}
+          <FiltreLangue />
+          <FiltreCollection />
+        {:else}
+          <FiltreAccessibilite />
+          <FiltreTypologie />
+          <FiltreSource />
+        {/if}
+        <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
+      </FiltresBureau>
+
+      {#if élémentsDuCatalogue.length > 0}
+        <div class="cartes-catalogue">
+          {#each élémentsDuCatalogue as élément (élément.id)}
+            <CarteItem item={élément} avecBoutonFavori />
+          {/each}
+        </div>
+      {:else}
+        <div class="aucun-resultat">
+          <div class="illustration">
+            <IllustrationPasDeResultatDeRecherche />
+          </div>
+          <p class="fr-h3">Désolé, aucun résultat trouvé</p>
+          <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
+        </div>
+      {/if}
+    </div>
+  </DsfrContainer>
+</div>
 
 <style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
+
+  .barre-filtre-besoin {
+    display: none;
+    position: relative;
+    margin-left: 24px;
+    margin-right: 24px;
+
+    @include a-partir-de(lg) {
+      display: block;
+    }
+
+    @include a-partir-de(xl) {
+      margin-left: var(--gouttiere);
+      margin-right: var(--gouttiere);
+    }
+  }
+
+  .contenu-catalogue {
+    padding: 32px 0 80px;
+  }
+
+  .barre-recherche-mobile {
+    padding: 32px 0 0;
+    box-sizing: border-box;
+    @include a-partir-de(lg) {
+      display: none;
+    }
+  }
+
+  .grille {
+    :global(.sommaire-deplie) {
+      display: none;
+      @include a-partir-de(lg) {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    :global(.entete-filtres) {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(282px, 1fr));
+    width: 100%;
+    box-sizing: border-box;
+    column-gap: 24px;
+    align-content: flex-start;
+
+    .cartes-catalogue {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-content: start;
+      row-gap: 24px;
+
+      @include a-partir-de(lg) {
+        grid-column-start: 2;
+      }
+    }
+
+    .aucun-resultat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      grid-column: 1 / -1;
+      text-align: center;
+
+      @include a-partir-de(lg) {
+        padding-top: 40px;
+        grid-column-start: 2;
+      }
+    }
+  }
+
   .contenu-section {
     flex-direction: column;
   }

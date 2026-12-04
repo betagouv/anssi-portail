@@ -35,5 +35,6 @@ export const guidePourCarteItem = (guide: Guide): Guide => ({
   sources: ['ANSSI'],
   dateMiseAJourFormatee: new Intl.DateTimeFormat('fr-FR', {
     dateStyle: 'long',
+    timeZone: 'Europe/Paris',
   }).format(new Date(guide.dateMiseAJour)),
 });

@@ -42,6 +42,7 @@
     "./contexte": {
       "types": "./contexte.d.ts"
     },
-    "./pages.json": "./pages.json"
+    "./pages.json": "./pages.json",
+    "./fiches.json": "./fiches.json"
   }
 }

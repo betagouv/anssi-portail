@@ -1,13 +1,23 @@
 import { parse, type PreprocessorGroup } from 'svelte/compiler';
 
 const composants = new Set([
+  'BandeauPage',
+  'FiltresCatalogue',
+  'DsfrBadge',
+  'DsfrBadgesGroup',
+  'DsfrBreadcrumb',
   'DsfrButton',
+  'DsfrCard',
+  'DsfrCheckbox',
+  'DsfrContainer',
   'DsfrFooter',
   'DsfrHeader',
   'DsfrLink',
   'DsfrNavigation',
   'DsfrSearch',
+  'DsfrSegmented',
   'DsfrSkipLink',
+  'DsfrTag',
 ]);
 
 // Ces composants sont rendus dans le DOM de la page. SvelteKit doit pouvoir extraire leur CSS pour le SSR.
@@ -20,15 +30,18 @@ export const kitUiPourLeSsr: PreprocessorGroup = {
     if (!options?.customElement) return;
     let code = (content.slice(0, options.start) + content.slice(options.end)).replaceAll('$host()', 'undefined');
 
-    // Hors custom element, Svelte interdit de mélanger les slots du header et ses snippets de repli.
-    if (composant === 'DsfrHeader') {
-      const props: string[] = [];
-      code = code.replace(/<slot name="(\w+)">([\s\S]*?)<\/slot>/gu, (_, nom: string, repli: string) => {
-        const prop = nom === 'toolLinks' ? 'toolLinksSlot' : nom;
-        if (!props.includes(prop)) props.push(prop);
-        return `{#if ${prop}}{@render ${prop}()}{:else}${repli}{/if}`;
-      });
-      code = code.replace(/let \{([^}]+)\} = \$props\(\)/u, `let { ${props.join(', ')},$1} = $props()`);
+    // Ces deux composants mêlent des slots à des snippets. Hors custom element, Svelte exige des snippets partout.
+    if (composant === 'DsfrHeader' || composant === 'DsfrBadge') {
+      const props = new Set<string>();
+      code = code.replace(
+        /<slot(?: name="(\w+)")?>([\s\S]*?)<\/slot>/gu,
+        (_, nom: string | undefined, repli: string) => {
+          const prop = nom === 'toolLinks' ? 'toolLinksSlot' : (nom ?? 'children');
+          props.add(prop);
+          return `{#if ${prop}}{@render ${prop}()}{:else}${repli}{/if}`;
+        }
+      );
+      code = code.replace(/let \{([^}]+)\} = \$props\(\)/u, `let { ${[...props].join(', ')},$1} = $props()`);
     }
     return { code };
   },

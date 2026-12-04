@@ -1,19 +1,30 @@
 <script lang="ts">
+  import { DsfrSearch } from '@lab-anssi/ui-kit';
+
   interface Props {
     recherche: string;
   }
 
   let { recherche = $bindable() }: Props = $props();
 
-  const requete = $derived(recherche);
-
-  const valide = (evenement: CustomEvent) => (recherche = evenement.detail);
+  const id = $props.id();
 </script>
 
-<dsfr-search placeholder="Rechercher" value={requete} buttonType="button" onsearch={valide}></dsfr-search>
+<div class="recherche">
+  <DsfrSearch
+    placeholder="Rechercher"
+    inputId={id}
+    inputLabel="Rechercher"
+    buttonLabel="Rechercher"
+    buttonTitle="Rechercher"
+    value={recherche}
+    buttonType="button"
+    onsearch={(valeur) => (recherche = valeur)}
+  />
+</div>
 
 <style lang="scss">
-  dsfr-search {
+  .recherche {
     margin-bottom: 16px;
   }
 </style>

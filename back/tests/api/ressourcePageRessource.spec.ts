@@ -1,50 +1,37 @@
 import { Express } from 'express';
 import request from 'supertest';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { FichierInconnu, FournisseurChemin } from '@api/fournisseurChemin.js';
 import { creeServeur } from '@api/msc/index.js';
 
-import { configurationDeTestDuServeur, fauxFournisseurDeChemin, ressourceFactice } from './fauxObjets.js';
+import { configurationDeTestDuServeur } from './fauxObjets.js';
 
 describe('La ressource page Service', () => {
   let serveur: Express;
-  let fournisseurChemin: FournisseurChemin;
 
   beforeEach(() => {
-    fournisseurChemin = fauxFournisseurDeChemin;
-    serveur = creeServeur({
-      ...configurationDeTestDuServeur,
-      fournisseurChemin,
-    });
+    serveur = creeServeur(configurationDeTestDuServeur);
   });
 
   describe("sur demande d'une page de ressource", () => {
     it('répond 200', async () => {
-      const reponse = await request(serveur).get('/ressources/cot');
+      const reponse = await request(serveur).get('/ressources/reflexes-cyber');
 
       expect(reponse.status).toBe(HttpStatusCode.Ok);
     });
 
     it('renvoie un contenu html', async () => {
-      const reponse = await request(serveur).get('/ressources/cot');
+      const reponse = await request(serveur).get('/ressources/reflexes-cyber');
 
       expect(reponse.headers['content-type']).toBeDefined();
       expect(reponse.headers['content-type']).toMatch(/html/);
     });
 
-    it('sers le fichier html de jekyll', async () => {
-      let idDemandé: string;
-      fournisseurChemin.jekyll.ressource = (id: string) => {
-        idDemandé = id;
-        return ressourceFactice();
-      };
-
-      await request(serveur).get('/ressources/cot');
-
-      expect(idDemandé!).toBe('cot');
+    it('rend le titre de la fiche en HTML', async () => {
+      const réponse = await request(serveur).get('/ressources/reflexes-cyber');
+      expect(réponse.text).toContain('<title>Réflexes Cyber</title>');
     });
   });
 
@@ -68,23 +55,16 @@ describe('La ressource page Service', () => {
     expect(reponse.headers.location).toBe('/ressources/mallette-cyber');
   });
   it('sert la nouvelle page de la mallette', async () => {
-    const ressource = vi.spyOn(fournisseurChemin.jekyll, 'ressource').mockReturnValue(ressourceFactice());
     const reponse = await request(serveur).get('/ressources/mallette-cyber');
     expect(reponse.status).toBe(HttpStatusCode.Ok);
-    expect(ressource).toHaveBeenCalledWith('mallette-cyber');
+    expect(reponse.text).toContain('La Mallette Cyber');
   });
 
   it('retourne une erreur 404 si la page n’est pas trouvée', async () => {
-    fournisseurChemin.jekyll.ressource = (_id: string) => {
-      throw new FichierInconnu('');
-    };
-
-    const page404 = vi.spyOn(fournisseurChemin.jekyll, 'page404').mockReturnValue(ressourceFactice());
-
     const réponse = await request(serveur).get('/ressources/inconnu').accept('text/html');
 
     expect(réponse.status).toBe(HttpStatusCode.NotFound);
-    expect(réponse.headers['content-type']).toBe('text/html; charset=utf-8');
-    expect(page404).toHaveBeenCalledOnce();
+    expect(réponse.headers['content-type']).toMatch(/^text\/html/u);
+    expect(réponse.text).toContain('page est introuvable');
   });
 });
