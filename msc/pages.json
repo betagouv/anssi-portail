@@ -167,5 +167,17 @@
     "titre": "Accueil",
     "titreHtml": "Accueil | MesServicesCyber",
     "modifiéLe": "2026-08-25"
+  },
+  "contacts": {
+    "titre": "Contacts utiles",
+    "modifiéLe": "2026-07-27"
+  },
+  "conseils-cyber": {
+    "titre": "Conseils cyber",
+    "modifiéLe": "2026-09-29"
+  },
+  "financements": {
+    "titre": "Financements Cyber",
+    "modifiéLe": "2025-08-21"
   }
 }

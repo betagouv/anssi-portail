@@ -1,11 +1,11 @@
 <script lang="ts">
-  import ComposantArticle from '@article/Article.svelte';
-  import { Article } from '@article/article.type';
+  import ComposantArticle from '$msc/article/Article.svelte';
+  import { Article } from '$msc/article/article.type';
 
   import type { PageProps } from './$types';
 
   const { data }: PageProps = $props();
-  const article = $derived(new Article({ ...data.kit, dateDeMiseÀJour: undefined, dateDePublication: undefined }));
+  const article = $derived(new Article(data.kit));
 </script>
 
-<ComposantArticle articlePréchargé={article} />
+<ComposantArticle {article} />

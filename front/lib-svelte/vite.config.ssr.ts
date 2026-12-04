@@ -12,9 +12,6 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     collectivites: 'src/protection/collectivites/PresentationCollectivites.svelte',
     catalogue: 'src/catalogue/Catalogue.svelte',
     'page-directive-nis2': '/src/nis2/PageNis2.svelte',
-    guide: 'src/catalogue/guides/Guide.svelte',
-    financements: 'src/financements/Financements.svelte',
-    contacts: 'src/contacts/Contacts.svelte',
     'fil-ariane': 'src/ui/FilAriane.svelte',
     'demande-diagnostic': 'src/demande-aide-mon-aide-cyber/DemandeDiagnosticSimplifiee.svelte',
     'carrousel-des-interlocuteurs': 'src/interlocuteurs/CarrouselDesInterlocuteurs.svelte',
@@ -23,7 +20,6 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
       'src/catalogue/guides/PopoverLienVersParcoursAllegePourReflexesCyber.svelte',
     'demande-aide-mon-aide-cyber': 'src/demande-aide-mon-aide-cyber/DemandeAideMAC.svelte',
     'illustration-connexion-inscription': 'src/connexion/IllustrationConnexionInscription.svelte',
-    'conseils-cyber': 'src/conseils-cyber/ConseilsCyber.svelte',
     'entete-site': 'src/ui/EnteteSite.svelte',
   },
   output: {

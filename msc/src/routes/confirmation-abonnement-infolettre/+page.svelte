@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PopoverLienVersParcoursAllégé from '$msc/catalogue/guides/PopoverLienVersParcoursAllege.svelte';
+  import PopoverLienVersParcoursAllégé from '$lib/catalogue/guides/PopoverLienVersParcoursAllege.svelte';
   import Alerte from '$msc/ui/Alerte.svelte';
   import FilAriane from '$msc/ui/FilAriane.svelte';
   import Lien from '$msc/ui/Lien.svelte';

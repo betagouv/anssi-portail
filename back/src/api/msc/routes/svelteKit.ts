@@ -12,6 +12,7 @@ import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { previsionMaintenance } from '../../ressourceInfosSite.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
+import { contenus } from '../contenus.js';
 
 export const pagesDuSitemapKit = Object.entries(pages).map(([url, page]) => ({
   url,
@@ -29,6 +30,7 @@ export const enregistreLesAssetsKit = (app: Express) => {
 };
 
 export const enregistreSvelteKit = (app: Express, configuration: ConfigurationServeur) => {
+  const contenusMSC = contenus(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
   const chemins = Object.keys(pages).map((page) => '/' + page);
   const canonique: RequestHandler = (req, res, next) => {
@@ -58,6 +60,7 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
     };
 
     const contexte: ContexteMSC = {
+      contenus: contenusMSC,
       annuaire: annuaireMSC,
       sessionAuthentifiée: authentifiée,
       chargeProfilNavigation: () => (profil ??= chargeProfilNavigation()),
@@ -86,6 +89,7 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
     [
       ...chemins,
       /^\/{2,}$/u,
+      /^\/(?:contacts|guides|financements|conseils-cyber)\/[^/]+(?:\/__data\.json)?\/?$/u,
       /^\/api\/annuaire\/(?:regions|departements|secteurs-activite|tranches-effectif|organisations)\/?$/u,
       ...chemins.map((chemin) => `${chemin === '/' ? '' : chemin}/__data.json`),
       /^\/(?:services|ressources)\/[^/]+(?:\/__data\.json)?\/?$/u,

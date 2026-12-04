@@ -1,6 +1,6 @@
 <script lang="ts">
-  import SelectRegion from '@test-maturite/SelectRegion.svelte';
-  import Bouton from '@ui/Bouton.svelte';
+  import SelectRegion from '$msc/test-maturite/SelectRegion.svelte';
+  import Bouton from '$msc/ui/Bouton.svelte';
 
   import SelectSecteurContacts from './SelectSecteurContacts.svelte';
 

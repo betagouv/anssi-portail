@@ -1,40 +1,36 @@
 <script lang="ts">
-  import { onMount, untrack } from 'svelte';
+  import { page } from '$app/state';
+  import { CollectionGuide, type Guide } from '$msc/catalogue/Guide.types';
+  import BadgesDeCollections from '$msc/catalogue/guides/BadgesDeCollections.svelte';
+  import { decodeEntitesHtml, guidePourCarteItem } from '$msc/catalogue/guides/guide';
+  import InciteASAbonner from '$msc/catalogue/guides/InciteASAbonner.svelte';
+  import PopoverLienVersParcoursComplet from '$msc/catalogue/guides/PopoverLienVersParcoursComplet.svelte';
+  import { chargeGuidesDansLeStore, guidesStore } from '$msc/catalogue/stores/guides/guides.store';
+  import BoutonFavori from '$msc/favoris/BoutonFavori.svelte';
+  import { utiliseProfil } from '$msc/stores/profil.store';
+  import Bouton from '$msc/ui/Bouton.svelte';
+  import type { PropriétésFilAriane } from '$msc/ui/filAriane';
+  import Heros from '$msc/ui/Heros.svelte';
+  import IllustrationDragonPasDeResultat from '$msc/ui/IllustrationDragonPasDeResultat.svelte';
+  import Lien from '$msc/ui/Lien.svelte';
+  import { copieDansLePressePapier } from '$msc/ui/presse-papier';
+  import Separateur from '$msc/ui/Separateur.svelte';
+  import { getAbortSignal } from 'svelte';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import { enPropriétéWebC } from '@plateforme/webComponent';
-  import BoutonFavori from '@favoris/BoutonFavori.svelte';
-  import { profilStore } from '@stores/profil.store';
-  import Bouton from '@ui/Bouton.svelte';
-  import type { PropriétésFilAriane } from '@ui/filAriane';
-  import Heros from '@ui/Heros.svelte';
-  import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';
-  import Lien from '@ui/Lien.svelte';
-  import { copieDansLePressePapier } from '@ui/presse-papier';
-  import Separateur from '@ui/Separateur.svelte';
 
-  import { CollectionGuide, type Guide } from '../Guide.types';
-  import { chargeGuidesDansLeStore, guidesStore } from '../stores/guides/guides.store';
-  import BadgesDeCollections from './BadgesDeCollections.svelte';
+  import type { PageProps } from './$types';
   import BoutonsDocumentsGuide from './BoutonsDocumentsGuide.svelte';
-  import { decodeEntitesHtml, guidePourCarteItem } from './guide';
-  import InciteASAbonner from './InciteASAbonner.svelte';
   import ListeGuideMemeCollection from './ListeGuideMemeCollection.svelte';
-  import PopoverLienVersParcoursAllégé from './PopoverLienVersParcoursAllege.svelte';
-  import PopoverLienVersParcoursComplet from './PopoverLienVersParcoursComplet.svelte';
+  import PopoverLienVersParcoursAllégé from '$lib/catalogue/guides/PopoverLienVersParcoursAllege.svelte';
 
-  type Props = {
-    guideInitial?: Guide;
-  };
+  const profilStore = utiliseProfil();
 
-  const { guideInitial }: Props = $props();
+  const { data }: PageProps = $props();
+  const guideInitial = $derived(data.guideInitial ? guidePourCarteItem(data.guideInitial as Guide) : undefined);
+  let guide = $derived(guideInitial);
   let itemMenuActif = $state('#presentation');
-
-  let guide = $state<Guide | undefined>(
-    untrack(() => {
-      if (guideInitial) return guidePourCarteItem(guideInitial);
-    })
-  );
   let chargementEnCours = $state(false);
 
   async function copierLeLienCourt() {
@@ -44,26 +40,19 @@
     }
   }
 
-  onMount(async () => {
-    try {
-      chargementEnCours = true;
-      const idGuideACharger = new URL(window.location.href).pathname;
-      await chargeGuidesDansLeStore();
-      guide = $guidesStore.find((g) => g.id === idGuideACharger);
-    } finally {
-      chargementEnCours = false;
-    }
-  });
-
-  onMount(() => {
+  $effect(() => {
+    const chemin = guideInitial?.id ?? page.url.pathname;
+    const signal = getAbortSignal();
     itemMenuActif = window.location.hash || '#presentation';
-    const surChangementDeHash = () => {
-      itemMenuActif = window.location.hash;
-    };
-    window.addEventListener('hashchange', surChangementDeHash);
-    return () => window.removeEventListener('hashchange', surChangementDeHash);
+    chargementEnCours = true;
+    void chargeGuidesDansLeStore()
+      .then(() => {
+        if (!signal.aborted) guide = $guidesStore.find((g) => g.id === chemin);
+      })
+      .finally(() => {
+        if (!signal.aborted) chargementEnCours = false;
+      });
   });
-
   const aDesCollections = $derived(guide && guide.collections.filter((c) => c !== CollectionGuide.AUTRE).length > 0);
   const descriptionAspetisee = $derived(aseptiseHtml(guide?.description ?? ''));
   const propriétésFilAriane: PropriétésFilAriane = $derived({
@@ -118,120 +107,125 @@
   ]);
 </script>
 
-{#if guide}
-  <Heros
-    titre={decodeEntitesHtml(guide.nom)}
-    description=""
-    format="details"
-    propriétésFilAriane={!!$profilStore ? undefined : propriétésFilAriane}
-    theme="clair"
-    illustrationSource={guide.illustration.grande}
-    cacheActions={guide.documents.length !== 1}
-  >
-    {#snippet tags()}
-      {#if guide}
-        <div class="badges-collections">
-          <BadgesDeCollections {guide} />
-        </div>
-      {/if}
-    {/snippet}
-    {#snippet actions()}
-      {#if guide}
-        <BoutonsDocumentsGuide {guide} />
-      {/if}
-    {/snippet}
-  </Heros>
+<svelte:window onhashchange={() => (itemMenuActif = window.location.hash)} />
+<div id="guide">
+  {#key data}
+    {#if guide}
+      <Heros
+        titre={decodeEntitesHtml(guide.nom)}
+        description=""
+        format="details"
+        propriétésFilAriane={!!$profilStore ? undefined : propriétésFilAriane}
+        theme="clair"
+        illustrationSource={guide.illustration.grande}
+        cacheActions={guide.documents.length !== 1}
+      >
+        {#snippet tags()}
+          {#if guide}
+            <div class="badges-collections">
+              <BadgesDeCollections {guide} />
+            </div>
+          {/if}
+        {/snippet}
+        {#snippet actions()}
+          {#if guide}
+            <BoutonsDocumentsGuide {guide} />
+          {/if}
+        {/snippet}
+      </Heros>
 
-  <div class="sommaire sommaire-replie">
-    <dsfr-side-menu
-      active-item={itemMenuActif}
-      items={enPropriétéWebC(itemsMenu)}
-      button-label={itemsMenu.find((item) => `#${item.id}` === itemMenuActif)?.label ?? ''}
-      button-id="sommaire-mobile"
-    ></dsfr-side-menu>
-  </div>
-
-  <dsfr-container class="article" lang={langueRfc5646}>
-    <div class="contenu-section">
-      <div class="sommaire sommaire-deplie">
+      <div class="sommaire sommaire-replie">
         <dsfr-side-menu
           active-item={itemMenuActif}
           items={enPropriétéWebC(itemsMenu)}
           button-label={itemsMenu.find((item) => `#${item.id}` === itemMenuActif)?.label ?? ''}
-          button-id="sommaire"
+          button-id="sommaire-mobile"
         ></dsfr-side-menu>
-        <div class="tags">
-          <div class="contenu-tags">
-            <span>TAGS</span>
-            <div class="labels">
-              <dsfr-tag label="ANSSI"></dsfr-tag>
+      </div>
+
+      <dsfr-container class="article" lang={langueRfc5646}>
+        <div class="contenu-section">
+          <div class="sommaire sommaire-deplie">
+            <dsfr-side-menu
+              active-item={itemMenuActif}
+              items={enPropriétéWebC(itemsMenu)}
+              button-label={itemsMenu.find((item) => `#${item.id}` === itemMenuActif)?.label ?? ''}
+              button-id="sommaire"
+            ></dsfr-side-menu>
+            <div class="tags">
+              <div class="contenu-tags">
+                <span>TAGS</span>
+                <div class="labels">
+                  <dsfr-tag label="ANSSI"></dsfr-tag>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="contenu-article">
-        <div class="entete">
-          {#if !$profilStore}
-            <div class="bandeau-infolettre">
-              <InciteASAbonner />
-              <Separateur />
-            </div>
-          {/if}
-          <div class="zone-action">
-            <div class="actions">
-              {#if guide.lienCourt}
-                <Bouton libelle="Copier le lien" icone="links-line" type="tertiaire" surClic={copierLeLienCourt} />
+          <div class="contenu-article">
+            <div class="entete">
+              {#if !$profilStore}
+                <div class="bandeau-infolettre">
+                  <InciteASAbonner />
+                  <Separateur />
+                </div>
               {/if}
-              <BoutonFavori idItem={guide.id} avecBordure />
+              <div class="zone-action">
+                <div class="actions">
+                  {#if guide.lienCourt}
+                    <Bouton libelle="Copier le lien" icone="links-line" type="tertiaire" surClic={copierLeLienCourt} />
+                  {/if}
+                  <BoutonFavori idItem={guide.id} avecBordure />
+                </div>
+                <p class="dates texte-mention-xs">
+                  Publié le {guide.dateMiseAJourFormatee}
+                </p>
+              </div>
             </div>
-            <p class="dates texte-mention-xs">
-              Publié le {guide.dateMiseAJourFormatee}
-            </p>
+            <section class="presentation" id="presentation">
+              <h2>Présentation</h2>
+              <!-- On affiche des données provenant d'une source interne -->
+              <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+              {@html descriptionAspetisee}
+
+              <div class="grille-cartes">
+                <img src={guide.illustration.grande} width="354" height="250" alt="Capture d’écran" />
+              </div>
+
+              <BoutonsDocumentsGuide {guide} autoriseMultiple />
+            </section>
+
+            {#if aDesCollections}
+              <section class="collections" id="collection">
+                <h2>Dans la même collection</h2>
+                <ListeGuideMemeCollection {guide} />
+              </section>
+            {/if}
+
+            <div class="haut-de-page">
+              <Lien href="#haut-de-page" libelle="Haut de page" icone="arrow-up-fill"></Lien>
+            </div>
           </div>
         </div>
-        <section class="presentation" id="presentation">
-          <h2>Présentation</h2>
-          <!-- On affiche des données provenant d'une source interne -->
-          <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-          {@html descriptionAspetisee}
-
-          <div class="grille-cartes">
-            <img src={guide.illustration.grande} width="354" height="250" alt="Capture d’écran" />
-          </div>
-
-          <BoutonsDocumentsGuide {guide} autoriseMultiple />
-        </section>
-
-        {#if aDesCollections}
-          <section class="collections" id="collection">
-            <h2>Dans la même collection</h2>
-            <ListeGuideMemeCollection {guide} />
-          </section>
-        {/if}
-
-        <div class="haut-de-page">
-          <Lien href="#haut-de-page" libelle="Haut de page" icone="arrow-up-fill"></Lien>
+      </dsfr-container>
+      {#if guidesAyantUnPopoverParcoursAllégé.has(guide.id)}
+        <PopoverLienVersParcoursAllégé />
+      {:else if guidesAyantUnPopoverParcoursComplet.has(guide.id)}
+        <PopoverLienVersParcoursComplet />
+      {/if}
+    {:else if !chargementEnCours}
+      <dsfr-container>
+        <div class="non-trouve">
+          <h1>Guide introuvable</h1>
+          <p>Le guide demandé n’a pas pu être trouvé.</p>
+          <IllustrationDragonPasDeResultat texteAlternatif="Guide introuvable" />
         </div>
-      </div>
-    </div>
-  </dsfr-container>
-  {#if guidesAyantUnPopoverParcoursAllégé.has(guide.id)}
-    <PopoverLienVersParcoursAllégé />
-  {:else if guidesAyantUnPopoverParcoursComplet.has(guide.id)}
-    <PopoverLienVersParcoursComplet />
-  {/if}
-{:else if !chargementEnCours}
-  <dsfr-container>
-    <div class="non-trouve">
-      <h1>Guide introuvable</h1>
-      <p>Le guide demandé n’a pas pu être trouvé.</p>
-      <IllustrationDragonPasDeResultat texteAlternatif="Guide introuvable" />
-    </div>
-  </dsfr-container>
-{/if}
+      </dsfr-container>
+    {/if}
+  {/key}
+</div>
 
 <style lang="scss">
-  @use '../../../../assets/styles/responsive.scss' as *;
+  @use '../../../../../front/assets/styles/responsive.scss' as *;
 
   .badges-collections {
     margin-top: 1.5rem;

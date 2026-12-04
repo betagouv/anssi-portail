@@ -4,6 +4,8 @@ export type EntréeTableDesMatières = {
   profondeur: number;
 };
 
+const dateFrançaise = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris' });
+
 export class Article {
   readonly contenu: string;
   readonly description: string;
@@ -21,8 +23,8 @@ export class Article {
   }: {
     contenu: string;
     description: string;
-    dateDeMiseÀJour: Date | undefined;
-    dateDePublication: Date | undefined;
+    dateDeMiseÀJour?: Date;
+    dateDePublication?: Date;
     titre: string;
     tableDesMatières: EntréeTableDesMatières[];
   }) {
@@ -47,12 +49,11 @@ export class Article {
       return undefined;
     }
 
-    const débutDeJournée = (date: Date) => new Date(date).setHours(0, 0, 0, 0);
-
-    if (this.dateDeMiseÀJour && débutDeJournée(this.dateDeMiseÀJour) > débutDeJournée(this.dateDePublication)) {
-      return `Mis à jour le ${this.dateDeMiseÀJour.toLocaleDateString()}`;
+    const publication = dateFrançaise.format(this.dateDePublication);
+    if (this.dateDeMiseÀJour && this.dateDeMiseÀJour > this.dateDePublication) {
+      const miseÀJour = dateFrançaise.format(this.dateDeMiseÀJour);
+      if (miseÀJour !== publication) return `Mis à jour le ${miseÀJour}`;
     }
-
-    return `Publié le ${this.dateDePublication.toLocaleDateString()}`;
+    return `Publié le ${publication}`;
   }
 }

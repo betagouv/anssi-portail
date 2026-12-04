@@ -7,7 +7,7 @@
 </p>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../front/assets/styles/responsive' as *;
 
   .note-information {
     align-self: flex-start;
@@ -18,6 +18,7 @@
     }
 
     :global(.contacts) & {
+      line-height: 1.5rem;
       margin-bottom: 0;
     }
   }
