@@ -13,6 +13,7 @@ import { enregistreRouteDansExpress } from './enregistreRoutes.js';
 import { configureLesCookies } from './middlewares/cookies.js';
 import { configureLaGestionDErreur } from './middlewares/gestionDErreurs.js';
 import { configureLeRateLimit } from './middlewares/rateLimit.js';
+import { cheminsPublications } from './publications.js';
 import { enregistreLesRoutesAPI } from './routes/API/index.js';
 import { enregistreLesFichiersStatiques } from './routes/fichiersStatiques.js';
 import { enregistreLesRedirections } from './routes/redirections.js';
@@ -33,7 +34,12 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   const { fournisseurChemin } = configurationServeur;
 
   app.use(compression());
-  app.use(json());
+  const parseLeJsonExpress = json();
+  app.use((requête, réponse, suite) => {
+    const chemin = requête.path.toLowerCase().replace(/\/+$/u, '');
+    if (requête.method === 'POST' && cheminsPublications.includes(chemin)) return suite();
+    return parseLeJsonExpress(requête, réponse, suite);
+  });
 
   const { middleware } = configurationServeur;
   app.use(middleware.positionneLesCsp());
