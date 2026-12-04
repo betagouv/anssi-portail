@@ -40,8 +40,6 @@ export class Specifications {
 
     if (regulation === 'NonRegule') return 5;
 
-    if (regulation === 'Incertain') return 6;
-
     throw new Error(`Impossible de déterminer la priorité de la spécification "${this.code}"`);
   }
 }

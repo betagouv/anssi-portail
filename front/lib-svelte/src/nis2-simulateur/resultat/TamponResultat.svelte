@@ -17,7 +17,7 @@
   <h4 class="resume">
     {@html aseptiseHtml(titres[resultat.regulation][resultat.typeEntite])}
   </h4>
-  <p class="texte-detail-sm">{@html aseptiseHtml(description[resultat.regulation])}</p>
+  <p class="texte-detail-sm">{@html aseptiseHtml(description)}</p>
   <p class="texte-mention-xs">
     Ce simulateur ne se substitue pas à une analyse approfondie (notamment d’ordre juridique) dont la responsabilité
     revient à l’entité elle-même.

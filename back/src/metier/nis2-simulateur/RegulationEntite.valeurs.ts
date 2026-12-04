@@ -1,1 +1,1 @@
-export type RégulationEntité = 'NonRegule' | 'Regule' | 'Incertain';
+export type RégulationEntité = 'NonRegule' | 'Regule';

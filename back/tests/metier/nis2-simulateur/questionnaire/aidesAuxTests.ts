@@ -66,11 +66,3 @@ export function nonRegulee(): ResultatEligibilite {
     pointsAttention: { resumes: [], precisions: [] },
   };
 }
-
-export function neSaitPas(): ResultatEligibilite {
-  return {
-    regulation: 'Incertain',
-    typeEntite: 'EnregistrementUniquement', // Peu importe le type
-    pointsAttention: { resumes: [], precisions: [] },
-  };
-}

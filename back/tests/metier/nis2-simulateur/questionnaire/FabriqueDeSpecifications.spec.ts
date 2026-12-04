@@ -669,13 +669,6 @@ describe('La fabrique de spécifications', () => {
       expect(specs.resultat().regulation).toBe('NonRegule');
     });
 
-    it('sait instancier un résultat « Incertain »', () => {
-      const specs: Specifications = fabrique.transforme(uneSpecification({ Resultat: 'Incertain' }));
-
-      expect(specs.resultat().regulation).toBe('Incertain');
-      expect(specs.resultat().typeEntite).toBe('AutreEtatMembreUE');
-    });
-
     it("lève une exception si la valeur reçue n'est pas gérée", () => {
       expect(() => fabrique.transforme(uneSpecification({ Resultat: 'X' }))).toThrow(/X/);
     });
