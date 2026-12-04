@@ -677,7 +677,6 @@ describe('La fabrique de spécifications', () => {
   describe("pour les « Points d'attention »", () => {
     const tousLesResumes: [string, ResumesPointsAttention][] = [
       ['#NumeriqueUE', 'NumeriqueUE'],
-      ['#EtabliUE', 'EtabliUE'],
       ['#RepresentantUE', 'RepresentantUE'],
     ];
 
