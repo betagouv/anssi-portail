@@ -1,18 +1,14 @@
-<script lang="ts">
-  let { urlBase = '' }: { urlBase?: string } = $props();
-</script>
-
 <div class="illustration-hameconnage" aria-hidden="true">
   <div class="pastille alerte forme">
-    <img crossorigin="anonymous" src={`${urlBase}/assets/images/mini-tests/hameconnage/alerte.svg`} alt="" />
+    <img crossorigin="anonymous" src="/assets/images/mini-tests/hameconnage/alerte.svg" alt="" />
   </div>
   <div class="pastille verifie forme">
-    <img crossorigin="anonymous" src={`${urlBase}/assets/images/mini-tests/hameconnage/courriel-verifie.svg`} alt="" />
+    <img crossorigin="anonymous" src="/assets/images/mini-tests/hameconnage/courriel-verifie.svg" alt="" />
   </div>
 
   <div class="courriel carte carte-1 courriel-arriere">
     <div class="entete">
-      <img crossorigin="anonymous" src={`${urlBase}/assets/images/mini-tests/hameconnage/courriel-carte.svg`} alt="" />
+      <img crossorigin="anonymous" src="/assets/images/mini-tests/hameconnage/courriel-carte.svg" alt="" />
     </div>
     <div class="lignes">
       <span></span>
@@ -22,7 +18,7 @@
   </div>
   <div class="courriel carte carte-2 courriel-gauche">
     <div class="entete">
-      <img crossorigin="anonymous" src={`${urlBase}/assets/images/mini-tests/hameconnage/courriel-carte.svg`} alt="" />
+      <img crossorigin="anonymous" src="/assets/images/mini-tests/hameconnage/courriel-carte.svg" alt="" />
     </div>
     <div class="lignes">
       <span></span>
@@ -32,7 +28,7 @@
   </div>
   <div class="courriel carte carte-3 courriel-avant">
     <div class="entete">
-      <img crossorigin="anonymous" src={`${urlBase}/assets/images/mini-tests/hameconnage/courriel-carte.svg`} alt="" />
+      <img crossorigin="anonymous" src="/assets/images/mini-tests/hameconnage/courriel-carte.svg" alt="" />
     </div>
     <div class="lignes">
       <span></span>

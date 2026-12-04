@@ -2,10 +2,8 @@
   import type { Snippet } from 'svelte';
   import type { ClassValue } from 'svelte/elements';
 
-  import { utiliseProfil } from '@stores/profil.store';
-
   import type { Badge } from './badge.type';
-  import { fabriqueFilAriane, type PropriétésFilAriane } from './filAriane';
+  import type { PropriétésFilAriane } from './filAriane';
   import FilAriane from './FilAriane.svelte';
   import GroupeDeBadges from './GroupeDeBadges.svelte';
 
@@ -46,18 +44,16 @@
   $effect(() => {
     conteneur?.style.setProperty('--url-image-de-fond', urlImageDeFond);
   });
-  const profil = utiliseProfil();
-  const segmentsFilAriane = $derived(fabriqueFilAriane(propriétésFilAriane, !!$profil));
 </script>
 
 <dsfr-container
   bind:this={conteneur}
   class={['conteneur', variante, className]}
   class:avecMentionAdditionnelle={!!mentionAdditionnelle}
-  class:avecFilAriane={!!segmentsFilAriane?.length}
+  class:avecFilAriane={!!propriétésFilAriane}
 >
-  {#if segmentsFilAriane?.length}
-    <FilAriane segments={segmentsFilAriane} />
+  {#if propriétésFilAriane}
+    <FilAriane {propriétésFilAriane} />
   {/if}
   <div class="contenu-heros">
     <div class="contenu">

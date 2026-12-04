@@ -4,7 +4,6 @@
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
-  import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
   import Formulaire from '@ui/Formulaire.svelte';
   import Lien from '@ui/Lien.svelte';
@@ -39,7 +38,7 @@
 </script>
 
 <dsfr-container>
-  <FilAriane segments={fabriqueFilAriane({ feuille: 'Newsletter MesServicesCyber' })} />
+  <FilAriane propriétésFilAriane={{ feuille: 'Newsletter MesServicesCyber' }} />
 
   <Formulaire>
     <div class="formulaire">

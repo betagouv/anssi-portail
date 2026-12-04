@@ -5,14 +5,18 @@
 <script lang="ts">
   import { DsfrBreadcrumb } from '@lab-anssi/ui-kit';
 
-  import type { Segment } from './filAriane';
+  import { utiliseProfil } from '@stores/profil.store';
+
+  import { fabriqueFilAriane, type PropriétésFilAriane } from './filAriane';
 
   type Props = {
-    segments: Segment[];
+    propriétésFilAriane: PropriétésFilAriane;
     fondSombre?: boolean;
   };
 
-  const { segments, fondSombre = false }: Props = $props();
+  const { propriétésFilAriane, fondSombre = false }: Props = $props();
+  const profil = utiliseProfil();
+  const segments = $derived(fabriqueFilAriane(propriétésFilAriane, !!$profil));
   const id = $props.id();
 </script>
 

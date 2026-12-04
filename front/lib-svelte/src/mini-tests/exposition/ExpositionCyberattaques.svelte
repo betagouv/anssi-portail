@@ -1,7 +1,7 @@
 <script lang="ts">
   import Bouton from '@ui/Bouton.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
-  import { fabriqueFilAriane, type PropriétésFilAriane } from '@ui/filAriane';
+  import type { PropriétésFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
   import HerosRiche from '@ui/HerosRiche.svelte';
 
@@ -74,7 +74,7 @@
 {:else}
   {#if mode !== 'autonome'}
     <dsfr-container>
-      <FilAriane segments={fabriqueFilAriane(propriétésFilAriane)} />
+      <FilAriane {propriétésFilAriane} />
     </dsfr-container>
   {/if}
   <EvaluationExposition {menaces} {mode} {urlBase} />

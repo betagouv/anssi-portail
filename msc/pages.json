@@ -39,5 +39,45 @@
     "titre": "Sécurité",
     "modifiéLe": "2026-04-15",
     "filAriane": "Sécurité"
+  },
+  "faire-le-test": {
+    "titre": "Faire le test !",
+    "titreHtml": "Faire le test ! | MesServicesCyber",
+    "modifiéLe": "2026-09-11"
+  },
+  "exposition": {
+    "titre": "Mon organisation est-elle exposée aux cyberattaques ?",
+    "titreHtml": "Mon organisation est-elle exposée aux cyberattaques ? | MesServicesCyber",
+    "modifiéLe": "2026-09-10"
+  },
+  "vrai-faux": {
+    "titre": "Cyberattaques : saurez-vous démêler le vrai du faux ?",
+    "titreHtml": "Cyberattaques : saurez-vous démêler le vrai du faux ? | MesServicesCyber",
+    "modifiéLe": "2026-09-02"
+  },
+  "vrai-faux/quiz": {
+    "titre": "Vrai ou faux",
+    "titreHtml": "Vrai ou faux | MesServicesCyber",
+    "modifiéLe": "2026-09-07"
+  },
+  "reflexes-cyber-en-ligne": {
+    "titre": "Réflexe cyber : Comment réagirez-vous en cas de cyberattaque ?",
+    "titreHtml": "Réflexe cyber : Comment réagirez-vous en cas de cyberattaque ? | MesServicesCyber",
+    "modifiéLe": "2026-09-14"
+  },
+  "reflexes-cyber-en-ligne/parcours": {
+    "titre": "Réflexe cyber",
+    "titreHtml": "Réflexe cyber | MesServicesCyber",
+    "modifiéLe": "2026-09-14"
+  },
+  "hameconnage": {
+    "titre": "Hameçonnage : saurez-vous distinguer le mail légitime du faux ?",
+    "titreHtml": "Hameçonnage : saurez-vous distinguer le mail légitime du faux ? | MesServicesCyber",
+    "modifiéLe": "2026-10-20"
+  },
+  "hameconnage/test": {
+    "titre": "Hameçonnage : saurez-vous distinguer le mail légitime du faux ?",
+    "titreHtml": "Hameçonnage : saurez-vous distinguer le mail légitime du faux ? | MesServicesCyber",
+    "modifiéLe": "2026-10-20"
   }
 }

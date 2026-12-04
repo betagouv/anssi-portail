@@ -1,17 +1,13 @@
 import { decodeHTML } from 'entities';
-import { fromStore } from 'svelte/store';
 
 import { espaceConnectéActivé } from '@plateforme/environnement';
-import { profilStore } from '@stores/profil.store';
-
-const profil = fromStore(profilStore);
 
 type Branche = {
   nom: string;
   lien: string;
 };
 
-export type Segment = {
+type Segment = {
   id: string;
   label: string;
   href: string;
@@ -22,10 +18,7 @@ export type PropriétésFilAriane = {
   feuille: string;
 };
 
-export const fabriqueFilAriane = (
-  propriétés: PropriétésFilAriane | undefined,
-  connecté = !!profil.current?.email
-): Segment[] => {
+export const fabriqueFilAriane = (propriétés: PropriétésFilAriane | undefined, connecté = false): Segment[] => {
   if (!propriétés) return [];
 
   const premièreBranche: Branche =

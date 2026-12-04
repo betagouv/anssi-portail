@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
 
   import ChoixRole from './ChoixRole.svelte';
@@ -80,10 +79,10 @@
   {#if mode !== 'autonome'}
     <dsfr-container>
       <FilAriane
-        segments={fabriqueFilAriane({
+        propriétésFilAriane={{
           feuille: 'Réflexe cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&nbsp;?',
           parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
-        })}
+        }}
       />
     </dsfr-container>
   {:else if étape === 'scénario'}
