@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
 
   import { estServeur } from '@plateforme/environnement';
+  import EncartLienVersParcoursComplet from '@catalogue/guides/EncartLienVersParcoursComplet.svelte';
   import { réécritFragmentDepuis } from '@navigation/fragmentDeNavigation.svelte';
   import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -24,7 +25,12 @@
     { label: 'Documentation et FAQ', fragment: '#documentation' },
   ];
   let lienActif = $state('#presentation');
+  let aConsultéLesExigences = $state(false);
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Directive NIS 2' };
+
+  $effect(() => {
+    if (lienActif === '#exigences') aConsultéLesExigences = true;
+  });
 
   onMount(() => {
     const fragments = liens.map((lien) => lien.fragment);
@@ -83,6 +89,10 @@
 {/if}
 {#if estServeur || lienActif === '#documentation'}
   <DocumentationNis2 />
+{/if}
+
+{#if aConsultéLesExigences}
+  <EncartLienVersParcoursComplet />
 {/if}
 
 <style lang="scss">
