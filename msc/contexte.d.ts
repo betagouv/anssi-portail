@@ -5,6 +5,16 @@ import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMin
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
+  parcours: {
+    mesure: (id: string) => Promise<Response>;
+    module: (id: string) => Promise<Response>;
+    parcoursComplet: () => Promise<Response>;
+    prendEnCompte: (requête: Request, id: string) => Promise<Response>;
+    avisMesure: (requête: Request, id: string) => Promise<Response>;
+    avisParcours: (requête: Request, pageSource: string | undefined) => Promise<Response>;
+    exporteCsv: () => Promise<Response>;
+    récompenses: (format: 'visuels' | 'attestation') => Promise<Response>;
+  };
   maturité: {
     dernierRésultat: () => Promise<Response>;
     résultats: () => Promise<Response>;

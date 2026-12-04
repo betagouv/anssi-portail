@@ -2,14 +2,12 @@ import JSZip from 'jszip';
 
 type Fichier = { nom: string; buffer: Buffer };
 
-type Archive = string | ArrayBuffer | Buffer<ArrayBufferLike> | Uint8Array<ArrayBufferLike> | number[] | Blob;
-
 export interface AdaptateurCompression {
-  génèreArchive: (tableauDeFichiers: Fichier[]) => Promise<Archive>;
+  génèreArchive: (tableauDeFichiers: Fichier[]) => Promise<Buffer>;
 }
 
 export const adaptateurCompression: AdaptateurCompression = {
-  génèreArchive: async (tableauDeFichiers: Fichier[]): Promise<Archive> => {
+  génèreArchive: async (tableauDeFichiers) => {
     const archive = new JSZip();
 
     tableauDeFichiers.forEach(({ nom, buffer }) => {

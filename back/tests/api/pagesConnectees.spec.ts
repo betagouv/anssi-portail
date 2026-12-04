@@ -11,9 +11,11 @@ import { MesureConsultee } from '@bus/evenements/mesureConsultee.js';
 
 import { fabriqueBusPourLesTests, MockBusEvenement } from '../bus/busPourLesTests.js';
 import { EntrepotFavoriMemoire } from '../persistance/entrepotFavoriMemoire.js';
+import { EntrepôtModuleMémoire } from '../persistance/entrepotModuleMemoire.js';
 import { EntrepotUtilisateurMemoire } from '../persistance/entrepotUtilisateurMemoire.js';
 import { encodeSession } from './cookie.js';
 import { configurationDeTestDuServeur, fauxGestionnaireRequêtesComplémentaires, fauxRapporteur } from './fauxObjets.js';
+import { ConstructeurDeModule } from './mesures/constructeurDeModule.js';
 import { hectorDurant, jeanneDupont } from './objetsPretsALEmploi.js';
 
 describe('Les pages connectées MSC', () => {
@@ -60,6 +62,26 @@ describe('Les pages connectées MSC', () => {
       expect(jeanne.text).toContain('Retirer le favori');
       expect(hector.text).not.toContain('href="/ressources/reflexes-cyber"');
       expect(hector.text).toContain('Explorer le catalogue');
+    });
+
+    it('rend les modules du parcours et leurs liens dans le HTML', async () => {
+      const entrepôtModule = new EntrepôtModuleMémoire();
+      await entrepôtModule.ajoute(new ConstructeurDeModule().avecLId(2).avecLeNom('Module témoin').construis());
+      await entrepotUtilisateur.ajoute(jeanneDupont);
+      const serveur = creeServeur({ ...configurationDeTestDuServeur, entrepotUtilisateur, entrepôtModule });
+
+      const réponse = await request(serveur)
+        .get('/parcours-complet')
+        .set('Cookie', encodeSession({ email: jeanneDupont.email, token: 'valide' }))
+        .expect(200);
+
+      const données = await request(serveur)
+        .get('/parcours-complet/__data.json')
+        .set('Cookie', encodeSession({ email: jeanneDupont.email, token: 'valide' }))
+        .expect(200);
+      expect(données.text).toContain('Module témoin');
+      expect(réponse.text.replaceAll(/<!--.*?-->/gsu, '')).toMatch(/<h2[^>]*>\s*Module témoin\s*<\/h2>/u);
+      expect(réponse.text).toContain('href="/modules/2"');
     });
 
     it("affecte le parcours de l'utilisateur", async () => {

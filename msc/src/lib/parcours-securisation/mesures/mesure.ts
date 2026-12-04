@@ -46,6 +46,10 @@ export type Module = {
   mesures: Mesure[];
 };
 
+export type ModuleDuParcours = Omit<Module, 'mesures'> & {
+  mesures: Pick<Mesure, 'id' | 'titre' | 'estPriseEnCompte'>[];
+};
+
 export type PriseEnCompteRéponseApi = {
   nombreTotalMesuresPrisesEnCompte: number;
   badgeCyberdépartDebloqué: boolean;

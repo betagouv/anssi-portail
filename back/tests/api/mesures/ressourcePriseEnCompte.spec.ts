@@ -25,6 +25,7 @@ import { utilisateurDeTest } from './constructeurDUtilisateur.js';
 
 describe("La ressource de prise en compte d'une mesure", () => {
   let serveur: Express;
+  const requête = () => request.agent(serveur).set('Host', 'msc.test').set('Origin', 'http://msc.test');
   let entrepotPriseEnCompte: EntrepotPriseEnCompteMemoire;
   let entrepotMesure: EntrepotMesureMemoire;
   let entrepôtModule: EntrepôtModuleMémoire;
@@ -54,7 +55,7 @@ describe("La ressource de prise en compte d'une mesure", () => {
   describe('sur une requête PUT', () => {
     describe("d'un utilisateur anonyme", () => {
       it('réponds 401', async () => {
-        const reponse = await request(serveur).put('/api/mesures/AUTH.5/prise-en-compte');
+        const reponse = await requête().put('/api/mesures/AUTH.5/prise-en-compte');
 
         expect(reponse.status).toBe(HttpStatusCode.Unauthorized);
       });
@@ -64,8 +65,7 @@ describe("La ressource de prise en compte d'une mesure", () => {
       const mesure = mesureAuthentA2Etapes();
       let module: Module;
 
-      const putPriseEnCompteConnecte = () =>
-        request(serveur).put('/api/mesures/AUTH.5/prise-en-compte').set('Cookie', cookie);
+      const putPriseEnCompteConnecte = () => requête().put('/api/mesures/AUTH.5/prise-en-compte').set('Cookie', cookie);
 
       beforeEach(async () => {
         module = new ConstructeurDeModule().construis();
@@ -109,7 +109,7 @@ describe("La ressource de prise en compte d'une mesure", () => {
       });
 
       it("réponds 404 si la mesure n'existe pas", async () => {
-        const reponse = await request(serveur).put('/api/mesures/mesureinconnue/prise-en-compte').set('Cookie', cookie);
+        const reponse = await requête().put('/api/mesures/mesureinconnue/prise-en-compte').set('Cookie', cookie);
 
         expect(reponse.status).toBe(HttpStatusCode.NotFound);
       });
@@ -149,7 +149,7 @@ describe("La ressource de prise en compte d'une mesure", () => {
         entrepotUtilisateur.metsAJour = async (utilisateur: Utilisateur) => {
           nouveauParcours = utilisateur.parcoursActuel();
         };
-        await request(serveur).put('/api/mesures/AUTH.5/prise-en-compte').set('Cookie', cookie);
+        await requête().put('/api/mesures/AUTH.5/prise-en-compte').set('Cookie', cookie);
 
         expect(nouveauParcours).toBe('complet');
       });

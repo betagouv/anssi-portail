@@ -20,6 +20,7 @@ import { utilisateurDeTest } from './constructeurDUtilisateur.js';
 describe('La ressource avis sur une mesure de sécurité', () => {
   describe('sur requête POST', () => {
     let serveur: Express;
+    const requête = () => request.agent(serveur).set('Host', 'msc.test').set('Origin', 'http://msc.test');
     let entrepotMesure: EntrepotMesureMemoire;
     let adaptateurEnvironnement: AdaptateurEnvironnement;
     let busEvenements: MockBusEvenement;
@@ -49,7 +50,7 @@ describe('La ressource avis sur une mesure de sécurité', () => {
 
     describe("si aucun utilisateur n'est connecté", () => {
       it('doit répondre 401', async () => {
-        const reponse = await request(serveur).post('/api/mesures/AUTH.5/avis').send(retourPositif);
+        const reponse = await requête().post('/api/mesures/AUTH.5/avis').send(retourPositif);
 
         expect(reponse.status).toBe(HttpStatusCode.Unauthorized);
       });
@@ -63,16 +64,13 @@ describe('La ressource avis sur une mesure de sécurité', () => {
       });
 
       it('doit répondre 201', async () => {
-        const reponse = await request(serveur)
-          .post('/api/mesures/AUTH.5/avis')
-          .set('Cookie', [cookie])
-          .send(retourPositif);
+        const reponse = await requête().post('/api/mesures/AUTH.5/avis').set('Cookie', [cookie]).send(retourPositif);
 
         expect(reponse.status).toBe(HttpStatusCode.Created);
       });
 
       it("doit répondre 404 si la mesure n'existe pas", async () => {
-        const reponse = await request(serveur)
+        const reponse = await requête()
           .post('/api/mesures/NONEXISTANTE.5/avis')
           .set('Cookie', [cookie])
           .send(retourPositif);
@@ -81,17 +79,14 @@ describe('La ressource avis sur une mesure de sécurité', () => {
       });
 
       it('doit répondre 400 si le corps de la requête est vide', async () => {
-        const reponse = await request(serveur)
-          .post('/api/mesures/NONEXISTANTE.5/avis')
-          .set('Cookie', [cookie])
-          .send({});
+        const reponse = await requête().post('/api/mesures/NONEXISTANTE.5/avis').set('Cookie', [cookie]).send({});
 
         expect(reponse.status).toBe(HttpStatusCode.BadRequest);
         expect(reponse.body.fieldErrors.retour[0]).toBe('Le retour doit être "POSITIF" ou "NEGATIF"');
       });
 
       it("doit répondre 400 si le retour n'est pas valide", async () => {
-        const reponse = await request(serveur)
+        const reponse = await requête()
           .post('/api/mesures/NONEXISTANTE.5/avis')
           .set('Cookie', [cookie])
           .send({ retour: 'INVALIDE' });
@@ -101,7 +96,7 @@ describe('La ressource avis sur une mesure de sécurité', () => {
       });
 
       it('doit répondre 400 si le commentaire est trop long', async () => {
-        const reponse = await request(serveur)
+        const reponse = await requête()
           .post('/api/mesures/AUTH.5/avis')
           .set('Cookie', [cookie])
           .send({ retour: 'NEGATIF', commentaire: 'x'.repeat(1001) });
@@ -119,7 +114,7 @@ describe('La ressource avis sur une mesure de sécurité', () => {
           await entrepotUtilisateur.ajoute(utilisateur);
           cookie = encodeSession({ email: utilisateur.email, token: 'valide' });
 
-          await request(serveur).post('/api/mesures/AUTH.5/avis').set('Cookie', [cookie]).send(retourPositif);
+          await requête().post('/api/mesures/AUTH.5/avis').set('Cookie', [cookie]).send(retourPositif);
 
           busEvenements.aRecuUnEvenement(AvisMesureDonne);
           const evenement = busEvenements.recupereEvenement(AvisMesureDonne);
@@ -133,7 +128,7 @@ describe('La ressource avis sur une mesure de sécurité', () => {
         });
 
         it('publie un événement sans commentaire', async () => {
-          await request(serveur)
+          await requête()
             .post('/api/mesures/AUTH.5/avis')
             .set('Cookie', [cookie])
             .send({ retour: 'POSITIF', commentaire: 'Cette mesure est sympa !' });
@@ -152,7 +147,7 @@ describe('La ressource avis sur une mesure de sécurité', () => {
 
       describe('concernant les avis négatifs', () => {
         it('publie un événement avec commentaire', async () => {
-          await request(serveur)
+          await requête()
             .post('/api/mesures/AUTH.5/avis')
             .set('Cookie', [cookie])
             .send({ retour: 'NEGATIF', commentaire: 'Cette mesure est incorrecte !' });
