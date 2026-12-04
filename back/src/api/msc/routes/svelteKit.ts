@@ -10,6 +10,7 @@ import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 import { guidePresentation } from '../../../presentation/guides/guidePresentation.js';
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
+import { prépareAprèsAuthentification } from '../../oidc/ressourceApresAuthentificationOIDC.js';
 import { previsionMaintenance } from '../../ressourceInfosSite.js';
 import { préparePageConnexion } from '../../ressourcePageConnexion.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
@@ -90,6 +91,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
       maintenance: previsionMaintenance(configuration.adaptateurEnvironnement),
       rapporteur: configuration.rapporteur,
       politiqueDeSécurité: String(res.getHeader('content-security-policy') ?? ''),
+      statutRendu: res.statusCode,
     };
     Object.assign(req, { msc: contexte });
     const { handler } = await import('@anssi-portail/msc/handler');
@@ -98,7 +100,11 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   return délègue;
 };
 
-export const enregistreConnexionSvelteKit = (app: Express, délègue: RequestHandler) =>
+export const enregistreConnexionSvelteKit = (
+  app: Express,
+  configuration: ConfigurationServeur,
+  délègue: RequestHandler
+) => {
   app.get(
     ['/connexion', '/connexion/__data.json'],
     valideCorpsRequete(corpsVide),
@@ -106,6 +112,14 @@ export const enregistreConnexionSvelteKit = (app: Express, délègue: RequestHan
     préparePageConnexion,
     délègue
   );
+  app.get(
+    '/oidc/apres-authentification',
+    valideCorpsRequete(corpsVide),
+    canonique,
+    prépareAprèsAuthentification(configuration),
+    délègue
+  );
+};
 
 export const enregistreSvelteKit = (app: Express, configuration: ConfigurationServeur, délègue: RequestHandler) => {
   const chemins = Object.keys(pages)

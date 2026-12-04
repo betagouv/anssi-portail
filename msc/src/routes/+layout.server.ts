@@ -25,6 +25,7 @@ export const load: LayoutServerLoad = async ({ depends, locals }) => {
   depends('msc:profil-navigation');
   return {
     profil: await locals.chargeProfilNavigation(),
+    statutRendu: locals.statutRendu,
     observatoireActivé: locals.observatoireActivé,
     maintenance: locals.maintenance ?? null,
     métadonnéesParChemin: métadonnées,

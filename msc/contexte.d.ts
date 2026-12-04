@@ -32,6 +32,7 @@ export interface ContexteMSC {
   maintenance?: { jour: string; heure: string };
   rapporteur: { erreur(erreur: unknown, message?: string): void };
   politiqueDeSécurité: string;
+  statutRendu: number;
 }
 
 type Métadonnées = { titre: string; nom: string; description: string };

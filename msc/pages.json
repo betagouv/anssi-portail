@@ -232,5 +232,13 @@
   "creation-compte": {
     "titreHtml": "Création de compte | MesServicesCyber",
     "sansMenu": true
+  },
+  "apres-authentification": {
+    "sansCadre": true,
+    "noindex": true
+  },
+  "oidc/apres-authentification": {
+    "sansCadre": true,
+    "noindex": true
   }
 }

@@ -74,7 +74,6 @@ export default defineConfig(({ command, mode }) => {
       rolldownOptions: {
         input: {
           '404': 'src/main-404.ts',
-          'apres-authentification': 'src/main-apres-authentification.ts',
           'avis-utilisateur': 'src/main-avis-utilisateur.ts',
           'bandeau-maintenance': 'src/main-bandeau-maintenance.ts',
           'bouton-favori': 'src/main-bouton-favori.ts',

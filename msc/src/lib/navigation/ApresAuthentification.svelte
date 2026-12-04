@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { goto } from '$app/navigation';
+  import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
 
   import { espaceConnectéActivé } from '@plateforme/environnement';
@@ -6,6 +8,7 @@
   import { stockageDeSession } from '@utils/stockageDeSession';
 
   let redirectionParDéfaut = $state(false);
+  const aprèsConnexion = { replace: true, refreshAll: true };
 
   onMount(() => {
     const pagePostConnexion = stockageDeSession.getItem('pagePostConnexion');
@@ -23,7 +26,8 @@
           if (campagne) {
             urlPostConnexion.searchParams.set('campagne', campagne);
           }
-          window.location.href = urlPostConnexion.href;
+          // eslint-disable-next-line svelte/no-navigation-without-resolve -- URL absolue de même origine, déjà résolue.
+          void goto(urlPostConnexion, aprèsConnexion);
           return;
         }
       }
@@ -41,7 +45,7 @@
     if (!profil) return;
 
     if (espaceConnectéActivé) {
-      window.location.href = '/tableau-de-bord';
+      void goto(resolve('/(connecte)/tableau-de-bord'), aprèsConnexion);
       return;
     }
 
@@ -49,14 +53,14 @@
     const urlRedirection = (() => {
       switch (parcours) {
         case 'complet':
-          return '/parcours-complet';
+          return '/(connecte)/parcours-complet';
         case 'allégé':
-          return '/modules/1';
+          return '/(connecte)/modules/1';
         default:
           return '/parcours-securisation';
       }
     })();
 
-    window.location.href = urlRedirection;
+    void goto(resolve(urlRedirection), aprèsConnexion);
   });
 </script>

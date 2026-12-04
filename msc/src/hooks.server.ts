@@ -32,6 +32,9 @@ export const handle: Handle = async ({ event, resolve }) => {
         )
     );
   }
+  if (réponse.ok && event.locals.statutRendu !== 200) {
+    return new Response(réponse.body, { headers: réponse.headers, status: event.locals.statutRendu });
+  }
   return réponse;
 };
 export const handleError: HandleServerError = ({ error, event, kind }) => {
