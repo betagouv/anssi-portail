@@ -19,6 +19,7 @@ import { jeanneDupont } from '../objetsPretsALEmploi.js';
 const rappelRevueComptesUtilisateurs = 'rappel-revue-comptes-utilisateurs.ics';
 const rappelRevueDroitsDAccès = 'rappel-revue-droits-d-acces.ics';
 const rappelMiseAJourCartographie = 'rappel-mise-a-jour-cartographie.ics';
+const rappelRevuePolitiquesDeSécurité = 'rappel-revue-politiques-de-securite.ics';
 
 describe('La ressource générique de rappel ICS', () => {
   const outilsIcs = [
@@ -30,6 +31,7 @@ describe('La ressource générique de rappel ICS', () => {
     rappelRevueComptesUtilisateurs,
     rappelRevueDroitsDAccès,
     rappelMiseAJourCartographie,
+    rappelRevuePolitiquesDeSécurité,
   ] satisfies Outil[];
 
   let serveur: Express;
@@ -122,6 +124,18 @@ describe('La ressource générique de rappel ICS', () => {
         "Les flux entre applications et les interconnexions avec l'extérieur sont-ils toujours les mêmes ?",
         'Le responsable de la cartographie est-il toujours le même ?',
         "remplacer la version papier conservée à l'abri du système d'information.",
+      ],
+    },
+    {
+      outil: rappelRevuePolitiquesDeSécurité,
+      titre: 'MesServicesCyber - Faire la revue annuelle des politiques de sécurité',
+      alarme: 'RAPPEL : faire la revue annuelle des politiques de sécurité',
+      pointsDeRevue: [
+        'Les noms, les rôles et les prestataires cités sont-ils toujours à jour ?',
+        "Les évolutions réglementaires de l'année sont-elles prises en compte ?",
+        'Les nouveaux outils, sites ou services sont-ils bien couverts ?',
+        "Faut-il reconduire le document en l'état, le mettre à jour à la marge ou le refondre ?",
+        'faire revalider les documents modifiés par le dirigeant, à les rediffuser et à tracer la revue',
       ],
     },
   ])('programme le rappel annuel $outil avec ses consignes', async ({ outil, titre, alarme, pointsDeRevue }) => {
