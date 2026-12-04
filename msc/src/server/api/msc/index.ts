@@ -3,10 +3,10 @@ import compression from 'compression';
 
 import type { ConfigurationServeur } from '../configurationServeur.js';
 import { chargeSession } from '../session.js';
+import { ancienneRoute } from './anciennesUrls.js';
 import { empêcheLaMiseEnCache, estRessourceStatique, prépareEntêtesStatiques, protègeLesEntêtes } from './entetes.js';
 import { détermineProtocole, type MiddlewareNode, type RequêteMSC } from './requete.js';
 import { contrôleRéseau } from './reseau.js';
-import { ancienneRoute } from './routes/redirections.js';
 import { délégationSvelteKit } from './routes/svelteKit.js';
 
 const cheminsConnexion = new Set([
