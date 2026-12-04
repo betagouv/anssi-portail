@@ -34,6 +34,9 @@
     "js-yaml": "^5.4.1",
     "typescript": "^6.0.3"
   },
+  "imports": {
+    "#server/*": "./src/server/*.ts"
+  },
   "exports": {
     "./handler": {
       "types": "./handler.d.ts",
