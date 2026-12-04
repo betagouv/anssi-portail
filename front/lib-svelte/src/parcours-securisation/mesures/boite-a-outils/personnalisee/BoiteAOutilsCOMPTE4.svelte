@@ -6,7 +6,7 @@
 </script>
 
 <div>
-  <h2>Établissez votre annuaire de crise à imprimer</h2>
+  <h2>Effectuez une revue des comptes a minima annuellement</h2>
   <NoteProcedure />
 
   <ÉtapesProcédure>
