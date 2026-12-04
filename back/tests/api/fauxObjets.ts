@@ -3,14 +3,14 @@ import { ErrorRequestHandler } from 'express';
 
 import { AdaptateurEmail } from '@metier/adaptateurEmail.js';
 import { MessagerieInstantanee } from '@metier/messagerieInstantanee.js';
-import { Parcours } from '@metier/parcours.js';
 import { Rapporteur } from '@metier/rapporteur.js';
 import { ServiceObservatoire } from '@metier/serviceObservatoire.js';
 import { AdaptateurJWT } from '@api/adaptateurJWT.js';
 import { ConfigurationServeur } from '@api/configurationServeur.js';
 import { FournisseurChemin } from '@api/fournisseurChemin.js';
 import { ServiceRécompensesCyberDépart } from '@api/mesures/ressourceRecompensesCyberDepart/serviceRecompensesCyberDepart.js';
-import { fabriqueMiddleware, GestionnaireRequêtesComplémentaires } from '@api/middlewares/middleware.js';
+import { fabriqueMiddleware } from '@api/middlewares/middleware.js';
+import { GestionnaireRequêtesComplémentaires } from '@api/navigation/navigationConnectee.js';
 import { AdaptateurOIDC } from '@api/oidc/adaptateurOIDC.js';
 import { ServiceModèleInventaireDesComposantsObsolètes } from '@api/outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
 import { ServiceModèleAnalyseDeConformité } from '@api/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
@@ -382,15 +382,9 @@ export const fauxAdaptateurEmail: AdaptateurEmail = {
 };
 
 export const fauxGestionnaireRequêtesComplémentaires: GestionnaireRequêtesComplémentaires = {
-  attributionParcours: (_parcours: Parcours) => async (_requête, _réponse, suite) => {
-    suite();
-  },
-  attributionParcoursMesure: async (_requête, _réponse, suite) => {
-    suite();
-  },
-  publieMesureConsultée: async (_requête, _réponse, suite) => {
-    suite();
-  },
+  attributionParcours: () => async () => {},
+  attributionParcoursMesure: async () => {},
+  publieMesureConsultée: async () => {},
 };
 
 export const fauxAdaptateurHorloge = fabriqueAdaptateurHorloge();

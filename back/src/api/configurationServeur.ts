@@ -42,7 +42,8 @@ import { AdaptateurObservatoireMAC } from '@infra/observatoireDesDonnees/adaptat
 import { AdaptateurJWT } from './adaptateurJWT.js';
 import { FournisseurChemin } from './fournisseurChemin.js';
 import { ServiceRécompensesCyberDépart } from './mesures/ressourceRecompensesCyberDepart/serviceRecompensesCyberDepart.js';
-import { GestionnaireRequêtesComplémentaires, Middleware } from './middlewares/middleware.js';
+import { Middleware } from './middlewares/middleware.js';
+import { GestionnaireRequêtesComplémentaires } from './navigation/navigationConnectee.js';
 import { AdaptateurOIDC } from './oidc/adaptateurOIDC.js';
 import { ServiceModèleInventaireDesComposantsObsolètes } from './outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
 import { ServiceModèleAnalyseDeConformité } from './outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';

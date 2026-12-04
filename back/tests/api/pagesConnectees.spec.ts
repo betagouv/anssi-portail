@@ -5,8 +5,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { Parcours } from '@metier/parcours.js';
-import { fabriquePublieMesureConsultée } from '@api/middlewares/publieMesureConsultee.js';
 import { creeServeur } from '@api/msc/index.js';
+import { fabriquePublieMesureConsultée } from '@api/navigation/publieMesureConsultee.js';
 import { MesureConsultee } from '@bus/evenements/mesureConsultee.js';
 
 import { fabriqueBusPourLesTests, MockBusEvenement } from '../bus/busPourLesTests.js';
@@ -94,9 +94,8 @@ describe('Les pages connectées MSC', () => {
         entrepotUtilisateur,
         gestionnairesRequêtesComplémentaires: {
           ...fauxGestionnaireRequêtesComplémentaires,
-          attributionParcours: (parcours: Parcours) => async (_requête, _réponse, suite) => {
+          attributionParcours: (parcours: Parcours) => async () => {
             parcoursAppellé = parcours;
-            suite();
           },
         },
       });

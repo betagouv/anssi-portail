@@ -5,7 +5,6 @@ import jsonwebtoken from 'jsonwebtoken';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
-import { Parcours } from '@metier/parcours.js';
 import { Utilisateur } from '@metier/utilisateur.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
@@ -16,12 +15,6 @@ import { detruisSession } from '../session.js';
 const { JsonWebTokenError, TokenExpiredError } = jsonwebtoken;
 
 type FonctionMiddleware = (requete: Request, reponse: Response, suite: NextFunction) => Promise<void>;
-
-export type GestionnaireRequêtesComplémentaires = {
-  attributionParcours: (parcours: Parcours) => FonctionMiddleware;
-  attributionParcoursMesure: FonctionMiddleware;
-  publieMesureConsultée: FonctionMiddleware;
-};
 
 export type Middleware = {
   interdisLaMiseEnCache: FonctionMiddleware;

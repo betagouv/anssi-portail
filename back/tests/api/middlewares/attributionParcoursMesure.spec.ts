@@ -1,9 +1,9 @@
-import { Request, Response } from 'express';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { Parcours } from '@metier/parcours.js';
-import { fabriqueAttributionParcours } from '@api/middlewares/attributionParcours.js';
-import { fabriqueAttributionParcoursMesure } from '@api/middlewares/attributionParcoursMesure.js';
+import type { Utilisateur } from '@metier/utilisateur.js';
+import { fabriqueAttributionParcours } from '@api/navigation/attributionParcours.js';
+import { fabriqueAttributionParcoursMesure } from '@api/navigation/attributionParcoursMesure.js';
 
 import { fabriqueBusPourLesTests, MockBusEvenement } from '../../bus/busPourLesTests.js';
 import { EntrepotMesureMemoire } from '../../persistance/entrepotMesureMemoire.js';
@@ -20,6 +20,7 @@ describe("Le middleware d'attribution de parcours par mesure", () => {
   let entrepôtModule: EntrepôtModuleMémoire;
   let busEvenements: MockBusEvenement;
   let entrepotUtilisateur: EntrepotUtilisateurMemoire;
+  let utilisateur: Utilisateur;
   let parcoursAttribué: Parcours | undefined;
   let attributionParcoursMesure: ReturnType<typeof fabriqueAttributionParcoursMesure>;
 
@@ -30,6 +31,7 @@ describe("Le middleware d'attribution de parcours par mesure", () => {
     busEvenements = fabriqueBusPourLesTests(fauxRapporteur);
 
     parcoursAttribué = undefined;
+    utilisateur = new ConstructeurDUtilisateur().avecLEmail('chuck@yopmail.com').construis();
     const attributionParcours = (parcours: Parcours) => async () => {
       parcoursAttribué = parcours;
     };
@@ -41,12 +43,7 @@ describe("Le middleware d'attribution de parcours par mesure", () => {
   });
 
   it("n'attribut pas de parcours si l'id de mesure est invalide", async () => {
-    const requête = {
-      params: {
-        id: 'fauxId',
-      },
-    } as Partial<Request>;
-    await attributionParcoursMesure(requête as Request, {} as Response, () => {});
+    await attributionParcoursMesure('fauxId', new URL('http://localhost/mesures/mesure'), utilisateur);
 
     expect(parcoursAttribué).toBeUndefined();
   });
@@ -58,12 +55,7 @@ describe("Le middleware d'attribution de parcours par mesure", () => {
     await entrepotMesure.ajoute(mesure);
     await entrepôtModule.ajoute(moduleCyberdépart);
 
-    const requête = {
-      params: {
-        id: mesure.id,
-      },
-    } as Partial<Request>;
-    await attributionParcoursMesure(requête as Request, {} as Response, () => {});
+    await attributionParcoursMesure(mesure.id, new URL('http://localhost/mesures/mesure'), utilisateur);
 
     expect(parcoursAttribué).toBe('allégé');
   });
@@ -75,18 +67,12 @@ describe("Le middleware d'attribution de parcours par mesure", () => {
     await entrepotMesure.ajoute(mesure);
     await entrepôtModule.ajoute(module);
 
-    const requête = {
-      params: {
-        id: mesure.id,
-      },
-    } as Partial<Request>;
-    await attributionParcoursMesure(requête as Request, {} as Response, () => {});
+    await attributionParcoursMesure(mesure.id, new URL('http://localhost/mesures/mesure'), utilisateur);
 
     expect(parcoursAttribué).toBe('complet');
   });
 
   it('attribut le parcours complet si le parcours cible est indiqué', async () => {
-    const utilisateur = new ConstructeurDUtilisateur().avecLEmail('chuck@yopmail.com').construis();
     await entrepotUtilisateur.ajoute(utilisateur);
     const attributionParcoursRéelle = fabriqueAttributionParcours({ entrepotUtilisateur, busEvenements });
     const module = new ConstructeurDeModule().avecLId(0).construis();
@@ -100,17 +86,11 @@ describe("Le middleware d'attribution de parcours par mesure", () => {
       attributionParcours: attributionParcoursRéelle,
     });
 
-    const requête = {
-      originalUrl: '/',
-      params: {
-        id: mesure.id,
-      },
-      query: {
-        parcoursCible: 'complet',
-      },
-      utilisateur,
-    } as Partial<Request>;
-    await attributionParcoursMesureRéelle(requête as Request, {} as Response, () => {});
+    await attributionParcoursMesureRéelle(
+      mesure.id,
+      new URL('http://localhost/mesures/mesure?parcoursCible=complet'),
+      utilisateur
+    );
 
     const utilisateurMitÀJour = await entrepotUtilisateur.parEmailHache(utilisateur.emailHache());
 

@@ -26,3 +26,15 @@ export const vérifieAccès: Handle = async ({ event, resolve }) => {
   }
   return resolve(event);
 };
+
+export const prépareNavigation: Handle = async ({ event, resolve }) => {
+  const { route, locals, url, params } = event;
+  if (route.id === '/connexion') {
+    const refus = locals.prépareConnexion(url.searchParams.getAll('urlRedirection'));
+    if (refus) return refus;
+  } else if (appartientAuGroupe(route.id, 'connecte')) {
+    const refus = await locals.consulteParcours(url, params.id);
+    if (refus) return refus;
+  }
+  return resolve(event);
+};
