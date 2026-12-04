@@ -6,8 +6,6 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 import { ressourceÉvènements } from '@api/evenements/ressourceEvenements.js';
 
 import { ConfigurationServeur } from '../configurationServeur.js';
-import { ressourceDocumentGuide } from '../guides/ressourceDocumentGuide.js';
-import { ressourceDocumentRessource } from '../ressourceDocumentRessource.js';
 import { ressourceSitemapXml } from '../ressourceSitemapXml.js';
 import { enregistreRouteDansExpress } from './enregistreRoutes.js';
 import { configureLesCookies } from './middlewares/cookies.js';
@@ -27,7 +25,6 @@ import {
   pagesDuSitemapKit,
   rendUnePageDeStatut,
 } from './routes/svelteKit.js';
-import { enregistreLesVisas } from './routes/visas.js';
 
 const creeServeur = (configurationServeur: ConfigurationServeur) => {
   const app = express();
@@ -68,11 +65,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   enregistreSvelteKit(app, configurationServeur, délègue);
 
   const enregistreRoute = enregistreRouteDansExpress(app);
-
-  enregistreLesVisas(app, configurationServeur);
-
-  enregistreRoute('/documents-guides', ressourceDocumentGuide(configurationServeur));
-  enregistreRoute('/documents-ressources', ressourceDocumentRessource(configurationServeur));
 
   enregistreRoute('/evenements', ressourceÉvènements(configurationServeur));
 
