@@ -1,5 +1,25 @@
 <script lang="ts">
+  import { DsfrBadge } from '@lab-anssi/ui-kit';
+  import { onMount } from 'svelte';
+  import { cubicOut } from 'svelte/easing';
+  import { Tween } from 'svelte/motion';
+
+  import { récupèreStatistiquesMSC } from '@passerelles/statistiquesMSC';
+  import { détecteMédia, requêteMédiaMouvementRéduit } from '@utils/rendu.svelte';
+
   import Lien from '../../../ui/Lien.svelte';
+  import IllustrationRégulé from './IllustrationRegule.svelte';
+
+  const mouvementRéduit = détecteMédia(requêteMédiaMouvementRéduit);
+  const nombreOrganisationsAccompagnées = new Tween(0, { easing: cubicOut });
+  const nombreAffiché = $derived(Math.round(nombreOrganisationsAccompagnées.current / 100) * 100);
+
+  onMount(async () => {
+    const { démarchesDeSécurisationArrondies } = await récupèreStatistiquesMSC();
+    await nombreOrganisationsAccompagnées.set(démarchesDeSécurisationArrondies, {
+      duration: mouvementRéduit.correspond ? 0 : 2000,
+    });
+  });
 </script>
 
 <ol role="list">
@@ -20,6 +40,41 @@
       href="https://club.ssi.gouv.fr/#/nis2/introduction"
       blank
     />
+  </li>
+  <li>
+    <div class="titre-securisation">
+      <DsfrBadge
+        label={`+${nombreAffiché} organisations déjà accompagnées 🚀`}
+        type="accent"
+        accent="green-bourgeon"
+        size="sm"
+      ></DsfrBadge>
+      <h3 class="texte-article-lg">Sécuriser concrètement votre organisation</h3>
+    </div>
+    <p class="texte-standard-md">
+      Simplifiez votre démarche de mise en conformité NIS 2 avec notre parcours de sécurisation. 58 mesures basées sur
+      le ReCyF (Référentiel Cyber France) pour vous protéger des 5 risques cyber les plus courants.
+    </p>
+
+    <div class="actions">
+      <Lien
+        apparence="bouton"
+        libelle="Je commence à sécuriser"
+        taille="md"
+        iconeADroite
+        icone="arrow-right-circle-fill"
+        href="/parcours-complet?pageSource=simulateur-nis2"
+      />
+      <Lien
+        apparence="bouton"
+        libelle="En savoir plus"
+        taille="md"
+        type="tertiaire-sans-bordure"
+        href="/parcours-securisation-complet"
+      />
+    </div>
+
+    <IllustrationRégulé />
   </li>
 </ol>
 
@@ -48,6 +103,12 @@
         --espace-puce: 1.5rem;
       }
 
+      & + li {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border-default-grey);
+      }
+
       &::before {
         content: counter(etape) / '';
         position: absolute;
@@ -67,6 +128,23 @@
       h3,
       p {
         margin: 0;
+      }
+
+      .titre-securisation,
+      .actions {
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .titre-securisation {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .actions {
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding-top: 0.5rem;
       }
     }
   }
