@@ -10,11 +10,11 @@ import { MockCmsCrisp } from '../mockCmsCrisp.js';
 import { EntrepotExigenceMemoire } from '../persistance/entrepotExigenceMemoire.js';
 import { EntrepotUtilisateurMemoire } from '../persistance/entrepotUtilisateurMemoire.js';
 import { encodeSession } from './cookie.js';
-import { configurationDeTestDuServeur, fauxAdaptateurEnrichissement } from './fauxObjets.js';
+import { configurationDeTestDuServeur } from './fauxObjets.js';
 import { hectorDurant, jeanneDupont } from './objetsPretsALEmploi.js';
 
 const configuration = configurationDeTestDuServeur;
-const middleware = fabriqueMiddleware({ ...configuration, adaptateurEnrichissement: fauxAdaptateurEnrichissement });
+const middleware = fabriqueMiddleware(configuration);
 
 describe('La cohabitation de SvelteKit avec Express', () => {
   it('sert les mentions légales avec leur contenu et leur URL canonique', async () => {

@@ -15,7 +15,7 @@ import { encodeSession } from './cookie.js';
 import { configurationDeTestDuServeur, fauxGestionnaireRequêtesComplémentaires, fauxRapporteur } from './fauxObjets.js';
 import { jeanneDupont } from './objetsPretsALEmploi.js';
 
-describe("La ressource d'une page Jekyll connectée", () => {
+describe('Les pages connectées MSC', () => {
   let serveur: Express;
   let busEvenements: MockBusEvenement;
   let entrepotUtilisateur: EntrepotUtilisateurMemoire;

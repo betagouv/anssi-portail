@@ -20,7 +20,6 @@ import { fournisseurChemin } from '@api/fournisseurChemin.js';
 import { fabriqueMiddleware } from '@api/middlewares/middleware.js';
 import { creeServeur } from '@api/msc/index.js';
 import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
-import { fabriqueAdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
 import { EntrepôtQuestionVraieFausseStatique } from '@infra/entrepotQuestionVraieFausseStatique.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
 
@@ -63,7 +62,6 @@ for (const module of donneesTestsAccessibilite.modulesDuParcours) {
 }
 
 const {
-  entrepôtContact,
   entrepotUtilisateur,
   entrepotFavori,
   entrepôtRésultatTestMaturité,
@@ -136,16 +134,6 @@ const adaptateurRechercheEntreprise: ConfigurationServeur['adaptateurRechercheEn
     (await rechercheEntrepriseDeTest.rechercheOrganisations(recherche, departement)).map(avecUnNom),
 };
 
-const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
-  adaptateurEnvironnement,
-  fournisseurChemin,
-  entrepotGuide,
-  entrepotExigence,
-  entrepotFinancement,
-  entrepôtArticle,
-  entrepôtContact,
-  rapporteurConsole
-);
 
 const jwt = adaptateurJWT(adaptateurEnvironnement);
 
@@ -158,9 +146,7 @@ const configuration: ConfigurationServeur = {
   fournisseurChemin,
   middleware: fabriqueMiddleware({
     adaptateurJWT: jwt,
-    fournisseurChemin,
     adaptateurEnvironnement,
-    adaptateurEnrichissement,
   }),
   entrepotGuide,
   entrepotGuideTravail,

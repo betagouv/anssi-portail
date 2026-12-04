@@ -54,13 +54,5 @@
       "@utils/*": ["./src/utils/*"]
     }
   },
-  "include": [
-    "src/**/*.ts",
-    "test/**/*.ts",
-    "src/**/*.js",
-    "src/**/*.svelte",
-    "vite.config.ts",
-    "vite.config.ssr.ts",
-    "vite.config.webc.ts"
-  ]
+  "include": ["src/**/*.ts", "test/**/*.ts", "src/**/*.js", "src/**/*.svelte", "vite.config.ts", "vite.config.webc.ts"]
 }

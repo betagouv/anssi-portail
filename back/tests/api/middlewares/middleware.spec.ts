@@ -8,21 +8,12 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { Utilisateur } from '@metier/utilisateur.js';
 import { AdaptateurJWT } from '@api/adaptateurJWT.js';
-import { FournisseurChemin } from '@api/fournisseurChemin.js';
 import { fabriqueMiddleware, Middleware } from '@api/middlewares/middleware.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
 
 import { EntrepotUtilisateurMemoire } from '../../persistance/entrepotUtilisateurMemoire.js';
-import {
-  fauxAdaptateurEnrichissement,
-  fauxAdaptateurEnvironnement,
-  fauxAdaptateurHachage,
-  fauxAdaptateurJWT,
-  fauxFournisseurDeChemin,
-  ressourceFactice,
-} from '../fauxObjets.js';
+import { fauxAdaptateurEnvironnement, fauxAdaptateurHachage, fauxAdaptateurJWT } from '../fauxObjets.js';
 import { jeanneDupont } from '../objetsPretsALEmploi.js';
 
 const { JsonWebTokenError, TokenExpiredError } = jsonwebtoken;
@@ -35,25 +26,18 @@ describe('Le middleware', () => {
   let reponse: Response;
   let middleware: Middleware;
   let adaptateurJWT: AdaptateurJWT;
-  let fournisseurChemin: FournisseurChemin;
   let entrepotUtilisateur: EntrepotUtilisateurMemoire;
   let adaptateurEnvironnement: AdaptateurEnvironnement;
-  let adaptateurEnrichissement: AdaptateurEnrichissement;
 
   beforeEach(() => {
     adaptateurJWT = { ...fauxAdaptateurJWT };
     requete = createRequest();
     reponse = createResponse();
-    reponse.envoieFichierEnrichi = async () => {};
-    fournisseurChemin = { ...fauxFournisseurDeChemin };
     entrepotUtilisateur = new EntrepotUtilisateurMemoire();
     adaptateurEnvironnement = { ...fauxAdaptateurEnvironnement };
-    adaptateurEnrichissement = { ...fauxAdaptateurEnrichissement };
     middleware = fabriqueMiddleware({
       adaptateurJWT,
-      fournisseurChemin,
       adaptateurEnvironnement,
-      adaptateurEnrichissement,
     });
   });
 
@@ -161,56 +145,6 @@ describe('Le middleware', () => {
       await middleware.verifieJWTNavigation(requete, reponse, () => {});
 
       expect(urlRecu).toBe('/connexion?urlRedirection=%2Fma-maturite');
-    });
-  });
-
-  describe("sur demande d'ajout de la méthode envoieFichierEnrichi", () => {
-    it('permet de substituer la variable du nonce par une valeur aléatoire', async () => {
-      const leVraiSend = reponse.send;
-      let aAppeleSend = false;
-      reponse.send = (contenu: string) => {
-        aAppeleSend = true;
-        expect(contenu).toMatch(/<script nonce="[a-zA-Z0-9+/]{22}=="/);
-        return leVraiSend(contenu);
-      };
-
-      await middleware.ajouteMethodeEnrichissement(requete, reponse, () => {
-        expect(reponse.envoieFichierEnrichi).toBeDefined();
-        reponse.envoieFichierEnrichi(ressourceFactice());
-      });
-
-      expect(true).toBe(aAppeleSend);
-    });
-
-    it('permet de substituer la variable de version par la version de construction', async () => {
-      adaptateurEnvironnement.versionDeConstruction = () => '12345';
-      const leVraiSend = reponse.send;
-      let aAppeleSend = false;
-      let contenuEnvoye: string = '';
-      reponse.send = (contenu: string) => {
-        aAppeleSend = true;
-        contenuEnvoye = contenu;
-        return leVraiSend(contenu);
-      };
-
-      await middleware.ajouteMethodeEnrichissement(requete, reponse, () => {
-        expect(reponse.envoieFichierEnrichi).toBeDefined();
-        reponse.envoieFichierEnrichi(ressourceFactice());
-      });
-
-      expect(true).toBe(aAppeleSend);
-      expect(contenuEnvoye).toMatch(/<script src="\/un-script\.js\?version=12345"><\/script>/);
-    });
-
-    it("renvoi un 404 si la fichier n'existe pas", async () => {
-      const page404 = vi.spyOn(fournisseurChemin.jekyll, 'page404').mockReturnValue(ressourceFactice());
-
-      await middleware.ajouteMethodeEnrichissement(requete, reponse, () => {
-        expect(reponse.envoieFichierEnrichi).toBeDefined();
-        reponse.envoieFichierEnrichi('/services/inexistant.html');
-      });
-
-      expect(page404).toHaveBeenCalledOnce();
     });
   });
 
@@ -329,36 +263,6 @@ describe('Le middleware', () => {
       expect(requete.utilisateur).toBeUndefined();
       expect(reponse.statusCode).toBe(HttpStatusCode.Ok);
       expect(suiteAppelee).toBe(1);
-    });
-  });
-
-  describe('sur vérification du mode maintenance', () => {
-    it('affiche la page de maintenance lorsque le mode est actif', async () => {
-      adaptateurEnvironnement.maintenance = {
-        actif: () => true,
-        detailsPreparation: () => undefined,
-      };
-
-      const pageMaintenance = vi.spyOn(fournisseurChemin.jekyll, 'pageMaintenance').mockReturnValue(ressourceFactice());
-
-      await middleware.verifieModeMaintenance(requete, reponse, () => {});
-
-      expect(reponse.statusCode).toBe(HttpStatusCode.ServiceUnavailable);
-      expect(pageMaintenance).toHaveBeenCalledOnce();
-    });
-
-    it('appelle la suite lorsque le mode est inactif', async () => {
-      adaptateurEnvironnement.maintenance = {
-        actif: () => false,
-        detailsPreparation: () => undefined,
-      };
-      let suiteAppelee = false;
-
-      await middleware.verifieModeMaintenance(requete, reponse, () => {
-        suiteAppelee = true;
-      });
-
-      expect(suiteAppelee).toBe(true);
     });
   });
 });
