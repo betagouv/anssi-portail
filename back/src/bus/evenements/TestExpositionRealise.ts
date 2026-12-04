@@ -8,7 +8,7 @@ import { EvenementDuBus } from '../busEvenements.js';
 export class TestExpositionRéalisé implements EvenementDuBus {
   constructor(
     public readonly typeOrganisation: TypeOrganisation,
-    readonly secteur: Secteur,
+    readonly secteur: Secteur | undefined,
     readonly facteursAggravant: FacteurAggravant[],
     readonly email?: string,
     readonly codeRegion?: CodeRégion,

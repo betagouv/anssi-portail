@@ -1,9 +1,19 @@
 import type { Article } from '../back/src/metier/blog/article.js';
 import type { RésuméArticle } from '../back/src/metier/blog/resumeArticle.js';
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
+import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
+  miniTests: {
+    compteursEtRéactions: () => Promise<StatistiquesMiniTests>;
+    questionsVraiFaux: () => Promise<Response>;
+    chargeRésultats: () => Promise<Response>;
+    soumetRéponse: (requête: Request, miniTest: string) => Promise<Response>;
+    soumetTestExposition: (requête: Request) => Promise<Response>;
+    commente: (requête: Request, miniTest: string) => Promise<Response>;
+    ajusteRéaction: (paramètres: Record<string, string>, action: 'ajoute' | 'retire') => Promise<Response>;
+  };
   outils: {
     télécharge: (nom: string) => Promise<Response>;
     enregistreRetour: (requête: Request, outil: string) => Promise<Response>;
