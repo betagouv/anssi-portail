@@ -16,15 +16,19 @@
     id: string;
     valeurs: string[];
     requis?: boolean;
+    enErreur?: boolean;
   };
 
-  let { id, valeurs = $bindable(), requis = false }: Props = $props();
-
   const elementsSelectionnables = domaines.map((d) => ({ ...d, value: d.id, label: d.libelle }));
+
+  let { id, valeurs = $bindable(), requis = false, enErreur }: Props = $props();
+  let autreDomaine = $state<string>('');
   let elementsSelectionnes = $state(valeurs);
 
   const afficheAutre = $derived(elementsSelectionnes.includes('autre'));
-  let autreDomaine = $state<string>('');
+  let statut = $derived(enErreur ? 'error' : 'default');
+  let messageErreur = $derived(enErreur ? 'Veuillez saisir un domaine de spécialité.' : undefined);
+
   $effect(() => {
     valeurs = [...elementsSelectionnes.filter((e) => e !== 'autre'), ...(afficheAutre ? [autreDomaine] : '')];
   });
@@ -37,9 +41,11 @@
     placeholder="Sélectionner un domaine de spécialité"
     options={elementsSelectionnables}
     values={elementsSelectionnes}
-    onvaluechanged={(e: CustomEvent<string[]>) => {
+    onvalueschanged={(e: CustomEvent<string[]>) => {
       elementsSelectionnes = e.detail;
     }}
+    errorMessage={messageErreur}
+    status={statut}
   ></lab-anssi-multi-select>
   {#if afficheAutre}
     <ChampTexte

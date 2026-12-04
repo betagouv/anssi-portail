@@ -28,6 +28,7 @@
   });
   const modeleTelephone = '^0\\d{9}$';
   let departements: Departement[] = $state([]);
+  let domaineDeSpécialitéEnErreur = $state<boolean>(false);
 
   let token: string | undefined = $state();
   const redirectUrl = stockageDeSession.getItem('pagePostConnexion');
@@ -64,6 +65,10 @@
     if (etapeCourante > 1) etapeCourante--;
   };
   const etapeSuivante = () => {
+    if (etapeCourante === 2 && domainesSpecialite.length === 0) {
+      domaineDeSpécialitéEnErreur = true;
+      return;
+    }
     if (formulaireCourant?.estValide() && etapeCourante < 3) {
       etapeCourante++;
     }
@@ -107,6 +112,9 @@
 
   $effect(() => {
     formulaireInscription.siretEntite = informationsProfessionnelles.organisation?.siret || organisation?.siret;
+    if (domaineDeSpécialitéEnErreur) {
+      domaineDeSpécialitéEnErreur = domainesSpecialite.length === 0;
+    }
   });
 
   let elementSelectionDepartement: SelectionDepartement | undefined = $state();
@@ -200,7 +208,12 @@
               />
             </div>
             <ControleFormulaire requis={true} libelle="Domaine de spécialité">
-              <SelectionDomaineSpecialite id="domaine-specialite" requis bind:valeurs={domainesSpecialite} />
+              <SelectionDomaineSpecialite
+                id="domaine-specialite"
+                requis
+                bind:valeurs={domainesSpecialite}
+                enErreur={domaineDeSpécialitéEnErreur}
+              />
             </ControleFormulaire>
           </div>
         </div>
