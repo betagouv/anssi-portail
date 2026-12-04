@@ -57,7 +57,7 @@ Une ligne par test. Le journal est nécessaire pour les quatre derniers : `resul
 ### 4. Diagnostics Cyberdépart réalisés
 
 - Diagnostic gratuit de 1h30 avec un Aidant cyber. Ce n'est pas le badge Cyberdépart.
-- Seule valeur présente dans le code : `NOMBRES_DE_DIAGNOSTIC_CYBER = 7130` (`back/src/metier/statistiques.ts`), mise à jour à la main, dernière fois le 09/11/2026.
+- Seule valeur présente dans le code : `NOMBRES_DE_DIAGNOSTIC_CYBER = 7130` (`msc/src/server/metier/statistiques.ts`), mise à jour à la main, dernière fois le 09/11/2026.
 - **Décidé** : ajouter juste en dessous `DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER`, valeur initiale 09/11/2026. La PM modifie les deux constantes en même temps.
 - Les deux constantes restent dans `statistiques.ts` et sont exportées. `ServiceObservatoire` les lit : le nombre comme `total`, la date comme `date` affichée sous le chiffre.
 
@@ -74,7 +74,7 @@ export const DATE_MAJ_NOMBRES_DE_DIAGNOSTIC_CYBER = new Date('2026-11-09');
 
 ### 6. Niveau Cyberdépart validé
 
-- Règle du code : 50 % des mesures du module 1, arrondi à l'entier inférieur (`back/src/metier/module.ts`).
+- Règle du code : 50 % des mesures du module 1, arrondi à l'entier inférieur (`msc/src/server/metier/module.ts`).
 - Source : journal, événement `BADGE_CYBERDEPART_DEBLOQUE`, un par utilisateur. La date de validation est celle de l'événement.
 - Le seuil était de 80 % dans le code avant le 07/09/2026, mais la fonctionnalité n'était pas encore en production : tous les événements correspondent donc à la règle des 50 %.
 - L'événement n'est émis que si le nombre de mesures est exactement égal au seuil. Si le seuil ou les mesures du module 1 changent un jour, des utilisateurs pourront être oubliés : prévoir alors un rattrapage.
@@ -134,7 +134,7 @@ Les dates de `completions_parcours` sont alors recalculées avec les prises en c
 1. **`lab-anssi-donnees-observatoire`** : migrations du schéma `msc`, `schemas.ts`, script `videDonneesMSC`, README.
 2. **Portail, profils** : monter `@lab-anssi/lib` de 3.1.1 à 3.2.2 ou plus, compléter l'adaptateur Recherche Entreprise (nature juridique, catégorie, finances, administration).
 3. **Portail, tâche `MiseAJourObservatoire`**, avec tests, sur le modèle de MSS (fonctionnement ci-dessous).
-4. **Cron** : `clevercloud/cron.json`, script shell avec garde `INSTANCE_NUMBER`, rapport d'exécution, commande dans la console d'admin. En production le portail exécute le code compilé (`back/dist`). C'est le cron qui écrit dans la base de l'observatoire, le serveur web ne fait que la lire. Au déploiement, le compte de base de données utilisé par le cron doit pouvoir écrire dans `msc`.
+4. **Cron** : `clevercloud/cron.json`, script shell avec garde `INSTANCE_NUMBER`, rapport d'exécution, commande dans la console d'admin. En production le portail exécute le code compilé (`msc/dist/node`). C'est le cron qui écrit dans la base de l'observatoire, le serveur web ne fait que la lire. Au déploiement, le compte de base de données utilisé par le cron doit pouvoir écrire dans `msc`.
 5. **Lecture** : export des constantes des diagnostics (nombre et date de mise à jour), `AdaptateurObservatoireMSC` (mémoire et Postgres), `donneesOrganisations()` dans `ServiceObservatoire`, API.
 6. **Affichage** : onglet « Organisations ». Les filtres, la carte et l'export CSV de la maquette n'ont pas encore été étudiés. Le filtre actuel de l'API n'accepte qu'une valeur de type, alors que la maquette permet d'en choisir plusieurs.
 

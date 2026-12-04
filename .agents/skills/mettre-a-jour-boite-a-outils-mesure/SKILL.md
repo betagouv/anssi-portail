@@ -92,9 +92,9 @@ Ne créer que les couches requises par le contrat demandé.
 
 Pour un outil téléchargé via `/api/outils` :
 
-1. ajouter l’identifiant dans `back/src/metier/outils/outils.ts` ;
-2. créer la ressource Express et l’enregistrer dans
-   `back/src/api/msc/routes/API/outils.ts` ;
+1. ajouter l’identifiant dans `msc/src/server/metier/outils/outils.ts` ;
+2. enregistrer le téléchargement dans
+   `msc/src/server/api/outils/apiOutils.ts` ;
 3. appliquer le contrat d’authentification demandé ;
 4. servir le type MIME et le `Content-Disposition` exacts ;
 5. publier `OutilTéléchargé` après envoi réussi quand le téléchargement est
@@ -102,8 +102,8 @@ Pour un outil téléchargé via `/api/outils` :
 6. mettre à jour les faux partagés par les tests.
 
 Pour un XLSX transformé, ranger le modèle, la ressource et le service dans
-`back/src/api/outils/<nomOutil>/`. Câbler le fournisseur de chemin,
-`ConfigurationServeur`, `serveur.ts` et `back/tests/api/fauxObjets.ts`. Réutiliser
+`msc/src/server/api/outils/<nomOutil>/`. Câbler le fournisseur de chemin,
+`ConfigurationServeur`, `serveur.ts` et `msc/tests/support/fauxObjets.ts`. Réutiliser
 `ServiceÉditionXLSX` au lieu de manipuler directement le classeur si ses
 opérations couvrent le besoin.
 
@@ -140,11 +140,9 @@ build couvrent l’intégration statique des composants.
 Exécuter les tests backend ciblés, puis :
 
 ```bash
-pnpm --filter @anssi-portail/back typecheck
-pnpm --filter @anssi-portail/back lint
-pnpm --filter @anssi-portail/svelte typecheck
-pnpm --filter @anssi-portail/svelte lint
-pnpm --filter @anssi-portail/svelte build
+pnpm --filter @anssi-portail/msc typecheck
+pnpm --filter @anssi-portail/msc lint
+pnpm --filter @anssi-portail/msc build
 git diff --check
 ```
 

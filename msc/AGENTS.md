@@ -4,7 +4,9 @@ Les pages et les routes API vivent dans `src/routes/`. Déclarer directement dan
 Les six paquets de `webc-externes/` importent leurs composants depuis les exports de `@anssi-portail/msc` et construisent leurs propres bundles.
 
 Les fichiers de `static/` sont servis à la racine du portail. Sass compile `src/styles/` dans `static/assets/styles/`.
-Les tests unitaires suivent leurs cibles dans `tests/lib/`, `tests/routes/` et `tests/static/`.
+Les tests suivent les chemins de leurs cibles dans `tests/lib/`, `tests/routes/`, `tests/server/`, `tests/commandes/` et `tests/static/`. Les tests HTTP des routes portent le suffixe `.http.spec.ts`. Les doubles et les données de test partagés vivent dans `tests/support/`.
+
+Le [guide du serveur](src/server/AGENTS.md) décrit le serveur HTTP, les migrations et la console d’administration. Les règles du simulateur utilisées côté serveur et navigateur vivent dans `src/lib/nis2-simulateur/metier/`.
 
 Pour les media queries, utiliser `détecteRendu()` et `détecteMédia()` de `src/lib/utils/rendu.svelte.ts`. La valeur serveur doit rester stable jusqu'au montage pour permettre l'hydratation.
 
