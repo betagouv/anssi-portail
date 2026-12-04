@@ -5,6 +5,7 @@ import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
 import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 import pages from '@anssi-portail/msc/pages.json' with { type: 'json' };
 
+import { outils } from '@metier/outils/outils.js';
 import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
@@ -13,6 +14,7 @@ import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { apiNis2 } from '../../nis2/apiNis2.js';
 import { proConnect } from '../../oidc/proConnect.js';
+import { apiOutils } from '../../outils/apiOutils.js';
 import { previsionMaintenance } from '../../previsionMaintenance.js';
 import { préparePageConnexion } from '../../ressourcePageConnexion.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
@@ -22,7 +24,10 @@ import { favoris } from '../favoris.js';
 import { chargeProfil } from '../profil.js';
 import { cheminsPublications, publications } from '../publications.js';
 
-export const routesPostSvelteKit = [...cheminsPublications, '/api/favoris', '/api/simulateur-nis2'];
+const routesPostSvelteKit = [...cheminsPublications, '/api/favoris', '/api/simulateur-nis2'];
+const cheminRetourOutil = /^\/api\/outils\/retours\/[^/]+\/?$/u;
+export const estPostSvelteKit = (chemin: string) =>
+  routesPostSvelteKit.includes(chemin.toLowerCase().replace(/\/+$/u, '')) || cheminRetourOutil.test(chemin);
 
 const entêteProtocoleInterne = 'x-msc-proto';
 process.env.PROTOCOL_HEADER ??= entêteProtocoleInterne;
@@ -52,6 +57,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
+  const outilsMSC = apiOutils(configuration);
   const publicationsMSC = publications(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
   const authentifieProConnect = proConnect(configuration);
@@ -84,6 +90,10 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
       nis2,
+      outils: {
+        télécharge: (nom) => outilsMSC.télécharge(nom, req.utilisateur),
+        enregistreRetour: outilsMSC.enregistreRetour,
+      },
       chargeProfil: () => chargeProfil(req.utilisateur, session?.connexionAvecMFA),
       favoris: {
         liste: async () => favorisMSC.liste(req.utilisateur ?? (await chercheUtilisateur())),
@@ -202,6 +212,16 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
     configuration.entrepotUtilisateur,
     configuration.adaptateurHachage
   );
+  app.get(
+    outils.map((outil) => '/api/outils/' + outil),
+    canonique,
+    verifieJWT,
+    valideCorpsRequete(corpsVide),
+    ajouteUtilisateur,
+    délègue
+  );
+  // eslint-disable-next-line regles-eslint/route-sans-validation -- Le retour est validé par le handler Kit.
+  app.post(cheminRetourOutil, canonique, verifieJWT, délègue);
   app.get('/api/profil', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   app.get('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le corps est validé par le handler Kit.
