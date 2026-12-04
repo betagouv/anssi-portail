@@ -115,5 +115,26 @@
     "titre": "Simulateur NIS2",
     "titreHtml": "Simulateur NIS2 | MesServicesCyber",
     "modifiéLe": "2026-04-03"
+  },
+  "niveaux-maturite": {
+    "titre": "5 niveaux de maturité cyber",
+    "titreHtml": "5 niveaux de maturité cyber | MesServicesCyber",
+    "modifiéLe": "2025-09-22"
+  },
+  "session-groupe": {
+    "titre": "Session de groupe",
+    "titreHtml": "Session de groupe | MesServicesCyber",
+    "modifiéLe": "2026-07-24"
+  },
+  "resultats-session-groupe": {
+    "titre": "Résultats de session de groupe",
+    "titreHtml": "Résultats de session de groupe | MesServicesCyber",
+    "modifiéLe": "2026-08-11"
+  },
+  "test-maturite": {
+    "titre": "Test de maturité cyber",
+    "titreHtml": "Test de maturité cyber | MesServicesCyber",
+    "modifiéLe": "2026-08-13",
+    "image": "/assets/images/test-maturite/personne-avec-micro-consultant-des-sites-cyber.png"
   }
 }
