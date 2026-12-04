@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import axios from 'axios';
 
   import '@graphiques/dsfrChart';
 
-  import axios from 'axios';
+  import { onMount } from 'svelte';
 
   import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
   import {
