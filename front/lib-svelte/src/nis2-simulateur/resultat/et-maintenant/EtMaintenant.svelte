@@ -1,11 +1,23 @@
 <script lang="ts">
+  import type { RégulationEntité } from '../../../../../../back/src/metier/nis2-simulateur/RegulationEntite.valeurs';
+  import ContenuNonRégulé from './ContenuNonRegule.svelte';
   import ContenuRégulé from './ContenuRegule.svelte';
+
+  type Props = {
+    niveauDeRégulation: RégulationEntité;
+  };
+
+  const { niveauDeRégulation }: Props = $props();
 </script>
 
 <dsfr-container class="fond-cafe-creme">
-  <div class="et-maintenant">
+  <div class="et-maintenant" class:regule={niveauDeRégulation === 'Regule'}>
     <h2>Et <span class="point-interrogation">maintenant&#8239;?</span></h2>
-    <ContenuRégulé />
+    {#if niveauDeRégulation === 'Regule'}
+      <ContenuRégulé />
+    {:else}
+      <ContenuNonRégulé />
+    {/if}
   </div>
 </dsfr-container>
 
@@ -58,6 +70,14 @@
           background: url('/assets/images/decoration-point-interrogation.svg') no-repeat center;
           pointer-events: none;
         }
+      }
+    }
+
+    &:not(.regule) {
+      max-width: min(100%, 762px);
+
+      @include a-partir-de(lg) {
+        max-width: min(taille-pour-colonnes(8), 762px);
       }
     }
   }
