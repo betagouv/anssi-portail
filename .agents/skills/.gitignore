@@ -16,3 +16,7 @@
 !mettre-a-jour-boite-a-outils-mesure/**
 !revue-impact-renovate
 !revue-impact-renovate/**
+!svelte-code-writer
+!svelte-code-writer/**
+!svelte-core-bestpractices
+!svelte-core-bestpractices/**
