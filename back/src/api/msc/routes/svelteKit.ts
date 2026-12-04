@@ -26,6 +26,7 @@ import { proConnect } from '../../oidc/proConnect.js';
 import { apiOutils } from '../../outils/apiOutils.js';
 import { previsionMaintenance } from '../../previsionMaintenance.js';
 import { préparePageConnexion } from '../../ressourcePageConnexion.js';
+import { sitemap } from '../../sitemap.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
 import { apiComptes } from '../apiComptes.js';
 import { chargeObservatoire } from '../chargeObservatoire.js';
@@ -77,11 +78,6 @@ process.env.PROTOCOL_HEADER ??= entêteProtocoleInterne;
 // Le dépôt de PDF conserve la taille acceptée avant la migration. Les formulaires JSON ont leur propre limite.
 process.env.BODY_SIZE_LIMIT ??= 'Infinity';
 
-export const pagesDuSitemapKit = Object.entries(pages).map(([url, page]) => ({
-  url,
-  modifiéLe: 'modifiéLe' in page ? page.modifiéLe : undefined,
-}));
-
 export const enregistreLesAssetsKit = (app: Express) => {
   const chemin = fileURLToPath(new URL('./client/_app', import.meta.resolve('@anssi-portail/msc/handler')));
   app.use(
@@ -103,6 +99,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
   const comptes = apiComptes(configuration);
+  const chargeSitemap = sitemap(configuration);
   const traceTéléchargement = campagneTéléchargée(configuration);
   const documentPublic = chargeDocumentPublic(configuration);
   const documentsGuide = apiDocumentsGuide(configuration);
@@ -145,6 +142,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
       contenus: contenusMSC,
       nis2,
       comptes,
+      chargeSitemap,
       campagneTéléchargée: (requête) => traceTéléchargement(requête, req.utilisateur),
       chargeDocumentPublic: documentPublic,
       documentsGuide: {
@@ -382,6 +380,7 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       ...chemins,
       /^\/{2,}$/u,
       '/robots.txt',
+      '/sitemap.xml',
       /^\/documents-guides\/.+/u,
       /^\/(?:documents-ressources|visas)\/[^/]+\/?$/u,
       '/llms.txt',

@@ -18,6 +18,12 @@ describe('Les pages publiques MSC', () => {
     serveur = creeServeur(configurationDeTestDuServeur);
   });
 
+  it('sert le sitemap XML avec les fiches publiques', async () => {
+    const réponse = await request(serveur).get('/sitemap.xml').expect('Content-Type', /xml/u).expect(HttpStatusCode.Ok);
+
+    expect(réponse.text).toContain('https://messervices.cyber.gouv.fr/ressources/reflexes-cyber');
+  });
+
   it.each(['/catalogue', '/guides/zero-trust', '/nis2', '/collectivites', '/financements', '/financements/1'])(
     'rend %s avec les données documentaires',
     async (url) => {

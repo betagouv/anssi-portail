@@ -3,7 +3,6 @@ import { join } from 'path';
 
 export interface FournisseurChemin {
   front: {
-    sitemapXml: () => string;
     police: (nomDePolice: string) => string;
   };
   back: {
@@ -43,7 +42,6 @@ const cheminBackDepuisOutils = (...paths: string[]) => cheminBackDepuisApi('outi
 
 export const fournisseurChemin: FournisseurChemin = {
   front: {
-    sitemapXml: () => join(process.cwd(), 'msc', 'static', 'assets', 'sitemap.xml'),
     police: (nomDePolice: string) => join(process.cwd(), 'msc', 'static', 'assets', 'fonts', nomDePolice),
   },
   back: {
