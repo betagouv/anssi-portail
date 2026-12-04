@@ -84,7 +84,7 @@ describe('La ressource du rappel de mise à jour de la liste des interconnexions
       expect(lignes[27]).toBe('ACTION:DISPLAY');
       expect(lignes[28]).toBe('DESCRIPTION:Rappel : mettre à jour la liste des interconnexions du système ');
       expect(lignes[29]).toBe("\td'information");
-      expect(lignes[30]).toBe('TRIGGER:-PT');
+      expect(lignes[30]).toBe('TRIGGER:PT0S');
       expect(lignes[31]).toBe('END:VALARM');
       expect(lignes[32]).toBe('END:VEVENT');
       expect(lignes[33]).toBe('END:VCALENDAR');
