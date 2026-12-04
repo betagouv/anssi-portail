@@ -23,6 +23,7 @@ import {
   enregistreLesAssetsKit,
   enregistreSvelteKit,
   estPostSvelteKit,
+  estPutSvelteKit,
   pagesDuSitemapKit,
   rendUnePageDeStatut,
 } from './routes/svelteKit.js';
@@ -36,7 +37,10 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   app.use(compression());
   const parseLeJsonExpress = json();
   app.use((requête, réponse, suite) => {
-    if (requête.method === 'POST' && estPostSvelteKit(requête.path)) {
+    if (
+      (requête.method === 'POST' && estPostSvelteKit(requête.path)) ||
+      (requête.method === 'PUT' && estPutSvelteKit(requête.path))
+    ) {
       return suite();
     }
     return parseLeJsonExpress(requête, réponse, suite);

@@ -17,6 +17,7 @@ import { unRésultatDeTestDeMaturité } from './constructeurResultatTestMaturite
 
 describe('La ressource qui gère un résultat de test', () => {
   let serveur: Express;
+  const requête = () => request.agent(serveur).set('Host', 'msc.test').set('Origin', 'http://msc.test');
   let entrepôtRésultatTestMaturité: EntrepôtRésultatTestMaturitéMémoire;
   let cookieJeanneDupont: string;
   let busEvenements: MockBusEvenement;
@@ -43,7 +44,7 @@ describe('La ressource qui gère un résultat de test', () => {
       const resultatDeHector = await unRésultatDeTestDeMaturité().avecId('r1').pour(hectorDurant).construis();
       await entrepôtRésultatTestMaturité.ajoute(resultatDeHector);
 
-      const reponse = await request(serveur).put('/api/resultats-test/r1').set('Cookie', [cookieJeanneDupont]).send();
+      const reponse = await requête().put('/api/resultats-test/r1').set('Cookie', [cookieJeanneDupont]).send();
 
       expect(reponse.status).toBe(HttpStatusCode.Forbidden);
       const resultatTest = await entrepôtRésultatTestMaturité.parId('r1');
@@ -55,7 +56,7 @@ describe('La ressource qui gère un résultat de test', () => {
       const resultatDeJeanne = await unRésultatDeTestDeMaturité().avecId('r1').pour(jeanneDupont).construis();
       await entrepôtRésultatTestMaturité.ajoute(resultatDeJeanne);
 
-      const reponse = await request(serveur).put('/api/resultats-test/r1').set('Cookie', [cookieJeanneDupont]).send();
+      const reponse = await requête().put('/api/resultats-test/r1').set('Cookie', [cookieJeanneDupont]).send();
 
       expect(reponse.status).toBe(HttpStatusCode.Ok);
       busEvenements.naPasRecuDEvenement(ProprieteTestRevendiquee);
@@ -64,7 +65,7 @@ describe('La ressource qui gère un résultat de test', () => {
     it("associe l'utilisateur courant au résultat de test", async () => {
       await entrepôtRésultatTestMaturité.ajoute(await unRésultatDeTestDeMaturité().avecId('r1').construis());
 
-      const reponse = await request(serveur).put('/api/resultats-test/r1').set('Cookie', [cookieJeanneDupont]).send();
+      const reponse = await requête().put('/api/resultats-test/r1').set('Cookie', [cookieJeanneDupont]).send();
 
       expect(reponse.status).toBe(HttpStatusCode.Ok);
       const resultatTest = await entrepôtRésultatTestMaturité.parId('r1');
@@ -72,7 +73,7 @@ describe('La ressource qui gère un résultat de test', () => {
     });
 
     it("renvoie une erreur 404 lorsque le résultat de test n'existe pas", async () => {
-      const reponse = await request(serveur).put('/api/resultats-test/r1').set('Cookie', [cookieJeanneDupont]).send();
+      const reponse = await requête().put('/api/resultats-test/r1').set('Cookie', [cookieJeanneDupont]).send();
 
       expect(reponse.status).toBe(HttpStatusCode.NotFound);
     });
@@ -80,7 +81,7 @@ describe('La ressource qui gère un résultat de test', () => {
     it('publie un événement de revendication de propriété du test', async () => {
       await entrepôtRésultatTestMaturité.ajoute(await unRésultatDeTestDeMaturité().avecId('r1').construis());
 
-      await request(serveur).put('/api/resultats-test/r1').set('Cookie', [cookieJeanneDupont]).send();
+      await requête().put('/api/resultats-test/r1').set('Cookie', [cookieJeanneDupont]).send();
 
       busEvenements.aRecuUnEvenement(ProprieteTestRevendiquee);
       const evenement = busEvenements.recupereEvenement(ProprieteTestRevendiquee);
@@ -89,7 +90,7 @@ describe('La ressource qui gère un résultat de test', () => {
     });
 
     it('refuse les requêtes non connectées', async () => {
-      const reponse = await request(serveur).put('/api/resultats-test/r1').set('Cookie', []).send();
+      const reponse = await requête().put('/api/resultats-test/r1').set('Cookie', []).send();
 
       expect(reponse.status).toBe(HttpStatusCode.Unauthorized);
     });
