@@ -1,4 +1,4 @@
-import { NextFunction, Request, RequestHandler, Response } from 'express';
+import { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
 import jsonwebtoken from 'jsonwebtoken';
 
@@ -145,8 +145,3 @@ export const fabriqueMiddleware = ({
     ajouteUtilisateurARequete,
   };
 };
-
-export const filetRouteAsynchrone =
-  (route: RequestHandler) => (requete: Request, reponse: Response, suite: NextFunction) => {
-    Promise.resolve(route(requete, reponse, suite)).catch(suite);
-  };
