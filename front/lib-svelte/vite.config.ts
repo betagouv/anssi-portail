@@ -90,6 +90,7 @@ export default defineConfig(({ command, mode }) => {
           'creation-compte': 'src/main-creation-compte.ts',
           'demande-aide-mon-aide-cyber': 'src/main-demande-aide-mon-aide-cyber.ts',
           'demande-diagnostic': 'src/main-demande-diagnostic.ts',
+          'encart-parcours-cyberdepart-pour-rc': 'src/main-encart-parcours-cyberdepart-pour-rc.ts',
           'entete-site': 'src/main-entete-site.ts',
           'equipe-biz-dev': 'src/main-equipe-biz-dev.ts',
           'favoris-partages': 'src/main-favoris-partages.ts',
