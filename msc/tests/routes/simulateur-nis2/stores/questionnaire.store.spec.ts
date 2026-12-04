@@ -1,8 +1,9 @@
 import { get } from 'svelte/store';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import type { Activite } from '../../../../../back/src/metier/nis2-simulateur/Activite.definitions';
-import type { SecteurActivite } from '../../../../../back/src/metier/nis2-simulateur/SecteurActivite.definitions';
+import type { Activite } from '$lib/nis2-simulateur/metier/Activite.definitions';
+import type { SecteurActivite } from '$lib/nis2-simulateur/metier/SecteurActivite.definitions';
+
 import {
   valideActivités,
   valideÉtapeAppartenanceUE,

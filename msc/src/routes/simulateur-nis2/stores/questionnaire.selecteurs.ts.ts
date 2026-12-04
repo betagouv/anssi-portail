@@ -1,7 +1,8 @@
-import { non } from '../../../../../back/src/metier/nis2-simulateur/commun.predicats';
-import type { EtatQuestionnaire } from '../../../../../back/src/metier/nis2-simulateur/EtatQuestionnaire';
-import type { SecteurSimple } from '../../../../../back/src/metier/nis2-simulateur/SecteurActivite.definitions';
-import type { SousSecteurActivite } from '../../../../../back/src/metier/nis2-simulateur/SousSecteurActivite.definitions';
+import { non } from '$lib/nis2-simulateur/metier/commun.predicats';
+import type { EtatQuestionnaire } from '$lib/nis2-simulateur/metier/EtatQuestionnaire';
+import type { SecteurSimple } from '$lib/nis2-simulateur/metier/SecteurActivite.definitions';
+import type { SousSecteurActivite } from '$lib/nis2-simulateur/metier/SousSecteurActivite.definitions';
+
 import { estUnSecteurAvecDesSousSecteurs } from './SecteurActivite.predicats';
 import { estSousSecteurListe } from './SousSecteurActivite.predicats';
 

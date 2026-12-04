@@ -75,7 +75,7 @@ jobs:
         run: |
           git config --global user.email "contact@messervicescyber.beta.gouv.fr"
           git config --global user.name "MesServicesCyber"
-          git add --force back/dist axios/dist contacts-sectoriels/dist msc/dist
+          git add --force axios/dist contacts-sectoriels/dist msc/dist
           git commit -m "Ajoute les artefacts compilés du Portail"
           pnpm exec clever env set PNPM_CONFIG_ENABLE_PRE_POST_SCRIPTS false
           pnpm exec clever deploy --force --same-commit-policy=rebuild

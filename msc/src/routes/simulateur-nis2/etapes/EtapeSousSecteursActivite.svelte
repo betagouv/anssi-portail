@@ -1,16 +1,13 @@
 <script lang="ts">
   import { SvelteMap } from 'svelte/reactivity';
 
+  import { libellesSecteursActivite } from '$lib/nis2-simulateur/metier/LibellesSecteursActivite';
+  import { libellesSousSecteursActivite } from '$lib/nis2-simulateur/metier/LibellesSousSecteursActivite';
+  import type { SecteurActivite, SecteurComposite } from '$lib/nis2-simulateur/metier/SecteurActivite.definitions';
+  import type { SousSecteurActivite } from '$lib/nis2-simulateur/metier/SousSecteurActivite.definitions';
+  import { sousSecteursParSecteur } from '$lib/nis2-simulateur/metier/SousSecteurActivite.valeurs';
   import CaseACocher from '$lib/ui/CaseACocher.svelte';
 
-  import { libellesSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSecteursActivite';
-  import { libellesSousSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSousSecteursActivite';
-  import type {
-    SecteurActivite,
-    SecteurComposite,
-  } from '../../../../../back/src/metier/nis2-simulateur/SecteurActivite.definitions';
-  import type { SousSecteurActivite } from '../../../../../back/src/metier/nis2-simulateur/SousSecteurActivite.definitions';
-  import { sousSecteursParSecteur } from '../../../../../back/src/metier/nis2-simulateur/SousSecteurActivite.valeurs';
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
   import { TitresEtapes } from './TitresEtapes';

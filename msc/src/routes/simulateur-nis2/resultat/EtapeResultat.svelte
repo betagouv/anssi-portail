@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { EtatQuestionnaire } from '$lib/nis2-simulateur/metier/EtatQuestionnaire';
+  import { evalueEligibilite } from '$lib/nis2-simulateur/metier/questionnaire/evalueEligibilite';
+  import SpecificationsCompletes from '$lib/nis2-simulateur/metier/questionnaire/specifications-completes.csv?raw';
   import { quiScroll } from '$lib/ui/quiScroll.attachment';
 
-  import type { EtatQuestionnaire } from '../../../../../back/src/metier/nis2-simulateur/EtatQuestionnaire';
-  import { evalueEligibilite } from '../../../../../back/src/metier/nis2-simulateur/questionnaire/evalueEligibilite';
-  import SpecificationsCompletes from '../../../../../back/src/metier/nis2-simulateur/questionnaire/specifications-completes.csv?raw';
   import { envoyerReponses } from '../simulateurNis2.api';
   import EtMaintenant from './et-maintenant/EtMaintenant.svelte';
   import PointsAttention from './PointsAttention.svelte';

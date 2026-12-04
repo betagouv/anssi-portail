@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { RégulationEntité } from '../../../../../../back/src/metier/nis2-simulateur/RegulationEntite.valeurs';
+  import type { RégulationEntité } from '$lib/nis2-simulateur/metier/RegulationEntite.valeurs';
+
   import ContenuNonRégulé from './ContenuNonRegule.svelte';
   import ContenuRégulé from './ContenuRegule.svelte';
 

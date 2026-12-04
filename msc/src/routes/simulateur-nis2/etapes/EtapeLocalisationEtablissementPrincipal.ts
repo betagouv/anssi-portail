@@ -1,5 +1,5 @@
-import type { AppartenancePaysUnionEuropeenne } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
-import { contientUnParmi } from '../../../../../back/src/metier/nis2-simulateur/commun.predicats';
+import type { AppartenancePaysUnionEuropeenne } from '$lib/nis2-simulateur/metier/ChampsSimulateur.definitions';
+import { contientUnParmi } from '$lib/nis2-simulateur/metier/commun.predicats';
 
 export const optionFrance = (contexte: string) => ({
   label: 'France',

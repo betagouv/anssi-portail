@@ -1,10 +1,7 @@
-import type { Activite } from '../../../../../back/src/metier/nis2-simulateur/Activite.definitions';
-import { contientUnParmi } from '../../../../../back/src/metier/nis2-simulateur/commun.predicats';
-import type {
-  SecteurActivite,
-  SecteurComposite,
-} from '../../../../../back/src/metier/nis2-simulateur/SecteurActivite.definitions';
-import { ValeursSecteursComposites } from '../../../../../back/src/metier/nis2-simulateur/SecteurActivite.valeurs';
+import type { Activite } from '$lib/nis2-simulateur/metier/Activite.definitions';
+import { contientUnParmi } from '$lib/nis2-simulateur/metier/commun.predicats';
+import type { SecteurActivite, SecteurComposite } from '$lib/nis2-simulateur/metier/SecteurActivite.definitions';
+import { ValeursSecteursComposites } from '$lib/nis2-simulateur/metier/SecteurActivite.valeurs';
 
 export const estUnSecteurAvecDesSousSecteurs = (secteur: string): secteur is SecteurComposite =>
   ValeursSecteursComposites.includes(secteur as SecteurComposite);

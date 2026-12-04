@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.serveur.json",
+  "include": ["src/serveur.ts", "commandes/**/*.ts", "migrations/**/*.ts", "knexfile.ts"]
+}

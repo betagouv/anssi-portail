@@ -1,4 +1,4 @@
-import type { Activite } from '../../../../../back/src/metier/nis2-simulateur/Activite.definitions.ts';
+import type { Activite } from '$lib/nis2-simulateur/metier/Activite.definitions.ts';
 import type {
   AppartenancePaysUnionEuropeenne,
   DesignationOperateurServicesEssentiels,
@@ -6,9 +6,9 @@ import type {
   TrancheChiffreAffaire,
   TrancheNombreEmployes,
   TypeStructure,
-} from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions.ts';
-import type { SecteurActivite } from '../../../../../back/src/metier/nis2-simulateur/SecteurActivite.definitions.ts';
-import type { SousSecteurActivite } from '../../../../../back/src/metier/nis2-simulateur/SousSecteurActivite.definitions.ts';
+} from '$lib/nis2-simulateur/metier/ChampsSimulateur.definitions.ts';
+import type { SecteurActivite } from '$lib/nis2-simulateur/metier/SecteurActivite.definitions.ts';
+import type { SousSecteurActivite } from '$lib/nis2-simulateur/metier/SousSecteurActivite.definitions.ts';
 
 export type ActionQuestionnaire =
   | ActionVide

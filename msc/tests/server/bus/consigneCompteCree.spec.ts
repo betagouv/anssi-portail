@@ -1,0 +1,83 @@
+import { fauxAdaptateurHachage } from '#tests/support/fauxObjets';
+import { fabriqueAdaptateurHorloge } from '#tests/support/infra/adaptateurHorlogePourLesTests';
+import { describe, expect, it, vi } from 'vitest';
+
+import { consigneCompteCree } from '@bus/consigneCompteCree.js';
+import { CompteCree } from '@bus/evenements/compteCree.js';
+import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
+import { adaptateurJournalMemoire } from '@infra/adaptateurJournal.js';
+
+describe("L'abonnement qui consigne la création d'un compte utilisateur dans le journal", () => {
+  it("consigne un évènement avec les données de l'utilisateur", async () => {
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
+    const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
+
+    const adaptateurHachage: AdaptateurHachage = {
+      ...fauxAdaptateurHachage,
+      hache: (valeur) => `${valeur}-hacheHMAC`,
+    };
+
+    await consigneCompteCree({
+      adaptateurJournal: adaptateurJournalMemoire,
+      adaptateurHorloge,
+      adaptateurHachage,
+    })(
+      new CompteCree({
+        email: 'u1@mail.com',
+        nom: 'dupont',
+        prenom: 'jean',
+        infoLettre: false,
+        pixelDeSuiviAccepté: true,
+      })
+    );
+
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        type: 'NOUVEL_UTILISATEUR_INSCRIT',
+        donnees: expect.objectContaining({ idUtilisateur: 'u1@mail.com-hacheHMAC' }),
+        date: Temporal.Instant.from('2025-03-10T00:00:00Z'),
+      })
+    );
+  });
+
+  it("consigne un évènement avec la provenance de l'utilisateur", async () => {
+    const consigneÉvènement = vi.spyOn(adaptateurJournalMemoire, 'consigneEvenement');
+    const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
+
+    const adaptateurHachage: AdaptateurHachage = {
+      ...fauxAdaptateurHachage,
+      hache: (valeur) => `${valeur}-hacheHMAC`,
+    };
+
+    await consigneCompteCree({
+      adaptateurJournal: adaptateurJournalMemoire,
+      adaptateurHorloge,
+      adaptateurHachage,
+    })(
+      new CompteCree({
+        email: 'u1@mail.com',
+        nom: 'dupont',
+        prenom: 'jean',
+        infoLettre: false,
+        pixelDeSuiviAccepté: true,
+        suivi: {
+          campagne: 'campagne_aout_2026',
+          source: '/parcours-securisation',
+          parcoursDestination: '/parcours-complet',
+        },
+      })
+    );
+
+    expect(consigneÉvènement).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        donnees: expect.objectContaining({
+          suivi: expect.objectContaining({
+            campagne: 'campagne_aout_2026',
+            source: '/parcours-securisation',
+            parcoursDestination: '/parcours-complet',
+          }),
+        }),
+      })
+    );
+  });
+});

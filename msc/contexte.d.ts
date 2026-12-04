@@ -1,9 +1,9 @@
-import type { Article } from '../back/src/metier/blog/article.js';
-import type { RésuméArticle } from '../back/src/metier/blog/resumeArticle.js';
 import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
+import type { Article } from './src/server/metier/blog/article.js';
+import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
 
 export interface ContexteMSC {
   prépareConnexion: (destinations: string[]) => Response | undefined;

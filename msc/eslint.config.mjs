@@ -8,8 +8,12 @@ import tseslint from 'typescript-eslint';
 import { createConfig } from '../eslint.config.base.mjs';
 
 export default defineConfig(
-  globalIgnores(['.svelte-kit/**', 'dist/**', 'static/assets/**']),
+  globalIgnores(['.svelte-kit/**', 'dist/**', 'static/assets/**', 'test-accessibilite/rapport/**', 'test-results/**']),
   createConfig(import.meta.dirname),
+  {
+    files: ['migrations/**/*.ts', 'commandes/**/*.ts'],
+    rules: { 'no-console': 'off' },
+  },
   ...svelte.configs.recommended,
   { extends: [reglesEslint.configs.svelte] },
   {

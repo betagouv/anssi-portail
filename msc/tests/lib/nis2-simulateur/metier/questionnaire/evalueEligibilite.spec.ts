@@ -1,0 +1,31 @@
+import { describe, expect, it } from 'vitest';
+
+import { EtatQuestionnaire, EtatQuestionnaireVide } from '$lib/nis2-simulateur/metier/EtatQuestionnaire.js';
+import { evalueEligibilite } from '$lib/nis2-simulateur/metier/questionnaire/evalueEligibilite.js';
+
+import { leCSV } from './aidesAuxTests.js';
+
+describe("L'évaluation complète de l'égibilité", () => {
+  it('soumet un questionnaire à la spécification CSV, et retourne le résultat obtenu', () => {
+    const reponseEntiteOse: EtatQuestionnaire = {
+      ...EtatQuestionnaireVide,
+      designationOperateurServicesEssentiels: ['oui'],
+    };
+
+    const { resultat } = evalueEligibilite(reponseEntiteOse, leCSV('specification-ose-est-regulee-ee.csv'));
+
+    expect(resultat.regulation).toBe('Regule');
+    expect(resultat.typeEntite).toBe('EntiteEssentielle');
+  });
+
+  it('lève une exception si le questionnaire ne correspond à aucune spécification', () => {
+    const reponseNonOse: EtatQuestionnaire = {
+      ...EtatQuestionnaireVide,
+      designationOperateurServicesEssentiels: ['non'],
+    };
+
+    expect(() => evalueEligibilite(reponseNonOse, leCSV('specification-ose-est-regulee-ee.csv'))).toThrow(
+      /Aucune spécification/
+    );
+  });
+});

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { DesignationOperateurServicesEssentiels } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
+  import type { DesignationOperateurServicesEssentiels } from '$lib/nis2-simulateur/metier/ChampsSimulateur.definitions';
+
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
   import { TitresEtapes } from './TitresEtapes';

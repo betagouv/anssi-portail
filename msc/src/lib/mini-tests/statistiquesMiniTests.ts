@@ -1,4 +1,4 @@
-import type { IdentifiantMiniTest } from '../../../../back/src/metier/mini-tests/reactionMiniTest.js';
+import type { IdentifiantMiniTest } from '@metier/mini-tests/reactionMiniTest.js';
 
 export type StatistiquesMiniTests = {
   compteurs: Record<IdentifiantMiniTest, number>;
