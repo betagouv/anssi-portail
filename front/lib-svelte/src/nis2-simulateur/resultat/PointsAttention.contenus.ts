@@ -11,11 +11,6 @@ export const TextesDesResumes: Record<ResumesPointsAttention, string> = {
     nationale compétente NIS&nbsp;2 de l'État membre de l'UE dans
     lequel se trouve votre établissement principal.
   `,
-  RepresentantUE: `
-    Nous vous invitons à vous rapprocher de l'autorité nationale
-    compétente NIS&nbsp;2 de l'État membre de l'UE dans lequel votre
-    représentant est ou sera établi.
-  `,
 };
 
 export const Precisions: Record<PointsAttentionPrecis, { titre: string; texte: string }> = {
