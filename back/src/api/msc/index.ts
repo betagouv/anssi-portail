@@ -10,7 +10,6 @@ import { ConfigurationServeur } from '../configurationServeur.js';
 import { ressourceDocumentGuide } from '../guides/ressourceDocumentGuide.js';
 import { ressourceDocumentRessource } from '../ressourceDocumentRessource.js';
 import { ressourceLlmsTxt } from '../ressourceLlmsTxt.js';
-import { ressourcePagesJekyll } from '../ressourcePagesJekyll.js';
 import { ressourcePagesJekyllConnectees } from '../ressourcePagesJekyllConnectees.js';
 import { ressourceRobotsTxt } from '../ressourceRobotsTxt.js';
 import { ressourceSitemapXml } from '../ressourceSitemapXml.js';
@@ -58,8 +57,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   enregistreLesRoutesStatiques(app, configurationServeur);
   enregistreLesVisas(app, configurationServeur);
 
-  enregistreRoute('/favoris-partages/:id', ressourcePagesJekyll(configurationServeur, 'favoris-partages'));
-
   routesPagesConnectéesStatiques
     .filter((page) => !Object.hasOwn(pagesKit, page))
     .forEach((page) => enregistreRoute(`/${page}`, ressourcePagesJekyllConnectees(configurationServeur, page)));
@@ -77,10 +74,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   enregistreRoute(
     '/modules/:id',
     ressourcePagesJekyllConnectees(configurationServeur, 'modules', [attributionParcours('complet')])
-  );
-  enregistreRoute(
-    '/parcours-complet',
-    ressourcePagesJekyllConnectees(configurationServeur, 'parcours-complet', [attributionParcours('complet')])
   );
   enregistreRoute(
     '/mesures/:id',

@@ -78,7 +78,13 @@
 {#if data.métadonnéesParChemin[page.url.pathname.slice(1)]?.sansCadre}
   <main id="contenu">{@render children()}</main>
 {:else}
-  <div class="entete-msc"><Entete chemin={page.url.pathname} observatoireActivé={data.observatoireActivé} /></div>
+  <div class="entete-msc" class:sans-navigation={data.métadonnéesParChemin[page.url.pathname.slice(1)]?.sansNavigation}>
+    <Entete
+      chemin={page.url.pathname}
+      observatoireActivé={data.observatoireActivé}
+      sansNavigation={data.métadonnéesParChemin[page.url.pathname.slice(1)]?.sansNavigation}
+    />
+  </div>
   <main id="contenu">
     <BandeauMaintenance prevision={data.maintenance} />
     {#if avisVisible}<AvisUtilisateur />{/if}

@@ -7,11 +7,9 @@
   };
   const { taille, typeDuBouton }: Props = $props();
 
-  const { protocol, host } = window.location;
-  const lienPagePartagée = `${protocol}://${host}/partage-cyberdepart`;
-  const urlLinkedIn = `https://www.linkedin.com/sharing/share-offsite?url=${lienPagePartagée}`;
-
   const partageLinkedIn = () => {
+    const lienPagePartagée = `${window.location.origin}/partage-cyberdepart`;
+    const urlLinkedIn = `https://www.linkedin.com/sharing/share-offsite?url=${lienPagePartagée}`;
     window.open(
       urlLinkedIn,
       'Partager sur LinkedIn',

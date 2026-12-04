@@ -96,13 +96,27 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   };
 
   app.get(
+    ['/parcours-complet', '/parcours-complet/__data.json'],
+    valideCorpsRequete(corpsVide),
+    canonique,
+    configuration.middleware.verifieJWTNavigation,
+    configuration.middleware.ajouteUtilisateurARequete(
+      configuration.entrepotUtilisateur,
+      configuration.adaptateurHachage
+    ),
+    (requête, réponse, suite) =>
+      configuration.gestionnairesRequêtesComplémentaires.attributionParcours('complet')(requête, réponse, suite),
+    délègue
+  );
+
+  app.get(
     [
       ...chemins,
       /^\/{2,}$/u,
       /^\/(?:contacts|guides|financements|conseils-cyber)\/[^/]+(?:\/__data\.json)?\/?$/u,
       /^\/api\/annuaire\/(?:regions|departements|secteurs-activite|tranches-effectif|organisations)\/?$/u,
       ...chemins.map((chemin) => `${chemin === '/' ? '' : chemin}/__data.json`),
-      /^\/(?:services|ressources)\/[^/]+(?:\/__data\.json)?\/?$/u,
+      /^\/(?:services|ressources|favoris-partages)\/[^/]+(?:\/__data\.json)?\/?$/u,
     ],
     valideCorpsRequete(corpsVide),
     canonique,

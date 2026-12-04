@@ -7,12 +7,22 @@ import type { Serie } from './Serie';
 
 const cleStockageLocal = 'idTestMaturite';
 
+const revendicationsEnCours = new Map<string, Promise<void>>();
+
 export const verifieResultatTestARevendiquer = async () => {
   const idTestMaturite = localStorage.getItem(cleStockageLocal);
-  if (idTestMaturite) {
-    await axios.put(`/api/resultats-test/${idTestMaturite}`, {});
-    localStorage.removeItem(cleStockageLocal);
-  }
+  if (!idTestMaturite) return;
+  const enCours = revendicationsEnCours.get(idTestMaturite);
+  if (enCours) return enCours;
+
+  const revendication = axios
+    .put(`/api/resultats-test/${idTestMaturite}`, {})
+    .then(() => {
+      if (localStorage.getItem(cleStockageLocal) === idTestMaturite) localStorage.removeItem(cleStockageLocal);
+    })
+    .finally(() => revendicationsEnCours.delete(idTestMaturite));
+  revendicationsEnCours.set(idTestMaturite, revendication);
+  return revendication;
 };
 
 export function enregistreIdResultatTestPourRevendication(id: string) {
