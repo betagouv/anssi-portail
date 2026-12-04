@@ -98,3 +98,18 @@ export const rappelRevueDroitsDAccès = unRappelAnnuel()
   )
   .avecDescriptionAlarme("RAPPEL : faire la revue annuelle des droits d'accès")
   .construis();
+
+export const rappelMiseAJourCartographie = unRappelAnnuel()
+  .avecTitre("MesServicesCyber - Mettre à jour la cartographie du système d'information")
+  .avecDescription(
+    "Il y a un an, vous avez formalisé la cartographie de votre système d'information. En cas d'incident, c'est elle qui vous permet de savoir rapidement ce qui est touché et ce qui en dépend.",
+    `Pour qu'elle reste fiable, prenez quelques minutes pour la vérifier :
+- De nouvelles activités ou applications sont-elles apparues, d'autres ont-elles été arrêtées ?
+- Les équipements, les serveurs, le réseau ou l'hébergement ont-ils changé ?
+- Les flux entre applications et les interconnexions avec l'extérieur sont-ils toujours les mêmes ?
+- Le responsable de la cartographie est-il toujours le même ?`,
+    "Pensez ensuite à dater la nouvelle version, et à remplacer la version papier conservée à l'abri du système d'information.",
+    'Retrouvez le modèle et la mesure sur MesServicesCyber : https://messervices.cyber.gouv.fr'
+  )
+  .avecDescriptionAlarme("RAPPEL : mettre à jour la cartographie du système d'information")
+  .construis();
