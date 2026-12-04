@@ -1,14 +1,13 @@
 <script lang="ts">
   import PopoverLienVersParcoursAllégé from '@catalogue/guides/PopoverLienVersParcoursAllege.svelte';
   import Alerte from '@ui/Alerte.svelte';
-  import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
 
   import Lien from '../ui/Lien.svelte';
 </script>
 
 <dsfr-container>
-  <FilAriane segments={fabriqueFilAriane({ feuille: 'Newsletter MesServicesCyber' })} />
+  <FilAriane propriétésFilAriane={{ feuille: 'Newsletter MesServicesCyber' }} />
 
   <div class="formulaire">
     <hgroup>

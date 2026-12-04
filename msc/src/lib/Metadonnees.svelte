@@ -6,10 +6,10 @@
   const meta = $derived(page.data.métadonnéesParChemin?.[page.url.pathname.slice(1)]);
   const seo = $derived(page.data.seo);
   const nom = $derived(seo?.nom ?? meta?.titre ?? 'MesServicesCyber');
-  const titre = $derived(seo?.titre ?? nom + ' | MesServicesCyber');
+  const titre = $derived(seo?.titre ?? meta?.titreHtml ?? nom + ' | MesServicesCyber');
   const description = $derived(seo?.description ?? meta?.description ?? '');
   const canonique = $derived(origine + page.url.pathname);
-  const image = $derived(origine + '/assets/images/logo-anssi.png');
+  const image = $derived(origine + (meta?.image ?? '/assets/images/logo-anssi.png'));
   const données = $derived([
     {
       '@type': 'GovernmentOrganization',
@@ -74,6 +74,7 @@
 
 <svelte:head>
   <title>{titre}</title>
+  {#if meta?.noindex}<meta name="robots" content="noindex, nofollow" />{/if}
   <link rel="canonical" href={canonique} />
   <meta name="description" content={description} />
   <meta property="og:type" content="website" />
