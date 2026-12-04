@@ -6,7 +6,10 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { creeServeur } from '@api/msc/index.js';
 
+import { EntrepotFinancementMemoire } from '../persistance/entrepotFinancementMemoire.js';
+import { EntrepotGuideMemoire } from '../persistance/entrepotGuideMemoire.js';
 import { configurationDeTestDuServeur } from './fauxObjets.js';
+import { financementCyberPME, guideDevsecops, guideZeroTrust } from './objetsPretsALEmploi.js';
 
 describe('Les pages publiques MSC', () => {
   let serveur: Express;
@@ -15,12 +18,47 @@ describe('Les pages publiques MSC', () => {
     serveur = creeServeur(configurationDeTestDuServeur);
   });
 
+  it.each(['/catalogue', '/guides/zero-trust', '/nis2', '/collectivites', '/financements', '/financements/1'])(
+    'rend %s avec les données documentaires',
+    async (url) => {
+      const entrepotGuide = new EntrepotGuideMemoire();
+      const entrepotFinancement = new EntrepotFinancementMemoire();
+      await entrepotGuide.ajoute(guideZeroTrust());
+      await entrepotFinancement.ajoute(financementCyberPME);
+      const serveur = creeServeur({ ...configurationDeTestDuServeur, entrepotGuide, entrepotFinancement });
+
+      await request(serveur).get(url).expect('Content-Type', /html/u).expect(HttpStatusCode.Ok);
+    }
+  );
+
   it('redirige l’ancien lien de financement uniquement sur la liste', async () => {
     await request(serveur).get('/financements?idFinancement=1').expect(301).expect('Location', '/financements/1');
     await request(serveur).get('/financements/inconnu?idFinancement=1').expect(404);
   });
 
+  it('rend le lien de partage de la liste des mini-tests dans le HTML serveur', async () => {
+    const réponse = await request(serveur).get('/faire-le-test').expect(HttpStatusCode.Ok);
+
+    expect(réponse.text).toContain('mailto:?subject=');
+  });
+
   describe('sur demande de la page catalogue', () => {
+    it('rend uniquement les cartes des guides publiés dans l’onglet initial', async () => {
+      const entrepotGuide = new EntrepotGuideMemoire();
+      const àVenir = guideDevsecops();
+      àVenir.dateMiseAJour = Temporal.Now.instant().add({ hours: 24 });
+      await entrepotGuide.ajoute(guideZeroTrust());
+      await entrepotGuide.ajoute(àVenir);
+
+      const réponse = await request(creeServeur({ ...configurationDeTestDuServeur, entrepotGuide }))
+        .get('/catalogue')
+        .expect(200);
+
+      expect(réponse.text).toContain('href="/guides/zero-trust"');
+      expect(réponse.text).not.toContain('href="/guides/devsecops"');
+      expect(réponse.text).not.toContain('data-source="Catalogue"');
+    });
+
     it('répond 200', async () => {
       const reponse = await request(serveur).get('/catalogue');
 
