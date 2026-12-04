@@ -4,13 +4,24 @@
   "type": "module",
   "scripts": {
     "styles": "sass --no-source-map src/styles:static/assets/styles",
-    "build": "node construit.mjs",
-    "watch": "node --watch-path=src --watch-path=static/assets/images --watch-path=static/assets/icones --watch-path=static/assets/fonts --watch-path=static/scripts --watch-path=static/favicon.ico --watch-path=static/llms.txt --watch-path=static/robots.txt --watch-path=construit.mjs --watch-path=pages.json --watch-path=fiches.json --watch-path=vite.config.ts construit.mjs development",
+    "styles:watch": "pnpm styles --watch",
+    "build": "pnpm build:site && pnpm build:serveur",
     "lint": "eslint . --concurrency 4",
     "prepare": "svelte-kit sync",
-    "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.svelte.json --fail-on-warnings && tsc --noEmit -p tsconfig.serveur.json",
     "test": "pnpm typecheck && pnpm lint && vitest run",
-    "prelint": "[ -d ../regles-eslint/dist ] || pnpm -F regles-eslint build"
+    "prelint": "[ -d ../regles-eslint/dist ] || pnpm -F regles-eslint build",
+    "build:site": "rm -rf static/assets/styles && pnpm styles && vite build",
+    "build:serveur": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json --no-resolve-package-subpaths",
+    "pretest": "pnpm build:site",
+    "dev:server": "sleep 3 && pnpm migre-bdd && pnpm -w dev:back",
+    "dev:bdd": "docker compose up db",
+    "dev": "pnpm -w dev",
+    "test:a11y": "playwright test --config=playwright.accessibilite.config.ts",
+    "migre-bdd": "node --env-file=../.env --import tsx ./node_modules/knex/bin/cli.js migrate:latest --knexfile knexfile.ts",
+    "migre-bdd:clever": "node ./node_modules/knex/bin/cli.js migrate:latest --knexfile dist/node/knexfile.js",
+    "lint:fix": "pnpm lint --fix",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "@anssi-portail/axios": "workspace:^",
@@ -25,7 +36,35 @@
     "dompurify": "^3.4.11",
     "entities": "catalog:",
     "qrcode": "^1.5.4",
-    "uuid": "catalog:"
+    "uuid": "catalog:",
+    "@aws-sdk/client-s3": "^3.1112.0",
+    "@aws-sdk/credential-providers": "^3.1112.0",
+    "@lab-anssi/lib": "^3.3.0",
+    "@myriaddreamin/typst-ts-node-compiler": "^0.7.0",
+    "@napi-rs/canvas": "^1.0.5",
+    "@office-kit/xlsx": "^0.28.0",
+    "@sentry/node": "^11.0.0",
+    "bcrypt": "^6.0.0",
+    "compression": "^1.8.1",
+    "cookie-session": "^2.1.1",
+    "csv-writer": "^1.6.0",
+    "forwarded-parse": "^2.1.2",
+    "helmet": "^8.1.0",
+    "html-entities": "^2.6.0",
+    "ics": "^3.12.1",
+    "ip-address": "^10.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "jszip": "^3.10.1",
+    "knex": "^3.3.0",
+    "on-headers": "^1.1.0",
+    "openid-client": "^6.0.0",
+    "p-throttle": "^8.0.0",
+    "papaparse": "^5.5.3",
+    "pg": "^8.20.0",
+    "proxy-addr": "^2.0.8",
+    "sharp": "^0.35.0",
+    "sitemap": "^10.0.0",
+    "zod": "^4.5.4"
   },
   "devDependencies": {
     "@sentry/vite-plugin": "^11.0.0",
@@ -44,15 +83,34 @@
     "@types/qrcode": "^1.5.6",
     "regles-eslint": "workspace:^",
     "vitest": "catalog:",
-    "vitest-localstorage-mock": "^0.1.2"
+    "vitest-localstorage-mock": "^0.1.2",
+    "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.0",
+    "@playwright/test": "^1.65.1",
+    "@types/bcrypt": "^6.0.0",
+    "@types/compression": "^1.8.1",
+    "@types/cookie-session": "^2.0.49",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/on-headers": "^1.0.4",
+    "@types/papaparse": "^5.5.2",
+    "@types/proxy-addr": "^2.0.3",
+    "@types/supertest": "^7.0.0",
+    "adm-zip": "^0.6.0",
+    "knex-pglite": "^0.14.0",
+    "prettier": "catalog:",
+    "supertest": "^7.2.2",
+    "tsc-alias": "^1.9.10",
+    "tsx": "catalog:"
   },
   "imports": {
-    "#server/*": "./src/server/*.ts"
+    "#server/*": "./src/server/*.ts",
+    "#tests/*": "./tests/*.ts"
   },
   "exports": {
-    "./handler": {
-      "types": "./handler.d.ts",
-      "default": "./dist/handler.js"
+    "./rendu": {
+      "types": "./rendu.d.ts",
+      "anssi-portail:vite": "./developpement.mjs",
+      "default": "./rendu.mjs"
     },
     "./contexte": {
       "types": "./contexte.d.ts"
@@ -65,6 +123,7 @@
     "./ParcoursReflexeCyber.svelte": "./src/lib/mini-tests/reflexe-cyber/moteur-de-jeu/ParcoursReflexeCyber.svelte",
     "./QuizVraiFaux.svelte": "./src/lib/mini-tests/vrai-faux/moteur-de-jeu/QuizVraiFaux.svelte",
     "./TestHameconnage.svelte": "./src/lib/mini-tests/hameconnage/TestHameconnage.svelte",
-    "./TestMaturite.svelte": "./src/lib/test-maturite/TestMaturite.svelte"
+    "./TestMaturite.svelte": "./src/lib/test-maturite/TestMaturite.svelte",
+    "./package.json": "./package.json"
   }
 }

@@ -1,5 +1,5 @@
-import type { TypeEntité } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
-import type { RégulationEntité } from '../../../../../back/src/metier/nis2-simulateur/RegulationEntite.valeurs';
+import type { TypeEntité } from '$lib/nis2-simulateur/metier/Regulation.definitions';
+import type { RégulationEntité } from '$lib/nis2-simulateur/metier/RegulationEntite.valeurs';
 
 export const titres: Record<RégulationEntité, Record<TypeEntité, string>> = {
   Regule: {

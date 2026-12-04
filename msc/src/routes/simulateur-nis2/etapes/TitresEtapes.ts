@@ -1,4 +1,4 @@
-import type { TypeEtape } from '../../../../../back/src/metier/nis2-simulateur/InformationsEtape';
+import type { TypeEtape } from '$lib/nis2-simulateur/metier/InformationsEtape';
 
 export const TitresEtapes: Partial<Record<TypeEtape, string>> = {
   activites: 'Activités pratiquées',

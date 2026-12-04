@@ -1,8 +1,8 @@
-import type { SecteurActivite } from '../../../../../back/src/metier/nis2-simulateur/SecteurActivite.definitions';
+import type { SecteurActivite } from '$lib/nis2-simulateur/metier/SecteurActivite.definitions';
 import type {
   SousSecteurActivite,
   SousSecteurAutre,
-} from '../../../../../back/src/metier/nis2-simulateur/SousSecteurActivite.definitions';
+} from '$lib/nis2-simulateur/metier/SousSecteurActivite.definitions';
 
 export const estSousSecteurListe = (sousSecteur?: SousSecteurActivite | SecteurActivite) =>
   !sousSecteur?.startsWith('autre');

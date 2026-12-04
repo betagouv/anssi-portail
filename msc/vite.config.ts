@@ -2,21 +2,36 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import adapter from '@sveltejs/adapter-node';
+import { getRequest } from '@sveltejs/kit/node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig, loadEnv } from 'vite';
 
 import { kitUiPourLeSsr } from './kitUiSsr.preprocess.ts';
 import { résoutPlateforme } from './plateforme.plugin.ts';
+import { prépareRequêteKit } from './requeteKit.mjs';
 import { appEnvDepuisValeur } from './src/lib/app-env.ts';
 import { injecteNonce } from './src/lib/utils/injecteNonce.plugin.ts';
 
 export default defineConfig(({ mode }) => {
-  const env = { ...loadEnv(mode, '..', ['APP_ENV', 'FEATURE_FLAG_']), ...process.env };
+  const adaptateurNode = adapter({ out: 'dist/site', precompress: false });
+  const env = {
+    ...loadEnv(mode, path.resolve(import.meta.dirname, '..'), ['APP_ENV', 'FEATURE_FLAG_']),
+    ...process.env,
+  };
   const kitUI = JSON.parse(
     readFileSync(new URL('./node_modules/@lab-anssi/ui-kit/package.json', import.meta.url), 'utf8')
   );
   return {
+    server: {
+      fs: {
+        allow: [
+          import.meta.dirname,
+          ...['axios', 'contacts-sectoriels'].map((paquet) => path.resolve(import.meta.dirname, '..', paquet, 'dist')),
+        ],
+      },
+    },
+    optimizeDeps: { include: ['@sentry/browser'] },
     css: {
       preprocessorOptions: { scss: { loadPaths: [path.resolve(import.meta.dirname, 'src/styles')] } },
     },
@@ -39,7 +54,16 @@ export default defineConfig(({ mode }) => {
             return { customElement: true };
           }
         },
-        adapter: adapter({ out: 'dist', precompress: false }),
+        adapter: {
+          ...adaptateurNode,
+          vite: {
+            ...adaptateurNode.vite,
+            getRequest: (options) => {
+              const requête = prépareRequêteKit(options.request);
+              return Object.assign(getRequest({ ...options, request: requête }), { msc: requête.msc });
+            },
+          },
+        },
         csp: { mode: 'nonce', directives: { 'script-src': ['self'], 'style-src': ['self'] } },
       }),
       sentryVitePlugin({

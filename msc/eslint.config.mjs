@@ -10,6 +10,10 @@ import { createConfig } from '../eslint.config.base.mjs';
 export default defineConfig(
   globalIgnores(['.svelte-kit/**', 'dist/**', 'static/assets/**']),
   createConfig(import.meta.dirname),
+  {
+    files: ['migrations/**/*.ts', 'commandes/**/*.ts'],
+    rules: { 'no-console': 'off' },
+  },
   ...svelte.configs.recommended,
   { extends: [reglesEslint.configs.svelte] },
   {

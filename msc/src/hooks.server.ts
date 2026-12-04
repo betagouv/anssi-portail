@@ -1,5 +1,6 @@
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { ajouteCors, prévolCors, vérifieAccès } from '#server/politiquesHttp';
+import { dev } from '$app/env';
 
 import type { ContexteMSC } from '../contexte';
 
@@ -7,8 +8,8 @@ import type { ContexteMSC } from '../contexte';
 const styleAnnonceNavigation = "'sha256-S8qMpvofolR8Mpjy4kQvEm7m1q8clzU4dfDH0AmvZjo='";
 
 export const handle: Handle = async ({ event, resolve }) => {
-  const requête = event.platform?.req;
-  if (!requête || !('msc' in requête)) throw new Error('La requête doit passer par Express');
+  const requête = event.platform?.req ?? event.request;
+  if (!('msc' in requête) || !requête.msc) throw new Error('Contexte MSC absent de la requête Node');
   Object.assign(event.locals, requête.msc as ContexteMSC);
   const prévol = prévolCors(event);
   if (prévol) return prévol;
@@ -28,7 +29,7 @@ export const handle: Handle = async ({ event, resolve }) => {
         .replace(/\bscript-src /u, `script-src ${nonce} `)
         .replace(
           /\bstyle-src (?![^;]*'unsafe-inline')/u,
-          `style-src-attr 'unsafe-hashes' ${styleAnnonceNavigation};style-src ${nonce} `
+          `style-src-attr 'unsafe-hashes' ${styleAnnonceNavigation};style-src ${dev ? "'unsafe-inline'" : nonce} `
         )
     );
   }

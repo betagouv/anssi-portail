@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { TypeStructure } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
+  import type { TypeStructure } from '$lib/nis2-simulateur/metier/ChampsSimulateur.definitions';
+
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
   import { TitresEtapes } from './TitresEtapes';
