@@ -19,9 +19,6 @@ import { ressourceResultatsSessionDeGroupe } from '../../../mini-tests/maturite-
 import { ressourceSessionDeGroupe } from '../../../mini-tests/maturite-cyber/ressourceSessionDeGroupe.js';
 import { ressourceSessionsDeGroupe } from '../../../mini-tests/maturite-cyber/ressourceSessionsDeGroupe.js';
 import { ressourceDemandesAide } from '../../../mon-aide-cyber/ressourceDemandesAide.js';
-import { ressourceExigencesNis2 } from '../../../nis2/ressourceExigencesNis2.js';
-import { ressourceExigencesNis2Csv } from '../../../nis2/ressourceExigencesNis2Csv.js';
-import { ressourceSimulateurNis2 } from '../../../nis2/ressourceSimulateurNis2.js';
 import { ressourceAvisParcours } from '../../../ressourceAvisParcours.js';
 import { ressourceFinancements } from '../../../ressourceFinancements.js';
 import { ressourceInformationsCreationCompte } from '../../../ressourceInformationsCreationCompte.js';
@@ -64,11 +61,6 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
   enregistreRoute('/financements', ressourceFinancements(configurationServeur));
 
   enregistreRoute('/guides', ressourceDocumentsGuide(configurationServeur));
-
-  enregistreRoute('/exigences-nis2', ressourceExigencesNis2(configurationServeur));
-  enregistreRoute('/exigences-nis2.csv', ressourceExigencesNis2Csv(configurationServeur));
-
-  enregistreRoute('/simulateur-nis2', ressourceSimulateurNis2(configurationServeur));
 
   enregistreRoute(
     '/cyberdepart/attestation_badge_cyberdepart.zip',

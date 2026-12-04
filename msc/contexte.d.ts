@@ -4,6 +4,10 @@ import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
+  nis2: {
+    simulation: (requête: Request) => Promise<Response>;
+    exigences: (paramètres: URLSearchParams, format: 'json' | 'csv') => Promise<Response>;
+  };
   chargeProfil: () => Promise<unknown>;
   favoris: {
     liste: () => Promise<{ ids: string[]; idListeFavoris?: string } | undefined>;
@@ -40,9 +44,7 @@ export interface ContexteMSC {
   chargeExigencesNis2: () => Promise<unknown[]>;
   chargeStatistiques: () => Promise<unknown>;
   chargeSantéGuides: () => Promise<unknown>;
-  chargeObservatoire: (
-    paramètres: Record<string, string | string[]>
-  ) => Promise<{ erreurs: unknown } | { données: unknown }>;
+  chargeObservatoire: (paramètres: URLSearchParams) => Promise<{ erreurs: unknown } | { données: unknown }>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;
   sessionAuthentifiée: boolean;
   proConnect: {
