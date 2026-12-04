@@ -21,7 +21,6 @@ import {
   fauxAdaptateurOIDC,
   fauxFournisseurDeChemin,
   fauxRapporteur,
-  ressourceFactice,
 } from '../fauxObjets.js';
 import { utilisateurDeTest } from '../mesures/constructeurDUtilisateur.js';
 
@@ -95,15 +94,9 @@ describe('La ressource apres authentification OIDC', () => {
       });
 
       it('sert la page apres-authentification', async () => {
-        let nomPageDemande;
-        fournisseurChemin.jekyll.page = (nomPage) => {
-          nomPageDemande = nomPage;
-          return ressourceFactice();
-        };
+        const réponse = await requeteGet();
 
-        await requeteGet();
-
-        expect(nomPageDemande).toBe('apres-authentification');
+        expect(réponse.text).toContain('id="apres-authentification"');
       });
 
       it("ajoute les informations de l'utilisateur à la session", async () => {
@@ -180,6 +173,7 @@ describe('La ressource apres authentification OIDC', () => {
       const reponse = await requeteGet();
 
       expect(reponse.status).toBe(HttpStatusCode.Forbidden);
+      expect(reponse.text).toContain('sans double authentification');
     });
 
     it("jette une erreur 401 si le cookie AgentConnectInfo n'est pas défini", async () => {

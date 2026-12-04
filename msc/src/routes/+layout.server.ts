@@ -24,6 +24,7 @@ const métadonnées = Object.fromEntries(
 export const load: LayoutServerLoad = async ({ locals }) => {
   return {
     profil: await locals.chargeProfilNavigation(),
+    statutRendu: locals.statutRendu,
     observatoireActivé: locals.observatoireActivé,
     maintenance: locals.maintenance ?? null,
     métadonnéesParChemin: métadonnées,
