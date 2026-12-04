@@ -13,6 +13,7 @@ export interface ContexteMSC {
   chargeKitRelais: () => Promise<KitRelais | undefined>;
   sessionAuthentifiée: boolean;
   chargeProfilNavigation: () => Promise<ProfilNavigation | undefined>;
+  espaceConnectéActivé: boolean;
   observatoireActivé: boolean;
   maintenance?: { jour: string; heure: string };
   rapporteur: { erreur(erreur: unknown, message?: string): void };

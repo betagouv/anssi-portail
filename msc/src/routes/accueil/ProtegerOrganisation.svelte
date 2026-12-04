@@ -1,13 +1,12 @@
 <script lang="ts">
+  import IllustrationProtegerOrganisation from '$msc/accueil/animation/proteger-organisation/IllustrationProtegerOrganisation.svelte';
+  import { récupèreStatistiquesMSC } from '$msc/passerelles/statistiquesMSC';
+  import Bouton from '$msc/ui/Bouton.svelte';
+  import Lien from '$msc/ui/Lien.svelte';
+  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
   import { onMount } from 'svelte';
 
   import { enPropriétéWebC } from '@plateforme/webComponent';
-  import { récupèreStatistiquesMSC } from '@passerelles/statistiquesMSC';
-  import Bouton from '@ui/Bouton.svelte';
-  import Lien from '@ui/Lien.svelte';
-  import MotEnExergue from '@ui/MotEnExergue.svelte';
-
-  import IllustrationProtegerOrganisation from './animation/proteger-organisation/IllustrationProtegerOrganisation.svelte';
 
   let enPause = $state(false);
   let organisationsAccompagnées = $state(0);
@@ -77,8 +76,8 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
-  @use '../../../assets/styles/grille' as *;
+  @use '../../../../front/assets/styles/responsive' as *;
+  @use '../../../../front/assets/styles/grille' as *;
 
   .proteger-organisation {
     padding: var(--padding-section, 6rem 0);

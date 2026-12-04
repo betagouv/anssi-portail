@@ -13,8 +13,6 @@ export const composantsAutorisés: string[] = [
   'equipe-biz-dev',
   'popover-lien-vers-parcours-allege-pour-reflexes-cyber',
   'demande-aide-mon-aide-cyber',
-  'heros-accueil',
-  'proteger-organisation',
   'illustration-connexion-inscription',
   'conseils-cyber',
   'entete-site',

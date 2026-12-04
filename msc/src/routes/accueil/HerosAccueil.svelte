@@ -1,11 +1,13 @@
 <script lang="ts">
-  import { profilStore } from '@stores/profil.store';
-  import Bouton from '@ui/Bouton.svelte';
-  import Lien from '@ui/Lien.svelte';
-  import MachineAEcrireRotative from '@ui/MachineAEcrireCyclique.svelte';
-  import Surlignage from '@ui/Surlignage.svelte';
+  import { utiliseProfil } from '$msc/stores/profil.store';
+  import Bouton from '$msc/ui/Bouton.svelte';
+  import Lien from '$msc/ui/Lien.svelte';
+  import MachineAEcrireRotative from '$msc/ui/MachineAEcrireCyclique.svelte';
+  import Surlignage from '$msc/ui/Surlignage.svelte';
 
   import IllustrationHeros from './animation/heros/IllustrationHeros.svelte';
+
+  const profilStore = utiliseProfil();
 
   const phrasesAnimées = [
     'mon activité',
@@ -72,8 +74,8 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
-  @use '../../../assets/styles/grille' as *;
+  @use '../../../../front/assets/styles/responsive' as *;
+  @use '../../../../front/assets/styles/grille' as *;
 
   dsfr-container {
     background-color: var(--background-flat-blue-france);

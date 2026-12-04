@@ -1,5 +1,6 @@
 <script lang="ts">
-  import IllustrationAnimee from '../IllustrationAnimee.svelte';
+  import IllustrationAnimee from '$msc/accueil/animation/IllustrationAnimee.svelte';
+
   import Association from './Association.svelte';
   import DPO from './DPO.svelte';
   import DSI from './DSI.svelte';
