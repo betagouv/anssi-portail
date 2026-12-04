@@ -28,9 +28,9 @@
     <PointsAttention resumes={resultat.pointsAttention.resumes} precisions={resultat.pointsAttention.precisions} />
   </div>
 
-  {#if resultat.regulation === 'Regule'}
-    <EtMaintenant />
+  <EtMaintenant niveauDeRégulation={resultat.regulation} />
 
+  {#if resultat.regulation === 'Regule'}
     <div class="cartes">
       <dsfr-card
         title="Accéder à la liste d'exigences applicables à ReCyF (NIS&nbsp;2)"
