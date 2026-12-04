@@ -5,7 +5,11 @@
   import LienObservatoire from '$msc/navigation/LienObservatoire.svelte';
   import Navigation from '$msc/navigation/Navigation.svelte';
 
-  let { chemin, observatoireActivé }: { chemin: string; observatoireActivé: boolean } = $props();
+  let {
+    chemin,
+    observatoireActivé,
+    sansNavigation = false,
+  }: { chemin: string; observatoireActivé: boolean; sansNavigation?: boolean } = $props();
 </script>
 
 <DsfrSkipLink
@@ -38,7 +42,9 @@
   </div>
 {/snippet}
 {#snippet navigation()}
-  <div id="navigation"><Navigation cheminRelatif={chemin} /></div>
+  <div id="navigation">
+    {#if !sansNavigation}<Navigation cheminRelatif={chemin} />{/if}
+  </div>
 {/snippet}
 
 <DsfrHeader
@@ -54,7 +60,7 @@
   brandTagline="Innovation ANSSI"
   hasToolLinks
   menuId="menu-burger-mobile"
-  hasNavigation
+  hasNavigation={!sansNavigation}
   navigationId="menu-principal"
   {...{ headerbadge, toolLinksSlot, modalToolLinks, beforetoolslinks, beforenavbarbuttons, navigation }}
 />

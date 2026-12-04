@@ -25,7 +25,9 @@
   interface Props {
     mode?: 'autonome';
     urlBase?: string;
-    navigue?: (destination: 'session-groupe' | `resultats-session-groupe?code=${string}`) => void | Promise<void>;
+    navigue?: (
+      destination: 'ma-maturite' | 'session-groupe' | `resultats-session-groupe?code=${string}`
+    ) => void | Promise<void>;
   }
 
   let { mode, urlBase = '', navigue = (destination) => window.location.assign(`/${destination}`) }: Props = $props();
@@ -99,7 +101,7 @@
     const { id } = reponse.data;
     const estConnecte = mode !== 'autonome' && !!$profil;
     if (estConnecte) {
-      window.location.href = '/ma-maturite';
+      await navigue('ma-maturite');
     } else {
       enregistreIdResultatTestPourRevendication(id);
       afficheResultats = true;

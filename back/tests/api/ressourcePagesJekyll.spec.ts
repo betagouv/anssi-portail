@@ -4,22 +4,15 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { FournisseurChemin } from '@api/fournisseurChemin.js';
 import { creeServeur } from '@api/msc/index.js';
 
-import { configurationDeTestDuServeur, fauxFournisseurDeChemin, ressourceFactice } from './fauxObjets.js';
+import { configurationDeTestDuServeur } from './fauxObjets.js';
 
-describe('La ressource pages jekyll', () => {
+describe('Les pages publiques MSC', () => {
   let serveur: Express;
-  let fournisseurChemin: FournisseurChemin;
 
   beforeEach(() => {
-    fournisseurChemin = fauxFournisseurDeChemin;
-
-    serveur = creeServeur({
-      ...configurationDeTestDuServeur,
-      fournisseurChemin,
-    });
+    serveur = creeServeur(configurationDeTestDuServeur);
   });
 
   it('redirige l’ancien lien de financement uniquement sur la liste', async () => {
@@ -54,18 +47,6 @@ describe('La ressource pages jekyll', () => {
 
       expect(reponse.headers['content-type']).toBeDefined();
       expect(reponse.headers['content-type']).toMatch(/html/);
-    });
-
-    it('sers le fichier html de jekyll', async () => {
-      let nomPageDemande: string;
-      fournisseurChemin.jekyll.page = (nomPage: string) => {
-        nomPageDemande = nomPage;
-        return ressourceFactice();
-      };
-
-      await request(serveur).get('/favoris-partages/monSuperId');
-
-      expect(nomPageDemande!).toBe('favoris-partages');
     });
   });
 
@@ -112,7 +93,6 @@ describe('La ressource pages jekyll', () => {
     const serveurAvecObservatoire = (actif: boolean) =>
       creeServeur({
         ...configurationDeTestDuServeur,
-        fournisseurChemin,
         adaptateurEnvironnement: {
           ...configurationDeTestDuServeur.adaptateurEnvironnement,
           fonctionnalites: {

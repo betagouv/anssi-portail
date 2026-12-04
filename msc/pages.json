@@ -195,5 +195,24 @@
     "titreHtml": "Mon organisation a pris son Cyberdépart !",
     "image": "/assets/images/banniere-cyberdepart-generique.png",
     "sansCadre": true
+  },
+  "ma-maturite": {
+    "titreHtml": "Votre maturité cyber | MesServicesCyber",
+    "modifiéLe": "2025-12-05"
+  },
+  "gestion-guides": {
+    "titreHtml": "Ajout d’un document de guide | MesServicesCyber"
+  },
+  "parcours-complet": {
+    "titreHtml": "Parcours de sécurisation | MesServicesCyber",
+    "modifiéLe": "2026-08-11"
+  },
+  "favoris": {
+    "titreHtml": "Vos favoris | MesServicesCyber"
+  },
+  "tableau-de-bord": {
+    "titreHtml": "Tableau de bord | MesServicesCyber",
+    "modifiéLe": "2026-11-17",
+    "sansNavigation": true
   }
 }
