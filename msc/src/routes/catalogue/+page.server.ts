@@ -12,5 +12,5 @@ const repartition = lireYaml(catégories) as RepartitionParBesoin;
 export const load: PageServerLoad = async ({ locals }) => ({
   itemsCyber: itemsCyber as ItemCyber[],
   repartition,
-  guides: (await locals.chargeGuidesCatalogue()) as Guide[],
+  guides: ((await locals.contenus.guidesPubliés([])) ?? []) as Guide[],
 });
