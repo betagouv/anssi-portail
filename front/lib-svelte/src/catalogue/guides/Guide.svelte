@@ -18,10 +18,10 @@
   import BadgesDeCollections from './BadgesDeCollections.svelte';
   import BoutonsDocumentsGuide from './BoutonsDocumentsGuide.svelte';
   import EncartLienVersParcoursComplet from './EncartLienVersParcoursComplet.svelte';
-  import EncartLienVersParcoursCyberdépart from './EncartLienVersParcoursCyberdepart.svelte';
   import { decodeEntitesHtml, guidePourCarteItem } from './guide';
   import InciteASAbonner from './InciteASAbonner.svelte';
   import ListeGuideMemeCollection from './ListeGuideMemeCollection.svelte';
+  import PopoverLienVersParcoursAllégé from './PopoverLienVersParcoursAllege.svelte';
 
   type Props = {
     guideInitial?: Guide;
@@ -96,7 +96,7 @@
     }
   });
 
-  const guidesAyantUneModaleParcoursAllégé = new Set([
+  const guidesAyantUnPopoverParcoursAllégé = new Set([
     '/guides/guide-dhygiene-informatique',
     '/guides/recommandations-relatives-lauthentification-multifacteur-et-aux-mots-de-passe',
     '/guides/bonnes-pratiques-lusage-des-professionnels-en-deplacement',
@@ -215,8 +215,8 @@
       </div>
     </div>
   </dsfr-container>
-  {#if guidesAyantUneModaleParcoursAllégé.has(guide.id)}
-    <EncartLienVersParcoursCyberdépart />
+  {#if guidesAyantUnPopoverParcoursAllégé.has(guide.id)}
+    <PopoverLienVersParcoursAllégé />
   {:else if guidesAyantUneModaleParcoursComplet.has(guide.id)}
     <EncartLienVersParcoursComplet />
   {/if}
