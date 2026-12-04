@@ -120,4 +120,4 @@ liens:
   <li>1 affiche et 1 flyer à partager auprès de tous vos collaborateurs et collaboratrices.</li>
 </ul>
 
-{% include composant-svelte.html id="encart-parcours-cyberdepart-pour-rc" %}
+{% include composant-svelte.html id="popover-lien-vers-parcours-allege-pour-reflexes-cyber" %}
