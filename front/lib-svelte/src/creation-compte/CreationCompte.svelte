@@ -29,6 +29,7 @@
   const modeleTelephone = '^0\\d{9}$';
   let departements: Departement[] = $state([]);
   let domaineDeSpécialitéEnErreur = $state<boolean>(false);
+  let cguEnErreur = $state<boolean>(false);
 
   let token: string | undefined = $state();
   const redirectUrl = stockageDeSession.getItem('pagePostConnexion');
@@ -76,8 +77,13 @@
 
   let enCoursEnvoi = $state(false);
   let estEnErreur = $state(false);
+  let cguAcceptees = $state(false);
 
   const valide = async () => {
+    if (!formulaireInscription.cguAcceptees) {
+      cguEnErreur = true;
+      return;
+    }
     if (formulaireCourant?.estValide()) {
       try {
         enCoursEnvoi = true;
@@ -112,6 +118,7 @@
 
   $effect(() => {
     formulaireInscription.siretEntite = informationsProfessionnelles.organisation?.siret || organisation?.siret;
+    formulaireInscription.cguAcceptees = cguAcceptees;
     if (domaineDeSpécialitéEnErreur) {
       domaineDeSpécialitéEnErreur = domainesSpecialite.length === 0;
     }
@@ -233,7 +240,14 @@
               ></CaseACocher>
             </div>
             <div class="case-a-cocher">
-              <CaseACocher id="cguAcceptees" nom="cguAcceptees" bind:coché={formulaireInscription.cguAcceptees} requis>
+              <CaseACocher
+                id="cguAcceptees"
+                nom="cguAcceptees"
+                bind:coché={cguAcceptees}
+                enErreur={cguEnErreur && !cguAcceptees}
+                messageErreur="Vous devez accepter les conditions générales d'utilisation pour continuer."
+                requis
+              >
                 <span class="requis">
                   J'accepte les&nbsp;<Lien href="/cgu" libelle=" conditions générales d'utilisation" neutre></Lien>
                   de MesServicesCyber
