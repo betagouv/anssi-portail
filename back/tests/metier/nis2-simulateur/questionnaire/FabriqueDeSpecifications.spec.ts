@@ -675,10 +675,7 @@ describe('La fabrique de spécifications', () => {
   });
 
   describe("pour les « Points d'attention »", () => {
-    const tousLesResumes: [string, ResumesPointsAttention][] = [
-      ['#NumeriqueUE', 'NumeriqueUE'],
-      ['#RepresentantUE', 'RepresentantUE'],
-    ];
+    const tousLesResumes: [string, ResumesPointsAttention][] = [['#NumeriqueUE', 'NumeriqueUE']];
 
     it.each(tousLesResumes)(`comprend le résumé $0`, (cleCsv, resumeAttendu) => {
       const specs: Specifications = fabrique.transforme(
