@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte';
   import type { ClassValue } from 'svelte/elements';
 
-  import { fabriqueFilAriane, type PropriétésFilAriane } from './filAriane';
+  import type { PropriétésFilAriane } from './filAriane';
   import FilAriane from './FilAriane.svelte';
 
   type Props = {
@@ -30,13 +30,12 @@
     illustration,
     class: className,
   }: Props = $props();
-  const segmentsFilAriane = $derived(fabriqueFilAriane(propriétésFilAriane));
 </script>
 
-<div class={['section-hero', className]} class:avecFilAriane={!!segmentsFilAriane?.length}>
+<div class={['section-hero', className]} class:avecFilAriane={!!propriétésFilAriane}>
   <dsfr-container>
-    {#if segmentsFilAriane?.length}
-      <FilAriane segments={segmentsFilAriane} />
+    {#if propriétésFilAriane}
+      <FilAriane {propriétésFilAriane} />
     {/if}
 
     <div class="conteneur">

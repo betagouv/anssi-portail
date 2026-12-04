@@ -18,6 +18,7 @@ const composants = new Set([
   'DsfrSegmented',
   'DsfrSkipLink',
   'DsfrTag',
+  'Reactions',
 ]);
 
 // Ces composants sont rendus dans le DOM de la page. SvelteKit doit pouvoir extraire leur CSS pour le SSR.

@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { Reactions } from '@lab-anssi/ui-kit';
   import axios from 'axios';
+  import { Reactions } from '@lab-anssi/ui-kit';
+  import { onMount } from 'svelte';
 
   type Props = {
     clé: string;
@@ -11,12 +12,26 @@
   };
   let { clé, cible, urlDeBase, réactions, variant = 'tertiaire' }: Props = $props();
 
+  const id = $props.id();
+  let conteneur: HTMLDivElement;
+  let monté = $state(false);
+  onMount(() => {
+    // Le kit donne le même identifiant au popover de chaque carte.
+    const bouton = conteneur.querySelector<HTMLButtonElement>('button[popovertarget]');
+    const popover = conteneur.querySelector<HTMLElement>('[popover]');
+    if (bouton && popover) {
+      popover.id = id + '-popover';
+      bouton.setAttribute('popovertarget', popover.id);
+    }
+    monté = true;
+  });
+
   let reactions = $derived(
     ['❤️', '🔥', '👍'].map((typeReaction) => ({
       id: typeReaction,
       emoji: typeReaction,
       compteur: réactions[typeReaction] ?? 0,
-      actif: localStorage.getItem(`${clé}_${typeReaction}`) === 'true',
+      actif: monté && localStorage.getItem(`${clé}_${typeReaction}`) === 'true',
     }))
   );
 
@@ -31,7 +46,6 @@
   };
 
   const ajouteReaction = async (id: string) => {
-    console.log(id);
     reactions = reactions.map((reaction) => ({
       ...reaction,
       compteur: reaction.id === id ? reaction.compteur + 1 : reaction.compteur,
@@ -39,7 +53,7 @@
     }));
     localStorage.setItem(`${clé}_${id}`, 'true');
     metAJourRéactions();
-    const url = `${urlDeBase[-1] === '/' ? urlDeBase.slice(0, -1) : urlDeBase}/${cible}/${id}`;
+    const url = `${urlDeBase.replace(/\/$/u, '')}/${cible}/${id}`;
     await axios.post(url);
   };
 
@@ -51,15 +65,15 @@
     }));
     localStorage.removeItem(`${clé}_${id}`);
     metAJourRéactions();
-    const url = `${urlDeBase[-1] === '/' ? urlDeBase.slice(0, -1) : urlDeBase}/${cible}/${id}`;
+    const url = `${urlDeBase.replace(/\/$/u, '')}/${cible}/${id}`;
     await axios.delete(url);
   };
 </script>
 
-<div class="reactions">
+<div class="reactions" bind:this={conteneur}>
   <Reactions
     tooltipTexte="Ajouter une réaction"
-    tooltipId="tooltip-reaction"
+    tooltipId={id}
     {variant}
     {reactions}
     onajouteReaction={ajouteReaction}

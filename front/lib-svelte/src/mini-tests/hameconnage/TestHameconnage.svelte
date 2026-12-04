@@ -2,7 +2,6 @@
   import Alerte from '@ui/Alerte.svelte';
   import CanonAConfetti from '@ui/CanonAConfetti.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
-  import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
 
   import BoiteMail from './BoiteMail.svelte';
@@ -27,10 +26,10 @@
 {#if modeWebc !== 'autonome'}
   <dsfr-container class={$scoreFinalAffiché ? 'score-final' : classeAvecRéponseUtilisateur}>
     <FilAriane
-      segments={fabriqueFilAriane({
+      propriétésFilAriane={{
         feuille: 'Hameçonnage : saurez-vous distinguer le mail légitime du faux&nbsp;?',
         parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
-      })}
+      }}
     />
   </dsfr-container>
 {/if}

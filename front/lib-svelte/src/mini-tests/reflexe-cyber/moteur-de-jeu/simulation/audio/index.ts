@@ -1,4 +1,3 @@
-import { estServeur } from '@plateforme/environnement';
 import { requêteMédiaMobile } from '@utils/rendu.svelte';
 
 import { sonothèque } from './sonotheque';
@@ -14,7 +13,7 @@ type FenêtreAvecWebkitAudioContext = Window &
 let contexteAudio: AudioContext | undefined;
 
 export const prépareAudio = async (): Promise<AudioContext | undefined> => {
-  if (estServeur || window.matchMedia(requêteMédiaMobile).matches) return;
+  if (typeof window === 'undefined' || window.matchMedia(requêteMédiaMobile).matches) return;
 
   const ConstructeurAudioContext = window.AudioContext || (window as FenêtreAvecWebkitAudioContext).webkitAudioContext;
   if (!ConstructeurAudioContext) return;

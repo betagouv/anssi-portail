@@ -19,7 +19,6 @@
 
   import { publieRéponseQuestionnaireVraiFaux } from '@passerelles/mini-tests/publicationReponses';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
-  import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
 
   import Question from './question/Question.svelte';
@@ -72,10 +71,10 @@
 {#if modeWebc !== 'autonome'}
   <dsfr-container class={mode}>
     <FilAriane
-      segments={fabriqueFilAriane({
+      propriétésFilAriane={{
         feuille: 'Cyber&shy;attaques&nbsp;: saurez-vous démêler le vrai du faux&nbsp;?',
         parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
-      })}
+      }}
     />
   </dsfr-container>
 {/if}
