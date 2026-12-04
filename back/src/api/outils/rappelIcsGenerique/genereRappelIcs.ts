@@ -22,5 +22,6 @@ export const génèreRappelIcs = async (rappel: RappelAnnuel, adaptateurHorloge:
     ],
   };
   const évènement = await createEventsAsync([configurationÉvènement]);
-  return évènement.value as string;
+  // La bibliothèque ics omet les unités nulles, y compris pour un déclenchement au début de l’évènement.
+  return (évènement.value as string).replace('\r\nTRIGGER:-PT\r\n', '\r\nTRIGGER:PT0S\r\n');
 };

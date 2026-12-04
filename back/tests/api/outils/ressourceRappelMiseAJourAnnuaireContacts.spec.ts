@@ -83,7 +83,7 @@ describe("La ressource du rappel de mise à jour de l'annuaire des contacts", ()
       expect(lignes[26]).toBe('ACTION:DISPLAY');
       expect(lignes[27]).toBe("DESCRIPTION:RAPPEL : mettre à jour l'annuaire de contacts en cas de crise c");
       expect(lignes[28]).toBe('\tyber');
-      expect(lignes[29]).toBe('TRIGGER:-PT');
+      expect(lignes[29]).toBe('TRIGGER:PT0S');
       expect(lignes[30]).toBe('END:VALARM');
       expect(lignes[31]).toBe('END:VEVENT');
       expect(lignes[32]).toBe('END:VCALENDAR');

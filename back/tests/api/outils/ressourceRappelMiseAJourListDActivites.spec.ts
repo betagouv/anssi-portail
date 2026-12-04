@@ -84,7 +84,7 @@ describe('La ressource du rappel de mise à jour de la liste des activités', ()
       expect(lignes[27]).toBe('BEGIN:VALARM');
       expect(lignes[28]).toBe('ACTION:DISPLAY');
       expect(lignes[29]).toBe("DESCRIPTION:RAPPEL : mettre à jour la liste d'activités");
-      expect(lignes[30]).toBe('TRIGGER:-PT');
+      expect(lignes[30]).toBe('TRIGGER:PT0S');
       expect(lignes[31]).toBe('END:VALARM');
       expect(lignes[32]).toBe('END:VEVENT');
       expect(lignes[33]).toBe('END:VCALENDAR');
