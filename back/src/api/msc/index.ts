@@ -50,7 +50,7 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
 
   enregistreLesRedirections(app);
   const délègue = délégationSvelteKit(configurationServeur);
-  enregistreConnexionSvelteKit(app, délègue);
+  enregistreConnexionSvelteKit(app, configurationServeur, délègue);
   enregistreLAuthentification(app, configurationServeur);
   enregistreLesFichiersStatiques(app, fournisseurChemin);
   enregistreLesAssetsKit(app);

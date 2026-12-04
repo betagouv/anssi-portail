@@ -25,8 +25,11 @@
   let avisVisible = $state(false);
   const cdn =
     'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com/' + import.meta.env.VERSION_KIT_UI;
+  const connecté = $derived(!!data.profil);
+  $effect(() => {
+    if (connecté) void verifieResultatTestARevendiquer();
+  });
   onMount(() => {
-    if (data.profil) void verifieResultatTestARevendiquer();
     const avis = new ControleAvisUtilisateur({
       dureeMinimumEnSecondes: data.delaiAvis,
       entrepotAvisUtilisateur: entrepotNavigateurAvisUtilisateur,
@@ -75,7 +78,7 @@
   {#if data.sentry}<meta id="script-sentry" data-dsn={data.sentry} data-environnement={data.environnementSentry} />{/if}
 </svelte:head>
 <Metadonnees origine={data.origine} />
-{#if data.métadonnéesParChemin[page.url.pathname.slice(1)]?.sansCadre}
+{#if data.statutRendu === 200 && data.métadonnéesParChemin[page.url.pathname.slice(1)]?.sansCadre}
   <main id="contenu">{@render children()}</main>
 {:else}
   {@const métadonnées = data.métadonnéesParChemin[page.url.pathname.slice(1)]}

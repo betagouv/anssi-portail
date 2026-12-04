@@ -6,7 +6,14 @@
   const meta = $derived(page.data.métadonnéesParChemin?.[page.url.pathname.slice(1)]);
   const seo = $derived(page.data.seo);
   const nom = $derived(seo?.nom ?? meta?.titre ?? 'MesServicesCyber');
-  const titre = $derived(seo?.titre ?? meta?.titreHtml ?? nom + ' | MesServicesCyber');
+  const titreErreur = $derived(
+    page.status === 404 || page.data.statutRendu === 404
+      ? 'Page introuvable | MesServicesCyber'
+      : page.status === 403
+        ? 'Accès refusé | MesServicesCyber'
+        : undefined
+  );
+  const titre = $derived(titreErreur ?? seo?.titre ?? meta?.titreHtml ?? nom + ' | MesServicesCyber');
   const description = $derived(seo?.description ?? meta?.description ?? '');
   const canonique = $derived(origine + page.url.pathname);
   const image = $derived(origine + (meta?.image ?? '/assets/images/logo-anssi.png'));
