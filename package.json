@@ -42,7 +42,7 @@
     "@types/node": "catalog:",
     "clever-tools": "^5.3.0",
     "concurrently": "^10.0.0",
-    "eslint": "10.15.0",
+    "eslint": "10.16.0",
     "knip": "^6.46.1",
     "prettier": "catalog:",
     "prettier-plugin-svelte": "^4.0.0",
