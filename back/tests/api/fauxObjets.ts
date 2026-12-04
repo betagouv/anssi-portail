@@ -32,7 +32,6 @@ import { AdaptateurProfilAnssi } from '@infra/adaptateurProfilAnssi.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMemoire.js';
 import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMemoire.js';
-import { AdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
 import { AdaptateurObservatoireMACMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMACMemoire.js';
 import { AdaptateurObservatoireMenaceCyber } from '@infra/observatoireDesDonnees/adaptateurObservatoireMenaceCyberMemoire.js';
@@ -66,7 +65,7 @@ export const fauxRapporteur: Rapporteur = {
   erreur: () => {},
 };
 
-export const ressourceFactice = (): string => join(process.cwd(), 'tests', 'ressources', 'factice.html');
+const ressourceFactice = (): string => join(process.cwd(), 'tests', 'ressources', 'factice.html');
 export const typstFactice = (): string => join(process.cwd(), 'tests', 'ressources', 'factice.typ');
 export const fauxFournisseurDeChemin: FournisseurChemin = {
   front: {
@@ -147,18 +146,9 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
     modèleSuiviDesDéparts: () =>
       join(process.cwd(), 'src', 'api', 'outils', 'modeleSuiviDesDeparts', 'modele-suivi-des-departs.docx'),
   },
-  jekyll: {
-    page403: () => ressourceFactice(),
-    page404: () => ressourceFactice(),
-    pageMaintenance: () => ressourceFactice(),
-    robotsTxt: () => ressourceFactice(),
-    llmsTxt: () => ressourceFactice(),
-    page: (_nom: string) => ressourceFactice(),
-    composantSvelteCompilé: (_nom: string) => ressourceFactice(),
-
+  statique: {
     assets: () => ressourceFactice(),
     scripts: () => ressourceFactice(),
-    libSvelte: () => ressourceFactice(),
     favicon: () => ressourceFactice(),
   },
 };
@@ -188,10 +178,6 @@ export const fauxAdaptateurOIDC: AdaptateurOIDC = {
 export const fauxAdaptateurJWT: AdaptateurJWT = {
   genereToken: (_: Record<string, unknown>) => '',
   decode: (_: string) => ({}),
-};
-
-export const fauxAdaptateurEnrichissement: AdaptateurEnrichissement = {
-  enrichisAvecComposants: async (contenuPage) => contenuPage,
 };
 
 const fausseOrganisation = {
@@ -239,7 +225,6 @@ const entrepotUtilisateur = new EntrepotUtilisateurMemoire();
 const CINQ_MINUTES = Temporal.Duration.from({ minutes: 5 });
 
 export const fauxAdaptateurEnvironnement: AdaptateurEnvironnement = {
-  versionDeConstruction: () => '',
   chiffrement: {
     cleChaCha20Hex: () => 'uneCléCha20Hex',
   },
@@ -351,15 +336,7 @@ export const fauxAdaptateurEnvironnement: AdaptateurEnvironnement = {
   },
 };
 
-const vraiMiddleware = fabriqueMiddleware({
-  adaptateurJWT: fauxAdaptateurJWT,
-  fournisseurChemin: fauxFournisseurDeChemin,
-  adaptateurEnvironnement: fauxAdaptateurEnvironnement,
-  adaptateurEnrichissement: fauxAdaptateurEnrichissement,
-});
-
 export const fauxMiddleware: Middleware = {
-  ajouteMethodeEnrichissement: vraiMiddleware.ajouteMethodeEnrichissement,
   positionneLesCsp: () => async (_, __, suite) => {
     suite();
   },
@@ -373,7 +350,6 @@ export const fauxMiddleware: Middleware = {
     suite();
   },
   ajouteUtilisateurARequete: (_, __) => async (_, __, suite) => suite(),
-  verifieModeMaintenance: async (_, __, suite) => suite(),
 };
 
 const fauxAdaptateurMonAideCyber = adaptateurMonAideCyberVide();
@@ -515,7 +491,10 @@ export const configurationDeTestDuServeur: ConfigurationServeur = {
   fournisseurChemin: fauxFournisseurDeChemin,
   generateurCodeSessionDeGroupe: fauxGenerateurCodeSessionDeGroupe,
   messagerieInstantanee: fausseMessagerieInstantanee,
-  middleware: vraiMiddleware,
+  middleware: fabriqueMiddleware({
+    adaptateurJWT: fauxAdaptateurJWT,
+    adaptateurEnvironnement: fauxAdaptateurEnvironnement,
+  }),
   reseau: {
     trustProxy: 0,
     maxRequetesParMinutes: 10,

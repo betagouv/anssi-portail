@@ -11,7 +11,6 @@ import { fournisseurChemin } from '@api/fournisseurChemin.js';
 import { fabriqueMiddleware } from '@api/middlewares/middleware.js';
 import { creeServeur } from '@api/msc/index.js';
 import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
-import { fabriqueAdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
 
 // Les objets de test (`back/tests`) résolvent leurs fichiers depuis `back/` dès leur import :
@@ -33,19 +32,6 @@ for (const guide of donneesTestsAccessibilite.guides) await entrepotGuide.ajoute
 for (const financement of donneesTestsAccessibilite.financements) await entrepotFinancement.ajoute(financement);
 for (const article of donneesTestsAccessibilite.articles) await entrepôtArticle.ajoute(article);
 
-const { entrepotExigence, entrepôtContact } = configurationDeTestDuServeur;
-
-const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
-  adaptateurEnvironnement,
-  fournisseurChemin,
-  entrepotGuide,
-  entrepotExigence,
-  entrepotFinancement,
-  entrepôtArticle,
-  entrepôtContact,
-  rapporteurConsole
-);
-
 const jwt = adaptateurJWT(adaptateurEnvironnement);
 
 const configuration: ConfigurationServeur = {
@@ -56,9 +42,7 @@ const configuration: ConfigurationServeur = {
   fournisseurChemin,
   middleware: fabriqueMiddleware({
     adaptateurJWT: jwt,
-    fournisseurChemin,
     adaptateurEnvironnement,
-    adaptateurEnrichissement,
   }),
   entrepotGuide,
   entrepotFinancement,

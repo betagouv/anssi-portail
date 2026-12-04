@@ -5,8 +5,4 @@ declare namespace Express {
   }
 
   export type CorpsDeRequeteTypee<T> = import('express').Request<Record<string, unknown>, unknown, T>;
-
-  export interface Response {
-    envoieFichierEnrichi: (chemin: string) => Promise<void>;
-  }
 }
