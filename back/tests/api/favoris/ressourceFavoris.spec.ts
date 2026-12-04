@@ -16,7 +16,6 @@ import {
   configurationDeTestDuServeur,
   fauxAdaptateurEnvironnement,
   fauxAdaptateurJWT,
-  fauxMiddleware,
   fauxRapporteur,
 } from '../fauxObjets.js';
 import { hectorDurant, jeanneDupont } from '../objetsPretsALEmploi.js';
@@ -50,22 +49,8 @@ describe('La ressource des services et ressources favoris', () => {
   });
 
   describe('Sur requête POST', () => {
-    it('utilise le middleware de verification de JWT', async () => {
-      let middelwareAppele = false;
-      serveur = creeServeur({
-        ...configurationDeTestDuServeur,
-        middleware: {
-          ...fauxMiddleware,
-          verifieJWT: async (_, __, suite) => {
-            middelwareAppele = true;
-            suite();
-          },
-        },
-      });
-
-      await request(serveur).post('/api/favoris').send({ idItemCyber: '' });
-
-      expect(middelwareAppele).toBe(true);
+    it('refuse la requête en l’absence de session', async () => {
+      await request(serveur).post('/api/favoris').send({ idItemCyber: 'exemple' }).expect(HttpStatusCode.Unauthorized);
     });
 
     it("retourne 400 si l'id est vide", async () => {
@@ -92,23 +77,8 @@ describe('La ressource des services et ressources favoris', () => {
   });
 
   describe('Sur requête GET', () => {
-    it('utilise le middleware de verification de JWT', async () => {
-      let middelwareAppele = false;
-      serveur = creeServeur({
-        ...configurationDeTestDuServeur,
-        middleware: {
-          ...fauxMiddleware,
-          verifieJWT: async (_, __, suite) => {
-            middelwareAppele = true;
-            suite();
-          },
-        },
-        entrepotFavori,
-      });
-
-      await request(serveur).get('/api/favoris');
-
-      expect(middelwareAppele).toBe(true);
+    it('refuse la requête en l’absence de session', async () => {
+      await request(serveur).get('/api/favoris').expect(HttpStatusCode.Unauthorized);
     });
 
     it("retourne les favoris de l'utilisateur connecté", async () => {

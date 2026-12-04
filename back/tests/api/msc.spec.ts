@@ -52,22 +52,18 @@ describe('La configuration de notre serveur', () => {
     expect(réponse.headers.location).toBe('/');
   });
 
-  it('redirige vers une url sans slashs finaux', async () => {
+  it.each([
+    ['/catalogue/', '/catalogue'],
+    ['/catalogue/?param=value', '/catalogue?param=value'],
+  ])('redirige %s vers %s', async (chemin, destination) => {
     const serveur = creeServeur(configurationDeTestDuServeur);
 
-    const réponse = await request(serveur).get('/catalogue/');
+    const réponse = await request(serveur).get(chemin);
 
     expect(réponse.statusCode).toBe(HttpStatusCode.PermanentRedirect);
-    expect(réponse.headers.location).toBe('/catalogue');
-  });
-
-  it('redirige vers une url avec paramètres de requête sans slashs finaux', async () => {
-    const serveur = creeServeur(configurationDeTestDuServeur);
-
-    const réponse = await request(serveur).get('/catalogue/?param=value');
-
-    expect(réponse.statusCode).toBe(HttpStatusCode.PermanentRedirect);
-    expect(réponse.headers.location).toBe('/catalogue?param=value');
+    expect(new URL(réponse.headers.location, réponse.request.url).href).toBe(
+      new URL(destination, réponse.request.url).href
+    );
   });
 
   it("redirige vers l'URL voulue sans slash final", async () => {

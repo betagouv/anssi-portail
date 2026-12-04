@@ -1,15 +1,12 @@
 import { fileURLToPath } from 'node:url';
-import cors from 'cors';
 import express, { type Express, type RequestHandler } from 'express';
+import jsonwebtoken from 'jsonwebtoken';
 
 import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
 import type { ContexteMSC } from '@anssi-portail/msc/contexte';
-import pages from '@anssi-portail/msc/pages.json' with { type: 'json' };
 
-import { outils } from '@metier/outils/outils.js';
 import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
-import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
 import { annuaire } from '../../annuaire/annuaire.js';
 import { chargeDocumentPublic } from '../../chargeDocumentPublic.js';
@@ -26,6 +23,7 @@ import { proConnect } from '../../oidc/proConnect.js';
 import { apiOutils } from '../../outils/apiOutils.js';
 import { previsionMaintenance } from '../../previsionMaintenance.js';
 import { préparePageConnexion } from '../../ressourcePageConnexion.js';
+import { detruisSession } from '../../session.js';
 import { sitemap } from '../../sitemap.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
 import { apiComptes } from '../apiComptes.js';
@@ -33,45 +31,9 @@ import { chargeObservatoire } from '../chargeObservatoire.js';
 import { contenus } from '../contenus.js';
 import { favoris } from '../favoris.js';
 import { chargeProfil } from '../profil.js';
-import { cheminsPublications, publications } from '../publications.js';
+import { publications } from '../publications.js';
 
-const routesPostSvelteKit = [
-  ...cheminsPublications,
-  '/api/favoris',
-  '/api/simulateur-nis2',
-  '/api/resultats-test',
-  '/api/sessions-groupe',
-  '/api/utilisateurs',
-  '/evenements/campagne-de-sensibilisation-telechargee',
-  '/api/mon-aide-cyber/demandes-aide',
-  '/api/avis-parcours',
-];
-const priseEnCompte = /^\/api\/mesures\/[^/]+\/prise-en-compte\/?$/u;
-const cheminDocuments = /^\/api\/guides\/[^/]+\/documents\/?$/u;
-const cheminDocument = /^\/api\/guides\/[^/]+\/documents\/[^/]+\/?$/u;
-export const estDeleteSvelteKit = (chemin: string) => cheminDocument.test(chemin);
-const avisArticle = /^\/api\/articles\/[^/]+\/avis\/?$/u;
-const avisMesure = /^\/api\/mesures\/[^/]+\/avis\/?$/u;
-export const estPutSvelteKit = (chemin: string) => cheminRésultatMaturité.test(chemin) || priseEnCompte.test(chemin);
-const cheminRésultatMaturité = /^\/api\/resultats-test\/[^/]+\/?$/u;
-const cheminRetourOutil = /^\/api\/outils\/retours\/[^/]+\/?$/u;
-const cheminRetourMiniTest = /^\/api\/retour-mini-tests\/[^/]+\/?$/u;
-const cheminRéactionMiniTest = /^\/api\/reactions-mini-tests\/[^/]+\/[^/]+\/?$/u;
-const réponsesMiniTests = [
-  ['/api/mini-tests/vrai-faux/reponses', cors()],
-  ['/api/mini-tests/reflexes-cyber/reponses', cors({ methods: ['POST'] })],
-  ['/api/mini-tests/hameconnage/reponses', cors()],
-  ['/api/mini-tests/exposition/tests', cors()],
-] as const;
-export const estPostSvelteKit = (chemin: string) =>
-  routesPostSvelteKit.includes(chemin.toLowerCase().replace(/\/+$/u, '')) ||
-  réponsesMiniTests.some(([route]) => route === chemin.toLowerCase().replace(/\/+$/u, '')) ||
-  avisMesure.test(chemin) ||
-  avisArticle.test(chemin) ||
-  cheminDocuments.test(chemin) ||
-  cheminRetourOutil.test(chemin) ||
-  cheminRetourMiniTest.test(chemin) ||
-  cheminRéactionMiniTest.test(chemin);
+const { TokenExpiredError } = jsonwebtoken;
 
 const entêteProtocoleInterne = 'x-msc-proto';
 process.env.PROTOCOL_HEADER ??= entêteProtocoleInterne;
@@ -113,19 +75,46 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
   const authentifieProConnect = proConnect(configuration);
   const délègue: RequestHandler = async (req, res, next) => {
+    if (/^\/{2,}$/u.test(req.path)) {
+      res.redirect(308, '/' + req.originalUrl.slice(req.path.length));
+      return;
+    }
     const session = req.session;
-    const authentifiée = sessionAuthentifiée(session?.token, configuration.adaptateurJWT);
+    let authentifiée = false;
+    let erreurSession: unknown;
+    if (session?.token) {
+      try {
+        configuration.adaptateurJWT.decode(session.token);
+        authentifiée = true;
+      } catch (erreur) {
+        erreurSession = erreur;
+      }
+    }
+    let utilisateurCourant = req.utilisateur;
     let lectureUtilisateur: Promise<Utilisateur | undefined> | undefined;
     const chercheUtilisateur = () => {
-      if (!authentifiée || !session?.email) return;
+      if (!session?.email) return;
       const emailHaché = configuration.adaptateurHachage.hache(session.email);
       return (lectureUtilisateur ??= configuration.entrepotUtilisateur.parEmailHache(emailHaché));
+    };
+    const chargeUtilisateurAPI = async () => {
+      if (!session?.token) return;
+      if (erreurSession instanceof TokenExpiredError) {
+        detruisSession(req, res);
+        return;
+      }
+      if (!authentifiée) return new Response('Unauthorized', { status: 401 });
+      try {
+        utilisateurCourant ??= await chercheUtilisateur();
+      } catch {
+        return new Response('Internal Server Error', { status: 500 });
+      }
     };
     let profil: ReturnType<ContexteMSC['chargeProfilNavigation']>;
 
     const chargeProfilNavigation: ContexteMSC['chargeProfilNavigation'] = async () => {
       if (!authentifiée) return;
-      const utilisateur = req.utilisateur ?? (await chercheUtilisateur());
+      const utilisateur = utilisateurCourant ?? (await chercheUtilisateur());
       if (!utilisateur) return;
       const organisation = await utilisateur.organisation();
       return {
@@ -140,51 +129,54 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
 
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
+      chargeUtilisateurAPI,
       nis2,
       comptes,
       chargeSitemap,
-      campagneTéléchargée: (requête) => traceTéléchargement(requête, req.utilisateur),
+      campagneTéléchargée: (requête) => traceTéléchargement(requête, utilisateurCourant),
       chargeDocumentPublic: documentPublic,
       documentsGuide: {
-        liste: (id) => documentsGuide.liste(id, req.utilisateur, session?.connexionAvecMFA),
-        ajoute: (requête, id) => documentsGuide.ajoute(requête, id, req.utilisateur, session?.connexionAvecMFA),
+        liste: (id) => documentsGuide.liste(id, utilisateurCourant, session?.connexionAvecMFA),
+        ajoute: (requête, id) => documentsGuide.ajoute(requête, id, utilisateurCourant, session?.connexionAvecMFA),
         supprime: (requête, id, nom) =>
-          documentsGuide.supprime(requête, id, nom, req.utilisateur, session?.connexionAvecMFA),
+          documentsGuide.supprime(requête, id, nom, utilisateurCourant, session?.connexionAvecMFA),
       },
       créeDemandeAide,
-      listeFinancements: async () => financements(req.utilisateur ?? (await chercheUtilisateur())),
+      listeFinancements: async () =>
+        financements(utilisateurCourant ?? (authentifiée ? await chercheUtilisateur() : undefined)),
       parcours: {
         exporteCsv: parcours.exporteCsv,
-        mesure: (id) => parcours.mesure(id, req.utilisateur),
-        module: (id) => parcours.module(id, req.utilisateur),
-        parcoursComplet: () => parcours.parcoursComplet(req.utilisateur),
-        prendEnCompte: (requête, id) => parcours.prendEnCompte(requête, id, req.utilisateur),
-        avisMesure: (requête, id) => parcours.avisMesure(requête, id, req.utilisateur),
-        avisParcours: (requête, page) => parcours.avisParcours(requête, page, req.utilisateur),
-        récompenses: (format) => parcours.récompenses(format, req.utilisateur),
+        mesure: (id) => parcours.mesure(id, utilisateurCourant),
+        module: (id) => parcours.module(id, utilisateurCourant),
+        parcoursComplet: () => parcours.parcoursComplet(utilisateurCourant),
+        prendEnCompte: (requête, id) => parcours.prendEnCompte(requête, id, utilisateurCourant),
+        avisMesure: (requête, id) => parcours.avisMesure(requête, id, utilisateurCourant),
+        avisParcours: (requête, page) => parcours.avisParcours(requête, page, utilisateurCourant),
+        récompenses: (format) => parcours.récompenses(format, utilisateurCourant),
       },
       maturité: {
         ...maturité,
-        dernierRésultat: () => maturité.dernierRésultat(req.utilisateur),
-        résultats: () => maturité.résultats(req.utilisateur),
-        enregistreRésultat: (requête) => maturité.enregistreRésultat(requête, req.utilisateur),
-        revendiqueRésultat: (requête, id) => maturité.revendiqueRésultat(requête, id, req.utilisateur),
+        dernierRésultat: () => maturité.dernierRésultat(utilisateurCourant),
+        résultats: () => maturité.résultats(utilisateurCourant),
+        enregistreRésultat: (requête) => maturité.enregistreRésultat(requête, utilisateurCourant),
+        revendiqueRésultat: (requête, id) => maturité.revendiqueRésultat(requête, id, utilisateurCourant),
       },
       miniTests: {
         ...miniTests,
-        soumetRéponse: (requête, test) => miniTests.soumetRéponse(requête, test, req.utilisateur),
-        soumetTestExposition: (requête) => miniTests.soumetTestExposition(requête, req.utilisateur),
-        chargeRésultats: () => miniTests.chargeRésultats(req.utilisateur),
+        soumetRéponse: (requête, test) => miniTests.soumetRéponse(requête, test, utilisateurCourant),
+        soumetTestExposition: (requête) => miniTests.soumetTestExposition(requête, utilisateurCourant),
+        chargeRésultats: () => miniTests.chargeRésultats(utilisateurCourant),
       },
       outils: {
-        télécharge: (nom) => outilsMSC.télécharge(nom, req.utilisateur),
+        télécharge: (nom) => outilsMSC.télécharge(nom, utilisateurCourant),
         enregistreRetour: outilsMSC.enregistreRetour,
       },
-      chargeProfil: () => chargeProfil(req.utilisateur, session?.connexionAvecMFA),
+      chargeProfil: () => chargeProfil(utilisateurCourant, session?.connexionAvecMFA),
       favoris: {
-        liste: async () => favorisMSC.liste(req.utilisateur ?? (await chercheUtilisateur())),
-        ajoute: (requête) => favorisMSC.ajoute(requête, req.utilisateur),
-        retire: (id) => favorisMSC.retire(id, req.utilisateur),
+        liste: async () =>
+          favorisMSC.liste(utilisateurCourant ?? (authentifiée ? await chercheUtilisateur() : undefined)),
+        ajoute: (requête) => favorisMSC.ajoute(requête, utilisateurCourant),
+        retire: (id) => favorisMSC.retire(id, utilisateurCourant),
         partage: favorisMSC.partage,
       },
       publications: publicationsMSC,
@@ -266,9 +258,6 @@ export const enregistreConnexionSvelteKit = (app: Express, délègue: RequestHan
 };
 
 export const enregistreSvelteKit = (app: Express, configuration: ConfigurationServeur, délègue: RequestHandler) => {
-  const chemins = Object.keys(pages)
-    .filter((page) => !['connexion', 'oidc/apres-authentification', '404.html', 'maintenance'].includes(page))
-    .map((page) => '/' + page);
   const chargeAvantRendu = (chemins: string[], ...gestionnaires: RequestHandler[]) =>
     app.get(
       chemins.flatMap((chemin) => [chemin, chemin + '/__data.json']),
@@ -288,122 +277,5 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   chargeAvantRendu(['/parcours-complet', '/modules/:id'], attributionParcours('complet'));
   chargeAvantRendu(['/mesures/:id'], publieMesureConsultée, attributionParcoursMesure);
 
-  // eslint-disable-next-line regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit.
-  app.post(cheminsPublications, canonique, délègue);
-  /* eslint-disable regles-eslint/route-sans-validation -- La demande est validée par le handler Kit. */
-  app.options('/api/mon-aide-cyber/demandes-aide', canonique, cors());
-  app.post('/api/mon-aide-cyber/demandes-aide', canonique, cors(), délègue);
-  /* eslint-enable regles-eslint/route-sans-validation */
-  // eslint-disable-next-line regles-eslint/route-sans-validation -- Le compte est validé par le handler Kit.
-  app.post('/api/utilisateurs', canonique, délègue);
-  // eslint-disable-next-line regles-eslint/route-sans-validation -- Le questionnaire est validé par le handler Kit.
-  app.post('/api/simulateur-nis2', canonique, délègue);
-
-  const { verifieJWT, ajouteUtilisateurARequete } = configuration.middleware;
-  const ajouteUtilisateur = ajouteUtilisateurARequete(
-    configuration.entrepotUtilisateur,
-    configuration.adaptateurHachage
-  );
-  app.get(
-    outils.map((outil) => '/api/outils/' + outil),
-    canonique,
-    verifieJWT,
-    valideCorpsRequete(corpsVide),
-    ajouteUtilisateur,
-    délègue
-  );
-  // eslint-disable-next-line regles-eslint/route-sans-validation -- Le retour est validé par le handler Kit.
-  app.post(cheminRetourOutil, canonique, verifieJWT, délègue);
-  app.get('/api/info-mini-tests', canonique, cors(), valideCorpsRequete(corpsVide), délègue);
-  app.get('/api/mini-tests/vrai-faux', canonique, cors(), valideCorpsRequete(corpsVide), délègue);
-  app.get('/api/mes-mini-tests', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
-  /* eslint-disable regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit. */
-  for (const [chemin, originesExternes] of réponsesMiniTests) {
-    app.options(chemin, canonique, originesExternes);
-    app.post(chemin, canonique, originesExternes, ajouteUtilisateur, délègue);
-  }
-  app.post(cheminRetourMiniTest, canonique, délègue);
-  app.post(cheminRéactionMiniTest, canonique, délègue);
-  app.delete(cheminRéactionMiniTest, canonique, délègue);
-  /* eslint-enable regles-eslint/route-sans-validation */
-  app.get(
-    ['/api/resultats-test', '/api/resultats-test/dernier'],
-    canonique,
-    verifieJWT,
-    ajouteUtilisateur,
-    valideCorpsRequete(corpsVide),
-    délègue
-  );
-  /* eslint-disable regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit. */
-  app.options('/api/resultats-test', canonique, cors());
-  app.post('/api/resultats-test', canonique, cors(), ajouteUtilisateur, délègue);
-  app.put(cheminRésultatMaturité, canonique, verifieJWT, ajouteUtilisateur, délègue);
-  app.post('/api/sessions-groupe', canonique, délègue);
-  /* eslint-enable regles-eslint/route-sans-validation */
-  app.get(
-    [
-      '/api/parcours/complet',
-      '/api/cyberdepart/attestation_badge_cyberdepart.zip',
-      '/api/cyberdepart/visuels_cyberdepart.zip',
-      /^\/api\/(?:mesures|modules)\/[^/]+\/?$/u,
-    ],
-    canonique,
-    verifieJWT,
-    valideCorpsRequete(corpsVide),
-    ajouteUtilisateur,
-    délègue
-  );
-  app.get('/api/mesures.csv', canonique, verifieJWT, valideCorpsRequete(corpsVide), délègue);
-  /* eslint-disable regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit. */
-  app.put(priseEnCompte, canonique, verifieJWT, ajouteUtilisateur, délègue);
-  app.post([avisMesure, '/api/avis-parcours'], canonique, verifieJWT, ajouteUtilisateur, délègue);
-  /* eslint-enable regles-eslint/route-sans-validation */
-  app.get('/api/financements', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
-  // eslint-disable-next-line regles-eslint/route-sans-validation -- Le retour est validé par le handler Kit.
-  app.post(avisArticle, canonique, délègue);
-  app.get(cheminDocuments, canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
-  /* eslint-disable regles-eslint/route-sans-validation -- Le document est validé par le handler Kit. */
-  app.post(cheminDocuments, canonique, verifieJWT, ajouteUtilisateur, délègue);
-  app.delete(cheminDocument, canonique, verifieJWT, ajouteUtilisateur, délègue);
-  /* eslint-enable regles-eslint/route-sans-validation */
-  // eslint-disable-next-line regles-eslint/route-sans-validation -- L’événement est validé par le handler Kit.
-  app.post('/evenements/campagne-de-sensibilisation-telechargee', canonique, verifieJWT, ajouteUtilisateur, délègue);
-  app.get('/api/profil', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
-  app.get('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
-  // eslint-disable-next-line regles-eslint/route-sans-validation -- Le corps est validé par le handler Kit.
-  app.post('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, délègue);
-  // eslint-disable-next-line regles-eslint/route-sans-validation -- L’identifiant est validé par le handler Kit.
-  app.delete(/^\/api\/favoris\/[^/]+\/?$/u, canonique, verifieJWT, ajouteUtilisateur, délègue);
-
-  app.get(
-    [
-      ...chemins,
-      /^\/{2,}$/u,
-      '/robots.txt',
-      '/sitemap.xml',
-      /^\/documents-guides\/.+/u,
-      /^\/(?:documents-ressources|visas)\/[^/]+\/?$/u,
-      '/llms.txt',
-      '/api/informations-creation-compte',
-      '/api/repartition-resultats-test',
-      /^\/api\/sessions-groupe\/[^/]+(?:\/resultats)?\/?$/u,
-      '/api/statistiques',
-      '/api/contacts',
-      '/api/sante-guides',
-      '/api/observatoire',
-      '/api/exigences-nis2',
-      '/api/exigences-nis2.csv',
-      /^\/api\/favoris-partages\/[^/]+\/?$/u,
-      /^\/api\/guides(?:\/[^/]+(?:\/memes-collections)?)?\/?$/u,
-      /^\/api\/articles(?:\/[^/]+)?\/?$/u,
-      /^\/api\/financements\/[^/]+\/?$/u,
-      /^\/(?:contacts|guides|financements|conseils-cyber)\/[^/]+(?:\/__data\.json)?\/?$/u,
-      /^\/api\/annuaire\/(?:regions|departements|secteurs-activite|tranches-effectif|organisations)\/?$/u,
-      ...chemins.map((chemin) => `${chemin === '/' ? '' : chemin}/__data.json`),
-      /^\/(?:services|ressources|favoris-partages)\/[^/]+(?:\/__data\.json)?\/?$/u,
-    ],
-    valideCorpsRequete(corpsVide),
-    canonique,
-    délègue
-  );
+  app.use(délègue);
 };

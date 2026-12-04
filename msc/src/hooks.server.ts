@@ -1,5 +1,5 @@
-import { redirect } from '@sveltejs/kit';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import { ajouteCors, prévolCors, vérifieAccès } from '#server/politiquesHttp';
 
 import type { ContexteMSC } from '../contexte';
 
@@ -10,10 +10,10 @@ export const handle: Handle = async ({ event, resolve }) => {
   const requête = event.platform?.req;
   if (!requête || !('msc' in requête)) throw new Error('La requête doit passer par Express');
   Object.assign(event.locals, requête.msc as ContexteMSC);
-  if (event.route.id?.startsWith('/(connecte)/') && !event.locals.sessionAuthentifiée) {
-    const destination = event.url.pathname + event.url.search;
-    redirect(302, '/connexion?urlRedirection=' + encodeURIComponent(destination));
-  }
+  const prévol = prévolCors(event);
+  if (prévol) return prévol;
+  const accèsRefusé = await vérifieAccès(event);
+  if (accèsRefusé) return ajouteCors(event, accèsRefusé);
   const réponse = await resolve(event, {
     transformPageChunk: ({ html }) => html.replace('__VERSION_KIT_UI__', import.meta.env.VERSION_KIT_UI),
   });
@@ -35,7 +35,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   if (réponse.ok && event.locals.statutRendu !== 200) {
     return new Response(réponse.body, { headers: réponse.headers, status: event.locals.statutRendu });
   }
-  return réponse;
+  return ajouteCors(event, réponse);
 };
 export const handleError: HandleServerError = ({ error, event, kind }) => {
   if (kind === 'unknown' || (kind === 'framework' && error.status >= 500))

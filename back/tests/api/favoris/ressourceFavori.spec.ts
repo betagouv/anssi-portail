@@ -16,7 +16,6 @@ import {
   configurationDeTestDuServeur,
   fauxAdaptateurEnvironnement,
   fauxAdaptateurJWT,
-  fauxMiddleware,
   fauxRapporteur,
 } from '../fauxObjets.js';
 import { jeanneDupont } from '../objetsPretsALEmploi.js';
@@ -51,23 +50,12 @@ describe('La ressource des services et ressources favoris', () => {
   });
 
   describe('Sur requête DELETE', () => {
-    it('utilise le middleware de verification de JWT', async () => {
-      let middelwareAppele = false;
-      serveur = creeServeur({
-        ...configurationDeTestDuServeur,
-        entrepotUtilisateur,
-        middleware: {
-          ...fauxMiddleware,
-          verifieJWT: async (_, __, suite) => {
-            middelwareAppele = true;
-            suite();
-          },
-        },
-      });
-
-      await request(serveur).delete(`/api/favoris/${encodeURIComponent('/services/mon-super-service')}`);
-
-      expect(middelwareAppele).toBe(true);
+    it('refuse la requête en l’absence de session', async () => {
+      await request(serveur)
+        .delete(`/api/favoris/${encodeURIComponent('/services/mon-super-service')}`)
+        .set('Host', 'msc.test')
+        .set('Origin', 'http://msc.test')
+        .expect(HttpStatusCode.Unauthorized);
     });
 
     it("supprime le favori de l'entrepot", async () => {
