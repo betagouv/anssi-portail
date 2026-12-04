@@ -1,6 +1,5 @@
 <script lang="ts">
   import BadgeOrganisationsAccompagnées from '@demande-aide-mon-aide-cyber/BadgeOrganisationsAccompagnees.svelte';
-  import { profilChargé, profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import Lien from '@ui/Lien.svelte';
 
@@ -11,11 +10,9 @@
   const ferme = () => {
     afficheEncartParcours = false;
   };
-
-  const pasDeParcours = $derived($profilChargé && !$profilStore?.parcoursSecurisation.parcoursActuel);
 </script>
 
-{#if afficheEncartParcours && pasDeParcours}
+{#if afficheEncartParcours}
   <section class="encart" aria-labelledby="titre-encart-parcours-allege">
     <div class="fermeture">
       <Bouton

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import GroupeFiltres from '@catalogue/GroupeFiltres.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
 
   import { CollectionGuide } from '../Guide.types';
@@ -51,8 +52,7 @@
   };
 </script>
 
-<fieldset>
-  <legend>Collection</legend>
+<GroupeFiltres legende="Collection">
   <div class="choix">
     <CaseACocher
       id="expertise-technique"
@@ -70,16 +70,16 @@
         ($nombreGuides.parCollection[CollectionGuide.AUTRE] ?? 0)}
     </span>
   </div>
-  <fieldset>
+  <GroupeFiltres>
     <ChoixFiltreCollection valeur={CollectionGuide.LES_ESSENTIELS} />
     <ChoixFiltreCollection valeur={CollectionGuide.LES_FONDAMENTAUX} />
     <ChoixFiltreCollection valeur={CollectionGuide.CRYPTOGRAPHIE} />
     <ChoixFiltreCollection valeur={CollectionGuide.IA} />
     <ChoixFiltreCollection valeur={CollectionGuide.SYSTEMES_INDUSTRIELS} />
     <ChoixFiltreCollection valeur={CollectionGuide.AUTRE} />
-  </fieldset>
+  </GroupeFiltres>
   <ChoixFiltreCollection valeur={CollectionGuide.CRISE_CYBER} />
   <ChoixFiltreCollection valeur={CollectionGuide.GESTION_DES_RISQUES_CYBER} />
   <ChoixFiltreCollection valeur={CollectionGuide.SUPERVISION_DE_SECURITE} />
   <ChoixFiltreCollection valeur={CollectionGuide.REMEDIATION} />
-</fieldset>
+</GroupeFiltres>

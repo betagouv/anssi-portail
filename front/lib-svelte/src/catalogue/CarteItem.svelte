@@ -1,6 +1,7 @@
 <script lang="ts">
+  import { DsfrCard, DsfrTag } from '@lab-anssi/ui-kit';
+
   import { decodeEntiteHtml } from '@plateforme/aseptisationDuHtml';
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import BoutonFavori from '@favoris/BoutonFavori.svelte';
 
   import type { ItemCyber } from './Catalogue.types';
@@ -46,60 +47,40 @@
 </script>
 
 <div class="carte-item">
-  <dsfr-card
-    actionMarkup="a"
-    blank={nouvelOnglet}
-    data-cible={dataCible}
-    data-source={dataSource}
-    detailEnd={detailBas}
-    detailStart={detailHaut}
-    enlarge
-    hasDescription={false}
-    hasDetailEnd={!!detailBas || item.sources || item.tagsSpecifiques}
-    hasDetailStart={!!detailHaut}
-    hasHeaderBadge
-    href={lien}
-    markup={baliseTitre}
-    noLink={sansLien}
-    size="sm"
-    title={titreCoupe}
-  >
-    <div slot="headerbadges">
-      <HeaderBadge {item} />
-    </div>
-
-    {#if image}
-      <img loading="lazy" src={image} alt={altImage} slot="image" class="illustration" width="311" height="150" />
-    {/if}
-
-    <div slot="seo">
-      <svelte:element this={baliseTitre}>
-        <a href={lien}>{titre}</a>
-      </svelte:element>
-    </div>
-
-    {#if item.sources || item.tagsSpecifiques}
-      <div slot="contentend">
-        {#if item.tagsSpecifiques}
-          <dsfr-tags-group
-            tags={enPropriétéWebC(
-              item.tagsSpecifiques.map((tag) => ({ label: tag, id: tag, 'has-icon': true, icon: 'government-line' }))
-            )}
-            size="sm"
-            groupMarkup="span"
-            hasIcon
-          ></dsfr-tags-group>
-        {/if}
-        {#if item.sources}
-          <dsfr-tags-group
-            tags={enPropriétéWebC(item.sources.map((source) => ({ label: source, id: source })))}
-            size="sm"
-            groupMarkup="span"
-          ></dsfr-tags-group>
-        {/if}
+  <div class="carte" data-cible={dataCible} data-source={dataSource}>
+    <DsfrCard
+      actionMarkup="a"
+      blank={nouvelOnglet}
+      detailEnd={detailBas}
+      detailStart={detailHaut}
+      enlarge
+      hasDescription={false}
+      hasDetailEnd={!!(detailBas || item.sources?.length || item.tagsSpecifiques?.length)}
+      hasDetailStart={!!detailHaut}
+      hasHeaderBadge
+      href={lien}
+      markup={baliseTitre}
+      noLink={sansLien}
+      size="sm"
+      actionTitle={nouvelOnglet ? titre + ' - nouvelle fenêtre' : titre}
+      title={titreCoupe}
+    >
+      <div class:badge-service={!estGuide} slot="headerbadges">
+        <HeaderBadge {item} />
       </div>
-    {/if}
-  </dsfr-card>
+
+      <img loading="lazy" src={image} alt={altImage} slot="image" class="illustration" width="311" height="150" />
+
+      <div slot="contentend" class="tags">
+        {#each item.tagsSpecifiques ?? [] as tag (tag)}
+          <DsfrTag label={tag} size="sm" hasIcon icon="government-line" />
+        {/each}
+        {#each item.sources ?? [] as source (source)}
+          <DsfrTag label={source} size="sm" />
+        {/each}
+      </div>
+    </DsfrCard>
+  </div>
   {#if avecBoutonFavori}
     <div class="encart-actions">
       <BoutonFavori idItem={item.id} avecTexte taille="sm" />
@@ -112,10 +93,20 @@
     display: flex;
     flex-direction: column;
 
-    dsfr-card {
+    .carte {
       flex: 1;
     }
 
+    .badge-service {
+      position: absolute;
+      inset: 0 auto auto 0;
+      padding: 0.75rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
     .illustration {
       width: 100%;
       object-fit: cover;

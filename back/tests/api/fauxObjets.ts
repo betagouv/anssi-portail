@@ -154,8 +154,6 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
     robotsTxt: () => ressourceFactice(),
     llmsTxt: () => ressourceFactice(),
     page: (_nom: string) => ressourceFactice(),
-    ressource: (_nom: string) => ressourceFactice(),
-    service: (_nom: string) => ressourceFactice(),
     composantSvelteCompilé: (_nom: string) => ressourceFactice(),
 
     assets: () => ressourceFactice(),

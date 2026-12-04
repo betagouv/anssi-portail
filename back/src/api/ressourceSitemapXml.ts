@@ -1,11 +1,11 @@
 import fs, { writeFileSync } from 'fs';
-import { basename } from 'node:path';
 import matter from '@11ty/gray-matter';
 import { Request, Response, Router } from 'express';
 import { SitemapStream, streamToPromise } from 'sitemap';
 
+import fiches from '@anssi-portail/msc/fiches.json' with { type: 'json' };
+
 import { ConfigurationServeur } from './configurationServeur.js';
-import { siteFront } from './fournisseurChemin.js';
 import { corpsVide, valideCorpsRequete } from './zod.js';
 
 interface LienSitemap {
@@ -70,7 +70,7 @@ export const ressourceSitemapXml = (
       });
     });
 
-    construitRoutesDynamiques(configurationServeur, pagesKit).then((liensDynamiques) => {
+    construitRoutesDynamiques(configurationServeur).then((liensDynamiques) => {
       liensDynamiques.forEach((lien: LienSitemap) => {
         sitemapStream.write({
           url: lien.url,
@@ -102,10 +102,12 @@ export const ressourceSitemapXml = (
   return routeur;
 };
 
-const construitRoutesDynamiques = async (
-  { entrepôtContact, entrepotFinancement, entrepotGuide, entrepôtArticle }: ConfigurationServeur,
-  pagesKit: LienSitemap[]
-): Promise<LienSitemap[]> => {
+const construitRoutesDynamiques = async ({
+  entrepôtContact,
+  entrepotFinancement,
+  entrepotGuide,
+  entrepôtArticle,
+}: ConfigurationServeur): Promise<LienSitemap[]> => {
   const liensFinancement = (await entrepotFinancement.tous()).map((financement) => ({
     url: `/financement/${financement.id}`,
   }));
@@ -119,51 +121,16 @@ const construitRoutesDynamiques = async (
     url: `/conseils-cyber/${résuméDArticle.slug}`,
   }));
 
-  const contientFicheDétaillée = (chemin: string) => {
-    chemin = chemin.replace('site/', '').replace('.html', '.md');
-    const contenuDuFichier = fs.readFileSync(chemin, 'utf-8');
-    return contenuDuFichier.includes('avecFicheDetaillee: true');
-  };
-
-  const liensRessources = siteFront
-    .fichiers()
-    .filter((f) => f.indexOf('front/_site/ressources') >= 0)
-    .filter((f) => f.indexOf('.html') >= 0)
-    .filter(contientFicheDétaillée)
-    .map((f): LienSitemap => {
-      const cheminOriginel = f.replace('/_site/ressources/', '/_ressources/').replace('.html', '.md');
-      const données = matter(fs.readFileSync(cheminOriginel, 'utf-8')).data;
-      return { url: `/ressources/${basename(f, '.html')}`, modifiéLe: new Date(données.modifiéLe).toISOString() };
-    });
-
-  const servicesMigrés = pagesKit.filter(({ url }) => url.startsWith('services/'));
-  const liensServices = siteFront
-    .fichiers()
-    .filter((f) => f.indexOf('front/_site/services') >= 0)
-    .filter((f) => f.indexOf('.html') >= 0)
-    .filter((f) => f.indexOf('index.html') < 0)
-    .filter((f) => !servicesMigrés.some((page) => page.url === 'services/' + basename(f, '.html')))
-    .filter(contientFicheDétaillée)
-    .map((f): LienSitemap => {
-      const cheminOriginel = f.replace('/_site/services/', '/_services/').replace('.html', '.md');
-      const données = matter(fs.readFileSync(cheminOriginel, 'utf-8')).data;
-      return { url: `/services/${basename(f, '.html')}`, modifiéLe: new Date(données.modifiéLe).toISOString() };
-    });
-
-  // Respecte l’ordre des noms de fichiers de la collection Jekyll, extension comprise.
-  liensServices.push(...servicesMigrés.map((page) => ({ ...page, url: '/' + page.url })));
-  liensServices.sort((a, b) => Buffer.compare(Buffer.from(a.url + '.html'), Buffer.from(b.url + '.html')));
+  const liensFiches = Object.entries(fiches)
+    .filter(([, fiche]) => 'avecFicheDetaillee' in fiche && fiche.avecFicheDetaillee)
+    .map(([url, fiche]) => ({
+      url,
+      modifiéLe: 'modifieLe' in fiche ? new Date(fiche.modifieLe).toISOString() : undefined,
+    }));
 
   const liensContactsRégionaux = Object.keys(await entrepôtContact.régionaux()).map((codeRegion): LienSitemap => ({
     url: `/contacts/${codeRegion.toLowerCase()}`,
   }));
 
-  return [
-    ...liensFinancement,
-    ...liensGuides,
-    ...liensArticlesBlog,
-    ...liensRessources,
-    ...liensServices,
-    ...liensContactsRégionaux,
-  ];
+  return [...liensFinancement, ...liensGuides, ...liensArticlesBlog, ...liensFiches, ...liensContactsRégionaux];
 };
