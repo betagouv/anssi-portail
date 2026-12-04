@@ -1,7 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
-  import axios from '@anssi-portail/axios';
+  import { DsfrContainer } from '@lab-anssi/ui-kit';
 
   import { utiliseProfil } from '$lib/stores/profil.store';
   import BoutonsPartagePage from '$lib/ui/BoutonsPartagePage.svelte';
@@ -10,6 +8,7 @@
   import Lien from '$lib/ui/Lien.svelte';
   import Separateur from '$lib/ui/Separateur.svelte';
 
+  import type { PageProps } from './$types';
   import HameconnageAnime from './animation/HameconnageAnime.svelte';
   import IllustrationHeroMiniTest from './animation/IllustrationHeroMiniTest.svelte';
   import LaptopAnime from './animation/LaptopAnime.svelte';
@@ -18,47 +17,23 @@
   import TestVraiFauxAnime from './animation/TestVraiFauxAnime.svelte';
   import CarteTest from './CarteTest.svelte';
 
+  const { data }: PageProps = $props();
   const profil = utiliseProfil();
 
   const estConnecté = $derived(!!$profil);
 
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Faire le test !' };
 
-  const réactionsInitiales = { '❤️': 0, '👍': 0, '🔥': 0 };
-  const donnéesInitiales = {
-    compteurs: {
-      MaturiteCyber: 0,
-      VraiFaux: 0,
-      Exposition: 0,
-      ReflexesCyber: 0,
-      Hameconnage: 0,
-    },
-    réactions: {
-      MaturiteCyber: réactionsInitiales,
-      VraiFaux: réactionsInitiales,
-      Exposition: réactionsInitiales,
-      ReflexesCyber: réactionsInitiales,
-      Hameconnage: réactionsInitiales,
-    },
-  };
-  type DonnéesPage = typeof donnéesInitiales;
-
-  let donnéesPage: DonnéesPage = $state(donnéesInitiales);
-
-  onMount(async () => {
-    const réponse = await axios.get('/api/info-mini-tests');
-    donnéesPage = { ...donnéesInitiales, ...réponse.data };
-  });
-
+  const statistiques = $derived(data.statistiques);
   const seuil = 1000;
-  const appliqueArrondisAuSeuil = (valeur: number) => (valeur >= seuil ? Math.round(valeur / 100) * 100 : 0);
+  const appliqueArrondisAuSeuil = (valeur = 0) => (valeur >= seuil ? Math.round(valeur / 100) * 100 : 0);
 
   const compteursArrondis = $derived({
-    MaturitéCyber: appliqueArrondisAuSeuil(donnéesPage.compteurs.MaturiteCyber),
-    VraiFaux: appliqueArrondisAuSeuil(donnéesPage.compteurs.VraiFaux),
-    Exposition: appliqueArrondisAuSeuil(donnéesPage.compteurs.Exposition),
-    ReflexesCyber: appliqueArrondisAuSeuil(donnéesPage.compteurs.ReflexesCyber),
-    Hameconnage: appliqueArrondisAuSeuil(donnéesPage.compteurs.Hameconnage),
+    MaturitéCyber: appliqueArrondisAuSeuil(statistiques?.compteurs.MaturiteCyber),
+    VraiFaux: appliqueArrondisAuSeuil(statistiques?.compteurs.VraiFaux),
+    Exposition: appliqueArrondisAuSeuil(statistiques?.compteurs.Exposition),
+    ReflexesCyber: appliqueArrondisAuSeuil(statistiques?.compteurs.ReflexesCyber),
+    Hameconnage: appliqueArrondisAuSeuil(statistiques?.compteurs.Hameconnage),
   });
 </script>
 
@@ -77,7 +52,7 @@
     {/snippet}
   </HerosRiche>
 
-  <dsfr-container>
+  <DsfrContainer>
     <div class="contenu-section">
       <div class="cartes">
         <CarteTest
@@ -85,7 +60,7 @@
           couleur="green-bourgeon"
           titre="Quelle est la maturité cyber de votre organisation&nbsp?"
           href={estConnecté ? '/ma-maturite' : '/test-maturite'}
-          réactions={donnéesPage?.réactions.MaturiteCyber ?? {}}
+          réactions={statistiques?.réactions.MaturiteCyber ?? {}}
           badge={{
             libellé: compteursArrondis.MaturitéCyber ? `+${compteursArrondis.MaturitéCyber} tests réalisés` : undefined,
             accent: 'pink-macaron',
@@ -101,7 +76,7 @@
           couleur="pink-macaron"
           titre="Cyberattaques&nbsp: saurez-vous démêler le vrai du faux&nbsp?"
           href="/vrai-faux"
-          réactions={donnéesPage?.réactions.VraiFaux ?? {}}
+          réactions={statistiques?.réactions.VraiFaux ?? {}}
           badge={{
             libellé: compteursArrondis.VraiFaux ? `+${compteursArrondis.VraiFaux} tests réalisés` : undefined,
             accent: 'purple-glycine',
@@ -117,7 +92,7 @@
           couleur="blue-ecume"
           titre="Quels types de cyberattaques peuvent cibler mon organisation&#8239;?"
           href="/exposition"
-          réactions={donnéesPage?.réactions.Exposition ?? {}}
+          réactions={statistiques?.réactions.Exposition ?? {}}
           badge={{
             libellé: compteursArrondis.Exposition ? `+${compteursArrondis.Exposition} tests réalisés` : undefined,
             accent: 'purple-glycine',
@@ -133,7 +108,7 @@
           couleur="purple-glycine"
           titre="Comment réagirez-vous en cas de cyberattaque&#8239;?"
           href="/reflexes-cyber-en-ligne"
-          réactions={donnéesPage?.réactions.ReflexesCyber ?? {}}
+          réactions={statistiques?.réactions.ReflexesCyber ?? {}}
           badge={{
             libellé: compteursArrondis.ReflexesCyber ? `+${compteursArrondis.ReflexesCyber} tests réalisés` : undefined,
             accent: 'yellow-moutarde',
@@ -149,7 +124,7 @@
           couleur="pink-macaron"
           titre="Hameçonnage&nbsp;: saurez-vous distinguer le mail légitime du faux&#8239;?"
           href="/hameconnage"
-          réactions={donnéesPage?.réactions.Hameconnage ?? {}}
+          réactions={statistiques?.réactions.Hameconnage ?? {}}
           badge={{
             libellé: compteursArrondis.Hameconnage ? `+${compteursArrondis.Hameconnage} tests réalisés` : undefined,
             accent: 'pink-macaron',
@@ -163,14 +138,14 @@
       </div>
       <BoutonsPartagePage cheminPartagé="/faire-le-test" sujetMail="Tests gratuits pour maîtriser les risques cyber" />
     </div>
-  </dsfr-container>
+  </DsfrContainer>
   <Separateur />
-  <dsfr-container>
+  <DsfrContainer>
     <div class="contactez-nous">
       <p>Vous souhaitez intégrer nos tests cyber directement sur votre site&#8239;?&nbsp;</p>
       <Lien href="/integrer-webc" libelle="Découvrez comment les intégrer" neutre />
     </div>
-  </dsfr-container>
+  </DsfrContainer>
 </div>
 
 <style lang="scss">

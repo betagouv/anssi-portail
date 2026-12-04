@@ -14,6 +14,7 @@ import { configurationDeTestDuServeur, fauxAdaptateurEnvironnement, fauxRapporte
 describe('La ressource retour sur les mini-tests', () => {
   describe('sur requête POST', () => {
     let serveur: Express;
+    const requête = () => request.agent(serveur).set('Host', 'msc.test').set('Origin', 'http://msc.test');
     let adaptateurEnvironnement: AdaptateurEnvironnement;
     let busEvenements: MockBusEvenement;
 
@@ -34,39 +35,39 @@ describe('La ressource retour sur les mini-tests', () => {
     });
 
     it('doit répondre 201 pour le mini-test de maturité', async () => {
-      const reponse = await request(serveur).post('/api/retour-mini-tests/test-maturité').send(retourPositif);
+      const reponse = await requête().post('/api/retour-mini-tests/test-maturité').send(retourPositif);
 
       expect(reponse.status).toBe(HttpStatusCode.Created);
     });
 
     it('doit répondre 201 pour le mini-test vrai-faux', async () => {
-      const reponse = await request(serveur).post('/api/retour-mini-tests/vrai-faux').send(retourPositif);
+      const reponse = await requête().post('/api/retour-mini-tests/vrai-faux').send(retourPositif);
 
       expect(reponse.status).toBe(HttpStatusCode.Created);
     });
 
     it('doit répondre 201 pour le mini-test hameçonnage', async () => {
-      const reponse = await request(serveur).post('/api/retour-mini-tests/hameconnage').send(retourPositif);
+      const reponse = await requête().post('/api/retour-mini-tests/hameconnage').send(retourPositif);
 
       expect(reponse.status).toBe(HttpStatusCode.Created);
     });
 
     it('doit répondre 400 si le corps de la requête est vide', async () => {
-      const reponse = await request(serveur).post('/api/retour-mini-tests/test-maturité').send({});
+      const reponse = await requête().post('/api/retour-mini-tests/test-maturité').send({});
 
       expect(reponse.status).toBe(HttpStatusCode.BadRequest);
       expect(reponse.body.fieldErrors.retour[0]).toBe('Le retour doit être "POSITIF" ou "NEGATIF"');
     });
 
     it("doit répondre 400 si le retour n'est pas valide", async () => {
-      const reponse = await request(serveur).post('/api/retour-mini-tests/test-maturité').send({ retour: 'INVALIDE' });
+      const reponse = await requête().post('/api/retour-mini-tests/test-maturité').send({ retour: 'INVALIDE' });
 
       expect(reponse.status).toBe(HttpStatusCode.BadRequest);
       expect(reponse.body.fieldErrors.retour[0]).toBe('Le retour doit être "POSITIF" ou "NEGATIF"');
     });
 
     it('doit répondre 400 si le commentaire est trop long', async () => {
-      const reponse = await request(serveur)
+      const reponse = await requête()
         .post('/api/retour-mini-tests/test-maturité')
         .send({ retour: 'NEGATIF', commentaire: 'x'.repeat(1001) });
 
@@ -75,14 +76,14 @@ describe('La ressource retour sur les mini-tests', () => {
     });
 
     it('doit répondre 404 si le mini-test est inconnu', async () => {
-      const reponse = await request(serveur).post('/api/retour-mini-tests/inconnu').send(retourPositif);
+      const reponse = await requête().post('/api/retour-mini-tests/inconnu').send(retourPositif);
 
       expect(reponse.status).toBe(HttpStatusCode.NotFound);
     });
 
     describe('concernant les retours positifs', () => {
       it('publie un événement', async () => {
-        await request(serveur).post('/api/retour-mini-tests/test-maturité').send(retourPositif);
+        await requête().post('/api/retour-mini-tests/test-maturité').send(retourPositif);
 
         busEvenements.aRecuUnEvenement(RetourMiniTestDonné);
         const evenement = busEvenements.recupereEvenement(RetourMiniTestDonné);
@@ -90,7 +91,7 @@ describe('La ressource retour sur les mini-tests', () => {
       });
 
       it('publie un événement sans commentaire', async () => {
-        await request(serveur)
+        await requête()
           .post('/api/retour-mini-tests/test-maturité')
           .send({ retour: 'POSITIF', commentaire: 'Ce test est sympa !' });
 
@@ -103,7 +104,7 @@ describe('La ressource retour sur les mini-tests', () => {
 
     describe('concernant les retours négatifs', () => {
       it('publie un événement avec commentaire', async () => {
-        await request(serveur)
+        await requête()
           .post('/api/retour-mini-tests/test-maturité')
           .send({ retour: 'NEGATIF', commentaire: 'Ce test est nul !' });
 

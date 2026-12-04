@@ -99,7 +99,7 @@ type DonneesEvenementTestExpositionRealise = Evenement<
   'TEST_EXPOSITION_REALISE',
   {
     typeOrganisation: TypeOrganisation;
-    secteur: Secteur;
+    secteur?: Secteur;
     facteursAggravant: FacteurAggravant[];
     idUtilisateur?: string;
     codeRegion?: CodeRégion;
