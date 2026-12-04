@@ -13,13 +13,12 @@
         "lib-svelte/src/mini-tests/hameconnage/corps-de-mail/**",
         "lib-svelte/src/mini-tests/hameconnage/reponses-mail/**",
         "lib-svelte/src/parcours-securisation/animation/mesures/**",
-        "lib-svelte/src/parcours-securisation/mesures/boite-a-outils/personnalisee/**",
-        "lib-svelte/src/parcours-securisation/mesures/boite-a-outils/NoteProcedure.svelte",
         "lib-svelte/src/plateforme/**",
         "lib-svelte/src/ui/Alternatives.svelte",
         "scripts/**"
       ]
     },
+    "msc": { "entry": ["src/routes/**/mesures/*/boite-a-outils/personnalisee/BoiteAOutils*.svelte"] },
     "front/lib-svelte": { "entry": ["vite.config.webc.ts"] },
     "webc-externes/*": {
       "vite": {

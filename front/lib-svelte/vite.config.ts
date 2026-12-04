@@ -88,10 +88,7 @@ export default defineConfig(({ command, mode }) => {
           'entete-site': 'src/main-entete-site.ts',
           'fil-ariane': 'src/main-fil-ariane.ts',
           'illustration-connexion-inscription': 'src/main-illustration-connexion-inscription.ts',
-          'module-cyberdepart': 'src/main-module-cyberdepart.ts',
           catalogue: 'src/main-catalogue.ts',
-          mesure: 'src/main-mesure.ts',
-          module: 'src/main-module.ts',
           sentry: 'src/main-sentry.ts',
         },
         output: {

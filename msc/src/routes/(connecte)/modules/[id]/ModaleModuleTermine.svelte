@@ -1,9 +1,8 @@
 <script lang="ts">
+  import CanonÀConfetti from '$msc/ui/CanonAConfetti.svelte';
+  import Lien from '$msc/ui/Lien.svelte';
+  import Modale from '$msc/ui/Modale.svelte';
   import { onMount } from 'svelte';
-
-  import CanonÀConfetti from '@ui/CanonAConfetti.svelte';
-  import Lien from '@ui/Lien.svelte';
-  import Modale from '@ui/Modale.svelte';
 
   type Props = {
     estOuverte: boolean;

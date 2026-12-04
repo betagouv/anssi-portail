@@ -1,12 +1,13 @@
 <script lang="ts">
-  import axios from 'axios';
+  import { goto } from '$app/navigation';
+  import { resolve } from '$app/paths';
+  import { évènementsDuParcours } from '$msc/parcours-securisation/evenementsDuParcours';
+  import type { Mesure, PriseEnCompteRéponseApi } from '$msc/parcours-securisation/mesures/mesure';
+  import { profilStore } from '$msc/stores/profil.store';
+  import Bouton from '$msc/ui/Bouton.svelte';
   import { untrack } from 'svelte';
 
-  import { profilStore } from '@stores/profil.store';
-  import Bouton from '@ui/Bouton.svelte';
-
-  import { évènementsDuParcours } from '../evenementsDuParcours';
-  import type { Mesure, PriseEnCompteRéponseApi } from './mesure';
+  import axios from '@anssi-portail/axios';
 
   type Props = {
     mesure: Mesure;
@@ -39,12 +40,12 @@
         évènementsDuParcours.publieModuleTerminé();
       }
       const requete = new URLSearchParams(window.location.search);
-      const nouvelleUrl =
-        requete.has('source') && requete.get('source') === 'liste'
-          ? '/parcours-complet#mesures'
-          : `/modules/${mesure.idModule}`;
-      window.location.href = nouvelleUrl;
+      const destination =
+        requete.get('source') === 'liste'
+          ? resolve('/(connecte)/parcours-complet#mesures')
+          : resolve('/(connecte)/modules/[id]', { id: String(mesure.idModule) });
       mesurePriseEnCompte = true;
+      await goto(destination, { refreshAll: true });
     } finally {
       priseEnCompteEnCours = false;
     }
@@ -80,7 +81,7 @@
 {/if}
 
 <style lang="scss">
-  @use '../../../../assets/styles/responsive' as *;
+  @use 'responsive' as *;
 
   :global(dsfr-footer) {
     margin-bottom: 192px;

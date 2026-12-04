@@ -1,8 +1,7 @@
 <script lang="ts">
-  import { clic } from '@directives/actions.svelte';
-  import Badge from '@ui/Badge.svelte';
-
-  import type { Mesure } from './mesure';
+  import { clic } from '$msc/directives/actions.svelte';
+  import type { Mesure } from '$msc/parcours-securisation/mesures/mesure';
+  import Badge from '$msc/ui/Badge.svelte';
 
   const { mesure, surSélectionProcédure }: { mesure: Mesure; surSélectionProcédure: () => void } = $props();
   const aDesProcédures: boolean = $derived(mesure.procédures.length > 0);
