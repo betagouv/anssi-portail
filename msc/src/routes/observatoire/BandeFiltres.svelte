@@ -1,8 +1,5 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
-  import { clic } from '@directives/actions.svelte';
-  import type { FiltresObservatoire, TypeOrganisation } from '@passerelles/observatoire';
-
+  import { clic } from '$msc/directives/actions.svelte';
   import {
     aucunFiltre,
     libelléDépartement,
@@ -13,7 +10,10 @@
     typesOrganisation,
     type ÉchelleGéographique,
     type Référentiels,
-  } from './filtres';
+  } from '$msc/observatoire/filtres';
+  import type { FiltresObservatoire, TypeOrganisation } from '$msc/passerelles/observatoire';
+
+  import { enPropriétéWebC } from '@plateforme/webComponent';
 
   interface Props {
     filtres: FiltresObservatoire;
@@ -172,7 +172,7 @@
 </section>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../front/assets/styles/responsive' as *;
 
   p {
     margin: 0;

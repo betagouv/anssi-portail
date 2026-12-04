@@ -156,17 +156,11 @@ describe('La ressource pages jekyll', () => {
         },
       });
 
-    it('sers le fichier html de jekyll lorsque la fonctionnalité est activée', async () => {
-      let nomPageDemande: string;
-      fournisseurChemin.jekyll.page = (nomPage: string) => {
-        nomPageDemande = nomPage;
-        return ressourceFactice();
-      };
-
+    it('affiche l’observatoire lorsque la fonctionnalité est activée', async () => {
       const reponse = await request(serveurAvecObservatoire(true)).get('/observatoire');
 
       expect(reponse.status).toBe(HttpStatusCode.Ok);
-      expect(nomPageDemande!).toBe('observatoire');
+      expect(reponse.text).toContain('<title>Observatoire');
     });
 
     it('répond 404 lorsque la fonctionnalité est désactivée', async () => {

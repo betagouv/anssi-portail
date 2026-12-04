@@ -1,16 +1,20 @@
 <script lang="ts">
-  import CarteDonnees from '@graphiques/CarteDonnees.svelte';
-  import GraphiqueCirculaire from '@graphiques/GraphiqueCirculaire.svelte';
-  import BandeFiltres from '@observatoire/BandeFiltres.svelte';
-  import { estSecretStatistique, type DonnéesObservatoire, type FiltresObservatoire } from '@passerelles/observatoire';
+  import CarteDonnees from '$msc/graphiques/CarteDonnees.svelte';
+  import GraphiqueCirculaire from '$msc/graphiques/GraphiqueCirculaire.svelte';
+  import { résuméDesFiltres, type Référentiels } from '$msc/observatoire/filtres';
+  import { formateDate, formateNombre } from '$msc/observatoire/formatage';
+  import {
+    estSecretStatistique,
+    type DonnéesObservatoire,
+    type FiltresObservatoire,
+  } from '$msc/passerelles/observatoire';
 
+  import BandeFiltres from './BandeFiltres.svelte';
   import ChiffreCle from './ChiffreCle.svelte';
   import CompletionNiveauComplet from './CompletionNiveauComplet.svelte';
   import DonneesInsuffisantes from './DonneesInsuffisantes.svelte';
   import EtatDuChargement from './EtatDuChargement.svelte';
   import EvolutionMensuelle from './EvolutionMensuelle.svelte';
-  import { résuméDesFiltres, type Référentiels } from './filtres';
-  import { formateDate, formateNombre } from './formatage';
   import Onglet from './Onglet.svelte';
   import Rangee from './Rangee.svelte';
   import RepartitionGeographique from './RepartitionGeographique.svelte';
