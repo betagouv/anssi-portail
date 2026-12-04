@@ -1,17 +1,15 @@
 <script lang="ts">
+  import type { DonneesFormulaireDemandeAide } from '$msc/demande-aide-mon-aide-cyber/DonneesFormulaireDemandeAide';
+  import Alerte from '$msc/ui/Alerte.svelte';
+  import Bouton from '$msc/ui/Bouton.svelte';
+  import CaseACocher from '$msc/ui/CaseACocher.svelte';
+  import ChampTexte from '$msc/ui/ChampTexte.svelte';
+  import ControleFormulaire from '$msc/ui/ControleFormulaire.svelte';
+  import Formulaire from '$msc/ui/Formulaire.svelte';
+  import SelectionOrganisation from '$msc/ui/formulaire/SelectionOrganisation.svelte';
+  import type { Organisation } from '$msc/ui/formulaire/SelectionOrganisation.types';
+  import Lien from '$msc/ui/Lien.svelte';
   import { onMount } from 'svelte';
-
-  import Alerte from '@ui/Alerte.svelte';
-  import Bouton from '@ui/Bouton.svelte';
-  import CaseACocher from '@ui/CaseACocher.svelte';
-  import ChampTexte from '@ui/ChampTexte.svelte';
-  import ControleFormulaire from '@ui/ControleFormulaire.svelte';
-  import Formulaire from '@ui/Formulaire.svelte';
-  import SelectionOrganisation from '@ui/formulaire/SelectionOrganisation.svelte';
-  import type { Organisation } from '@ui/formulaire/SelectionOrganisation.types';
-  import Lien from '@ui/Lien.svelte';
-
-  import type { DonneesFormulaireDemandeAide } from './DonneesFormulaireDemandeAide';
 
   interface Props {
     id?: string;
@@ -206,7 +204,7 @@
 </Formulaire>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../front/assets/styles/responsive' as *;
 
   :global(.carte-formulaire) {
     display: flex;

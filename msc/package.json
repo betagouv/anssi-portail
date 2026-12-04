@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "node construit.mjs",
-    "watch": "node --watch-path=src --watch-path=../front/lib-svelte/src --watch-path=../front/assets --watch-path=../front/scripts --watch-path=construit.mjs --watch-path=../front/_data --watch-path=pages.json --watch-path=vite.config.ts construit.mjs development",
+    "watch": "node --watch-path=src --watch-path=../front/lib-svelte/src --watch-path=../front/assets --watch-path=../front/scripts --watch-path=../front/llms.txt --watch-path=../front/robots.txt --watch-path=construit.mjs --watch-path=../front/_data --watch-path=pages.json --watch-path=vite.config.ts construit.mjs development",
     "lint": "eslint .",
     "prepare": "svelte-kit sync",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
