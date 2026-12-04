@@ -1,10 +1,4 @@
-import {
-  CodesPrecisionsPointsAttention,
-  CodesResumesPointsAttention,
-  type PointsAttentionPrecis,
-  type ResultatEligibilite,
-  type ResumesPointsAttention,
-} from '../Regulation.definitions.js';
+import { CodesPrecisionsPointsAttention, type ResultatEligibilite } from '../Regulation.definitions.js';
 import type { SpecificationTexte } from './FormatDesSpecificationsCSV.js';
 import { ErreurLectureDeRegle } from './regles/ErreurLectureDeRegle.js';
 import { RegleActivites } from './regles/RegleActivites.js';
@@ -80,30 +74,16 @@ export class FabriqueDeSpecifications {
     throw new ErreurLectureDeRegle(valeur, 'Resultat');
   }
 
-  private getPointsAttention = (
-    texte: SpecificationTexte
-  ): {
-    resumes: ResumesPointsAttention[];
-    precisions: PointsAttentionPrecis[];
-  } => {
+  private getPointsAttention = (texte: SpecificationTexte): ResultatEligibilite['pointsAttention'] => {
     const valeur = texte["Points d'attention"];
 
-    if (estValeurVide(valeur)) return { resumes: [], precisions: [] };
+    if (estValeurVide(valeur)) return { precisions: [] };
 
     const nettoyees = valeur.split(',').map((v) => v.trim().replace('#', ''));
 
-    const inconnus = nettoyees.filter(
-      (v) => !CodesResumesPointsAttention.includes(v) && !CodesPrecisionsPointsAttention.includes(v)
-    );
+    const inconnus = nettoyees.filter((v) => !CodesPrecisionsPointsAttention.includes(v));
     if (inconnus.length > 0) throw new ErreurLectureDeRegle(inconnus.join(','), "Points d'attention");
 
-    const resumes: ResumesPointsAttention[] = [];
-    const precisions: PointsAttentionPrecis[] = [];
-    for (const v of nettoyees) {
-      if (CodesResumesPointsAttention.includes(v)) resumes.push(v);
-      if (CodesPrecisionsPointsAttention.includes(v)) precisions.push(v);
-    }
-
-    return { precisions, resumes };
+    return { precisions: nettoyees };
   };
 }

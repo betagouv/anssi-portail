@@ -9,7 +9,7 @@ describe('Les spécifications', () => {
   const resultatDeLaSpec: ResultatEligibilite = {
     regulation: 'Regule',
     typeEntite: 'EntiteEssentielle',
-    pointsAttention: { precisions: [], resumes: [] },
+    pointsAttention: { precisions: [] },
   };
 
   let entiteOseOuiEstReguleEE: Specifications;

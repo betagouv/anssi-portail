@@ -40,7 +40,7 @@ describe("L'abonnement qui consigne une simulation NIS2 terminée dans le journa
           resultat: {
             regulation: 'Regule',
             typeEntite: 'EntiteImportante',
-            pointsAttention: { resumes: [], precisions: [] },
+            pointsAttention: { precisions: [] },
           },
           specificationsRetenues: ['R1370'],
         },
@@ -71,7 +71,7 @@ describe("L'abonnement qui consigne une simulation NIS2 terminée dans le journa
           resultat: {
             regulation: 'Regule',
             typeEntite: 'EntiteImportante',
-            pointsAttention: { resumes: [], precisions: [] },
+            pointsAttention: { precisions: [] },
           },
           specificationsRetenues: ['R1370'],
         },

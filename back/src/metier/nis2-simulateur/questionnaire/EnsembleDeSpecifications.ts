@@ -29,10 +29,8 @@ export class EnsembleDeSpecifications {
 function choisisLeResultat(passants: Specifications[]) {
   passants.sort(prioriseLesSpecifications);
 
-  const tousLesResumes = passants.flatMap((p) => p.resultat().pointsAttention.resumes);
   const toutesPrecisions = passants.flatMap((p) => p.resultat().pointsAttention.precisions);
 
-  const resumesUniques = [...new Set(tousLesResumes)];
   const precisionsUniques = [...new Set(toutesPrecisions)];
 
   const laPlusStricte = passants[0];
@@ -40,7 +38,7 @@ function choisisLeResultat(passants: Specifications[]) {
 
   return {
     ...resultatPlusStrict,
-    pointsAttention: { resumes: resumesUniques, precisions: precisionsUniques },
+    pointsAttention: { precisions: precisionsUniques },
   };
 }
 

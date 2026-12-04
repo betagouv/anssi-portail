@@ -25,7 +25,7 @@
 <div class="resultat" {@attach quiScroll}>
   <div class="section-haute">
     <TamponResultat {resultat} />
-    <PointsAttention resumes={resultat.pointsAttention.resumes} precisions={resultat.pointsAttention.precisions} />
+    <PointsAttention precisions={resultat.pointsAttention.precisions} />
   </div>
 
   <EtMaintenant niveauDeRégulation={resultat.regulation} />

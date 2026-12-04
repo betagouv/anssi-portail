@@ -6,13 +6,9 @@ export type ResultatEligibilite = {
   regulation: RégulationEntité;
   typeEntite: TypeEntité;
   pointsAttention: {
-    resumes: ResumesPointsAttention[];
     precisions: PointsAttentionPrecis[];
   };
 };
-
-export const CodesResumesPointsAttention = ['NumeriqueUE'];
-export type ResumesPointsAttention = (typeof CodesResumesPointsAttention)[number];
 
 export const CodesPrecisionsPointsAttention = [
   'OSE',

@@ -2,27 +2,19 @@
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import Accordeon from '@ui/Accordeon.svelte';
 
-  import type {
-    PointsAttentionPrecis,
-    ResumesPointsAttention,
-  } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
-  import { Precisions, TextesDesResumes } from './PointsAttention.contenus';
+  import type { PointsAttentionPrecis } from '../../../../../back/src/metier/nis2-simulateur/Regulation.definitions';
+  import { Precisions } from './PointsAttention.contenus';
 
   interface Props {
-    resumes: ResumesPointsAttention[];
     precisions: PointsAttentionPrecis[];
   }
 
-  let { resumes, precisions }: Props = $props();
+  let { precisions }: Props = $props();
 </script>
 
-{#if resumes.length !== 0 || precisions.length !== 0}
+{#if precisions.length !== 0}
   <div class="points-attention">
     <Accordeon id="points-attention-details" libelle="Points d'attention" estOuvert={true}>
-      {#each resumes as resume, i (i)}
-        <p>{TextesDesResumes[resume]}</p>
-      {/each}
-
       {#each precisions as p, i (i)}
         <h6>{Precisions[p].titre}</h6>
         <!-- eslint-disable svelte/no-at-html-tags -->
