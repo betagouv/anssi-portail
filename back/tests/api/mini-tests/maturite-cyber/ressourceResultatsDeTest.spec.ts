@@ -22,6 +22,7 @@ const REGEX_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-
 
 describe('La ressource qui gère les résultats de test de maturité', () => {
   let serveur: Express;
+  const requête = () => request.agent(serveur).set('Host', 'msc.test').set('Origin', 'http://msc.test');
   let busEvenements: MockBusEvenement;
   let entrepôtRésultatTestMaturité: EntrepôtRésultatTestMaturitéMémoire;
   let entrepotUtilisateur: EntrepotUtilisateurMemoire;
@@ -56,14 +57,14 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
 
   describe('sur requête POST', () => {
     it('répond 201', async () => {
-      const reponse = await request(serveur).post('/api/resultats-test').send(donneesCorrectes);
+      const reponse = await requête().post('/api/resultats-test').send(donneesCorrectes);
 
       expect(reponse.status).toBe(HttpStatusCode.Created);
     });
 
     describe('concernant la publication des evenements', () => {
       it('publie un évènement du bus TestRealise', async () => {
-        await request(serveur)
+        await requête()
           .post('/api/resultats-test')
           .send({
             region: 'FR-NOR',
@@ -95,7 +96,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
       });
 
       it('publie un évènement du bus TestRealise avec un code de session de groupe ', async () => {
-        await request(serveur)
+        await requête()
           .post('/api/resultats-test')
           .send({
             region: 'FR-NOR',
@@ -126,7 +127,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
       });
 
       it("sauvegarde le résultat de test avec l'email de l'utilisateur", async () => {
-        await request(serveur)
+        await requête()
           .post('/api/resultats-test')
           .set('Cookie', [cookie])
           .send({
@@ -161,10 +162,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
       });
 
       it("retourne l'identifiant du résultat de test", async () => {
-        const reponse = await request(serveur)
-          .post('/api/resultats-test')
-          .set('Cookie', [cookie])
-          .send(donneesCorrectes);
+        const reponse = await requête().post('/api/resultats-test').set('Cookie', [cookie]).send(donneesCorrectes);
 
         const resultatSauvegarde = await entrepôtRésultatTestMaturité.dernierPourUtilisateur(jeanneDupont);
         expect(resultatSauvegarde!.id).toMatch(REGEX_UUID);
@@ -172,10 +170,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
       });
 
       it("publie un événement sur le bus qui indique que l'utilisateur est relié au test", async () => {
-        const reponse = await request(serveur)
-          .post('/api/resultats-test')
-          .set('Cookie', [cookie])
-          .send(donneesCorrectes);
+        const reponse = await requête().post('/api/resultats-test').set('Cookie', [cookie]).send(donneesCorrectes);
 
         busEvenements.aRecuUnEvenement(ProprieteTestRevendiquee);
         const evenement = busEvenements.recupereEvenement(ProprieteTestRevendiquee);
@@ -184,7 +179,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
       });
       describe("et n'a pas renseigné des informations d'organisaton", () => {
         it("récupère les informations d'organisation et les enregistre en base", async () => {
-          await request(serveur)
+          await requête()
             .post('/api/resultats-test')
             .set('Cookie', [cookie])
             .send({
@@ -206,7 +201,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
         });
 
         it("récupère les informations d'organisation et les publie dans le bus d'évènements", async () => {
-          await request(serveur)
+          await requête()
             .post('/api/resultats-test')
             .set('Cookie', [cookie])
             .send({
@@ -231,14 +226,14 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
 
     describe("lorsque l'utilisateur n'est pas connecté", () => {
       it('sauvegarde le résultat du test sans email', async () => {
-        await request(serveur).post('/api/resultats-test').send(donneesCorrectes);
+        await requête().post('/api/resultats-test').send(donneesCorrectes);
 
         const resultatSauvegarde = (await entrepôtRésultatTestMaturité.tous())[0];
         expect(resultatSauvegarde).toBeDefined();
         expect(resultatSauvegarde?.utilisateur).toBeUndefined();
       });
       it("ne publie pas d'événement sur le bus qui indique que l'utilisateur est relié au test", async () => {
-        await request(serveur).post('/api/resultats-test').send(donneesCorrectes);
+        await requête().post('/api/resultats-test').send(donneesCorrectes);
 
         busEvenements.naPasRecuDEvenement(ProprieteTestRevendiquee);
       });
@@ -246,7 +241,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
 
     describe('concernant la validation des données', () => {
       const requeteAvecDonneeIncorrecte = async (donnees: Record<string, unknown>) => {
-        return await request(serveur)
+        return await requête()
           .post('/api/resultats-test')
           .send({
             ...donneesCorrectes,
@@ -355,7 +350,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
     });
 
     it("conserve le code de session de groupe s'il est présent", async () => {
-      await request(serveur)
+      await requête()
         .post('/api/resultats-test')
         .send({
           region: 'FR-NOR',
@@ -390,7 +385,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
       });
 
       it('répond 200', async () => {
-        const reponse = await request(serveur).get('/api/resultats-test').set('Cookie', [cookie]);
+        const reponse = await requête().get('/api/resultats-test').set('Cookie', [cookie]);
 
         expect(reponse.status).toBe(HttpStatusCode.Ok);
       });
@@ -404,7 +399,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
         await ajouteUnResultatDeTest('test-id-1', jeanneDupont);
         await ajouteUnResultatDeTest('test-id-2', jeanneDupont);
 
-        const reponse = await request(serveur).get('/api/resultats-test').set('Cookie', [cookie]);
+        const reponse = await requête().get('/api/resultats-test').set('Cookie', [cookie]);
 
         expect(reponse.body).toHaveLength(2);
         expect(reponse.body[0].id).toBe('test-id-1');
@@ -414,7 +409,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
       it("renvoie uniquement les résultats de test de l'utilisateur courant", async () => {
         await ajouteUnResultatDeTest('test-id-3', hectorDurant);
 
-        const reponse = await request(serveur).get('/api/resultats-test').set('Cookie', [cookie]);
+        const reponse = await requête().get('/api/resultats-test').set('Cookie', [cookie]);
 
         expect(reponse.body).toHaveLength(0);
       });
@@ -422,7 +417,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
       it("ne renvoie pas l'utilisateur", async () => {
         await ajouteUnResultatDeTest('test-id-1', jeanneDupont);
 
-        const reponse = await request(serveur).get('/api/resultats-test').set('Cookie', [cookie]);
+        const reponse = await requête().get('/api/resultats-test').set('Cookie', [cookie]);
 
         expect(reponse.body[0].utilisateur).toBeUndefined();
       });
@@ -446,7 +441,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
         await testDeJeanne.revendiquePropriete(jeanneDupont, fauxAdaptateurRechercheEntreprise);
         await entrepôtRésultatTestMaturité.ajoute(testDeJeanne);
 
-        const reponse = await request(serveur).get('/api/resultats-test').set('Cookie', [cookie]);
+        const reponse = await requête().get('/api/resultats-test').set('Cookie', [cookie]);
 
         const resultatTest = reponse.body[0];
         expect(resultatTest.niveau).toBe('optimal');
@@ -464,7 +459,7 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
 
     describe("si l'utilisateur n'est pas connecté", () => {
       it('répond 401', async () => {
-        const reponse = await request(serveur).get('/api/resultats-test');
+        const reponse = await requête().get('/api/resultats-test');
 
         expect(reponse.status).toBe(HttpStatusCode.Unauthorized);
       });

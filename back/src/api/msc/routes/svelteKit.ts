@@ -14,6 +14,7 @@ import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { apiMiniTests } from '../../mini-tests/apiMiniTests.js';
+import { apiMaturité } from '../../mini-tests/maturite-cyber/apiMaturite.js';
 import { apiNis2 } from '../../nis2/apiNis2.js';
 import { proConnect } from '../../oidc/proConnect.js';
 import { apiOutils } from '../../outils/apiOutils.js';
@@ -26,7 +27,15 @@ import { favoris } from '../favoris.js';
 import { chargeProfil } from '../profil.js';
 import { cheminsPublications, publications } from '../publications.js';
 
-const routesPostSvelteKit = [...cheminsPublications, '/api/favoris', '/api/simulateur-nis2'];
+const routesPostSvelteKit = [
+  ...cheminsPublications,
+  '/api/favoris',
+  '/api/simulateur-nis2',
+  '/api/resultats-test',
+  '/api/sessions-groupe',
+];
+export const estPutSvelteKit = (chemin: string) => cheminRésultatMaturité.test(chemin);
+const cheminRésultatMaturité = /^\/api\/resultats-test\/[^/]+\/?$/u;
 const cheminRetourOutil = /^\/api\/outils\/retours\/[^/]+\/?$/u;
 const cheminRetourMiniTest = /^\/api\/retour-mini-tests\/[^/]+\/?$/u;
 const cheminRéactionMiniTest = /^\/api\/reactions-mini-tests\/[^/]+\/[^/]+\/?$/u;
@@ -72,6 +81,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
   const miniTests = apiMiniTests(configuration);
+  const maturité = apiMaturité(configuration);
   const outilsMSC = apiOutils(configuration);
   const publicationsMSC = publications(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
@@ -105,6 +115,13 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
       nis2,
+      maturité: {
+        ...maturité,
+        dernierRésultat: () => maturité.dernierRésultat(req.utilisateur),
+        résultats: () => maturité.résultats(req.utilisateur),
+        enregistreRésultat: (requête) => maturité.enregistreRésultat(requête, req.utilisateur),
+        revendiqueRésultat: (requête, id) => maturité.revendiqueRésultat(requête, id, req.utilisateur),
+      },
       miniTests: {
         ...miniTests,
         soumetRéponse: (requête, test) => miniTests.soumetRéponse(requête, test, req.utilisateur),
@@ -255,6 +272,20 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   app.post(cheminRéactionMiniTest, canonique, délègue);
   app.delete(cheminRéactionMiniTest, canonique, délègue);
   /* eslint-enable regles-eslint/route-sans-validation */
+  app.get(
+    ['/api/resultats-test', '/api/resultats-test/dernier'],
+    canonique,
+    verifieJWT,
+    ajouteUtilisateur,
+    valideCorpsRequete(corpsVide),
+    délègue
+  );
+  /* eslint-disable regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit. */
+  app.options('/api/resultats-test', canonique, cors());
+  app.post('/api/resultats-test', canonique, cors(), ajouteUtilisateur, délègue);
+  app.put(cheminRésultatMaturité, canonique, verifieJWT, ajouteUtilisateur, délègue);
+  app.post('/api/sessions-groupe', canonique, délègue);
+  /* eslint-enable regles-eslint/route-sans-validation */
   app.get('/api/profil', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   app.get('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le corps est validé par le handler Kit.
@@ -268,6 +299,8 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       /^\/{2,}$/u,
       '/robots.txt',
       '/llms.txt',
+      '/api/repartition-resultats-test',
+      /^\/api\/sessions-groupe\/[^/]+(?:\/resultats)?\/?$/u,
       '/api/statistiques',
       '/api/contacts',
       '/api/sante-guides',
