@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
+  import { DsfrCard, DsfrTag } from '@lab-anssi/ui-kit';
+
   import type { Badge } from '$lib/ui/badge.type';
   import GroupeDeBadges from '$lib/ui/GroupeDeBadges.svelte';
 
@@ -11,26 +12,33 @@
 
   let { financement }: Props = $props();
 
-  const tags = $derived(financement.entitésÉligibles.map((e) => ({ label: e, id: e })));
   const badges: Badge[] = $derived(
     financement.typesDeFinancement.map((t) => ({ label: t, accent: 'yellow-tournesol' }))
   );
 </script>
 
-<dsfr-card
-  detail-end={financement.financeur}
+<DsfrCard
+  detailEnd={financement.financeur}
   enlarge
-  has-detail-end
+  hasDetailEnd
   href={`/financements/${financement.id}`}
-  markup="h6"
+  markup="h2"
   title={financement.nom}
-  has-header-badge
-  has-badge
+  hasHeaderBadge
+  hasBadge
 >
   <div slot="badgesgroup">
     <GroupeDeBadges {badges} taille="sm" />
   </div>
-  <div slot="contentend">
-    <dsfr-tags-group tags={enPropriétéWebC(tags)} size="sm" group-markup="span" has-icon></dsfr-tags-group>
+  <div slot="contentend" class="tags">
+    {#each financement.entitésÉligibles as tag (tag)}<DsfrTag label={tag} size="sm" />{/each}
   </div>
-</dsfr-card>
+</DsfrCard>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+</style>

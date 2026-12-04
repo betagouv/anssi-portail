@@ -1,7 +1,5 @@
 import type { AppEnv } from '../app-env';
 
-export const estServeur = false;
-
 export const appEnv: AppEnv = import.meta.env.APP_ENV;
 export const estEnvProduction = appEnv === 'production';
 

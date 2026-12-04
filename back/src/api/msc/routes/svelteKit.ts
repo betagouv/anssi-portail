@@ -13,6 +13,7 @@ import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
+import { listeFinancements } from '../../listeFinancements.js';
 import { apiParcours } from '../../mesures/apiParcours.js';
 import { apiMiniTests } from '../../mini-tests/apiMiniTests.js';
 import { apiMaturité } from '../../mini-tests/maturite-cyber/apiMaturite.js';
@@ -39,6 +40,7 @@ const routesPostSvelteKit = [
   '/api/avis-parcours',
 ];
 const priseEnCompte = /^\/api\/mesures\/[^/]+\/prise-en-compte\/?$/u;
+const avisArticle = /^\/api\/articles\/[^/]+\/avis\/?$/u;
 const avisMesure = /^\/api\/mesures\/[^/]+\/avis\/?$/u;
 export const estPutSvelteKit = (chemin: string) => cheminRésultatMaturité.test(chemin) || priseEnCompte.test(chemin);
 const cheminRésultatMaturité = /^\/api\/resultats-test\/[^/]+\/?$/u;
@@ -55,6 +57,7 @@ export const estPostSvelteKit = (chemin: string) =>
   routesPostSvelteKit.includes(chemin.toLowerCase().replace(/\/+$/u, '')) ||
   réponsesMiniTests.some(([route]) => route === chemin.toLowerCase().replace(/\/+$/u, '')) ||
   avisMesure.test(chemin) ||
+  avisArticle.test(chemin) ||
   cheminRetourOutil.test(chemin) ||
   cheminRetourMiniTest.test(chemin) ||
   cheminRéactionMiniTest.test(chemin);
@@ -88,6 +91,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
   const comptes = apiComptes(configuration);
+  const financements = listeFinancements(configuration);
   const parcours = apiParcours(configuration);
   const miniTests = apiMiniTests(configuration);
   const maturité = apiMaturité(configuration);
@@ -125,6 +129,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
       contenus: contenusMSC,
       nis2,
       comptes,
+      listeFinancements: async () => financements(req.utilisateur ?? (await chercheUtilisateur())),
       parcours: {
         exporteCsv: parcours.exporteCsv,
         mesure: (id) => parcours.mesure(id, req.utilisateur),
@@ -326,6 +331,9 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   app.put(priseEnCompte, canonique, verifieJWT, ajouteUtilisateur, délègue);
   app.post([avisMesure, '/api/avis-parcours'], canonique, verifieJWT, ajouteUtilisateur, délègue);
   /* eslint-enable regles-eslint/route-sans-validation */
+  app.get('/api/financements', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
+  // eslint-disable-next-line regles-eslint/route-sans-validation -- Le retour est validé par le handler Kit.
+  app.post(avisArticle, canonique, délègue);
   app.get('/api/profil', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   app.get('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le corps est validé par le handler Kit.
