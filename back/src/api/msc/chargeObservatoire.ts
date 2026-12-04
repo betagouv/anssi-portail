@@ -4,6 +4,7 @@ import { TYPES_ORGANISATION } from '@metier/observatoire.js';
 
 import { ConfigurationServeur } from '../configurationServeur.js';
 import { schemas } from '../schemas.js';
+import { parametresRepetes } from './parametresRepetes.js';
 
 const schemaFiltres = z.strictObject({
   region: schemas.geographie.region().optional(),
@@ -17,9 +18,8 @@ const schemaFiltres = z.strictObject({
 });
 
 export const chargeObservatoire =
-  (serviceObservatoire: ConfigurationServeur['serviceObservatoire']) =>
-  async (paramètres: Record<string, string | string[]>) => {
-    const filtres = schemaFiltres.safeParse(paramètres);
+  (serviceObservatoire: ConfigurationServeur['serviceObservatoire']) => async (paramètres: URLSearchParams) => {
+    const filtres = schemaFiltres.safeParse(parametresRepetes(paramètres));
     if (!filtres.success) return { erreurs: z.flattenError(filtres.error) };
 
     const [projets, organisations] = await Promise.all([
