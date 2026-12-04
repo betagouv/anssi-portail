@@ -17,6 +17,7 @@ import { listeFinancements } from '../../listeFinancements.js';
 import { apiParcours } from '../../mesures/apiParcours.js';
 import { apiMiniTests } from '../../mini-tests/apiMiniTests.js';
 import { apiMaturité } from '../../mini-tests/maturite-cyber/apiMaturite.js';
+import { creeDemandeAide } from '../../mon-aide-cyber/creeDemandeAide.js';
 import { apiNis2 } from '../../nis2/apiNis2.js';
 import { proConnect } from '../../oidc/proConnect.js';
 import { apiOutils } from '../../outils/apiOutils.js';
@@ -37,6 +38,7 @@ const routesPostSvelteKit = [
   '/api/resultats-test',
   '/api/sessions-groupe',
   '/api/utilisateurs',
+  '/api/mon-aide-cyber/demandes-aide',
   '/api/avis-parcours',
 ];
 const priseEnCompte = /^\/api\/mesures\/[^/]+\/prise-en-compte\/?$/u;
@@ -91,6 +93,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
   const comptes = apiComptes(configuration);
+  const créeDemandeAide = creeDemandeAide(configuration);
   const financements = listeFinancements(configuration);
   const parcours = apiParcours(configuration);
   const miniTests = apiMiniTests(configuration);
@@ -129,6 +132,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
       contenus: contenusMSC,
       nis2,
       comptes,
+      créeDemandeAide,
       listeFinancements: async () => financements(req.utilisateur ?? (await chercheUtilisateur())),
       parcours: {
         exporteCsv: parcours.exporteCsv,
@@ -267,6 +271,10 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
 
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit.
   app.post(cheminsPublications, canonique, délègue);
+  /* eslint-disable regles-eslint/route-sans-validation -- La demande est validée par le handler Kit. */
+  app.options('/api/mon-aide-cyber/demandes-aide', canonique, cors());
+  app.post('/api/mon-aide-cyber/demandes-aide', canonique, cors(), délègue);
+  /* eslint-enable regles-eslint/route-sans-validation */
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le compte est validé par le handler Kit.
   app.post('/api/utilisateurs', canonique, délègue);
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le questionnaire est validé par le handler Kit.
