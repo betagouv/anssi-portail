@@ -9,7 +9,8 @@
     chemin,
     observatoireActivé,
     sansNavigation = false,
-  }: { chemin: string; observatoireActivé: boolean; sansNavigation?: boolean } = $props();
+    sansMenu = false,
+  }: { chemin: string; observatoireActivé: boolean; sansNavigation?: boolean; sansMenu?: boolean } = $props();
 </script>
 
 <DsfrSkipLink
@@ -19,26 +20,32 @@
   ]}
 />
 {#snippet headerbadge()}
-  <span><BadgeAgentAnssi /></span>
+  <span>
+    {#if !sansMenu}<BadgeAgentAnssi />{/if}
+  </span>
 {/snippet}
 {#snippet toolLinksSlot()}
-  <div><ZoneIdentification /></div>
+  <div>
+    {#if !sansMenu}<ZoneIdentification />{/if}
+  </div>
 {/snippet}
 {#snippet modalToolLinks()}
   <div>
-    {#if observatoireActivé}<LienObservatoire />{/if}
-    <ZoneIdentification />
+    {#if !sansMenu && observatoireActivé}<LienObservatoire />{/if}
+    {#if !sansMenu}<ZoneIdentification />{/if}
   </div>
 {/snippet}
 {#snippet beforetoolslinks()}
   <div class="acces-rapides">
-    {#if observatoireActivé}<LienObservatoire />{/if}
-    <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
+    {#if !sansMenu && observatoireActivé}<LienObservatoire />{/if}
+    {#if !sansMenu}<lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"
+      ></lab-anssi-bouton-suite-cyber-navigation>{/if}
   </div>
 {/snippet}
 {#snippet beforenavbarbuttons()}
   <div>
-    <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
+    {#if !sansMenu}<lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"
+      ></lab-anssi-bouton-suite-cyber-navigation>{/if}
   </div>
 {/snippet}
 {#snippet navigation()}
@@ -58,7 +65,7 @@
   brandService="MesServicesCyber"
   hasBrandTagline
   brandTagline="Innovation ANSSI"
-  hasToolLinks
+  hasToolLinks={!sansMenu}
   menuId="menu-burger-mobile"
   hasNavigation={!sansNavigation}
   navigationId="menu-principal"
