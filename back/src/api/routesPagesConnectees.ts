@@ -1,6 +1,6 @@
 const origineDeReferencePourValidation = 'https://origine-interne.invalid';
 
-export const routesPagesConnectéesStatiques = [
+const routesPagesConnectéesStatiques = [
   'favoris',
   'gestion-guides',
   'campagne-de-sensibilisation',

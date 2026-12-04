@@ -240,5 +240,18 @@
   "oidc/apres-authentification": {
     "sansCadre": true,
     "noindex": true
+  },
+  "cyberdepart/diagnostic-gratuit": {
+    "titreHtml": "Le diagnostic cyberdépart | MesServicesCyber",
+    "modifiéLe": "2026-10-16"
+  },
+  "404.html": {
+    "titreHtml": "Page introuvable | MesServicesCyber",
+    "noindex": true
+  },
+  "maintenance": {
+    "titreHtml": "Maintenance | MesServicesCyber",
+    "sansMenu": true,
+    "noindex": true
   }
 }

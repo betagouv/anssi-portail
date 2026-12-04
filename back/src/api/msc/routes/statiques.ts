@@ -1,11 +1,3 @@
-import { Express } from 'express';
-
-import pagesKit from '@anssi-portail/msc/pages.json' with { type: 'json' };
-
-import { ConfigurationServeur } from '../../configurationServeur.js';
-import { ressourcePagesJekyll } from '../../ressourcePagesJekyll.js';
-import { enregistreRouteDansExpress } from '../enregistreRoutes.js';
-
 export const pagesStatiquesDuSitemap = [
   'catalogue',
   'test-maturite',
@@ -47,11 +39,3 @@ export const pagesStatiquesDuSitemap = [
   'hameconnage',
   'hameconnage/test',
 ];
-
-export const enregistreLesRoutesStatiques = (app: Express, configurationServeur: ConfigurationServeur) => {
-  const enregistreRoute = enregistreRouteDansExpress(app);
-
-  pagesStatiquesDuSitemap
-    .filter((page) => !Object.hasOwn(pagesKit, page))
-    .forEach((page) => enregistreRoute(`/${page}`, ressourcePagesJekyll(configurationServeur, page)));
-};

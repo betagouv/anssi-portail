@@ -1,19 +1,22 @@
 <script lang="ts">
-  import axios from 'axios';
+  import ConfirmationCreationDemandeAide from '$msc/demande-aide-mon-aide-cyber/ConfirmationCreationDemandeAide.svelte';
+  import type {
+    CorpsAPIDemandeAide,
+    DonneesFormulaireDemandeAide,
+  } from '$msc/demande-aide-mon-aide-cyber/DonneesFormulaireDemandeAide';
+  import FoireAuxQuestions from '$msc/demande-aide-mon-aide-cyber/FoireAuxQuestions.svelte';
+  import IllustrationDemandeAide from '$msc/demande-aide-mon-aide-cyber/IllustrationDemandeAide.svelte';
+  import HerosRiche from '$msc/ui/HerosRiche.svelte';
+  import Lien from '$msc/ui/Lien.svelte';
+  import MotEnExergue from '$msc/ui/MotEnExergue.svelte';
+  import Separateur from '$msc/ui/Separateur.svelte';
+  import { collecteLesErreurs } from '$msc/utils/erreurApi';
   import { onMount } from 'svelte';
 
-  import HerosRiche from '@ui/HerosRiche.svelte';
-  import Lien from '@ui/Lien.svelte';
-  import MotEnExergue from '@ui/MotEnExergue.svelte';
-  import Separateur from '@ui/Separateur.svelte';
-  import { collecteLesErreurs } from '@utils/erreurApi';
+  import axios, { isAxiosError } from '@anssi-portail/axios';
 
-  import ConfirmationCreationDemandeAide from './ConfirmationCreationDemandeAide.svelte';
   import DialogueSortieDiagnostic from './DialogueSortieDiagnostic.svelte';
-  import type { CorpsAPIDemandeAide, DonneesFormulaireDemandeAide } from './DonneesFormulaireDemandeAide';
-  import FoireAuxQuestions from './FoireAuxQuestions.svelte';
   import FormulaireDemandeAide from './FormulaireDemandeAide.svelte';
-  import IllustrationDemandeAide from './IllustrationDemandeAide.svelte';
 
   let formulaireDemandeAide: FormulaireDemandeAide | undefined = $state();
   let enSucces = $state(false);
@@ -72,7 +75,7 @@
         enSucces = true;
       }
     } catch (e) {
-      if (axios.isAxiosError(e)) {
+      if (isAxiosError(e)) {
         erreurs = collecteLesErreurs(e.response?.data).join('\n');
       }
     } finally {
@@ -81,60 +84,62 @@
   };
 </script>
 
-<DialogueSortieDiagnostic bind:this={dialogueSortie} />
+<div id="demande-aide-mon-aide-cyber">
+  <DialogueSortieDiagnostic bind:this={dialogueSortie} />
 
-<HerosRiche
-  badges={[
-    { label: 'Rapide (1h)', accent: 'purple-glycine' },
-    { label: 'Dans vos locaux ou en visio', accent: 'purple-glycine' },
-  ]}
-  description="Prenez votre cyberdépart&#8239;! Profitez d’un premier diagnostic cyber gratuit accompagné par un Aidant cyber et recevez 6 recommandations prioritaires à mettre en place pour améliorer la cybersécurité de votre organisation."
-  propriétésFilAriane={{ feuille: 'Diagnostic cyberdépart' }}
-  variante="cafe-creme"
->
-  {#snippet titreHtml()}
-    Protégez votre organisa&shy;tion contre les <MotEnExergue motif="gribouillis">cyber&shy;attaques</MotEnExergue>
-  {/snippet}
-  {#snippet illustration()}
-    <IllustrationDemandeAide />
-  {/snippet}
-</HerosRiche>
+  <HerosRiche
+    badges={[
+      { label: 'Rapide (1h)', accent: 'purple-glycine' },
+      { label: 'Dans vos locaux ou en visio', accent: 'purple-glycine' },
+    ]}
+    description="Prenez votre cyberdépart&#8239;! Profitez d’un premier diagnostic cyber gratuit accompagné par un Aidant cyber et recevez 6 recommandations prioritaires à mettre en place pour améliorer la cybersécurité de votre organisation."
+    propriétésFilAriane={{ feuille: 'Diagnostic cyberdépart' }}
+    variante="cafe-creme"
+  >
+    {#snippet titreHtml()}
+      Protégez votre organisa&shy;tion contre les <MotEnExergue motif="gribouillis">cyber&shy;attaques</MotEnExergue>
+    {/snippet}
+    {#snippet illustration()}
+      <IllustrationDemandeAide />
+    {/snippet}
+  </HerosRiche>
 
-<dsfr-container class="zone-formulaire cafe-creme">
-  <div class="contenu-section">
-    {#if !enSucces}
-      <FormulaireDemandeAide
-        bind:this={formulaireDemandeAide}
-        surFormulaireSoumis={soumetsFormulaire}
-        {formulaireSoumis}
-        {enCoursEnvoi}
-        {erreurs}
-        id="demande-diagnostic"
-      />
-    {:else}
-      <ConfirmationCreationDemandeAide niveauTitre={2} />
-    {/if}
-    <p class="texte-mention-xs">
-      Ce diagnostic proposé par l'État n'est pas adapté aux particuliers et aux entreprises mono-salariées.
-    </p>
-  </div>
-</dsfr-container>
-<dsfr-container class="zone-faq">
-  <div class="contenu-section">
-    <h2 class="fr-h6">Questions les plus fréquentes</h2>
-    <FoireAuxQuestions niveauTitre={3} />
-  </div>
-</dsfr-container>
-<Separateur />
-<dsfr-container>
-  <div class="contactez-nous">
-    <p>Vous souhaitez intégrer notre demande de diagnostic cyber directement sur votre site&#8239;?&nbsp;</p>
-    <Lien href="/integrer-webc" libelle="Découvrez comment l'intégrer" neutre />
-  </div>
-</dsfr-container>
+  <dsfr-container class="zone-formulaire cafe-creme">
+    <div class="contenu-section">
+      {#if !enSucces}
+        <FormulaireDemandeAide
+          bind:this={formulaireDemandeAide}
+          surFormulaireSoumis={soumetsFormulaire}
+          {formulaireSoumis}
+          {enCoursEnvoi}
+          {erreurs}
+          id="demande-diagnostic"
+        />
+      {:else}
+        <ConfirmationCreationDemandeAide niveauTitre={2} />
+      {/if}
+      <p class="texte-mention-xs">
+        Ce diagnostic proposé par l'État n'est pas adapté aux particuliers et aux entreprises mono-salariées.
+      </p>
+    </div>
+  </dsfr-container>
+  <dsfr-container class="zone-faq">
+    <div class="contenu-section">
+      <h2 class="fr-h6">Questions les plus fréquentes</h2>
+      <FoireAuxQuestions niveauTitre={3} />
+    </div>
+  </dsfr-container>
+  <Separateur />
+  <dsfr-container>
+    <div class="contactez-nous">
+      <p>Vous souhaitez intégrer notre demande de diagnostic cyber directement sur votre site&#8239;?&nbsp;</p>
+      <Lien href="/integrer-webc" libelle="Découvrez comment l'intégrer" neutre />
+    </div>
+  </dsfr-container>
+</div>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../front/assets/styles/responsive' as *;
 
   h2 {
     margin: 0;

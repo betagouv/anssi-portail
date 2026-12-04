@@ -73,13 +73,11 @@ export default defineConfig(({ command, mode }) => {
       outDir: 'dist/client',
       rolldownOptions: {
         input: {
-          '404': 'src/main-404.ts',
           'avis-utilisateur': 'src/main-avis-utilisateur.ts',
           'bandeau-maintenance': 'src/main-bandeau-maintenance.ts',
           'bouton-favori': 'src/main-bouton-favori.ts',
           'centre-aide': 'src/main-centre-aide.ts',
           'composants-ui': 'src/main-composants-ui.ts',
-          'demande-aide-mon-aide-cyber': 'src/main-demande-aide-mon-aide-cyber.ts',
           'demande-diagnostic': 'src/main-demande-diagnostic.ts',
           'popover-lien-vers-parcours-allege-pour-reflexes-cyber':
             'src/main-popover-lien-vers-parcours-allege-pour-reflexes-cyber.ts',
