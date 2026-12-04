@@ -18,9 +18,10 @@
   <h3>Renforcez gratuitement la cybersécurité de votre organisation</h3>
 
   <ul>
-    <li>58 mesures pour vous protéger des 5 risques cyber les plus courants</li>
-    <li>Basées sur ReCyF et simplifiées pour faciliter votre démarche de mise en conformité NIS 2</li>
-    <li>Évaluez votre progression et partagez vos résultats</li>
+    <li>58 mesures pour vous protéger des 5 risques cyber les plus courants.</li>
+    <li>Basées sur le Référentiel Cyber France (ReCyF).</li>
+    <li>Accompagnées d'explications pédagogiques et d’outils prêts à l’emploi.</li>
+    <li>Évaluez votre progression et partagez vos résultats.</li>
   </ul>
 
   {#snippet actions()}
@@ -75,6 +76,10 @@
       }
 
       &:nth-child(3)::before {
+        content: '⚙️';
+      }
+
+      &:nth-child(4)::before {
         content: '📈';
       }
     }
