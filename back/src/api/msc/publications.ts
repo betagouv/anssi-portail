@@ -9,8 +9,6 @@ import { schemaRessourceAvisUtilisateur } from '../ressourceAvisUtilisateur.sche
 import { schemaRessourceRetoursExperience } from '../ressourceRetoursExperience.schema.js';
 import { valideLeCorpsJSON } from './corpsJson.js';
 
-export const cheminsPublications = ['/api/abonnement-infolettre', '/api/avis-utilisateur', '/api/retours-experience'];
-
 const publieAprèsValidation =
   <T, Paramètres extends unknown[]>(
     schéma: ZodType<T>,

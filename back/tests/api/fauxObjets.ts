@@ -10,7 +10,7 @@ import { AdaptateurJWT } from '@api/adaptateurJWT.js';
 import { ConfigurationServeur } from '@api/configurationServeur.js';
 import { FournisseurChemin } from '@api/fournisseurChemin.js';
 import { ServiceRécompensesCyberDépart } from '@api/mesures/ressourceRecompensesCyberDepart/serviceRecompensesCyberDepart.js';
-import { fabriqueMiddleware, GestionnaireRequêtesComplémentaires, Middleware } from '@api/middlewares/middleware.js';
+import { fabriqueMiddleware, GestionnaireRequêtesComplémentaires } from '@api/middlewares/middleware.js';
 import { AdaptateurOIDC } from '@api/oidc/adaptateurOIDC.js';
 import { ServiceModèleInventaireDesComposantsObsolètes } from '@api/outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
 import { ServiceModèleAnalyseDeConformité } from '@api/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
@@ -333,22 +333,6 @@ export const fauxAdaptateurEnvironnement: AdaptateurEnvironnement = {
   observatoire: {
     urlServeur: () => undefined,
   },
-};
-
-export const fauxMiddleware: Middleware = {
-  positionneLesCsp: () => async (_, __, suite) => {
-    suite();
-  },
-  interdisLaMiseEnCache: async (_, __, suite) => {
-    suite();
-  },
-  verifieJWT: async (_, __, suite) => {
-    suite();
-  },
-  verifieJWTNavigation: async (_, __, suite) => {
-    suite();
-  },
-  ajouteUtilisateurARequete: (_, __) => async (_, __, suite) => suite(),
 };
 
 const fauxAdaptateurMonAideCyber = adaptateurMonAideCyberVide();
