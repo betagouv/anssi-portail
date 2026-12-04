@@ -1,4 +1,4 @@
-const outils = [
+export const outils = [
   'modele-annuaire-de-crise.xlsx',
   'rappel-mise-a-jour-annuaire-contacts.ics',
   'modele-modifications-mots-de-passe.xlsx',

@@ -62,6 +62,8 @@ describe("La ressource qui gère les retours d'un outil", () => {
     it('doit répondre 400 si le corps de la requête est vide', async () => {
       const { body, status } = await request(serveur)
         .post('/api/outils/retours/modele-annuaire-de-crise.xlsx')
+        .set('Host', 'msc.test')
+        .set('Origin', 'http://msc.test')
         .set('Cookie', [cookieJeanneDupont])
         .send();
 
