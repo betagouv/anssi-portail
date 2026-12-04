@@ -24,6 +24,9 @@ This file provides guidance to AI coding agents when working with code in this r
 
 For coding tasks, use the Serena MCP server: read its initial instructions first, then prefer semantic tools when useful.
 
+When writing or reviewing Svelte components and modules, use [svelte-code-writer](.agents/skills/svelte-code-writer/SKILL.md) and [svelte-core-bestpractices](.agents/skills/svelte-core-bestpractices/SKILL.md).
+Run the Svelte autofixer with `pnpm dlx @sveltejs/mcp svelte-autofixer <path>`.
+
 ## Essential Commands
 
 ```bash
