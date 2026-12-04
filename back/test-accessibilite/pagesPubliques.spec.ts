@@ -60,6 +60,24 @@ test.describe('L’en-tête rendu côté serveur', () => {
   });
 });
 
+test('Un code de session inconnu ramène au formulaire sans recharger le document', async ({ page }) => {
+  await page.goto('/mentions-legales');
+  await page.route('**/api/sessions-groupe/ABC123', (route) => route.fulfill({ status: 404 }));
+  page.once('dialog', (dialogue) => dialogue.accept());
+  const documents: string[] = [];
+  page.on('request', (requête) => {
+    if (requête.isNavigationRequest() && requête.frame() === page.mainFrame()) documents.push(requête.url());
+  });
+
+  const questionnaire = '/test-maturite?session-groupe=ABC123';
+  await page.goto(questionnaire, { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveURL('/session-groupe');
+  expect(documents).toEqual([new URL(questionnaire, page.url()).href]);
+
+  await page.goBack();
+  await expect(page).toHaveURL('/mentions-legales');
+});
+
 for (const { nom, url } of pages) {
   test(`La page ${nom} n'a aucune violation grave d'accessibilité`, async ({ page }) => {
     await page.goto(url);
