@@ -9,8 +9,6 @@ import { retireCustomElementUiKit } from './src/utils/retireCustomElementUiKit.p
 const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
   input: {
     '404': 'src/ui/404.svelte',
-    entreprises: 'src/protection/entreprises/PresentationEntreprises.svelte',
-    associations: 'src/protection/associations/PresentationAssociations.svelte',
     collectivites: 'src/protection/collectivites/PresentationCollectivites.svelte',
     catalogue: 'src/catalogue/Catalogue.svelte',
     'page-directive-nis2': '/src/nis2/PageNis2.svelte',
@@ -28,9 +26,6 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     'demande-aide-mon-aide-cyber': 'src/demande-aide-mon-aide-cyber/DemandeAideMAC.svelte',
     'heros-accueil': 'src/accueil/HerosAccueil.svelte',
     'proteger-organisation': 'src/accueil/ProtegerOrganisation.svelte',
-    'parcours-securisation': 'src/parcours-securisation/LandingParcoursSecurisation.svelte',
-    'parcours-cyberdepart': 'src/parcours-securisation/LandingParcoursCyberdepart.svelte',
-    'parcours-securisation-complet': 'src/parcours-securisation/LandingParcoursSecurisationComplet.svelte',
     'illustration-connexion-inscription': 'src/connexion/IllustrationConnexionInscription.svelte',
     'conseils-cyber': 'src/conseils-cyber/ConseilsCyber.svelte',
     'integrer-webc': 'src/integration-webc/IntegrerWebC.svelte',

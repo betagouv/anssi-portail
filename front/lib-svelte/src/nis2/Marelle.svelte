@@ -33,7 +33,6 @@
       lien: {
         href: '/nis2#solutions',
         texte: "Découvrir les solutions pour m'aider",
-        target: '_self',
       },
       illustration: {
         lien: `/assets/images/index-touchant-ecran-demandant-empreinte-digitale.svg`,

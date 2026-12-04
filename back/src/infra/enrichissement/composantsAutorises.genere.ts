@@ -1,8 +1,6 @@
 // Fichier généré automatiquement au build Svelte (emetComposantsAutorisés). Ne pas modifier à la main.
 export const composantsAutorisés: string[] = [
   '404',
-  'entreprises',
-  'associations',
   'collectivites',
   'catalogue',
   'page-directive-nis2',
@@ -19,9 +17,6 @@ export const composantsAutorisés: string[] = [
   'demande-aide-mon-aide-cyber',
   'heros-accueil',
   'proteger-organisation',
-  'parcours-securisation',
-  'parcours-cyberdepart',
-  'parcours-securisation-complet',
   'illustration-connexion-inscription',
   'conseils-cyber',
   'integrer-webc',
