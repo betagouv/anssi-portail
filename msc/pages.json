@@ -218,5 +218,19 @@
   "modules/1": {
     "titreHtml": "Cyberdépart : agir pour votre cybersécurité | MesServicesCyber",
     "modifiéLe": "2026-08-28"
+  },
+  "connexion": {
+    "titreHtml": "Connexion | MesServicesCyber",
+    "sansMenu": true,
+    "noindex": true
+  },
+  "inscription": {
+    "titreHtml": "Créez votre compte | MesServicesCyber",
+    "sansMenu": true,
+    "modifiéLe": "2026-08-13"
+  },
+  "creation-compte": {
+    "titreHtml": "Création de compte | MesServicesCyber",
+    "sansMenu": true
   }
 }

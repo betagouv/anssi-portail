@@ -11,6 +11,7 @@ import { guidePresentation } from '../../../presentation/guides/guidePresentatio
 import { annuaire } from '../../annuaire/annuaire.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { previsionMaintenance } from '../../ressourceInfosSite.js';
+import { préparePageConnexion } from '../../ressourcePageConnexion.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
 import { contenus } from '../contenus.js';
 
@@ -29,15 +30,15 @@ export const enregistreLesAssetsKit = (app: Express) => {
   );
 };
 
-export const enregistreSvelteKit = (app: Express, configuration: ConfigurationServeur) => {
+const canonique: RequestHandler = (req, res, next) => {
+  const chemin = req.path.replace(/\/+$/u, '') || '/';
+  if (req.path !== chemin) return res.redirect(308, chemin + req.originalUrl.slice(req.path.length));
+  next();
+};
+
+export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
-  const chemins = Object.keys(pages).map((page) => '/' + page);
-  const canonique: RequestHandler = (req, res, next) => {
-    const chemin = req.path.replace(/\/+$/u, '') || '/';
-    if (req.path !== chemin) return res.redirect(308, chemin + req.originalUrl.slice(req.path.length));
-    next();
-  };
   const délègue: RequestHandler = async (req, res, next) => {
     const session = req.session;
     const authentifiée = sessionAuthentifiée(session?.token, configuration.adaptateurJWT);
@@ -94,7 +95,22 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
     const { handler } = await import('@anssi-portail/msc/handler');
     handler(req, res, next);
   };
+  return délègue;
+};
 
+export const enregistreConnexionSvelteKit = (app: Express, délègue: RequestHandler) =>
+  app.get(
+    ['/connexion', '/connexion/__data.json'],
+    valideCorpsRequete(corpsVide),
+    canonique,
+    préparePageConnexion,
+    délègue
+  );
+
+export const enregistreSvelteKit = (app: Express, configuration: ConfigurationServeur, délègue: RequestHandler) => {
+  const chemins = Object.keys(pages)
+    .filter((page) => page !== 'connexion')
+    .map((page) => '/' + page);
   const chargeAvantRendu = (chemins: string[], ...gestionnaires: RequestHandler[]) =>
     app.get(
       chemins.flatMap((chemin) => [chemin, chemin + '/__data.json']),

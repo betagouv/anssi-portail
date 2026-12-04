@@ -23,7 +23,13 @@ import { enregistreLAuthentification } from './routes/authentification.js';
 import { enregistreLesFichiersStatiques } from './routes/fichiersStatiques.js';
 import { enregistreLesRedirections } from './routes/redirections.js';
 import { enregistreLesRoutesStatiques, pagesStatiquesDuSitemap } from './routes/statiques.js';
-import { enregistreLesAssetsKit, enregistreSvelteKit, pagesDuSitemapKit } from './routes/svelteKit.js';
+import {
+  délégationSvelteKit,
+  enregistreConnexionSvelteKit,
+  enregistreLesAssetsKit,
+  enregistreSvelteKit,
+  pagesDuSitemapKit,
+} from './routes/svelteKit.js';
 import { enregistreLesVisas } from './routes/visas.js';
 
 const creeServeur = (configurationServeur: ConfigurationServeur) => {
@@ -43,11 +49,13 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   configureLesCookies(app, configurationServeur);
 
   enregistreLesRedirections(app);
+  const délègue = délégationSvelteKit(configurationServeur);
+  enregistreConnexionSvelteKit(app, délègue);
   enregistreLAuthentification(app, configurationServeur);
   enregistreLesFichiersStatiques(app, fournisseurChemin);
   enregistreLesAssetsKit(app);
   app.use(middleware.verifieModeMaintenance); // doit être après les fichiers statiques
-  enregistreSvelteKit(app, configurationServeur);
+  enregistreSvelteKit(app, configurationServeur, délègue);
   enregistreLesRoutesAPI(app, configurationServeur);
 
   const enregistreRoute = enregistreRouteDansExpress(app);
