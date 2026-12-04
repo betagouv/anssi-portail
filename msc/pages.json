@@ -1,5 +1,7 @@
 {
-  "catalogue": { "titre": "Les services et ressources cyber" },
+  "catalogue": {
+    "titre": "Les services et ressources cyber"
+  },
   "mentions-legales": {
     "titre": "Mentions légales",
     "modifiéLe": "2026-04-27"
@@ -12,5 +14,30 @@
   },
   "campagne-de-sensibilisation": {
     "titre": "Campagne de sensibilisation à personnaliser"
+  },
+  "a-propos": {
+    "titre": "À propos",
+    "modifiéLe": "2026-06-16",
+    "filAriane": "À propos"
+  },
+  "accessibilite": {
+    "titre": "Déclaration d'accessibilité",
+    "modifiéLe": "2026-08-11",
+    "filAriane": "Déclaration d'accessibilité"
+  },
+  "cgu": {
+    "titre": "Conditions générales d'utilisation",
+    "modifiéLe": "2025-03-05",
+    "filAriane": "Conditions générales d'utilisation"
+  },
+  "confidentialite": {
+    "titre": "Politique de confidentialité",
+    "modifiéLe": "2026-05-13",
+    "filAriane": "Politique de confidentialité"
+  },
+  "securite": {
+    "titre": "Sécurité",
+    "modifiéLe": "2026-04-15",
+    "filAriane": "Sécurité"
   }
 }
