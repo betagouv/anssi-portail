@@ -45,7 +45,6 @@ import { ressourceSanteGuides } from '../../../ressourceSanteGuides.js';
 import { ressourceStatistiques } from '../../../ressourceStatistiques.js';
 import { ressourceUtilisateurs } from '../../../ressourceUtilisateurs.js';
 import { enregistreRouteDansExpress } from '../../enregistreRoutes.js';
-import { enregistreLesAnnuaires } from './annuaire.js';
 import { enregistreLesMiniTests } from './miniTests.js';
 import { enregistreLesOutils } from './outils.js';
 
@@ -54,7 +53,6 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
     enregistreRouteDansExpress(app)(`/api${suffixe}`, ...gestionnaires);
 
   enregistreLesOutils(app, configurationServeur);
-  enregistreLesAnnuaires(app, configurationServeur);
   enregistreLesMiniTests(app, configurationServeur);
 
   enregistreRoute('/profil', ressourceProfil(configurationServeur));
