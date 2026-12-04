@@ -26,7 +26,6 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     'proteger-organisation': 'src/accueil/ProtegerOrganisation.svelte',
     'illustration-connexion-inscription': 'src/connexion/IllustrationConnexionInscription.svelte',
     'conseils-cyber': 'src/conseils-cyber/ConseilsCyber.svelte',
-    'integrer-webc': 'src/integration-webc/IntegrerWebC.svelte',
     'entete-site': 'src/ui/EnteteSite.svelte',
   },
   output: {

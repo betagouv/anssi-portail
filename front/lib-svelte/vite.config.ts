@@ -74,7 +74,6 @@ export default defineConfig(({ command, mode }) => {
       rolldownOptions: {
         input: {
           '404': 'src/main-404.ts',
-          'abonnement-infolettre': 'src/main-abonnement-infolettre.ts',
           'apres-authentification': 'src/main-apres-authentification.ts',
           'avis-utilisateur': 'src/main-avis-utilisateur.ts',
           'bandeau-maintenance': 'src/main-bandeau-maintenance.ts',
@@ -83,7 +82,6 @@ export default defineConfig(({ command, mode }) => {
           'carrousel-des-interlocuteurs': 'src/main-carrousel-des-interlocuteurs.ts',
           'centre-aide': 'src/main-centre-aide.ts',
           'composants-ui': 'src/main-composants-ui.ts',
-          'confirmation-abonnement-infolettre': 'src/main-confirmation-abonnement-infolettre.ts',
           'conseils-cyber': 'src/main-conseils-cyber.ts',
           'creation-compte': 'src/main-creation-compte.ts',
           'demande-aide-mon-aide-cyber': 'src/main-demande-aide-mon-aide-cyber.ts',
@@ -97,7 +95,6 @@ export default defineConfig(({ command, mode }) => {
           'gestion-guides': 'src/main-gestion-guides.ts',
           'heros-accueil': 'src/main-heros-accueil.ts',
           'illustration-connexion-inscription': 'src/main-illustration-connexion-inscription.ts',
-          'integrer-webc': 'src/main-integrer-webc.ts',
           'maturite-utilisateur': 'src/main-maturite-utilisateur.ts',
           'module-cyberdepart': 'src/main-module-cyberdepart.ts',
           'page-directive-nis2': 'src/main-page-directive-nis2.ts',
@@ -112,9 +109,7 @@ export default defineConfig(({ command, mode }) => {
           guide: 'src/main-guide.ts',
           mesure: 'src/main-mesure.ts',
           module: 'src/main-module.ts',
-          observatoire: 'src/main-observatoire.ts',
           sentry: 'src/main-sentry.ts',
-          statistiques: 'src/main-statistiques.ts',
         },
         output: {
           entryFileNames: `assets/[name].js`,

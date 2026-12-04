@@ -1,18 +1,15 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
-  import '@graphiques/dsfrChart';
-
-  import axios from 'axios';
-
-  import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
+  import NavigationTertiaire from '$msc/navigation/NavigationTertiaire.svelte';
+  import { aucunFiltre, type Référentiels } from '$msc/observatoire/filtres';
   import {
     récupèreDonnéesObservatoire,
     type DonnéesObservatoire,
     type FiltresObservatoire,
-  } from '@passerelles/observatoire';
+  } from '$msc/passerelles/observatoire';
+  import { onMount } from 'svelte';
 
-  import { aucunFiltre, type Référentiels } from './filtres';
+  import axios from '@anssi-portail/axios';
+
   import OngletMenaceCyber from './OngletMenaceCyber.svelte';
   import OngletOrganisations from './OngletOrganisations.svelte';
   import OngletProjets from './OngletProjets.svelte';
@@ -56,44 +53,58 @@
     chargeLesDonnées();
   };
 
+  let graphiquesPrêts = $state(false);
   onMount(() => {
-    chargeLesDonnées();
-    chargeLesRéférentiels().catch(() => {});
+    let monté = true;
+    void import('$msc/graphiques/dsfrChart').then(() => {
+      if (!monté) return;
+      graphiquesPrêts = true;
+      void chargeLesDonnées();
+      void chargeLesRéférentiels().catch(() => {});
+    });
+    return () => {
+      monté = false;
+    };
   });
 </script>
 
-<header class="bandeau">
-  <dsfr-container>
-    <h1>Les données de la cybersécurité des organisations</h1>
-    <p class="chapo">La menace, la maturité et l’engagement des organisations françaises dans leur sécurisation.</p>
-    <p class="mention">
-      Les données sont issues des usages de MesServicesCyber, de MonServiceSécurisé et du Panorama de la menace 2025.
-    </p>
-  </dsfr-container>
-</header>
+<div id="observatoire">
+  {#if graphiquesPrêts}
+    <header class="bandeau">
+      <dsfr-container>
+        <h1>Les données de la cybersécurité des organisations</h1>
+        <p class="chapo">La menace, la maturité et l’engagement des organisations françaises dans leur sécurisation.</p>
+        <p class="mention">
+          Les données sont issues des usages de MesServicesCyber, de MonServiceSécurisé et du Panorama de la menace
+          2025.
+        </p>
+      </dsfr-container>
+    </header>
 
-<div class="contenu">
-  <dsfr-container>
-    <NavigationTertiaire liens={onglets} bind:lienActif={ongletActif} />
+    <div class="contenu">
+      <dsfr-container>
+        <NavigationTertiaire liens={onglets} bind:lienActif={ongletActif} />
 
-    {#if ongletActif === '#menace-cyber'}
-      <OngletMenaceCyber données={données?.menaceCyber} {enErreur} />
-    {:else if ongletActif === '#organisations'}
-      <OngletOrganisations
-        données={données?.organisations}
-        {enErreur}
-        {filtres}
-        {référentiels}
-        surChangement={filtreLesDonnées}
-      />
-    {:else if ongletActif === '#projets'}
-      <OngletProjets données={données?.projets} {enErreur} />
-    {/if}
-  </dsfr-container>
+        {#if ongletActif === '#menace-cyber'}
+          <OngletMenaceCyber données={données?.menaceCyber} {enErreur} />
+        {:else if ongletActif === '#organisations'}
+          <OngletOrganisations
+            données={données?.organisations}
+            {enErreur}
+            {filtres}
+            {référentiels}
+            surChangement={filtreLesDonnées}
+          />
+        {:else if ongletActif === '#projets'}
+          <OngletProjets données={données?.projets} {enErreur} />
+        {/if}
+      </dsfr-container>
+    </div>
+  {/if}
 </div>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../front/assets/styles/responsive' as *;
 
   p {
     margin: 0;

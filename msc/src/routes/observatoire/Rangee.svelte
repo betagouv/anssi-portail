@@ -15,7 +15,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../front/assets/styles/responsive' as *;
 
   .rangee {
     display: grid;
