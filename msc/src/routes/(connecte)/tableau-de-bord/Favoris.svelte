@@ -72,7 +72,7 @@
       grid-area: cartes;
       gap: 1.5rem 1rem;
 
-      :global(dsfr-card) {
+      :global(.fr-card) {
         min-height: unset;
       }
     }

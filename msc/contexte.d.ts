@@ -4,6 +4,13 @@ import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
+  chargeProfil: () => Promise<unknown>;
+  favoris: {
+    liste: () => Promise<{ ids: string[]; idListeFavoris?: string } | undefined>;
+    ajoute: (requête: Request) => Promise<Response>;
+    retire: (id: string) => Promise<Response>;
+    partage: (id: string) => Promise<unknown>;
+  };
   publications: {
     abonnementInfolettre: (requête: Request) => Promise<Response>;
     avisUtilisateur: (requête: Request, pageSource: string | undefined) => Promise<Response>;

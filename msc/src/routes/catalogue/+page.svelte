@@ -1,10 +1,11 @@
 <script lang="ts">
   import { DsfrContainer } from '@lab-anssi/ui-kit';
+  import { browser } from '$app/env';
   import { onMount, untrack } from 'svelte';
 
   import CarteItem from '$lib/catalogue/CarteItem.svelte';
   import { DroitAcces, Source, Typologie, type BesoinCyber } from '$lib/catalogue/Catalogue.types';
-  import { CollectionGuide, Langue } from '$lib/catalogue/Guide.types';
+  import { CollectionGuide, Langue, type Guide } from '$lib/catalogue/Guide.types';
   import { guidePourCarteItem } from '$lib/catalogue/guides/guide';
   import InciteASAbonner from '$lib/catalogue/guides/InciteASAbonner.svelte';
   import { catalogueStore } from '$lib/catalogue/stores/catalogue.store';
@@ -20,6 +21,7 @@
   import { recherches } from '$lib/catalogue/stores/recherches.store';
   import { rechercheTextuelle } from '$lib/catalogue/stores/rechercheTextuelle.store';
   import { creeLeFragmentDeNavigation, type FragmentDeNavigation } from '$lib/navigation/fragmentDeNavigation.svelte';
+  import { initialiseFavorisDePage } from '$lib/stores/favorisDePage.svelte';
   import { utiliseProfil } from '$lib/stores/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
   import ChampRecherche from '$lib/ui/ChampRecherche.svelte';
@@ -40,10 +42,16 @@
 
   const { data }: PageProps = $props();
   const profilStore = utiliseProfil();
-  untrack(() => {
+  initialiseFavorisDePage(() => data.favoris);
+  const initialiseCatalogue = (guides: Guide[]) => {
     catalogueStore.initialise(data.itemsCyber, data.repartition);
-    guidesStore.initialise(data.guides.map(guidePourCarteItem));
-  });
+    guidesStore.initialise(guides.map(guidePourCarteItem));
+  };
+  if (browser) {
+    $effect.pre(() => initialiseCatalogue(data.guides));
+  } else {
+    untrack(() => initialiseCatalogue(data.guides));
+  }
 
   const idsCollectionsGuide: Record<CollectionGuide, string> = {
     [CollectionGuide.LES_ESSENTIELS]: 'essentiels',
@@ -108,98 +116,100 @@
 </script>
 
 <div id="catalogue">
-  <Heros
-    description="Trouvez les services et les ressources adaptés à vos besoins."
-    format="banniere"
-    {propriétésFilAriane}
-    theme="clair"
-    titre="Les services et ressources cyber"
-  />
+  {#key data.guides}
+    <Heros
+      description="Trouvez les services et les ressources adaptés à vos besoins."
+      format="banniere"
+      {propriétésFilAriane}
+      theme="clair"
+      titre="Les services et ressources cyber"
+    />
 
-  <div class="barre-filtre-besoin">
-    <div class="contenu-section">
-      <FiltreBesoin />
+    <div class="barre-filtre-besoin">
+      <div class="contenu-section">
+        <FiltreBesoin />
+      </div>
     </div>
-  </div>
 
-  <FiltresMobile filtreActif={$recherches.filtreActif}>
-    <FiltreBesoin />
-    {#if idÉlémentSélectionné === 'guides'}
-      <FiltreLangue />
-      <FiltreCollection />
-    {:else}
-      <FiltreAccessibilite />
-      <FiltreTypologie />
-      <FiltreSource />
-    {/if}
-
-    <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
-  </FiltresMobile>
-
-  <div class="barre-recherche-mobile">
-    <DsfrContainer>
-      <ChampRecherche bind:recherche={$rechercheTextuelle} />
-    </DsfrContainer>
-  </div>
-
-  <div class="conteneur-controle-segmente">
-    <ControleSegmente
-      elements={[
-        { id: 'guides', titre: 'Guides de l’ANSSI', icone: 'book-2-line', ancre: 'guides' },
-        {
-          id: 'ressources-et-services',
-          titre: 'Services et outils',
-          icone: 'list-check',
-          ancre: 'ressourcesEtServices',
-        },
-      ]}
-      bind:idÉlémentSélectionné
-      {fragmentDeNavigation}
-    ></ControleSegmente>
-  </div>
-
-  <div class="contenu-catalogue">
-    <DsfrContainer>
-      {#if !$profilStore && idÉlémentSélectionné === 'guides'}
-        <div class="entete">
-          <InciteASAbonner />
-        </div>
+    <FiltresMobile filtreActif={$recherches.filtreActif}>
+      <FiltreBesoin />
+      {#if idÉlémentSélectionné === 'guides'}
+        <FiltreLangue />
+        <FiltreCollection />
+      {:else}
+        <FiltreAccessibilite />
+        <FiltreTypologie />
+        <FiltreSource />
       {/if}
 
-      <div class="grille">
-        <FiltresBureau filtreActif={$recherches.filtreActif}>
-          {#snippet avantEntete()}
-            <ChampRecherche bind:recherche={$rechercheTextuelle} />
-          {/snippet}
-          {#if idÉlémentSélectionné === 'guides'}
-            <FiltreLangue />
-            <FiltreCollection />
-          {:else}
-            <FiltreAccessibilite />
-            <FiltreTypologie />
-            <FiltreSource />
-          {/if}
-          <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
-        </FiltresBureau>
+      <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
+    </FiltresMobile>
 
-        {#if élémentsDuCatalogue.length > 0}
-          <div class="cartes-catalogue">
-            {#each élémentsDuCatalogue as élément (élément.id)}
-              <CarteItem item={élément} avecBoutonFavori />
-            {/each}
-          </div>
-        {:else}
-          <div class="aucun-resultat">
-            <div class="illustration">
-              <IllustrationPasDeResultatDeRecherche />
-            </div>
-            <p class="fr-h3">Désolé, aucun résultat trouvé</p>
-            <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
+    <div class="barre-recherche-mobile">
+      <DsfrContainer>
+        <ChampRecherche bind:recherche={$rechercheTextuelle} />
+      </DsfrContainer>
+    </div>
+
+    <div class="conteneur-controle-segmente">
+      <ControleSegmente
+        elements={[
+          { id: 'guides', titre: 'Guides de l’ANSSI', icone: 'book-2-line', ancre: 'guides' },
+          {
+            id: 'ressources-et-services',
+            titre: 'Services et outils',
+            icone: 'list-check',
+            ancre: 'ressourcesEtServices',
+          },
+        ]}
+        bind:idÉlémentSélectionné
+        {fragmentDeNavigation}
+      ></ControleSegmente>
+    </div>
+
+    <div class="contenu-catalogue">
+      <DsfrContainer>
+        {#if !$profilStore && idÉlémentSélectionné === 'guides'}
+          <div class="entete">
+            <InciteASAbonner />
           </div>
         {/if}
-      </div>
-    </DsfrContainer>
-  </div>
+
+        <div class="grille">
+          <FiltresBureau filtreActif={$recherches.filtreActif}>
+            {#snippet avantEntete()}
+              <ChampRecherche bind:recherche={$rechercheTextuelle} />
+            {/snippet}
+            {#if idÉlémentSélectionné === 'guides'}
+              <FiltreLangue />
+              <FiltreCollection />
+            {:else}
+              <FiltreAccessibilite />
+              <FiltreTypologie />
+              <FiltreSource />
+            {/if}
+            <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
+          </FiltresBureau>
+
+          {#if élémentsDuCatalogue.length > 0}
+            <div class="cartes-catalogue">
+              {#each élémentsDuCatalogue as élément (élément.id)}
+                <CarteItem item={élément} avecBoutonFavori />
+              {/each}
+            </div>
+          {:else}
+            <div class="aucun-resultat">
+              <div class="illustration">
+                <IllustrationPasDeResultatDeRecherche />
+              </div>
+              <p class="fr-h3">Désolé, aucun résultat trouvé</p>
+              <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
+            </div>
+          {/if}
+        </div>
+      </DsfrContainer>
+    </div>
+  {/key}
 </div>
 
 <style lang="scss">

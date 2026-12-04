@@ -5,9 +5,9 @@
   import type { Guide } from '$lib/catalogue/Guide.types';
   import { catalogueStore } from '$lib/catalogue/stores/catalogue.store';
   import { chargeGuidesDansLeStore, guidesStore } from '$lib/catalogue/stores/guides/guides.store';
-  import { listeItemsFavoris } from '$lib/catalogue/stores/itemsCatalogueEnFavori';
   import ClientConnecté from '$lib/ClientConnecte.svelte';
   import ContenuFavoris from '$lib/favoris/ContenuFavoris.svelte';
+  import { listeItemsFavoris } from '$lib/favoris/listeItemsFavoris';
   import { itemsCyber } from '$lib/fiches/registre';
   import { utiliseProfil } from '$lib/stores/profil.store';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
