@@ -1,6 +1,4 @@
 <script lang="ts">
-  import SqueletteCheckbox from '$lib/financements/SqueletteCheckbox.svelte';
-  import { financementsFiltre } from '$lib/financements/stores/financementsFiltre.store';
   import { rechercheParRegion } from '$lib/financements/stores/rechercheParRegion.store';
   import { rechercheParTypeFinancement } from '$lib/financements/stores/rechercheParTypeFinancement.store';
   import { rechercheParTypeOrganisation } from '$lib/financements/stores/rechercheParTypeOrganisation.store';
@@ -11,11 +9,12 @@
   import ChoixFiltreTypeOrganisation from './ChoixFiltreTypeOrganisation.svelte';
 
   interface Props {
-    chargement: boolean;
+    typesOrganisation: string[];
+    typesFinancement: string[];
     estConnecte: boolean;
   }
 
-  let { chargement, estConnecte }: Props = $props();
+  let { typesOrganisation, typesFinancement, estConnecte }: Props = $props();
 
   const reinitialiseFiltres = () => {
     rechercheParRegion.reinitialise();
@@ -38,36 +37,22 @@
   <fieldset class="filtres organisations">
     <legend>Type d'organisation</legend>
     <ul>
-      {#if chargement}
-        <SqueletteCheckbox />
-        <SqueletteCheckbox />
-        <SqueletteCheckbox />
-        <SqueletteCheckbox />
-      {:else}
-        {#each $financementsFiltre.typesOrganisation as type (type)}
-          <li>
-            <ChoixFiltreTypeOrganisation valeur={type} libelle={type} />
-          </li>
-        {/each}
-      {/if}
+      {#each typesOrganisation as type (type)}
+        <li>
+          <ChoixFiltreTypeOrganisation valeur={type} libelle={type} />
+        </li>
+      {/each}
     </ul>
   </fieldset>
 {/if}
 <fieldset class="filtres financements">
   <legend>Type de financement</legend>
   <ul>
-    {#if chargement}
-      <SqueletteCheckbox />
-      <SqueletteCheckbox />
-      <SqueletteCheckbox />
-      <SqueletteCheckbox />
-    {:else}
-      {#each $financementsFiltre.typesFinancement as type (type)}
-        <li>
-          <ChoixFiltreTypeFinancement valeur={type} libelle={type} />
-        </li>
-      {/each}
-    {/if}
+    {#each typesFinancement as type (type)}
+      <li>
+        <ChoixFiltreTypeFinancement valeur={type} libelle={type} />
+      </li>
+    {/each}
   </ul>
 </fieldset>
 

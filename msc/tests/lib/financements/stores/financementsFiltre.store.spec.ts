@@ -1,12 +1,11 @@
-import { get } from 'svelte/store';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { get, readable } from 'svelte/store';
+import { describe, expect, it } from 'vitest';
 
-import { financementsStore } from '$lib/financements/stores/financements.store';
-import { financementsFiltre } from '$lib/financements/stores/financementsFiltre.store';
+import { filtreLesFinancements } from '$lib/financements/stores/financementsFiltre.store';
 
 describe('Le store qui contient la liste des financements', () => {
-  beforeAll(() => {
-    financementsStore.initialise([
+  const financementsFiltre = filtreLesFinancements(
+    readable([
       {
         id: 1,
         nom: 'Cyber PME',
@@ -25,8 +24,8 @@ describe('Le store qui contient la liste des financements', () => {
         périmètresGéographiques: ['France'],
         régions: ['FRANCE'],
       },
-    ]);
-  });
+    ])
+  );
 
   it('retourne la liste dédupliquée des types de financements existants', () => {
     const typesFinancementAttendus = ['Audits', 'Formation', "Aide à l'innovation cyber"];

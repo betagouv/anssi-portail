@@ -95,6 +95,20 @@ describe('La ressource Financements', () => {
         await entrepotFinancement.ajoute(financementCyberPME);
       });
 
+      it('rend uniquement les financements éligibles dans le HTML d’une session connectée', async () => {
+        adaptateurRechercheEntreprise.rechercheOrganisation = async () => resultatRechercheEntreprise;
+        await entrepotFinancement.ajoute({ ...financementCyberPME, id: 2, entitésÉligibles: ['TPE'] });
+
+        const [anonyme, connectée] = await Promise.all([
+          request(serveur).get('/financements').expect(200),
+          request(serveur).get('/financements').set('Cookie', [cookieJeanneDupont]).expect(200),
+        ]);
+
+        expect(anonyme.text).toContain('href="/financements/2"');
+        expect(connectée.text).toContain('href="/financements/1"');
+        expect(connectée.text).not.toContain('href="/financements/2"');
+      });
+
       it("renvoie une liste de financements préfiltrés sur la région de l'organisation de l'utilisateur", async () => {
         adaptateurRechercheEntreprise.rechercheOrganisation = async () => resultatRechercheEntreprise;
 

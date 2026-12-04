@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { onMount, tick, untrack } from 'svelte';
-
-  import axios from '@anssi-portail/axios';
+  import { DsfrContainer } from '@lab-anssi/ui-kit';
+  import { onMount } from 'svelte';
 
   import type { Financement } from '$lib/financements/financement';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
@@ -12,77 +11,36 @@
   import MenuFinancement from './MenuFinancement.svelte';
   import SectionDetailsFinancement from './SectionDetailsFinancement.svelte';
 
-  type Props = {
-    financementInitial?: Financement;
-    idFinancement?: number;
-  };
-
-  const { financementInitial, idFinancement }: Props = $props();
-
-  let financement: Financement | undefined = $state(untrack(() => financementInitial));
-  let entreesMenuFinancement: Record<string, string> | undefined = $state();
-
-  onMount(() => {
-    (async () => {
-      try {
-        const reponse = await axios.get<Financement>(`/api/financements/${idFinancement}`);
-        financement = reponse.data;
-        const entrees: [string, string][] = [];
-        if (financement.objectifs) entrees.push(['objectifs', 'Objectifs']);
-        if (financement.opérationsÉligibles) entrees.push(['operations-eligibles', 'Opérations éligibles']);
-        if (financement.bénéficiaires) entrees.push(['beneficiaires', 'Bénéficiaires']);
-        if (financement.montant) entrees.push(['montant', 'Montant']);
-        if (financement.condition) entrees.push(['conditions', 'Conditions']);
-        entreesMenuFinancement = Object.fromEntries(entrees);
-      } catch {
-        financement = undefined;
-      }
-    })();
-
-    return () => {
-      const lesSections = contenu!.querySelectorAll('section');
-      lesSections.forEach((s) => {
-        if (observateurDIntersection) observateurDIntersection.unobserve(s);
-      });
-    };
-  });
+  const { financement }: { financement: Financement } = $props();
+  const sections = $derived(
+    [
+      { ancre: 'objectifs', titre: 'Objectifs', detail: financement.objectifs },
+      { ancre: 'operations-eligibles', titre: 'Opérations éligibles', detail: financement.opérationsÉligibles },
+      { ancre: 'beneficiaires', titre: 'Bénéficiaires', detail: financement.bénéficiaires },
+      { ancre: 'montant', titre: 'Montant', detail: financement.montant },
+      { ancre: 'conditions', titre: 'Conditions', detail: financement.condition },
+    ].filter((section) => section.detail)
+  );
 
   let contenu: HTMLDivElement;
-  let observateurDIntersection: IntersectionObserver;
-
-  const observeLesSections = () => {
-    const toutesLesSections = contenu.querySelectorAll('section:not(.corps)');
-    let titreActif: HTMLHeadingElement | undefined =
-      toutesLesSections[0].querySelector<HTMLHeadingElement>('h2') ?? undefined;
-    observateurDIntersection = new IntersectionObserver(
-      (entrees) => {
-        // ATTENTION :`entrees` PEUT contenir toutes les sections lors du premier appel mais
-        // contient uniquement les sections qui entrent ou sortent du viewport lors des appels suivants !
-        const liensActifs = contenu.querySelectorAll('.sommaire ul li.actif a');
-        let titreAActiver =
-          entrees
-            .filter((e) => e.isIntersecting)
-            .map((entree) => entree.target.querySelector('h2'))
-            .filter((titre) => !!titre)[0] ?? titreActif;
-
-        liensActifs.forEach((lien) => lien.parentElement!.classList.remove('actif'));
-
-        if (titreAActiver) {
-          const liens = contenu.querySelectorAll<HTMLElement>(`.sommaire ul li a[href='#${titreAActiver.id}']`);
-          liens.forEach((lien) => lien.parentElement!.classList.add('actif'));
-
-          const menuMobileVisible = contenu.querySelector('#section-active');
-          if (menuMobileVisible) menuMobileVisible.textContent = titreAActiver.textContent;
-
-          titreActif = titreAActiver;
-        }
+  let sectionActive = $derived(sections[0]?.ancre);
+  onMount(() => {
+    const ancre = document.getElementById(window.location.hash.slice(1));
+    if (ancre && contenu.contains(ancre)) {
+      void attendChargementImages().then(() => {
+        if (ancre.isConnected) ancre.scrollIntoView();
+      });
+    }
+    const observateur = new IntersectionObserver(
+      (entrées) => {
+        const titre = entrées.find((entrée) => entrée.isIntersecting)?.target.querySelector('h2');
+        if (titre) sectionActive = titre.id;
       },
-      {
-        rootMargin: '-20% 0% -80% 0%',
-      }
+      { rootMargin: '-20% 0% -80% 0%' }
     );
-    toutesLesSections.forEach((s) => observateurDIntersection.observe(s));
-  };
+    contenu.querySelectorAll('section').forEach((section) => observateur.observe(section));
+    return () => observateur.disconnect();
+  });
 
   const attendChargementImages = async () => {
     const images = contenu.querySelectorAll('img');
@@ -97,60 +55,30 @@
     );
   };
 
-  const scroll = (cible: string) => {
-    if (cible) {
-      tick().then(async () => {
-        const ancre = contenu && contenu.querySelector(cible);
-        if (ancre) {
-          await attendChargementImages();
-          ancre.scrollIntoView(true);
-        }
-      });
-    }
-  };
-
-  $effect(() => {
-    if (financement) {
-      scroll(window.location.hash);
-      tick().then(observeLesSections);
-    }
+  const propriétésFilAriane: PropriétésFilAriane = $derived({
+    parents: [{ nom: 'Financements cyber', lien: '/financements' }],
+    feuille: financement.nom,
   });
-
-  const propriétésFilAriane: PropriétésFilAriane | undefined = $derived(
-    financement
-      ? {
-          parents: [
-            {
-              nom: 'Financements cyber',
-              lien: '/financements',
-            },
-          ],
-          feuille: financement.nom,
-        }
-      : undefined
-  );
 </script>
 
 <Heros
   format="heros"
   cacheIllustration
-  titre={financement ? financement.nom : ''}
+  titre={financement.nom}
   theme="clair"
-  description={`Zone géographique éligible pour cette aide\u00a0: ${financement?.périmètresGéographiques}`}
+  description={`Zone géographique éligible pour cette aide\u00a0: ${financement.périmètresGéographiques}`}
   {propriétésFilAriane}
 >
   {#snippet tags()}
-    {#if financement}
-      <div class="badges">
-        {#each financement.typesDeFinancement as type (type)}
-          <BadgeTypeFinancement {type}></BadgeTypeFinancement>
-        {/each}
-      </div>
-    {/if}
+    <div class="badges">
+      {#each financement.typesDeFinancement as type (type)}
+        <BadgeTypeFinancement {type}></BadgeTypeFinancement>
+      {/each}
+    </div>
   {/snippet}
 
   {#snippet actions()}
-    {#if financement?.sources?.[0]}
+    {#if financement.sources?.[0]}
       <div class="source">
         <Lien
           href={financement.sources[0]}
@@ -166,41 +94,24 @@
 </Heros>
 
 <div bind:this={contenu}>
-  {#if financement}
-    {#if entreesMenuFinancement}
-      <MenuFinancement
-        dictionnaireAncreLibelle={entreesMenuFinancement}
-        mode="mobile"
-        tags={financement.entitésÉligibles}
-      />
-    {/if}
+  {#if sections.length}
+    <MenuFinancement {sections} {sectionActive} mode="mobile" tags={financement.entitésÉligibles} />
+  {/if}
 
-    <dsfr-container class="corps">
+  <div class="corps">
+    <DsfrContainer>
       <div class="contenu-section">
-        {#if entreesMenuFinancement}
-          <MenuFinancement
-            dictionnaireAncreLibelle={entreesMenuFinancement}
-            mode="desktop"
-            tags={financement.entitésÉligibles}
-          />
+        {#if sections.length}
+          <MenuFinancement {sections} {sectionActive} mode="desktop" tags={financement.entitésÉligibles} />
         {/if}
         <div class="fiche">
           <div class="financePar">
             <p>Financé par&nbsp;: <strong>{financement.financeur}</strong></p>
           </div>
-          <SectionDetailsFinancement ancre="objectifs" titre="Objectifs" detail={financement.objectifs} />
-          <SectionDetailsFinancement
-            ancre="operations-eligibles"
-            titre="Opérations éligibles"
-            detail={financement.opérationsÉligibles}
-          />
-
-          <SectionDetailsFinancement ancre="beneficiaires" titre="Bénéficiaires" detail={financement.bénéficiaires} />
-
-          <SectionDetailsFinancement ancre="montant" titre="Montant" detail={financement.montant} />
-
-          <SectionDetailsFinancement ancre="conditions" titre="Conditions" detail={financement.condition} />
-          {#if financement?.sources?.[0]}
+          {#each sections as section (section.ancre)}
+            <SectionDetailsFinancement {...section} />
+          {/each}
+          {#if financement.sources?.[0]}
             <Lien
               href={financement.sources[0]}
               blank
@@ -221,16 +132,12 @@
           </p>
         </div>
       </div>
-    </dsfr-container>
-  {/if}
+    </DsfrContainer>
+  </div>
 </div>
 
 <style lang="scss">
   @use '../../../styles/responsive' as *;
-
-  dsfr-container {
-    padding: 0 0 40px;
-  }
 
   .badges {
     display: flex;

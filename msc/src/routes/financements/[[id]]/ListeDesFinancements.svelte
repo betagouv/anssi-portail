@@ -1,13 +1,10 @@
 <script lang="ts">
-  import { onMount, untrack } from 'svelte';
-
-  import axios from '@anssi-portail/axios';
+  import { DsfrContainer } from '@lab-anssi/ui-kit';
+  import { toStore } from 'svelte/store';
 
   import CarteFinancement from '$lib/financements/CarteFinancement.svelte';
   import type { RésuméFinancement } from '$lib/financements/financement';
-  import SqueletteCarteFinancement from '$lib/financements/SqueletteCarteFinancement.svelte';
-  import { financementsStore } from '$lib/financements/stores/financements.store';
-  import { financementsFiltre } from '$lib/financements/stores/financementsFiltre.store';
+  import { filtreLesFinancements } from '$lib/financements/stores/financementsFiltre.store';
   import { rechercheParRegion } from '$lib/financements/stores/rechercheParRegion.store';
   import { rechercheParTypeFinancement } from '$lib/financements/stores/rechercheParTypeFinancement.store';
   import { rechercheParTypeOrganisation } from '$lib/financements/stores/rechercheParTypeOrganisation.store';
@@ -24,15 +21,8 @@
 
   const profil = utiliseProfil();
 
-  type Props = {
-    financementsInitiaux?: RésuméFinancement[];
-  };
-
-  const { financementsInitiaux = [] }: Props = $props();
-  financementsStore.initialise(untrack(() => financementsInitiaux));
-
-  let financements = $state<RésuméFinancement[]>([]);
-  let chargement = $state(false);
+  const { financements }: { financements: RésuméFinancement[] } = $props();
+  const financementsFiltre = filtreLesFinancements(toStore(() => financements));
 
   const estConnecte = $derived(!!$profil);
 
@@ -42,18 +32,6 @@
     rechercheParTypeFinancement.reinitialise();
   };
 
-  onMount(async () => {
-    try {
-      chargement = true;
-      const reponse = await axios.get<RésuméFinancement[]>('/api/financements');
-      financements = reponse.data;
-    } catch {
-      financements = [];
-    } finally {
-      chargement = false;
-      financementsStore.initialise(financements ?? []);
-    }
-  });
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Financements cyber' };
 </script>
 
@@ -66,26 +44,28 @@
 />
 
 <FiltresMobile filtreActif={$financementsFiltre.filtreActif}>
-  <FiltresFinancements {chargement} {estConnecte} />
+  <FiltresFinancements
+    typesOrganisation={$financementsFiltre.typesOrganisation}
+    typesFinancement={$financementsFiltre.typesFinancement}
+    {estConnecte}
+  />
 </FiltresMobile>
 
-<dsfr-container class="financements">
-  <div class="contenu-section">
-    <div class="entete">
-      <Lien href="https://aide.messervices.cyber.gouv.fr/fr/?chat=ouvert" blank libelle="Proposer un financement" />
-    </div>
-    <div class="contenu">
-      <FiltresBureau filtreActif={$financementsFiltre.filtreActif}>
-        <FiltresFinancements {chargement} {estConnecte} />
-      </FiltresBureau>
-      <div class="grille-cartes">
-        {#if chargement}
-          <SqueletteCarteFinancement />
-          <SqueletteCarteFinancement />
-          <SqueletteCarteFinancement />
-          <SqueletteCarteFinancement />
-          <SqueletteCarteFinancement />
-        {:else}
+<div class="financements">
+  <DsfrContainer>
+    <div class="contenu-section">
+      <div class="entete">
+        <Lien href="https://aide.messervices.cyber.gouv.fr/fr/?chat=ouvert" blank libelle="Proposer un financement" />
+      </div>
+      <div class="contenu">
+        <FiltresBureau filtreActif={$financementsFiltre.filtreActif}>
+          <FiltresFinancements
+            typesOrganisation={$financementsFiltre.typesOrganisation}
+            typesFinancement={$financementsFiltre.typesFinancement}
+            {estConnecte}
+          />
+        </FiltresBureau>
+        <div class="grille-cartes">
           {#each $financementsFiltre.resultat as financement (financement.id)}
             <CarteFinancement {financement} baliseTitre="h2" />
           {:else}
@@ -97,16 +77,16 @@
               <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres}></Bouton>
             </div>
           {/each}
-        {/if}
+        </div>
       </div>
     </div>
-  </div>
-</dsfr-container>
+  </DsfrContainer>
+</div>
 
 <style lang="scss">
   @use '../../../styles/responsive' as *;
 
-  dsfr-container {
+  .financements {
     padding: 0 0 40px;
     .contenu-section {
       padding-top: 2rem;

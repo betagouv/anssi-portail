@@ -1,7 +1,5 @@
 import { appEnvDepuisValeur, type AppEnv } from '../app-env';
 
-export const estServeur = true;
-
 export const appEnv: AppEnv = appEnvDepuisValeur(process.env.APP_ENV);
 export const estEnvProduction = appEnv === 'production';
 
