@@ -214,5 +214,9 @@
     "titreHtml": "Tableau de bord | MesServicesCyber",
     "modifiéLe": "2026-11-17",
     "sansNavigation": true
+  },
+  "modules/1": {
+    "titreHtml": "Cyberdépart : agir pour votre cybersécurité | MesServicesCyber",
+    "modifiéLe": "2026-08-28"
   }
 }

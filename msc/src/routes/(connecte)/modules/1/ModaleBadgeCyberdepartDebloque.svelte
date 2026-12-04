@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { afficheBadgeCyberdépart } from '@plateforme/environnement';
-  import Bouton from '@ui/Bouton.svelte';
-  import CanonÀConfetti from '@ui/CanonAConfetti.svelte';
-  import Modale from '@ui/Modale.svelte';
+  import BoutonPartageBadgeCyberdepart from '$msc/parcours-securisation/module-cyberdepart/BoutonPartageBadgeCyberdepart.svelte';
+  import Bouton from '$msc/ui/Bouton.svelte';
+  import CanonÀConfetti from '$msc/ui/CanonAConfetti.svelte';
+  import Modale from '$msc/ui/Modale.svelte';
 
-  import BoutonPartageBadgeCyberdepart from './BoutonPartageBadgeCyberdepart.svelte';
+  import { afficheBadgeCyberdépart } from '@plateforme/environnement';
 
   type Props = {
     estOuverte: boolean;

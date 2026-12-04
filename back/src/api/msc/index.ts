@@ -29,9 +29,7 @@ import { enregistreLesVisas } from './routes/visas.js';
 const creeServeur = (configurationServeur: ConfigurationServeur) => {
   const app = express();
 
-  const { fournisseurChemin, gestionnairesRequêtesComplémentaires } = configurationServeur;
-  const { attributionParcours, attributionParcoursMesure, publieMesureConsultée } =
-    gestionnairesRequêtesComplémentaires;
+  const { fournisseurChemin } = configurationServeur;
 
   app.use(compression());
   app.use(json());
@@ -67,18 +65,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   enregistreRoute('/evenements', ressourceÉvènements(configurationServeur));
 
   enregistreRoute('/module-cyberdepart', (_, reponse) => reponse.redirect(HttpStatusCode.SeeOther, '/modules/1'));
-  enregistreRoute(
-    '/modules/1',
-    ressourcePagesJekyllConnectees(configurationServeur, 'module-cyberdepart', [attributionParcours('allégé')])
-  );
-  enregistreRoute(
-    '/modules/:id',
-    ressourcePagesJekyllConnectees(configurationServeur, 'modules', [attributionParcours('complet')])
-  );
-  enregistreRoute(
-    '/mesures/:id',
-    ressourcePagesJekyllConnectees(configurationServeur, 'mesures', [publieMesureConsultée, attributionParcoursMesure])
-  );
 
   enregistreRoute('/robots.txt', ressourceRobotsTxt(configurationServeur));
   enregistreRoute('/llms.txt', ressourceLlmsTxt(configurationServeur));
