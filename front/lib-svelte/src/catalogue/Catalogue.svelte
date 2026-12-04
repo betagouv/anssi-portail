@@ -22,6 +22,7 @@
     type ItemCyber,
     type RepartitionParBesoin,
   } from './Catalogue.types';
+  import EncartParcoursAllégé from './EncartParcoursAllege.svelte';
   import FiltreAccessibilite from './FiltreAccessibilite.svelte';
   import FiltreBesoin from './FiltreBesoin.svelte';
   import FiltreSource from './FiltreSource.svelte';
@@ -183,6 +184,8 @@
 </div>
 
 <dsfr-container class="contenu-catalogue">
+  <EncartParcoursAllégé />
+
   {#if !$profilStore && idÉlémentSélectionné === 'guides'}
     <div class="entete">
       <InciteASAbonner />

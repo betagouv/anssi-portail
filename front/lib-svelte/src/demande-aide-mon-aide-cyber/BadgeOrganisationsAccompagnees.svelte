@@ -4,6 +4,8 @@
   import { récupèreStatistiquesMSC, type Statistiques } from '@passerelles/statistiquesMSC';
   import Badge from '@ui/Badge.svelte';
 
+  const { taille = 'sm' }: { taille?: 'sm' | 'md' } = $props();
+
   let statistiques: Statistiques | undefined = $state();
 
   onMount(async () => {
@@ -14,5 +16,5 @@
 <Badge
   libellé={`+${statistiques?.démarchesDeSécurisationArrondies ?? 0} organisations accompagnées 🚀`}
   accent="green-bourgeon"
-  taille="sm"
+  {taille}
 />
