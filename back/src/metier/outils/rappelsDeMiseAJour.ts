@@ -68,3 +68,18 @@ export const rappelMiseAJourInventaireComposantsObsolètes = unRappelAnnuel()
   )
   .avecDescriptionAlarme("Rappel : revoir l'inventaire des composants obsolètes")
   .construis();
+
+export const rappelRevueComptesUtilisateurs = unRappelAnnuel()
+  .avecTitre('MesServicesCyber - Faire la revue annuelle des comptes utilisateurs')
+  .avecDescription(
+    "Il y a un an, vous avez fait la revue de vos comptes utilisateurs. Même avec une bonne procédure de désactivation, des comptes obsolètes finissent par s'accumuler : une revue annuelle permet de remettre les choses au propre.",
+    `Pour qu'elle reste efficace, prenez quelques minutes pour la renouveler :
+- Chaque utilisateur et chaque processus accédant à vos ressources dispose-t-il bien d'un compte individuel ?
+- Chaque compte est-il réservé à la personne ou au processus auquel il est attribué (pas de compte partagé à plusieurs) ?
+- Les comptes qui ne sont plus nécessaires (départ, changement de poste, compte inactif depuis longtemps) sont-ils désactivés ?
+- Les comptes à privilèges sont-ils toujours justifiés, et savez-vous qui détient des droits étendus ?`,
+    'Pensez ensuite à tracer la revue (date, périmètre, participants, anomalies relevées, actions correctives) et à la faire valider par les responsables métiers.',
+    '- Retrouvez le modèle et la mesure sur MesServicesCyber : https://messervices.cyber.gouv.fr'
+  )
+  .avecDescriptionAlarme('RAPPEL : faire la revue annuelle des comptes utilisateurs')
+  .construis();

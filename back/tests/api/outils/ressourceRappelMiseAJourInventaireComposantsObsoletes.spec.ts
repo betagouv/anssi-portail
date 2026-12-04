@@ -76,7 +76,7 @@ describe("La ressource du rappel de mise à jour de l'inventaire des composants 
       expect(lignes[17]).toBe('BEGIN:VALARM');
       expect(lignes[18]).toBe('ACTION:DISPLAY');
       expect(lignes[19]).toBe("DESCRIPTION:Rappel : revoir l'inventaire des composants obsolètes");
-      expect(lignes[20]).toBe('TRIGGER:-PT');
+      expect(lignes[20]).toBe('TRIGGER:PT0S');
       expect(lignes[21]).toBe('END:VALARM');
       expect(lignes[22]).toBe('END:VEVENT');
       expect(lignes[23]).toBe('END:VCALENDAR');
