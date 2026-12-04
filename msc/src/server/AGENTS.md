@@ -5,7 +5,7 @@ Depuis la racine du dépôt, `pnpm dev` lance PostgreSQL, les migrations, le ser
 ## Organisation dans le paquet msc
 
 - `src/serveur.ts` initialise les adaptateurs, câble le bus et démarre le serveur HTTP.
-- `src/server/api/msc/` configure les sessions, les en-têtes HTTP et les services transmis à SvelteKit. Les routes HTTP vivent dans `src/routes/`.
+- `src/server/api/msc/` configure les sessions, les en-têtes HTTP et les redirections des anciennes URL. Le gestionnaire dans `src/server/http/` transmet à SvelteKit le contexte créé pour chaque requête par `src/server/contexteRequete.ts`. Les routes HTTP vivent dans `src/routes/`.
 - `src/server/metier/` porte les règles métier. Les adaptateurs dans `src/server/infra/` assurent la persistance PostgreSQL et les échanges avec les services externes. Le bus dans `src/server/bus/` distribue les événements.
 - Les tests unitaires du serveur suivent `src/server/` dans `tests/server/`. Les tests HTTP des pages et des API suivent `src/routes/` dans `tests/routes/` et utilisent `tests/support/fauxObjets.ts`. Pour lancer ces tests après construction du site, utiliser `pnpm --filter @anssi-portail/msc exec vitest run --project serveur`.
 

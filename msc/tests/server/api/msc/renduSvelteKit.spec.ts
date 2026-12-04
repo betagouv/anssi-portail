@@ -1,4 +1,3 @@
-import { creeServeur } from '@api/msc/index.js';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { MockCmsCrisp } from '#tests/support/mockCmsCrisp';
@@ -9,11 +8,24 @@ import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ExigenceNIS2 } from '@metier/nis2/exigence.js';
+import { creeServeur } from '@api/msc/index.js';
 import { EntrepôtArticleCrisp } from '@infra/blog/entrepotArticleCrisp.js';
 
 const configuration = configurationDeTestDuServeur;
 
 describe('Le rendu avec SvelteKit', () => {
+  it('décode le jeton de session uniquement pour les requêtes rendues par SvelteKit', async () => {
+    const decode = vi.fn(configuration.adaptateurJWT.decode);
+    const serveur = creeServeur({ ...configuration, adaptateurJWT: { ...configuration.adaptateurJWT, decode } });
+    const cookie = encodeSession({ token: 'valide' });
+
+    await request(serveur).get('/_app/version.json').set('Cookie', cookie).expect(200);
+    expect(decode).not.toHaveBeenCalled();
+
+    await request(serveur).get('/mentions-legales').set('Cookie', cookie).expect(200);
+    expect(decode).toHaveBeenCalledExactlyOnceWith('valide');
+  });
+
   it('sert les mentions légales avec leur contenu et leur URL canonique', async () => {
     const serveur = creeServeur({ ...configuration });
     const réponse = await request(serveur).get('/mentions-legales').expect('Content-Type', /html/u).expect(200);

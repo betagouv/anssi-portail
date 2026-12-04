@@ -3,15 +3,15 @@ import { gèreCors } from '#server/cors';
 import { prépareNavigation, vérifieAccès } from '#server/politiquesHttp';
 import { dev } from '$app/env';
 
-import type { ContexteMSC } from '../contexte';
+import type { RequêteAvecContexte } from '../contexte';
 
 // Empreinte du seul attribut style de #svelte-announcer dans le composant racine de SvelteKit.
 const styleAnnonceNavigation = "'sha256-S8qMpvofolR8Mpjy4kQvEm7m1q8clzU4dfDH0AmvZjo='";
 
 const initialiseContexte: Handle = ({ event, resolve }) => {
-  const requête = event.platform?.req ?? event.request;
-  if (!('msc' in requête) || !requête.msc) throw new Error('Contexte MSC absent de la requête Node');
-  Object.assign(event.locals, requête.msc as ContexteMSC);
+  const { msc } = (event.platform?.req ?? event.request) as RequêteAvecContexte;
+  if (!msc) throw new Error('Contexte MSC absent de la requête Node');
+  Object.assign(event.locals, msc.contexte);
   return resolve(event);
 };
 
