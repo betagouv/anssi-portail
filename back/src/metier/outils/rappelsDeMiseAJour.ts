@@ -113,3 +113,18 @@ export const rappelMiseAJourCartographie = unRappelAnnuel()
   )
   .avecDescriptionAlarme("RAPPEL : mettre à jour la cartographie du système d'information")
   .construis();
+
+export const rappelRevuePolitiquesDeSécurité = unRappelAnnuel()
+  .avecTitre('MesServicesCyber - Faire la revue annuelle des politiques de sécurité')
+  .avecDescription(
+    "Il y a un an, vous avez fait le point sur vos politiques et procédures de sécurité. Pour rester applicables, elles doivent suivre les évolutions de votre organisation, de votre système d'information et de la réglementation.",
+    `Pour chaque document (PSSI, charte informatique, politiques et procédures associées), vérifiez :
+- Les noms, les rôles et les prestataires cités sont-ils toujours à jour ?
+- Les évolutions réglementaires de l'année sont-elles prises en compte ?
+- Les nouveaux outils, sites ou services sont-ils bien couverts ?
+- Faut-il reconduire le document en l'état, le mettre à jour à la marge ou le refondre ?`,
+    'Pensez ensuite à faire revalider les documents modifiés par le dirigeant, à les rediffuser et à tracer la revue (date, participants, décisions).',
+    'Retrouvez la mesure sur MesServicesCyber : https://messervices.cyber.gouv.fr'
+  )
+  .avecDescriptionAlarme('RAPPEL : faire la revue annuelle des politiques de sécurité')
+  .construis();
