@@ -3,18 +3,6 @@ import * as z from 'zod';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-export const valideParametresRequete =
-  <TZod extends z.ZodType, TParams extends z.output<TZod>>(objet: TZod) =>
-  async (requete: Request<TParams, unknown, unknown, unknown, never>, reponse: Response, suite: NextFunction) => {
-    const resultat = objet.safeParse(requete.params);
-
-    if (!resultat.success) {
-      return reponse.sendStatus(HttpStatusCode.NotFound);
-    }
-
-    return suite();
-  };
-
 export const valideCorpsRequete =
   <TZod extends z.ZodType, TBody extends z.output<TZod>>(objet: TZod) =>
   async (requete: Request<unknown, unknown, TBody, unknown, never>, reponse: Response, suite: NextFunction) => {

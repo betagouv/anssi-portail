@@ -3,8 +3,6 @@ import express, { json } from 'express';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { ressourceÉvènements } from '@api/evenements/ressourceEvenements.js';
-
 import { ConfigurationServeur } from '../configurationServeur.js';
 import { ressourceSitemapXml } from '../ressourceSitemapXml.js';
 import { enregistreRouteDansExpress } from './enregistreRoutes.js';
@@ -65,8 +63,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   enregistreSvelteKit(app, configurationServeur, délègue);
 
   const enregistreRoute = enregistreRouteDansExpress(app);
-
-  enregistreRoute('/evenements', ressourceÉvènements(configurationServeur));
 
   enregistreRoute('/module-cyberdepart', (_, reponse) => reponse.redirect(HttpStatusCode.SeeOther, '/modules/1'));
 

@@ -14,6 +14,7 @@ import { sessionAuthentifiée } from '@api/adaptateurJWT.js';
 import { annuaire } from '../../annuaire/annuaire.js';
 import { chargeDocumentPublic } from '../../chargeDocumentPublic.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
+import { campagneTéléchargée } from '../../evenements/campagneTelechargee.js';
 import { apiDocumentsGuide } from '../../guides/apiDocumentsGuide.js';
 import { listeFinancements } from '../../listeFinancements.js';
 import { apiParcours } from '../../mesures/apiParcours.js';
@@ -40,6 +41,7 @@ const routesPostSvelteKit = [
   '/api/resultats-test',
   '/api/sessions-groupe',
   '/api/utilisateurs',
+  '/evenements/campagne-de-sensibilisation-telechargee',
   '/api/mon-aide-cyber/demandes-aide',
   '/api/avis-parcours',
 ];
@@ -101,6 +103,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
   const comptes = apiComptes(configuration);
+  const traceTéléchargement = campagneTéléchargée(configuration);
   const documentPublic = chargeDocumentPublic(configuration);
   const documentsGuide = apiDocumentsGuide(configuration);
   const créeDemandeAide = creeDemandeAide(configuration);
@@ -142,6 +145,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
       contenus: contenusMSC,
       nis2,
       comptes,
+      campagneTéléchargée: (requête) => traceTéléchargement(requête, req.utilisateur),
       chargeDocumentPublic: documentPublic,
       documentsGuide: {
         liste: (id) => documentsGuide.liste(id, req.utilisateur, session?.connexionAvecMFA),
@@ -364,6 +368,8 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
   app.post(cheminDocuments, canonique, verifieJWT, ajouteUtilisateur, délègue);
   app.delete(cheminDocument, canonique, verifieJWT, ajouteUtilisateur, délègue);
   /* eslint-enable regles-eslint/route-sans-validation */
+  // eslint-disable-next-line regles-eslint/route-sans-validation -- L’événement est validé par le handler Kit.
+  app.post('/evenements/campagne-de-sensibilisation-telechargee', canonique, verifieJWT, ajouteUtilisateur, délègue);
   app.get('/api/profil', canonique, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   app.get('/api/favoris', canonique, verifieJWT, ajouteUtilisateur, valideCorpsRequete(corpsVide), délègue);
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le corps est validé par le handler Kit.

@@ -18,6 +18,7 @@ describe('la ressource Évènements', () => {
   const URLDeBase = '/evenements';
 
   let serveur: Express;
+  const requête = () => request.agent(serveur).set('Host', 'msc.test').set('Origin', 'http://msc.test');
   let entrepôtUtilisateur: EntrepotUtilisateurMemoire;
   let busÉvènements: MockBusEvenement;
 
@@ -38,28 +39,28 @@ describe('la ressource Évènements', () => {
     const URL = `${URLDeBase}/campagne-de-sensibilisation-telechargee`;
 
     it('répond 401 pour une requête non authentifiée', async () => {
-      const réponse = await request(serveur).post(URL);
+      const réponse = await requête().post(URL);
 
       expect(réponse.status).toBe(HttpStatusCode.Unauthorized);
     });
 
     it('répond 400 pour une requête avec une charge utile invalide', async () => {
       const cookieJeanneDupont = encodeSession({ email: jeanneDupont.email, token: 'valide' });
-      const réponse = await request(serveur).post(URL).set('Cookie', [cookieJeanneDupont]);
+      const réponse = await requête().post(URL).set('Cookie', [cookieJeanneDupont]);
 
       expect(réponse.status).toBe(HttpStatusCode.BadRequest);
     });
 
     it('répond 201 pour une requête avec une charge utile valide', async () => {
       const cookieJeanneDupont = encodeSession({ email: jeanneDupont.email, token: 'valide' });
-      const réponse = await request(serveur).post(URL).send({ avecLogo: true }).set('Cookie', [cookieJeanneDupont]);
+      const réponse = await requête().post(URL).send({ avecLogo: true }).set('Cookie', [cookieJeanneDupont]);
 
       expect(réponse.status).toBe(HttpStatusCode.Created);
     });
 
     it('publie un évènement de téléchargement sans logo', async () => {
       const cookieJeanneDupont = encodeSession({ email: jeanneDupont.email, token: 'valide' });
-      await request(serveur).post(URL).send({ avecLogo: false }).set('Cookie', [cookieJeanneDupont]);
+      await requête().post(URL).send({ avecLogo: false }).set('Cookie', [cookieJeanneDupont]);
 
       expect(busÉvènements.aRecuUnEvenement(CampagneDeSensibilisationTéléchargée)).toBe(true);
       const évènement = busÉvènements.recupereEvenement(CampagneDeSensibilisationTéléchargée);
@@ -69,7 +70,7 @@ describe('la ressource Évènements', () => {
 
     it('publie un évènement de téléchargement avec logo', async () => {
       const cookieJeanneDupont = encodeSession({ email: jeanneDupont.email, token: 'valide' });
-      await request(serveur).post(URL).send({ avecLogo: true }).set('Cookie', [cookieJeanneDupont]);
+      await requête().post(URL).send({ avecLogo: true }).set('Cookie', [cookieJeanneDupont]);
 
       expect(busÉvènements.aRecuUnEvenement(CampagneDeSensibilisationTéléchargée)).toBe(true);
       const évènement = busÉvènements.recupereEvenement(CampagneDeSensibilisationTéléchargée);
@@ -79,7 +80,7 @@ describe('la ressource Évènements', () => {
 
     it('publie un évènement de téléchargement avec le mail utilisateur', async () => {
       const cookieJeanneDupont = encodeSession({ email: jeanneDupont.email, token: 'valide' });
-      await request(serveur).post(URL).send({ avecLogo: true }).set('Cookie', [cookieJeanneDupont]);
+      await requête().post(URL).send({ avecLogo: true }).set('Cookie', [cookieJeanneDupont]);
 
       expect(busÉvènements.aRecuUnEvenement(CampagneDeSensibilisationTéléchargée)).toBe(true);
       const évènement = busÉvènements.recupereEvenement(CampagneDeSensibilisationTéléchargée);
@@ -89,7 +90,7 @@ describe('la ressource Évènements', () => {
 
     it('publie un évènement sans le parcours pour un utilisateur sans parcours', async () => {
       const cookieJeanneDupont = encodeSession({ email: jeanneDupont.email, token: 'valide' });
-      await request(serveur).post(URL).send({ avecLogo: true }).set('Cookie', [cookieJeanneDupont]);
+      await requête().post(URL).send({ avecLogo: true }).set('Cookie', [cookieJeanneDupont]);
 
       expect(busÉvènements.aRecuUnEvenement(CampagneDeSensibilisationTéléchargée)).toBe(true);
       const évènement = busÉvènements.recupereEvenement(CampagneDeSensibilisationTéléchargée);
@@ -107,7 +108,7 @@ describe('la ressource Évènements', () => {
         email: utilisateurParcoursAllégé.email,
         token: 'valide',
       });
-      await request(serveur).post(URL).send({ avecLogo: true }).set('Cookie', [cookieUtilisateurParcoursAllégé]);
+      await requête().post(URL).send({ avecLogo: true }).set('Cookie', [cookieUtilisateurParcoursAllégé]);
 
       expect(busÉvènements.aRecuUnEvenement(CampagneDeSensibilisationTéléchargée)).toBe(true);
       const évènement = busÉvènements.recupereEvenement(CampagneDeSensibilisationTéléchargée);
@@ -120,7 +121,7 @@ describe('la ressource Évènements', () => {
     const URL = `${URLDeBase}/un-evenement-inconnu-123456ABCDEF`;
 
     it('répond 404', async () => {
-      const réponse = await request(serveur).post(URL);
+      const réponse = await requête().post(URL);
 
       expect(réponse.status).toBe(HttpStatusCode.NotFound);
     });
