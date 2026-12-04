@@ -22,6 +22,7 @@ import { apiOutils } from '../../outils/apiOutils.js';
 import { previsionMaintenance } from '../../previsionMaintenance.js';
 import { préparePageConnexion } from '../../ressourcePageConnexion.js';
 import { corpsVide, valideCorpsRequete } from '../../zod.js';
+import { apiComptes } from '../apiComptes.js';
 import { chargeObservatoire } from '../chargeObservatoire.js';
 import { contenus } from '../contenus.js';
 import { favoris } from '../favoris.js';
@@ -34,6 +35,7 @@ const routesPostSvelteKit = [
   '/api/simulateur-nis2',
   '/api/resultats-test',
   '/api/sessions-groupe',
+  '/api/utilisateurs',
   '/api/avis-parcours',
 ];
 const priseEnCompte = /^\/api\/mesures\/[^/]+\/prise-en-compte\/?$/u;
@@ -85,6 +87,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
+  const comptes = apiComptes(configuration);
   const parcours = apiParcours(configuration);
   const miniTests = apiMiniTests(configuration);
   const maturité = apiMaturité(configuration);
@@ -121,6 +124,7 @@ export const délégationSvelteKit = (configuration: ConfigurationServeur) => {
     const contexte: ContexteMSC = {
       contenus: contenusMSC,
       nis2,
+      comptes,
       parcours: {
         exporteCsv: parcours.exporteCsv,
         mesure: (id) => parcours.mesure(id, req.utilisateur),
@@ -258,6 +262,8 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
 
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Les schémas sont appliqués par les handlers Kit.
   app.post(cheminsPublications, canonique, délègue);
+  // eslint-disable-next-line regles-eslint/route-sans-validation -- Le compte est validé par le handler Kit.
+  app.post('/api/utilisateurs', canonique, délègue);
   // eslint-disable-next-line regles-eslint/route-sans-validation -- Le questionnaire est validé par le handler Kit.
   app.post('/api/simulateur-nis2', canonique, délègue);
 
@@ -333,6 +339,7 @@ export const enregistreSvelteKit = (app: Express, configuration: ConfigurationSe
       /^\/{2,}$/u,
       '/robots.txt',
       '/llms.txt',
+      '/api/informations-creation-compte',
       '/api/repartition-resultats-test',
       /^\/api\/sessions-groupe\/[^/]+(?:\/resultats)?\/?$/u,
       '/api/statistiques',

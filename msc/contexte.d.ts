@@ -5,6 +5,10 @@ import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMin
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 
 export interface ContexteMSC {
+  comptes: {
+    créeCompte: (requête: Request, paramètres: URLSearchParams) => Promise<Response>;
+    informationsCréation: (jetons: string[]) => Promise<Response>;
+  };
   parcours: {
     mesure: (id: string) => Promise<Response>;
     module: (id: string) => Promise<Response>;
