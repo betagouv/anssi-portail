@@ -35,18 +35,6 @@ describe('La ressource pages jekyll', () => {
       expect(reponse.headers['content-type']).toBeDefined();
       expect(reponse.headers['content-type']).toMatch(/html/);
     });
-
-    it('sers le fichier html de jekyll', async () => {
-      let nomPageDemande: string;
-      fournisseurChemin.jekyll.page = (nomPage: string) => {
-        nomPageDemande = nomPage;
-        return ressourceFactice();
-      };
-
-      await request(serveur).get('/catalogue');
-
-      expect(nomPageDemande!).toBe('catalogue');
-    });
   });
 
   describe('sur demande de la page favoris partagés', () => {

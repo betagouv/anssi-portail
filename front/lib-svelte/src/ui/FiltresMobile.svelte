@@ -13,21 +13,23 @@
   const rendu = détecteRendu();
 </script>
 
-{#if rendu.estPlusPetitQueBureau}
-  <div class="sommaire sommaire-replie">
-    <details>
-      <summary>
-        <EnteteFiltres {filtreActif} />
-      </summary>
-      <div class="barre-filtres">
-        {@render children?.()}
-      </div>
-    </details>
-  </div>
-{/if}
+<div class="sommaire sommaire-replie">
+  <details>
+    <summary>
+      <EnteteFiltres {filtreActif} />
+    </summary>
+    <div class="barre-filtres">
+      {#if rendu.estPlusPetitQueBureau}{@render children?.()}{/if}
+    </div>
+  </details>
+</div>
 
 <style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
   .sommaire {
+    @include a-partir-de(lg) {
+      display: none;
+    }
     max-height: 100dvh;
 
     .barre-filtres {

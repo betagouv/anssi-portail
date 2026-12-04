@@ -12,8 +12,6 @@ import { ressourceDocumentRessource } from '../ressourceDocumentRessource.js';
 import { ressourceLlmsTxt } from '../ressourceLlmsTxt.js';
 import { ressourcePageAccueil } from '../ressourcePageAccueil.js';
 import { ressourcePageContact } from '../ressourcePageContact.js';
-import { ressourcePageRessource } from '../ressourcePageRessource.js';
-import { ressourcePageService } from '../ressourcePageService.js';
 import { ressourcePagesJekyll } from '../ressourcePagesJekyll.js';
 import { ressourcePagesJekyllConnectees } from '../ressourcePagesJekyllConnectees.js';
 import { ressourceRobotsTxt } from '../ressourceRobotsTxt.js';
@@ -76,10 +74,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   routesPagesConnectéesStatiques
     .filter((page) => !Object.hasOwn(pagesKit, page))
     .forEach((page) => enregistreRoute(`/${page}`, ressourcePagesJekyllConnectees(configurationServeur, page)));
-
-  enregistreRoute(`/services`, ressourcePageService(configurationServeur));
-
-  enregistreRoute(`/ressources`, ressourcePageRessource(configurationServeur));
 
   enregistreRoute(`/contacts`, ressourcePageContact(configurationServeur));
 

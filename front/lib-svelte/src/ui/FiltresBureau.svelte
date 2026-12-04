@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  import { estServeur } from '@plateforme/environnement';
   import EnteteFiltres from '@catalogue/EnteteFiltres.svelte';
   import { détecteRendu } from '@utils/rendu.svelte';
 
@@ -15,7 +14,7 @@
   const rendu = détecteRendu();
 </script>
 
-{#if rendu.estBureau || estServeur}
+{#if rendu.estBureau}
   <div class="sommaire sommaire-deplie">
     <div class="barre-filtres">
       {@render avantEntete?.()}
@@ -26,6 +25,7 @@
 {/if}
 
 <style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
   .sommaire {
     .barre-filtres {
       display: flex;
@@ -38,6 +38,10 @@
     }
 
     &.sommaire-deplie {
+      display: none;
+      @include a-partir-de(lg) {
+        display: block;
+      }
       min-width: 282px;
 
       :global(.chevron) {
