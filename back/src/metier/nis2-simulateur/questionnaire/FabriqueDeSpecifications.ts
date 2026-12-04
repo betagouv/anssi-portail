@@ -77,13 +77,6 @@ export class FabriqueDeSpecifications {
         pointsAttention,
       };
 
-    if (valeur === 'Incertain')
-      return {
-        regulation: 'Incertain',
-        typeEntite: 'AutreEtatMembreUE', // Le type est sans importance ici.
-        pointsAttention,
-      };
-
     throw new ErreurLectureDeRegle(valeur, 'Resultat');
   }
 

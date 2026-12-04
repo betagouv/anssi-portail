@@ -6,14 +6,7 @@ import { RegleEntiteOSE } from '@metier/nis2-simulateur/questionnaire/regles/Reg
 import { RegleSecteurs } from '@metier/nis2-simulateur/questionnaire/regles/RegleSecteurs.js';
 import { Specifications } from '@metier/nis2-simulateur/questionnaire/Specifications.js';
 
-import {
-  neSaitPas,
-  nonRegulee,
-  reguleEE,
-  reguleEI,
-  reguleEnregistrementSeul,
-  reguleSansPrecision,
-} from './aidesAuxTests.js';
+import { nonRegulee, reguleEE, reguleEI, reguleEnregistrementSeul, reguleSansPrecision } from './aidesAuxTests.js';
 
 describe('Un ensemble de spécifications', () => {
   const oseEstReguleeEE = new Specifications([new RegleEntiteOSE(['oui'])], reguleEE(), 'R1000');
@@ -69,13 +62,10 @@ describe('Un ensemble de spécifications', () => {
 
       const energieNonRegulee = new Specifications([new RegleSecteurs('energie')], nonRegulee(), 'Non regulee (5)');
 
-      const energieNeSaitPas = new Specifications([new RegleSecteurs('energie')], neSaitPas(), 'Ne sait pas (6)');
-
       const ensembleDansLeDesordre = new EnsembleDeSpecifications([
         energieNonRegulee,
         energieReguleeEI,
         energieReguleeEnregistrementSeul,
-        energieNeSaitPas,
         energieReguleeSansPrecision,
         energieReguleeEE,
       ]);
@@ -93,7 +83,6 @@ describe('Un ensemble de spécifications', () => {
         'Regulee sans précision (3)',
         'Regulee enregistrement seul (4)',
         'Non regulee (5)',
-        'Ne sait pas (6)',
       ]);
     });
 
