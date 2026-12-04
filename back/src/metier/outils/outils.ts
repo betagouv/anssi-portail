@@ -17,6 +17,7 @@ const outils = [
   'plan-daction-de-conformite.xlsx',
   'modele-cartographie.xlsx',
   'rappel-mise-a-jour-cartographie.ics',
+  'rappel-revue-politiques-de-securite.ics',
   'rappel-mise-a-jour-liste-prestataires-et-fournisseurs.ics',
   'rappel-mise-a-jour-liste-interconnexions.ics',
   'rappel-mise-a-jour-inventaire-composants-obsoletes.ics',
