@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { schemas } from './schemas.js';
+import { schemas } from '../http/schemas.js';
 
 export const schemaRessourceUtilisateurs = z.strictObject({
   token: z.string().nonempty('Le token est invalide'),

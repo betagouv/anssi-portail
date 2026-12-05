@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { schemas } from '../schemas.js';
+import { schemas } from '../../http/schemas.js';
 
 export const schemaRessourceDemandesAide = z.strictObject({
   entiteAidee: z.strictObject({

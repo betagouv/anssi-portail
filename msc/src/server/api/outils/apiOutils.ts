@@ -21,9 +21,9 @@ import { RetourOutilDonné } from '@bus/evenements/retourOutilDonne.js';
 import { valideLeCorpsJSON } from '@http/corpsJson.js';
 
 import type { ConfigurationServeur } from '../../configurationServeur.js';
+import { schemaRetourUtilisateur } from '../../http/schemaRetourUtilisateur.js';
 import type { ServiceModèleXslx } from '../../infra/outils/modeleXslxGenerique/serviceModeleXslx.js';
 import { génèreRappelIcs } from '../../infra/outils/rappelIcsGenerique/genereRappelIcs.js';
-import { schemaRetourUtilisateur } from '../retourUtilisateur.schema.js';
 
 type Téléchargement = {
   corps: BodyInit;

@@ -14,7 +14,7 @@ import { TestHameçonnageTerminé } from '@bus/evenements/testHameconnageTermine
 import { valideLeCorpsJSON } from '@http/corpsJson.js';
 
 import type { ConfigurationServeur } from '../../configurationServeur.js';
-import { schemaRetourUtilisateur } from '../retourUtilisateur.schema.js';
+import { schemaRetourUtilisateur } from '../../http/schemaRetourUtilisateur.js';
 import { schemaPostTestExposition } from './exposition/ressourceTestsExposition.schema.js';
 import {
   NOMBRE_DE_MAILS_HAMEÇONNAGE,

@@ -9,8 +9,8 @@ import { valideLeCorpsJSON } from '@http/corpsJson.js';
 import { generateurDocument } from '@infra/generateurDocument.js';
 
 import type { ConfigurationServeur } from '../../configurationServeur.js';
+import { corpsVide } from '../../http/corpsVide.js';
 import { schemaRessourceAvisParcours } from '../ressourceAvisParcours.schema.js';
-import { corpsVide } from '../zod.js';
 import { schemaRessourceAvisMesure } from './ressourceAvisMesure.schema.js';
 
 const introuvable = () => new Response('Not Found', { status: 404 });
