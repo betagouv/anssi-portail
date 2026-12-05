@@ -31,6 +31,8 @@ import { estUrlRedirectionApresConnexionAutorisee } from '@api/routesPagesConnec
 import { detruisSession } from '@api/session.js';
 import { sitemap } from '@api/sitemap.js';
 
+import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
+
 const { TokenExpiredError } = jsonwebtoken;
 
 export const initialiseContexteRequête = (configuration: ConfigurationServeur) => {
@@ -150,9 +152,9 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
         financements(utilisateurCourant ?? (authentifiée ? await chercheUtilisateur() : undefined)),
       parcours: {
         exporteCsv: parcours.exporteCsv,
-        mesure: (id) => parcours.mesure(id, utilisateurCourant),
-        module: (id) => parcours.module(id, utilisateurCourant),
-        parcoursComplet: () => parcours.parcoursComplet(utilisateurCourant),
+        chargeMesure: (id) => chargeMesure(configuration.entrepotMesure, id, utilisateurCourant),
+        chargeModule: (id) => chargeModule(configuration.entrepôtModule, id, utilisateurCourant),
+        chargeParcoursComplet: () => chargeParcoursComplet(configuration.entrepôtModule, utilisateurCourant),
         prendEnCompte: (requête, id) => parcours.prendEnCompte(requête, id, utilisateurCourant),
         avisMesure: (requête, id) => parcours.avisMesure(requête, id, utilisateurCourant),
         avisParcours: (requête, page) => parcours.avisParcours(requête, page, utilisateurCourant),

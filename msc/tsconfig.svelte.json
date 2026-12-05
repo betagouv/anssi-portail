@@ -5,6 +5,7 @@
     "src/service-worker",
     "src/serveur.ts",
     "src/server/api",
+    "src/server/application",
     "src/server/bus",
     "src/server/contexteRequete.ts",
     "src/server/http",

@@ -11,9 +11,7 @@ import type { ConfigurationServeur } from '../configurationServeur.js';
 import { valideLeCorpsJSON } from '../msc/corpsJson.js';
 import { schemaRessourceAvisParcours } from '../ressourceAvisParcours.schema.js';
 import { corpsVide } from '../zod.js';
-import { mesurePresentation } from './mesurePresentation.js';
 import { schemaRessourceAvisMesure } from './ressourceAvisMesure.schema.js';
-import { schemaRessourceModule } from './schemaRessourceModule.schema.js';
 
 const introuvable = () => new Response('Not Found', { status: 404 });
 const erreurServeur = () => new Response('Internal Server Error', { status: 500 });
@@ -30,43 +28,6 @@ export const apiParcours = ({
   rapporteur,
   serviceRécompensesCyberDépart,
 }: ConfigurationServeur) => ({
-  mesure: async (id: string, utilisateur?: Utilisateur) => {
-    const mesure = await entrepotMesure.parId(id);
-    if (!mesure) return introuvable();
-    return Response.json(await mesurePresentation(mesure, utilisateur?.estPriseEnCompte(mesure) ?? false));
-  },
-  module: async (id: string, utilisateur?: Utilisateur) => {
-    if (!schemaRessourceModule.safeParse({ idModule: id }).success) return introuvable();
-    const module = await entrepôtModule.parId(Number.parseInt(id));
-    if (!module) return introuvable();
-    if (!utilisateur) return erreurServeur();
-    const mesures = await Promise.all(
-      module.mesures.map((mesure) => mesurePresentation(mesure, utilisateur.estPriseEnCompte(mesure)))
-    );
-    return Response.json({
-      nom: module.nom,
-      description: module.description,
-      cibleBadge: module.cibleDéblocageBadgeCyberdépart(),
-      mesures: mesures.toSorted((a, b) => a.ordre - b.ordre),
-    });
-  },
-  parcoursComplet: async (utilisateur?: Utilisateur) => {
-    if (!utilisateur) return erreurServeur();
-    const modules = await entrepôtModule.tous();
-    return Response.json({
-      modules: modules
-        .toSorted((a, b) => a.id - b.id)
-        .map((module) => ({
-          ...module,
-          nombreMesuresTotal: module.nombreDeMesures(),
-          cibleBadge: module.cibleDéblocageBadgeCyberdépart(),
-          nombreMesuresPrisesEnCompte: utilisateur.nombreDeMesuresPrisesEnCompte(module),
-          mesures: module.mesures
-            .map((mesure) => ({ ...mesure, estPriseEnCompte: utilisateur.estPriseEnCompte(mesure) }))
-            .toSorted((a, b) => a.ordre - b.ordre),
-        })),
-    });
-  },
   prendEnCompte: async (requête: Request, id: string, utilisateur?: Utilisateur) => {
     const validation = await valideLeCorpsJSON(requête, corpsVide);
     if ('erreur' in validation) return validation.erreur;
