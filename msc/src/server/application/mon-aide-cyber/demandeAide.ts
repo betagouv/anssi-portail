@@ -20,3 +20,5 @@ export const schemaRessourceDemandesAide = z.strictObject({
     .optional(),
   validationCGU: z.boolean().refine((validationCGU) => !!validationCGU, 'Veuillez valider les CGU.'),
 });
+
+export type DemandeDiagnostic = z.output<typeof schemaRessourceDemandesAide>;

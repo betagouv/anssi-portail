@@ -1,5 +1,5 @@
 import type { Server } from 'node:http';
-import { schemaRessourceDemandesAide } from '@api/mon-aide-cyber/ressourceDemandesAide.schema.js';
+import { schemaRessourceDemandesAide } from '#server/application/mon-aide-cyber/demandeAide';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
