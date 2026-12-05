@@ -1,6 +1,7 @@
 # Portail SvelteKit
 
 Les pages et les routes API vivent dans `src/routes/`. Déclarer directement dans `+page.svelte` les écrans propres à une route. Ranger leurs sous-composants et modules privés à côté de la page, avec des sous-dossiers si nécessaire. Regrouper dans `src/lib/<fonctionnalité>/` les composants et modules utilisés par plusieurs routes, le serveur ou les Web Components externes. Les composants d’interface génériques partagés entre fonctionnalités vivent dans `src/lib/ui/`.
+Charger les données nécessaires au premier affichage dans `+page.server.ts` via les services de `locals`. Les composants reçoivent les données de page. Garder les appels HTTP pour les interactions ultérieures et les clients externes.
 Les six paquets de `webc-externes/` importent leurs composants depuis les exports de `@anssi-portail/msc` et construisent leurs propres bundles.
 
 Les fichiers de `static/` sont servis à la racine du portail. Sass compile `src/styles/` dans `static/assets/styles/`.

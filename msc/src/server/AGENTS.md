@@ -6,6 +6,7 @@ Depuis la racine du dépôt, `pnpm dev` lance PostgreSQL, les migrations, le ser
 
 - `src/serveur.ts` initialise les adaptateurs, câble le bus et démarre le serveur HTTP.
 - `src/server/http/` configure les sessions, les en-têtes HTTP et les redirections des anciennes URL. Son gestionnaire transmet à SvelteKit le contexte créé pour chaque requête par `src/server/contexteRequete.ts`. Les routes HTTP vivent dans `src/routes/`.
+- `src/server/application/<fonctionnalité>/` orchestre les lectures et écritures partagées. Les opérations reçoivent des données typées et renvoient leur résultat. Les routes `+server.ts` valident la requête et construisent la réponse HTTP. Garder à côté de la route les schémas propres à son protocole.
 - `src/server/metier/` porte les règles métier. Les adaptateurs dans `src/server/infra/` assurent la persistance PostgreSQL et les échanges avec les services externes. Le bus dans `src/server/bus/` distribue les événements.
 - Les tests unitaires du serveur suivent `src/server/` dans `tests/server/`. Les tests HTTP des pages et des API suivent `src/routes/` dans `tests/routes/` et utilisent `tests/support/fauxObjets.ts`. Pour lancer ces tests après construction du site, utiliser `pnpm --filter @anssi-portail/msc exec vitest run --project serveur`.
 
