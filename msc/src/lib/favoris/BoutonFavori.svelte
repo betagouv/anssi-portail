@@ -2,9 +2,10 @@
   import axios from '@anssi-portail/axios';
 
   import type { IdItem } from '$lib/catalogue/Catalogue.types';
-  import { utiliseFavoris } from '$lib/stores/favoris.store';
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
+
+  import { utiliseFavoris } from './favoris.store';
 
   const favorisStore = utiliseFavoris();
   const profilStore = utiliseProfil();

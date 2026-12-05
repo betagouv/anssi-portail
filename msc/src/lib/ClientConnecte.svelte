@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, type Snippet } from 'svelte';
 
-  import { chargeProfilComplet } from '$lib/stores/profil.store';
+  import { chargeProfilComplet } from '$lib/profils/profil.store';
 
   const {
     children,

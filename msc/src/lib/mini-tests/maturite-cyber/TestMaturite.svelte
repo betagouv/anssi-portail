@@ -6,7 +6,7 @@
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import { calculeIdNiveau } from '$lib/niveaux-maturite/calculeIdNiveau';
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import Alerte from '$lib/ui/Alerte.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
   import EnteteAutonome from '$lib/ui/EnteteAutonome.svelte';

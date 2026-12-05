@@ -1,7 +1,7 @@
 <script lang="ts">
   import { DsfrContainer } from '@lab-anssi/ui-kit';
 
-  import { initialiseFavorisDePage } from '$lib/stores/favorisDePage.svelte';
+  import { initialiseFavorisDePage } from '$lib/favoris/favorisDePage.svelte';
   import Lien from '$lib/ui/Lien.svelte';
 
   import type { PageProps } from './$types';

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
   import Lien from '$lib/ui/Lien.svelte';
   import MachineAEcrireRotative from '$lib/ui/MachineAEcrireCyclique.svelte';

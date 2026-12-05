@@ -3,7 +3,7 @@
   import { writable } from 'svelte/store';
 
   import BoutonFavori from '$lib/favoris/BoutonFavori.svelte';
-  import type { ProfilNavigation } from '$lib/stores/profil';
+  import type { ProfilNavigation } from '$lib/profils/profil';
   import Lien from '$lib/ui/Lien.svelte';
   import { détecteRendu } from '$lib/utils/rendu.svelte';
 

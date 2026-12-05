@@ -4,7 +4,7 @@
   import { onMount } from 'svelte';
 
   import { espaceConnectéActivé } from '@plateforme/environnement';
-  import { profilStore } from '$lib/stores/profil.store';
+  import { profilStore } from '$lib/profils/profil.store';
   import { stockageDeSession } from '$lib/utils/stockageDeSession';
 
   let redirectionParDéfaut = $state(false);

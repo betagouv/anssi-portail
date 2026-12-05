@@ -3,7 +3,7 @@ import { derived, writable } from 'svelte/store';
 
 import axios from '@anssi-portail/axios';
 
-import { profilStore } from './profil.store';
+import { profilStore } from '$lib/profils/profil.store';
 
 type ListeFavoris = string[];
 
