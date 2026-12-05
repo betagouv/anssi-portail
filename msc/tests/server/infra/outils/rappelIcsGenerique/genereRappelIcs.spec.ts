@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { unRappelAnnuel } from '@metier/outils/rappelAnnuel.js';
-import { génèreRappelIcs } from '@api/outils/rappelIcsGenerique/genereRappelIcs.js';
 import { AdaptateurHorloge } from '@infra/adaptateurHorloge.js';
+import { génèreRappelIcs } from '@infra/outils/rappelIcsGenerique/genereRappelIcs.js';
 
 describe('La génération d’un rappel au format ICS', () => {
   const horloge: AdaptateurHorloge = {

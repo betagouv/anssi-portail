@@ -1,4 +1,3 @@
-import { ServiceModeleAnnuaireDeCrise } from '@api/outils/modeleAnnuaireDeCrise/serviceModeleAnnuaireDeCrise.js';
 import { getCoordinate } from '@office-kit/xlsx/cell';
 import { loadWorkbook } from '@office-kit/xlsx/io';
 import { fromBuffer } from '@office-kit/xlsx/node';
@@ -10,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 
 import { CodeRégion } from '@metier/referentielRegions.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
+import { ServiceModeleAnnuaireDeCrise } from '@infra/outils/modeleAnnuaireDeCrise/serviceModeleAnnuaireDeCrise.js';
 
 describe("Le service du modèle de l'annuaire de crise", () => {
   const fauxAdaptateurHorloge = fabriqueAdaptateurHorloge('2018-11-17');

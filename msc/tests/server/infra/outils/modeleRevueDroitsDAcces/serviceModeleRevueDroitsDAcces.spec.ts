@@ -1,4 +1,3 @@
-import { ServiceModèleInventaireDesComposantsObsolètes } from '@api/outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
 import { loadWorkbook } from '@office-kit/xlsx/io';
 import { fromBuffer } from '@office-kit/xlsx/node';
 import { getSheetByIndex } from '@office-kit/xlsx/workbook';
@@ -6,10 +5,12 @@ import { fauxFournisseurDeChemin } from '#tests/support/fauxObjets';
 import { fabriqueAdaptateurHorloge } from '#tests/support/infra/adaptateurHorlogePourLesTests';
 import { describe, expect, it } from 'vitest';
 
-describe("Le service du modèle d'inventaire des composants obsolètes", () => {
+import { ServiceModèleRevueDroitsDAccès } from '@infra/outils/modeleRevueDroitsDAcces/serviceModeleRevueDroitsDAcces.js';
+
+describe('Le service du modèle de revue des droits d’accès', () => {
   const fauxAdaptateurHorloge = fabriqueAdaptateurHorloge('2018-11-17');
   const récupèreModèleExcel = async () => {
-    const service = new ServiceModèleInventaireDesComposantsObsolètes(fauxFournisseurDeChemin, fauxAdaptateurHorloge);
+    const service = new ServiceModèleRevueDroitsDAccès(fauxFournisseurDeChemin, fauxAdaptateurHorloge);
 
     const wb = await loadWorkbook(fromBuffer(await service.génèreModèle()));
     const feuille = getSheetByIndex(wb, 0);

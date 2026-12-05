@@ -1,4 +1,3 @@
-import { ServiceModèleRevueDroitsDAccès } from '@api/outils/modeleRevueDroitsDAcces/serviceModeleRevueDroitsDAcces.js';
 import { loadWorkbook } from '@office-kit/xlsx/io';
 import { fromBuffer } from '@office-kit/xlsx/node';
 import { getSheetByIndex } from '@office-kit/xlsx/workbook';
@@ -6,10 +5,12 @@ import { fauxFournisseurDeChemin } from '#tests/support/fauxObjets';
 import { fabriqueAdaptateurHorloge } from '#tests/support/infra/adaptateurHorlogePourLesTests';
 import { describe, expect, it } from 'vitest';
 
-describe('Le service du modèle de revue des droits d’accès', () => {
+import { ServiceModèleModificationMotsDePasse } from '@infra/outils/modeleModificationMotsDePasse/serviceModeleModificationMotsDePasse.js';
+
+describe('Le service du modèle de modification des mots de passe', () => {
   const fauxAdaptateurHorloge = fabriqueAdaptateurHorloge('2018-11-17');
   const récupèreModèleExcel = async () => {
-    const service = new ServiceModèleRevueDroitsDAccès(fauxFournisseurDeChemin, fauxAdaptateurHorloge);
+    const service = new ServiceModèleModificationMotsDePasse(fauxFournisseurDeChemin, fauxAdaptateurHorloge);
 
     const wb = await loadWorkbook(fromBuffer(await service.génèreModèle()));
     const feuille = getSheetByIndex(wb, 0);
