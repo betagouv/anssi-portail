@@ -53,6 +53,7 @@ export const contenus = ({
     if (!guide) return;
     const nom = guide.langue === 'EN' ? `${guide.nom} (EN)` : guide.nom;
     return {
+      publié: guide.estPublie(),
       guideInitial: guidePresentation(adaptateurEnvironnement)(guide),
       seo: {
         titre: `${nom} | MesServicesCyber`,

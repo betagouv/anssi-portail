@@ -164,7 +164,7 @@ export interface ContexteMSC {
     contacts: (
       région?: string
     ) => Promise<{ contactsInitiaux: unknown; regionInitiale: string; seo?: Métadonnées } | undefined>;
-    guide: (id: string) => Promise<{ guideInitial: unknown; seo: Métadonnées } | undefined>;
+    guide: (id: string) => Promise<{ publié: boolean; guideInitial: unknown; seo: Métadonnées } | undefined>;
     financement: (id: string) => Promise<{ financementInitial: Financement; seo: Métadonnées } | undefined>;
     articles: () => Promise<RésuméArticle[]>;
     article: (slug: string) => Promise<{ articlePréchargé: Article; seo: Métadonnées } | undefined>;
