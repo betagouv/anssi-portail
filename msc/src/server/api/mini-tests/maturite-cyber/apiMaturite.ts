@@ -12,7 +12,7 @@ import { parametresRepetes } from '@http/parametresRepetes.js';
 import { ResultatRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
 import type { ConfigurationServeur } from '../../../configurationServeur.js';
-import { corpsVide } from '../../zod.js';
+import { corpsVide } from '../../../http/corpsVide.js';
 import { schemaRessourceResultatsDeTest } from './ressourceResultatsDeTest.schema.js';
 
 type PrésentationOrganisation = {

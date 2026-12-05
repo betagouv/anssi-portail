@@ -6,7 +6,7 @@ import { parametresRepetes } from '@http/parametresRepetes.js';
 import { selectionneConfigCellarDeposePourUnBucket } from '@infra/adaptateurCellar.js';
 
 import type { ConfigurationServeur } from '../../configurationServeur.js';
-import { corpsVide } from '../zod.js';
+import { corpsVide } from '../../http/corpsVide.js';
 import { schemaAjoutDocumentGuide } from './ressourceDocumentsGuide.schema.js';
 
 const autorisé = (utilisateur: Utilisateur | undefined, connexionAvecMFA: boolean | undefined) =>

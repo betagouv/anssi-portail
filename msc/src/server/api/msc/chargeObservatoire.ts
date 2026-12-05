@@ -4,7 +4,7 @@ import { TYPES_ORGANISATION } from '@metier/observatoire.js';
 import { parametresRepetes } from '@http/parametresRepetes.js';
 
 import { ConfigurationServeur } from '../../configurationServeur.js';
-import { schemas } from '../schemas.js';
+import { schemas } from '../../http/schemas.js';
 
 const schemaFiltres = z.strictObject({
   region: schemas.geographie.region().optional(),
