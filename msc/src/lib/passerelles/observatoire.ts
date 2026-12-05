@@ -68,13 +68,13 @@ export type DonnéesObservatoire = {
 };
 
 type DonneesAPIObservatoire<T> = T & {
-  date: string | null;
+  date: Date | string | null;
   source: string;
 };
 
 type CumulMensuelAPI = { mois: string; cumul: number };
 
-type APIObservatoire = {
+export type APIObservatoire = {
   menaceCyber: Record<IndicateurMenaceCyber, DonneesAPIObservatoire<{ total: string }>>;
   organisations: {
     testsMaturite: DonneesAPIObservatoire<Masquable<{ total: number; parNiveau: TotalParNiveauMaturité[] }>>;
@@ -107,7 +107,7 @@ type APIObservatoire = {
   };
 };
 
-const enDate = (date: string | null) => (date ? new Date(date) : null);
+const enDate = (date: Date | string | null) => (typeof date === 'string' ? new Date(date) : date);
 
 const enPoints = (cumulMensuel: CumulMensuelAPI[]): PointMensuel[] =>
   cumulMensuel.map(({ mois, cumul }) => ({ mois, valeur: cumul }));
@@ -121,6 +121,10 @@ const enParamètres = ({ region, departement, secteurActivite, typesOrganisation
 
 export const récupèreDonnéesObservatoire = async (filtres: FiltresObservatoire): Promise<DonnéesObservatoire> => {
   const { data } = await axios.get<APIObservatoire>('/api/observatoire', { params: enParamètres(filtres) });
+  return présenteDonnéesObservatoire(data);
+};
+
+export const présenteDonnéesObservatoire = (data: APIObservatoire): DonnéesObservatoire => {
   const { testsMaturite, testsSensibilisation, cyberdepartsValides, completions } = data.organisations;
   const chiffreClé = (chiffre: APIObservatoire['menaceCyber'][IndicateurMenaceCyber]): ChiffreCléMenaceCyber => ({
     ...chiffre,

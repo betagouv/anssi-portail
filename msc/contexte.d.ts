@@ -6,6 +6,7 @@ import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMin
 import type { EtatQuestionnaire } from './src/lib/nis2-simulateur/metier/EtatQuestionnaire.js';
 import type { IdNiveau } from './src/lib/niveaux-maturite/NiveauxMaturite.type.js';
 import type { Mesure, Module, PriseEnCompteRéponseApi } from './src/lib/parcours-securisation/mesures/mesure.js';
+import type { APIObservatoire } from './src/lib/passerelles/observatoire.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 import type {
@@ -170,7 +171,7 @@ export interface ContexteMSC {
     article: (slug: string) => Promise<{ articlePréchargé: Article; seo: Métadonnées } | undefined>;
   };
   annuaire: {
-    departements: unknown;
+    departements: readonly { code: string; nom: string; codeRegion: string }[];
     régions: readonly { codeIso: string; nom: string }[];
     secteurs: readonly { code: string; libelle: string }[];
     tranchesEffectifEtablissement: readonly { code: string; libelle: string }[];
@@ -179,7 +180,7 @@ export interface ContexteMSC {
   chargeExigencesNis2: () => Promise<unknown[]>;
   chargeStatistiques: () => Promise<APIStatistiques>;
   chargeSantéGuides: () => Promise<SanteGuides>;
-  chargeObservatoire: (filtres: FiltresObservatoire) => Promise<unknown>;
+  chargeObservatoire: (filtres: FiltresObservatoire) => Promise<APIObservatoire>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;
   sessionAuthentifiée: boolean;
   proConnect: {

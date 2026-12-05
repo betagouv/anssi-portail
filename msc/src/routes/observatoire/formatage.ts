@@ -1,7 +1,12 @@
 import type { SeuilComplétion } from '$lib/passerelles/observatoire';
 
 const formatMois = new Intl.DateTimeFormat('fr-FR', { month: 'short', year: '2-digit', timeZone: 'UTC' });
-const formatDate = new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const formatDate = new Intl.DateTimeFormat('fr-FR', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 const formatNombre = new Intl.NumberFormat('fr-FR');
 
 export const libelleDuMois = (mois: string): string => {
