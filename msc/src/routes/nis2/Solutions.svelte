@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { ItemCyber } from '$lib/catalogue/Catalogue.types';
-  import type { Guide } from '$lib/catalogue/Guide.types';
+  import type { GuideDocumentaire } from '$lib/catalogue/Guide.types';
   import { guidePourCarteItem } from '$lib/catalogue/guides/guide';
   import ActionParcoursAvecItems from '$lib/parcours/ActionParcoursAvecItems.svelte';
   import { versItemsCyberOuGuide } from '$lib/parcours/itemDuParcours';
@@ -9,7 +9,7 @@
   type Props = {
     actif: boolean;
     itemsCyber: ItemCyber[];
-    guides?: Guide[];
+    guides?: GuideDocumentaire[];
   };
   let { itemsCyber, guides = [], actif }: Props = $props();
   const versMesItems = $derived(versItemsCyberOuGuide(itemsCyber, guides.map(guidePourCarteItem)));

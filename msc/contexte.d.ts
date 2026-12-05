@@ -1,3 +1,4 @@
+import type { GuideDocumentaire } from './src/lib/catalogue/Guide.types.js';
 import type { SanteGuides } from './src/lib/catalogue/santeGuide.js';
 import type { InformationsProfessionnelles } from './src/lib/creation-compte/creationCompte.js';
 import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
@@ -160,12 +161,12 @@ export interface ContexteMSC {
   contenus: {
     commenteArticle: (slug: string, retour: 'POSITIF' | 'NEGATIF', commentaire?: string) => Promise<boolean>;
     chargeContacts: () => Promise<unknown>;
-    guidesPubliés: (mode?: 'travail') => Promise<unknown[]>;
-    guidesDeMêmesCollections: (slug: string) => Promise<unknown[] | undefined>;
+    guidesPubliés: (mode?: 'travail') => Promise<GuideDocumentaire[]>;
+    guidesDeMêmesCollections: (slug: string) => Promise<GuideDocumentaire[] | undefined>;
     contacts: (
       région?: string
     ) => Promise<{ contactsInitiaux: unknown; regionInitiale: string; seo?: Métadonnées } | undefined>;
-    guide: (id: string) => Promise<{ publié: boolean; guideInitial: unknown; seo: Métadonnées } | undefined>;
+    guide: (id: string) => Promise<{ publié: boolean; guideInitial: GuideDocumentaire; seo: Métadonnées } | undefined>;
     financement: (id: string) => Promise<{ financementInitial: Financement; seo: Métadonnées } | undefined>;
     articles: () => Promise<RésuméArticle[]>;
     article: (slug: string) => Promise<{ articlePréchargé: Article; seo: Métadonnées } | undefined>;
