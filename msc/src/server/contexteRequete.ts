@@ -72,6 +72,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       const emailHaché = configuration.adaptateurHachage.hache(session.email);
       return (lectureUtilisateur ??= configuration.entrepotUtilisateur.parEmailHache(emailHaché));
     };
+    const utilisateurAuthentifié = () => utilisateurCourant ?? (authentifiée ? chercheUtilisateur() : undefined);
     const chargeUtilisateurAPI = async () => {
       if (!session?.token) return;
       if (erreurSession instanceof TokenExpiredError) {
@@ -89,7 +90,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
 
     const chargeProfilNavigation: ContexteMSC['chargeProfilNavigation'] = async () => {
       if (!authentifiée) return;
-      const utilisateur = utilisateurCourant ?? (await chercheUtilisateur());
+      const utilisateur = await utilisateurAuthentifié();
       if (!utilisateur) return;
       const organisation = await utilisateur.organisation();
       return {
@@ -136,16 +137,17 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       chargeDocumentPublic: documentPublic,
       documentsGuide: {
         ...gestionDocuments,
-        autorisé: () => !!session?.connexionAvecMFA && !!utilisateurCourant?.peutManipulerLesDocumentsDUnGuide(),
+        autorisé: async () =>
+          !!session?.connexionAvecMFA && !!(await utilisateurAuthentifié())?.peutManipulerLesDocumentsDUnGuide(),
       },
       créeDemandeAide,
-      listeFinancements: async () =>
-        financements(utilisateurCourant ?? (authentifiée ? await chercheUtilisateur() : undefined)),
+      listeFinancements: async () => financements(await utilisateurAuthentifié()),
       parcours: {
         exporteCsv: parcours.exporteCsv,
-        chargeMesure: (id) => chargeMesure(configuration.entrepotMesure, id, utilisateurCourant),
-        chargeModule: (id) => chargeModule(configuration.entrepôtModule, id, utilisateurCourant),
-        chargeParcoursComplet: () => chargeParcoursComplet(configuration.entrepôtModule, utilisateurCourant),
+        chargeMesure: async (id) => chargeMesure(configuration.entrepotMesure, id, await utilisateurAuthentifié()),
+        chargeModule: async (id) => chargeModule(configuration.entrepôtModule, id, await utilisateurAuthentifié()),
+        chargeParcoursComplet: async () =>
+          chargeParcoursComplet(configuration.entrepôtModule, await utilisateurAuthentifié()),
         prendEnCompte: (id) => parcours.prendEnCompte(id, utilisateurCourant),
         avisMesure: (id, retour, commentaire) => parcours.avisMesure(id, retour, commentaire, utilisateurCourant),
         avisParcours: (saisie, page) => parcours.avisParcours(saisie, page, utilisateurCourant),
@@ -153,7 +155,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       },
       maturité: {
         ...maturité,
-        dernierRésultat: () => maturité.dernierRésultat(utilisateurCourant),
+        dernierRésultat: async () => maturité.dernierRésultat(await utilisateurAuthentifié()),
         résultats: () => maturité.résultats(utilisateurCourant),
         enregistreRésultat: (saisie) => maturité.enregistreRésultat(saisie, utilisateurCourant),
         revendiqueRésultat: (id) => maturité.revendiqueRésultat(id, utilisateurCourant),
@@ -164,16 +166,15 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
         soumetRéponseRéflexesCyber: (saisie) => miniTests.soumetRéponseRéflexesCyber(saisie, utilisateurCourant),
         soumetRéponseHameçonnage: (saisie) => miniTests.soumetRéponseHameçonnage(saisie, utilisateurCourant),
         soumetTestExposition: (saisie) => miniTests.soumetTestExposition(saisie, utilisateurCourant),
-        chargeRésultats: () => miniTests.chargeRésultats(utilisateurCourant),
+        chargeRésultats: async () => miniTests.chargeRésultats(await utilisateurAuthentifié()),
       },
       outils: {
         télécharge: (nom) => outilsMSC.télécharge(nom, utilisateurCourant),
         enregistreRetour: outilsMSC.enregistreRetour,
       },
-      chargeProfil: () => chargeProfil(utilisateurCourant, session?.connexionAvecMFA),
+      chargeProfil: async () => chargeProfil(await utilisateurAuthentifié(), session?.connexionAvecMFA),
       favoris: {
-        liste: async () =>
-          favorisMSC.liste(utilisateurCourant ?? (authentifiée ? await chercheUtilisateur() : undefined)),
+        liste: async () => favorisMSC.liste(await utilisateurAuthentifié()),
         ajoute: (idItemCyber) => favorisMSC.ajoute(idItemCyber, utilisateurCourant),
         retire: (id) => favorisMSC.retire(id, utilisateurCourant),
         partage: favorisMSC.partage,

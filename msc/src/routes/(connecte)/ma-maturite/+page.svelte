@@ -1,40 +1,33 @@
 <script lang="ts">
   import '$lib/test-maturite/typographie.css';
 
-  import { goto } from '$app/navigation';
+  import { goto, invalidate } from '$app/navigation';
   import { resolve } from '$app/paths';
+  import { page } from '$app/state';
   import { onMount } from 'svelte';
 
-  import axios, { AxiosError } from '@anssi-portail/axios';
-
-  import type { DernierResultatTest } from '$lib/test-maturite/ResultatsTest.type';
   import ResultatsTestMaturite from '$lib/test-maturite/ResultatsTestMaturite.svelte';
   import { verifieResultatTestARevendiquer } from '$lib/test-maturite/resultatTest';
 
-  let dernierRésultatTest: DernierResultatTest | undefined = $state();
+  import type { PageProps } from './$types';
+
+  let { data }: PageProps = $props();
 
   onMount(async () => {
     // Un résultat local expiré doit laisser accès aux résultats déjà associés au compte.
-    await verifieResultatTestARevendiquer().catch(() => undefined);
-    try {
-      const reponseHttp = await axios.get<DernierResultatTest>('/api/resultats-test/dernier');
-      dernierRésultatTest = reponseHttp.data;
-    } catch (e) {
-      if (e instanceof AxiosError && e.status === 404) {
-        await goto(resolve('/test-maturite'), { replace: true });
-      } else {
-        throw e;
-      }
+    await verifieResultatTestARevendiquer(() => invalidate('msc:resultats-maturite')).catch(() => undefined);
+    if (!data.dernierRésultat && page.route.id === '/(connecte)/ma-maturite') {
+      await goto(resolve('/test-maturite'), { replace: true });
     }
   });
 </script>
 
 <div id="maturite-utilisateur" class="page-test-maturite">
-  {#if dernierRésultatTest}
+  {#if data.dernierRésultat}
     <ResultatsTestMaturite
       animeTuiles={false}
-      dateRealisation={new Date(dernierRésultatTest.dateRealisation)}
-      idNiveau={dernierRésultatTest.idNiveau}
+      dateRealisation={data.dernierRésultat.dateRealisation}
+      idNiveau={data.dernierRésultat.idNiveau}
       defilementAutomatique={false}
     />
   {/if}

@@ -2,6 +2,7 @@ import type { Server } from 'node:http';
 import { fabriquePublieMesureConsultée } from '#server/application/navigation/publieMesureConsultee';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { ConstructeurDeModule } from '#tests/support/constructeurs/constructeurDeModule';
+import { unRésultatDeTestDeMaturité } from '#tests/support/constructeurs/constructeurResultatTestMaturite';
 import { encodeSession } from '#tests/support/cookie';
 import {
   configurationDeTestDuServeur,
@@ -11,6 +12,7 @@ import {
 import { hectorDurant, jeanneDupont } from '#tests/support/objetsPretsALEmploi';
 import { EntrepotFavoriMemoire } from '#tests/support/persistance/entrepotFavoriMemoire';
 import { EntrepôtModuleMémoire } from '#tests/support/persistance/entrepotModuleMemoire';
+import { EntrepôtRésultatTestMaturitéMémoire } from '#tests/support/persistance/entrepotResultatTestMaturiteMemoire';
 import { EntrepotUtilisateurMemoire } from '#tests/support/persistance/entrepotUtilisateurMemoire';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -65,6 +67,31 @@ describe('Les pages connectées MSC', () => {
       expect(jeanne.text).toContain('Retirer le favori');
       expect(hector.text).not.toContain('href="/ressources/reflexes-cyber"');
       expect(hector.text).toContain('Explorer le catalogue');
+    });
+
+    it('rend le dernier résultat de maturité du compte qui consulte la page', async () => {
+      const entrepôtRésultatTestMaturité = new EntrepôtRésultatTestMaturitéMémoire();
+      await entrepotUtilisateur.ajoute(jeanneDupont);
+      await entrepotUtilisateur.ajoute(hectorDurant);
+      await entrepôtRésultatTestMaturité.ajoute(
+        await unRésultatDeTestDeMaturité()
+          .pour(jeanneDupont)
+          .avecDateRéalisation(new Date('2025-11-17T12:00:00Z'))
+          .construis()
+      );
+      const serveur = creeServeur({
+        ...configurationDeTestDuServeur,
+        entrepotUtilisateur,
+        entrepôtRésultatTestMaturité,
+      });
+      const consulte = (email: string) =>
+        request(serveur)
+          .get('/ma-maturite')
+          .set('Cookie', encodeSession({ email, token: 'valide' }))
+          .expect(200);
+      const [jeanne, hector] = await Promise.all([consulte(jeanneDupont.email), consulte(hectorDurant.email)]);
+      expect(jeanne.text).toContain('17 novembre 2025');
+      expect(hector.text).not.toContain('17 novembre 2025');
     });
 
     it('rend les modules du parcours et leurs liens dans le HTML', async () => {

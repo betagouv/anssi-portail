@@ -6,12 +6,12 @@ import { guideIntrouvable, refus } from './erreurs.server';
 import { schemaAjoutDocumentGuide } from './schema.server';
 
 export const GET: RequestHandler = async ({ locals, params }) => {
-  if (!locals.documentsGuide.autorisé()) return refus();
+  if (!(await locals.documentsGuide.autorisé())) return refus();
   const documents = await locals.documentsGuide.liste(params.slug);
   return documents ? Response.json(documents) : guideIntrouvable(params.slug);
 };
 export const POST: RequestHandler = async ({ locals, params, request }) => {
-  if (!locals.documentsGuide.autorisé()) return refus();
+  if (!(await locals.documentsGuide.autorisé())) return refus();
   let formulaire: FormData;
   try {
     formulaire = await request.formData();

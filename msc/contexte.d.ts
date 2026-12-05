@@ -57,7 +57,7 @@ export interface ContexteMSC {
     bucket: 'GUIDES' | 'RESSOURCES_CYBER' | 'VISAS'
   ) => Promise<Response>;
   documentsGuide: {
-    autorisé: () => boolean;
+    autorisé: () => Promise<boolean>;
     liste: (id: string) => Promise<{ libelle: string; nomFichier: string; chemin: URL }[] | undefined>;
     ajoute: (
       id: string,

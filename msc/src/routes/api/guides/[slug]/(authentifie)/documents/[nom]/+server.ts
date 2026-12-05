@@ -5,7 +5,7 @@ import { guideIntrouvable, refus } from '../erreurs.server';
 import type { RequestHandler } from './$types';
 
 export const DELETE: RequestHandler = async ({ locals, params, request }) => {
-  if (!locals.documentsGuide.autorisé()) return refus();
+  if (!(await locals.documentsGuide.autorisé())) return refus();
   const validation = await valideLeCorpsJSON(request, corpsVide);
   if ('erreur' in validation) return validation.erreur;
   const résultat = await locals.documentsGuide.supprime(params.slug, params.nom);

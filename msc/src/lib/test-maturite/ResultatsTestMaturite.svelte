@@ -36,7 +36,7 @@
     urlBase = '',
   }: Props = $props();
 
-  let lienActif: CleOnglet | undefined = $state();
+  let lienActif: CleOnglet = $state('#votre-organisation');
   let idRésultatTest: string | undefined = $state();
 
   const changeOngletActif = () => {
@@ -77,7 +77,7 @@
   <PropositionRefaireTest />
 {/if}
 
-{#if mode !== 'autonome' && $profil && lienActif}
+{#if mode !== 'autonome' && $profil}
   <dsfr-container>
     <NavigationTertiaire {liens} bind:lienActif />
   </dsfr-container>
