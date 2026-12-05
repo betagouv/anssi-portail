@@ -12,6 +12,7 @@
   import HistoriqueTests from './HistoriqueTests.svelte';
   import PropositionRefaireTest from './PropositionRefaireTest.svelte';
   import ResultatsMonOrganisation from './ResultatsMonOrganisation.svelte';
+  import type { InfosOrganisation } from './ResultatsTest.type';
 
   const profil = utiliseProfil();
 
@@ -23,6 +24,7 @@
     dateRealisation?: Date;
     defilementAutomatique?: boolean;
     idNiveau: IdNiveau;
+    infosOrganisation?: InfosOrganisation;
     mode?: 'autonome';
     urlBase?: string;
   }
@@ -32,11 +34,12 @@
     dateRealisation,
     defilementAutomatique = true,
     idNiveau,
+    infosOrganisation,
     mode,
     urlBase = '',
   }: Props = $props();
 
-  let lienActif: CleOnglet | undefined = $state();
+  let lienActif: CleOnglet = $state('#votre-organisation');
   let idRésultatTest: string | undefined = $state();
 
   const changeOngletActif = () => {
@@ -77,7 +80,7 @@
   <PropositionRefaireTest />
 {/if}
 
-{#if mode !== 'autonome' && $profil && lienActif}
+{#if mode !== 'autonome' && $profil}
   <dsfr-container>
     <NavigationTertiaire {liens} bind:lienActif />
   </dsfr-container>
@@ -88,5 +91,7 @@
 {:else if lienActif === '#historique' && $profil}
   <HistoriqueTests {idRésultatTest} />
 {:else if $profil}
-  <ComparaisonTest />
+  {#key infosOrganisation}
+    <ComparaisonTest {infosOrganisation} niveauCourant={idNiveau} />
+  {/key}
 {/if}

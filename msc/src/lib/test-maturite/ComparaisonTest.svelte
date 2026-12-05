@@ -13,31 +13,15 @@
 
   import PartageTest from './PartageTest.svelte';
   import RadarSessionGroupe from './RadarSessionGroupe.svelte';
-  import type {
-    DernierResultatTest,
-    InfosOrganisation,
-    RepartitionResultatsTestPourUnNiveau,
-    SerieRadar,
-  } from './ResultatsTest.type';
+  import type { InfosOrganisation, RepartitionResultatsTestPourUnNiveau, SerieRadar } from './ResultatsTest.type';
   import { construisSerie } from './resultatTest';
   import ResumeRadarComparaison from './ResumeRadarComparaison.svelte';
 
-  const libelleDeNiveau = (idNiveau: IdNiveau) => {
-    return niveauxMaturite.find((niveau) => niveau.id === idNiveau)!.label;
-  };
-
-  let niveauCourant: IdNiveau | undefined = $state();
-  let infosOrganisation: InfosOrganisation | undefined = $state();
-  let libelleNiveauCourant: string | undefined = $state();
+  let { niveauCourant, infosOrganisation }: { niveauCourant: IdNiveau; infosOrganisation?: InfosOrganisation } =
+    $props();
+  const libelleNiveauCourant = $derived(niveauxMaturite.find((niveau) => niveau.id === niveauCourant)!.label);
   let serie: Serie = $state([]);
   let seriesRadar: SerieRadar[] = $state([]);
-
-  async function chargeDernierResultat() {
-    const reponse = await axios.get<DernierResultatTest>('/api/resultats-test/dernier');
-    niveauCourant = reponse.data.idNiveau;
-    libelleNiveauCourant = libelleDeNiveau(niveauCourant);
-    infosOrganisation = reponse.data.organisation;
-  }
 
   async function chargeRepartitionsDesResultats() {
     if (!infosOrganisation) return;
@@ -70,10 +54,7 @@
     }));
   }
 
-  onMount(async () => {
-    await chargeDernierResultat();
-    await chargeRepartitionsDesResultats();
-  });
+  onMount(chargeRepartitionsDesResultats);
 
   let filtre: Record<'secteur' | 'taille' | 'region', boolean> = $state({
     secteur: false,

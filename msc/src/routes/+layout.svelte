@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { afterNavigate } from '$app/navigation';
+  import { afterNavigate, invalidate } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount, setContext, untrack } from 'svelte';
   import { toStore } from 'svelte/store';
@@ -30,7 +30,8 @@
     'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com/' + import.meta.env.VERSION_KIT_UI;
   const connecté = $derived(!!data.profil);
   $effect(() => {
-    if (connecté) void verifieResultatTestARevendiquer();
+    if (connecté)
+      void verifieResultatTestARevendiquer(() => invalidate('msc:resultats-maturite')).catch(() => undefined);
   });
   onMount(() => {
     const avis = new ControleAvisUtilisateur({
