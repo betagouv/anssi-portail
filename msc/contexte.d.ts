@@ -1,3 +1,4 @@
+import type { SanteGuides } from './src/lib/catalogue/santeGuide.js';
 import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
@@ -102,7 +103,7 @@ export interface ContexteMSC {
   };
   chargeExigencesNis2: () => Promise<unknown[]>;
   chargeStatistiques: () => Promise<unknown>;
-  chargeSantéGuides: () => Promise<unknown>;
+  chargeSantéGuides: () => Promise<SanteGuides>;
   chargeObservatoire: (paramètres: URLSearchParams) => Promise<{ erreurs: unknown } | { données: unknown }>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;
   sessionAuthentifiée: () => boolean;
