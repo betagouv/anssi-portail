@@ -1,3 +1,4 @@
+import { StrategieExportCsvUneLigneParExigence } from '#server/application/nis2/strategieExportCsvUneLigneParExigence';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import {
@@ -8,7 +9,6 @@ import {
   ExigenceNIS2,
   Referentiel,
 } from '@metier/nis2/exigence.js';
-import { StrategieExportCsvUneLigneParExigence } from '@api/nis2/strategieExportCsvUneLigneParExigence.js';
 
 describe('La stratégie d’export CSV avec une ligne par exigence', () => {
   let strategieExport: StrategieExportCsvUneLigneParExigence;
