@@ -1,31 +1,22 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
   import { niveauxMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.donnees';
   import type { IdNiveau, NiveauMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.type';
-  import { récupèreStatistiquesMSC, type Statistiques } from '$lib/passerelles/statistiquesMSC';
 
   type Props = {
     niveau: IdNiveau;
+    pourcentageNiveau?: number;
   };
 
-  const { niveau }: Props = $props();
+  const { niveau, pourcentageNiveau }: Props = $props();
   const niveauCourant = $derived(niveauxMaturite.find((courant) => courant.id === niveau) as NiveauMaturite);
-
-  let pourcentageNiveauCourant: number | undefined = $state(undefined);
-
-  onMount(async () => {
-    const statistiques: Statistiques = await récupèreStatistiquesMSC();
-    pourcentageNiveauCourant = Math.round(
-      (statistiques.testsMaturite.parNiveau[niveau] / statistiques.testsMaturite.total) * 100
-    );
-  });
 </script>
 
 <div class="tuile-niveau">
   <img class="plante" src="/assets/images/test-maturite/niveaux/{niveau}.svg" alt="Niveau de maturité" />
   <h4 class="fr-h6">{niveauCourant.label}</h4>
-  <p class="texte-mention-xs">Comme {pourcentageNiveauCourant}&nbsp;% des organisations ayant réalisé le test.</p>
+  {#if pourcentageNiveau !== undefined}
+    <p class="texte-mention-xs">Comme {pourcentageNiveau}&nbsp;% des organisations ayant réalisé le test.</p>
+  {/if}
 </div>
 
 <style lang="scss">

@@ -36,7 +36,7 @@
 
           <Financements />
 
-          <TestsCyber />
+          <TestsCyber réalisationMiniTests={data.réalisationMiniTests} pourcentageNiveau={data.pourcentageNiveau} />
 
           <Favoris />
 
