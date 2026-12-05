@@ -6,7 +6,7 @@
 
   interface Props {
     libelle: string;
-    departements: Departement[];
+    departements: readonly Departement[];
     valeur?: Departement | '';
   }
 
