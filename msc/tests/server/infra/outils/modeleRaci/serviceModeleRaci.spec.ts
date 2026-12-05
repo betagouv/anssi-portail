@@ -1,11 +1,12 @@
 import { readFile } from 'node:fs/promises';
-import { ServiceModèleRACI } from '@api/outils/modeleRaci/serviceModeleRaci.js';
 import { loadWorkbook } from '@office-kit/xlsx/io';
 import { fromBuffer } from '@office-kit/xlsx/node';
 import { getSheetByIndex } from '@office-kit/xlsx/workbook';
 import { fauxFournisseurDeChemin } from '#tests/support/fauxObjets';
 import { fabriqueAdaptateurHorloge } from '#tests/support/infra/adaptateurHorlogePourLesTests';
 import { describe, expect, it, vi } from 'vitest';
+
+import { ServiceModèleRACI } from '@infra/outils/modeleRaci/serviceModeleRaci.js';
 
 describe('Le service du modèle de RACI', () => {
   const fauxAdaptateurHorloge = fabriqueAdaptateurHorloge('2018-11-17');

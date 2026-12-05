@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { fournisseurChemin } from '@api/fournisseurChemin.js';
+import { fournisseurChemin } from '@infra/fournisseurChemin.js';
 import { PointsAttentionPrecis, ResultatEligibilite } from '$lib/nis2-simulateur/metier/Regulation.definitions.js';
 
 const __filename = fileURLToPath(import.meta.url);

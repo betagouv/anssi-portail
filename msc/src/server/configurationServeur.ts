@@ -38,21 +38,21 @@ import { GenerateurImage } from '@infra/generateurImage.js';
 import { AdaptateurObservatoireMAC } from '@infra/observatoireDesDonnees/adaptateurObservatoireMAC.js';
 
 import { AdaptateurJWT } from './api/adaptateurJWT.js';
-import { FournisseurChemin } from './api/fournisseurChemin.js';
-import { ServiceRécompensesCyberDépart } from './api/mesures/ressourceRecompensesCyberDepart/serviceRecompensesCyberDepart.js';
 import { GestionnaireRequêtesComplémentaires } from './api/navigation/navigationConnectee.js';
 import { AdaptateurOIDC } from './api/oidc/adaptateurOIDC.js';
-import { ServiceModèleInventaireDesComposantsObsolètes } from './api/outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
-import { ServiceModèleAnalyseDeConformité } from './api/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
-import { ServiceModeleAnnuaireDeCrise } from './api/outils/modeleAnnuaireDeCrise/serviceModeleAnnuaireDeCrise.js';
-import { ServiceModèleCartographie } from './api/outils/modeleCartographie/serviceModeleCartographie.js';
-import { ServiceModèleListeDActivités } from './api/outils/modeleListeDActivites/serviceModeleListeDActivites.js';
-import { ServiceModèleListeDesInterconnexions } from './api/outils/modeleListeInterconnexions/serviceModeleListeInterconnexions.js';
-import { ServiceModèleListeDesPrestatairesEtFournisseurs } from './api/outils/modeleListePrestatairesEtFournisseurs/serviceModeleListePrestatairesEtFournisseurs.js';
-import { ServiceModèleModificationMotsDePasse } from './api/outils/modeleModificationMotsDePasse/serviceModeleModificationMotsDePasse.js';
-import { ServiceModèleRACI } from './api/outils/modeleRaci/serviceModeleRaci.js';
-import { ServiceModèleRevueComptesUtilisateurs } from './api/outils/modeleRevueComptesUtilisateurs/serviceModeleRevueComptesUtilisateurs.js';
-import { ServiceModèleRevueDroitsDAccès } from './api/outils/modeleRevueDroitsDAcces/serviceModeleRevueDroitsDAcces.js';
+import { FournisseurChemin } from './infra/fournisseurChemin.js';
+import { ServiceModèleInventaireDesComposantsObsolètes } from './infra/outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
+import { ServiceModèleAnalyseDeConformité } from './infra/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
+import { ServiceModeleAnnuaireDeCrise } from './infra/outils/modeleAnnuaireDeCrise/serviceModeleAnnuaireDeCrise.js';
+import { ServiceModèleCartographie } from './infra/outils/modeleCartographie/serviceModeleCartographie.js';
+import { ServiceModèleListeDActivités } from './infra/outils/modeleListeDActivites/serviceModeleListeDActivites.js';
+import { ServiceModèleListeDesInterconnexions } from './infra/outils/modeleListeInterconnexions/serviceModeleListeInterconnexions.js';
+import { ServiceModèleListeDesPrestatairesEtFournisseurs } from './infra/outils/modeleListePrestatairesEtFournisseurs/serviceModeleListePrestatairesEtFournisseurs.js';
+import { ServiceModèleModificationMotsDePasse } from './infra/outils/modeleModificationMotsDePasse/serviceModeleModificationMotsDePasse.js';
+import { ServiceModèleRACI } from './infra/outils/modeleRaci/serviceModeleRaci.js';
+import { ServiceModèleRevueComptesUtilisateurs } from './infra/outils/modeleRevueComptesUtilisateurs/serviceModeleRevueComptesUtilisateurs.js';
+import { ServiceModèleRevueDroitsDAccès } from './infra/outils/modeleRevueDroitsDAcces/serviceModeleRevueDroitsDAcces.js';
+import { ServiceRécompensesCyberDépart } from './infra/recompenses-cyberdepart/serviceRecompensesCyberDepart.js';
 
 export type ConfigurationServeur = {
   adaptateurEnvironnement: AdaptateurEnvironnement;
