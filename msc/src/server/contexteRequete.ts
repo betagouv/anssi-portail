@@ -7,7 +7,6 @@ import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
 import { creeDemandeAide } from '@api/mon-aide-cyber/creeDemandeAide.js';
 import { apiComptes } from '@api/msc/apiComptes.js';
-import { contenus } from '@api/msc/contenus.js';
 import { apiNis2 } from '@api/nis2/apiNis2.js';
 import { apiOutils } from '@api/outils/apiOutils.js';
 import { previsionMaintenance } from '@api/previsionMaintenance.js';
@@ -22,6 +21,7 @@ import type { Utilisateur } from '@metier/utilisateur.js';
 
 import { annuaire } from './application/annuaire/annuaire.js';
 import { proConnect } from './application/authentification/proConnect.js';
+import { contenus } from './application/contenus/contenus.js';
 import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';

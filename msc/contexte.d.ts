@@ -88,9 +88,9 @@ export interface ContexteMSC {
     retourExpérience: (retour: RetourExperience) => Promise<void>;
   };
   contenus: {
-    commenteArticle: (requête: Request, slug: string) => Promise<Response>;
+    commenteArticle: (slug: string, retour: 'POSITIF' | 'NEGATIF', commentaire?: string) => Promise<boolean>;
     chargeContacts: () => Promise<unknown>;
-    guidesPubliés: (mode: string[]) => Promise<unknown[] | undefined>;
+    guidesPubliés: (mode?: 'travail') => Promise<unknown[]>;
     guidesDeMêmesCollections: (slug: string) => Promise<unknown[] | undefined>;
     contacts: (
       région?: string
