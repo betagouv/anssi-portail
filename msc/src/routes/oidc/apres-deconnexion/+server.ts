@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { réponseTexte } from '#server/reponsesHttp';
+import { réponseTexte } from '#server/http/reponsesHttp';
 
 import { effaceÉtatProConnect, lisÉtatProConnect } from '$lib/authentification/cookieProConnect';
 

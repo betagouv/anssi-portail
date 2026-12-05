@@ -34,10 +34,18 @@ describe('La ressource Profil', () => {
   });
 
   describe('sur demande GET', () => {
-    it('répond 200', async () => {
-      const reponse = await request(serveur).get('/api/profil');
+    it('renvoie le profil anonyme en JSON', async () => {
+      const profil = { siret: '', peutGererLesGuides: false };
+      const longueur = String(Buffer.byteLength(JSON.stringify(profil)));
 
-      expect(reponse.status).toBe(HttpStatusCode.Ok);
+      await request(serveur)
+        .get('/api/profil')
+        .expect(HttpStatusCode.Ok)
+        .expect('Content-Type', 'application/json')
+        .expect('Content-Length', longueur)
+        .expect(profil);
+
+      await request(serveur).head('/api/profil').expect(HttpStatusCode.Ok).expect('Content-Length', longueur);
     });
 
     it("renvoie les informations de l'utilisateur", async () => {

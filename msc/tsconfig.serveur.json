@@ -15,7 +15,8 @@
   },
   "include": [
     "src/serveur.ts",
-    "src/server/*/**/*.ts",
+    "src/app.d.ts",
+    "src/server/**/*.ts",
     "commandes/**/*.ts",
     "migrations/**/*.ts",
     "knexfile.ts",
