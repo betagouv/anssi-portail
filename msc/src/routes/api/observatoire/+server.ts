@@ -1,10 +1,14 @@
+import { parametresRepetes } from '#server/http/parametresRepetes';
 import { réponseJson, réponseTexte } from '#server/reponsesHttp';
+import { flattenError } from 'zod';
 
 import type { RequestHandler } from './$types';
+import { schemaFiltres } from './filtres.server';
 
 export const GET: RequestHandler = async ({ locals, url }) => {
   if (!locals.observatoireActivé) return réponseTexte('Not Found', { status: 404 });
 
-  const résultat = await locals.chargeObservatoire(url.searchParams);
-  return 'erreurs' in résultat ? réponseJson(résultat.erreurs, { status: 400 }) : réponseJson(résultat.données);
+  const filtres = schemaFiltres.safeParse(parametresRepetes(url.searchParams));
+  if (!filtres.success) return réponseJson(flattenError(filtres.error), { status: 400 });
+  return réponseJson(await locals.chargeObservatoire(filtres.data));
 };
