@@ -1,8 +1,7 @@
+import { schemas } from '#server/http/schemas';
 import z from 'zod';
 
-import { NiveauDeSatisfaction } from '@metier/niveauDeSatisfaction.js';
-
-import { schemas } from '../http/schemas.js';
+import type { NiveauDeSatisfaction } from '@metier/niveauDeSatisfaction.js';
 
 export const schemaRessourceAvisUtilisateur = z.strictObject({
   niveauDeSatisfaction: z

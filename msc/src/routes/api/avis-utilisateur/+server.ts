@@ -1,4 +1,14 @@
-import type { RequestHandler } from './$types';
+import { valideLeCorpsJSON } from '#server/http/corpsJson';
 
-export const POST: RequestHandler = ({ locals, request, url }) =>
-  locals.publications.avisUtilisateur(request, url.searchParams.get('pageSource') ?? undefined);
+import type { RequestHandler } from './$types';
+import { schemaRessourceAvisUtilisateur } from './schema.server';
+
+export const POST: RequestHandler = async ({ locals, request, url }) => {
+  const validation = await valideLeCorpsJSON(request, schemaRessourceAvisUtilisateur);
+  if ('erreur' in validation) return validation.erreur;
+  await locals.publications.avisUtilisateur({
+    ...validation.données,
+    pageSource: url.searchParams.get('pageSource') ?? undefined,
+  });
+  return new Response('Created', { status: 201 });
+};

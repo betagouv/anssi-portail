@@ -1,5 +1,5 @@
-import { NiveauDUtilité } from './niveauDeSatisfaction.js';
-import { Parcours } from './parcours.js';
+import type { NiveauDUtilité } from './niveauDeSatisfaction.js';
+import type { Parcours } from './parcours.js';
 
 type TypeDeRetour = 'spontané' | 'mi-parcours' | 'parcours terminé';
 
