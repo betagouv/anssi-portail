@@ -1,15 +1,12 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import IllustrationProtegerOrganisation from '$lib/accueil/animation/proteger-organisation/IllustrationProtegerOrganisation.svelte';
-  import { récupèreStatistiquesMSC } from '$lib/passerelles/statistiquesMSC';
   import Bouton from '$lib/ui/Bouton.svelte';
   import Lien from '$lib/ui/Lien.svelte';
   import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
 
   let enPause = $state(false);
-  let organisationsAccompagnées = $state(0);
+  let { organisationsAccompagnées }: { organisationsAccompagnées: number } = $props();
 
   const tags = [
     { label: 'TPE', id: 'TPE' },
@@ -22,11 +19,6 @@
   const basculePause = () => {
     enPause = !enPause;
   };
-
-  onMount(async () => {
-    const { démarchesDeSécurisationArrondies } = await récupèreStatistiquesMSC();
-    organisationsAccompagnées = démarchesDeSécurisationArrondies;
-  });
 </script>
 
 <dsfr-container class="proteger-organisation fond-macaron">

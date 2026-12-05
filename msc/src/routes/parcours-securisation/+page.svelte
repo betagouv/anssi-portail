@@ -5,14 +5,15 @@
   import IllustrationProtegerOrganisation from '$lib/accueil/animation/proteger-organisation/IllustrationProtegerOrganisation.svelte';
   import EncartPromotionParcoursBasique from '$lib/parcours-securisation/EncartPromotionParcoursBasique.svelte';
   import EncartPromotionParcoursComplet from '$lib/parcours-securisation/EncartPromotionParcoursComplet.svelte';
-  import { récupèreStatistiquesMSC } from '$lib/passerelles/statistiquesMSC';
   import BlocDiagnostic from '$lib/ui/BlocDiagnostic.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
   import HeroLandingPage from '$lib/ui/HeroLandingPage.svelte';
   import Lien from '$lib/ui/Lien.svelte';
   import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
 
-  let organisationsAccompagnées = $state(0);
+  import type { PageProps } from './$types';
+
+  let { data }: PageProps = $props();
 
   const tagsParcoursBasique = [
     {
@@ -64,10 +65,8 @@
 
   let pageSource = $state('');
 
-  onMount(async () => {
+  onMount(() => {
     pageSource = `${window.location.pathname}-hero`;
-    const { démarchesDeSécurisationArrondies } = await récupèreStatistiquesMSC();
-    organisationsAccompagnées = démarchesDeSécurisationArrondies;
   });
 </script>
 
@@ -76,7 +75,7 @@
     <HeroLandingPage
       description="Rejoignez notre programme d'accompagnement gratuit."
       propriétésFilAriane={{ feuille: 'Protéger mon organisation' }}
-      tag={`+${organisationsAccompagnées} organisations déjà accompagnées 🚀`}
+      tag={`+${data.statistiques?.démarchesDeSécurisationArrondies ?? 0} organisations déjà accompagnées 🚀`}
       class="hero-landing-page"
     >
       {#snippet titreHtml()}
@@ -142,6 +141,7 @@
   <section class="section-diagnostic">
     <dsfr-container>
       <BlocDiagnostic
+        statistiques={data.statistiques}
         titre="Vous préférez échanger avec un Aidant cyber&#8239;?"
         labelBouton="Demander un accompagnement gratuit"
         lienBouton="/cyberdepart/diagnostic-gratuit?origine=landing-parcours-securisation"

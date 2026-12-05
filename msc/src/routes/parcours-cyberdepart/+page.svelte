@@ -7,14 +7,15 @@
   import IllustrationMesure from '$lib/parcours-securisation/animation/IllustrationMesure.svelte';
   import IllustrationPedagogique from '$lib/parcours-securisation/animation/IllustrationPedagogique.svelte';
   import IllustrationTuto from '$lib/parcours-securisation/animation/IllustrationTuto.svelte';
-  import { récupèreStatistiquesMSC } from '$lib/passerelles/statistiquesMSC';
   import BlocContenuLanding from '$lib/ui/BlocContenuLanding.svelte';
   import BlocDiagnostic from '$lib/ui/BlocDiagnostic.svelte';
   import HeroLandingPage from '$lib/ui/HeroLandingPage.svelte';
   import Lien from '$lib/ui/Lien.svelte';
   import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
 
-  let organisationsAccompagnées = $state(0);
+  import type { PageProps } from './$types';
+
+  let { data }: PageProps = $props();
 
   type Contenu = {
     titre: string;
@@ -50,11 +51,9 @@
   let pageSourceHero = $state('');
   let pageSourceCTACentral = $state('');
 
-  onMount(async () => {
+  onMount(() => {
     pageSourceHero = `${window.location.pathname}-hero`;
     pageSourceCTACentral = `${window.location.pathname}-cta-central`;
-    const { démarchesDeSécurisationArrondies } = await récupèreStatistiquesMSC();
-    organisationsAccompagnées = démarchesDeSécurisationArrondies;
   });
 </script>
 
@@ -63,7 +62,7 @@
     <HeroLandingPage
       description="12 mesures pensées pour les non-spécialistes, applicables en quelques minutes pour commencer à renforcer votre cybersécurité et prendre votre Cyberdépart&#8239;!"
       propriétésFilAriane={{ feuille: 'Protéger mon organisation' }}
-      tag={`+${organisationsAccompagnées} organisations déjà accompagnées 🚀`}
+      tag={`+${data.statistiques?.démarchesDeSécurisationArrondies ?? 0} organisations déjà accompagnées 🚀`}
       class="hero-landing-page"
     >
       {#snippet titreHtml()}
@@ -132,6 +131,7 @@
   <section class="section-diagnostic">
     <dsfr-container>
       <BlocDiagnostic
+        statistiques={data.statistiques}
         titre="Vous préférez échanger avec un Aidant cyber&#8239;?"
         labelBouton="Demander un accompagnement gratuit"
         lienBouton="/cyberdepart/diagnostic-gratuit?origine=landing-parcours-cyberdepart"
