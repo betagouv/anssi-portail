@@ -1,21 +1,17 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
-  import axios from '@anssi-portail/axios';
-
-  import type { Guide } from '$lib/catalogue/Guide.types';
   import { clic } from '$lib/directives/actions.svelte';
   import ChampTexte from '$lib/ui/ChampTexte.svelte';
 
   type Props = {
     valeur: string;
+    identifiants: string[];
+    surSélection: (id: string) => void;
   };
 
-  let { valeur = $bindable() }: Props = $props();
+  let { valeur, identifiants, surSélection }: Props = $props();
 
-  let saisieEnCours = $state(valeur);
+  let saisieEnCours = $derived(valeur);
 
-  let listeIdentifiants: string[] = $state([]);
   let minuteur: ReturnType<typeof setTimeout>;
   let suggestions: string[] = $state([]);
   let suggestionsVisibles = $state(false);
@@ -45,19 +41,15 @@
       return;
     }
 
-    suggestions = listeIdentifiants.filter((id) => rechercheVague(id, saisieEnCours));
+    suggestions = identifiants.filter((id) => rechercheVague(id, saisieEnCours));
     suggestionsVisibles = suggestions.length > 0;
   };
 
   const choisisIdentifiant = (identifiantGuide: string) => {
-    valeur = saisieEnCours = identifiantGuide;
+    surSélection(identifiantGuide);
+    saisieEnCours = identifiantGuide;
     suggestionsVisibles = false;
   };
-
-  onMount(async () => {
-    const reponseGuides = await axios.get<Guide[]>('/api/guides?mode=travail');
-    listeIdentifiants = reponseGuides.data.map((guide) => guide.id).sort();
-  });
 </script>
 
 <div class="conteneur-selection-guide">
