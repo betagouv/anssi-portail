@@ -1,6 +1,5 @@
 import type { ServerResponse } from 'node:http';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
-import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 import jsonwebtoken from 'jsonwebtoken';
 
 import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
@@ -18,6 +17,7 @@ import { listeFinancements } from './application/financements/listeFinancements.
 import { documentsGuide } from './application/guides/documentsGuide.js';
 import { previsionMaintenance } from './application/maintenance/previsionMaintenance.js';
 import { opérationsMaturité } from './application/mini-tests/maturite.js';
+import { opérationsMiniTests } from './application/mini-tests/operationsMiniTests.js';
 import { creeDemandeAide } from './application/mon-aide-cyber/creeDemandeAide.js';
 import { opérationsNis2 } from './application/nis2/nis2.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
@@ -46,7 +46,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
   const créeDemandeAide = creeDemandeAide(configuration);
   const financements = listeFinancements(configuration);
   const parcours = opérationsParcours(configuration);
-  const miniTests = apiMiniTests(configuration);
+  const miniTests = opérationsMiniTests(configuration);
   const maturité = opérationsMaturité(configuration);
   const outilsMSC = outils(configuration);
   const publicationsMSC = publications(configuration);
@@ -155,9 +155,13 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       },
       miniTests: {
         ...miniTests,
-        soumetRéponse: async (requête, test) => miniTests.soumetRéponse(requête, test, await utilisateurAuthentifié()),
-        soumetTestExposition: async (requête) =>
-          miniTests.soumetTestExposition(requête, await utilisateurAuthentifié()),
+        soumetRéponseVraiFaux: async (saisie) =>
+          miniTests.soumetRéponseVraiFaux(saisie, await utilisateurAuthentifié()),
+        soumetRéponseRéflexesCyber: async (saisie) =>
+          miniTests.soumetRéponseRéflexesCyber(saisie, await utilisateurAuthentifié()),
+        soumetRéponseHameçonnage: async (saisie) =>
+          miniTests.soumetRéponseHameçonnage(saisie, await utilisateurAuthentifié()),
+        soumetTestExposition: async (saisie) => miniTests.soumetTestExposition(saisie, await utilisateurAuthentifié()),
         chargeRésultats: async () => miniTests.chargeRésultats(await utilisateurAuthentifié()),
       },
       outils: {

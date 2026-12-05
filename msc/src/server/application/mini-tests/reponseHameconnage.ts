@@ -11,3 +11,5 @@ export const schémaPostRéponsesHameçonnage = z.strictObject({
   numéroRéponse: z.number().int().min(1).max(NOMBRE_DE_MAILS_HAMEÇONNAGE),
   score: z.string().max(3),
 });
+
+export type RéponseHameçonnage = z.output<typeof schémaPostRéponsesHameçonnage>;
