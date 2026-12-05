@@ -16,14 +16,21 @@ it('partage la recherche utilisateur et oublie le profil à la déconnexion', as
   const créeContexte = initialiseContexteRequête({ ...configurationDeTestDuServeur, entrepotUtilisateur });
   const contexte = créeContexte(requête, new ServerResponse(requête), 200);
 
-  const [profil, navigation] = await Promise.all([contexte.chargeProfil(), contexte.chargeProfilNavigation()]);
-  expect(profil).toMatchObject({ email: jeanneDupont.email });
-  expect(navigation?.prenom).toBe(jeanneDupont.prenom);
+  const [résultats, navigation] = await Promise.all([contexte.maturité.résultats(), contexte.chargeProfilNavigation()]);
+  expect(résultats).toEqual([]);
+  expect(navigation).toEqual({
+    nom: jeanneDupont.nom,
+    prenom: jeanneDupont.prenom,
+    estAgentAnssi: true,
+    codeActivite: '84.11Z',
+    codeRegion: 'FR-971',
+    parcoursSecurisation: { parcoursActuel: jeanneDupont.parcoursActuel() },
+  });
   expect(recherche).toHaveBeenCalledTimes(1);
 
   contexte.proConnect.fermeSession();
   expect(contexte.sessionAuthentifiée()).toBe(false);
   expect(await contexte.chargeProfilNavigation()).toBeUndefined();
-  expect(await contexte.chargeProfil()).toMatchObject({ email: undefined });
+  expect(await contexte.maturité.résultats()).toBeUndefined();
   expect(recherche).toHaveBeenCalledTimes(1);
 });

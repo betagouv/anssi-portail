@@ -1,23 +1,29 @@
 <script lang="ts">
-  import { profilStore } from '$lib/stores/profil.store';
+  import type { ProfilNavigation } from '$lib/stores/profil';
 
+  import type { PageData } from '../$types';
   import EncartAvancementCyberpdepart from './EncartAvancementCyberpdepart.svelte';
   import EncartAvancementParcoursComplet from './EncartAvancementParcoursComplet.svelte';
   import EncartPrésentationParcours from './EncartPresentationParcours.svelte';
+
+  let {
+    parcours,
+    cyberdépart,
+    parcoursComplet,
+  }: Pick<PageData, 'cyberdépart' | 'parcoursComplet'> & {
+    parcours: ProfilNavigation['parcoursSecurisation']['parcoursActuel'];
+  } = $props();
 </script>
 
-{#if $profilStore}
-  {#if !$profilStore.parcoursSecurisation?.parcoursActuel}
-    <div>
-      <p class="texte-chapo-xl">
-        Sélectionnez le parcours adapté à votre organisation et commencez dès maintenant à renforcer votre
-        cybersécurité.
-      </p>
-      <EncartPrésentationParcours />
-    </div>
-  {:else if $profilStore.parcoursSecurisation?.parcoursActuel === 'allégé'}
-    <EncartAvancementCyberpdepart />
-  {:else}
-    <EncartAvancementParcoursComplet />
-  {/if}
+{#if !parcours}
+  <div>
+    <p class="texte-chapo-xl">
+      Sélectionnez le parcours adapté à votre organisation et commencez dès maintenant à renforcer votre cybersécurité.
+    </p>
+    <EncartPrésentationParcours />
+  </div>
+{:else if parcours === 'allégé' && cyberdépart}
+  <EncartAvancementCyberpdepart {...cyberdépart} />
+{:else if parcours === 'complet' && parcoursComplet}
+  <EncartAvancementParcoursComplet {...parcoursComplet} />
 {/if}

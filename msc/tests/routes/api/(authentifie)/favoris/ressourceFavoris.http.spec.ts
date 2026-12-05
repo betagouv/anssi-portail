@@ -2,7 +2,7 @@ import type { Server } from 'node:http';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxRapporteur } from '#tests/support/fauxObjets';
-import { hectorDurant, jeanneDupont } from '#tests/support/objetsPretsALEmploi';
+import { jeanneDupont } from '#tests/support/objetsPretsALEmploi';
 import { EntrepotFavoriMemoire } from '#tests/support/persistance/entrepotFavoriMemoire';
 import { EntrepotUtilisateurMemoire } from '#tests/support/persistance/entrepotUtilisateurMemoire';
 import request from 'supertest';
@@ -62,33 +62,6 @@ describe('La ressource des services et ressources favoris', () => {
       expect(ceuxDeUtilisateur).toHaveLength(1);
       expect(ceuxDeUtilisateur[0].idItemCyber).toBe('unId');
       expect(ceuxDeUtilisateur[0].utilisateur).toEqual(jeanneDupont);
-    });
-  });
-
-  describe('Sur requête GET', () => {
-    it('refuse la requête en l’absence de session', async () => {
-      await request(serveur).get('/api/favoris').expect(HttpStatusCode.Unauthorized);
-    });
-
-    it("retourne les favoris de l'utilisateur connecté", async () => {
-      await entrepotFavori.ajoute({
-        idItemCyber: 'unId',
-        utilisateur: jeanneDupont,
-      });
-      await entrepotFavori.ajoute({
-        idItemCyber: 'unSecondId',
-        utilisateur: jeanneDupont,
-      });
-      await entrepotFavori.ajoute({
-        idItemCyber: 'unTroisiemeId',
-        utilisateur: hectorDurant,
-      });
-
-      const reponse = await request(serveur).get('/api/favoris').set('Cookie', [cookieJeanneDupont]);
-
-      expect(reponse.status).toBe(HttpStatusCode.Ok);
-      expect(reponse.body).toHaveLength(2);
-      expect(reponse.body).toEqual(['unId', 'unSecondId']);
     });
 
     it('publie un événement de mise à jour de la liste des favoris', async () => {

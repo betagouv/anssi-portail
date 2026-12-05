@@ -47,7 +47,7 @@
   });
   afterNavigate(({ from, to }) => {
     if (!to) return;
-    sessionStorage.setItem('pageSource', to.url.pathname);
+    if (to.url.pathname !== '/apres-authentification') sessionStorage.setItem('pageSource', to.url.pathname);
     const campagne = to.url.searchParams.get('mtm_campaign') || to.url.searchParams.get('utm_campaign');
     if (campagne) sessionStorage.setItem('campagne', campagne);
     if (

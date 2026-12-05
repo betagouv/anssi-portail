@@ -36,7 +36,7 @@ describe('La ressource apres authentification OIDC', () => {
     beforeEach(() => {
       adaptateurEnvironnement = { ...fauxAdaptateurEnvironnement };
       adaptateurOIDC = { ...fauxAdaptateurOIDC };
-      adaptateurJWT = fauxAdaptateurJWT;
+      adaptateurJWT = { ...fauxAdaptateurJWT, genereToken: ({ email }) => `tokenJWT-${email}` };
       entrepotUtilisateur = new EntrepotUtilisateurMemoire();
       busEvenements = new MockBusEvenement(fauxRapporteur);
       const configurationServeur: ConfigurationServeur = {
@@ -90,16 +90,16 @@ describe('La ressource apres authentification OIDC', () => {
         });
       });
 
-      it('reçoit 200', async () => {
-        const reponse = await requeteGet();
+      it('redirige vers la page qui lit la nouvelle session', async () => {
+        const réponse = await requeteGet().expect(HttpStatusCode.Found).expect('Location', '/apres-authentification');
+        const session = réponse.headers['set-cookie'][0].split(';')[0];
+        const page = await request(serveur)
+          .get(réponse.headers.location)
+          .set('Cookie', session)
+          .expect(HttpStatusCode.Ok);
 
-        expect(reponse.status).toBe(HttpStatusCode.Ok);
-      });
-
-      it('sert la page apres-authentification', async () => {
-        const réponse = await requeteGet();
-
-        expect(réponse.text).toContain('id="apres-authentification"');
+        expect(page.text).toContain('id="apres-authentification"');
+        expect(page.text).toContain('Jeanne');
       });
 
       it("ajoute les informations de l'utilisateur à la session", async () => {
@@ -133,8 +133,6 @@ describe('La ressource apres authentification OIDC', () => {
       });
 
       it('ajoute un token JWT à la session', async () => {
-        adaptateurJWT.genereToken = (donnees: Record<string, unknown>) => `tokenJWT-${donnees.email}`;
-
         const reponse = await requeteGet();
 
         const session = decodeSessionDuCookie(reponse, 0);

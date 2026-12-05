@@ -17,5 +17,7 @@ describe('Lorsque l’application est en maintenance', () => {
     await request(serveur).get('/assets/styles/site.css').expect(200);
     await request(serveur).get('/_app/version.json').expect('Content-Type', /json/u).expect(200);
     await request(serveur).get('/mentions-legales').expect('Content-Type', /html/u).expect(503);
+    await request(serveur).get('/apres-authentification').expect(200);
+    await request(serveur).get('/apres-authentification/__data.json').expect('Content-Type', /json/u).expect(200);
   });
 });

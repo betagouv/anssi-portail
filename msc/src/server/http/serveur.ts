@@ -12,6 +12,8 @@ import { chargeSession } from './session.js';
 const cheminsConnexion = new Set([
   '/connexion',
   '/connexion/__data.json',
+  '/apres-authentification',
+  '/apres-authentification/__data.json',
   '/oidc/connexion',
   '/oidc/deconnexion',
   '/oidc/apres-authentification',

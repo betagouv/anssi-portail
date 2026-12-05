@@ -1,8 +1,5 @@
 <script lang="ts">
   import { DsfrTag } from '@lab-anssi/ui-kit';
-  import { onMount } from 'svelte';
-
-  import axios from '@anssi-portail/axios';
 
   import CarteFinancement from '$lib/financements/CarteFinancement.svelte';
   import type { RésuméFinancement } from '$lib/financements/financement';
@@ -11,12 +8,7 @@
 
   import TitreDeSection from './TitreDeSection.svelte';
 
-  let financements: RésuméFinancement[] = $state([]);
-
-  onMount(async () => {
-    const { data } = await axios.get<RésuméFinancement[]>('/api/financements');
-    financements = data;
-  });
+  let { financements }: { financements: RésuméFinancement[] } = $props();
 
   const rendu = détecteRendu();
   const nombreMaxDeCartesAffichées = $derived({ mobile: 1, tablette: 2, bureau: 3 }[rendu.affichageCourant]);
