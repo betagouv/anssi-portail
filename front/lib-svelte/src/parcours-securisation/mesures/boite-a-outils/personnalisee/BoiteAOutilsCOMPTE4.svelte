@@ -3,6 +3,7 @@
   import ÉtapesProcédure from '../EtapesProcedure.svelte';
   import NoteProcedure from '../NoteProcedure.svelte';
   import OutilModèleRevueComptesUtilisateurs from './outils/OutilModeleRevueComptesUtilisateurs.svelte';
+  import OutilRappelRevueComptesUtilisateurs from './outils/OutilRappelRevueComptesUtilisateurs.svelte';
 </script>
 
 <div>
@@ -45,6 +46,8 @@
       </p>
       <p class="texte-detail-sm explication">Pour vous aider, utilisez notre modèle de compte rendu prêt à remplir.</p>
       <OutilModèleRevueComptesUtilisateurs />
+      <p class="texte-standard-md rappel">Programmez dès maintenant la prochaine revue, dans un an.</p>
+      <OutilRappelRevueComptesUtilisateurs />
     </ÉtapeProcédure>
   </ÉtapesProcédure>
 </div>
@@ -52,6 +55,10 @@
 <style lang="scss">
   .explication {
     font-style: italic;
+  }
+
+  .rappel {
+    margin-top: 1.5rem;
   }
 
   ul {
