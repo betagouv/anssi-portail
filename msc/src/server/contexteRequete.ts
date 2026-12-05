@@ -17,13 +17,13 @@ import { creeDemandeAide } from '@api/mon-aide-cyber/creeDemandeAide.js';
 import { apiComptes } from '@api/msc/apiComptes.js';
 import { chargeObservatoire } from '@api/msc/chargeObservatoire.js';
 import { contenus } from '@api/msc/contenus.js';
-import { favoris } from '@api/msc/favoris.js';
 import { apiNis2 } from '@api/nis2/apiNis2.js';
 import { apiOutils } from '@api/outils/apiOutils.js';
 import { previsionMaintenance } from '@api/previsionMaintenance.js';
 import { sitemap } from '@api/sitemap.js';
 
 import { proConnect } from './application/authentification/proConnect.js';
+import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
 import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
 import { publications } from './application/publications/publications.js';
@@ -174,7 +174,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       favoris: {
         liste: async () =>
           favorisMSC.liste(utilisateurCourant ?? (authentifiée ? await chercheUtilisateur() : undefined)),
-        ajoute: (requête) => favorisMSC.ajoute(requête, utilisateurCourant),
+        ajoute: (idItemCyber) => favorisMSC.ajoute(idItemCyber, utilisateurCourant),
         retire: (id) => favorisMSC.retire(id, utilisateurCourant),
         partage: favorisMSC.partage,
       },
