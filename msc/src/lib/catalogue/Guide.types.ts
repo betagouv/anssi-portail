@@ -1,4 +1,4 @@
-import type { BesoinCyber, Item } from './Catalogue.types';
+import type { BesoinCyber, Item } from './Catalogue.types.js';
 
 export enum CollectionGuide {
   LES_ESSENTIELS = 'Les essentiels',
@@ -16,20 +16,25 @@ export enum Langue {
   FR = 'FR',
   EN = 'EN',
 }
-export interface Guide extends Item {
-  type: 'Guide';
+export interface GuideDocumentaire {
+  id: string;
+  nom: string;
   description: string;
   langue: keyof typeof Langue;
-  collections: CollectionGuide[];
+  collections: string[];
   image: {
     petite: string;
     grande: string;
   } | null;
   documents: { libelle: string; url: string }[];
   dateMiseAJour: string;
-  illustration: { petite: string; grande: string };
   thematique: string;
-  besoins: BesoinCyber[];
-  dateMiseAJourFormatee: string;
+  besoins: `${BesoinCyber}`[];
   lienCourt?: string;
+}
+
+export interface Guide extends Item, GuideDocumentaire {
+  type: 'Guide';
+  illustration: { petite: string; grande: string };
+  dateMiseAJourFormatee: string;
 }

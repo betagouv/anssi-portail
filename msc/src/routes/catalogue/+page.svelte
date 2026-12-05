@@ -5,7 +5,7 @@
 
   import CarteItem from '$lib/catalogue/CarteItem.svelte';
   import { DroitAcces, Source, Typologie, type BesoinCyber } from '$lib/catalogue/Catalogue.types';
-  import { CollectionGuide, Langue, type Guide } from '$lib/catalogue/Guide.types';
+  import { CollectionGuide, Langue, type GuideDocumentaire } from '$lib/catalogue/Guide.types';
   import { guidePourCarteItem } from '$lib/catalogue/guides/guide';
   import InciteASAbonner from '$lib/catalogue/guides/InciteASAbonner.svelte';
   import { catalogueStore } from '$lib/catalogue/stores/catalogue.store';
@@ -44,7 +44,7 @@
   const { data }: PageProps = $props();
   const profilStore = utiliseProfil();
   initialiseFavorisDePage(() => data.favoris);
-  const initialiseCatalogue = (guides: Guide[]) => {
+  const initialiseCatalogue = (guides: GuideDocumentaire[]) => {
     catalogueStore.initialise(data.itemsCyber, data.repartition);
     guidesStore.initialise(guides.map(guidePourCarteItem));
   };

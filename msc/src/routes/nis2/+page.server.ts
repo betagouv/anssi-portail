@@ -1,4 +1,3 @@
-import type { Guide } from '$lib/catalogue/Guide.types';
 import type { Exigence } from '$lib/nis2/exigence.type';
 import { chargeNombreOrganisationsAccompagnées } from '$lib/passerelles/statistiquesDePage.server';
 
@@ -10,5 +9,5 @@ export const load: PageServerLoad = async ({ locals }) => {
     locals.contenus.guidesPubliés(),
     chargeNombreOrganisationsAccompagnées(locals),
   ]);
-  return { exigences: exigences as Exigence[], guides: (guides ?? []) as Guide[], organisationsAccompagnées };
+  return { exigences: exigences as Exigence[], guides, organisationsAccompagnées };
 };
