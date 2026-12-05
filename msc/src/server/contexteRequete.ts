@@ -10,7 +10,6 @@ import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
 import { apiParcours } from '@api/mesures/apiParcours.js';
 import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
-import { apiNis2 } from '@api/nis2/apiNis2.js';
 
 import { annuaire } from './application/annuaire/annuaire.js';
 import { proConnect } from './application/authentification/proConnect.js';
@@ -21,6 +20,7 @@ import { listeFinancements } from './application/financements/listeFinancements.
 import { documentsGuide } from './application/guides/documentsGuide.js';
 import { previsionMaintenance } from './application/maintenance/previsionMaintenance.js';
 import { creeDemandeAide } from './application/mon-aide-cyber/creeDemandeAide.js';
+import { opérationsNis2 } from './application/nis2/nis2.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
 import { outils } from './application/outils/outils.js';
 import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
@@ -37,7 +37,7 @@ const { TokenExpiredError } = jsonwebtoken;
 export const initialiseContexteRequête = (configuration: ConfigurationServeur) => {
   const contenusMSC = contenus(configuration);
   const favorisMSC = favoris(configuration);
-  const nis2 = apiNis2(configuration);
+  const nis2 = opérationsNis2(configuration);
   const comptes = opérationsComptes(configuration);
   const chargeSitemap = sitemap(configuration);
   const traceTéléchargement = campagneTéléchargée(configuration);

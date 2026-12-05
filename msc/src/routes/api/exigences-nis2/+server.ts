@@ -1,3 +1,4 @@
 import type { RequestHandler } from './$types';
+import { exigences } from './exigences.server';
 
-export const GET: RequestHandler = ({ locals, url }) => locals.nis2.exigences(url.searchParams, 'json');
+export const GET: RequestHandler = (event) => exigences(event, 'json');
