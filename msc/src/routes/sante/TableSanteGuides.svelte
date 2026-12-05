@@ -1,20 +1,12 @@
-<script module lang="ts">
-  type Etat = 'ok' | 'ko';
-  type TailleImage = '588' | 'origine';
-  export type SanteGuide = {
-    id: string;
-    documents: { nom: string; etat: Etat }[];
-    images: Record<TailleImage, Etat>;
-  };
-</script>
-
 <script lang="ts">
+  import type { EtatSante, SanteGuide } from '$lib/catalogue/santeGuide';
+
   interface Props {
     guides: SanteGuide[];
   }
 
   let { guides }: Props = $props();
-  const iconeEtat = (etat: Etat) => (etat === 'ok' ? '✅' : '❌');
+  const iconeEtat = (etat: EtatSante) => (etat === 'ok' ? '✅' : '❌');
 </script>
 
 <table>

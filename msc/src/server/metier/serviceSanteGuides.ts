@@ -1,34 +1,14 @@
 import { AdaptateurCellar } from '@infra/adaptateurCellar.js';
 
+import type { EtatSante, SanteDocumentGuide, SanteGuide, SanteGuides } from '../../lib/catalogue/santeGuide.js';
 import { Guide } from './guide.js';
 
-type Etat = 'ok' | 'ko';
-
-type SanteDocumentGuide = {
-  nom: string;
-  etat: Etat;
-};
-type TailleImage = '588' | 'origine';
-
-type SanteImagesGuide = Record<TailleImage, Etat>;
-
-type SanteGuide = {
-  images: SanteImagesGuide;
-  id: string;
-  documents: SanteDocumentGuide[];
-  enBonneSante: () => boolean;
-  avecProbleme: () => boolean;
-};
-
 export type ServiceSanteGuides = {
-  calculeSante: (guides: Guide[]) => Promise<{
-    guidesAvecProbleme: SanteGuide[];
-    guidesEnBonneSante: SanteGuide[];
-  }>;
+  calculeSante: (guides: Guide[]) => Promise<SanteGuides>;
 };
 
 export const fabriqueServiceSanteGuides = (adaptateurCellar: AdaptateurCellar): ServiceSanteGuides => {
-  const booleanVersEtat = (valeur: boolean): Etat => (valeur ? 'ok' : 'ko');
+  const booleanVersEtat = (valeur: boolean): EtatSante => (valeur ? 'ok' : 'ko');
 
   const santeDocuments = async (guide: Guide): Promise<SanteDocumentGuide[]> =>
     await Promise.all(
@@ -41,9 +21,8 @@ export const fabriqueServiceSanteGuides = (adaptateurCellar: AdaptateurCellar): 
   const etatImage = async (guide: Guide, format: string) =>
     booleanVersEtat(await adaptateurCellar.existe(`${guide.id}/${format}.avif`, 'GUIDES'));
 
-  const tousOk = (objet: { [p: string]: Etat } | ArrayLike<Etat>) => Object.values(objet).every((v) => v === 'ok');
-
-  const auMoinsUnKo = (objet: { [p: string]: Etat } | ArrayLike<Etat>) => Object.values(objet).some((v) => v === 'ko');
+  const enBonneSante = ({ documents, images }: SanteGuide) =>
+    documents.every(({ etat }) => etat === 'ok') && Object.values(images).every((etat) => etat === 'ok');
 
   return {
     calculeSante: async (guides: Guide[]) => {
@@ -56,19 +35,13 @@ export const fabriqueServiceSanteGuides = (adaptateurCellar: AdaptateurCellar): 
             origine: await etatImage(guide, 'origine'),
           };
 
-          return {
-            id: guide.id,
-            documents,
-            images,
-            enBonneSante: () => tousOk(documents.map((d) => d.etat)) && tousOk(images),
-            avecProbleme: () => auMoinsUnKo(documents.map((d) => d.etat)) || auMoinsUnKo(images),
-          };
+          return { id: guide.id, documents, images };
         })
       );
 
       return {
-        guidesAvecProbleme: tousLesGuides.filter((g) => g.avecProbleme()),
-        guidesEnBonneSante: tousLesGuides.filter((g) => g.enBonneSante()),
+        guidesAvecProbleme: tousLesGuides.filter((guide) => !enBonneSante(guide)),
+        guidesEnBonneSante: tousLesGuides.filter(enBonneSante),
       };
     },
   };
