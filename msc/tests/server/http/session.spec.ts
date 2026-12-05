@@ -60,9 +60,9 @@ describe('La session HTTP', () => {
     const recherche = vi.spyOn(entrepôt, 'parEmailHache');
     const application = serveur(entrepôt);
 
-    await request(application).get('/api/financements').expect(200);
+    await request(application).get('/api/profil').expect(200);
     await request(application)
-      .get('/api/financements')
+      .get('/api/profil')
       .set('Cookie', encodeSession({ token: 'valide' }))
       .expect(200);
     expect(recherche).not.toHaveBeenCalled();
@@ -76,11 +76,11 @@ describe('La session HTTP', () => {
   });
 
   it('refuse un jeton invalide sur une API personnalisée', async () => {
-    await request(serveur()).get('/api/financements').set('Cookie', encode('invalide')).expect(401);
+    await request(serveur()).get('/api/profil').set('Cookie', encode('invalide')).expect(401);
   });
 
   it('vide la session expirée et répond sans profil sur une API publique', async () => {
-    const réponse = await request(serveur()).get('/api/financements').set('Cookie', encode('expiré')).expect(200);
+    const réponse = await request(serveur()).get('/api/profil').set('Cookie', encode('expiré')).expect(200);
     expect(réponse.headers['set-cookie']).toEqual(expect.arrayContaining([expect.stringMatching(/^session=;/u)]));
   });
 });

@@ -1,11 +1,7 @@
 <script lang="ts">
   import { DsfrContainer } from '@lab-anssi/ui-kit';
 
-  import type { ItemCyber } from '$lib/catalogue/Catalogue.types';
-  import { catalogueStore } from '$lib/catalogue/stores/catalogue.store';
-  import ClientConnecté from '$lib/ClientConnecte.svelte';
-  import { itemsCyber } from '$lib/fiches/registre';
-  import { profilStore } from '$lib/stores/profil.store';
+  import { initialiseFavorisDePage } from '$lib/stores/favorisDePage.svelte';
   import Lien from '$lib/ui/Lien.svelte';
 
   import type { PageProps } from './$types';
@@ -18,35 +14,40 @@
 
   const { data }: PageProps = $props();
 
-  function initialiseCatalogue() {
-    catalogueStore.initialise(itemsCyber as ItemCyber[], data.repartition);
-  }
+  const favoris = initialiseFavorisDePage(() => data.itemsFavoris.map((item) => item.id));
+  const itemsFavoris = $derived(data.itemsFavoris.filter((item) => $favoris.includes(item.id)));
 </script>
 
 <div id="tableau-de-bord">
-  <ClientConnecté initialise={initialiseCatalogue}>
-    <div class="conteneur-externe">
-      <DsfrContainer>
-        <div class="conteneur-interne">
-          <h1>Bonjour {$profilStore?.prenom},</h1>
+  <div class="conteneur-externe">
+    <DsfrContainer>
+      <div class="conteneur-interne">
+        <h1>Bonjour {data.profil?.prenom},</h1>
 
-          <Parcours />
+        <Parcours
+          parcours={data.profil?.parcoursSecurisation.parcoursActuel}
+          cyberdépart={data.cyberdépart}
+          parcoursComplet={data.parcoursComplet}
+        />
 
-          <Contacts />
+        <Contacts
+          contactSectoriel={data.contactSectoriel}
+          contactsRégionaux={data.contactsRégionaux}
+          contactsNationaux={data.contactsNationaux}
+        />
 
-          <Financements />
+        <Financements financements={data.financements} />
 
-          <TestsCyber réalisationMiniTests={data.réalisationMiniTests} pourcentageNiveau={data.pourcentageNiveau} />
+        <TestsCyber réalisationMiniTests={data.réalisationMiniTests} pourcentageNiveau={data.pourcentageNiveau} />
 
-          <Favoris />
+        <Favoris {itemsFavoris} />
 
-          <AutresRessources />
+        <AutresRessources />
 
-          <Lien libelle="Haut de page" href="#" taille="md" icone="arrow-up-fill" />
-        </div>
-      </DsfrContainer>
-    </div>
-  </ClientConnecté>
+        <Lien libelle="Haut de page" href="#" taille="md" icone="arrow-up-fill" />
+      </div>
+    </DsfrContainer>
+  </div>
 </div>
 
 <style lang="scss">

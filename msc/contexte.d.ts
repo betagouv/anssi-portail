@@ -80,6 +80,7 @@ export interface ContexteMSC {
     informationsCréation: (jeton: string) => Promise<InformationsProfessionnelles | undefined>;
   };
   parcours: {
+    dernièreMesurePriseEnCompte: () => Promise<string | undefined>;
     chargeMesure: (id: string) => Promise<Mesure | undefined>;
     chargeModule: (
       id: number

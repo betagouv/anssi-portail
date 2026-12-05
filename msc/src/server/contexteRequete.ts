@@ -143,6 +143,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       créeDemandeAide,
       listeFinancements: async () => financements(await utilisateurAuthentifié()),
       parcours: {
+        dernièreMesurePriseEnCompte: async () => (await utilisateurAuthentifié())?.mesuresPrisesEnCompte.at(-1)?.id,
         exporteCsv: parcours.exporteCsv,
         chargeMesure: async (id) => chargeMesure(configuration.entrepotMesure, id, await utilisateurAuthentifié()),
         chargeModule: async (id) => chargeModule(configuration.entrepôtModule, id, await utilisateurAuthentifié()),
