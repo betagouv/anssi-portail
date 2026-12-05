@@ -10,13 +10,13 @@ export const load: PageServerLoad = async ({ locals, params }) => {
   if (!page) error(404);
   if (!page.publié) return { seo: page.seo };
 
-  const guide = guidePourCarteItem(page.guideInitial as Guide);
+  const guide = guidePourCarteItem(page.guideInitial);
   const aDesCollections = guide.collections.some((collection) => collection !== CollectionGuide.AUTRE);
   let guidesDeMêmesCollections: Guide[] | undefined;
   if (aDesCollections) {
     try {
       const guides = await locals.contenus.guidesDeMêmesCollections(params.slug);
-      guidesDeMêmesCollections = ((guides ?? []) as Guide[]).map(guidePourCarteItem);
+      guidesDeMêmesCollections = (guides ?? []).map(guidePourCarteItem);
     } catch (erreur) {
       locals.rapporteur.erreur(erreur, 'Chargement des guides des mêmes collections');
       guidesDeMêmesCollections = [];
