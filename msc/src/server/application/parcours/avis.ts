@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { NiveauDUtilité } from '@metier/niveauDeSatisfaction.js';
+import type { NiveauDUtilité } from '../../metier/niveauDeSatisfaction.js';
 
 const champsCommuns = {
   niveauDUtilité: z
@@ -29,3 +29,5 @@ export const schemaRessourceAvisParcours = z.discriminatedUnion('typeDeRetour', 
     recommandationAutreOrganisation: recommandation,
   }),
 ]);
+
+export type SaisieAvisParcours = z.output<typeof schemaRessourceAvisParcours>;

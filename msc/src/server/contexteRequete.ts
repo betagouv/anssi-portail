@@ -1,6 +1,5 @@
 import type { ServerResponse } from 'node:http';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
-import { apiParcours } from '@api/mesures/apiParcours.js';
 import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
 import jsonwebtoken from 'jsonwebtoken';
@@ -24,6 +23,7 @@ import { opérationsNis2 } from './application/nis2/nis2.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
 import { outils } from './application/outils/outils.js';
 import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
+import { opérationsParcours } from './application/parcours/operationsParcours.js';
 import { publications } from './application/publications/publications.js';
 import { sitemap } from './application/sitemap/chargeSitemap.js';
 import { chargeProfil } from './application/utilisateurs/chargeProfil.js';
@@ -45,7 +45,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
   const gestionDocuments = documentsGuide(configuration);
   const créeDemandeAide = creeDemandeAide(configuration);
   const financements = listeFinancements(configuration);
-  const parcours = apiParcours(configuration);
+  const parcours = opérationsParcours(configuration);
   const miniTests = apiMiniTests(configuration);
   const maturité = apiMaturité(configuration);
   const outilsMSC = outils(configuration);
@@ -140,9 +140,10 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
         chargeModule: async (id) => chargeModule(configuration.entrepôtModule, id, await utilisateurAuthentifié()),
         chargeParcoursComplet: async () =>
           chargeParcoursComplet(configuration.entrepôtModule, await utilisateurAuthentifié()),
-        prendEnCompte: async (requête, id) => parcours.prendEnCompte(requête, id, await utilisateurAuthentifié()),
-        avisMesure: async (requête, id) => parcours.avisMesure(requête, id, await utilisateurAuthentifié()),
-        avisParcours: async (requête, page) => parcours.avisParcours(requête, page, await utilisateurAuthentifié()),
+        prendEnCompte: async (id) => parcours.prendEnCompte(id, await utilisateurAuthentifié()),
+        avisMesure: async (id, retour, commentaire) =>
+          parcours.avisMesure(id, retour, commentaire, await utilisateurAuthentifié()),
+        avisParcours: async (saisie, page) => parcours.avisParcours(saisie, page, await utilisateurAuthentifié()),
         récompenses: async (format) => parcours.récompenses(format, await utilisateurAuthentifié()),
       },
       maturité: {
