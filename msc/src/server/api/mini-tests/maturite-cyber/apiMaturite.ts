@@ -7,11 +7,11 @@ import { TrancheEffectif, trancheEffectifParCode } from '@metier/referentielTran
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
 import { TestRealise } from '@bus/evenements/testRealise.js';
+import { valideLeCorpsJSON } from '@http/corpsJson.js';
+import { parametresRepetes } from '@http/parametresRepetes.js';
 import { ResultatRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
-import type { ConfigurationServeur } from '../../configurationServeur.js';
-import { valideLeCorpsJSON } from '../../msc/corpsJson.js';
-import { parametresRepetes } from '../../msc/parametresRepetes.js';
+import type { ConfigurationServeur } from '../../../configurationServeur.js';
 import { corpsVide } from '../../zod.js';
 import { schemaRessourceResultatsDeTest } from './ressourceResultatsDeTest.schema.js';
 

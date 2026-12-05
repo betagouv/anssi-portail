@@ -1,4 +1,3 @@
-import { creeServeur } from '@api/msc/index.js';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { jeanneDupont } from '#tests/support/objetsPretsALEmploi';
@@ -7,6 +6,8 @@ import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
+
+import { creeServeur } from '@http/serveur.js';
 
 describe('La configuration de notre serveur', () => {
   it('compresse les réponses', async () => {

@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { utilisateurDeTest } from '#tests/support/constructeurs/constructeurDUtilisateur';
 import { encodeSession } from '#tests/support/cookie';
@@ -14,6 +13,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { AvisMesureDonne } from '@bus/evenements/avisMesureDonne.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 
 describe('La ressource avis sur une mesure de sécurité', () => {

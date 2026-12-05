@@ -3,7 +3,7 @@ import cookieSession from 'cookie-session';
 
 import type { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 
-import type { MiddlewareNode, RequêteMSC } from './msc/requete.js';
+import type { MiddlewareNode, RequêteMSC } from './requete.js';
 
 export const chargeSession = (environnement: AdaptateurEnvironnement) => {
   const production = environnement.nodeEnv() !== 'developpement';

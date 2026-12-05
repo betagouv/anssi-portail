@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxRapporteur } from '#tests/support/fauxObjets';
@@ -13,6 +12,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { TestExpositionRéalisé } from '@bus/evenements/TestExpositionRealise.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource des tests d’exposition', () => {
   let serveur: Server;

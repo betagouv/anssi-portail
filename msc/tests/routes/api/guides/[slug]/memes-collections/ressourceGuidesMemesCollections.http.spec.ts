@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { guideDevsecops, guideZeroTrust } from '#tests/support/objetsPretsALEmploi';
 import { EntrepotGuideMemoire } from '#tests/support/persistance/entrepotGuideMemoire';
@@ -9,6 +8,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { Guide } from '@metier/guide.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource des guides de mêmes collections', () => {
   describe("sur demande d'un GET", () => {

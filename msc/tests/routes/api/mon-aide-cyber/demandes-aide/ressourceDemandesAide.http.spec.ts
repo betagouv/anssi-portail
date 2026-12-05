@@ -1,6 +1,5 @@
 import type { Server } from 'node:http';
 import { schemaRessourceDemandesAide } from '@api/mon-aide-cyber/ressourceDemandesAide.schema.js';
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -9,6 +8,7 @@ import z from 'zod';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { CodeDepartement } from '@metier/referentielDepartements.js';
+import { creeServeur } from '@http/serveur.js';
 import { DemandeAide } from '@infra/adaptateurMonAideCyber.js';
 import { adaptateurMonAideCyberVide } from '@infra/adaptateurMonAideCyberVide.js';
 

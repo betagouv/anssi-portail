@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { unRésultatDeTestDeMaturité } from '#tests/support/constructeurs/constructeurResultatTestMaturite';
 import { encodeSession } from '#tests/support/cookie';
@@ -20,6 +19,7 @@ import { RésultatTestMaturité } from '@metier/mini-tests/maturite-cyber/result
 import { Utilisateur } from '@metier/utilisateur.js';
 import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
 import { TestRealise } from '@bus/evenements/testRealise.js';
+import { creeServeur } from '@http/serveur.js';
 
 const REGEX_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 

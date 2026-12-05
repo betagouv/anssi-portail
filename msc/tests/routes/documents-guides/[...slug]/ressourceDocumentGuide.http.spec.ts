@@ -1,7 +1,6 @@
 import type { Server } from 'node:http';
 import { Readable } from 'node:stream';
-import { ConfigurationServeur } from '@api/configurationServeur.js';
-import { creeServeur } from '@api/msc/index.js';
+import { ConfigurationServeur } from '#server/configurationServeur';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { configurationDeTestDuServeur, fauxAdaptateurCellar, fauxRapporteur } from '#tests/support/fauxObjets';
 import { guideZeroTrust } from '#tests/support/objetsPretsALEmploi';
@@ -11,6 +10,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurCellar, CleDuBucket } from '@infra/adaptateurCellar.js';
 
 describe("La ressource de document d'un guide", () => {

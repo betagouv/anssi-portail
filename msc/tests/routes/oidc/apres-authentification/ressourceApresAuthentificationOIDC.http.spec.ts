@@ -1,8 +1,7 @@
 import type { Server } from 'node:http';
 import { AdaptateurJWT } from '@api/adaptateurJWT.js';
-import { ConfigurationServeur } from '@api/configurationServeur.js';
-import { creeServeur } from '@api/msc/index.js';
 import { AdaptateurOIDC } from '@api/oidc/adaptateurOIDC.js';
+import { ConfigurationServeur } from '#server/configurationServeur';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { utilisateurDeTest } from '#tests/support/constructeurs/constructeurDUtilisateur';
 import { decodeSessionDuCookie } from '#tests/support/cookie';
@@ -21,6 +20,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { UtilisateurConnecte } from '@bus/evenements/utilisateurConnecte.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 
 describe('La ressource apres authentification OIDC', () => {

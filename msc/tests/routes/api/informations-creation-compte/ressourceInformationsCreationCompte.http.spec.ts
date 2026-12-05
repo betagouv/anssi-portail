@@ -1,6 +1,5 @@
 import type { Server } from 'node:http';
 import { AdaptateurJWT } from '@api/adaptateurJWT.js';
-import { creeServeur } from '@api/msc/index.js';
 import {
   configurationDeTestDuServeur,
   fauxAdaptateurJWT,
@@ -13,6 +12,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurProfilAnssi } from '@infra/adaptateurProfilAnssi.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 

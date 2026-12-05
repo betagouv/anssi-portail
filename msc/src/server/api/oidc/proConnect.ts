@@ -1,6 +1,6 @@
 import { UtilisateurConnecte } from '@bus/evenements/utilisateurConnecte.js';
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { garantitUnMFA } from './acr.js';
 import type { AdaptateurOIDC } from './adaptateurOIDC.js';
 

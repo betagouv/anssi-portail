@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { EntrepotExigenceMemoire } from '#tests/support/persistance/entrepotExigenceMemoire';
 import request from 'supertest';
@@ -8,6 +7,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { Correspondance, ExigenceNIS2 } from '@metier/nis2/exigence.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource des Exigences NIS 2 en CSV', () => {
   let serveur: Server;

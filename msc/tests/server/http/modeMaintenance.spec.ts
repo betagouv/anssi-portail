@@ -1,7 +1,8 @@
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur, fauxAdaptateurEnvironnement } from '#tests/support/fauxObjets';
 import request from 'supertest';
 import { describe, it } from 'vitest';
+
+import { creeServeur } from '@http/serveur.js';
 
 describe('Lorsque l’application est en maintenance', () => {
   it('sert les ressources statiques et renvoie la page de maintenance sur les routes migrées', async () => {

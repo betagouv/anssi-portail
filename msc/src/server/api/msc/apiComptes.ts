@@ -4,13 +4,13 @@ import jsonwebtoken from 'jsonwebtoken';
 import { UtilisateurDéjàExistant } from '@metier/entrepotUtilisateur.js';
 import { Utilisateur } from '@metier/utilisateur.js';
 import { CompteCree, type payloadDeCréationDeCompte } from '@bus/evenements/compteCree.js';
+import { valideLeCorpsJSON } from '@http/corpsJson.js';
+import { parametresRepetes } from '@http/parametresRepetes.js';
 import type { ResultatRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
 import { Erreur } from '../../../lib/erreur.js';
-import type { ConfigurationServeur } from '../configurationServeur.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { schemaRessourceUtilisateurs } from '../ressourceUtilisateurs.schema.js';
-import { valideLeCorpsJSON } from './corpsJson.js';
-import { parametresRepetes } from './parametresRepetes.js';
 
 const { JsonWebTokenError } = jsonwebtoken;
 

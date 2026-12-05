@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { unRésultatDeTestDeMaturité } from '#tests/support/constructeurs/constructeurResultatTestMaturite';
 import { encodeSession } from '#tests/support/cookie';
@@ -13,6 +12,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource qui gère un résultat de test', () => {
   let serveur: Server;

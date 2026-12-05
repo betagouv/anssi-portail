@@ -1,10 +1,10 @@
 import * as z from 'zod';
 
 import { TYPES_ORGANISATION } from '@metier/observatoire.js';
+import { parametresRepetes } from '@http/parametresRepetes.js';
 
-import { ConfigurationServeur } from '../configurationServeur.js';
+import { ConfigurationServeur } from '../../configurationServeur.js';
 import { schemas } from '../schemas.js';
-import { parametresRepetes } from './parametresRepetes.js';
 
 const schemaFiltres = z.strictObject({
   region: schemas.geographie.region().optional(),

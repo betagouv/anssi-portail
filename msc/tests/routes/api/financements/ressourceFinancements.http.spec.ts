@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxAdaptateurRechercheEntreprise } from '#tests/support/fauxObjets';
 import { financementCyberPME, jeanneDupont } from '#tests/support/objetsPretsALEmploi';
@@ -10,6 +9,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
 describe('La ressource Financements', () => {

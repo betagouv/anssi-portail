@@ -3,13 +3,13 @@ import DOMPurify from 'isomorphic-dompurify';
 import { libellesRegionsContacts } from '@metier/contacts/libellesRegions.js';
 import { estCodeRegion } from '@metier/referentielRegions.js';
 import { RetourArticleDonné } from '@bus/evenements/retourArticleDonne.js';
+import { valideLeCorpsJSON } from '@http/corpsJson.js';
 
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { guidePresentation } from '../../presentation/guides/guidePresentation.js';
 import { schemaRessourceRetourArticle } from '../blog/ressourceRetourArticle.schema.js';
-import type { ConfigurationServeur } from '../configurationServeur.js';
 import { schemaRessourceGuides } from '../guides/ressourceGuides.schema.js';
 import { schemaParametersRessourceGuidesMemesCollections } from '../guides/ressourceGuidesMemesCollections.schema.js';
-import { valideLeCorpsJSON } from './corpsJson.js';
 
 const contactsDe = async (entrepôt: ConfigurationServeur['entrepôtContact']) => ({
   regionaux: await entrepôt.régionaux(),

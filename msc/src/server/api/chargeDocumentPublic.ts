@@ -2,7 +2,7 @@ import { Readable } from 'node:stream';
 
 import type { CleDuBucket } from '@infra/adaptateurCellar.js';
 
-import type { ConfigurationServeur } from './configurationServeur.js';
+import type { ConfigurationServeur } from '../configurationServeur.js';
 
 const uneHeure = Temporal.Duration.from({ hours: 1 }).total('seconds');
 const cache = `public, max-age=${uneHeure}, s-maxage=${uneHeure}, must-revalidate, proxy-revalidate`;

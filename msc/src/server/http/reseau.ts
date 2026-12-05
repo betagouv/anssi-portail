@@ -1,8 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import proxyaddr from 'proxy-addr';
 
-import { fabriqueCleRateLimit } from '../clefRateLimit.js';
 import type { ConfigurationServeur } from '../configurationServeur.js';
+import { fabriqueCleRateLimit } from './clefRateLimit.js';
 
 const duréeFenêtre = Temporal.Duration.from({ minutes: 1 }).total('milliseconds');
 

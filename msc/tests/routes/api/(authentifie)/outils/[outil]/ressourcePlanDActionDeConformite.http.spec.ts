@@ -1,5 +1,4 @@
 import { readFile } from 'node:fs/promises';
-import { creeServeur } from '@api/msc/index.js';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxFournisseurDeChemin, fauxRapporteur } from '#tests/support/fauxObjets';
@@ -11,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { OutilTéléchargé } from '@bus/evenements/outilTelecharge.js';
+import { creeServeur } from '@http/serveur.js';
 
 const outil = 'plan-daction-de-conformite.xlsx';
 const url = `/api/outils/${outil}`;

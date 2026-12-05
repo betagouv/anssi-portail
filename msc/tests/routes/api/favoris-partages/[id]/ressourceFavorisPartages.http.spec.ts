@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto';
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { jeanneDupont } from '#tests/support/objetsPretsALEmploi';
 import { EntrepotFavoriMemoire } from '#tests/support/persistance/entrepotFavoriMemoire';
@@ -11,6 +10,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource des favoris partagés', () => {
   let serveur: Server;

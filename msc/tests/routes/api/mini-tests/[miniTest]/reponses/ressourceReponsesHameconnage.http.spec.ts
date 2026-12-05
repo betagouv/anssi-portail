@@ -1,6 +1,5 @@
 import type { Server } from 'node:http';
 import { NOMBRE_DE_MAILS_HAMEÇONNAGE } from '@api/mini-tests/hameconnage/ressourceReponsesHameconnage.schema.js';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxRapporteur } from '#tests/support/fauxObjets';
@@ -14,6 +13,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { TestHameçonnageRéponseSoumise } from '@bus/evenements/testHameconnageReponseSoumise.js';
 import { TestHameçonnageTerminé } from '@bus/evenements/testHameconnageTermine.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource des réponses au mini test hameçonnage', () => {
   let serveur: Server;

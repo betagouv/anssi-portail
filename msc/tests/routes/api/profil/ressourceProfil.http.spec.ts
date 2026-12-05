@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { mesureDeTest } from '#tests/support/constructeurs/constructeurDeMesure';
 import { ConstructeurDUtilisateur } from '#tests/support/constructeurs/constructeurDUtilisateur';
 import { encodeSession } from '#tests/support/cookie';
@@ -17,6 +16,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { Utilisateur } from '@metier/utilisateur.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
 describe('La ressource Profil', () => {

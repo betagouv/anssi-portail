@@ -5,10 +5,10 @@ import { estUnParcours } from '@metier/parcours.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { AvisMesureDonne } from '@bus/evenements/avisMesureDonne.js';
 import { AvisParcoursDonné } from '@bus/evenements/avisParcoursDonne.js';
+import { valideLeCorpsJSON } from '@http/corpsJson.js';
 import { generateurDocument } from '@infra/generateurDocument.js';
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
-import { valideLeCorpsJSON } from '../msc/corpsJson.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { schemaRessourceAvisParcours } from '../ressourceAvisParcours.schema.js';
 import { corpsVide } from '../zod.js';
 import { schemaRessourceAvisMesure } from './ressourceAvisMesure.schema.js';

@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxRapporteur } from '#tests/support/fauxObjets';
@@ -12,6 +11,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { MiseAJourFavorisUtilisateur } from '@bus/miseAJourFavorisUtilisateur.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource des services et ressources favoris', () => {
   let serveur: Server;

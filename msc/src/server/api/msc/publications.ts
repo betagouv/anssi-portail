@@ -2,12 +2,12 @@ import type { ZodType } from 'zod';
 
 import { AvisUtilisateurDonne } from '@bus/evenements/avisUtilisateurDonne.js';
 import { RetourExperienceDonne } from '@bus/evenements/retourExperienceDonne.js';
+import { valideLeCorpsJSON } from '@http/corpsJson.js';
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { schemaAbonnementInfolettre } from '../ressourceAbonnementInfolettre.schema.js';
 import { schemaRessourceAvisUtilisateur } from '../ressourceAvisUtilisateur.schema.js';
 import { schemaRessourceRetoursExperience } from '../ressourceRetoursExperience.schema.js';
-import { valideLeCorpsJSON } from './corpsJson.js';
 
 const publieAprèsValidation =
   <T, Paramètres extends unknown[]>(

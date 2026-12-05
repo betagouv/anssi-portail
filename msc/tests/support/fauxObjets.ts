@@ -1,6 +1,5 @@
 import { join } from 'path';
 import { AdaptateurJWT } from '@api/adaptateurJWT.js';
-import { ConfigurationServeur } from '@api/configurationServeur.js';
 import { fournisseurChemin } from '@api/fournisseurChemin.js';
 import { ServiceRécompensesCyberDépart } from '@api/mesures/ressourceRecompensesCyberDepart/serviceRecompensesCyberDepart.js';
 import { GestionnaireRequêtesComplémentaires } from '@api/navigation/navigationConnectee.js';
@@ -16,6 +15,7 @@ import { ServiceModèleModificationMotsDePasse } from '@api/outils/modeleModific
 import { ServiceModèleRACI } from '@api/outils/modeleRaci/serviceModeleRaci.js';
 import { ServiceModèleRevueComptesUtilisateurs } from '@api/outils/modeleRevueComptesUtilisateurs/serviceModeleRevueComptesUtilisateurs.js';
 import { ServiceModèleRevueDroitsDAccès } from '@api/outils/modeleRevueDroitsDAcces/serviceModeleRevueDroitsDAcces.js';
+import { ConfigurationServeur } from '#server/configurationServeur';
 import { fabriqueBusPourLesTests } from '#tests/support/bus/busPourLesTests';
 import { fabriqueAdaptateurHorloge } from '#tests/support/infra/adaptateurHorlogePourLesTests';
 import { EntrepôtArticleMémoire } from '#tests/support/persistance/entrepotArticleMemoire';

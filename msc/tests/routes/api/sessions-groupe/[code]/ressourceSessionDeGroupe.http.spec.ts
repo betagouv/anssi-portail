@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { EntrepotSessionDeGroupeMemoire } from '#tests/support/persistance/entrepotSessionDeGroupeMemoire';
 import request from 'supertest';
@@ -9,6 +8,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotSessionDeGroupe } from '@metier/mini-tests/maturite-cyber/entrepotSessionDeGroupe.js';
 import { SessionDeGroupe } from '@metier/mini-tests/maturite-cyber/sessionDeGroupe.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource qui gère une session de groupe', () => {
   let serveur: Server;

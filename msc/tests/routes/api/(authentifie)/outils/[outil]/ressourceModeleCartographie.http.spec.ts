@@ -1,5 +1,4 @@
 import { readFile } from 'node:fs/promises';
-import { creeServeur } from '@api/msc/index.js';
 import { ServiceModèleCartographie } from '@api/outils/modeleCartographie/serviceModeleCartographie.js';
 import { cellValueAsString } from '@office-kit/xlsx/cell';
 import { loadWorkbook } from '@office-kit/xlsx/io';
@@ -19,6 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { OutilTéléchargé } from '@bus/evenements/outilTelecharge.js';
+import { creeServeur } from '@http/serveur.js';
 
 const outil = 'modele-cartographie.xlsx';
 const url = `/api/outils/${outil}`;

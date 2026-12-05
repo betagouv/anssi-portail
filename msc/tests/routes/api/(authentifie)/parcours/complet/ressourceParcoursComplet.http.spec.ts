@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { mesureDeTest } from '#tests/support/constructeurs/constructeurDeMesure';
 import { ConstructeurDeModule } from '#tests/support/constructeurs/constructeurDeModule';
 import { encodeSession } from '#tests/support/cookie';
@@ -19,6 +18,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { Module } from '@metier/module.js';
 import { Utilisateur } from '@metier/utilisateur.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource du parcours complet', () => {
   describe('sur requête GET', () => {

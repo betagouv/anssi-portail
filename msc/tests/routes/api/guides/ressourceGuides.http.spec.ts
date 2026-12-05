@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { guideDevsecops, guidePublieDemain, guideZeroTrust } from '#tests/support/objetsPretsALEmploi';
 import { EntrepotGuideMemoire } from '#tests/support/persistance/entrepotGuideMemoire';
@@ -8,6 +7,8 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
+
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource qui gère les guides', () => {
   let serveur: Server;

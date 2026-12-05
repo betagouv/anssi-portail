@@ -2,10 +2,9 @@ import type { Server, ServerResponse } from 'node:http';
 
 import { créeRendu } from '@anssi-portail/msc/rendu';
 
-import type { ConfigurationServeur } from '@api/configurationServeur.js';
-import type { RequêteMSC } from '@api/msc/requete.js';
-
+import type { ConfigurationServeur } from '../configurationServeur.js';
 import { initialiseContexteRequête } from '../contexteRequete.js';
+import type { RequêteMSC } from './requete.js';
 
 const entêteProtocoleInterne = 'x-msc-proto';
 process.env.PROTOCOL_HEADER ??= entêteProtocoleInterne;

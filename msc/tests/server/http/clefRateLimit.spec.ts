@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { fabriqueCleRateLimit } from '@api/clefRateLimit.js';
+import { fabriqueCleRateLimit } from '@http/clefRateLimit.js';
 
 const requete = (ip: string, forwarded?: string) => ({
   ip,

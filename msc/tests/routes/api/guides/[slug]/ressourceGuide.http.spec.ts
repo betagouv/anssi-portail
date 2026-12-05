@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { configurationDeTestDuServeur, fauxRapporteur } from '#tests/support/fauxObjets';
 import { guideZeroTrust } from '#tests/support/objetsPretsALEmploi';
@@ -8,6 +7,8 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
+
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource guide', () => {
   let serveur: Server;

@@ -3,7 +3,7 @@ import { estCodeRegion } from '@metier/referentielRegions.js';
 import { trancheEffectifParCode } from '@metier/referentielTranchesEffectifEtablissement.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 
-import type { ConfigurationServeur } from './configurationServeur.js';
+import type { ConfigurationServeur } from '../configurationServeur.js';
 
 const construitFiltreFinancementParRegion = (codeRegion?: string) => {
   if (!estCodeRegion(codeRegion)) {

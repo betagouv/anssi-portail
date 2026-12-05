@@ -1,4 +1,3 @@
-import { creeServeur } from '@api/msc/index.js';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur as configuration } from '#tests/support/fauxObjets';
 import { jeanneDupont } from '#tests/support/objetsPretsALEmploi';
@@ -6,6 +5,8 @@ import { EntrepotUtilisateurMemoire } from '#tests/support/persistance/entrepotU
 import jsonwebtoken from 'jsonwebtoken';
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
+
+import { creeServeur } from '@http/serveur.js';
 
 const { JsonWebTokenError, TokenExpiredError } = jsonwebtoken;
 const encode = (token: string) => encodeSession({ email: jeanneDupont.email, token });
