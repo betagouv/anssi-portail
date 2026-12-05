@@ -8,7 +8,11 @@ export type Département = { code: string; nom: string; codeRegion: string };
 
 type Secteur = { code: string; libelle: string };
 
-export type Référentiels = { régions: Région[]; départements: Département[]; secteurs: Secteur[] };
+export type Référentiels = {
+  régions: readonly Région[];
+  départements: readonly Département[];
+  secteurs: readonly Secteur[];
+};
 
 export const typesOrganisation: { valeur: TypeOrganisation; libellé: string }[] = [
   { valeur: 'TPE', libellé: 'TPE' },

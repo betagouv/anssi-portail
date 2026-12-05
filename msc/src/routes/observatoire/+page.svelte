@@ -1,19 +1,14 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
-  import axios from '@anssi-portail/axios';
-
-  import {
-    récupèreDonnéesObservatoire,
-    type DonnéesObservatoire,
-    type FiltresObservatoire,
-  } from '$lib/passerelles/observatoire';
+  import { récupèreDonnéesObservatoire, type FiltresObservatoire } from '$lib/passerelles/observatoire';
   import NavigationTertiaire from '$lib/ui/navigation/NavigationTertiaire.svelte';
 
-  import { aucunFiltre, type Référentiels } from './filtres';
+  import type { PageProps } from './$types';
+  import { aucunFiltre, nombreDeFiltres } from './filtres';
   import OngletMenaceCyber from './OngletMenaceCyber.svelte';
   import OngletOrganisations from './OngletOrganisations.svelte';
   import OngletProjets from './OngletProjets.svelte';
+
+  let { data }: PageProps = $props();
 
   const onglets = [
     { label: 'Menace cyber', fragment: '#menace-cyber' },
@@ -22,14 +17,19 @@
   ];
   let ongletActif = $state('#menace-cyber');
 
-  let données: DonnéesObservatoire | undefined = $state();
-  let enErreur = $state(false);
+  let données = $derived(data.données);
+  let enErreur = $derived(!data.données);
   let filtres: FiltresObservatoire = $state(aucunFiltre());
-  let référentiels: Référentiels = $state({ régions: [], départements: [], secteurs: [] });
   let dernierChargement = 0;
 
-  const chargeLesDonnées = async () => {
+  const filtreLesDonnées = async (nouveauxFiltres: FiltresObservatoire) => {
+    filtres = nouveauxFiltres;
     const chargement = ++dernierChargement;
+    if (nombreDeFiltres(filtres) === 0 && data.données) {
+      données = data.données;
+      enErreur = false;
+      return;
+    }
     try {
       const nouvellesDonnées = await récupèreDonnéesObservatoire(filtres);
       if (chargement !== dernierChargement) return;
@@ -39,69 +39,42 @@
       if (chargement === dernierChargement) enErreur = true;
     }
   };
-
-  const chargeLesRéférentiels = async () => {
-    const [régions, départements, secteurs] = await Promise.all([
-      axios.get<Référentiels['régions']>('/api/annuaire/regions'),
-      axios.get<Référentiels['départements']>('/api/annuaire/departements'),
-      axios.get<Référentiels['secteurs']>('/api/annuaire/secteurs-activite'),
-    ]);
-    référentiels = { régions: régions.data, départements: départements.data, secteurs: secteurs.data };
-  };
-
-  const filtreLesDonnées = (nouveauxFiltres: FiltresObservatoire) => {
-    filtres = nouveauxFiltres;
-    chargeLesDonnées();
-  };
-
-  let graphiquesPrêts = $state(false);
-  onMount(() => {
-    let monté = true;
-    void import('$lib/ui/graphiques/dsfrChart').then(() => {
-      if (!monté) return;
-      graphiquesPrêts = true;
-      void chargeLesDonnées();
-      void chargeLesRéférentiels().catch(() => {});
-    });
-    return () => {
-      monté = false;
-    };
-  });
 </script>
 
 <div id="observatoire">
-  {#if graphiquesPrêts}
-    <header class="bandeau">
-      <dsfr-container>
-        <h1>Les données de la cybersécurité des organisations</h1>
-        <p class="chapo">La menace, la maturité et l’engagement des organisations françaises dans leur sécurisation.</p>
-        <p class="mention">
-          Les données sont issues des usages de MesServicesCyber, de MonServiceSécurisé et du Panorama de la menace
-          2025.
-        </p>
-      </dsfr-container>
-    </header>
+  <header class="bandeau">
+    <dsfr-container>
+      <h1>Les données de la cybersécurité des organisations</h1>
+      <p class="chapo">La menace, la maturité et l’engagement des organisations françaises dans leur sécurisation.</p>
+      <p class="mention">
+        Les données sont issues des usages de MesServicesCyber, de MonServiceSécurisé et du Panorama de la menace 2025.
+      </p>
+    </dsfr-container>
+  </header>
 
-    <div class="contenu">
-      <dsfr-container>
-        <NavigationTertiaire liens={onglets} bind:lienActif={ongletActif} />
+  <div class="contenu">
+    <dsfr-container>
+      <NavigationTertiaire liens={onglets} bind:lienActif={ongletActif} />
 
-        {#if ongletActif === '#menace-cyber'}
-          <OngletMenaceCyber données={données?.menaceCyber} {enErreur} />
-        {:else if ongletActif === '#organisations'}
-          <OngletOrganisations
-            données={données?.organisations}
-            {enErreur}
-            {filtres}
-            {référentiels}
-            surChangement={filtreLesDonnées}
-          />
-        {:else if ongletActif === '#projets'}
-          <OngletProjets données={données?.projets} {enErreur} />
-        {/if}
-      </dsfr-container>
-    </div>
-  {/if}
+      {#if ongletActif === '#menace-cyber'}
+        <OngletMenaceCyber données={données?.menaceCyber} {enErreur} />
+      {:else}
+        {#await import('$lib/ui/graphiques/dsfrChart') then}
+          {#if ongletActif === '#organisations'}
+            <OngletOrganisations
+              données={données?.organisations}
+              {enErreur}
+              {filtres}
+              référentiels={data.référentiels}
+              surChangement={filtreLesDonnées}
+            />
+          {:else if ongletActif === '#projets'}
+            <OngletProjets données={données?.projets} {enErreur} />
+          {/if}
+        {/await}
+      {/if}
+    </dsfr-container>
+  </div>
 </div>
 
 <style lang="scss">
