@@ -1,6 +1,4 @@
 import type { Server } from 'node:http';
-import { AdaptateurJWT } from '@api/adaptateurJWT.js';
-import { AdaptateurOIDC } from '@api/oidc/adaptateurOIDC.js';
 import { ConfigurationServeur } from '#server/configurationServeur';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { utilisateurDeTest } from '#tests/support/constructeurs/constructeurDUtilisateur';
@@ -22,6 +20,8 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 import { UtilisateurConnecte } from '@bus/evenements/utilisateurConnecte.js';
 import { creeServeur } from '@http/serveur.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
+import { AdaptateurJWT } from '@infra/adaptateurJWT.js';
+import { AdaptateurOIDC } from '@infra/oidc/adaptateurOIDC.js';
 
 describe('La ressource apres authentification OIDC', () => {
   describe('quand on fait un GET sur /oidc/apres-authentification', () => {

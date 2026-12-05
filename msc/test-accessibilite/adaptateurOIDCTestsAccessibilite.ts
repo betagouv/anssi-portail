@@ -1,4 +1,4 @@
-import type { AdaptateurOIDC } from '@api/oidc/adaptateurOIDC.js';
+import type { AdaptateurOIDC } from '@infra/oidc/adaptateurOIDC.js';
 
 // Contourne ProConnect : l'email de l'utilisateur à connecter est passé à `/oidc/apres-authentification?email=…`.
 // L'ACR `eidas2` garantit un MFA, comme une vraie connexion acceptée par MSC.

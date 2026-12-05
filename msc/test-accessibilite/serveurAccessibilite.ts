@@ -21,12 +21,12 @@ import { RésultatTestRéflexesCyber } from '@metier/mini-tests/reflexes-cyber/r
 import { RésultatTestVraiFaux } from '@metier/mini-tests/vrai-faux/resultatTestVraiFaux.js';
 import { creeServeur } from '@http/serveur.js';
 import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
-import { adaptateurJWT } from '@api/adaptateurJWT.js';
+import { adaptateurJWT } from '@infra/adaptateurJWT.js';
 import { EntrepôtQuestionVraieFausseStatique } from '@infra/entrepotQuestionVraieFausseStatique.js';
 import { fournisseurChemin } from '@infra/fournisseurChemin.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
 
-import { fabriqueAttributionParcours } from '../src/server/api/navigation/attributionParcours.js';
+import { fabriqueAttributionParcours } from '../src/server/application/navigation/attributionParcours.js';
 import type { ConfigurationServeur } from '../src/server/configurationServeur.js';
 import { adaptateurOIDCTestsAccessibilite } from './adaptateurOIDCTestsAccessibilite.js';
 import { donneesTestsAccessibilite } from './donneesTestsAccessibilite.js';

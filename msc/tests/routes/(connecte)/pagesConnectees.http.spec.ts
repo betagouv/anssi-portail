@@ -1,5 +1,5 @@
 import type { Server } from 'node:http';
-import { fabriquePublieMesureConsultée } from '@api/navigation/publieMesureConsultee.js';
+import { fabriquePublieMesureConsultée } from '#server/application/navigation/publieMesureConsultee';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { ConstructeurDeModule } from '#tests/support/constructeurs/constructeurDeModule';
 import { encodeSession } from '#tests/support/cookie';

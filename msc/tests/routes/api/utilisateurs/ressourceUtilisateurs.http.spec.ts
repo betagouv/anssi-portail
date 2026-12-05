@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { AdaptateurJWT } from '@api/adaptateurJWT.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import {
   configurationDeTestDuServeur,
@@ -16,6 +15,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 import { ErreurChargementOrganisation } from '@metier/utilisateur.js';
 import { CompteCree } from '@bus/evenements/compteCree.js';
 import { creeServeur } from '@http/serveur.js';
+import { AdaptateurJWT } from '@infra/adaptateurJWT.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
 const { JsonWebTokenError } = jsonwebtoken;
