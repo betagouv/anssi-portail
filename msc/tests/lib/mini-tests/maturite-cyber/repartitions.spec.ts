@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { RepartitionResultatsTestPourUnNiveau } from '$lib/test-maturite/ResultatsTest.type';
-import { construisSerie } from '$lib/test-maturite/resultatTest';
+import type { RepartitionResultatsTestPourUnNiveau } from '$lib/mini-tests/maturite-cyber/ResultatsTest.type';
+import { construisSerie } from '$lib/mini-tests/maturite-cyber/resultatTest';
 
 describe('Construit une Serie à partir une liste de répartition de test', () => {
   const valeurs = {

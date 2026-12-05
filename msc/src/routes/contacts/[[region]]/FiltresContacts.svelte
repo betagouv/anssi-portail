@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SelectRegion, { type Région } from '$lib/test-maturite/SelectRegion.svelte';
+  import SelectRegion, { type Région } from '$lib/mini-tests/maturite-cyber/SelectRegion.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
 
   import SelectSecteurContacts from './SelectSecteurContacts.svelte';

@@ -45,7 +45,7 @@
 </a>
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .carte {
     padding: 24px;

@@ -3,9 +3,9 @@
 
   import axios from '@anssi-portail/axios';
 
+  import RadarSessionGroupe from '$lib/mini-tests/maturite-cyber/RadarSessionGroupe.svelte';
+  import type { ResultatSession } from '$lib/mini-tests/maturite-cyber/SessionGroupe';
   import { couleursDeNiveau, niveauxMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.donnees';
-  import RadarSessionGroupe from '$lib/test-maturite/RadarSessionGroupe.svelte';
-  import type { ResultatSession } from '$lib/test-maturite/SessionGroupe';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
   import GraphiqueAnneau from '$lib/ui/graphiques/GraphiqueAnneau.svelte';
   import LegendeAnneau from '$lib/ui/graphiques/LegendeAnneau.svelte';

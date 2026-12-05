@@ -3,6 +3,15 @@ import type { SanteGuides } from './src/lib/catalogue/santeGuide.js';
 import type { ContactsInitiaux } from './src/lib/contacts/contacts.type.js';
 import type { InformationsProfessionnelles } from './src/lib/creation-compte/creationCompte.js';
 import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
+import type {
+  InfosOrganisation,
+  RepartitionResultatsTestPourUnNiveau,
+  RéponsesResultatTest,
+} from './src/lib/mini-tests/maturite-cyber/ResultatsTest.type.js';
+import type {
+  ReponseCreationSessionGroupe,
+  ResultatSession,
+} from './src/lib/mini-tests/maturite-cyber/SessionGroupe.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
 import type { EtatQuestionnaire } from './src/lib/nis2-simulateur/metier/EtatQuestionnaire.js';
 import type { IdNiveau } from './src/lib/niveaux-maturite/NiveauxMaturite.type.js';
@@ -10,12 +19,6 @@ import type { Mesure, Module, PriseEnCompteRéponseApi } from './src/lib/parcour
 import type { APIObservatoire } from './src/lib/passerelles/observatoire.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
-import type {
-  InfosOrganisation,
-  RepartitionResultatsTestPourUnNiveau,
-  RéponsesResultatTest,
-} from './src/lib/test-maturite/ResultatsTest.type.js';
-import type { ReponseCreationSessionGroupe, ResultatSession } from './src/lib/test-maturite/SessionGroupe.js';
 import type { CréationCompte } from './src/server/application/comptes/creationCompte.js';
 import type { SaisieRéaction } from './src/server/application/mini-tests/reaction.js';
 import type { RéponseHameçonnage } from './src/server/application/mini-tests/reponseHameconnage.js';

@@ -114,7 +114,7 @@
 {/if}
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .entete {
     display: flex;

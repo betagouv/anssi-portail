@@ -1,12 +1,12 @@
 <script lang="ts">
   import axios from '@anssi-portail/axios';
 
+  import type { RepartitionResultatsTestPourUnNiveau } from '$lib/mini-tests/maturite-cyber/ResultatsTest.type';
+  import { construisSerie } from '$lib/mini-tests/maturite-cyber/resultatTest';
+  import SelectRegion from '$lib/mini-tests/maturite-cyber/SelectRegion.svelte';
+  import SelectSecteurActivite from '$lib/mini-tests/maturite-cyber/SelectSecteurActivite.svelte';
+  import SelectTailleOrganisation from '$lib/mini-tests/maturite-cyber/SelectTailleOrganisation.svelte';
   import { niveauxMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.donnees';
-  import type { RepartitionResultatsTestPourUnNiveau } from '$lib/test-maturite/ResultatsTest.type';
-  import { construisSerie } from '$lib/test-maturite/resultatTest';
-  import SelectRegion from '$lib/test-maturite/SelectRegion.svelte';
-  import SelectSecteurActivite from '$lib/test-maturite/SelectSecteurActivite.svelte';
-  import SelectTailleOrganisation from '$lib/test-maturite/SelectTailleOrganisation.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
   import GraphiqueAnneau from '$lib/ui/graphiques/GraphiqueAnneau.svelte';
   import LegendeAnneau from '$lib/ui/graphiques/LegendeAnneau.svelte';
