@@ -10,7 +10,6 @@ import { annuaire } from '@api/annuaire/annuaire.js';
 import { chargeDocumentPublic } from '@api/chargeDocumentPublic.js';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
 import { apiDocumentsGuide } from '@api/guides/apiDocumentsGuide.js';
-import { listeFinancements } from '@api/listeFinancements.js';
 import { apiParcours } from '@api/mesures/apiParcours.js';
 import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
@@ -26,6 +25,7 @@ import { previsionMaintenance } from '@api/previsionMaintenance.js';
 import { sitemap } from '@api/sitemap.js';
 
 import { proConnect } from './application/authentification/proConnect.js';
+import { listeFinancements } from './application/financements/listeFinancements.js';
 import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
 import { chargeProfil } from './application/utilisateurs/chargeProfil.js';
 import type { ConfigurationServeur } from './configurationServeur.js';
