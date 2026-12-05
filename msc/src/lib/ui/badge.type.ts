@@ -1,4 +1,4 @@
-import type { CouleurIllustrativeDsfr } from './couleurDsfr.type';
+import type { CouleurIllustrativeDsfr } from './couleurDsfr.type.js';
 
 export type CouleurDeBadge = CouleurIllustrativeDsfr;
 

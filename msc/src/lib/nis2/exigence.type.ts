@@ -1,4 +1,4 @@
-import type { Badge } from '$lib/ui/badge.type';
+import type { Badge } from '../ui/badge.type.js';
 
 export type CategorieEntite = 'EntiteEssentielle' | 'EntiteImportante';
 
