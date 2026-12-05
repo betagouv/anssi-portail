@@ -1,3 +1,7 @@
+<script lang="ts" module>
+  export type Région = { codeIso: string; nom: string };
+</script>
+
 <script lang="ts">
   import { onMount } from 'svelte';
 
@@ -14,7 +18,7 @@
     optionDefautIntitule?: string;
     optionDefautSelectionnable?: boolean;
     urlBase?: string;
-    régions?: readonly Region[];
+    régions?: readonly Région[];
   };
 
   let {
@@ -28,14 +32,8 @@
     régions,
   }: Props = $props();
 
-  type Region = {
-    codeIso: string;
-    nom: string;
-  };
-
   const messageErreur = $derived(enErreur ? 'Veuillez saisir une région / un territoire' : undefined);
-
-  let entréesDistantes = $state<Region[]>([]);
+  let entréesDistantes = $state<Région[]>([]);
   const options: Option[] = $derived(
     (régions ?? entréesDistantes).map((region) => ({
       valeur: region.codeIso,
@@ -45,7 +43,7 @@
 
   onMount(async () => {
     if (régions) return;
-    const reponse = await axios.get<Region[]>(`${urlBase}/api/annuaire/regions`);
+    const reponse = await axios.get<Région[]>(`${urlBase}/api/annuaire/regions`);
     entréesDistantes = reponse.data;
   });
 </script>

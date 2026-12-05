@@ -1,5 +1,4 @@
 import type { ServerResponse } from 'node:http';
-import { annuaire } from '@api/annuaire/annuaire.js';
 import { chargeDocumentPublic } from '@api/chargeDocumentPublic.js';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
 import { apiDocumentsGuide } from '@api/guides/apiDocumentsGuide.js';
@@ -22,6 +21,7 @@ import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 import { calculeStatistiques, statistiquesAccompagnement } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 
+import { annuaire } from './application/annuaire/annuaire.js';
 import { proConnect } from './application/authentification/proConnect.js';
 import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';

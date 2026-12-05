@@ -64,7 +64,7 @@
     />
 
     {#snippet filtres()}
-      <FiltresContacts bind:regionSelectionnee bind:secteurSelectionne />
+      <FiltresContacts régions={data.régions} bind:regionSelectionnee bind:secteurSelectionne />
     {/snippet}
 
     {#if !$profilStore}

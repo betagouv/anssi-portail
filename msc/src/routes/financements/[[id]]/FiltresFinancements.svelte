@@ -2,19 +2,20 @@
   import { rechercheParRegion } from '$lib/financements/stores/rechercheParRegion.store';
   import { rechercheParTypeFinancement } from '$lib/financements/stores/rechercheParTypeFinancement.store';
   import { rechercheParTypeOrganisation } from '$lib/financements/stores/rechercheParTypeOrganisation.store';
-  import SelectRegion from '$lib/test-maturite/SelectRegion.svelte';
+  import SelectRegion, { type Région } from '$lib/test-maturite/SelectRegion.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
 
   import ChoixFiltreTypeFinancement from './ChoixFiltreTypeFinancement.svelte';
   import ChoixFiltreTypeOrganisation from './ChoixFiltreTypeOrganisation.svelte';
 
   interface Props {
+    régions: readonly Région[];
     typesOrganisation: string[];
     typesFinancement: string[];
     estConnecte: boolean;
   }
 
-  let { typesOrganisation, typesFinancement, estConnecte }: Props = $props();
+  let { régions, typesOrganisation, typesFinancement, estConnecte }: Props = $props();
 
   const reinitialiseFiltres = () => {
     rechercheParRegion.reinitialise();
@@ -27,6 +28,7 @@
   <fieldset class="filtres regions">
     <legend>Région et territoire</legend>
     <SelectRegion
+      {régions}
       libelle="Sélectionner une région / un territoire"
       bind:region={$rechercheParRegion}
       optionDefautSelectionnable
