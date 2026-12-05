@@ -1,4 +1,4 @@
-import type { ExigenceNis2 } from '$lib/nis2/exigence.type';
+import type { ExigenceNis2 } from '../../nis2/exigence.type.js';
 
 type Risque = {
   libelle: string;

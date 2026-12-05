@@ -1,13 +1,10 @@
 import { error } from '@sveltejs/kit';
 
-import type { Module } from '$lib/parcours-securisation/mesures/mesure';
-
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
-  const réponse = await locals.parcours.parcoursComplet();
-  if (!réponse.ok) error(réponse.status);
-  const { modules }: { modules: Module[] } = await réponse.json();
+  const modules = await locals.parcours.chargeParcoursComplet();
+  if (!modules) error(500);
   return {
     modules: modules.map(({ mesures, ...module }) => ({
       ...module,

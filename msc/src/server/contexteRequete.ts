@@ -31,6 +31,8 @@ import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 
+import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
+
 const { TokenExpiredError } = jsonwebtoken;
 
 export const initialiseContexteRequête = (configuration: ConfigurationServeur) => {
@@ -145,9 +147,10 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       listeFinancements: async () => financements(await utilisateurAuthentifié()),
       parcours: {
         exporteCsv: parcours.exporteCsv,
-        mesure: async (id) => parcours.mesure(id, await utilisateurAuthentifié()),
-        module: async (id) => parcours.module(id, await utilisateurAuthentifié()),
-        parcoursComplet: async () => parcours.parcoursComplet(await utilisateurAuthentifié()),
+        chargeMesure: async (id) => chargeMesure(configuration.entrepotMesure, id, await utilisateurAuthentifié()),
+        chargeModule: async (id) => chargeModule(configuration.entrepôtModule, id, await utilisateurAuthentifié()),
+        chargeParcoursComplet: async () =>
+          chargeParcoursComplet(configuration.entrepôtModule, await utilisateurAuthentifié()),
         prendEnCompte: async (requête, id) => parcours.prendEnCompte(requête, id, await utilisateurAuthentifié()),
         avisMesure: async (requête, id) => parcours.avisMesure(requête, id, await utilisateurAuthentifié()),
         avisParcours: async (requête, page) => parcours.avisParcours(requête, page, await utilisateurAuthentifié()),

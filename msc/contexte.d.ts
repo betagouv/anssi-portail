@@ -2,6 +2,7 @@ import type { SanteGuides } from './src/lib/catalogue/santeGuide.js';
 import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
+import type { Mesure, Module } from './src/lib/parcours-securisation/mesures/mesure.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 import type { Article } from './src/server/metier/blog/article.js';
@@ -34,9 +35,11 @@ export interface ContexteMSC {
     informationsCréation: (jetons: string[]) => Promise<Response>;
   };
   parcours: {
-    mesure: (id: string) => Promise<Response>;
-    module: (id: string) => Promise<Response>;
-    parcoursComplet: () => Promise<Response>;
+    chargeMesure: (id: string) => Promise<Mesure | undefined>;
+    chargeModule: (
+      id: number
+    ) => Promise<Pick<Module, 'nom' | 'description' | 'cibleBadge' | 'mesures'> | undefined | null>;
+    chargeParcoursComplet: () => Promise<Module[] | undefined>;
     prendEnCompte: (requête: Request, id: string) => Promise<Response>;
     avisMesure: (requête: Request, id: string) => Promise<Response>;
     avisParcours: (requête: Request, pageSource: string | undefined) => Promise<Response>;
