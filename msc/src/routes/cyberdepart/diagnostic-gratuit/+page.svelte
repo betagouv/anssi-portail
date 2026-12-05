@@ -16,9 +16,11 @@
   import Separateur from '$lib/ui/Separateur.svelte';
   import { collecteLesErreurs } from '$lib/utils/erreurApi';
 
+  import type { PageProps } from './$types';
   import DialogueSortieDiagnostic from './DialogueSortieDiagnostic.svelte';
   import FormulaireDemandeAide from './FormulaireDemandeAide.svelte';
 
+  let { data }: PageProps = $props();
   let formulaireDemandeAide: FormulaireDemandeAide | undefined = $state();
   let enSucces = $state(false);
   let formulaireSoumis = $state(false);
@@ -101,7 +103,7 @@
       Protégez votre organisa&shy;tion contre les <MotEnExergue motif="gribouillis">cyber&shy;attaques</MotEnExergue>
     {/snippet}
     {#snippet illustration()}
-      <IllustrationDemandeAide />
+      <IllustrationDemandeAide statistiques={data.statistiques} />
     {/snippet}
   </HerosRiche>
 

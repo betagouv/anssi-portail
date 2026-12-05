@@ -5,15 +5,15 @@
   import IllustrationPedagogique from '$lib/parcours-securisation/animation/IllustrationPedagogique.svelte';
   import IllustrationProgression from '$lib/parcours-securisation/animation/IllustrationProgression.svelte';
   import IllustrationRecyf from '$lib/parcours-securisation/animation/IllustrationRecyf.svelte';
-  import { récupèreStatistiquesMSC } from '$lib/passerelles/statistiquesMSC';
   import BlocContenuLanding from '$lib/ui/BlocContenuLanding.svelte';
   import HeroLandingPage from '$lib/ui/HeroLandingPage.svelte';
   import Lien from '$lib/ui/Lien.svelte';
   import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
 
+  import type { PageProps } from './$types';
   import IllustrationHerosParcoursComplet from './animation/IllustrationHerosParcoursComplet.svelte';
 
-  let organisationsAccompagnées = $state(0);
+  let { data }: PageProps = $props();
 
   type Contenu = {
     titre: string;
@@ -50,11 +50,9 @@
   let pageSourceHero = $state('');
   let pageSourceCTACentral = $state('');
 
-  onMount(async () => {
+  onMount(() => {
     pageSourceHero = `${window.location.pathname}-hero`;
     pageSourceCTACentral = `${window.location.pathname}-cta-central`;
-    const { démarchesDeSécurisationArrondies } = await récupèreStatistiquesMSC();
-    organisationsAccompagnées = démarchesDeSécurisationArrondies;
   });
 </script>
 
@@ -63,7 +61,7 @@
     <HeroLandingPage
       description="Accédez à 6 modules élaborés pour protéger votre organisation contre les risques cyber les plus courants et pour vous accompagner dans la mise en œuvre des mesures du ReCyF."
       propriétésFilAriane={{ feuille: 'Protéger mon organisation' }}
-      tag={`+${organisationsAccompagnées} organisations déjà accompagnées 🚀`}
+      tag={`+${data.statistiques?.démarchesDeSécurisationArrondies ?? 0} organisations déjà accompagnées 🚀`}
       class="hero-landing-page"
     >
       {#snippet titreHtml()}

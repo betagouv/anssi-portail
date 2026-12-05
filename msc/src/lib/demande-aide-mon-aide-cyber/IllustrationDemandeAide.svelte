@@ -1,18 +1,11 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
-  import { récupèreStatistiquesMSC, type Statistiques } from '$lib/passerelles/statistiquesMSC';
+  import type { Statistiques } from '$lib/passerelles/statistiquesMSC';
 
   type Props = {
     large?: boolean;
+    statistiques: Statistiques | undefined;
   };
-  const { large }: Props = $props();
-
-  let statistiques: Statistiques | undefined = $state();
-
-  onMount(async () => {
-    statistiques = await récupèreStatistiquesMSC();
-  });
+  const { large, statistiques }: Props = $props();
 </script>
 
 <div class="composition" class:large>

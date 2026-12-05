@@ -107,6 +107,7 @@ export interface ContexteMSC {
   };
   chargeExigencesNis2: () => Promise<unknown[]>;
   chargeStatistiques: () => Promise<APIStatistiques>;
+  chargeStatistiquesAccompagnement: () => Promise<Pick<APIStatistiques, 'diagnosticsCyber' | 'parcoursSécurisation'>>;
   chargeSantéGuides: () => Promise<SanteGuides>;
   chargeObservatoire: (paramètres: URLSearchParams) => Promise<{ erreurs: unknown } | { données: unknown }>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;

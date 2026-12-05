@@ -23,4 +23,4 @@
   });
 </script>
 
-<AccesCompte inscription={false} />
+<AccesCompte inscription={false} parcours={data.parcours} />
