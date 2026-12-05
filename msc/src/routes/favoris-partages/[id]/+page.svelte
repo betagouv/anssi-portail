@@ -1,78 +1,38 @@
 <script lang="ts">
-  import axios from '@anssi-portail/axios';
-
-  import type { ItemCyber } from '$lib/catalogue/Catalogue.types';
-  import type { Guide } from '$lib/catalogue/Guide.types';
-  import { catalogueStore } from '$lib/catalogue/stores/catalogue.store';
-  import { chargeGuidesDansLeStore, guidesStore } from '$lib/catalogue/stores/guides/guides.store';
-  import ClientConnecté from '$lib/ClientConnecte.svelte';
   import ContenuFavoris from '$lib/favoris/ContenuFavoris.svelte';
-  import { listeItemsFavoris } from '$lib/favoris/listeItemsFavoris';
-  import { itemsCyber } from '$lib/fiches/registre';
-  import { utiliseProfil } from '$lib/stores/profil.store';
-  import type { PropriétésFilAriane } from '$lib/ui/filAriane';
+  import { initialiseFavorisDePage } from '$lib/stores/favorisDePage.svelte';
   import Heros from '$lib/ui/Heros.svelte';
   import IllustrationDragonPasDeResultat from '$lib/ui/IllustrationDragonPasDeResultat.svelte';
 
   import type { PageProps } from './$types';
 
-  const { params }: PageProps = $props();
-
-  function initialiseCatalogue() {
-    catalogueStore.initialise(itemsCyber as ItemCyber[]);
-  }
-
-  const profil = utiliseProfil();
-
-  let prenom = $state('');
-  let itemsCyberPartages: (ItemCyber | Guide)[] = $state([]);
-
-  type FavorisPartagesAPI = {
-    prenom: string;
-    favorisPartages: string[];
-  };
-
-  let estConnecte = $derived(!!$profil);
-
-  async function chargeFavoris() {
-    try {
-      const reponse = await axios.get<FavorisPartagesAPI>(`/api/favoris-partages/${encodeURIComponent(params.id)}`);
-      prenom = reponse.data.prenom;
-      await chargeGuidesDansLeStore();
-      itemsCyberPartages = listeItemsFavoris(reponse.data.favorisPartages, $catalogueStore.items, $guidesStore);
-    } catch {
-      prenom = '?';
-      itemsCyberPartages = [];
-    }
-  }
-  const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Services et ressources partagés' };
+  let { data }: PageProps = $props();
+  initialiseFavorisDePage(() => data.favoris);
 </script>
 
 <div id="favoris-partages">
-  <ClientConnecté surProfilChargé={chargeFavoris} initialise={initialiseCatalogue}>
-    <Heros
-      description={`Cette liste de services et ressources est partagée par ${prenom}`}
-      format="banniere"
-      {propriétésFilAriane}
-      theme="clair"
-      titre="Services et ressources partagés"
-    />
+  <Heros
+    description={`Cette liste de services et ressources est partagée par ${data.prenom}`}
+    format="banniere"
+    propriétésFilAriane={{ feuille: 'Services et ressources partagés' }}
+    theme="clair"
+    titre="Services et ressources partagés"
+  />
 
-    <dsfr-container>
-      <div class="contenu-section">
-        <div class="favoris">
-          {#if itemsCyberPartages.length === 0}
-            <div class="contenu-sans-favoris">
-              <IllustrationDragonPasDeResultat texteAlternatif="Aucun favori sauvegardé" />
-              <h2>La liste de services et ressources est vide.</h2>
-            </div>
-          {:else}
-            <ContenuFavoris avecBoutonFavori={estConnecte} itemsEnFavori={itemsCyberPartages} />
-          {/if}
-        </div>
+  <dsfr-container>
+    <div class="contenu-section">
+      <div class="favoris">
+        {#if data.items.length === 0}
+          <div class="contenu-sans-favoris">
+            <IllustrationDragonPasDeResultat texteAlternatif="Aucun favori sauvegardé" />
+            <h2>La liste de services et ressources est vide.</h2>
+          </div>
+        {:else}
+          <ContenuFavoris avecBoutonFavori={!!data.profil} itemsEnFavori={data.items} />
+        {/if}
       </div>
-    </dsfr-container>
-  </ClientConnecté>
+    </div>
+  </dsfr-container>
 </div>
 
 <style lang="scss">
