@@ -1,8 +1,8 @@
 <script lang="ts">
+  import EncartInvitationARenforcerCybersecurite from '$lib/mini-tests/maturite-cyber/EncartInvitationARenforcerCybersecurite.svelte';
+  import PartageTest from '$lib/mini-tests/maturite-cyber/PartageTest.svelte';
   import EncartPromotionParcoursBasique from '$lib/parcours-securisation/EncartPromotionParcoursBasique.svelte';
   import TagProgrammeGratuit from '$lib/parcours-securisation/TagProgrammeGratuit.svelte';
-  import EncartInvitationARenforcerCybersecurite from '$lib/test-maturite/EncartInvitationARenforcerCybersecurite.svelte';
-  import PartageTest from '$lib/test-maturite/PartageTest.svelte';
   import EnteteAutonome from '$lib/ui/EnteteAutonome.svelte';
   import Notice from '$lib/ui/Notice.svelte';
 

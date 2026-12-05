@@ -2,7 +2,7 @@
   import { rechercheParRegion } from '$lib/financements/stores/rechercheParRegion.store';
   import { rechercheParTypeFinancement } from '$lib/financements/stores/rechercheParTypeFinancement.store';
   import { rechercheParTypeOrganisation } from '$lib/financements/stores/rechercheParTypeOrganisation.store';
-  import SelectRegion from '$lib/test-maturite/SelectRegion.svelte';
+  import SelectRegion from '$lib/mini-tests/maturite-cyber/SelectRegion.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
 
   import ChoixFiltreTypeFinancement from './ChoixFiltreTypeFinancement.svelte';

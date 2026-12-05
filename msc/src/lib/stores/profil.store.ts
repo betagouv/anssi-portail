@@ -3,7 +3,7 @@ import { writable, type Readable } from 'svelte/store';
 
 import axios from '@anssi-portail/axios';
 
-import { verifieResultatTestARevendiquer } from '$lib/test-maturite/resultatTest';
+import { verifieResultatTestARevendiquer } from '$lib/mini-tests/maturite-cyber/resultatTest';
 
 import type { Profil, ProfilNavigation } from './profil';
 

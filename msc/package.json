@@ -123,7 +123,7 @@
     "./ParcoursReflexeCyber.svelte": "./src/lib/mini-tests/reflexe-cyber/moteur-de-jeu/ParcoursReflexeCyber.svelte",
     "./QuizVraiFaux.svelte": "./src/lib/mini-tests/vrai-faux/moteur-de-jeu/QuizVraiFaux.svelte",
     "./TestHameconnage.svelte": "./src/lib/mini-tests/hameconnage/TestHameconnage.svelte",
-    "./TestMaturite.svelte": "./src/lib/test-maturite/TestMaturite.svelte",
+    "./TestMaturite.svelte": "./src/lib/mini-tests/maturite-cyber/TestMaturite.svelte",
     "./package.json": "./package.json"
   }
 }

@@ -15,8 +15,8 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
-  @use '../../styles/grille' as *;
+  @use '../../../styles/responsive' as *;
+  @use '../../../styles/grille' as *;
 
   dsfr-container {
     margin-top: 4rem;

@@ -253,7 +253,7 @@
 {/if}
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .test-maturite {
     @include a-partir-de(lg) {

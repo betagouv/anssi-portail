@@ -1,7 +1,7 @@
 <script lang="ts">
+  import PartageTest from '$lib/mini-tests/maturite-cyber/PartageTest.svelte';
   import EncartPromotionParcoursBasique from '$lib/parcours-securisation/EncartPromotionParcoursBasique.svelte';
   import TagProgrammeGratuit from '$lib/parcours-securisation/TagProgrammeGratuit.svelte';
-  import PartageTest from '$lib/test-maturite/PartageTest.svelte';
   import EnteteAutonome from '$lib/ui/EnteteAutonome.svelte';
 
   type Props = {

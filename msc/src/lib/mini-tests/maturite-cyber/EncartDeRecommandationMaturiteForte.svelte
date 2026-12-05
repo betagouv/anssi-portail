@@ -29,8 +29,8 @@
 </div>
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
-  @use '../../styles/grille' as *;
+  @use '../../../styles/responsive' as *;
+  @use '../../../styles/grille' as *;
 
   dsfr-container {
     padding-top: 48px;

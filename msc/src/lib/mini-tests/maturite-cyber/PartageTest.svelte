@@ -21,7 +21,7 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .partage-test {
     padding: 2rem 0;

@@ -1,7 +1,7 @@
 import { get } from 'svelte/store';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { questionnaireStore, resultatsQuestionnaire } from '$lib/test-maturite/stores/questionnaire.store';
+import { questionnaireStore, resultatsQuestionnaire } from '$lib/mini-tests/maturite-cyber/stores/questionnaire.store';
 
 describe('Le store du questionnaire', () => {
   beforeEach(() => {

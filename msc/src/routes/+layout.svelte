@@ -13,8 +13,8 @@
   import Entete from '$lib/Entete.svelte';
   import BandeauMaintenance from '$lib/maintenance/BandeauMaintenance.svelte';
   import Metadonnees from '$lib/Metadonnees.svelte';
+  import { verifieResultatTestARevendiquer } from '$lib/mini-tests/maturite-cyber/resultatTest';
   import PiedDePage from '$lib/PiedDePage.svelte';
-  import { verifieResultatTestARevendiquer } from '$lib/test-maturite/resultatTest';
 
   import type { LayoutProps } from './$types';
 

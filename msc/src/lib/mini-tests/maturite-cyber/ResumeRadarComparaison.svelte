@@ -48,7 +48,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .legende {
     display: none;
