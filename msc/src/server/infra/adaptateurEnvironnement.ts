@@ -348,4 +348,4 @@ const adaptateurEnvironnement: AdaptateurEnvironnement = {
   },
 };
 
-export { AdaptateurEnvironnement, adaptateurEnvironnement };
+export { type AdaptateurEnvironnement, adaptateurEnvironnement };

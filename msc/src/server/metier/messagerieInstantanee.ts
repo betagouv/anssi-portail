@@ -1,7 +1,7 @@
-import { AvisParcours } from './avisParcours.js';
-import { MiniTest } from './mini-tests/mini-test.js';
-import { NiveauDeSatisfaction } from './niveauDeSatisfaction.js';
-import { Outil } from './outils/outils.js';
+import type { AvisParcours } from './avisParcours.js';
+import type { MiniTest } from './mini-tests/mini-test.js';
+import type { NiveauDeSatisfaction } from './niveauDeSatisfaction.js';
+import type { Outil } from './outils/outils.js';
 
 export type RetourExperience = {
   raison: string;

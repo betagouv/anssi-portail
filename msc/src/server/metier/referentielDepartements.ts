@@ -1,4 +1,4 @@
-import { CodeRégion } from './referentielRegions.js';
+import type { CodeRégion } from './referentielRegions.js';
 
 export const departements = [
   { nom: 'Ain', code: '01', codeRegion: 'FR-ARA' },
