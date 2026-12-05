@@ -9,7 +9,7 @@
   import { rechercheParTypeFinancement } from '$lib/financements/stores/rechercheParTypeFinancement.store';
   import { rechercheParTypeOrganisation } from '$lib/financements/stores/rechercheParTypeOrganisation.store';
   import type { Région } from '$lib/mini-tests/maturite-cyber/SelectRegion.svelte';
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
   import FiltresBureau from '$lib/ui/FiltresBureau.svelte';

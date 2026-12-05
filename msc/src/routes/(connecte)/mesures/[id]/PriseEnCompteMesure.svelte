@@ -7,7 +7,7 @@
 
   import { évènementsDuParcours } from '$lib/parcours-securisation/evenementsDuParcours';
   import type { Mesure, PriseEnCompteRéponseApi } from '$lib/parcours-securisation/mesures/mesure';
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
 
   type Props = {

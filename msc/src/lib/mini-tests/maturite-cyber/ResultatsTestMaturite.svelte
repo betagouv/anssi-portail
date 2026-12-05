@@ -3,7 +3,7 @@
 
   import { extraisSegmentsDuFragment } from '$lib/navigation/fragmentDeNavigation.svelte';
   import type { IdNiveau } from '$lib/niveaux-maturite/NiveauxMaturite.type';
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
   import Heros from '$lib/ui/Heros.svelte';
   import NavigationTertiaire from '$lib/ui/navigation/NavigationTertiaire.svelte';

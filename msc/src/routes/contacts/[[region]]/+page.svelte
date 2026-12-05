@@ -8,7 +8,7 @@
   import CarteContactSectoriel from '$lib/contacts/CarteContactSectoriel.svelte';
   import { estCodeRegion } from '$lib/contacts/contacts.type';
   import { creeLeFragmentDeNavigation } from '$lib/navigation/fragmentDeNavigation.svelte';
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
   import FiltresBureau from '$lib/ui/FiltresBureau.svelte';
   import FiltresMobile from '$lib/ui/FiltresMobile.svelte';

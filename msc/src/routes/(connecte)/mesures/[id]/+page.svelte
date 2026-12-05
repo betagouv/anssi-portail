@@ -7,7 +7,7 @@
   import InterlocuteursParcoursSecurisation from '$lib/parcours-securisation/InterlocuteursParcoursSecurisation.svelte';
   import type { Mesure } from '$lib/parcours-securisation/mesures/mesure';
   import RetourUtilisateurSurParcours from '$lib/parcours-securisation/RetourUtilisateurSurParcours.svelte';
-  import type { ProfilNavigation } from '$lib/stores/profil';
+  import type { ProfilNavigation } from '$lib/profils/profil';
   import Page404 from '$lib/ui/404.svelte';
   import Accordeon from '$lib/ui/Accordeon.svelte';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';

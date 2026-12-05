@@ -1,7 +1,7 @@
 <script lang="ts">
   import { DsfrContainer } from '@lab-anssi/ui-kit';
 
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import BoutonsPartagePage from '$lib/ui/BoutonsPartagePage.svelte';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
   import HerosRiche from '$lib/ui/HerosRiche.svelte';

@@ -3,7 +3,7 @@
   import { resolve } from '$app/paths';
 
   import { creeLienContactsUtiles } from '$lib/contacts/contacts';
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import { détecteRendu } from '$lib/utils/rendu.svelte';
 
   const profilStore = utiliseProfil();

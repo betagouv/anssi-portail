@@ -9,8 +9,8 @@
   import PopoverLienVersParcoursAllégé from '$lib/catalogue/guides/PopoverLienVersParcoursAllege.svelte';
   import PopoverLienVersParcoursComplet from '$lib/catalogue/guides/PopoverLienVersParcoursComplet.svelte';
   import BoutonFavori from '$lib/favoris/BoutonFavori.svelte';
-  import { initialiseFavorisDePage } from '$lib/stores/favorisDePage.svelte';
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { initialiseFavorisDePage } from '$lib/favoris/favorisDePage.svelte';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
   import Heros from '$lib/ui/Heros.svelte';

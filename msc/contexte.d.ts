@@ -18,7 +18,7 @@ import type { IdNiveau } from './src/lib/niveaux-maturite/NiveauxMaturite.type.j
 import type { Mesure, Module, PriseEnCompteRéponseApi } from './src/lib/parcours-securisation/mesures/mesure.js';
 import type { APIObservatoire } from './src/lib/passerelles/observatoire.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
-import type { ProfilNavigation } from './src/lib/stores/profil.js';
+import type { ProfilNavigation } from './src/lib/profils/profil.js';
 import type { CréationCompte } from './src/server/application/comptes/creationCompte.js';
 import type { SaisieRéaction } from './src/server/application/mini-tests/reaction.js';
 import type { RéponseHameçonnage } from './src/server/application/mini-tests/reponseHameconnage.js';
