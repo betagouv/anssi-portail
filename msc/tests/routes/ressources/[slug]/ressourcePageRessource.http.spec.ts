@@ -1,5 +1,9 @@
 import type { Server } from 'node:http';
+import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
+import { hectorDurant, jeanneDupont } from '#tests/support/objetsPretsALEmploi';
+import { EntrepotFavoriMemoire } from '#tests/support/persistance/entrepotFavoriMemoire';
+import { EntrepotUtilisateurMemoire } from '#tests/support/persistance/entrepotUtilisateurMemoire';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 
@@ -32,6 +36,25 @@ describe('La ressource page Service', () => {
       const réponse = await request(serveur).get('/ressources/reflexes-cyber');
       expect(réponse.text).toContain('<title>Réflexes Cyber</title>');
     });
+  });
+
+  it('rend le bouton favori avec l’état propre au visiteur dès le premier affichage', async () => {
+    const entrepotUtilisateur = new EntrepotUtilisateurMemoire();
+    const entrepotFavori = new EntrepotFavoriMemoire();
+    await entrepotUtilisateur.ajoute(jeanneDupont);
+    await entrepotUtilisateur.ajoute(hectorDurant);
+    const chemin = '/ressources/reflexes-cyber';
+    await entrepotFavori.ajoute({ idItemCyber: chemin, utilisateur: jeanneDupont });
+    const application = creeServeur({ ...configurationDeTestDuServeur, entrepotUtilisateur, entrepotFavori });
+    const visite = (email: string) =>
+      request(application)
+        .get(chemin)
+        .set('Cookie', encodeSession({ email, token: 'valide' }));
+
+    const [jeanne, hector] = await Promise.all([visite(jeanneDupont.email), visite(hectorDurant.email)]);
+
+    expect(jeanne.text).toContain('Retirer le favori');
+    expect(hector.text).toContain('Ajouter en favori');
   });
 
   it.each(
