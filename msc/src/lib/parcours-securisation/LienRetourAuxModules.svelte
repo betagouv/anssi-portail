@@ -1,8 +1,10 @@
 <script lang="ts">
-  import { profilStore } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/stores/profil.store';
   import Lien from '$lib/ui/Lien.svelte';
+
+  const profil = utiliseProfil();
 </script>
 
-{#if $profilStore?.parcoursSecurisation.parcoursActuel === 'complet'}
+{#if $profil?.parcoursSecurisation.parcoursActuel === 'complet'}
   <Lien href="/parcours-complet" libelle="Revenir aux modules" icone="arrow-go-back-line"></Lien>
 {/if}

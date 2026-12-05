@@ -7,7 +7,7 @@
 
   import { évènementsDuParcours } from '$lib/parcours-securisation/evenementsDuParcours';
   import type { Mesure, PriseEnCompteRéponseApi } from '$lib/parcours-securisation/mesures/mesure';
-  import { profilStore } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/stores/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
 
   type Props = {
@@ -26,7 +26,7 @@
         évènementsDuParcours.publiePremièreMesurePriseEnCompte();
       }
       if (
-        $profilStore?.parcoursSecurisation.parcoursActuel === 'complet' &&
+        $profil?.parcoursSecurisation.parcoursActuel === 'complet' &&
         reponse.data.nombreTotalMesuresPrisesEnCompte === 10
       ) {
         évènementsDuParcours.publieDixMesuresPrisesEnCompteParcoursComplet();
@@ -51,6 +51,7 @@
       priseEnCompteEnCours = false;
     }
   };
+  const profil = utiliseProfil();
 </script>
 
 {#if mesurePriseEnCompte}
