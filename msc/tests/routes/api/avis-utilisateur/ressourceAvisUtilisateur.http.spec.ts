@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { configurationDeTestDuServeur, fausseMessagerieInstantanee, fauxRapporteur } from '#tests/support/fauxObjets';
 import request from 'supertest';
@@ -9,6 +8,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { AvisUtilisateur, MessagerieInstantanee } from '@metier/messagerieInstantanee.js';
 import { AvisUtilisateurDonne } from '@bus/evenements/avisUtilisateurDonne.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource avis utilisateur', () => {
   let serveur: Server;

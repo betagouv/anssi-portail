@@ -1,9 +1,10 @@
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { guideZeroTrust } from '#tests/support/objetsPretsALEmploi';
 import { EntrepotGuideMemoire } from '#tests/support/persistance/entrepotGuideMemoire';
 import request from 'supertest';
 import { expect, it, vi } from 'vitest';
+
+import { creeServeur } from '@http/serveur.js';
 
 it('affiche la santé des guides de l’entrepôt sur la page santé', async () => {
   const entrepotGuide = new EntrepotGuideMemoire();

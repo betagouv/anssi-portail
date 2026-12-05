@@ -11,10 +11,10 @@ import {
   versReferentiel,
 } from '@metier/nis2/exigence.js';
 import { SimulationNis2Terminee } from '@bus/evenements/simulationNis2Terminee.js';
+import { valideLeCorpsJSON } from '@http/corpsJson.js';
+import { parametresRepetes } from '@http/parametresRepetes.js';
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
-import { valideLeCorpsJSON } from '../msc/corpsJson.js';
-import { parametresRepetes } from '../msc/parametresRepetes.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { schemaRessourceExigencesNis2 } from './ressourceExigencesNis2.schema.js';
 import { schemaPostSimulateurNis2 } from './ressourceSimulateurNis2.schemas.js';
 import { StrategieExportCsvUneLigneParExigence } from './strategieExportCsvUneLigneParExigence.js';

@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriquePublieMesureConsultée } from '@api/navigation/publieMesureConsultee.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { ConstructeurDeModule } from '#tests/support/constructeurs/constructeurDeModule';
@@ -20,6 +19,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { Parcours } from '@metier/parcours.js';
 import { MesureConsultee } from '@bus/evenements/mesureConsultee.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('Les pages connectées MSC', () => {
   let serveur: Server;

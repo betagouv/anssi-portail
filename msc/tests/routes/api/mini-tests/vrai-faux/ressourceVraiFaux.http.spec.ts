@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { questionVraieFaussePME } from '#tests/support/objetsPretsALEmploi';
 import { EntrepôtQuestionVraieFausseMémoire } from '#tests/support/persistance/entrepotQuestionVraieFausseMemoire';
@@ -7,6 +6,8 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
+
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource du questionnaire Vrai-Faux', () => {
   let serveur: Server;

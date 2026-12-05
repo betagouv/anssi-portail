@@ -1,7 +1,6 @@
 import type { ServerResponse } from 'node:http';
 import { annuaire } from '@api/annuaire/annuaire.js';
 import { chargeDocumentPublic } from '@api/chargeDocumentPublic.js';
-import type { ConfigurationServeur } from '@api/configurationServeur.js';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
 import { apiDocumentsGuide } from '@api/guides/apiDocumentsGuide.js';
 import { listeFinancements } from '@api/listeFinancements.js';
@@ -15,13 +14,11 @@ import { contenus } from '@api/msc/contenus.js';
 import { favoris } from '@api/msc/favoris.js';
 import { chargeProfil } from '@api/msc/profil.js';
 import { publications } from '@api/msc/publications.js';
-import type { RequêteMSC } from '@api/msc/requete.js';
 import { apiNis2 } from '@api/nis2/apiNis2.js';
 import { proConnect } from '@api/oidc/proConnect.js';
 import { apiOutils } from '@api/outils/apiOutils.js';
 import { previsionMaintenance } from '@api/previsionMaintenance.js';
 import { estUrlRedirectionApresConnexionAutorisee } from '@api/routesPagesConnectees.js';
-import { detruisSession } from '@api/session.js';
 import { sitemap } from '@api/sitemap.js';
 import jsonwebtoken from 'jsonwebtoken';
 
@@ -32,6 +29,9 @@ import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 
 import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
+import type { ConfigurationServeur } from './configurationServeur.js';
+import type { RequêteMSC } from './http/requete.js';
+import { detruisSession } from './http/session.js';
 
 const { TokenExpiredError } = jsonwebtoken;
 

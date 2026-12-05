@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { unRésultatDeTestDeMaturité } from '#tests/support/constructeurs/constructeurResultatTestMaturite';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
@@ -19,6 +18,7 @@ import { RésultatTestExposition } from '@metier/mini-tests/exposition/resultatT
 import { RésultatTestHameçonnage } from '@metier/mini-tests/hameconnage/resultatTestHameconnage.js';
 import { RésultatTestRéflexesCyber } from '@metier/mini-tests/reflexes-cyber/resultatTestReflexesCyber.js';
 import { RésultatTestVraiFaux } from '@metier/mini-tests/vrai-faux/resultatTestVraiFaux.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource de mes mini tests', () => {
   let serveur: Server;

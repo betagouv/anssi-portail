@@ -13,7 +13,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { Outil } from '@metier/outils/outils.js';
 import { OutilTéléchargé } from '@bus/evenements/outilTelecharge.js';
-import { creeServeur } from '@api/msc/index.js';
+import { creeServeur } from '@http/serveur.js';
 
 const rappelRevueComptesUtilisateurs = 'rappel-revue-comptes-utilisateurs.ics';
 const rappelRevueDroitsDAccès = 'rappel-revue-droits-d-acces.ics';

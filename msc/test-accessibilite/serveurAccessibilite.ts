@@ -19,7 +19,7 @@ import { RésultatTestHameçonnage } from '@metier/mini-tests/hameconnage/result
 import { GenerateurAleatoireCodeSessionDeGroupe } from '@metier/mini-tests/maturite-cyber/generateurCodeSessionDeGroupe.js';
 import { RésultatTestRéflexesCyber } from '@metier/mini-tests/reflexes-cyber/resultatTestReflexesCyber.js';
 import { RésultatTestVraiFaux } from '@metier/mini-tests/vrai-faux/resultatTestVraiFaux.js';
-import { creeServeur } from '@api/msc/index.js';
+import { creeServeur } from '@http/serveur.js';
 import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { adaptateurJWT } from '@api/adaptateurJWT.js';
 import { EntrepôtQuestionVraieFausseStatique } from '@infra/entrepotQuestionVraieFausseStatique.js';
@@ -27,7 +27,7 @@ import { fournisseurChemin } from '@api/fournisseurChemin.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
 
 import { fabriqueAttributionParcours } from '../src/server/api/navigation/attributionParcours.js';
-import type { ConfigurationServeur } from '@api/configurationServeur.js';
+import type { ConfigurationServeur } from '../src/server/configurationServeur.js';
 import { adaptateurOIDCTestsAccessibilite } from './adaptateurOIDCTestsAccessibilite.js';
 import { donneesTestsAccessibilite } from './donneesTestsAccessibilite.js';
 

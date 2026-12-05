@@ -1,6 +1,5 @@
 import type { Server } from 'node:http';
 import { ServiceRécompensesCyberDépart } from '@api/mesures/ressourceRecompensesCyberDepart/serviceRecompensesCyberDepart.js';
-import { creeServeur } from '@api/msc/index.js';
 import { mesureDeTest } from '#tests/support/constructeurs/constructeurDeMesure';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxFournisseurDeChemin } from '#tests/support/fauxObjets';
@@ -16,6 +15,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource des récompenses CyberDépart', () => {
   let serveur: Server;

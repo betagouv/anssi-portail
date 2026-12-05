@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { utilisateurDeTest } from '#tests/support/constructeurs/constructeurDUtilisateur';
 import { encodeSession } from '#tests/support/cookie';
@@ -13,6 +12,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 import { AvisParcours } from '@metier/avisParcours.js';
 import { MessagerieInstantanee } from '@metier/messagerieInstantanee.js';
 import { AvisParcoursDonné } from '@bus/evenements/avisParcoursDonne.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource avis parcours', () => {
   let serveur: Server;

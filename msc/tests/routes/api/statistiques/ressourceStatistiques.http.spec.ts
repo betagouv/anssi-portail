@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { ResultatTestMaturiteCreateur } from '#tests/support/metier/mini-tests/maturite-cyber/ResultatTestMaturiteCreateur';
 import { hectorDurant, jeanneDupont } from '#tests/support/objetsPretsALEmploi';
@@ -15,6 +14,7 @@ import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { AdaptateurStatistiqueMiniTests } from '@metier/mini-tests/adaptateurStatistiqueMiniTests.js';
 import { EntrepôtRésultatTestMaturité } from '@metier/mini-tests/maturite-cyber/entrepotResultatTestMaturite.js';
 import { Statistiques } from '@metier/statistiques.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurMonAideCyber } from '@infra/adaptateurMonAideCyber.js';
 import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMemoire.js';
 import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMemoire.js';

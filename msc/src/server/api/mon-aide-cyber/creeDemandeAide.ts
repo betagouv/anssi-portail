@@ -1,7 +1,8 @@
 import { encode } from 'html-entities';
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
-import { valideLeCorpsJSON } from '../msc/corpsJson.js';
+import { valideLeCorpsJSON } from '@http/corpsJson.js';
+
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { schemaRessourceDemandesAide } from './ressourceDemandesAide.schema.js';
 
 export const creeDemandeAide =

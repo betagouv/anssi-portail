@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { unRésultatDeTestDeMaturité } from '#tests/support/constructeurs/constructeurResultatTestMaturite';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { EntrepotReactionMiniTestMemoire } from '#tests/support/persistance/entrepotReactionMiniTestMemoire';
@@ -10,6 +9,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { RéactionMiniTest } from '@metier/mini-tests/reactionMiniTest.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource des informations des mini-tests', () => {
   let serveur: Server;

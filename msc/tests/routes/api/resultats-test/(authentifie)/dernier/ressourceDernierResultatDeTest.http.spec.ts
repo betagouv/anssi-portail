@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import {
   ConstructeurRésultatTestMaturité,
   unRésultatDeTestDeMaturité,
@@ -19,6 +18,7 @@ import { RésultatTestMaturité } from '@metier/mini-tests/maturite-cyber/result
 import { CodeRégion } from '@metier/referentielRegions.js';
 import { CodeSecteur } from '@metier/referentielSecteurs.js';
 import { CodeTrancheEffectif } from '@metier/referentielTranchesEffectifEtablissement.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
 describe('La ressource qui gère le dernier résultat de test', () => {

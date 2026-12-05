@@ -1,7 +1,8 @@
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
+
+import { creeServeur } from '@http/serveur.js';
 
 describe('La gestion des erreurs HTTP', () => {
   it('contrôle la dernière IP transmise par la passerelle sans signaler les refus', async () => {

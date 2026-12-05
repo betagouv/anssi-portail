@@ -13,7 +13,6 @@ import { fabriqueServiceSanteGuides } from '@metier/serviceSanteGuides.js';
 import { adaptateurJWT } from '@api/adaptateurJWT.js';
 import { fournisseurChemin } from '@api/fournisseurChemin.js';
 import { ServiceRécompensesCyberDépart } from '@api/mesures/ressourceRecompensesCyberDepart/serviceRecompensesCyberDepart.js';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriqueAttributionParcours } from '@api/navigation/attributionParcours.js';
 import { fabriqueAttributionParcoursMesure } from '@api/navigation/attributionParcoursMesure.js';
 import { fabriquePublieMesureConsultée } from '@api/navigation/publieMesureConsultee.js';
@@ -75,6 +74,8 @@ import { fabriqueAdaptateurObservatoireMSS } from '@infra/observatoireDesDonnees
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
 import { initialiseSentry, rapporteurSentry } from '@infra/sentry.js';
 import { fabriqueServiceVerificationCoherenceSecretsHachage } from '@infra/serviceVerificationCoherenceSecretsHachage.js';
+
+import { creeServeur } from './server/http/serveur.js';
 
 const sentryConfiguré = Boolean(adaptateurEnvironnement.sentry.dsn());
 if (sentryConfiguré) initialiseSentry(adaptateurEnvironnement);
