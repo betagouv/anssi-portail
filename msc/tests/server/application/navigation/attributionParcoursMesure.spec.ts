@@ -1,5 +1,5 @@
-import { fabriqueAttributionParcours } from '@api/navigation/attributionParcours.js';
-import { fabriqueAttributionParcoursMesure } from '@api/navigation/attributionParcoursMesure.js';
+import { fabriqueAttributionParcours } from '#server/application/navigation/attributionParcours';
+import { fabriqueAttributionParcoursMesure } from '#server/application/navigation/attributionParcoursMesure';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { ConstructeurDeMesure } from '#tests/support/constructeurs/constructeurDeMesure';
 import { ConstructeurDeModule } from '#tests/support/constructeurs/constructeurDeModule';

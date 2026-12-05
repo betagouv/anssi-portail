@@ -37,10 +37,10 @@ import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntrepr
 import { GenerateurImage } from '@infra/generateurImage.js';
 import { AdaptateurObservatoireMAC } from '@infra/observatoireDesDonnees/adaptateurObservatoireMAC.js';
 
-import { AdaptateurJWT } from './api/adaptateurJWT.js';
-import { GestionnaireRequêtesComplémentaires } from './api/navigation/navigationConnectee.js';
-import { AdaptateurOIDC } from './api/oidc/adaptateurOIDC.js';
+import { GestionnaireRequêtesComplémentaires } from './application/navigation/navigationConnectee.js';
+import { AdaptateurJWT } from './infra/adaptateurJWT.js';
 import { FournisseurChemin } from './infra/fournisseurChemin.js';
+import { AdaptateurOIDC } from './infra/oidc/adaptateurOIDC.js';
 import { ServiceModèleInventaireDesComposantsObsolètes } from './infra/outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
 import { ServiceModèleAnalyseDeConformité } from './infra/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
 import { ServiceModeleAnnuaireDeCrise } from './infra/outils/modeleAnnuaireDeCrise/serviceModeleAnnuaireDeCrise.js';

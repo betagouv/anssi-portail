@@ -1,5 +1,6 @@
 import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { réponseTexte } from '#server/reponsesHttp';
+import { match } from '$app/paths';
 
 const méthodesCorsParDéfaut = 'GET,HEAD,PUT,PATCH,POST,DELETE';
 const publicationsCors = new Map([
@@ -36,10 +37,24 @@ export const ajouteCors = ({ request, url }: RequestEvent, réponse: Response) =
   return réponse;
 };
 
+const estPageConnectée = (id?: string | null) => id?.startsWith('/(connecte)/') ?? false;
+
+const destinationDeConnexionAutorisée = async (url: URL) => {
+  const destinations = url.searchParams.getAll('urlRedirection');
+  if (destinations.length !== 1) return destinations.length === 0;
+  const destination = URL.parse(destinations[0], url.origin);
+  return destination?.origin === url.origin && estPageConnectée((await match(destination))?.id);
+};
+
 export const vérifieAccès = async ({ locals, route, url, request, params }: RequestEvent) => {
   const chemin = route.id;
-  if (chemin === '/connexion') return locals.prépareConnexion(url.searchParams.getAll('urlRedirection'));
-  if (chemin?.startsWith('/(connecte)/')) {
+  if (chemin === '/connexion') {
+    if (!(await destinationDeConnexionAutorisée(url))) {
+      return new Response(null, { status: 302, headers: { Location: '/connexion' } });
+    }
+    return locals.prépareConnexion();
+  }
+  if (estPageConnectée(chemin)) {
     if (!locals.sessionAuthentifiée)
       redirect(302, '/connexion?urlRedirection=' + encodeURIComponent(url.pathname + url.search));
     return locals.consulteParcours(url, params.id);
