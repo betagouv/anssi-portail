@@ -1,21 +1,16 @@
 <script lang="ts">
   import { Icone } from '@lab-anssi/ui-kit';
-  import { onMount } from 'svelte';
 
-  import axios from '@anssi-portail/axios';
-
-  import type { IdNiveau } from '$lib/niveaux-maturite/NiveauxMaturite.type';
   import Lien from '$lib/ui/Lien.svelte';
 
+  import type { PageData } from '../$types';
   import TuileNiveauMaturité from './TuileNiveauMaturite.svelte';
 
-  type IdMiniTest = 'maturité' | 'vraiFaux' | 'exposition' | 'réflexesCyber' | 'hameçonnage';
-  type RéalisationMiniTests = Record<IdMiniTest, { réalisé: boolean }> & {
-    maturité: { réalisé: boolean; niveau: IdNiveau };
-  };
+  let { réalisationMiniTests, pourcentageNiveau }: Pick<PageData, 'réalisationMiniTests' | 'pourcentageNiveau'> =
+    $props();
 
   type TestsCyber = {
-    id: IdMiniTest;
+    id: keyof NonNullable<PageData['réalisationMiniTests']>;
     icone: string;
     altIcone: string;
     couleurIcone: 'green-bourgeon' | 'pink-macaron' | 'blue-cumulus' | 'purple-glycine' | 'yellow-moutarde';
@@ -65,13 +60,6 @@
       libelléLien: 'Hame\u00ADçonnage\u00a0: saurez-vous distinguer le mail légitime du faux\u00a0?',
     },
   ];
-
-  let réalisationMiniTests: RéalisationMiniTests | undefined = $state(undefined);
-
-  onMount(async () => {
-    const { data } = await axios.get<RéalisationMiniTests>('/api/mes-mini-tests');
-    réalisationMiniTests = data;
-  });
 </script>
 
 <div class="tests-cyber">
@@ -100,10 +88,10 @@
       {/each}
     </ul>
   </div>
-  {#if réalisationMiniTests && réalisationMiniTests['maturité'].réalisé}
+  {#if réalisationMiniTests?.maturité.niveau}
     <div class="section maturite">
       <h4>Maturité cyber de votre organisation</h4>
-      <TuileNiveauMaturité niveau={réalisationMiniTests.maturité.niveau} />
+      <TuileNiveauMaturité niveau={réalisationMiniTests.maturité.niveau} {pourcentageNiveau} />
 
       <Lien libelle="Accéder aux détails" href="/ma-maturite" icone="arrow-right-line" iconeADroite />
     </div>
