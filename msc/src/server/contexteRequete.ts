@@ -1,6 +1,5 @@
 import type { ServerResponse } from 'node:http';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
-import { apiDocumentsGuide } from '@api/guides/apiDocumentsGuide.js';
 import { apiParcours } from '@api/mesures/apiParcours.js';
 import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
@@ -19,6 +18,7 @@ import { comptes as opérationsComptes } from './application/comptes/comptes.js'
 import { contenus } from './application/contenus/contenus.js';
 import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
+import { documentsGuide } from './application/guides/documentsGuide.js';
 import { previsionMaintenance } from './application/maintenance/previsionMaintenance.js';
 import { creeDemandeAide } from './application/mon-aide-cyber/creeDemandeAide.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
@@ -42,7 +42,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
   const chargeSitemap = sitemap(configuration);
   const traceTéléchargement = campagneTéléchargée(configuration);
   const documentPublic = chargeDocumentPublic(configuration);
-  const documentsGuide = apiDocumentsGuide(configuration);
+  const gestionDocuments = documentsGuide(configuration);
   const créeDemandeAide = creeDemandeAide(configuration);
   const financements = listeFinancements(configuration);
   const parcours = apiParcours(configuration);
@@ -128,11 +128,9 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       campagneTéléchargée: async (requête) => traceTéléchargement(requête, await utilisateurAuthentifié()),
       chargeDocumentPublic: documentPublic,
       documentsGuide: {
-        liste: async (id) => documentsGuide.liste(id, await utilisateurAuthentifié(), session?.connexionAvecMFA),
-        ajoute: async (requête, id) =>
-          documentsGuide.ajoute(requête, id, await utilisateurAuthentifié(), session?.connexionAvecMFA),
-        supprime: async (requête, id, nom) =>
-          documentsGuide.supprime(requête, id, nom, await utilisateurAuthentifié(), session?.connexionAvecMFA),
+        ...gestionDocuments,
+        autorisé: async () =>
+          !!session?.connexionAvecMFA && !!(await utilisateurAuthentifié())?.peutManipulerLesDocumentsDUnGuide(),
       },
       créeDemandeAide,
       listeFinancements: async () => financements(await utilisateurAuthentifié()),
