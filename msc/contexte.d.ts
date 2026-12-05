@@ -104,7 +104,7 @@ export interface ContexteMSC {
     régions: readonly { codeIso: string; nom: string }[];
     secteurs: readonly { code: string; libelle: string }[];
     tranchesEffectifEtablissement: readonly { code: string; libelle: string }[];
-    chercheOrganisations: (url: URL) => Promise<{ suggestions: unknown[] } | undefined>;
+    chercheOrganisations: (recherche: string, département?: string) => Promise<unknown[]>;
   };
   chargeExigencesNis2: () => Promise<unknown[]>;
   chargeStatistiques: () => Promise<APIStatistiques>;
