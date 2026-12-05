@@ -1,30 +1,25 @@
 <script lang="ts">
-  import ClientConnecté from '$lib/ClientConnecte.svelte';
-  import { profilStore } from '$lib/stores/profil.store';
+  import { replaceState } from '$app/navigation';
+  import { resolve } from '$app/paths';
+  import { page } from '$app/state';
 
+  import type { PageProps } from './$types';
   import AjoutDocument from './AjoutDocument.svelte';
   import ListeDesDocuments, { type Document } from './ListeDesDocuments.svelte';
   import SelectionIdentifiantGuide from './SelectionIdentifiantGuide.svelte';
 
-  let identifiantGuide: string = $state('');
+  let { data }: PageProps = $props();
+  let identifiantGuide = $derived(data.identifiantGuide ?? '');
   let nouveauxDocuments = $state<Document[]>([]);
-  const peutGererLesGuides = $derived($profilStore?.peutGererLesGuides ?? false);
 
-  if (typeof window !== 'undefined') {
-    const params = new URLSearchParams(window.location.search);
-    identifiantGuide = params.get('idGuide') ?? '';
-  }
-
-  $effect(() => {
-    if (peutGererLesGuides) {
-      const params = new URLSearchParams(window.location.search);
-      const guideActuel = params.get('idGuide') ?? '';
-      if (identifiantGuide !== guideActuel) {
-        const nouvelleUrl = identifiantGuide ? `?idGuide=${identifiantGuide}` : window.location.pathname;
-        window.history.replaceState(null, '', nouvelleUrl);
-      }
-    }
-  });
+  const sélectionneGuide = (id: string) => {
+    identifiantGuide = id;
+    nouveauxDocuments = [];
+    const url = new URL(page.url.href);
+    if (id) url.searchParams.set('idGuide', id);
+    else url.searchParams.delete('idGuide');
+    replaceState(resolve(`/(connecte)/gestion-guides?${url.searchParams.toString()}${url.hash}`), page.state);
+  };
 
   const surAjout = async (libelle: string, nomFichier: string) => {
     nouveauxDocuments.push({ libelle, nomFichier });
@@ -32,20 +27,29 @@
 </script>
 
 <div id="gestion-guides">
-  <ClientConnecté>
-    <dsfr-container>
-      {#if peutGererLesGuides}
-        <div class="guide">
-          <h2>Rechercher un guide</h2>
-          <SelectionIdentifiantGuide bind:valeur={identifiantGuide} />
-        </div>
-        <ListeDesDocuments {identifiantGuide} bind:nouveauxDocuments />
-        <AjoutDocument {identifiantGuide} {surAjout} />
-      {:else}
-        <p>Vous n'avez pas les droits nécessaires à cette opération</p>
-      {/if}
-    </dsfr-container>
-  </ClientConnecté>
+  <dsfr-container>
+    {#if data.autorisé}
+      <div class="guide">
+        <h2>Rechercher un guide</h2>
+        <SelectionIdentifiantGuide
+          valeur={identifiantGuide}
+          identifiants={data.identifiants}
+          surSélection={sélectionneGuide}
+        />
+      </div>
+      {#key data}
+        <ListeDesDocuments
+          {identifiantGuide}
+          identifiantInitial={data.identifiantGuide}
+          documentsInitiaux={data.documents}
+          bind:nouveauxDocuments
+        />
+      {/key}
+      <AjoutDocument {identifiantGuide} {surAjout} />
+    {:else}
+      <p>Vous n'avez pas les droits nécessaires à cette opération</p>
+    {/if}
+  </dsfr-container>
 </div>
 
 <style lang="scss">
