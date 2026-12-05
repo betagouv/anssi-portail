@@ -1,11 +1,8 @@
 import { Financement } from '@metier/financement.js';
 import { estCodeRegion } from '@metier/referentielRegions.js';
 import { trancheEffectifParCode } from '@metier/referentielTranchesEffectifEtablissement.js';
-import type { Utilisateur } from '@metier/utilisateur.js';
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
-
-const construitFiltreFinancementParRegion = (codeRegion?: string) => {
+export const construitFiltreFinancementParRegion = (codeRegion?: string) => {
   if (!estCodeRegion(codeRegion)) {
     return () => true;
   }
@@ -13,7 +10,7 @@ const construitFiltreFinancementParRegion = (codeRegion?: string) => {
     financement.régions.includes('FRANCE') || financement.régions.includes(codeRegion);
 };
 
-const construitFiltreFinancementParEntite = ({
+export const construitFiltreFinancementParEntite = ({
   estAssociation,
   estCollectivite,
   codeTrancheEffectif,
@@ -44,26 +41,3 @@ const construitFiltreFinancementParEntite = ({
   }
   return () => true;
 };
-
-export const listeFinancements =
-  ({ entrepotFinancement, adaptateurRechercheEntreprise }: ConfigurationServeur) =>
-  async (utilisateur?: Utilisateur) => {
-    let financements = await entrepotFinancement.tous();
-    if (utilisateur) {
-      const organisation = await adaptateurRechercheEntreprise.rechercheOrganisation(utilisateur.siretEntite, null);
-      if (organisation) {
-        financements = financements
-          .filter(construitFiltreFinancementParEntite(organisation))
-          .filter(construitFiltreFinancementParRegion(organisation.codeRegion));
-      }
-    }
-    return financements.map((financement) => ({
-      id: financement.id,
-      nom: financement.nom,
-      financeur: financement.financeur,
-      typesDeFinancement: financement.typesDeFinancement,
-      entitésÉligibles: financement.entitésÉligibles,
-      périmètresGéographiques: financement.périmètresGéographiques,
-      régions: financement.régions,
-    }));
-  };
