@@ -1,8 +1,8 @@
 import { UtilisateurConnecte } from '@bus/evenements/utilisateurConnecte.js';
 
 import type { ConfigurationServeur } from '../../configurationServeur.js';
-import { garantitUnMFA } from './acr.js';
-import type { AdaptateurOIDC } from './adaptateurOIDC.js';
+import { garantitUnMFA } from '../../infra/oidc/acr.js';
+import type { AdaptateurOIDC } from '../../infra/oidc/adaptateurOIDC.js';
 
 export const proConnect =
   ({

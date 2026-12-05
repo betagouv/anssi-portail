@@ -34,17 +34,49 @@ describe('La ressource de la page connexion', () => {
       expect(réponse.text).toContain('href="/oidc/connexion"');
     });
 
-    it('accepte une URL de redirection vers une page connectée', async () => {
-      const reponse = await request(serveur).get('/connexion').query({ urlRedirection: '/favoris?tri=recent' });
+    it.each(['/ma-maturite', '/parcours-complet', '/favoris?tri=recent#liste', '/modules/42', '/mesures/une-mesure/'])(
+      'accepte la destination connectée %s',
+      async (urlRedirection) => {
+        await request(serveur).get('/connexion').query({ urlRedirection }).expect(HttpStatusCode.Ok);
+      }
+    );
 
-      expect(reponse.status).toBe(HttpStatusCode.Ok);
+    it('redirige la navigation cliente si la destination est une page publique', async () => {
+      const réponse = await request(serveur)
+        .get('/connexion/__data.json')
+        .query({ urlRedirection: '/mentions-legales' });
+      expect(réponse.body).toMatchObject({ type: 'redirect', status: 302, location: '/connexion' });
     });
 
-    it('refuse une URL de redirection non autorisée', async () => {
-      const reponse = await request(serveur).get('/connexion').query({ urlRedirection: 'https://example.com/favoris' });
+    it('accepte une URL absolue de la même origine', async () => {
+      await request(serveur)
+        .get('/connexion')
+        .set('Host', 'portail.example.test')
+        .query({ urlRedirection: 'http://portail.example.test/favoris' })
+        .expect(HttpStatusCode.Ok);
+    });
 
-      expect(reponse.status).toBe(HttpStatusCode.Found);
-      expect(reponse.headers.location).toBe('/connexion');
+    it.each([
+      '/catalogue',
+      '/?',
+      '/modules/42/details',
+      'https://example.com/favoris',
+      '//example.com/favoris',
+      'javascript:alert(1)',
+      'http://[',
+    ])('refuse la destination %s', async (urlRedirection) => {
+      await request(serveur)
+        .get('/connexion')
+        .query({ urlRedirection })
+        .expect(HttpStatusCode.Found)
+        .expect('Location', '/connexion');
+    });
+
+    it('refuse plusieurs destinations même si chacune est autorisée', async () => {
+      await request(serveur)
+        .get('/connexion?urlRedirection=/favoris&urlRedirection=/ma-maturite')
+        .expect(HttpStatusCode.Found)
+        .expect('Location', '/connexion');
     });
 
     it("supprime la session de l'utilisateur", async () => {

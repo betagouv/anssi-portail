@@ -1,4 +1,4 @@
-import { fabriqueAttributionParcours } from '@api/navigation/attributionParcours.js';
+import { fabriqueAttributionParcours } from '#server/application/navigation/attributionParcours';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { ConstructeurDUtilisateur } from '#tests/support/constructeurs/constructeurDUtilisateur';
 import { fauxRapporteur } from '#tests/support/fauxObjets';

@@ -12,13 +12,10 @@ import { apiComptes } from '@api/msc/apiComptes.js';
 import { chargeObservatoire } from '@api/msc/chargeObservatoire.js';
 import { contenus } from '@api/msc/contenus.js';
 import { favoris } from '@api/msc/favoris.js';
-import { chargeProfil } from '@api/msc/profil.js';
 import { publications } from '@api/msc/publications.js';
 import { apiNis2 } from '@api/nis2/apiNis2.js';
-import { proConnect } from '@api/oidc/proConnect.js';
 import { apiOutils } from '@api/outils/apiOutils.js';
 import { previsionMaintenance } from '@api/previsionMaintenance.js';
-import { estUrlRedirectionApresConnexionAutorisee } from '@api/routesPagesConnectees.js';
 import { sitemap } from '@api/sitemap.js';
 import jsonwebtoken from 'jsonwebtoken';
 
@@ -28,7 +25,9 @@ import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 
+import { proConnect } from './application/authentification/proConnect.js';
 import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
+import { chargeProfil } from './application/utilisateurs/chargeProfil.js';
 import type { ConfigurationServeur } from './configurationServeur.js';
 import type { RequêteMSC } from './http/requete.js';
 import { detruisSession } from './http/session.js';
@@ -101,15 +100,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
 
     return {
       contenus: contenusMSC,
-      prépareConnexion: (destinations) => {
-        if (
-          destinations.length > 1 ||
-          (destinations.length === 1 && !estUrlRedirectionApresConnexionAutorisee(destinations[0]))
-        ) {
-          return new Response(null, { status: 302, headers: { Location: '/connexion' } });
-        }
-        effaceSession();
-      },
+      prépareConnexion: effaceSession,
       consulteParcours: async (url, id) => {
         const chemin = url.pathname;
         const mesure = chemin.startsWith('/mesures/') && id;

@@ -10,11 +10,6 @@ import { GenerateurAleatoireCodeSessionDeGroupe } from '@metier/mini-tests/matur
 import { EntrepotExigence } from '@metier/nis2/entrepotExigence.js';
 import { ServiceObservatoireAvecCache } from '@metier/serviceObservatoireAvecCache.js';
 import { fabriqueServiceSanteGuides } from '@metier/serviceSanteGuides.js';
-import { adaptateurJWT } from '@api/adaptateurJWT.js';
-import { fabriqueAttributionParcours } from '@api/navigation/attributionParcours.js';
-import { fabriqueAttributionParcoursMesure } from '@api/navigation/attributionParcoursMesure.js';
-import { fabriquePublieMesureConsultée } from '@api/navigation/publieMesureConsultee.js';
-import { adaptateurOIDC } from '@api/oidc/adaptateurOIDC.js';
 import { BusEvenements } from '@bus/busEvenements.js';
 import { cableTousLesAbonnes } from '@bus/cablage.js';
 import { adaptateurCellar } from '@infra/adaptateurCellar.js';
@@ -25,6 +20,7 @@ import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { fabriqueAdaptateurHachage } from '@infra/adaptateurHachage.js';
 import { adaptateurHorloge } from '@infra/adaptateurHorloge.js';
 import { fabriqueAdaptateurJournal } from '@infra/adaptateurJournal.js';
+import { adaptateurJWT } from '@infra/adaptateurJWT.js';
 import { fabriqueAdaptateurMonAideCyber } from '@infra/adaptateurMonAideCyber.js';
 import { fabriqueAdaptateurProfilAnssi } from '@infra/adaptateurProfilAnssi.js';
 import { AdaptateurRechercheEntrepriseGouv } from '@infra/adaptateurRechercheEntrepriseGouv.js';
@@ -59,6 +55,7 @@ import { AdaptateurObservatoireMenaceCyber } from '@infra/observatoireDesDonnees
 import { fabriqueAdaptateurObservatoireMAC } from '@infra/observatoireDesDonnees/fabriqueAdaptateurObservatoireMAC.js';
 import { fabriqueAdaptateurObservatoireMSC } from '@infra/observatoireDesDonnees/fabriqueAdaptateurObservatoireMSC.js';
 import { fabriqueAdaptateurObservatoireMSS } from '@infra/observatoireDesDonnees/fabriqueAdaptateurObservatoireMSS.js';
+import { adaptateurOIDC } from '@infra/oidc/adaptateurOIDC.js';
 import { ServiceModèleInventaireDesComposantsObsolètes } from '@infra/outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
 import { ServiceModèleAnalyseDeConformité } from '@infra/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
 import { ServiceModeleAnnuaireDeCrise } from '@infra/outils/modeleAnnuaireDeCrise/serviceModeleAnnuaireDeCrise.js';
@@ -75,6 +72,9 @@ import { ServiceRécompensesCyberDépart } from '@infra/recompenses-cyberdepart/
 import { initialiseSentry, rapporteurSentry } from '@infra/sentry.js';
 import { fabriqueServiceVerificationCoherenceSecretsHachage } from '@infra/serviceVerificationCoherenceSecretsHachage.js';
 
+import { fabriqueAttributionParcours } from './server/application/navigation/attributionParcours.js';
+import { fabriqueAttributionParcoursMesure } from './server/application/navigation/attributionParcoursMesure.js';
+import { fabriquePublieMesureConsultée } from './server/application/navigation/publieMesureConsultee.js';
 import { creeServeur } from './server/http/serveur.js';
 
 const sentryConfiguré = Boolean(adaptateurEnvironnement.sentry.dsn());

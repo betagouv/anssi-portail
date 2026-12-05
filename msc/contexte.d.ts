@@ -13,7 +13,7 @@ export interface RequêteAvecContexte {
 }
 
 export interface ContexteMSC {
-  prépareConnexion: (destinations: string[]) => Response | undefined;
+  prépareConnexion: () => void;
   consulteParcours: (url: URL, id?: string) => Promise<Response | undefined>;
   vérifieSessionFacultative: () => Response | undefined;
   chargeSitemap: () => Promise<Response>;

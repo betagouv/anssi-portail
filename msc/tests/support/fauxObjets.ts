@@ -1,7 +1,5 @@
 import { join } from 'path';
-import { AdaptateurJWT } from '@api/adaptateurJWT.js';
-import { GestionnaireRequêtesComplémentaires } from '@api/navigation/navigationConnectee.js';
-import { AdaptateurOIDC } from '@api/oidc/adaptateurOIDC.js';
+import { GestionnaireRequêtesComplémentaires } from '#server/application/navigation/navigationConnectee';
 import { ConfigurationServeur } from '#server/configurationServeur';
 import { fabriqueBusPourLesTests } from '#tests/support/bus/busPourLesTests';
 import { fabriqueAdaptateurHorloge } from '#tests/support/infra/adaptateurHorlogePourLesTests';
@@ -32,6 +30,7 @@ import { AdaptateurCellar } from '@infra/adaptateurCellar.js';
 import { adaptateurCompression } from '@infra/adaptateurCompression.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
+import { AdaptateurJWT } from '@infra/adaptateurJWT.js';
 import { adaptateurMonAideCyberVide } from '@infra/adaptateurMonAideCyberVide.js';
 import { AdaptateurProfilAnssi } from '@infra/adaptateurProfilAnssi.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
@@ -43,6 +42,7 @@ import { AdaptateurObservatoireMACMemoire } from '@infra/observatoireDesDonnees/
 import { AdaptateurObservatoireMenaceCyber } from '@infra/observatoireDesDonnees/adaptateurObservatoireMenaceCyberMemoire.js';
 import { AdaptateurObservatoireMSCMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSCMemoire.js';
 import { AdaptateurObservatoireMSSMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSSMemoire.js';
+import { AdaptateurOIDC } from '@infra/oidc/adaptateurOIDC.js';
 import { ServiceModèleInventaireDesComposantsObsolètes } from '@infra/outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
 import { ServiceModèleAnalyseDeConformité } from '@infra/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
 import { ServiceModeleAnnuaireDeCrise } from '@infra/outils/modeleAnnuaireDeCrise/serviceModeleAnnuaireDeCrise.js';
