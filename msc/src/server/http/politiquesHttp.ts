@@ -1,5 +1,5 @@
 import { redirect, type RequestEvent } from '@sveltejs/kit';
-import { réponseTexte } from '#server/reponsesHttp';
+import { réponseTexte } from '#server/http/reponsesHttp';
 import { match } from '$app/paths';
 
 const méthodesCorsParDéfaut = 'GET,HEAD,PUT,PATCH,POST,DELETE';

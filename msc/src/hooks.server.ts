@@ -1,5 +1,5 @@
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
-import { ajouteCors, prévolCors, vérifieAccès } from '#server/politiquesHttp';
+import { ajouteCors, prévolCors, vérifieAccès } from '#server/http/politiquesHttp';
 import { dev } from '$app/env';
 
 import type { RequêteAvecContexte } from '../contexte';
