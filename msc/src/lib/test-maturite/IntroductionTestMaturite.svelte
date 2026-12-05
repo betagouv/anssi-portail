@@ -16,11 +16,12 @@
 
   interface Props {
     introFaite?: boolean;
+    nombreOrganisations?: number;
     mode?: 'autonome';
     urlBase?: string;
   }
 
-  let { introFaite = $bindable(false), mode, urlBase = '' }: Props = $props();
+  let { introFaite = $bindable(false), nombreOrganisations, mode, urlBase = '' }: Props = $props();
   let enPause = $state(false);
   let nombreOrganisation = new Tween(0, {
     duration: 2000,
@@ -37,6 +38,7 @@
   }
 
   onMount(async () => {
+    if (nombreOrganisations !== undefined) return;
     const réponse = await axios.get<{ compteurs: { MaturiteCyber: number } }>(`${urlBase}/api/info-mini-tests`);
     nombreOrganisation.target = réponse.data.compteurs.MaturiteCyber;
   });
@@ -59,7 +61,7 @@
     badges={[
       { label: '⏱️ 5 min.', accent: 'green-bourgeon' },
       {
-        label: `🔥 +${Math.round(nombreOrganisation.current / 100) * 100} organisations ont fait le test`,
+        label: `🔥 +${nombreOrganisations ?? Math.round(nombreOrganisation.current / 100) * 100} organisations ont fait le test`,
         accent: 'green-bourgeon',
       },
     ]}

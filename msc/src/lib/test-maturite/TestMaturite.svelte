@@ -4,6 +4,7 @@
   import axios from '@anssi-portail/axios';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
+  import { enPropriétéWebC } from '@plateforme/webComponent';
   import { calculeIdNiveau } from '$lib/niveaux-maturite/calculeIdNiveau';
   import { utiliseProfil } from '$lib/stores/profil.store';
   import Alerte from '$lib/ui/Alerte.svelte';
@@ -25,16 +26,24 @@
 
   interface Props {
     mode?: 'autonome';
+    nombreOrganisations?: number;
+    sessionInitiale?: { code: string; organisateur: boolean; existe: boolean };
     urlBase?: string;
     navigue?: (
       destination: 'ma-maturite' | 'session-groupe' | `resultats-session-groupe?code=${string}`
     ) => void | Promise<void>;
   }
 
-  let { mode, urlBase = '', navigue = (destination) => window.location.assign(`/${destination}`) }: Props = $props();
+  let {
+    mode,
+    nombreOrganisations,
+    sessionInitiale,
+    urlBase = '',
+    navigue = (destination) => window.location.assign(`/${destination}`),
+  }: Props = $props();
 
   let afficheResultats = $state(false);
-  let introFaite = $state(false);
+  let introFaite = $derived(!!sessionInitiale);
 
   let secteur = $state('');
   let secteurEnErreur = $state(false);
@@ -48,8 +57,8 @@
   questionnaireStore.initialise();
 
   let reponseCourante: number | null = $state(null);
-  let codeSessionGroupe: string | undefined = $state();
-  let organisateurSession = $state(false);
+  let codeSessionGroupe = $derived(sessionInitiale?.code);
+  let organisateurSession = $derived(sessionInitiale?.organisateur ?? false);
 
   let contenuTest: HTMLElement | undefined = $state();
 
@@ -119,6 +128,14 @@
   });
 
   onMount(async () => {
+    if (sessionInitiale) {
+      if (!sessionInitiale.existe) {
+        alert('Code de session inconnu, vous allez être redirigé');
+        await navigue('session-groupe');
+      }
+      return;
+    }
+    if (nombreOrganisations !== undefined) return;
     const parametres = new URLSearchParams(window.location.search);
     codeSessionGroupe = parametres.get('session-groupe') ?? undefined;
     if (codeSessionGroupe) {
@@ -180,15 +197,15 @@
           <div class="propositions">
             <dsfr-radios-group
               value={reponseCourante}
-              radios={etapesTestMaturite[$questionnaireStore.questionCourante].propositions.map(
-                (proposition, index) => {
+              radios={enPropriétéWebC(
+                etapesTestMaturite[$questionnaireStore.questionCourante].propositions.map((proposition, index) => {
                   const valeur = index + 1;
                   return {
                     label: `${valeur}. ${proposition}`,
                     id: `radio-${valeur}`,
                     value: valeur,
                   };
-                }
+                })
               )}
               onvaluechanged={(e: CustomEvent<number>) => {
                 reponseCourante = e.detail;
@@ -253,7 +270,7 @@
     </div>
   </dsfr-container>
 {:else}
-  <IntroductionTestMaturite bind:introFaite {mode} {urlBase} />
+  <IntroductionTestMaturite bind:introFaite {mode} {urlBase} {nombreOrganisations} />
 {/if}
 
 <style lang="scss">
