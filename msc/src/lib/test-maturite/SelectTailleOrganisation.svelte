@@ -18,6 +18,7 @@
     optionDefautIntitule?: string;
     optionDefautSelectionnable?: boolean;
     urlBase?: string;
+    tranchesEffectif?: readonly TrancheEffectif[];
   };
   let {
     id = undefined,
@@ -26,18 +27,23 @@
     optionDefautIntitule = "Sélectionner une taille d'organisation",
     optionDefautSelectionnable = false,
     urlBase = '',
+    tranchesEffectif,
   }: Props = $props();
 
-  let options = $state<Option[]>([]);
-
-  onMount(async () => {
-    const reponse = await axios.get<TrancheEffectif[]>(`${urlBase}/api/annuaire/tranches-effectif`);
-    options = reponse.data
+  let entréesDistantes = $state<TrancheEffectif[]>([]);
+  const options: Option[] = $derived(
+    (tranchesEffectif ?? entréesDistantes)
       .filter((trancheEffectif) => trancheEffectif.code !== 'NN')
       .map((trancheEffectif) => ({
         valeur: trancheEffectif.code,
         libelle: trancheEffectif.libelle,
-      }));
+      }))
+  );
+
+  onMount(async () => {
+    if (tranchesEffectif) return;
+    const reponse = await axios.get<TrancheEffectif[]>(`${urlBase}/api/annuaire/tranches-effectif`);
+    entréesDistantes = reponse.data;
   });
 </script>
 

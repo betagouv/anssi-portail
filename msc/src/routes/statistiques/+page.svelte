@@ -1,10 +1,7 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
   import axios from '@anssi-portail/axios';
 
   import { niveauxMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.donnees';
-  import { récupèreStatistiquesMSC, type Statistiques } from '$lib/passerelles/statistiquesMSC';
   import type { RepartitionResultatsTestPourUnNiveau } from '$lib/test-maturite/ResultatsTest.type';
   import { construisSerie } from '$lib/test-maturite/resultatTest';
   import SelectRegion from '$lib/test-maturite/SelectRegion.svelte';
@@ -17,57 +14,44 @@
   import Heros from '$lib/ui/Heros.svelte';
   import IllustrationDragonPasDeResultat from '$lib/ui/IllustrationDragonPasDeResultat.svelte';
 
+  import type { PageProps } from './$types';
   import Tuile from './Tuile.svelte';
 
-  let statistiques: Statistiques | undefined = $state();
-  let serieNonFiltree: Serie = $state([]);
-  let serie: Serie = $state([]);
+  let { data }: PageProps = $props();
+  const statistiques = $derived(data.statistiques);
+  const serieNonFiltree = $derived(
+    niveauxMaturite.map(({ label, id }) => ({
+      libelle: label,
+      valeur: statistiques.testsMaturite.parNiveau[id],
+    }))
+  );
+  let serieFiltree: Serie = $state([]);
 
   let region = $state('');
   let secteur = $state('');
   let tailleOrganisation = $state('');
   const filtreActif = $derived(!!secteur || !!tailleOrganisation || !!region);
 
+  const serie = $derived(filtreActif ? serieFiltree : serieNonFiltree);
+
   $effect(() => {
-    void chargeRepartitionsDesResultats({
-      secteur,
-      region,
-      tailleOrganisation,
-    });
+    if (!filtreActif) return;
+    const parametres = new URLSearchParams({ secteur, tailleOrganisation, region });
+    const controleur = new AbortController();
+    void chargeRepartition(parametres, controleur.signal);
+    return () => controleur.abort();
   });
 
-  async function chargeRepartitionsDesResultats({
-    region,
-    secteur,
-    tailleOrganisation,
-  }: {
-    secteur: string;
-    tailleOrganisation: string;
-    region: string;
-  }) {
-    if (!filtreActif) {
-      serie = serieNonFiltree;
-      return;
+  async function chargeRepartition(parametres: URLSearchParams, signal: AbortSignal) {
+    try {
+      const reponse = await axios.get<RepartitionResultatsTestPourUnNiveau[]>(
+        '/api/repartition-resultats-test?' + parametres.toString(),
+        { signal }
+      );
+      serieFiltree = reponse.status === 204 ? [] : construisSerie({ repartitions: reponse.data, mode: 'absolu' });
+    } catch (erreur) {
+      if (!signal.aborted) throw erreur;
     }
-    const parametres = new URLSearchParams({
-      secteur,
-      tailleOrganisation,
-      region,
-    });
-    const reponse = await axios.get<RepartitionResultatsTestPourUnNiveau[]>(
-      '/api/repartition-resultats-test?' + parametres.toString()
-    );
-    if (reponse.status === 204) {
-      serie = [];
-      return;
-    }
-
-    const repartitions = reponse.data;
-
-    serie = construisSerie({
-      repartitions,
-      mode: 'absolu',
-    });
   }
 
   const reinitialiseLesFiltres = async () => {
@@ -75,15 +59,6 @@
     secteur = '';
     tailleOrganisation = '';
   };
-
-  onMount(async () => {
-    statistiques = await récupèreStatistiquesMSC();
-
-    for (const [idNiveau, valeur] of Object.entries(statistiques.testsMaturite.parNiveau)) {
-      const libelle = niveauxMaturite.find((niveau) => niveau.id === idNiveau)!.label;
-      serieNonFiltree.push({ libelle, valeur });
-    }
-  });
 </script>
 
 <div id="statistiques">
@@ -95,84 +70,83 @@
   />
 
   <dsfr-container class="statistiques">
-    {#if statistiques}
-      <div class="tuiles">
-        <Tuile
-          description="Utilisateurs inscrits"
-          image="stat-utilisateurs-inscrits"
-          mesure={statistiques.utilisateursInscrits}
-        />
-        <Tuile description="Tests cyber" image="stat-test-cyber" mesure={statistiques.testsRéalisés} />
-        <Tuile
-          description="Démarches de sécurisation"
-          image="stat-demarches-de-securisation"
-          mesure={statistiques.démarchesDeSécurisation}
-        />
+    <div class="tuiles">
+      <Tuile
+        description="Utilisateurs inscrits"
+        image="stat-utilisateurs-inscrits"
+        mesure={statistiques.utilisateursInscrits}
+      />
+      <Tuile description="Tests cyber" image="stat-test-cyber" mesure={statistiques.testsRéalisés} />
+      <Tuile
+        description="Démarches de sécurisation"
+        image="stat-demarches-de-securisation"
+        mesure={statistiques.démarchesDeSécurisation}
+      />
+    </div>
+    <div class="repartition">
+      <div>
+        <h2>Baromètre de la maturité cyber</h2>
+        <span class="description">
+          Répartition de la maturité cyber des organisations sur l’ensemble des tests réalisés.
+        </span>
       </div>
-      <div class="repartition">
-        <div>
-          <h2>Baromètre de la maturité cyber</h2>
-          <span class="description">
-            Répartition de la maturité cyber des organisations sur l’ensemble des tests réalisés.
-          </span>
-        </div>
-        <div class="filtres">
-          <p>Affinez les résultats en appliquant des filtres par secteur, région ou taille d’organisation.</p>
+      <div class="filtres">
+        <p>Affinez les résultats en appliquant des filtres par secteur, région ou taille d’organisation.</p>
 
-          <div class="champs">
-            <div class="champ-filtre">
-              <SelectSecteurActivite
-                bind:secteur
-                libelle="Secteur d'activité"
-                optionDefautIntitule="Tous les secteurs"
-                optionDefautSelectionnable
-              />
-            </div>
+        <div class="champs">
+          <div class="champ-filtre">
+            <SelectSecteurActivite
+              id="statistiques-secteur"
+              secteurs={data.secteurs}
+              bind:secteur
+              libelle="Secteur d'activité"
+              optionDefautIntitule="Tous les secteurs"
+              optionDefautSelectionnable
+            />
+          </div>
 
-            <div class="champ-filtre">
-              <SelectRegion
-                bind:region
-                libelle="Région"
-                optionDefautIntitule="Toutes les régions"
-                optionDefautSelectionnable
-              />
-            </div>
+          <div class="champ-filtre">
+            <SelectRegion
+              id="statistiques-region"
+              régions={data.régions}
+              bind:region
+              libelle="Région"
+              optionDefautIntitule="Toutes les régions"
+              optionDefautSelectionnable
+            />
+          </div>
 
-            <div class="champ-filtre">
-              <SelectTailleOrganisation
-                libelle="Taille de l'organisation"
-                bind:tailleOrganisation
-                optionDefautIntitule="Toutes les tailles d'organisation"
-                optionDefautSelectionnable
-              />
-            </div>
+          <div class="champ-filtre">
+            <SelectTailleOrganisation
+              id="statistiques-taille"
+              tranchesEffectif={data.tranchesEffectif}
+              libelle="Taille de l'organisation"
+              bind:tailleOrganisation
+              optionDefautIntitule="Toutes les tailles d'organisation"
+              optionDefautSelectionnable
+            />
           </div>
         </div>
-        {#if serie.length > 0}
-          <div class="donnees-graphiques">
-            <GraphiqueAnneau {serie} nomDeLaDonnee="tests réalisés" />
-            <LegendeAnneau {serie} />
-          </div>
-        {:else}
-          <section class="pas-assez-de-resultats">
-            <div class="contenu-section">
-              <IllustrationDragonPasDeResultat texteAlternatif="Pas assez de résultats" petit />
-              <h4>Pas de résultat 😔</h4>
-              <p>
-                Nous n’avons pas encore assez de données pour afficher une comparaison fiable avec les filtres
-                sélectionnés.
-              </p>
-              <Bouton
-                libelle="Réinitialiser les filtres"
-                type="tertiaire"
-                taille="md"
-                surClic={reinitialiseLesFiltres}
-              />
-            </div>
-          </section>
-        {/if}
       </div>
-    {/if}
+      {#if serie.length > 0}
+        <div class="donnees-graphiques">
+          <GraphiqueAnneau {serie} nomDeLaDonnee="tests réalisés" />
+          <LegendeAnneau {serie} />
+        </div>
+      {:else}
+        <section class="pas-assez-de-resultats">
+          <div class="contenu-section">
+            <IllustrationDragonPasDeResultat texteAlternatif="Pas assez de résultats" petit />
+            <h4>Pas de résultat 😔</h4>
+            <p>
+              Nous n’avons pas encore assez de données pour afficher une comparaison fiable avec les filtres
+              sélectionnés.
+            </p>
+            <Bouton libelle="Réinitialiser les filtres" type="tertiaire" taille="md" surClic={reinitialiseLesFiltres} />
+          </div>
+        </section>
+      {/if}
+    </div>
   </dsfr-container>
 </div>
 

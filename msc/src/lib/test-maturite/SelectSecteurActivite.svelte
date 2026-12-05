@@ -18,6 +18,7 @@
     optionDefautIntitule?: string;
     optionDefautSelectionnable?: boolean;
     urlBase?: string;
+    secteurs?: readonly SecteurActivite[];
   };
 
   let {
@@ -27,16 +28,21 @@
     optionDefautIntitule = "Sélectionner un secteur d'activité",
     optionDefautSelectionnable = false,
     urlBase = '',
+    secteurs,
   }: Props = $props();
 
-  let options = $state<Option[]>([]);
-
-  onMount(async () => {
-    const reponse = await axios.get<SecteurActivite[]>(`${urlBase}/api/annuaire/secteurs-activite`);
-    options = reponse.data.map((secteur) => ({
+  let entréesDistantes = $state<SecteurActivite[]>([]);
+  const options: Option[] = $derived(
+    (secteurs ?? entréesDistantes).map((secteur) => ({
       valeur: secteur.code,
       libelle: secteur.libelle,
-    }));
+    }))
+  );
+
+  onMount(async () => {
+    if (secteurs) return;
+    const reponse = await axios.get<SecteurActivite[]>(`${urlBase}/api/annuaire/secteurs-activite`);
+    entréesDistantes = reponse.data;
   });
 </script>
 
