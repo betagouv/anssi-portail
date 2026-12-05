@@ -49,7 +49,7 @@ export interface ContexteMSC {
   consulteParcours: (url: URL, id?: string) => Promise<Response | undefined>;
   chargeUtilisateurAPI: () => Promise<Response | undefined>;
   chargeSitemap: () => Promise<string>;
-  campagneTéléchargée: (requête: Request) => Promise<Response>;
+  campagneTéléchargée: (avecLogo: boolean) => Promise<boolean>;
   chargeDocumentPublic: (
     requête: Request,
     nom: string,

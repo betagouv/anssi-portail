@@ -6,12 +6,12 @@ import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 
 import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
-import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
 
 import { annuaire } from './application/annuaire/annuaire.js';
 import { proConnect } from './application/authentification/proConnect.js';
 import { comptes as opérationsComptes } from './application/comptes/comptes.js';
 import { contenus } from './application/contenus/contenus.js';
+import { campagneTéléchargée } from './application/evenements/campagneTelechargee.js';
 import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
 import { documentsGuide } from './application/guides/documentsGuide.js';
@@ -132,7 +132,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       nis2,
       comptes,
       chargeSitemap,
-      campagneTéléchargée: (requête) => traceTéléchargement(requête, utilisateurCourant),
+      campagneTéléchargée: (avecLogo) => traceTéléchargement(avecLogo, utilisateurCourant),
       chargeDocumentPublic: documentPublic,
       documentsGuide: {
         ...gestionDocuments,
