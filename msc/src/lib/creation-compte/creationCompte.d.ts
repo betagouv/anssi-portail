@@ -1,10 +1,10 @@
-import type { Organisation } from '$lib/ui/formulaire/SelectionOrganisation.types';
+import type { Organisation } from '../ui/formulaire/SelectionOrganisation.types.js';
 
 export type InformationsProfessionnelles = {
   prenom: string;
   nom: string;
   email: string;
-  organisation?: Organisation;
+  organisation?: Pick<Organisation, 'nom' | 'siret'> & { departement: string | null };
   telephone?: string;
   domainesSpecialite?: string[];
 };

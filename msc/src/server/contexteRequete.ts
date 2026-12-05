@@ -5,7 +5,6 @@ import { apiDocumentsGuide } from '@api/guides/apiDocumentsGuide.js';
 import { apiParcours } from '@api/mesures/apiParcours.js';
 import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
-import { apiComptes } from '@api/msc/apiComptes.js';
 import { apiNis2 } from '@api/nis2/apiNis2.js';
 import { apiOutils } from '@api/outils/apiOutils.js';
 import { previsionMaintenance } from '@api/previsionMaintenance.js';
@@ -19,6 +18,7 @@ import type { Utilisateur } from '@metier/utilisateur.js';
 
 import { annuaire } from './application/annuaire/annuaire.js';
 import { proConnect } from './application/authentification/proConnect.js';
+import { comptes as opérationsComptes } from './application/comptes/comptes.js';
 import { contenus } from './application/contenus/contenus.js';
 import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
@@ -38,7 +38,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
   const contenusMSC = contenus(configuration);
   const favorisMSC = favoris(configuration);
   const nis2 = apiNis2(configuration);
-  const comptes = apiComptes(configuration);
+  const comptes = opérationsComptes(configuration);
   const chargeSitemap = sitemap(configuration);
   const traceTéléchargement = campagneTéléchargée(configuration);
   const documentPublic = chargeDocumentPublic(configuration);

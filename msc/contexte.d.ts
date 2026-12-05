@@ -1,10 +1,12 @@
 import type { SanteGuides } from './src/lib/catalogue/santeGuide.js';
+import type { InformationsProfessionnelles } from './src/lib/creation-compte/creationCompte.js';
 import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
 import type { Mesure, Module } from './src/lib/parcours-securisation/mesures/mesure.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
+import type { CréationCompte } from './src/server/application/comptes/creationCompte.js';
 import type { DemandeDiagnostic } from './src/server/application/mon-aide-cyber/demandeAide.js';
 import type { Article } from './src/server/metier/blog/article.js';
 import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
@@ -14,6 +16,9 @@ import type { FiltresObservatoire } from './src/server/metier/observatoire.js';
 export interface RequêteAvecContexte {
   msc?: { statutRendu: number; readonly contexte: ContexteMSC };
 }
+
+export type SuiviCréationCompte =
+  { campagne?: string; source?: string; parcoursDestination?: 'allégé' | 'complet' } | undefined;
 
 export interface ContexteMSC {
   prépareConnexion: () => void;
@@ -34,8 +39,11 @@ export interface ContexteMSC {
   créeDemandeAide: (demande: DemandeDiagnostic) => Promise<void>;
   listeFinancements: () => Promise<RésuméFinancement[]>;
   comptes: {
-    créeCompte: (requête: Request, paramètres: URLSearchParams) => Promise<Response>;
-    informationsCréation: (jetons: string[]) => Promise<Response>;
+    créeCompte: (
+      données: CréationCompte,
+      suivi: SuiviCréationCompte
+    ) => Promise<'créé' | 'déjà-existant' | 'jeton-invalide' | 'échec'>;
+    informationsCréation: (jeton: string) => Promise<InformationsProfessionnelles | undefined>;
   };
   parcours: {
     chargeMesure: (id: string) => Promise<Mesure | undefined>;

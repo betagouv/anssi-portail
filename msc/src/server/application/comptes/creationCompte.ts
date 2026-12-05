@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { schemas } from '../http/schemas.js';
+import { schemas } from '../../http/schemas.js';
 
 export const schemaRessourceUtilisateurs = z.strictObject({
   token: z.string().nonempty('Le token est invalide'),
@@ -13,3 +13,5 @@ export const schemaRessourceUtilisateurs = z.strictObject({
   infolettreAcceptee: z.boolean("L'acceptation de l'infolettre est invalide"),
   pixelDeSuiviAccepté: z.boolean("L'acceptation du pixel de suivi"),
 });
+
+export type CréationCompte = z.output<typeof schemaRessourceUtilisateurs>;
