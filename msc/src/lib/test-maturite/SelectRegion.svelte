@@ -14,6 +14,7 @@
     optionDefautIntitule?: string;
     optionDefautSelectionnable?: boolean;
     urlBase?: string;
+    régions?: readonly Region[];
   };
 
   let {
@@ -24,6 +25,7 @@
     optionDefautIntitule = 'Sélectionner une région / un territoire',
     optionDefautSelectionnable = false,
     urlBase = '',
+    régions,
   }: Props = $props();
 
   type Region = {
@@ -31,16 +33,20 @@
     nom: string;
   };
 
-  let options = $state<Option[]>([]);
-
   const messageErreur = $derived(enErreur ? 'Veuillez saisir une région / un territoire' : undefined);
 
-  onMount(async () => {
-    const reponse = await axios.get<Region[]>(`${urlBase}/api/annuaire/regions`);
-    options = reponse.data.map((region) => ({
+  let entréesDistantes = $state<Region[]>([]);
+  const options: Option[] = $derived(
+    (régions ?? entréesDistantes).map((region) => ({
       valeur: region.codeIso,
       libelle: region.nom,
-    }));
+    }))
+  );
+
+  onMount(async () => {
+    if (régions) return;
+    const reponse = await axios.get<Region[]>(`${urlBase}/api/annuaire/regions`);
+    entréesDistantes = reponse.data;
   });
 </script>
 

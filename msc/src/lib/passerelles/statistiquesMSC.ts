@@ -1,6 +1,6 @@
 import axios from '@anssi-portail/axios';
 
-type APIStatistiques = {
+export type APIStatistiques = {
   utilisateursInscrits: number;
   testsMaturite: {
     total: number;
@@ -26,32 +26,21 @@ type APIStatistiques = {
 
 export type Statistiques = {
   utilisateursInscrits: number;
-  testsMaturite: {
-    total: number;
-    parNiveau: {
-      insuffisant: number;
-      emergent: number;
-      intermediaire: number;
-      confirme: number;
-      optimal: number;
-    };
-  };
+  testsMaturite: APIStatistiques['testsMaturite'];
   satisfactionUtilisateur: number;
   testsRéalisés: number;
   démarchesDeSécurisation: number;
   démarchesDeSécurisationArrondies: number;
 };
 
-export const récupèreStatistiquesMSC = async (options?: { urlBase: string }): Promise<Statistiques> => {
-  const réponse = await axios.get<APIStatistiques>(`${options?.urlBase ?? ''}/api/statistiques`);
-  const {
-    utilisateursInscrits,
-    testsMaturite,
-    diagnosticsCyber,
-    satisfactionUtilisateur,
-    miniTests,
-    parcoursSécurisation,
-  } = réponse.data;
+export const présenteStatistiques = ({
+  utilisateursInscrits,
+  testsMaturite,
+  diagnosticsCyber,
+  satisfactionUtilisateur,
+  miniTests,
+  parcoursSécurisation,
+}: APIStatistiques): Statistiques => {
   const testsRéalisés = miniTests.vraiFaux + testsMaturite.total + miniTests.exposition + miniTests.reflexesCyber;
   const démarchesDeSécurisation = diagnosticsCyber + parcoursSécurisation.nombreDémarrés;
   return {
@@ -62,4 +51,9 @@ export const récupèreStatistiquesMSC = async (options?: { urlBase: string }): 
     démarchesDeSécurisation,
     démarchesDeSécurisationArrondies: Math.floor(démarchesDeSécurisation / 100) * 100,
   };
+};
+
+export const récupèreStatistiquesMSC = async (options?: { urlBase: string }): Promise<Statistiques> => {
+  const réponse = await axios.get<APIStatistiques>(`${options?.urlBase ?? ''}/api/statistiques`);
+  return présenteStatistiques(réponse.data);
 };

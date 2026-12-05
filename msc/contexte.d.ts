@@ -2,6 +2,7 @@ import type { SanteGuides } from './src/lib/catalogue/santeGuide.js';
 import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
+import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 import type { Article } from './src/server/metier/blog/article.js';
 import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
@@ -96,13 +97,13 @@ export interface ContexteMSC {
   };
   annuaire: {
     departements: unknown;
-    régions: unknown;
-    secteurs: unknown;
-    tranchesEffectifEtablissement: unknown;
+    régions: readonly { codeIso: string; nom: string }[];
+    secteurs: readonly { code: string; libelle: string }[];
+    tranchesEffectifEtablissement: readonly { code: string; libelle: string }[];
     chercheOrganisations: (url: URL) => Promise<{ suggestions: unknown[] } | undefined>;
   };
   chargeExigencesNis2: () => Promise<unknown[]>;
-  chargeStatistiques: () => Promise<unknown>;
+  chargeStatistiques: () => Promise<APIStatistiques>;
   chargeSantéGuides: () => Promise<SanteGuides>;
   chargeObservatoire: (paramètres: URLSearchParams) => Promise<{ erreurs: unknown } | { données: unknown }>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;
