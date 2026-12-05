@@ -1,5 +1,6 @@
 import type { GuideDocumentaire } from './src/lib/catalogue/Guide.types.js';
 import type { SanteGuides } from './src/lib/catalogue/santeGuide.js';
+import type { ContactsInitiaux } from './src/lib/contacts/contacts.type.js';
 import type { InformationsProfessionnelles } from './src/lib/creation-compte/creationCompte.js';
 import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
@@ -9,7 +10,7 @@ import type { IdNiveau } from './src/lib/niveaux-maturite/NiveauxMaturite.type.j
 import type { Mesure, Module, PriseEnCompteRéponseApi } from './src/lib/parcours-securisation/mesures/mesure.js';
 import type { APIObservatoire } from './src/lib/passerelles/observatoire.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
-import type { ProfilNavigation } from './src/lib/stores/profil.js';
+import type { Profil, ProfilNavigation } from './src/lib/stores/profil.js';
 import type {
   InfosOrganisation,
   RepartitionResultatsTestPourUnNiveau,
@@ -146,7 +147,7 @@ export interface ContexteMSC {
     exporteCsv: (source: Referentiel, cible: Referentiel, langue: Langue) => Promise<string>;
     exigences: (source: Referentiel, cible: Referentiel) => Promise<Exigence[]>;
   };
-  chargeProfil: () => Promise<unknown>;
+  chargeProfil: () => Promise<Partial<Profil>>;
   favoris: {
     liste: () => Promise<{ ids: string[]; idListeFavoris?: string } | undefined>;
     ajoute: (idItemCyber: string) => Promise<boolean>;
@@ -160,12 +161,12 @@ export interface ContexteMSC {
   };
   contenus: {
     commenteArticle: (slug: string, retour: 'POSITIF' | 'NEGATIF', commentaire?: string) => Promise<boolean>;
-    chargeContacts: () => Promise<unknown>;
+    chargeContacts: () => Promise<ContactsInitiaux>;
     guidesPubliés: (mode?: 'travail') => Promise<GuideDocumentaire[]>;
     guidesDeMêmesCollections: (slug: string) => Promise<GuideDocumentaire[] | undefined>;
     contacts: (
       région?: string
-    ) => Promise<{ contactsInitiaux: unknown; regionInitiale: string; seo?: Métadonnées } | undefined>;
+    ) => Promise<{ contactsInitiaux: ContactsInitiaux; regionInitiale: string; seo?: Métadonnées } | undefined>;
     guide: (id: string) => Promise<{ publié: boolean; guideInitial: GuideDocumentaire; seo: Métadonnées } | undefined>;
     financement: (id: string) => Promise<{ financementInitial: Financement; seo: Métadonnées } | undefined>;
     articles: () => Promise<RésuméArticle[]>;

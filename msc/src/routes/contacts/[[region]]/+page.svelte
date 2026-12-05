@@ -6,7 +6,7 @@
   import CarteContactCSIRT from '$lib/contacts/CarteContactCSIRT.svelte';
   import CarteContactNational from '$lib/contacts/CarteContactNational.svelte';
   import CarteContactSectoriel from '$lib/contacts/CarteContactSectoriel.svelte';
-  import { estCodeRegion, type ContactsInitiaux } from '$lib/contacts/contacts.type';
+  import { estCodeRegion } from '$lib/contacts/contacts.type';
   import { creeLeFragmentDeNavigation } from '$lib/navigation/fragmentDeNavigation.svelte';
   import { utiliseProfil } from '$lib/stores/profil.store';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
@@ -21,7 +21,7 @@
   const profilStore = utiliseProfil();
 
   const { data }: PageProps = $props();
-  const contactsInitiaux = $derived(data.contactsInitiaux as ContactsInitiaux);
+  const contactsInitiaux = $derived(data.contactsInitiaux);
   let regionSelectionnee = $derived(data.regionInitiale ?? '');
   let secteurSelectionne: string = $state('');
 
