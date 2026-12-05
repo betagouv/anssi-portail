@@ -3,7 +3,6 @@ import type { SanteGuides } from './src/lib/catalogue/santeGuide.js';
 import type { ContactsInitiaux } from './src/lib/contacts/contacts.type.js';
 import type { InformationsProfessionnelles } from './src/lib/creation-compte/creationCompte.js';
 import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
-import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
 import type { EtatQuestionnaire } from './src/lib/nis2-simulateur/metier/EtatQuestionnaire.js';
 import type { IdNiveau } from './src/lib/niveaux-maturite/NiveauxMaturite.type.js';
@@ -184,7 +183,7 @@ export interface ContexteMSC {
   chargeStatistiques: () => Promise<APIStatistiques>;
   chargeSantéGuides: () => Promise<SanteGuides>;
   chargeObservatoire: (filtres: FiltresObservatoire) => Promise<APIObservatoire>;
-  chargeKitRelais: () => Promise<KitRelais | undefined>;
+  chargeKitRelais: () => Promise<Article | undefined>;
   sessionAuthentifiée: boolean;
   proConnect: {
     commenceConnexion: () => Promise<{ url: string; state: string; nonce: string }>;
