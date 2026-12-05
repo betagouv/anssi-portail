@@ -6,7 +6,7 @@ const importOrder = [
   '',
   '^@plateforme/',
   '^@metier/',
-  '^@(api|bus|http|infra)/',
+  '^@(bus|http|infra)/',
   '^\\$lib/',
   '',
   '^[.]',
