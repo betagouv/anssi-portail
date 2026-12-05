@@ -1,4 +1,4 @@
-import { réponseTexte } from '#server/reponsesHttp';
+import { réponseTexte } from '#server/http/reponsesHttp';
 
 import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 

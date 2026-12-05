@@ -1,4 +1,4 @@
-import { réponseJson } from '#server/reponsesHttp';
+import { réponseJson } from '#server/http/reponsesHttp';
 
 import type { RequestHandler } from './$types';
 
