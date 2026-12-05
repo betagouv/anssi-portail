@@ -1,5 +1,4 @@
 import type { ServerResponse } from 'node:http';
-import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
 import jsonwebtoken from 'jsonwebtoken';
 
 import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
@@ -12,6 +11,7 @@ import { annuaire } from './application/annuaire/annuaire.js';
 import { proConnect } from './application/authentification/proConnect.js';
 import { comptes as opérationsComptes } from './application/comptes/comptes.js';
 import { contenus } from './application/contenus/contenus.js';
+import { campagneTéléchargée } from './application/evenements/campagneTelechargee.js';
 import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
 import { documentsGuide } from './application/guides/documentsGuide.js';
@@ -125,7 +125,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       nis2,
       comptes,
       chargeSitemap,
-      campagneTéléchargée: async (requête) => traceTéléchargement(requête, await utilisateurAuthentifié()),
+      campagneTéléchargée: async (avecLogo) => traceTéléchargement(avecLogo, await utilisateurAuthentifié()),
       chargeDocumentPublic: documentPublic,
       documentsGuide: {
         ...gestionDocuments,
