@@ -8,3 +8,5 @@ export const schemaPostRéponsesRéflexesCyber = z.strictObject({
   réflexe: z.enum(['bon', 'mauvais', 'aucun']),
   score: z.string().max(3),
 });
+
+export type RéponseRéflexesCyber = z.output<typeof schemaPostRéponsesRéflexesCyber>;

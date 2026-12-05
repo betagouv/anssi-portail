@@ -1,5 +1,5 @@
 import type { Server } from 'node:http';
-import { NOMBRE_DE_MAILS_HAMEÇONNAGE } from '@api/mini-tests/hameconnage/ressourceReponsesHameconnage.schema.js';
+import { NOMBRE_DE_MAILS_HAMEÇONNAGE } from '#server/application/mini-tests/reponseHameconnage';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxRapporteur } from '#tests/support/fauxObjets';

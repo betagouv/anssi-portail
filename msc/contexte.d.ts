@@ -15,12 +15,18 @@ import type {
 } from './src/lib/test-maturite/ResultatsTest.type.js';
 import type { ReponseCreationSessionGroupe, ResultatSession } from './src/lib/test-maturite/SessionGroupe.js';
 import type { CréationCompte } from './src/server/application/comptes/creationCompte.js';
+import type { SaisieRéaction } from './src/server/application/mini-tests/reaction.js';
+import type { RéponseHameçonnage } from './src/server/application/mini-tests/reponseHameconnage.js';
+import type { RéponseRéflexesCyber } from './src/server/application/mini-tests/reponseReflexesCyber.js';
+import type { RéponseVraiFaux } from './src/server/application/mini-tests/reponseVraiFaux.js';
 import type { SaisieRésultatMaturité } from './src/server/application/mini-tests/resultatMaturite.js';
+import type { SaisieTestExposition } from './src/server/application/mini-tests/testExposition.js';
 import type { DemandeDiagnostic } from './src/server/application/mon-aide-cyber/demandeAide.js';
 import type { SaisieAvisParcours } from './src/server/application/parcours/avis.js';
 import type { Article } from './src/server/metier/blog/article.js';
 import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
 import type { AvisUtilisateur, RetourExperience } from './src/server/metier/messagerieInstantanee.js';
+import type { QuestionVraieFausse } from './src/server/metier/mini-tests/vrai-faux/questionVraieFausse.js';
 import type { Exigence, Langue, Referentiel } from './src/server/metier/nis2/exigence.js';
 import type { FiltresObservatoire } from './src/server/metier/observatoire.js';
 
@@ -114,12 +120,20 @@ export interface ContexteMSC {
   };
   miniTests: {
     compteursEtRéactions: () => Promise<StatistiquesMiniTests>;
-    questionsVraiFaux: () => Promise<Response>;
-    chargeRésultats: () => Promise<Response>;
-    soumetRéponse: (requête: Request, miniTest: string) => Promise<Response>;
-    soumetTestExposition: (requête: Request) => Promise<Response>;
-    commente: (requête: Request, miniTest: string) => Promise<Response>;
-    ajusteRéaction: (paramètres: Record<string, string>, action: 'ajoute' | 'retire') => Promise<Response>;
+    questionsVraiFaux: () => Promise<QuestionVraieFausse[]>;
+    chargeRésultats: () => Promise<
+      | ({ maturité: { réalisé: boolean; niveau?: IdNiveau } } & Record<
+          'vraiFaux' | 'exposition' | 'hameçonnage' | 'réflexesCyber',
+          { réalisé: boolean }
+        >)
+      | undefined
+    >;
+    soumetRéponseVraiFaux: (saisie: RéponseVraiFaux) => Promise<void>;
+    soumetRéponseRéflexesCyber: (saisie: RéponseRéflexesCyber) => Promise<void>;
+    soumetRéponseHameçonnage: (saisie: RéponseHameçonnage) => Promise<void>;
+    soumetTestExposition: (saisie: SaisieTestExposition) => Promise<void>;
+    commente: (miniTest: string, retour: 'POSITIF' | 'NEGATIF', commentaire?: string) => Promise<boolean>;
+    ajusteRéaction: (saisie: SaisieRéaction, action: 'ajoute' | 'retire') => Promise<boolean>;
   };
   outils: {
     télécharge: (nom: string) => Promise<Téléchargement | undefined | null>;

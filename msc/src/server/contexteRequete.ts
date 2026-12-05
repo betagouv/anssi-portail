@@ -7,7 +7,6 @@ import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
-import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 
 import { annuaire } from './application/annuaire/annuaire.js';
 import { proConnect } from './application/authentification/proConnect.js';
@@ -18,6 +17,7 @@ import { listeFinancements } from './application/financements/listeFinancements.
 import { documentsGuide } from './application/guides/documentsGuide.js';
 import { previsionMaintenance } from './application/maintenance/previsionMaintenance.js';
 import { opérationsMaturité } from './application/mini-tests/maturite.js';
+import { opérationsMiniTests } from './application/mini-tests/operationsMiniTests.js';
 import { creeDemandeAide } from './application/mon-aide-cyber/creeDemandeAide.js';
 import { opérationsNis2 } from './application/nis2/nis2.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
@@ -46,7 +46,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
   const créeDemandeAide = creeDemandeAide(configuration);
   const financements = listeFinancements(configuration);
   const parcours = opérationsParcours(configuration);
-  const miniTests = apiMiniTests(configuration);
+  const miniTests = opérationsMiniTests(configuration);
   const maturité = opérationsMaturité(configuration);
   const outilsMSC = outils(configuration);
   const publicationsMSC = publications(configuration);
@@ -160,8 +160,10 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       },
       miniTests: {
         ...miniTests,
-        soumetRéponse: (requête, test) => miniTests.soumetRéponse(requête, test, utilisateurCourant),
-        soumetTestExposition: (requête) => miniTests.soumetTestExposition(requête, utilisateurCourant),
+        soumetRéponseVraiFaux: (saisie) => miniTests.soumetRéponseVraiFaux(saisie, utilisateurCourant),
+        soumetRéponseRéflexesCyber: (saisie) => miniTests.soumetRéponseRéflexesCyber(saisie, utilisateurCourant),
+        soumetRéponseHameçonnage: (saisie) => miniTests.soumetRéponseHameçonnage(saisie, utilisateurCourant),
+        soumetTestExposition: (saisie) => miniTests.soumetTestExposition(saisie, utilisateurCourant),
         chargeRésultats: () => miniTests.chargeRésultats(utilisateurCourant),
       },
       outils: {
