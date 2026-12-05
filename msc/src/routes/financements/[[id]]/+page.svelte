@@ -12,6 +12,6 @@
       <DetailsFinancement financement={data.financementInitial} />
     {/key}
   {:else}
-    <ListeDesFinancements financements={data.financements} />
+    <ListeDesFinancements financements={data.financements} régions={data.régions} />
   {/if}
 </div>

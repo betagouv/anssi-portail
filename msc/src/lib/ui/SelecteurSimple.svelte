@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+
   import { enPropriétéWebC } from '@plateforme/webComponent';
 
   import type { Option } from './SelecteurSimple';
@@ -26,6 +28,11 @@
     options,
     valeurSelectionnee = $bindable(),
   }: Props = $props();
+
+  let prêt = $state(false);
+  onMount(() => {
+    prêt = true;
+  });
 </script>
 
 <dsfr-select
@@ -39,5 +46,6 @@
   placeholderDisabled={!optionDefautSelectionnable}
   status={enErreur ? 'error' : undefined}
   value={valeurSelectionnee}
+  disabled={!prêt}
 >
 </dsfr-select>

@@ -1,15 +1,16 @@
 <script lang="ts">
-  import SelectRegion from '$lib/test-maturite/SelectRegion.svelte';
+  import SelectRegion, { type Région } from '$lib/test-maturite/SelectRegion.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
 
   import SelectSecteurContacts from './SelectSecteurContacts.svelte';
 
   interface Props {
+    régions: readonly Région[];
     regionSelectionnee: string;
     secteurSelectionne: string;
   }
 
-  let { regionSelectionnee = $bindable(), secteurSelectionne = $bindable() }: Props = $props();
+  let { régions, regionSelectionnee = $bindable(), secteurSelectionne = $bindable() }: Props = $props();
 
   const reinitialiseFiltres = () => {
     regionSelectionnee = '';
@@ -20,6 +21,7 @@
 <fieldset class="filtres regions">
   <legend>Région et territoire</legend>
   <SelectRegion
+    {régions}
     libelle="Sélectionner une région / un territoire"
     bind:region={regionSelectionnee}
     optionDefautSelectionnable

@@ -8,6 +8,7 @@
   import { rechercheParRegion } from '$lib/financements/stores/rechercheParRegion.store';
   import { rechercheParTypeFinancement } from '$lib/financements/stores/rechercheParTypeFinancement.store';
   import { rechercheParTypeOrganisation } from '$lib/financements/stores/rechercheParTypeOrganisation.store';
+  import type { Région } from '$lib/test-maturite/SelectRegion.svelte';
   import { utiliseProfil } from '$lib/stores/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
@@ -21,7 +22,7 @@
 
   const profil = utiliseProfil();
 
-  const { financements }: { financements: RésuméFinancement[] } = $props();
+  const { financements, régions }: { financements: RésuméFinancement[]; régions: readonly Région[] } = $props();
   const financementsFiltre = filtreLesFinancements(toStore(() => financements));
 
   const estConnecte = $derived(!!$profil);
@@ -45,6 +46,7 @@
 
 <FiltresMobile filtreActif={$financementsFiltre.filtreActif}>
   <FiltresFinancements
+    {régions}
     typesOrganisation={$financementsFiltre.typesOrganisation}
     typesFinancement={$financementsFiltre.typesFinancement}
     {estConnecte}
@@ -60,6 +62,7 @@
       <div class="contenu">
         <FiltresBureau filtreActif={$financementsFiltre.filtreActif}>
           <FiltresFinancements
+            {régions}
             typesOrganisation={$financementsFiltre.typesOrganisation}
             typesFinancement={$financementsFiltre.typesFinancement}
             {estConnecte}
