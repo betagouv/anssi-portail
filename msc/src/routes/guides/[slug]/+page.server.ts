@@ -1,5 +1,7 @@
 import { error } from '@sveltejs/kit';
 
+import { CollectionGuide, type Guide } from '$lib/catalogue/Guide.types';
+import { guidePourCarteItem } from '$lib/catalogue/guides/guide';
 import { estFavoriDePage } from '$lib/favoris/estFavoriDePage.server';
 import { chargeNombreOrganisationsAccompagnées } from '$lib/passerelles/statistiquesDePage.server';
 
@@ -27,10 +29,26 @@ const parcoursParGuide = new Map<string, 'allégé' | 'complet'>([
 export const load: PageServerLoad = async ({ locals, params }) => {
   const page = await locals.contenus.guide(params.slug);
   if (!page) error(404);
-  const parcours = page.guideInitial ? parcoursParGuide.get('/guides/' + params.slug) : undefined;
+  if (!page.publié) return { seo: page.seo };
+
+  const guide = guidePourCarteItem(page.guideInitial as Guide);
+  const aDesCollections = guide.collections.some((collection) => collection !== CollectionGuide.AUTRE);
+  let guidesDeMêmesCollections: Guide[] | undefined;
+  if (aDesCollections) {
+    try {
+      const guides = await locals.contenus.guidesDeMêmesCollections(params.slug);
+      guidesDeMêmesCollections = ((guides ?? []) as Guide[]).map(guidePourCarteItem);
+    } catch (erreur) {
+      locals.rapporteur.erreur(erreur, 'Chargement des guides des mêmes collections');
+      guidesDeMêmesCollections = [];
+    }
+  }
+  const parcours = parcoursParGuide.get(guide.id);
   return {
-    ...page,
-    estFavori: !!page.guideInitial && (await estFavoriDePage('/guides/' + params.slug, locals)),
+    seo: page.seo,
+    guide,
+    guidesDeMêmesCollections,
+    estFavori: await estFavoriDePage(guide.id, locals),
     parcours,
     organisationsAccompagnées: parcours ? await chargeNombreOrganisationsAccompagnées(locals) : undefined,
   };
