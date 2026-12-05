@@ -1,15 +1,12 @@
 <script lang="ts">
-  import { page } from '$app/state';
-  import { getAbortSignal } from 'svelte';
+  import { afterNavigate } from '$app/navigation';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import { enPropriétéWebC } from '@plateforme/webComponent';
-  import { CollectionGuide, type Guide } from '$lib/catalogue/Guide.types';
   import BadgesDeCollections from '$lib/catalogue/guides/BadgesDeCollections.svelte';
-  import { decodeEntitesHtml, guidePourCarteItem } from '$lib/catalogue/guides/guide';
+  import { decodeEntitesHtml } from '$lib/catalogue/guides/guide';
   import InciteASAbonner from '$lib/catalogue/guides/InciteASAbonner.svelte';
   import PopoverLienVersParcoursComplet from '$lib/catalogue/guides/PopoverLienVersParcoursComplet.svelte';
-  import { chargeGuidesDansLeStore, guidesStore } from '$lib/catalogue/stores/guides/guides.store';
   import BoutonFavori from '$lib/favoris/BoutonFavori.svelte';
   import { utiliseProfil } from '$lib/stores/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
@@ -28,10 +25,8 @@
   const profilStore = utiliseProfil();
 
   const { data }: PageProps = $props();
-  const guideInitial = $derived(data.guideInitial ? guidePourCarteItem(data.guideInitial as Guide) : undefined);
-  let guide = $derived(guideInitial);
+  const guide = $derived(data.guide);
   let itemMenuActif = $state('#presentation');
-  let chargementEnCours = $state(false);
 
   async function copierLeLienCourt() {
     if (guide?.lienCourt) {
@@ -40,20 +35,10 @@
     }
   }
 
-  $effect(() => {
-    const chemin = guideInitial?.id ?? page.url.pathname;
-    const signal = getAbortSignal();
-    itemMenuActif = window.location.hash || '#presentation';
-    chargementEnCours = true;
-    void chargeGuidesDansLeStore()
-      .then(() => {
-        if (!signal.aborted) guide = $guidesStore.find((g) => g.id === chemin);
-      })
-      .finally(() => {
-        if (!signal.aborted) chargementEnCours = false;
-      });
+  afterNavigate(({ to }) => {
+    itemMenuActif = to?.url.hash || '#presentation';
   });
-  const aDesCollections = $derived(guide && guide.collections.filter((c) => c !== CollectionGuide.AUTRE).length > 0);
+
   const descriptionAspetisee = $derived(aseptiseHtml(guide?.description ?? ''));
   const propriétésFilAriane: PropriétésFilAriane = $derived({
     feuille: guide?.nom ?? '',
@@ -62,7 +47,7 @@
 
   let itemsMenu = $derived([
     { id: 'presentation', label: 'Présentation', href: '#presentation', isCollapsible: 'false', type: 'link' },
-    ...(aDesCollections
+    ...(data.guidesDeMêmesCollections
       ? [
           {
             id: 'collection',
@@ -194,10 +179,10 @@
               <BoutonsDocumentsGuide {guide} autoriseMultiple />
             </section>
 
-            {#if aDesCollections}
+            {#if data.guidesDeMêmesCollections}
               <section class="collections" id="collection">
                 <h2>Dans la même collection</h2>
-                <ListeGuideMemeCollection {guide} />
+                <ListeGuideMemeCollection guides={data.guidesDeMêmesCollections} />
               </section>
             {/if}
 
@@ -212,7 +197,7 @@
       {:else if guidesAyantUnPopoverParcoursComplet.has(guide.id)}
         <PopoverLienVersParcoursComplet />
       {/if}
-    {:else if !chargementEnCours}
+    {:else}
       <dsfr-container>
         <div class="non-trouve">
           <h1>Guide introuvable</h1>
