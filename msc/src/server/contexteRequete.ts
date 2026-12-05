@@ -10,7 +10,6 @@ import { apiComptes } from '@api/msc/apiComptes.js';
 import { apiNis2 } from '@api/nis2/apiNis2.js';
 import { apiOutils } from '@api/outils/apiOutils.js';
 import { previsionMaintenance } from '@api/previsionMaintenance.js';
-import { sitemap } from '@api/sitemap.js';
 import jsonwebtoken from 'jsonwebtoken';
 
 import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
@@ -27,6 +26,7 @@ import { listeFinancements } from './application/financements/listeFinancements.
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
 import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
 import { publications } from './application/publications/publications.js';
+import { sitemap } from './application/sitemap/chargeSitemap.js';
 import { chargeProfil } from './application/utilisateurs/chargeProfil.js';
 import type { ConfigurationServeur } from './configurationServeur.js';
 import type { RequêteMSC } from './http/requete.js';

@@ -4,7 +4,7 @@ import { SitemapStream, streamToPromise } from 'sitemap';
 import fiches from '@anssi-portail/msc/fiches.json' with { type: 'json' };
 import pagesKit from '@anssi-portail/msc/pages.json' with { type: 'json' };
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 
 const pagesStatiquesDuSitemap = [
   'catalogue',
@@ -71,7 +71,7 @@ export const sitemap = (configuration: ConfigurationServeur) => {
       contenu = undefined;
       throw erreur;
     });
-    return new Response(await contenu, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+    return contenu;
   };
 };
 
