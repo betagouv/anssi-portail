@@ -39,9 +39,16 @@ export interface ContexteMSC {
     bucket: 'GUIDES' | 'RESSOURCES_CYBER' | 'VISAS'
   ) => Promise<Response>;
   documentsGuide: {
-    liste: (id: string) => Promise<Response>;
-    ajoute: (requête: Request, id: string) => Promise<Response>;
-    supprime: (requête: Request, id: string, nom: string) => Promise<Response>;
+    autorisé: () => boolean;
+    liste: (id: string) => Promise<{ libelle: string; nomFichier: string; chemin: URL }[] | undefined>;
+    ajoute: (
+      id: string,
+      document: File,
+      nom: string,
+      libellé: string,
+      génèreVisuel: boolean
+    ) => Promise<'guide-introuvable' | 'déjà-présent' | 'ajouté'>;
+    supprime: (id: string, nom: string) => Promise<'guide-introuvable' | 'document-introuvable' | 'supprimé'>;
   };
   créeDemandeAide: (demande: DemandeDiagnostic) => Promise<void>;
   listeFinancements: () => Promise<RésuméFinancement[]>;

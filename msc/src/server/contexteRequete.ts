@@ -7,7 +7,6 @@ import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
-import { apiDocumentsGuide } from '@api/guides/apiDocumentsGuide.js';
 import { apiParcours } from '@api/mesures/apiParcours.js';
 import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
@@ -19,6 +18,7 @@ import { comptes as opérationsComptes } from './application/comptes/comptes.js'
 import { contenus } from './application/contenus/contenus.js';
 import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
+import { documentsGuide } from './application/guides/documentsGuide.js';
 import { previsionMaintenance } from './application/maintenance/previsionMaintenance.js';
 import { creeDemandeAide } from './application/mon-aide-cyber/creeDemandeAide.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
@@ -42,7 +42,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
   const chargeSitemap = sitemap(configuration);
   const traceTéléchargement = campagneTéléchargée(configuration);
   const documentPublic = chargeDocumentPublic(configuration);
-  const documentsGuide = apiDocumentsGuide(configuration);
+  const gestionDocuments = documentsGuide(configuration);
   const créeDemandeAide = creeDemandeAide(configuration);
   const financements = listeFinancements(configuration);
   const parcours = apiParcours(configuration);
@@ -135,10 +135,8 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       campagneTéléchargée: (requête) => traceTéléchargement(requête, utilisateurCourant),
       chargeDocumentPublic: documentPublic,
       documentsGuide: {
-        liste: (id) => documentsGuide.liste(id, utilisateurCourant, session?.connexionAvecMFA),
-        ajoute: (requête, id) => documentsGuide.ajoute(requête, id, utilisateurCourant, session?.connexionAvecMFA),
-        supprime: (requête, id, nom) =>
-          documentsGuide.supprime(requête, id, nom, utilisateurCourant, session?.connexionAvecMFA),
+        ...gestionDocuments,
+        autorisé: () => !!session?.connexionAvecMFA && !!utilisateurCourant?.peutManipulerLesDocumentsDUnGuide(),
       },
       créeDemandeAide,
       listeFinancements: async () =>
