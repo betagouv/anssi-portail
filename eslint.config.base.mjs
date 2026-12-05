@@ -55,30 +55,33 @@ export function createConfig(tsconfigRootDir, { autoriseImportAxios = false } = 
       rules: { 'chemins-git/ascii': 'error' },
     },
     {
+      files: ['**/*.ts', '**/*.svelte'],
+      rules: {
+        'no-restricted-imports': autoriseImportAxios
+          ? 'off'
+          : [
+              'error',
+              {
+                paths: [
+                  {
+                    name: 'axios',
+                    message: "Utilise '@anssi-portail/axios' à la place.",
+                  },
+                ],
+                patterns: [
+                  {
+                    group: ['axios/*'],
+                    message: "Utilise '@anssi-portail/axios' à la place.",
+                  },
+                ],
+              },
+            ],
+      },
+    },
+    {
       files: ['**/*.ts'],
       extends: [eslint.configs.recommended, tseslint.configs.recommended],
       rules: {
-        ...(autoriseImportAxios
-          ? {}
-          : {
-              'no-restricted-imports': [
-                'error',
-                {
-                  paths: [
-                    {
-                      name: 'axios',
-                      message: "Utilise '@anssi-portail/axios' à la place.",
-                    },
-                  ],
-                  patterns: [
-                    {
-                      group: ['axios/*'],
-                      message: "Utilise '@anssi-portail/axios' à la place.",
-                    },
-                  ],
-                },
-              ],
-            }),
         '@typescript-eslint/no-unused-vars': [
           'error',
           {

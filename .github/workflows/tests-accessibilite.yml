@@ -25,33 +25,18 @@ jobs:
         with:
           require-lockfile: true
 
-      - name: Construis la lib Svelte
-        run: pnpm --filter @anssi-portail/svelte build
-
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
-        env:
-          BUNDLE_GEMFILE: ${{ github.workspace }}/front/Gemfile
-        with:
-          bundler-cache: true
-          cache-version: 0
-
-      - name: Construis avec Jekyll
-        run: |
-          bundle config set --local path './front/vendor/bundle'
-          bundle exec --gemfile=./front/Gemfile jekyll build -s ./front -d ./front/_site
-        env:
-          JEKYLL_ENV: production
+      - name: Construis le Portail
+        run: pnpm --filter @anssi-portail/msc build:site
 
       - name: Installe les navigateurs Playwright
-        run: pnpm --filter @anssi-portail/back exec playwright install --with-deps chromium
+        run: pnpm --filter @anssi-portail/msc exec playwright install --with-deps chromium
 
       - name: Exécute les tests d'accessibilité
         run: pnpm test:a11y
 
       - name: Publie le rapport d'accessibilité dans le summary Github
         if: ${{ !cancelled() }}
-        run: cat back/test-accessibilite/rapport/rapport-accessibilite.md >> $GITHUB_STEP_SUMMARY
+        run: cat msc/test-accessibilite/rapport/rapport-accessibilite.md >> $GITHUB_STEP_SUMMARY
 
       - name: Publie le rapport d'accessibilité sur Mattermost
         if: ${{ !cancelled() }}
@@ -59,7 +44,7 @@ jobs:
           MATTERMOST_WEBHOOK_URL: ${{ secrets.ACCESSIBILITE_MATTERMOST_WEBHOOK_URL }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          RESUME=$(awk '/^## Résumé/{found=1} found && /^## Violations/{exit} found{print}' back/test-accessibilite/rapport/rapport-accessibilite.md)
+          RESUME=$(awk '/^## Résumé/{found=1} found && /^## Violations/{exit} found{print}' msc/test-accessibilite/rapport/rapport-accessibilite.md)
           MESSAGE="$(printf '%s\n\n[Voir le rapport complet sur Github](%s)' "$RESUME" "$RUN_URL")"
           curl -X POST "$MATTERMOST_WEBHOOK_URL" \
             -H "Content-Type: application/json" \
@@ -70,4 +55,4 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: screenshots
-          path: back/test-accessibilite/screenshots/
+          path: msc/test-accessibilite/screenshots/

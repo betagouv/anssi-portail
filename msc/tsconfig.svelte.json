@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src", "tests", "*.d.ts", "vite*.ts", "plateforme.plugin.ts"],
+  "exclude": [
+    "src/service-worker",
+    "src/serveur.ts",
+    "src/server/application",
+    "src/server/bus",
+    "src/server/contexteRequete.ts",
+    "src/server/configurationServeur.ts",
+    "src/server/http",
+    "src/server/infra",
+    "src/server/metier",
+    "tests/server",
+    "tests/support",
+    "tests/commandes",
+    "tests/lib/nis2-simulateur/metier",
+    "tests/routes/**/*.http.spec.ts"
+  ]
+}

@@ -6,7 +6,7 @@ Trois défauts rendent un tracé muet, tous rencontrés en production :
 - morcelé : plusieurs sous-chemins, le dessin se joue en morceaux simultanés ;
 - orphelin : calque non nommé dans Figma, donc sans la classe `trace`.
 
-    python3 auditer_traces.py front/lib-svelte/src [--recoller]
+    python3 auditer_traces.py msc/src/lib [--recoller]
 """
 
 import re
@@ -81,7 +81,7 @@ def repare(racine, problemes):
 
 def main():
     arguments = [a for a in sys.argv[1:] if not a.startswith('--')]
-    racine = arguments[0] if arguments else 'front/lib-svelte/src'
+    racine = arguments[0] if arguments else 'msc/src/lib'
     total, problemes = audite(racine)
 
     if '--recoller' in sys.argv and problemes['morcele']:

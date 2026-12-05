@@ -1,11 +1,11 @@
-@use '../../../front/assets/styles/commun.scss' as commun;
+@use '../../../msc/src/styles/commun.scss' as commun;
 
 @each $graisse, $variante in (400: 'Regular', 700: 'Bold') {
   @font-face {
     font-family: Marianne;
     font-weight: $graisse;
     font-display: swap;
-    src: url('../../../front/assets/fonts/Marianne-#{$variante}.woff2') format('woff2');
+    src: url('../../../msc/static/assets/fonts/Marianne-#{$variante}.woff2') format('woff2');
   }
 }
 

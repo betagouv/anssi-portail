@@ -1,0 +1,27 @@
+import { fabriqueAdaptateurHorloge } from '#tests/support/infra/adaptateurHorlogePourLesTests';
+import { describe, expect, it, vi } from 'vitest';
+
+import { consigneRetourArticleDonné } from '@bus/consigneRetourArticleDonne.js';
+import { RetourArticleDonné } from '@bus/evenements/retourArticleDonne.js';
+import { AdaptateurJournal } from '@infra/adaptateurJournal.js';
+
+describe("L'abonnement qui consigne l'évènement de retour d'un article", () => {
+  it("consigne l'évènement", async () => {
+    const adaptateurJournal: AdaptateurJournal = {
+      consigneEvenement: async () => {},
+    };
+    const consigneEvenement = vi.spyOn(adaptateurJournal, 'consigneEvenement');
+    const adaptateurHorloge = fabriqueAdaptateurHorloge('2025-03-10T00:00:00Z');
+
+    await consigneRetourArticleDonné({
+      adaptateurHorloge,
+      adaptateurJournal,
+    })(new RetourArticleDonné({ slug: 'un-article', commentaire: 'un commentaire', retour: 'NEGATIF' }));
+
+    expect(consigneEvenement).toHaveBeenCalledExactlyOnceWith({
+      type: 'RETOUR_ARTICLE_DONNE',
+      donnees: { slug: 'un-article', retour: 'NEGATIF', commentaire: 'un commentaire' },
+      date: Temporal.Instant.from('2025-03-10T00:00:00Z'),
+    });
+  });
+});

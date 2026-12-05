@@ -17,12 +17,11 @@ find . -path '*/node_modules/@lab-anssi/ui-kit/dist/ui-kit-components.json' -pri
 Pour chaque composant, vérifier `tagName`, `props`, nom d'attribut HTML,
 événements, slots et exemple. Ne jamais inventer tag ou propriété.
 
-Web components sont chargés globalement par `front/_layouts/defaut.html`. Version
-vient de `front/lib-svelte/package.json`, lue par
-`front/_plugins/package_json.rb` et exposée comme `site.version_lab_ui_kit`.
+`msc/src/app.html` charge les Web Components du kit. La configuration Vite de
+`msc/` lit la version installée de `@lab-anssi/ui-kit` pour construire l’URL du script.
 
 Si élément Figma ne correspond à aucun composant manifeste, utiliser HTML natif,
-SVG/image ou composant existant dans `front/lib-svelte/src/ui/`.
+SVG/image ou composant existant dans `msc/src/lib/ui/`.
 
 ## Tokens CSS locaux
 
@@ -31,7 +30,7 @@ Consulter version installée, sans réseau :
 ```text
 node_modules/@lab-anssi/ui-kit/dist/assets/dsfr-variables.css
 node_modules/@lab-anssi/ui-kit/dist/assets/lab-anssi-theme.msc.css
-front/assets/styles/site.scss
+msc/src/styles/site.scss
 ```
 
 Utiliser couleur codée en dur seulement si aucun token ne représente valeur
@@ -46,21 +45,21 @@ sémantique nécessaire. Exemples présents dans projet :
 - `--background-alt-brown-cafe-creme` ;
 - `--noir`, `--jaune-msc`, `--jaune-clair-msc`, `--bouton-arrondi`.
 
-Breakpoints définis dans `front/assets/styles/responsive.scss` : `xs` 320 px,
+Breakpoints définis dans `msc/src/styles/_responsive.scss` : `xs` 320 px,
 `sm` 576 px, `md` 767 px, `lg` 992 px, `xl` 1280 px, `xxl` 1440 px.
 
 ## Composants de héros
 
 Inspecter signatures actuelles avant usage :
 
-- `front/lib-svelte/src/ui/Heros.svelte` pour formats `banniere`, `heros`,
+- `msc/src/lib/ui/Heros.svelte` pour formats `banniere`, `heros`,
   `heros-centre`, `details` ;
-- `front/lib-svelte/src/ui/HerosRiche.svelte` pour variantes `bleu-clair`,
+- `msc/src/lib/ui/HerosRiche.svelte` pour variantes `bleu-clair`,
   `vert-clair`, `cafe-creme`.
 
 ## Assets
 
-Emplacement par défaut : `front/assets/images/`, dans sous-dossier métier si
+Emplacement par défaut : `msc/static/assets/images/`, dans sous-dossier métier si
 volume le justifie. Nommer en kebab-case français. Demander choix utilisateur
 seulement si emplacement ou nom a impact réel ; sinon proposer défaut et avancer.
 

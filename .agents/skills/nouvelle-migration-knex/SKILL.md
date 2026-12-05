@@ -12,7 +12,7 @@ Crée une nouvelle migration Knex pour ce projet.
 ## Commande
 
 ```bash
-node --env-file=.env --import tsx ./back/node_modules/knex/bin/cli.js migrate:make <nom> --knexfile back/knexfile.ts
+node --env-file=.env --import tsx ./msc/node_modules/knex/bin/cli.js migrate:make <nom> --knexfile msc/knexfile.ts
 ```
 
 Remplace `<nom>` par le nom de la migration en **camelCase** (verbe + complément).
@@ -25,7 +25,7 @@ Exemples :
 
 ## Résultat
 
-Génère un fichier `back/migrations/<timestamp>_<nom>.ts` avec la structure standard :
+Génère un fichier `msc/migrations/<timestamp>_<nom>.ts` avec la structure standard :
 
 ```typescript
 import { Knex } from 'knex';
@@ -51,5 +51,5 @@ pnpm migre-bdd
 Pour tester le rollback (si supporté par le script) :
 
 ```bash
-node --env-file=.env --import tsx ./back/node_modules/knex/bin/cli.js migrate:rollback --knexfile back/knexfile.ts
+node --env-file=.env --import tsx ./msc/node_modules/knex/bin/cli.js migrate:rollback --knexfile msc/knexfile.ts
 ```
