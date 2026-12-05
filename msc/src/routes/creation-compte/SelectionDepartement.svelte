@@ -5,7 +5,7 @@
   import type { Departement } from '$lib/ui/formulaire/SelectionOrganisation.types';
 
   interface Props {
-    departements: Departement[];
+    departements: readonly Departement[];
     valeur?: Departement | '';
   }
 
