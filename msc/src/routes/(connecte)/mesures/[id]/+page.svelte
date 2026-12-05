@@ -1,14 +1,13 @@
 <script lang="ts">
-  import axios from '@anssi-portail/axios';
+  import { afterNavigate } from '$app/navigation';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import { enPropriétéWebC } from '@plateforme/webComponent';
-  import ClientConnecté from '$lib/ClientConnecte.svelte';
   import CelluleExigenceNis2 from '$lib/nis2/tableaux/CelluleExigenceNis2.svelte';
   import InterlocuteursParcoursSecurisation from '$lib/parcours-securisation/InterlocuteursParcoursSecurisation.svelte';
   import type { Mesure } from '$lib/parcours-securisation/mesures/mesure';
   import RetourUtilisateurSurParcours from '$lib/parcours-securisation/RetourUtilisateurSurParcours.svelte';
-  import { profilStore, type Profil } from '$lib/stores/profil.store';
+  import type { ProfilNavigation } from '$lib/stores/profil';
   import Page404 from '$lib/ui/404.svelte';
   import Accordeon from '$lib/ui/Accordeon.svelte';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
@@ -20,11 +19,14 @@
   import CartesLiensProcédures from './CartesLiensProcedures.svelte';
   import PriseEnCompteMesure from './PriseEnCompteMesure.svelte';
 
-  const { params }: PageProps = $props();
+  let { data, params }: PageProps = $props();
+  const mesure = $derived(data.mesure);
   let indexOngletActif: 0 | 1 = $state(0);
   let divConteneur: HTMLElement | undefined = $state();
 
-  const chargeMesure = async (id: string) => (await axios.get<Mesure>(`/api/mesures/${id}`)).data;
+  afterNavigate(({ from, to }) => {
+    if (from?.params?.id !== to?.params?.id) indexOngletActif = 0;
+  });
 
   const groupeLesExigences = (exigences: Mesure['exigences']) =>
     Object.groupBy(
@@ -33,7 +35,7 @@
     );
   const fabriquePropriétésFilArianeMesure = (
     mesure: Mesure,
-    parcoursActuel: Profil['parcoursSecurisation']['parcoursActuel'] | undefined
+    parcoursActuel: ProfilNavigation['parcoursSecurisation']['parcoursActuel'] | undefined
   ): PropriétésFilAriane => ({
     parents: [
       {
@@ -54,122 +56,116 @@
 
 <div id="mesure">
   {#key params.id}
-    <ClientConnecté surProfilChargé={() => (indexOngletActif = 0)}>
-      {#await chargeMesure(params.id)}
-        <dsfr-container>Chargement... </dsfr-container>
-      {:then mesure}
-        {#if mesure}
-          <Heros
-            description={mesure.phraseAccroche ? mesure.titre : ''}
-            illustrationSource="/assets/images/parcours-securisation/mesure-{mesure.id}.avif"
-            illustrationAlt=""
-            format="details"
-            titre={mesure.phraseAccroche || mesure.titre}
-            theme="clair"
-            propriétésFilAriane={fabriquePropriétésFilArianeMesure(
-              mesure,
-              $profilStore?.parcoursSecurisation.parcoursActuel
-            )}
-          />
+    {#if mesure}
+      <Heros
+        description={mesure.phraseAccroche ? mesure.titre : ''}
+        illustrationSource="/assets/images/parcours-securisation/mesure-{mesure.id}.avif"
+        illustrationAlt=""
+        format="details"
+        titre={mesure.phraseAccroche || mesure.titre}
+        theme="clair"
+        propriétésFilAriane={fabriquePropriétésFilArianeMesure(
+          mesure,
+          data.profil?.parcoursSecurisation.parcoursActuel
+        )}
+      />
 
-          <dsfr-container bind:this={divConteneur}>
-            <div class="article">
-              <div class="prise-en-compte">
-                <PriseEnCompteMesure {mesure} />
-              </div>
-              <div class="contenu-principal">
-                <dsfr-tabs
-                  tabs={enPropriétéWebC([
-                    {
-                      id: 'presentation-mesure',
-                      label: 'Présentation mesure',
-                    },
-                    {
-                      id: 'boite-à-outils',
-                      label: 'Boîte à outils',
-                    },
-                  ])}
-                  active-tab-index={indexOngletActif}
-                  ontabchanged={(e: CustomEvent) => (indexOngletActif = e.detail.index)}
-                >
-                  <div slot="panel-1">
-                    <div class="contenu-section">
-                      <h2>Présentation</h2>
-                      <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-                      {@html aseptiseHtml(mesure.explications)}
-                    </div>
+      <dsfr-container bind:this={divConteneur}>
+        <div class="article">
+          <div class="prise-en-compte">
+            <PriseEnCompteMesure {mesure} />
+          </div>
+          <div class="contenu-principal">
+            <dsfr-tabs
+              tabs={enPropriétéWebC([
+                {
+                  id: 'presentation-mesure',
+                  label: 'Présentation mesure',
+                },
+                {
+                  id: 'boite-à-outils',
+                  label: 'Boîte à outils',
+                },
+              ])}
+              active-tab-index={indexOngletActif}
+              ontabchanged={(e: CustomEvent) => (indexOngletActif = e.detail.index)}
+            >
+              <div slot="panel-1">
+                <div class="contenu-section">
+                  <h2>Présentation</h2>
+                  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+                  {@html aseptiseHtml(mesure.explications)}
+                </div>
 
-                    <div class="contenu-section">
-                      <h2>Les risques évités</h2>
-                      <ul class="risques-list">
-                        {#each mesure.risques as risque (risque.libelle)}
-                          <li>
-                            <strong>{risque.libelle}&nbsp;:</strong>
-                            {risque.description}
-                          </li>
-                        {/each}
-                      </ul>
-                    </div>
+                <div class="contenu-section">
+                  <h2>Les risques évités</h2>
+                  <ul class="risques-list">
+                    {#each mesure.risques as risque (risque.libelle)}
+                      <li>
+                        <strong>{risque.libelle}&nbsp;:</strong>
+                        {risque.description}
+                      </li>
+                    {/each}
+                  </ul>
+                </div>
 
-                    <div class="contenu-section priorites">
-                      <h2><lab-anssi-icone nom="arrow-right-line"></lab-anssi-icone>À faire en priorité</h2>
-                      <div>
-                        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-                        <p>{@html aseptiseHtml(mesure.actionPrioritaire)}</p>
-                      </div>
-                      {#if mesure.actionFacileAFaire}
-                        <dsfr-highlight size="md" text="slot">
-                          <h3 class="fr-h5" slot="title">Bonne nouvelle&#8239;!</h3>
-                          <p slot="text">{mesure.actionFacileAFaire}</p>
-                        </dsfr-highlight>
-                      {/if}
-                      <CartesLiensProcédures {mesure} {surSélectionProcédure} />
-                    </div>
-                    {#if mesure.liens.length > 0}
-                      <div class="liens">
-                        <p class="texte-article-lg">Fiche Pratique</p>
-                        {#each mesure.liens as lien (lien.libelle)}
-                          <msc-lien href={lien.url} libelle={lien.libelle}></msc-lien>
-                        {/each}
-                      </div>
-                    {/if}
+                <div class="contenu-section priorites">
+                  <h2><lab-anssi-icone nom="arrow-right-line"></lab-anssi-icone>À faire en priorité</h2>
+                  <div>
+                    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+                    <p>{@html aseptiseHtml(mesure.actionPrioritaire)}</p>
                   </div>
-                  <div class="boite-a-outils" slot="panel-2">
-                    <BoiteAOutils {mesure} />
-                  </div>
-                </dsfr-tabs>
-
-                <div class="contenu-section avis-utilisateur">
-                  <div class="retour-utilisateur">
-                    <RetourUtilisateurSurContenu identifiantCible={mesure.id} typeDeRetour="mesure" />
-                  </div>
-                  <div class="section-aide recyf">
-                    <p>
-                      Les mesures proposées sur MesServicesCyber sont inspirées du Référentiel Cyber France (ReCyF).
-                      Simplifiées et accompagnées d’explications pédagogiques, elles contribuent à faciliter les efforts
-                      de sécurisation de toutes les organisations, notamment celles concernées par la directive NIS2.
-                    </p>
-                    <p>Pour approfondir, consultez la ou les exigences ReCyF/NIS2 dont est inspirée cette mesure.</p>
-                    {#each Object.entries(groupeLesExigences(mesure.exigences)) as [objectif, exigences], index (index)}
-                      <Accordeon libelle={objectif}>
-                        {#each exigences as exigence (exigence.reference)}
-                          <CelluleExigenceNis2 {exigence} />
-                          <hr />
-                        {/each}
-                      </Accordeon>
+                  {#if mesure.actionFacileAFaire}
+                    <dsfr-highlight size="md" text="slot">
+                      <h3 class="fr-h5" slot="title">Bonne nouvelle&#8239;!</h3>
+                      <p slot="text">{mesure.actionFacileAFaire}</p>
+                    </dsfr-highlight>
+                  {/if}
+                  <CartesLiensProcédures {mesure} {surSélectionProcédure} />
+                </div>
+                {#if mesure.liens.length > 0}
+                  <div class="liens">
+                    <p class="texte-article-lg">Fiche Pratique</p>
+                    {#each mesure.liens as lien (lien.libelle)}
+                      <msc-lien href={lien.url} libelle={lien.libelle}></msc-lien>
                     {/each}
                   </div>
-                </div>
+                {/if}
+              </div>
+              <div class="boite-a-outils" slot="panel-2">
+                <BoiteAOutils {mesure} />
+              </div>
+            </dsfr-tabs>
+
+            <div class="contenu-section avis-utilisateur">
+              <div class="retour-utilisateur">
+                <RetourUtilisateurSurContenu identifiantCible={mesure.id} typeDeRetour="mesure" />
+              </div>
+              <div class="section-aide recyf">
+                <p>
+                  Les mesures proposées sur MesServicesCyber sont inspirées du Référentiel Cyber France (ReCyF).
+                  Simplifiées et accompagnées d’explications pédagogiques, elles contribuent à faciliter les efforts de
+                  sécurisation de toutes les organisations, notamment celles concernées par la directive NIS2.
+                </p>
+                <p>Pour approfondir, consultez la ou les exigences ReCyF/NIS2 dont est inspirée cette mesure.</p>
+                {#each Object.entries(groupeLesExigences(mesure.exigences)) as [objectif, exigences], index (index)}
+                  <Accordeon libelle={objectif}>
+                    {#each exigences as exigence (exigence.reference)}
+                      <CelluleExigenceNis2 {exigence} />
+                      <hr />
+                    {/each}
+                  </Accordeon>
+                {/each}
               </div>
             </div>
-          </dsfr-container>
-          <InterlocuteursParcoursSecurisation />
-          <RetourUtilisateurSurParcours />
-        {/if}
-      {:catch}
-        <Page404 />
-      {/await}
-    </ClientConnecté>
+          </div>
+        </div>
+      </dsfr-container>
+      <InterlocuteursParcoursSecurisation />
+      <RetourUtilisateurSurParcours />
+    {:else}
+      <Page404 />
+    {/if}
   {/key}
 </div>
 

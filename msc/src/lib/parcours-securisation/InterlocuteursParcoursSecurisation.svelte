@@ -1,9 +1,11 @@
 <script lang="ts">
   import CarrouselDesInterlocuteurs from '$lib/interlocuteurs/CarrouselDesInterlocuteurs.svelte';
-  import { profilStore } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/stores/profil.store';
+
+  const profil = utiliseProfil();
 </script>
 
-{#if $profilStore?.parcoursSecurisation.parcoursActuel === 'complet'}
+{#if $profil?.parcoursSecurisation.parcoursActuel === 'complet'}
   <dsfr-container>
     <CarrouselDesInterlocuteurs mode="compact" />
   </dsfr-container>
