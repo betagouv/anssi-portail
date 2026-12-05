@@ -1,20 +1,7 @@
 import { join } from 'path';
 import { AdaptateurJWT } from '@api/adaptateurJWT.js';
-import { fournisseurChemin } from '@api/fournisseurChemin.js';
-import { ServiceRécompensesCyberDépart } from '@api/mesures/ressourceRecompensesCyberDepart/serviceRecompensesCyberDepart.js';
 import { GestionnaireRequêtesComplémentaires } from '@api/navigation/navigationConnectee.js';
 import { AdaptateurOIDC } from '@api/oidc/adaptateurOIDC.js';
-import { ServiceModèleInventaireDesComposantsObsolètes } from '@api/outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
-import { ServiceModèleAnalyseDeConformité } from '@api/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
-import { ServiceModeleAnnuaireDeCrise } from '@api/outils/modeleAnnuaireDeCrise/serviceModeleAnnuaireDeCrise.js';
-import { ServiceModèleCartographie } from '@api/outils/modeleCartographie/serviceModeleCartographie.js';
-import { ServiceModèleListeDActivités } from '@api/outils/modeleListeDActivites/serviceModeleListeDActivites.js';
-import { ServiceModèleListeDesInterconnexions } from '@api/outils/modeleListeInterconnexions/serviceModeleListeInterconnexions.js';
-import { ServiceModèleListeDesPrestatairesEtFournisseurs } from '@api/outils/modeleListePrestatairesEtFournisseurs/serviceModeleListePrestatairesEtFournisseurs.js';
-import { ServiceModèleModificationMotsDePasse } from '@api/outils/modeleModificationMotsDePasse/serviceModeleModificationMotsDePasse.js';
-import { ServiceModèleRACI } from '@api/outils/modeleRaci/serviceModeleRaci.js';
-import { ServiceModèleRevueComptesUtilisateurs } from '@api/outils/modeleRevueComptesUtilisateurs/serviceModeleRevueComptesUtilisateurs.js';
-import { ServiceModèleRevueDroitsDAccès } from '@api/outils/modeleRevueDroitsDAcces/serviceModeleRevueDroitsDAcces.js';
 import { ConfigurationServeur } from '#server/configurationServeur';
 import { fabriqueBusPourLesTests } from '#tests/support/bus/busPourLesTests';
 import { fabriqueAdaptateurHorloge } from '#tests/support/infra/adaptateurHorlogePourLesTests';
@@ -51,10 +38,23 @@ import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntrepr
 import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMemoire.js';
 import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMemoire.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
+import { fournisseurChemin } from '@infra/fournisseurChemin.js';
 import { AdaptateurObservatoireMACMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMACMemoire.js';
 import { AdaptateurObservatoireMenaceCyber } from '@infra/observatoireDesDonnees/adaptateurObservatoireMenaceCyberMemoire.js';
 import { AdaptateurObservatoireMSCMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSCMemoire.js';
 import { AdaptateurObservatoireMSSMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMSSMemoire.js';
+import { ServiceModèleInventaireDesComposantsObsolètes } from '@infra/outils/modele-inventaire-composants-obsoletes/serviceModeleInventaireComposantsObsoletes.js';
+import { ServiceModèleAnalyseDeConformité } from '@infra/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
+import { ServiceModeleAnnuaireDeCrise } from '@infra/outils/modeleAnnuaireDeCrise/serviceModeleAnnuaireDeCrise.js';
+import { ServiceModèleCartographie } from '@infra/outils/modeleCartographie/serviceModeleCartographie.js';
+import { ServiceModèleListeDActivités } from '@infra/outils/modeleListeDActivites/serviceModeleListeDActivites.js';
+import { ServiceModèleListeDesInterconnexions } from '@infra/outils/modeleListeInterconnexions/serviceModeleListeInterconnexions.js';
+import { ServiceModèleListeDesPrestatairesEtFournisseurs } from '@infra/outils/modeleListePrestatairesEtFournisseurs/serviceModeleListePrestatairesEtFournisseurs.js';
+import { ServiceModèleModificationMotsDePasse } from '@infra/outils/modeleModificationMotsDePasse/serviceModeleModificationMotsDePasse.js';
+import { ServiceModèleRACI } from '@infra/outils/modeleRaci/serviceModeleRaci.js';
+import { ServiceModèleRevueComptesUtilisateurs } from '@infra/outils/modeleRevueComptesUtilisateurs/serviceModeleRevueComptesUtilisateurs.js';
+import { ServiceModèleRevueDroitsDAccès } from '@infra/outils/modeleRevueDroitsDAcces/serviceModeleRevueDroitsDAcces.js';
+import { ServiceRécompensesCyberDépart } from '@infra/recompenses-cyberdepart/serviceRecompensesCyberDepart.js';
 
 export const fauxRapporteur: Rapporteur = {
   erreur: () => {},

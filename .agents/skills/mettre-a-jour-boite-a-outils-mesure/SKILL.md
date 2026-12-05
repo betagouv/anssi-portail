@@ -102,7 +102,7 @@ Pour un outil téléchargé via `/api/outils` :
 6. mettre à jour les faux partagés par les tests.
 
 Pour un XLSX transformé, ranger le modèle, la ressource et le service dans
-`msc/src/server/api/outils/<nomOutil>/`. Câbler le fournisseur de chemin,
+`msc/src/server/infra/outils/<nomOutil>/`. Câbler le fournisseur de chemin,
 `ConfigurationServeur`, `serveur.ts` et `msc/tests/support/fauxObjets.ts`. Réutiliser
 `ServiceÉditionXLSX` au lieu de manipuler directement le classeur si ses
 opérations couvrent le besoin.

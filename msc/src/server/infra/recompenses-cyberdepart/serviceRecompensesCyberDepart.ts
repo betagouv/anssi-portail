@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { Canvas, GlobalFonts } from '@napi-rs/canvas';
 import sharp from 'sharp';
 
-import { FournisseurChemin } from '../../fournisseurChemin.js';
+import { FournisseurChemin } from '../fournisseurChemin.js';
 
 const LARGEUR_BANNIERE = 996;
 const HAUTEUR_BANNIERE = 420;

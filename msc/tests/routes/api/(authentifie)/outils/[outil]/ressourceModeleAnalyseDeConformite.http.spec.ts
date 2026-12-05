@@ -1,5 +1,4 @@
 import { readFile } from 'node:fs/promises';
-import { ServiceModèleAnalyseDeConformité } from '@api/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
 import { cellValueAsString } from '@office-kit/xlsx/cell';
 import { loadWorkbook } from '@office-kit/xlsx/io';
 import { fromBuffer } from '@office-kit/xlsx/node';
@@ -19,6 +18,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { OutilTéléchargé } from '@bus/evenements/outilTelecharge.js';
 import { creeServeur } from '@http/serveur.js';
+import { ServiceModèleAnalyseDeConformité } from '@infra/outils/modeleAnalyseDeConformite/serviceModeleAnalyseDeConformite.js';
 
 const outil = 'modele-analyse-de-conformite.xlsx';
 const url = `/api/outils/${outil}`;

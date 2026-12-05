@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
-import { ServiceRécompensesCyberDépart } from '@api/mesures/ressourceRecompensesCyberDepart/serviceRecompensesCyberDepart.js';
 import { fauxFournisseurDeChemin } from '#tests/support/fauxObjets';
 import { describe, expect, it } from 'vitest';
+
+import { ServiceRécompensesCyberDépart } from '@infra/recompenses-cyberdepart/serviceRecompensesCyberDepart.js';
 
 describe('Le service de récompense Cyberdépart', () => {
   it('génère une bannière identique au snapshot', async () => {

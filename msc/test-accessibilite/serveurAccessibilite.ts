@@ -23,7 +23,7 @@ import { creeServeur } from '@http/serveur.js';
 import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { adaptateurJWT } from '@api/adaptateurJWT.js';
 import { EntrepôtQuestionVraieFausseStatique } from '@infra/entrepotQuestionVraieFausseStatique.js';
-import { fournisseurChemin } from '@api/fournisseurChemin.js';
+import { fournisseurChemin } from '@infra/fournisseurChemin.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
 
 import { fabriqueAttributionParcours } from '../src/server/api/navigation/attributionParcours.js';
