@@ -1,65 +1,53 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { getAbortSignal } from 'svelte';
 
   import axios from '@anssi-portail/axios';
 
   import { couleursDeNiveau, niveauxMaturite } from '$lib/niveaux-maturite/NiveauxMaturite.donnees';
-  import type { IdNiveau } from '$lib/niveaux-maturite/NiveauxMaturite.type';
   import RadarSessionGroupe from '$lib/test-maturite/RadarSessionGroupe.svelte';
-  import type { RéponsesResultatTest, SerieRadar } from '$lib/test-maturite/ResultatsTest.type';
+  import type { ResultatSession } from '$lib/test-maturite/SessionGroupe';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
   import GraphiqueAnneau from '$lib/ui/graphiques/GraphiqueAnneau.svelte';
   import LegendeAnneau from '$lib/ui/graphiques/LegendeAnneau.svelte';
-  import type { Serie } from '$lib/ui/graphiques/Serie';
   import Heros from '$lib/ui/Heros.svelte';
   import IllustrationDragonPasDeResultat from '$lib/ui/IllustrationDragonPasDeResultat.svelte';
   import Lien from '$lib/ui/Lien.svelte';
 
+  import type { PageProps } from './$types';
   import LegendeRadarSessionGroupe from './LegendeRadarSessionGroupe.svelte';
   import TuilesMaturiteSessionGroupe from './TuilesMaturiteSessionGroupe.svelte';
 
-  type ResumeNiveau = {
-    total: number;
-    moyennes: RéponsesResultatTest;
-  };
-  type ResultatsSessionGroupe = {
-    nombreParticipants: number;
-    resume: Record<IdNiveau, ResumeNiveau>;
-  };
-
-  let serie: Serie = $state([]);
-  let resultatsSessionGroupe: ResultatsSessionGroupe | undefined = $state();
-
-  let seriesRadar: SerieRadar[] = $state([]);
-
-  async function rechargeResultatsGroupe() {
-    const codeSessionGroupe = new URLSearchParams(window.location.search).get('code');
-    const reponse = await axios.get<ResultatsSessionGroupe>(`/api/sessions-groupe/${codeSessionGroupe}/resultats`);
-    const nouveauxResultats = reponse.data;
-    resultatsSessionGroupe = nouveauxResultats;
-    serie = niveauxMaturite.map((niveau) => ({
-      libelle: niveau.label,
-      valeur: nouveauxResultats.resume[niveau.id].total,
-    }));
-    seriesRadar = niveauxMaturite.map((niveau) => ({
-      id: niveau.id,
-      valeurs: nouveauxResultats.resume[niveau.id].moyennes,
-      couleur: couleursDeNiveau[niveau.id],
-    }));
-  }
-
-  onMount(() => {
-    let intervalle: ReturnType<typeof setInterval> | undefined;
-    const démarreActualisation = async () => {
-      await rechargeResultatsGroupe();
-      intervalle = setInterval(rechargeResultatsGroupe, 5000);
-    };
-
-    void démarreActualisation();
-    return () => {
-      if (intervalle) clearInterval(intervalle);
-    };
+  let { data }: PageProps = $props();
+  let resultatsSessionGroupe = $derived(data.résultats);
+  const serie = $derived(
+    niveauxMaturite.map(({ id, label }) => ({ libelle: label, valeur: resultatsSessionGroupe?.resume[id].total ?? 0 }))
+  );
+  const seriesRadar = $derived.by(() => {
+    const résumé = resultatsSessionGroupe?.resume;
+    return résumé
+      ? niveauxMaturite.map(({ id }) => ({ id, valeurs: résumé[id].moyennes, couleur: couleursDeNiveau[id] }))
+      : [];
   });
+
+  $effect(() => {
+    const { code, résultats } = data;
+    if (!code || !résultats) return;
+    const url = '/api/sessions-groupe/' + encodeURIComponent(code) + '/resultats';
+    const signal = getAbortSignal();
+    let minuteur = setTimeout(recharge, 5000);
+    async function recharge() {
+      try {
+        const réponse = await axios.get<ResultatSession>(url, { signal });
+        if (!signal.aborted) resultatsSessionGroupe = réponse.data;
+      } catch (erreur) {
+        if (!signal.aborted) console.error('Actualisation des résultats de la session de groupe', erreur);
+      } finally {
+        if (!signal.aborted) minuteur = setTimeout(recharge, 5000);
+      }
+    }
+    return () => clearTimeout(minuteur);
+  });
+
   const propriétésFilAriane: PropriétésFilAriane = {
     parents: [
       {
@@ -93,12 +81,8 @@
       <div class="contenu-section">
         <h2>Répartition des niveaux de maturité cyber de cette session</h2>
         <div class="repartition-niveaux-maturite">
-          {#if resultatsSessionGroupe && resultatsSessionGroupe.nombreParticipants > 0}
-            <GraphiqueAnneau {serie} nomDeLaDonnee="Participants" />
-            <LegendeAnneau {serie} />
-          {:else}
-            <div>Pas de résultat, rechargez la page</div>
-          {/if}
+          <GraphiqueAnneau {serie} nomDeLaDonnee="Participants" />
+          <LegendeAnneau {serie} />
         </div>
       </div>
     </dsfr-container>
