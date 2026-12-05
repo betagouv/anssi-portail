@@ -2,6 +2,8 @@ import { openAsBlob } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 
+import type { Téléchargement } from '@anssi-portail/msc/contexte';
+
 import { estUnOutil, type Outil } from '@metier/outils/outils.js';
 import type { RappelAnnuel } from '@metier/outils/rappelAnnuel.js';
 import {
@@ -18,24 +20,15 @@ import {
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { OutilTéléchargé } from '@bus/evenements/outilTelecharge.js';
 import { RetourOutilDonné } from '@bus/evenements/retourOutilDonne.js';
-import { valideLeCorpsJSON } from '@http/corpsJson.js';
 
 import type { ConfigurationServeur } from '../../configurationServeur.js';
-import { schemaRetourUtilisateur } from '../../http/schemaRetourUtilisateur.js';
 import type { ServiceModèleXslx } from '../../infra/outils/modeleXslxGenerique/serviceModeleXslx.js';
 import { génèreRappelIcs } from '../../infra/outils/rappelIcsGenerique/genereRappelIcs.js';
-
-type Téléchargement = {
-  corps: BodyInit;
-  type: string;
-  taille?: number;
-  nomEntreGuillemets?: string;
-};
 
 const typeXlsx = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const typeDocx = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
-export const apiOutils = (configuration: ConfigurationServeur) => {
+export const outils = (configuration: ConfigurationServeur) => {
   const { adaptateurHorloge, busEvenements, cellar, fournisseurChemin, serviceModeleAnnuaireDeCrise } = configuration;
 
   const modèleXlsx = (service: ServiceModèleXslx) => async (): Promise<Téléchargement> => ({
@@ -101,35 +94,25 @@ export const apiOutils = (configuration: ConfigurationServeur) => {
 
   return {
     télécharge: async (nom: string, utilisateur?: Utilisateur) => {
-      if (!estUnOutil(nom)) return new Response('Not Found', { status: 404 });
-      if (!utilisateur) return new Response('Internal Server Error', { status: 500 });
+      if (!estUnOutil(nom)) return undefined;
+      if (!utilisateur) return null;
 
       const fichier = await téléchargements[nom](utilisateur);
-      if (!fichier) return new Response('Not Found', { status: 404 });
+      if (!fichier) return undefined;
       await busEvenements.publie(new OutilTéléchargé(utilisateur.email, nom));
 
-      const enTêtes = new Headers({
-        'Content-Type': fichier.type,
-        'Content-Disposition': 'attachment; filename=' + (fichier.nomEntreGuillemets ?? nom),
-      });
-      if (fichier.taille !== undefined && Number.isFinite(fichier.taille))
-        enTêtes.set('Content-Length', String(fichier.taille));
-      return new Response(fichier.corps, { headers: enTêtes });
+      return fichier;
     },
-    enregistreRetour: async (requête: Request, outil: string) => {
-      const validation = await valideLeCorpsJSON(requête, schemaRetourUtilisateur);
-      if ('erreur' in validation) return validation.erreur;
-      if (!estUnOutil(outil)) return new Response('Not Found', { status: 404 });
-
-      const { retour } = validation.données;
+    enregistreRetour: async (outil: string, retour: 'POSITIF' | 'NEGATIF', commentaire?: string) => {
+      if (!estUnOutil(outil)) return false;
       await busEvenements.publie(
         new RetourOutilDonné({
           retour,
           outil,
-          ...(retour === 'NEGATIF' && { commentaire: validation.données.commentaire }),
+          ...(retour === 'NEGATIF' && { commentaire }),
         })
       );
-      return new Response('Created', { status: 201 });
+      return true;
     },
   };
 };

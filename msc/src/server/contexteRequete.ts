@@ -1,13 +1,10 @@
 import type { ServerResponse } from 'node:http';
-import { chargeDocumentPublic } from '@api/chargeDocumentPublic.js';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
 import { apiDocumentsGuide } from '@api/guides/apiDocumentsGuide.js';
 import { apiParcours } from '@api/mesures/apiParcours.js';
 import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
 import { apiNis2 } from '@api/nis2/apiNis2.js';
-import { apiOutils } from '@api/outils/apiOutils.js';
-import { previsionMaintenance } from '@api/previsionMaintenance.js';
 import jsonwebtoken from 'jsonwebtoken';
 
 import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
@@ -22,13 +19,16 @@ import { comptes as opérationsComptes } from './application/comptes/comptes.js'
 import { contenus } from './application/contenus/contenus.js';
 import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
+import { previsionMaintenance } from './application/maintenance/previsionMaintenance.js';
 import { creeDemandeAide } from './application/mon-aide-cyber/creeDemandeAide.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
+import { outils } from './application/outils/outils.js';
 import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
 import { publications } from './application/publications/publications.js';
 import { sitemap } from './application/sitemap/chargeSitemap.js';
 import { chargeProfil } from './application/utilisateurs/chargeProfil.js';
 import type { ConfigurationServeur } from './configurationServeur.js';
+import { chargeDocumentPublic } from './http/documentPublic.js';
 import type { RequêteMSC } from './http/requete.js';
 import { detruisSession } from './http/session.js';
 
@@ -48,7 +48,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
   const parcours = apiParcours(configuration);
   const miniTests = apiMiniTests(configuration);
   const maturité = apiMaturité(configuration);
-  const outilsMSC = apiOutils(configuration);
+  const outilsMSC = outils(configuration);
   const publicationsMSC = publications(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
   const authentifieProConnect = proConnect(configuration);
