@@ -5,6 +5,7 @@
   import ÉtapesProcédure from '../EtapesProcedure.svelte';
   import NoteProcedure from '../NoteProcedure.svelte';
   import OutilModèleCartographie from './outils/OutilModeleCartographie.svelte';
+  import OutilRappelMiseÀJourCartographie from './outils/OutilRappelMiseAJourCartographie.svelte';
 </script>
 
 <div>
@@ -50,8 +51,9 @@
     <ÉtapeProcédure titre="Pérennisez la cartographie">
       <p class="texte-standard-md">
         Nommez un responsable de la cartographie. Mettez-la à jour à chaque évolution de votre système d’information, et
-        conservez une version papier à l’abri de ce système.
+        conservez une version papier à l’abri de ce système. Réexaminez-la au moins une fois par an.
       </p>
+      <OutilRappelMiseÀJourCartographie />
     </ÉtapeProcédure>
   </ÉtapesProcédure>
 </div>
