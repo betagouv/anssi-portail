@@ -1,24 +1,8 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import type { PageProps } from './$types';
+  import TableSanteGuides from './TableSanteGuides.svelte';
 
-  import axios from '@anssi-portail/axios';
-
-  import TableSanteGuides, { type SanteGuide } from './TableSanteGuides.svelte';
-
-  type SanteGuides = {
-    guidesAvecProbleme: SanteGuide[];
-    guidesEnBonneSante: SanteGuide[];
-  };
-
-  let guidesAvecDocumentsManquants: SanteGuide[] = $state([]);
-
-  let guidesOk: SanteGuide[] = $state([]);
-
-  onMount(async () => {
-    const reponse = await axios.get<SanteGuides>('/api/sante-guides');
-    guidesOk = reponse.data.guidesEnBonneSante;
-    guidesAvecDocumentsManquants = reponse.data.guidesAvecProbleme;
-  });
+  let { data }: PageProps = $props();
 </script>
 
 <div id="sante">
@@ -26,10 +10,10 @@
     <h2>Santé des guides</h2>
 
     <h3>Documents/images absents</h3>
-    <TableSanteGuides guides={guidesAvecDocumentsManquants}></TableSanteGuides>
+    <TableSanteGuides guides={data.guidesAvecProbleme} />
 
     <h3>Ok</h3>
-    <TableSanteGuides guides={guidesOk}></TableSanteGuides>
+    <TableSanteGuides guides={data.guidesEnBonneSante} />
   </dsfr-container>
 </div>
 
