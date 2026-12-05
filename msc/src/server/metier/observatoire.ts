@@ -1,6 +1,6 @@
-import { CodeDepartement } from './referentielDepartements.js';
-import { CodeRégion } from './referentielRegions.js';
-import { CodeSecteur } from './referentielSecteurs.js';
+import type { CodeDepartement } from './referentielDepartements.js';
+import type { CodeRégion } from './referentielRegions.js';
+import type { CodeSecteur } from './referentielSecteurs.js';
 
 type DonneeObservatoire<T> = T & {
   source: string;

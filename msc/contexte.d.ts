@@ -8,6 +8,7 @@ import type { ProfilNavigation } from './src/lib/stores/profil.js';
 import type { Article } from './src/server/metier/blog/article.js';
 import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
 import type { AvisUtilisateur, RetourExperience } from './src/server/metier/messagerieInstantanee.js';
+import type { FiltresObservatoire } from './src/server/metier/observatoire.js';
 
 export interface RequêteAvecContexte {
   msc?: { statutRendu: number; readonly contexte: ContexteMSC };
@@ -110,7 +111,7 @@ export interface ContexteMSC {
   chargeStatistiques: () => Promise<APIStatistiques>;
   chargeStatistiquesAccompagnement: () => Promise<Pick<APIStatistiques, 'diagnosticsCyber' | 'parcoursSécurisation'>>;
   chargeSantéGuides: () => Promise<SanteGuides>;
-  chargeObservatoire: (paramètres: URLSearchParams) => Promise<{ erreurs: unknown } | { données: unknown }>;
+  chargeObservatoire: (filtres: FiltresObservatoire) => Promise<unknown>;
   chargeKitRelais: () => Promise<KitRelais | undefined>;
   sessionAuthentifiée: () => boolean;
   proConnect: {
