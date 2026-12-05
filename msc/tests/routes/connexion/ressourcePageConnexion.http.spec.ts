@@ -2,7 +2,7 @@ import type { Server } from 'node:http';
 import { encodeSession, enObjet } from '#tests/support/cookie';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import request from 'supertest';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
@@ -32,6 +32,22 @@ describe('La ressource de la page connexion', () => {
     it('affiche le bouton de connexion ProConnect', async () => {
       const réponse = await request(serveur).get('/connexion');
       expect(réponse.text).toContain('href="/oidc/connexion"');
+    });
+
+    it('charge le compteur uniquement pour une illustration de parcours et le rend dans le HTML', async () => {
+      const dernierNombreDeDiagnostics = vi.fn(async () => ({ total: 1234, date: new Date('2026-11-30') }));
+      const application = creeServeur({
+        ...configurationDeTestDuServeur,
+        adaptateurObservatoireMAC: { dernierNombreDeDiagnostics },
+        adaptateurStatistiqueParcours: { nombreDeParcoursDémarrés: async () => 99 },
+      });
+
+      await request(application).get('/connexion').expect(200);
+      expect(dernierNombreDeDiagnostics).not.toHaveBeenCalled();
+
+      const réponse = await request(application).get('/connexion').query({ urlRedirection: '/modules/1' }).expect(200);
+      expect(réponse.text).toContain('+1300 organisations accompagnées');
+      expect(dernierNombreDeDiagnostics).toHaveBeenCalledOnce();
     });
 
     it.each(['/ma-maturite', '/parcours-complet', '/favoris?tri=recent#liste', '/modules/42', '/mesures/une-mesure/'])(

@@ -84,27 +84,6 @@
         return 'en';
     }
   });
-
-  const guidesAyantUnPopoverParcoursAllégé = new Set([
-    '/guides/guide-dhygiene-informatique',
-    '/guides/recommandations-relatives-lauthentification-multifacteur-et-aux-mots-de-passe',
-    '/guides/bonnes-pratiques-lusage-des-professionnels-en-deplacement',
-    '/guides/anticiper-et-gerer-sa-communication-de-crise-cyber',
-    '/guides/essentiels-wifi',
-    '/guides/hygiene-numerique-des-telephones-mobiles',
-  ]);
-  const guidesAyantUnPopoverParcoursComplet = new Set([
-    '/guides/la-methode-ebios-risk-manager-le-guide',
-    '/guides/fiches-pratiques-recyf',
-    '/guides/recommandations-de-securite-pour-un-systeme-dia-generative',
-    '/guides/recommandations-relatives-ladministration-securisee-des-si',
-    '/guides/mecanismes-cryptographiques',
-    '/guides/recommandations-pour-ladministration-securisee-des-si-reposant-sur-ad',
-    '/guides/recommandations-de-securite-relatives-un-systeme-gnulinux',
-    '/guides/recommandations-pour-les-architectures-des-si-sensibles-ou-dr',
-    '/guides/cartographie-du-systeme-dinformation',
-    '/guides/securisation-des-systemes-de-controle-dacces-physique-et-videoprotection',
-  ]);
 </script>
 
 <svelte:window onhashchange={() => (itemMenuActif = window.location.hash)} />
@@ -207,9 +186,9 @@
           </div>
         </div>
       </dsfr-container>
-      {#if guidesAyantUnPopoverParcoursAllégé.has(guide.id)}
+      {#if data.parcours === 'allégé'}
         <PopoverLienVersParcoursAllégé />
-      {:else if guidesAyantUnPopoverParcoursComplet.has(guide.id)}
+      {:else if data.parcours === 'complet'}
         <PopoverLienVersParcoursComplet />
       {/if}
     {:else if !chargementEnCours}

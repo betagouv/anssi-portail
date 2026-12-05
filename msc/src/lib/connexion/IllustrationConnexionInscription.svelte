@@ -1,10 +1,8 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
   import ConnexionCyberdepart from './ConnexionCyberdepart.svelte';
   import ConnexionGenerique from './ConnexionGenerique.svelte';
   import ConnexionParcoursComplet from './ConnexionParcoursComplet.svelte';
-  import { parcoursDepuisUrlRedirection, type ParcoursConnexion } from './parcoursConnexion';
+  import type { ParcoursConnexion } from './parcoursConnexion';
 
   const encarts = {
     cyberdepart: ConnexionCyberdepart,
@@ -12,18 +10,12 @@
     generique: ConnexionGenerique,
   };
 
-  let parcours: ParcoursConnexion | undefined = $state();
-  onMount(() => {
-    parcours = parcoursDepuisUrlRedirection(new URLSearchParams(window.location.search).get('urlRedirection'));
-  });
-
-  const Encart = $derived(parcours && encarts[parcours]);
+  const { parcours }: { parcours: ParcoursConnexion } = $props();
+  const Encart = $derived(encarts[parcours]);
 </script>
 
 <div class="illustration">
-  {#if Encart}
-    <Encart />
-  {/if}
+  <Encart />
 </div>
 
 <style lang="scss">

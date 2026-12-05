@@ -21,7 +21,7 @@ import jsonwebtoken from 'jsonwebtoken';
 import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
 import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 
-import { calculeStatistiques } from '@metier/statistiques.js';
+import { calculeStatistiques, statistiquesAccompagnement } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 
 import { proConnect } from './application/authentification/proConnect.js';
@@ -203,6 +203,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
         }));
       },
       chargeStatistiques: () => calculeStatistiques(configuration),
+      chargeStatistiquesAccompagnement: () => statistiquesAccompagnement(configuration),
       chargeSantéGuides: async () =>
         configuration.serviceSanteGuides.calculeSante(await configuration.entrepotGuide.tous()),
       chargeObservatoire: chargeObservatoire(configuration.serviceObservatoire),

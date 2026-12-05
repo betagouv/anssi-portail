@@ -2,10 +2,12 @@
   import type { Snippet } from 'svelte';
 
   import IllustrationDemandeAide from '$lib/demande-aide-mon-aide-cyber/IllustrationDemandeAide.svelte';
+  import type { Statistiques } from '$lib/passerelles/statistiquesMSC';
 
   import Lien from './Lien.svelte';
 
   type Props = {
+    statistiques: Statistiques | undefined;
     titre: string;
     description: string | Snippet;
     labelBouton?: string;
@@ -13,7 +15,7 @@
     illustration?: Snippet;
   };
 
-  const { titre, description, labelBouton, lienBouton, illustration }: Props = $props();
+  const { titre, description, labelBouton, lienBouton, illustration, statistiques }: Props = $props();
 </script>
 
 <div class="bloc-diagnostic">
@@ -33,7 +35,7 @@
     {#if illustration}
       {@render illustration()}
     {:else}
-      <IllustrationDemandeAide large />
+      <IllustrationDemandeAide large {statistiques} />
     {/if}
   </div>
 </div>

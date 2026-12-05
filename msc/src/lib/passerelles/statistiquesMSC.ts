@@ -33,6 +33,14 @@ export type Statistiques = {
   démarchesDeSécurisationArrondies: number;
 };
 
+export const présenteAccompagnement = ({
+  diagnosticsCyber,
+  parcoursSécurisation,
+}: Pick<APIStatistiques, 'diagnosticsCyber' | 'parcoursSécurisation'>) => {
+  const démarchesDeSécurisation = diagnosticsCyber + parcoursSécurisation.nombreDémarrés;
+  return { démarchesDeSécurisation, démarchesDeSécurisationArrondies: Math.floor(démarchesDeSécurisation / 100) * 100 };
+};
+
 export const présenteStatistiques = ({
   utilisateursInscrits,
   testsMaturite,
@@ -42,14 +50,12 @@ export const présenteStatistiques = ({
   parcoursSécurisation,
 }: APIStatistiques): Statistiques => {
   const testsRéalisés = miniTests.vraiFaux + testsMaturite.total + miniTests.exposition + miniTests.reflexesCyber;
-  const démarchesDeSécurisation = diagnosticsCyber + parcoursSécurisation.nombreDémarrés;
   return {
     satisfactionUtilisateur,
     testsRéalisés,
     testsMaturite,
     utilisateursInscrits,
-    démarchesDeSécurisation,
-    démarchesDeSécurisationArrondies: Math.floor(démarchesDeSécurisation / 100) * 100,
+    ...présenteAccompagnement({ diagnosticsCyber, parcoursSécurisation }),
   };
 };
 

@@ -33,16 +33,30 @@ export type Statistiques = {
   };
 };
 
+type SourcesAccompagnement = {
+  adaptateurObservatoireMAC: AdaptateurObservatoireMAC;
+  adaptateurStatistiqueParcours: AdaptateurStatistiqueParcours;
+};
+
+export const statistiquesAccompagnement = async ({
+  adaptateurObservatoireMAC,
+  adaptateurStatistiqueParcours,
+}: SourcesAccompagnement) => {
+  const [diagnostics, nombreDémarrés] = await Promise.all([
+    adaptateurObservatoireMAC.dernierNombreDeDiagnostics(),
+    adaptateurStatistiqueParcours.nombreDeParcoursDémarrés(),
+  ]);
+  return { diagnosticsCyber: diagnostics?.total ?? 0, parcoursSécurisation: { nombreDémarrés } };
+};
+
 export const calculeStatistiques = async ({
   adaptateurObservatoireMAC,
   adaptateurStatistiqueMiniTests,
   adaptateurStatistiqueParcours,
   entrepôtRésultatTestMaturité,
   entrepotUtilisateur,
-}: {
-  adaptateurObservatoireMAC: AdaptateurObservatoireMAC;
+}: SourcesAccompagnement & {
   adaptateurStatistiqueMiniTests: AdaptateurStatistiqueMiniTests;
-  adaptateurStatistiqueParcours: AdaptateurStatistiqueParcours;
   entrepôtRésultatTestMaturité: EntrepôtRésultatTestMaturité;
   entrepotUtilisateur: EntrepotUtilisateur;
 }): Promise<Statistiques> => {
@@ -76,19 +90,15 @@ export const calculeStatistiques = async ({
     } as Statistiques['testsMaturite']['parNiveau']
   );
   const miniTests = await adaptateurStatistiqueMiniTests.nombreDeMiniTestsRéalisés();
-  const nombreDeParcoursDémarrés = await adaptateurStatistiqueParcours.nombreDeParcoursDémarrés();
-  const diagnostics = await adaptateurObservatoireMAC.dernierNombreDeDiagnostics();
+  const accompagnement = await statistiquesAccompagnement({ adaptateurObservatoireMAC, adaptateurStatistiqueParcours });
   return {
     utilisateursInscrits: await entrepotUtilisateur.taille(),
     testsMaturite: {
       total: await entrepôtRésultatTestMaturité.taille(),
       parNiveau,
     },
-    diagnosticsCyber: diagnostics?.total ?? 0,
+    ...accompagnement,
     satisfactionUtilisateur: SATISFACTION_UTILISATEUR,
     miniTests,
-    parcoursSécurisation: {
-      nombreDémarrés: nombreDeParcoursDémarrés,
-    },
   };
 };

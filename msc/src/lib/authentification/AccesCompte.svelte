@@ -1,8 +1,9 @@
 <script lang="ts">
   import Illustration from '$lib/connexion/IllustrationConnexionInscription.svelte';
+  import type { ParcoursConnexion } from '$lib/connexion/parcoursConnexion';
   import Lien from '$lib/ui/Lien.svelte';
 
-  const { inscription }: { inscription: boolean } = $props();
+  const { inscription, parcours }: { inscription: boolean; parcours: ParcoursConnexion } = $props();
 </script>
 
 <dsfr-container class="connexion">
@@ -31,7 +32,7 @@
       </div>
     </div>
     <div class="contenu-secondaire">
-      <div id="illustration-connexion-inscription"><Illustration /></div>
+      <div id="illustration-connexion-inscription"><Illustration {parcours} /></div>
     </div>
   </div>
 </dsfr-container>

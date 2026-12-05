@@ -1,23 +1,21 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
   import CarrouselDesInterlocuteurs from '$lib/interlocuteurs/CarrouselDesInterlocuteurs.svelte';
   import EquipeBizDev from '$lib/interlocuteurs/EquipeBizDev.svelte';
   import Lien from '$lib/ui/Lien.svelte';
 
+  import type { PageProps } from './$types';
   import BarometreSimplifie from './accueil/BarometreSimplifie.svelte';
   import HerosAccueil from './accueil/HerosAccueil.svelte';
   import ProtegerOrganisation from './accueil/ProtegerOrganisation.svelte';
 
-  let monté = $state(false);
-  onMount(() => {
-    monté = true;
-  });
+  let { data }: PageProps = $props();
 </script>
 
 <div id="heros-accueil"><HerosAccueil /></div>
 
-<div id="proteger-organisation"><ProtegerOrganisation /></div>
+<div id="proteger-organisation">
+  <ProtegerOrganisation organisationsAccompagnées={data.statistiques?.démarchesDeSécurisationArrondies ?? 0} />
+</div>
 
 <dsfr-container class="nis2 section-deux-colonnes fond-cafe-creme">
   <div class="conteneur">
@@ -113,7 +111,7 @@
         </p>
       </hgroup>
       <div id="barometre-simplifie">
-        {#if monté}<BarometreSimplifie />{/if}
+        {#if data.statistiques}<BarometreSimplifie parNiveau={data.statistiques.testsMaturite.parNiveau} />{/if}
       </div>
     </div>
   </div>
