@@ -20,13 +20,6 @@ export type InfosOrganisation = {
   trancheEffectif: CodeLibelle | undefined;
 };
 
-export type DernierResultatTest = {
-  reponses: RéponsesResultatTest;
-  dateRealisation: string;
-  idNiveau: IdNiveau;
-  organisation: InfosOrganisation;
-};
-
 export type RepartitionResultatsTestPourUnNiveau = {
   id: IdNiveau;
   valeurs: Record<IdRubrique, number>;

@@ -9,7 +9,7 @@ const cleStockageLocal = 'idTestMaturite';
 
 const revendicationsEnCours = new Map<string, Promise<void>>();
 
-export const verifieResultatTestARevendiquer = async () => {
+export const verifieResultatTestARevendiquer = async (aprèsRevendication?: () => Promise<void>) => {
   const idTestMaturite = localStorage.getItem(cleStockageLocal);
   if (!idTestMaturite) return;
   const enCours = revendicationsEnCours.get(idTestMaturite);
@@ -19,6 +19,7 @@ export const verifieResultatTestARevendiquer = async () => {
     .put(`/api/resultats-test/${idTestMaturite}`, {})
     .then(() => {
       if (localStorage.getItem(cleStockageLocal) === idTestMaturite) localStorage.removeItem(cleStockageLocal);
+      return aprèsRevendication?.();
     })
     .finally(() => revendicationsEnCours.delete(idTestMaturite));
   revendicationsEnCours.set(idTestMaturite, revendication);
