@@ -94,7 +94,7 @@ Pour un outil téléchargé via `/api/outils` :
 
 1. ajouter l’identifiant dans `msc/src/server/metier/outils/outils.ts` ;
 2. enregistrer le téléchargement dans
-   `msc/src/server/api/outils/apiOutils.ts` ;
+   `msc/src/server/application/outils/outils.ts` ;
 3. appliquer le contrat d’authentification demandé ;
 4. servir le type MIME et le `Content-Disposition` exacts ;
 5. publier `OutilTéléchargé` après envoi réussi quand le téléchargement est

@@ -20,6 +20,13 @@ export interface RequêteAvecContexte {
 export type SuiviCréationCompte =
   { campagne?: string; source?: string; parcoursDestination?: 'allégé' | 'complet' } | undefined;
 
+export type Téléchargement = {
+  corps: BodyInit;
+  type: string;
+  taille?: number;
+  nomEntreGuillemets?: string;
+};
+
 export interface ContexteMSC {
   prépareConnexion: () => void;
   consulteParcours: (url: URL, id?: string) => Promise<Response | undefined>;
@@ -77,8 +84,8 @@ export interface ContexteMSC {
     ajusteRéaction: (paramètres: Record<string, string>, action: 'ajoute' | 'retire') => Promise<Response>;
   };
   outils: {
-    télécharge: (nom: string) => Promise<Response>;
-    enregistreRetour: (requête: Request, outil: string) => Promise<Response>;
+    télécharge: (nom: string) => Promise<Téléchargement | undefined | null>;
+    enregistreRetour: (outil: string, retour: 'POSITIF' | 'NEGATIF', commentaire?: string) => Promise<boolean>;
   };
   nis2: {
     simulation: (requête: Request) => Promise<Response>;

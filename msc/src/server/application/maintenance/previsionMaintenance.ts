@@ -1,4 +1,4 @@
-import { ConfigurationServeur } from '../configurationServeur.js';
+import { ConfigurationServeur } from '../../configurationServeur.js';
 
 export const previsionMaintenance = (adaptateurEnvironnement: ConfigurationServeur['adaptateurEnvironnement']) => {
   const detailsPreparation = adaptateurEnvironnement.maintenance.detailsPreparation();
