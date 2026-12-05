@@ -12,6 +12,7 @@
   import PopoverLienVersParcoursComplet from '$lib/catalogue/guides/PopoverLienVersParcoursComplet.svelte';
   import { chargeGuidesDansLeStore, guidesStore } from '$lib/catalogue/stores/guides/guides.store';
   import BoutonFavori from '$lib/favoris/BoutonFavori.svelte';
+  import { initialiseFavorisDePage } from '$lib/stores/favorisDePage.svelte';
   import { utiliseProfil } from '$lib/stores/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';
@@ -30,6 +31,7 @@
   const { data }: PageProps = $props();
   const guideInitial = $derived(data.guideInitial ? guidePourCarteItem(data.guideInitial as Guide) : undefined);
   let guide = $derived(guideInitial);
+  initialiseFavorisDePage(() => (guide && data.estFavori ? [guide.id] : []));
   let itemMenuActif = $state('#presentation');
   let chargementEnCours = $state(false);
 

@@ -1,11 +1,8 @@
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { MiseAJourFavorisUtilisateur } from '@bus/miseAJourFavorisUtilisateur.js';
-import { valideLeCorpsJSON } from '@http/corpsJson.js';
 
 import type { ConfigurationServeur } from '../../configurationServeur.js';
-import { schemaParametersRessourceFavori } from '../favoris/ressourceFavori.schema.js';
-import { schemaRessourceFavoris } from '../favoris/ressourceFavoris.schema.js';
-import { schemaRessourceFavorisPartages } from '../favoris/ressourceFavorisPartages.schema.js';
+import { schemaRessourceFavorisPartages } from './idListeFavoris.js';
 
 export const favoris = ({ entrepotFavori, entrepotUtilisateur, busEvenements }: ConfigurationServeur) => {
   const idsDeFavoris = async (utilisateur: Utilisateur) =>
@@ -14,22 +11,19 @@ export const favoris = ({ entrepotFavori, entrepotUtilisateur, busEvenements }: 
   return {
     liste: async (utilisateur?: Utilisateur) =>
       utilisateur ? { ids: await idsDeFavoris(utilisateur), idListeFavoris: utilisateur.idListeFavoris } : undefined,
-    ajoute: async (requête: Request, utilisateur?: Utilisateur) => {
-      const résultat = await valideLeCorpsJSON(requête, schemaRessourceFavoris);
-      if ('erreur' in résultat) return résultat.erreur;
-      if (!utilisateur) return new Response('Internal Server Error', { status: 500 });
+    ajoute: async (idItemCyber: string, utilisateur?: Utilisateur) => {
+      if (!utilisateur) return false;
 
-      await entrepotFavori.ajoute({ idItemCyber: résultat.données.idItemCyber, utilisateur });
+      await entrepotFavori.ajoute({ idItemCyber, utilisateur });
       await busEvenements.publie(new MiseAJourFavorisUtilisateur({ utilisateur }));
-      return new Response('Created', { status: 201 });
+      return true;
     },
     retire: async (id: string, utilisateur?: Utilisateur) => {
-      if (!schemaParametersRessourceFavori.safeParse({ id }).success) return new Response('Not Found', { status: 404 });
-      if (!utilisateur) return new Response('Internal Server Error', { status: 500 });
+      if (!utilisateur) return false;
 
       await entrepotFavori.retire({ idItemCyber: id, utilisateur });
       await busEvenements.publie(new MiseAJourFavorisUtilisateur({ utilisateur }));
-      return new Response('OK');
+      return true;
     },
     partage: async (id: string) => {
       if (!schemaRessourceFavorisPartages.safeParse({ id }).success) return;

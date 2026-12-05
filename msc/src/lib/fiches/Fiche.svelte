@@ -1,16 +1,15 @@
 <script lang="ts">
-  import { onMount, setContext } from 'svelte';
-  import { writable } from 'svelte/store';
+  import { onMount } from 'svelte';
 
   import BoutonFavori from '$lib/favoris/BoutonFavori.svelte';
-  import type { ProfilNavigation } from '$lib/stores/profil';
+  import { initialiseFavorisDePage } from '$lib/stores/favorisDePage.svelte';
   import Lien from '$lib/ui/Lien.svelte';
   import { détecteRendu } from '$lib/utils/rendu.svelte';
 
   import { contenus } from './contenus';
   import type { Fiche } from './registre';
 
-  let { id, slug, fiche, profil }: { id: string; slug: string; fiche: Fiche; profil?: ProfilNavigation } = $props();
+  let { id, slug, fiche, estFavori }: { id: string; slug: string; fiche: Fiche; estFavori: boolean } = $props();
   const Explication = $derived(contenus[slug]);
   const PublicCible = $derived(contenus[`${slug}-public`]);
   let media = $state<HTMLVideoElement>();
@@ -34,24 +33,8 @@
     if (menu) menu.open = false;
   };
 
-  const favoris = writable<string[]>([]);
-  setContext('favorisMSC', {
-    subscribe: favoris.subscribe,
-    ajoute: (id: string) => favoris.update((liste) => [...liste, id]),
-    retire: (id: string) => favoris.update((liste) => liste.filter((élément) => élément !== id)),
-  });
-  let favorisChargés = $state(false);
-  onMount(async () => {
-    suitLeFragment();
-    if (!profil) return;
-    try {
-      const réponse = await fetch('/api/favoris');
-      if (!réponse.ok) throw new Error('Lecture des favoris impossible');
-      favoris.set(await réponse.json());
-    } finally {
-      favorisChargés = true;
-    }
-  });
+  initialiseFavorisDePage(() => (estFavori ? [id] : []));
+  onMount(suitLeFragment);
 </script>
 
 <svelte:window onhashchange={suitLeFragment} />
@@ -136,7 +119,7 @@
         <img src={illustration} width="868" alt="Capture d’écran" />
         <div class="actions">
           <div id="bouton-favori">
-            {#if !profil || favorisChargés}<BoutonFavori idItem={id} />{/if}
+            <BoutonFavori idItem={id} />
           </div>
         </div>
         <h2>De quoi s'agit-il&#8239;?</h2>

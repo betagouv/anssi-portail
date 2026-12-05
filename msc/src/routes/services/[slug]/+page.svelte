@@ -6,4 +6,4 @@
   let { data }: PageProps = $props();
 </script>
 
-<Fiche id={data.id} slug={data.slug} fiche={data.fiche} profil={data.profil} />
+<Fiche id={data.id} slug={data.slug} fiche={data.fiche} estFavori={data.estFavori} />

@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 
+import { estFavoriDePage } from '$lib/favoris/estFavoriDePage.server';
 import { chargeNombreOrganisationsAccompagnées } from '$lib/passerelles/statistiquesDePage.server';
 
 import type { PageServerLoad } from './$types';
@@ -27,5 +28,10 @@ export const load: PageServerLoad = async ({ locals, params }) => {
   const page = await locals.contenus.guide(params.slug);
   if (!page) error(404);
   const parcours = page.guideInitial ? parcoursParGuide.get('/guides/' + params.slug) : undefined;
-  return { ...page, parcours, organisationsAccompagnées: parcours ? await chargeNombreOrganisationsAccompagnées(locals) : undefined };
+  return {
+    ...page,
+    estFavori: !!page.guideInitial && (await estFavoriDePage('/guides/' + params.slug, locals)),
+    parcours,
+    organisationsAccompagnées: parcours ? await chargeNombreOrganisationsAccompagnées(locals) : undefined,
+  };
 };

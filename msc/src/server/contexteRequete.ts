@@ -10,7 +10,6 @@ import { creeDemandeAide } from '@api/mon-aide-cyber/creeDemandeAide.js';
 import { apiComptes } from '@api/msc/apiComptes.js';
 import { chargeObservatoire } from '@api/msc/chargeObservatoire.js';
 import { contenus } from '@api/msc/contenus.js';
-import { favoris } from '@api/msc/favoris.js';
 import { apiNis2 } from '@api/nis2/apiNis2.js';
 import { apiOutils } from '@api/outils/apiOutils.js';
 import { previsionMaintenance } from '@api/previsionMaintenance.js';
@@ -24,6 +23,7 @@ import { calculeStatistiques, statistiquesAccompagnement } from '@metier/statist
 import type { Utilisateur } from '@metier/utilisateur.js';
 
 import { proConnect } from './application/authentification/proConnect.js';
+import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
 import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
 import { publications } from './application/publications/publications.js';
@@ -169,7 +169,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       chargeProfil: async () => chargeProfil(await utilisateurAuthentifié(), session?.connexionAvecMFA),
       favoris: {
         liste: async () => favorisMSC.liste(await utilisateurAuthentifié()),
-        ajoute: async (requête) => favorisMSC.ajoute(requête, await utilisateurAuthentifié()),
+        ajoute: async (idItemCyber) => favorisMSC.ajoute(idItemCyber, await utilisateurAuthentifié()),
         retire: async (id) => favorisMSC.retire(id, await utilisateurAuthentifié()),
         partage: favorisMSC.partage,
       },
