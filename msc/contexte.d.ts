@@ -5,6 +5,7 @@ import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMin
 import type { Mesure, Module } from './src/lib/parcours-securisation/mesures/mesure.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
+import type { DemandeDiagnostic } from './src/server/application/mon-aide-cyber/demandeAide.js';
 import type { Article } from './src/server/metier/blog/article.js';
 import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
 import type { AvisUtilisateur, RetourExperience } from './src/server/metier/messagerieInstantanee.js';
@@ -30,7 +31,7 @@ export interface ContexteMSC {
     ajoute: (requête: Request, id: string) => Promise<Response>;
     supprime: (requête: Request, id: string, nom: string) => Promise<Response>;
   };
-  créeDemandeAide: (requête: Request) => Promise<Response>;
+  créeDemandeAide: (demande: DemandeDiagnostic) => Promise<void>;
   listeFinancements: () => Promise<RésuméFinancement[]>;
   comptes: {
     créeCompte: (requête: Request, paramètres: URLSearchParams) => Promise<Response>;
