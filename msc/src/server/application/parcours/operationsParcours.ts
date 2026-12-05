@@ -5,18 +5,12 @@ import { estUnParcours } from '@metier/parcours.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { AvisMesureDonne } from '@bus/evenements/avisMesureDonne.js';
 import { AvisParcoursDonné } from '@bus/evenements/avisParcoursDonne.js';
-import { valideLeCorpsJSON } from '@http/corpsJson.js';
 import { generateurDocument } from '@infra/generateurDocument.js';
 
 import type { ConfigurationServeur } from '../../configurationServeur.js';
-import { corpsVide } from '../../http/corpsVide.js';
-import { schemaRessourceAvisParcours } from '../ressourceAvisParcours.schema.js';
-import { schemaRessourceAvisMesure } from './ressourceAvisMesure.schema.js';
+import type { SaisieAvisParcours } from './avis.js';
 
-const introuvable = () => new Response('Not Found', { status: 404 });
-const erreurServeur = () => new Response('Internal Server Error', { status: 500 });
-
-export const apiParcours = ({
+export const opérationsParcours = ({
   adaptateurCompression,
   busEvenements,
   entrepotMesure,
@@ -28,12 +22,10 @@ export const apiParcours = ({
   rapporteur,
   serviceRécompensesCyberDépart,
 }: ConfigurationServeur) => ({
-  prendEnCompte: async (requête: Request, id: string, utilisateur?: Utilisateur) => {
-    const validation = await valideLeCorpsJSON(requête, corpsVide);
-    if ('erreur' in validation) return validation.erreur;
+  prendEnCompte: async (id: string, utilisateur?: Utilisateur) => {
     const mesure = await entrepotMesure.parId(id);
-    if (!mesure) return introuvable();
-    if (!utilisateur) return erreurServeur();
+    if (!mesure) return 'mesure-introuvable' as const;
+    if (!utilisateur) return 'indisponible' as const;
 
     const module = await entrepôtModule.pourLaMesure(mesure);
     const résultat = await utilisateur.prendEnCompte({
@@ -44,15 +36,17 @@ export const apiParcours = ({
       module,
     });
     await entrepotUtilisateur.metsAJour(utilisateur);
-    return Response.json(résultat, { status: 201 });
+    return résultat;
   },
-  avisMesure: async (requête: Request, id: string, utilisateur?: Utilisateur) => {
-    const validation = await valideLeCorpsJSON(requête, schemaRessourceAvisMesure);
-    if ('erreur' in validation) return validation.erreur;
+  avisMesure: async (
+    id: string,
+    retour: 'POSITIF' | 'NEGATIF',
+    commentaire: string | undefined,
+    utilisateur?: Utilisateur
+  ) => {
     const mesure = await entrepotMesure.parId(id);
-    if (!mesure) return introuvable();
-    if (!utilisateur) return erreurServeur();
-    const { retour } = validation.données;
+    if (!mesure) return 'mesure-introuvable' as const;
+    if (!utilisateur) return 'indisponible' as const;
 
     await busEvenements.publie(
       new AvisMesureDonne({
@@ -61,25 +55,23 @@ export const apiParcours = ({
         parcours: utilisateur.parcoursActuel() ?? undefined,
         titreMesure: mesure.titre,
         retour,
-        ...(retour === 'NEGATIF' && { commentaire: validation.données.commentaire }),
+        ...(retour === 'NEGATIF' && { commentaire }),
       })
     );
-    return new Response(null, { status: 201 });
+    return 'enregistré' as const;
   },
-  avisParcours: async (requête: Request, pageSource: string | undefined, utilisateur?: Utilisateur) => {
-    const validation = await valideLeCorpsJSON(requête, schemaRessourceAvisParcours);
-    if ('erreur' in validation) return validation.erreur;
-    if (!utilisateur) return erreurServeur();
+  avisParcours: async (saisie: SaisieAvisParcours, pageSource: string | undefined, utilisateur?: Utilisateur) => {
+    if (!utilisateur) return 'indisponible' as const;
     const parcours = utilisateur.parcoursActuel() ?? undefined;
     if (!estUnParcours(parcours)) {
       rapporteur.erreur(`Impossible de poster un avis parcours pour cet utilisateur: ${utilisateur.emailHache}`);
-      return erreurServeur();
+      return 'indisponible' as const;
     }
 
-    const avis = { ...validation.données, pageSource, emailDeContact: utilisateur.email, parcours };
+    const avis = { ...saisie, pageSource, emailDeContact: utilisateur.email, parcours };
     await messagerieInstantanee.notifieUnAvisParcours(avis);
     await busEvenements.publie(new AvisParcoursDonné(avis));
-    return new Response('Created', { status: 201 });
+    return 'enregistré' as const;
   },
   exporteCsv: async () => {
     const exportCsv = createObjectCsvStringifier({
@@ -99,19 +91,12 @@ export const apiParcours = ({
         description: DOMPurify.sanitize(mesure.explications, { ALLOWED_TAGS: [] }),
       }))
     );
-    const csv = '\uFEFF' + (exportCsv.getHeaderString() ?? '') + exportCsv.stringifyRecords(lignes);
-    return new Response(csv, {
-      headers: {
-        'Content-Type': 'text/csv; charset=utf-8',
-        'Content-Disposition': 'attachment; filename=mesures.csv',
-      },
-    });
+    return '\uFEFF' + (exportCsv.getHeaderString() ?? '') + exportCsv.stringifyRecords(lignes);
   },
   récompenses: async (format: 'visuels' | 'attestation', utilisateur?: Utilisateur) => {
     const module = await entrepôtModule.parId(1);
-    if (!module || !utilisateur) return erreurServeur();
-    const cible = module.cibleDéblocageBadgeCyberdépart()!;
-    if (utilisateur.nombreDeMesuresPrisesEnCompte(module) < cible) return new Response('Forbidden', { status: 403 });
+    if (!module || !utilisateur) return 'indisponible' as const;
+    if (!utilisateur.aDébloquéLeBadgeCyberdépart(module)) return 'badge-verrouillé' as const;
 
     const nomOrganisation = (await utilisateur.organisation()).nom;
     const bannière = await serviceRécompensesCyberDépart.genereBanniere({ nomOrganisation });
@@ -137,12 +122,6 @@ export const apiParcours = ({
       fichiers.push({ nom: 'attestation.pdf', buffer: attestation });
     }
     const archive = await adaptateurCompression.génèreArchive(fichiers);
-    const nom = format === 'attestation' ? 'attestation_badge_cyberdepart.zip' : 'visuels_cyberdepart.zip';
-    return new Response(Uint8Array.from(archive), {
-      headers: {
-        'Content-Type': 'application/zip',
-        'Content-Disposition': 'attachment; filename=' + nom,
-      },
-    });
+    return Uint8Array.from(archive);
   },
 });

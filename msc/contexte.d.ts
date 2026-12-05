@@ -4,11 +4,12 @@ import type { Financement, RésuméFinancement } from './src/lib/financements/fi
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
 import type { EtatQuestionnaire } from './src/lib/nis2-simulateur/metier/EtatQuestionnaire.js';
-import type { Mesure, Module } from './src/lib/parcours-securisation/mesures/mesure.js';
+import type { Mesure, Module, PriseEnCompteRéponseApi } from './src/lib/parcours-securisation/mesures/mesure.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 import type { CréationCompte } from './src/server/application/comptes/creationCompte.js';
 import type { DemandeDiagnostic } from './src/server/application/mon-aide-cyber/demandeAide.js';
+import type { SaisieAvisParcours } from './src/server/application/parcours/avis.js';
 import type { Article } from './src/server/metier/blog/article.js';
 import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
 import type { AvisUtilisateur, RetourExperience } from './src/server/metier/messagerieInstantanee.js';
@@ -67,11 +68,17 @@ export interface ContexteMSC {
       id: number
     ) => Promise<Pick<Module, 'nom' | 'description' | 'cibleBadge' | 'mesures'> | undefined | null>;
     chargeParcoursComplet: () => Promise<Module[] | undefined>;
-    prendEnCompte: (requête: Request, id: string) => Promise<Response>;
-    avisMesure: (requête: Request, id: string) => Promise<Response>;
-    avisParcours: (requête: Request, pageSource: string | undefined) => Promise<Response>;
-    exporteCsv: () => Promise<Response>;
-    récompenses: (format: 'visuels' | 'attestation') => Promise<Response>;
+    prendEnCompte: (id: string) => Promise<PriseEnCompteRéponseApi | 'mesure-introuvable' | 'indisponible'>;
+    avisMesure: (
+      id: string,
+      retour: 'POSITIF' | 'NEGATIF',
+      commentaire?: string
+    ) => Promise<'enregistré' | 'mesure-introuvable' | 'indisponible'>;
+    avisParcours: (saisie: SaisieAvisParcours, pageSource?: string) => Promise<'enregistré' | 'indisponible'>;
+    exporteCsv: () => Promise<string>;
+    récompenses: (
+      format: 'visuels' | 'attestation'
+    ) => Promise<Uint8Array<ArrayBuffer> | 'badge-verrouillé' | 'indisponible'>;
   };
   maturité: {
     dernierRésultat: () => Promise<Response>;

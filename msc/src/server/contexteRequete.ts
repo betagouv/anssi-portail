@@ -7,7 +7,6 @@ import type { ContexteMSC } from '@anssi-portail/msc/contexte';
 import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
-import { apiParcours } from '@api/mesures/apiParcours.js';
 import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
 import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
 
@@ -24,6 +23,7 @@ import { opérationsNis2 } from './application/nis2/nis2.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
 import { outils } from './application/outils/outils.js';
 import { chargeMesure, chargeModule, chargeParcoursComplet } from './application/parcours/chargeParcours.js';
+import { opérationsParcours } from './application/parcours/operationsParcours.js';
 import { publications } from './application/publications/publications.js';
 import { sitemap } from './application/sitemap/chargeSitemap.js';
 import { chargeProfil } from './application/utilisateurs/chargeProfil.js';
@@ -45,7 +45,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
   const gestionDocuments = documentsGuide(configuration);
   const créeDemandeAide = creeDemandeAide(configuration);
   const financements = listeFinancements(configuration);
-  const parcours = apiParcours(configuration);
+  const parcours = opérationsParcours(configuration);
   const miniTests = apiMiniTests(configuration);
   const maturité = apiMaturité(configuration);
   const outilsMSC = outils(configuration);
@@ -146,9 +146,9 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
         chargeMesure: (id) => chargeMesure(configuration.entrepotMesure, id, utilisateurCourant),
         chargeModule: (id) => chargeModule(configuration.entrepôtModule, id, utilisateurCourant),
         chargeParcoursComplet: () => chargeParcoursComplet(configuration.entrepôtModule, utilisateurCourant),
-        prendEnCompte: (requête, id) => parcours.prendEnCompte(requête, id, utilisateurCourant),
-        avisMesure: (requête, id) => parcours.avisMesure(requête, id, utilisateurCourant),
-        avisParcours: (requête, page) => parcours.avisParcours(requête, page, utilisateurCourant),
+        prendEnCompte: (id) => parcours.prendEnCompte(id, utilisateurCourant),
+        avisMesure: (id, retour, commentaire) => parcours.avisMesure(id, retour, commentaire, utilisateurCourant),
+        avisParcours: (saisie, page) => parcours.avisParcours(saisie, page, utilisateurCourant),
         récompenses: (format) => parcours.récompenses(format, utilisateurCourant),
       },
       maturité: {

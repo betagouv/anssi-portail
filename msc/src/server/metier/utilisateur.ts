@@ -241,6 +241,11 @@ export class Utilisateur {
     return nouvelEtatModule;
   }
 
+  aDébloquéLeBadgeCyberdépart(module: Module): boolean {
+    const cible = module.cibleDéblocageBadgeCyberdépart();
+    return cible !== undefined && this.nombreDeMesuresPrisesEnCompte(module) >= cible;
+  }
+
   nombreDeMesuresPrisesEnCompte(module: Module) {
     const mesuresDuModulePriseEnCompte = this.mesuresPrisesEnCompte.filter((mesurePriseEnCompte) =>
       module.mesures.map((mesure) => mesure.id).includes(mesurePriseEnCompte.id)
