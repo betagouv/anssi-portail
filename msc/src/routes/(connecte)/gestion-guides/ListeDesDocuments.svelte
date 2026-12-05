@@ -13,19 +13,23 @@
 
   type Props = {
     identifiantGuide: string;
+    identifiantInitial: string;
+    documentsInitiaux: Document[];
     nouveauxDocuments: Document[];
   };
 
-  let { identifiantGuide = $bindable(), nouveauxDocuments = $bindable() }: Props = $props();
+  let { identifiantGuide, identifiantInitial, documentsInitiaux, nouveauxDocuments = $bindable() }: Props = $props();
 
-  let documentsDeLApi = $state<Document[]>([]);
+  let documentsDeLApi = $derived(documentsInitiaux);
+  let premièreSélection = true;
   let succes: boolean = $state(false);
   let erreur = $state('');
 
-  const chargeLesDocumentsDepuisGrist = async () => {
+  const chargeLesDocumentsDepuisGrist = async (id: string, signal?: AbortSignal) => {
     documentsDeLApi = [];
-    if (identifiantGuide === '') return;
-    const reponse = await axios.get(`/api/guides/${identifiantGuide}/documents`);
+    if (!id) return;
+    const reponse = await axios.get<Document[]>(`/api/guides/${encodeURIComponent(id)}/documents`, { signal });
+    if (signal?.aborted || id !== identifiantGuide) return;
     documentsDeLApi = reponse.data;
     nouveauxDocuments = [];
   };
@@ -33,7 +37,7 @@
   const supprimeLeDocument = async (nomFichier: string) => {
     try {
       await axios.delete(`/api/guides/${identifiantGuide}/documents/${nomFichier}`);
-      await chargeLesDocumentsDepuisGrist();
+      await chargeLesDocumentsDepuisGrist(identifiantGuide);
       succes = true;
       erreur = '';
     } catch (error) {
@@ -44,11 +48,19 @@
   };
 
   $effect(() => {
-    if (identifiantGuide) {
-      chargeLesDocumentsDepuisGrist();
-    } else {
-      documentsDeLApi = [];
+    const id = identifiantGuide;
+    if (premièreSélection && id === identifiantInitial) {
+      premièreSélection = false;
+      return;
     }
+    const contrôleur = new AbortController();
+    void chargeLesDocumentsDepuisGrist(id, contrôleur.signal).catch((cause) => {
+      if (!contrôleur.signal.aborted) {
+        console.error('Chargement des documents du guide', cause);
+        erreur = 'Erreur lors du chargement des documents';
+      }
+    });
+    return () => contrôleur.abort();
   });
 
   $effect(() => {
