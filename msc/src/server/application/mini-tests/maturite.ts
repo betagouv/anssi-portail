@@ -1,33 +1,22 @@
 import { RepartitionResultatsTest } from '@metier/mini-tests/maturite-cyber/repartitionResultatsTest.js';
 import { RésultatTestMaturité } from '@metier/mini-tests/maturite-cyber/resultatTestMaturite.js';
 import { SessionDeGroupe } from '@metier/mini-tests/maturite-cyber/sessionDeGroupe.js';
-import { CodeRégion, estCodeRegion, regionParCode } from '@metier/referentielRegions.js';
-import { estCodeSecteur, Secteur, secteurParCode } from '@metier/referentielSecteurs.js';
-import { TrancheEffectif, trancheEffectifParCode } from '@metier/referentielTranchesEffectifEtablissement.js';
+import { estCodeRegion, regionParCode } from '@metier/referentielRegions.js';
+import { estCodeSecteur, secteurParCode } from '@metier/referentielSecteurs.js';
+import { trancheEffectifParCode } from '@metier/referentielTranchesEffectifEtablissement.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
 import { TestRealise } from '@bus/evenements/testRealise.js';
-import { valideLeCorpsJSON } from '@http/corpsJson.js';
-import { parametresRepetes } from '@http/parametresRepetes.js';
 import { ResultatRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
-import type { ConfigurationServeur } from '../../../configurationServeur.js';
-import { corpsVide } from '../../../http/corpsVide.js';
-import { schemaRessourceResultatsDeTest } from './ressourceResultatsDeTest.schema.js';
-
-type PrésentationOrganisation = {
-  region?: {
-    libelle: string;
-    code: CodeRégion;
-  };
-  secteur?: Secteur;
-  trancheEffectif?: TrancheEffectif;
-};
+import type { InfosOrganisation } from '../../../lib/test-maturite/ResultatsTest.type.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
+import type { SaisieRésultatMaturité } from './resultatMaturite.js';
 
 const présentationOrganisation = (
   résulatTest: RésultatTestMaturité,
   résultatRechercheOrganisation?: ResultatRechercheEntreprise
-): PrésentationOrganisation | undefined => {
+): InfosOrganisation | undefined => {
   const codeTrancheEffectif = résultatRechercheOrganisation?.codeTrancheEffectif ?? résulatTest.tailleOrganisation;
   const codeRegion = résultatRechercheOrganisation?.codeRegion ?? résulatTest.region;
   const codeSecteur = résultatRechercheOrganisation?.codeSecteur ?? résulatTest.secteur;
@@ -53,7 +42,7 @@ const présentationOrganisation = (
   };
 };
 
-export const apiMaturité = ({
+export const opérationsMaturité = ({
   adaptateurEnvironnement,
   adaptateurRechercheEntreprise,
   busEvenements,
@@ -62,36 +51,33 @@ export const apiMaturité = ({
   generateurCodeSessionDeGroupe,
 }: ConfigurationServeur) => ({
   dernierRésultat: async (utilisateur?: Utilisateur) => {
-    if (!utilisateur) return new Response('Not Found', { status: 404 });
+    if (!utilisateur) return;
     const résultat = await entrepôtRésultatTestMaturité.dernierPourUtilisateur(utilisateur);
-    if (!résultat) return new Response('Not Found', { status: 404 });
+    if (!résultat) return;
 
     const organisation = await adaptateurRechercheEntreprise.rechercheOrganisation(utilisateur.siretEntite, null);
-    return Response.json({
+    return {
       reponses: résultat.reponses,
       dateRealisation: résultat.dateRealisation,
       idNiveau: résultat.niveau(),
       organisation: présentationOrganisation(résultat, organisation),
-    });
+    };
   },
   résultats: async (utilisateur?: Utilisateur) => {
-    if (!utilisateur) return new Response('Internal Server Error', { status: 500 });
+    if (!utilisateur) return;
     const résultats = await entrepôtRésultatTestMaturité.pourUtilisateur(utilisateur);
 
-    return Response.json(
-      résultats.map((résultat) => ({
-        id: résultat.id,
-        niveau: résultat.niveau(),
-        dateRealisation: résultat.dateRealisation,
-        reponses: résultat.reponses,
-      }))
-    );
+    return résultats.map((résultat) => ({
+      id: résultat.id,
+      niveau: résultat.niveau(),
+      dateRealisation: résultat.dateRealisation,
+      reponses: résultat.reponses,
+    }));
   },
-  enregistreRésultat: async (requête: Request, utilisateur?: Utilisateur) => {
-    const validation = await valideLeCorpsJSON(requête, schemaRessourceResultatsDeTest);
-    if ('erreur' in validation) return validation.erreur;
-    const { tailleOrganisation, region, secteur, reponses, codeSessionGroupe } = validation.données;
-
+  enregistreRésultat: async (
+    { tailleOrganisation, region, secteur, reponses, codeSessionGroupe }: SaisieRésultatMaturité,
+    utilisateur?: Utilisateur
+  ) => {
     const résultat = new RésultatTestMaturité({
       tailleOrganisation: tailleOrganisation ?? undefined,
       region: region ?? undefined,
@@ -116,60 +102,58 @@ export const apiMaturité = ({
       await busEvenements.publie(new ProprieteTestRevendiquee({ idResultatTest: résultat.id, utilisateur }));
     }
 
-    return Response.json({ id: résultat.id }, { status: 201 });
+    return { id: résultat.id };
   },
-  revendiqueRésultat: async (requête: Request, id: string, utilisateur?: Utilisateur) => {
-    const validation = await valideLeCorpsJSON(requête, corpsVide);
-    if ('erreur' in validation) return validation.erreur;
-
+  revendiqueRésultat: async (id: string, utilisateur?: Utilisateur) => {
     const résultat = await entrepôtRésultatTestMaturité.parId(id);
-    if (!résultat) return new Response('Not Found', { status: 404 });
-    if (!utilisateur) return new Response('Internal Server Error', { status: 500 });
+    if (!résultat) return 'introuvable' as const;
+    if (!utilisateur) return 'indisponible' as const;
     if (résultat.utilisateur?.email && résultat.utilisateur.email !== utilisateur.email) {
-      return new Response('Forbidden', { status: 403 });
+      return 'interdit' as const;
     }
-    if (résultat.utilisateur?.email === utilisateur.email) return new Response('OK');
+    if (résultat.utilisateur?.email === utilisateur.email) return 'revendiqué' as const;
 
     await résultat.revendiquePropriete(utilisateur, adaptateurRechercheEntreprise);
     await entrepôtRésultatTestMaturité.metsÀjour(résultat);
     await busEvenements.publie(new ProprieteTestRevendiquee({ utilisateur, idResultatTest: résultat.id }));
-    return new Response('OK');
+    return 'revendiqué' as const;
   },
-  répartition: async (paramètres: URLSearchParams) => {
-    const { secteur, region, tailleOrganisation } = parametresRepetes(paramètres);
-    const codeSecteur = typeof secteur === 'string' && estCodeSecteur(secteur) ? secteur : undefined;
-    const codeRegion = typeof region === 'string' && estCodeRegion(region) ? region : undefined;
-    const tranche = trancheEffectifParCode(typeof tailleOrganisation === 'string' ? tailleOrganisation : undefined);
+  répartition: async ({
+    secteur,
+    region,
+    tailleOrganisation,
+  }: {
+    secteur?: string;
+    region?: string;
+    tailleOrganisation?: string;
+  }) => {
+    const codeSecteur = estCodeSecteur(secteur) ? secteur : undefined;
+    const codeRegion = estCodeRegion(region) ? region : undefined;
+    const tranche = trancheEffectifParCode(tailleOrganisation);
     const résultats = await entrepôtRésultatTestMaturité.parFiltresEnOmettantUtilisateur({
       codeSecteur,
       codeRegion,
       codeTrancheEffectif: tranche.code === 'NN' ? undefined : tranche.code,
     });
     if (résultats.length < adaptateurEnvironnement.repartition.nombreMinimumDeResultats()) {
-      return new Response(null, { status: 204 });
+      return;
     }
-    return Response.json(new RepartitionResultatsTest(résultats).calculeRepartitionParNiveau());
+    return new RepartitionResultatsTest(résultats).calculeRepartitionParNiveau();
   },
-  créeSession: async (requête: Request) => {
-    const validation = await valideLeCorpsJSON(requête, corpsVide);
-    if ('erreur' in validation) return validation.erreur;
+  créeSession: async () => {
     const session = await SessionDeGroupe.cree(generateurCodeSessionDeGroupe);
     await entrepotSessionDeGroupe.ajoute(session);
-    return Response.json(
-      {
-        code: session.code,
-        lienParticipant: `${adaptateurEnvironnement.urlBaseMSC()}/test-maturite?session-groupe=${session.code}`,
-      },
-      { status: 201 }
-    );
+    return {
+      code: session.code,
+      lienParticipant: `${adaptateurEnvironnement.urlBaseMSC()}/test-maturite?session-groupe=${session.code}`,
+    };
   },
   vérifieSession: async (code: string) => {
     const session = await entrepotSessionDeGroupe.parCode(code);
-    return session ? new Response('OK') : new Response('Not Found', { status: 404 });
+    return Boolean(session);
   },
   résultatsSession: async (code: string) => {
     const session = await entrepotSessionDeGroupe.parCode(code);
-    if (!session) return new Response('Not Found', { status: 404 });
-    return Response.json(await session.resultatSession(entrepôtRésultatTestMaturité));
+    return session?.resultatSession(entrepôtRésultatTestMaturité);
   },
 });

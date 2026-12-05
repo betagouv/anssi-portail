@@ -1,6 +1,5 @@
-import type { IdNiveau } from '$lib/niveaux-maturite/NiveauxMaturite.type';
-
-import type { IdRubrique } from './TestMaturite.type';
+import type { IdNiveau } from '../niveaux-maturite/NiveauxMaturite.type.js';
+import type { IdRubrique } from './TestMaturite.type.js';
 
 export type RéponsesResultatTest = Record<IdRubrique, number>;
 

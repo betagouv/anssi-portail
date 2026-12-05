@@ -8,7 +8,6 @@ import { calculeStatistiques } from '@metier/statistiques.js';
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
 import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
-import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
 
 import { annuaire } from './application/annuaire/annuaire.js';
 import { proConnect } from './application/authentification/proConnect.js';
@@ -18,6 +17,7 @@ import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
 import { documentsGuide } from './application/guides/documentsGuide.js';
 import { previsionMaintenance } from './application/maintenance/previsionMaintenance.js';
+import { opérationsMaturité } from './application/mini-tests/maturite.js';
 import { creeDemandeAide } from './application/mon-aide-cyber/creeDemandeAide.js';
 import { opérationsNis2 } from './application/nis2/nis2.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
@@ -47,7 +47,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
   const financements = listeFinancements(configuration);
   const parcours = opérationsParcours(configuration);
   const miniTests = apiMiniTests(configuration);
-  const maturité = apiMaturité(configuration);
+  const maturité = opérationsMaturité(configuration);
   const outilsMSC = outils(configuration);
   const publicationsMSC = publications(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
@@ -155,8 +155,8 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
         ...maturité,
         dernierRésultat: () => maturité.dernierRésultat(utilisateurCourant),
         résultats: () => maturité.résultats(utilisateurCourant),
-        enregistreRésultat: (requête) => maturité.enregistreRésultat(requête, utilisateurCourant),
-        revendiqueRésultat: (requête, id) => maturité.revendiqueRésultat(requête, id, utilisateurCourant),
+        enregistreRésultat: (saisie) => maturité.enregistreRésultat(saisie, utilisateurCourant),
+        revendiqueRésultat: (id) => maturité.revendiqueRésultat(id, utilisateurCourant),
       },
       miniTests: {
         ...miniTests,

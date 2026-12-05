@@ -1,6 +1,6 @@
 import z from 'zod';
 
-import { schemas } from '../../../http/schemas.js';
+import { schemas } from '../../http/schemas.js';
 
 const clesReponsesValides = [
   'prise-en-compte-risque',
@@ -53,3 +53,5 @@ export const schemaRessourceResultatsDeTest = z.strictObject({
     ),
   codeSessionGroupe: z.string().length(6).optional(),
 });
+
+export type SaisieRésultatMaturité = z.output<typeof schemaRessourceResultatsDeTest>;
