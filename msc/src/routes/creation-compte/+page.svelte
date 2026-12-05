@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { page } from '$app/state';
 
   import axios from '@anssi-portail/axios';
 
-  import type { FormulaireInscription, InformationsProfessionnelles } from '$lib/creation-compte/creationCompte';
+  import type { FormulaireInscription } from '$lib/creation-compte/creationCompte';
   import Alerte from '$lib/ui/Alerte.svelte';
   import Bouton from '$lib/ui/Bouton.svelte';
   import CaseACocher from '$lib/ui/CaseACocher.svelte';
@@ -16,39 +16,20 @@
   import Lien from '$lib/ui/Lien.svelte';
   import { stockageDeSession } from '$lib/utils/stockageDeSession';
 
+  import type { PageProps } from './$types';
   import SelectionDepartement from './SelectionDepartement.svelte';
   import SelectionDomaineSpecialite from './SelectionDomaineSpecialite.svelte';
 
-  let informationsProfessionnelles: InformationsProfessionnelles = $state({
-    prenom: '',
-    nom: '',
-    email: '',
-    organisation: { departement: '', nom: '', siret: '' },
-    telephone: '',
-    domainesSpecialite: [],
-  });
+  let { data }: PageProps = $props();
+  const informationsProfessionnelles = $derived(data.informationsProfessionnelles);
+  const departements = $derived(data.departements);
   const modeleTelephone = '^0\\d{9}$';
-  let departements: Departement[] = $state([]);
   let domaineDeSpécialitéEnErreur = $state<boolean>(false);
   let cguEnErreur = $state<boolean>(false);
 
-  let token: string | undefined = $state();
   const redirectUrl = stockageDeSession.getItem('pagePostConnexion');
   const pageSource = stockageDeSession.getItem('pageSource');
   const campagne = stockageDeSession.getItem('campagne');
-
-  onMount(async () => {
-    token = new URLSearchParams(window.location.search).get('token') ?? undefined;
-    try {
-      informationsProfessionnelles = (
-        await axios.get<InformationsProfessionnelles>(`/api/informations-creation-compte?token=${token}`)
-      ).data;
-    } catch {
-      window.location.pathname = '/erreur';
-    }
-    const reponseDepartements = await axios.get<Departement[]>('/api/annuaire/departements');
-    departements = reponseDepartements.data;
-  });
 
   let etapeCourante = $state(1);
 
@@ -92,7 +73,7 @@
           '/api/utilisateurs',
           {
             ...formulaireInscription,
-            token,
+            token: page.url.searchParams.get('token'),
           },
           { params: { redirectUrl, pageSource, campagne } }
         );
