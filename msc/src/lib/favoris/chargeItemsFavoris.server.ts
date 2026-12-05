@@ -7,7 +7,7 @@ import { listeItemsFavoris } from './listeItemsFavoris';
 
 export const chargeItemsFavoris = async (ids: string[], contenus: App.Locals['contenus']) => {
   const guides = ids.some((id) => id.startsWith('/guides/'))
-    ? (((await contenus.guidesPubliés([])) ?? []) as Guide[])
+    ? (((await contenus.guidesPubliés()) ?? []) as Guide[])
     : [];
   return listeItemsFavoris(ids, itemsCyber as ItemCyber[], guides.map(guidePourCarteItem));
 };

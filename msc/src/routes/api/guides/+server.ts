@@ -1,8 +1,11 @@
+import { parametresRepetes } from '#server/http/parametresRepetes';
 import { réponseJson, réponseTexte } from '#server/reponsesHttp';
 
 import type { RequestHandler } from './$types';
+import { schemaRessourceGuides } from './schema.server';
 
 export const GET: RequestHandler = async ({ locals, url }) => {
-  const guides = await locals.contenus.guidesPubliés(url.searchParams.getAll('mode'));
-  return guides ? réponseJson(guides) : réponseTexte('Bad Request', { status: 400 });
+  const validation = schemaRessourceGuides.safeParse(parametresRepetes(url.searchParams));
+  if (!validation.success) return réponseTexte('Bad Request', { status: 400 });
+  return réponseJson(await locals.contenus.guidesPubliés(validation.data.mode));
 };

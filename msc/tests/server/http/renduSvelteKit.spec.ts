@@ -149,7 +149,7 @@ describe('Le rendu avec SvelteKit', () => {
     expect(parEmailHache).not.toHaveBeenCalled();
   });
 
-  it('rend le kit relais avec les mêmes données et le même cache que l’API articles', async () => {
+  it('rend le kit relais en réutilisant l’article du cache', async () => {
     const kit = {
       titre: 'Le kit relais',
       description: 'Les supports de communication',
@@ -175,7 +175,7 @@ describe('Le rendu avec SvelteKit', () => {
     expect(réponse.text).toContain('<meta name="description" content="Les supports de communication"');
     expect(réponse.text).toContain(kit.contenu);
     expect(réponse.text).not.toContain('indesirable()');
-    await request(serveur).get('/api/articles/kit-relais').expect(200, kit);
+    await request(serveur).get('/kit-relais').expect(200);
     expect(lectureCrisp).toHaveBeenCalledExactlyOnceWith('le-kit-relais-messervicescyber');
   });
 
@@ -190,7 +190,6 @@ describe('Le rendu avec SvelteKit', () => {
     const serveur = creeServeur({ ...configuration, entrepôtArticle });
 
     await request(serveur).get('/kit-relais').expect(404);
-    await request(serveur).get('/api/articles/kit-relais').expect(404);
   });
 
   it('signale une erreur du CMS pendant le rendu du kit relais', async () => {
@@ -211,7 +210,7 @@ describe('Le rendu avec SvelteKit', () => {
       reseau: { ...configuration.reseau, trustProxy: 1, maxRequetesParMinuteAPI: 1 },
     });
     await request(serveur).get('/mentions-legales').set('Accept-Encoding', 'gzip').expect('Content-Encoding', 'gzip');
-    await request(serveur).get('/api/articles/kit-relais').set('Forwarded', 'for=192.0.2.1').expect(200);
+    await request(serveur).get('/api/annuaire/secteurs-activite').set('Forwarded', 'for=192.0.2.1').expect(200);
     await request(serveur).get('/api/annuaire/regions').set('Forwarded', 'for=192.0.2.1').expect(429);
     await request(serveur).get('/api/annuaire/regions').set('Forwarded', 'for=192.0.2.2').expect(200);
   });

@@ -3,13 +3,9 @@ import DOMPurify from 'isomorphic-dompurify';
 import { libellesRegionsContacts } from '@metier/contacts/libellesRegions.js';
 import { estCodeRegion } from '@metier/referentielRegions.js';
 import { RetourArticleDonné } from '@bus/evenements/retourArticleDonne.js';
-import { valideLeCorpsJSON } from '@http/corpsJson.js';
 
 import type { ConfigurationServeur } from '../../configurationServeur.js';
-import { guidePresentation } from '../../presentation/guides/guidePresentation.js';
-import { schemaRessourceRetourArticle } from '../blog/ressourceRetourArticle.schema.js';
-import { schemaRessourceGuides } from '../guides/ressourceGuides.schema.js';
-import { schemaParametersRessourceGuidesMemesCollections } from '../guides/ressourceGuidesMemesCollections.schema.js';
+import { guidePresentation } from './guidePresentation.js';
 
 const contactsDe = async (entrepôt: ConfigurationServeur['entrepôtContact']) => ({
   regionaux: await entrepôt.régionaux(),
@@ -27,14 +23,11 @@ export const contenus = ({
   entrepotGuideTravail,
 }: ConfigurationServeur) => ({
   chargeContacts: () => contactsDe(entrepôtContact),
-  guidesPubliés: async (mode: string[]) => {
-    const paramètres = schemaRessourceGuides.safeParse({ query: { mode: mode.length > 1 ? mode : mode[0] } });
-    if (!paramètres.success) return;
-    const entrepôt = paramètres.data.query.mode === 'travail' ? entrepotGuideTravail : entrepotGuide;
+  guidesPubliés: async (mode?: 'travail') => {
+    const entrepôt = mode === 'travail' ? entrepotGuideTravail : entrepotGuide;
     return (await entrepôt.tous()).filter((guide) => guide.estPublie()).map(guidePresentation(adaptateurEnvironnement));
   },
   guidesDeMêmesCollections: async (slug: string) => {
-    if (!schemaParametersRessourceGuidesMemesCollections.safeParse({ slug }).success) return;
     const guide = await entrepotGuide.parId(slug);
     if (!guide) return;
     return (await guide.deMemesCollections(entrepotGuide)).map(guidePresentation(adaptateurEnvironnement));
@@ -80,14 +73,10 @@ export const contenus = ({
       },
     };
   },
-  async commenteArticle(requête: Request, slug: string) {
-    const validation = await valideLeCorpsJSON(requête, schemaRessourceRetourArticle);
-    if ('erreur' in validation) return validation.erreur;
-    if (!(await entrepôtArticle.articleDeBlogExiste(slug))) return new Response('Not Found', { status: 404 });
-
-    const { retour, commentaire } = validation.données;
+  async commenteArticle(slug: string, retour: 'POSITIF' | 'NEGATIF', commentaire?: string) {
+    if (!(await entrepôtArticle.articleDeBlogExiste(slug))) return false;
     await busEvenements.publie(new RetourArticleDonné({ slug, retour, ...(retour === 'NEGATIF' && { commentaire }) }));
-    return new Response(null, { status: 201 });
+    return true;
   },
   articles: () => entrepôtArticle.tousLesArticlesDeBlog(),
   async article(slug: string) {

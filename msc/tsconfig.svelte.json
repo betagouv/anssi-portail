@@ -12,7 +12,6 @@
     "src/server/http",
     "src/server/infra",
     "src/server/metier",
-    "src/server/presentation",
     "tests/server",
     "tests/support",
     "tests/commandes",
