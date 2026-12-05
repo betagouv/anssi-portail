@@ -1,13 +1,13 @@
 import { createServer } from 'node:http';
 import compression from 'compression';
 
-import { gestionnaireSvelteKit } from '../../http/gestionnaireSvelteKit.js';
 import type { ConfigurationServeur } from '../configurationServeur.js';
-import { chargeSession } from '../session.js';
 import { ancienneRoute } from './anciennesUrls.js';
 import { empêcheLaMiseEnCache, estRessourceStatique, prépareEntêtesStatiques, protègeLesEntêtes } from './entetes.js';
+import { gestionnaireSvelteKit } from './gestionnaireSvelteKit.js';
 import { détermineProtocole, type MiddlewareNode, type RequêteMSC } from './requete.js';
 import { contrôleRéseau } from './reseau.js';
+import { chargeSession } from './session.js';
 
 const cheminsConnexion = new Set([
   '/connexion',

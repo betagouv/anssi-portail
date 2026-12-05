@@ -1,11 +1,11 @@
 import { basename, join } from 'node:path';
 
 import type { Utilisateur } from '@metier/utilisateur.js';
+import { valideLeCorpsJSON } from '@http/corpsJson.js';
+import { parametresRepetes } from '@http/parametresRepetes.js';
 import { selectionneConfigCellarDeposePourUnBucket } from '@infra/adaptateurCellar.js';
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
-import { valideLeCorpsJSON } from '../msc/corpsJson.js';
-import { parametresRepetes } from '../msc/parametresRepetes.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { corpsVide } from '../zod.js';
 import { schemaAjoutDocumentGuide } from './ressourceDocumentsGuide.schema.js';
 

@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { questionVraieFausseDeTest } from '#tests/support/constructeurs/constructeurDeQuestionVraieFausse';
 import { encodeSession } from '#tests/support/cookie';
@@ -15,6 +14,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { QuestionnaireVraiFauxRéponseSoumise } from '@bus/evenements/questionnaireVraiFauxReponseSoumise.js';
 import { QuestionnaireVraiFauxTerminé } from '@bus/evenements/questionnaireVraiFauxTermine.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource des réponses aux questionnaire Vrai-Faux', () => {
   let serveur: Server;

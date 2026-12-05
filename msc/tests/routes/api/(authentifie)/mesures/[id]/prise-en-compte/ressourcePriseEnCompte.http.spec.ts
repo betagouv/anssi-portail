@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { mesureDeTest } from '#tests/support/constructeurs/constructeurDeMesure';
 import { ConstructeurDeModule } from '#tests/support/constructeurs/constructeurDeModule';
@@ -21,6 +20,7 @@ import { Module } from '@metier/module.js';
 import { Parcours } from '@metier/parcours.js';
 import { Utilisateur } from '@metier/utilisateur.js';
 import { MesurePriseEnCompte } from '@bus/evenements/mesurePriseEnCompte.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe("La ressource de prise en compte d'une mesure", () => {
   let serveur: Server;

@@ -1,8 +1,8 @@
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { CampagneDeSensibilisationTéléchargée } from '@bus/evenements/campagneDeSensibilisationTelechargee.js';
+import { valideLeCorpsJSON } from '@http/corpsJson.js';
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
-import { valideLeCorpsJSON } from '../msc/corpsJson.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { schémaCorpsRessourceÉvènements } from './ressourceEvenements.schema.js';
 
 export const campagneTéléchargée =

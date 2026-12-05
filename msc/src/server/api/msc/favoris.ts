@@ -1,11 +1,11 @@
 import type { Utilisateur } from '@metier/utilisateur.js';
 import { MiseAJourFavorisUtilisateur } from '@bus/miseAJourFavorisUtilisateur.js';
+import { valideLeCorpsJSON } from '@http/corpsJson.js';
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { schemaParametersRessourceFavori } from '../favoris/ressourceFavori.schema.js';
 import { schemaRessourceFavoris } from '../favoris/ressourceFavoris.schema.js';
 import { schemaRessourceFavorisPartages } from '../favoris/ressourceFavorisPartages.schema.js';
-import { valideLeCorpsJSON } from './corpsJson.js';
 
 export const favoris = ({ entrepotFavori, entrepotUtilisateur, busEvenements }: ConfigurationServeur) => {
   const idsDeFavoris = async (utilisateur: Utilisateur) =>

@@ -8,7 +8,7 @@ import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ExigenceNIS2 } from '@metier/nis2/exigence.js';
-import { creeServeur } from '@api/msc/index.js';
+import { creeServeur } from '@http/serveur.js';
 import { EntrepôtArticleCrisp } from '@infra/blog/entrepotArticleCrisp.js';
 
 const configuration = configurationDeTestDuServeur;

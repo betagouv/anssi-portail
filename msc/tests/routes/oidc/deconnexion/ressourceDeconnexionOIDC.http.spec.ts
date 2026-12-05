@@ -1,11 +1,12 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { AgentConnectInfo, encodeSession, enObjet } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxAdaptateurOIDC } from '#tests/support/fauxObjets';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
+
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource deconnexion OIDC', () => {
   describe('quand on requete GET sur /oidc/deconnexion', () => {

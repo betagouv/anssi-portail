@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxAdaptateurCellar } from '#tests/support/fauxObjets';
 import * as fabrique from '#tests/support/objetsPretsALEmploi';
@@ -13,6 +12,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { Guide } from '@metier/guide.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurCellar, CleDuBucket, DocumentCellar } from '@infra/adaptateurCellar.js';
 import { GenerateurImage } from '@infra/generateurImage.js';
 

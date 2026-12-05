@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxAdaptateurEnvironnement, fauxRapporteur } from '#tests/support/fauxObjets';
@@ -10,6 +9,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { RetourOutilDonné } from '@bus/evenements/retourOutilDonne.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 
 describe("La ressource qui gère les retours d'un outil", () => {

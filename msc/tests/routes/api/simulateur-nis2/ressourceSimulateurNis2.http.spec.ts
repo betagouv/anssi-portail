@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { configurationDeTestDuServeur, fauxAdaptateurEnvironnement, fauxRapporteur } from '#tests/support/fauxObjets';
 import request from 'supertest';
@@ -8,6 +7,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { SimulationNis2Terminee } from '@bus/evenements/simulationNis2Terminee.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 
 describe('La ressource qui gère le simulateur NIS2', () => {

@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { loadWorkbook } from '@office-kit/xlsx/io';
 import { fromBuffer } from '@office-kit/xlsx/node';
 import { getSheetByIndex } from '@office-kit/xlsx/workbook';
@@ -15,6 +14,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { OutilTéléchargé } from '@bus/evenements/outilTelecharge.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe("La ressource du modèle d'inventaire des composants obsolètes", () => {
   let serveur: Server;

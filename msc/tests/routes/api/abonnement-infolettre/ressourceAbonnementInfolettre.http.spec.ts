@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { configurationDeTestDuServeur, fauxAdaptateurEmail, fauxRapporteur } from '#tests/support/fauxObjets';
 import request from 'supertest';
@@ -8,6 +7,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { AdaptateurEmail } from '@metier/adaptateurEmail.js';
+import { creeServeur } from '@http/serveur.js';
 
 describe('La ressource d’abonnement à l’infolettre', () => {
   let serveur: Server;

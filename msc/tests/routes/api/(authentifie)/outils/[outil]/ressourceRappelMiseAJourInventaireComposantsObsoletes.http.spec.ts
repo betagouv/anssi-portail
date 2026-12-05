@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxAdaptateurHorloge, fauxRapporteur } from '#tests/support/fauxObjets';
@@ -9,6 +8,7 @@ import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurHorloge } from '@infra/adaptateurHorloge.js';
 
 describe("La ressource du rappel de mise à jour de l'inventaire des composants obsolètes", () => {

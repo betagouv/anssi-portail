@@ -1,6 +1,5 @@
 import type { Server } from 'node:http';
 import { Readable } from 'node:stream';
-import { creeServeur } from '@api/msc/index.js';
 import { MockBusEvenement } from '#tests/support/bus/busPourLesTests';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxAdaptateurCellar, fauxRapporteur } from '#tests/support/fauxObjets';
@@ -13,6 +12,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { OutilTéléchargé } from '@bus/evenements/outilTelecharge.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurCellar, CleDuBucket } from '@infra/adaptateurCellar.js';
 
 describe('La ressource du campagne de sensibilisation', () => {

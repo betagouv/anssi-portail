@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { utilisateurDeTest } from '#tests/support/constructeurs/constructeurDUtilisateur';
 import { encodeSession } from '#tests/support/cookie';
 import { configurationDeTestDuServeur, fauxAdaptateurEnvironnement } from '#tests/support/fauxObjets';
@@ -14,6 +13,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { Mesure } from '@metier/mesure.js';
 import { ExigenceNIS2 } from '@metier/nis2/exigence.js';
+import { creeServeur } from '@http/serveur.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 
 describe('La ressource mesure de sécurité', () => {

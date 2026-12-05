@@ -3,6 +3,7 @@
     "paths": {
       "$lib/*": ["./src/lib/*"],
       "@plateforme/*": ["./src/lib/plateforme/*.client", "./src/lib/plateforme/*.serveur"],
+      "@http/*": ["./src/server/http/*"],
       "@api/*": ["./src/server/api/*"],
       "@bus/*": ["./src/server/bus/*"],
       "@infra/*": ["./src/server/infra/*"],

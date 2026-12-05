@@ -2,17 +2,17 @@
 // Serveur entièrement en mémoire pour les tests d'accessibilité : aucune base de données ni service externe
 // (Grist, Crisp, Brevo…) avec le rendu SvelteKit et les middlewares du portail.
 import { adaptateurJWT } from '@api/adaptateurJWT.js';
-import type { ConfigurationServeur } from '@api/configurationServeur.js';
 import { fournisseurChemin } from '@api/fournisseurChemin.js';
-import { creeServeur } from '@api/msc/index.js';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { EntrepôtArticleMémoire } from '#tests/support/persistance/entrepotArticleMemoire';
 import { EntrepotFinancementMemoire } from '#tests/support/persistance/entrepotFinancementMemoire';
 import { EntrepotGuideMemoire } from '#tests/support/persistance/entrepotGuideMemoire';
 
+import { creeServeur } from '@http/serveur.js';
 import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
 
+import type { ConfigurationServeur } from '../src/server/configurationServeur.js';
 import { donneesTestsAccessibilite } from './donneesTestsAccessibilite.js';
 
 const entrepotGuide = new EntrepotGuideMemoire();

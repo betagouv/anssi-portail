@@ -1,5 +1,4 @@
 import type { Server } from 'node:http';
-import { creeServeur } from '@api/msc/index.js';
 import { ConstructeurDArticleAvecToutesLesMétadonnées } from '#tests/support/constructeurs/constructeurDeResumeDArticle';
 import { configurationDeTestDuServeur } from '#tests/support/fauxObjets';
 import { kitRelais } from '#tests/support/objetsPretsALEmploi';
@@ -8,6 +7,8 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
+
+import { creeServeur } from '@http/serveur.js';
 
 describe("La ressource d'un article de blog", () => {
   let serveur: Server;

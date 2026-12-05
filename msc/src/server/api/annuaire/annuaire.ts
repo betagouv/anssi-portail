@@ -3,7 +3,7 @@ import { régions } from '@metier/referentielRegions.js';
 import { secteurs } from '@metier/referentielSecteurs.js';
 import { tranchesEffectifEtablissement } from '@metier/referentielTranchesEffectifEtablissement.js';
 
-import type { ConfigurationServeur } from '../configurationServeur.js';
+import type { ConfigurationServeur } from '../../configurationServeur.js';
 import { schemaRessourceAnnuaireOrganisations } from './ressourceAnnuaireOrganisations.schema.js';
 
 export const annuaire = (adaptateur: ConfigurationServeur['adaptateurRechercheEntreprise']) => ({

@@ -8,6 +8,7 @@
     "src/server/application",
     "src/server/bus",
     "src/server/contexteRequete.ts",
+    "src/server/configurationServeur.ts",
     "src/server/http",
     "src/server/infra",
     "src/server/metier",
