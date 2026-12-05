@@ -4,10 +4,18 @@ import type { Financement, RésuméFinancement } from './src/lib/financements/fi
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
 import type { EtatQuestionnaire } from './src/lib/nis2-simulateur/metier/EtatQuestionnaire.js';
+import type { IdNiveau } from './src/lib/niveaux-maturite/NiveauxMaturite.type.js';
 import type { Mesure, Module, PriseEnCompteRéponseApi } from './src/lib/parcours-securisation/mesures/mesure.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
+import type {
+  InfosOrganisation,
+  RepartitionResultatsTestPourUnNiveau,
+  RéponsesResultatTest,
+} from './src/lib/test-maturite/ResultatsTest.type.js';
+import type { ReponseCreationSessionGroupe, ResultatSession } from './src/lib/test-maturite/SessionGroupe.js';
 import type { CréationCompte } from './src/server/application/comptes/creationCompte.js';
+import type { SaisieRésultatMaturité } from './src/server/application/mini-tests/resultatMaturite.js';
 import type { DemandeDiagnostic } from './src/server/application/mon-aide-cyber/demandeAide.js';
 import type { SaisieAvisParcours } from './src/server/application/parcours/avis.js';
 import type { Article } from './src/server/metier/blog/article.js';
@@ -81,14 +89,28 @@ export interface ContexteMSC {
     ) => Promise<Uint8Array<ArrayBuffer> | 'badge-verrouillé' | 'indisponible'>;
   };
   maturité: {
-    dernierRésultat: () => Promise<Response>;
-    résultats: () => Promise<Response>;
-    enregistreRésultat: (requête: Request) => Promise<Response>;
-    revendiqueRésultat: (requête: Request, id: string) => Promise<Response>;
-    répartition: (paramètres: URLSearchParams) => Promise<Response>;
-    créeSession: (requête: Request) => Promise<Response>;
-    vérifieSession: (code: string) => Promise<Response>;
-    résultatsSession: (code: string) => Promise<Response>;
+    dernierRésultat: () => Promise<
+      | {
+          reponses: RéponsesResultatTest;
+          dateRealisation: Date;
+          idNiveau: IdNiveau;
+          organisation?: InfosOrganisation;
+        }
+      | undefined
+    >;
+    résultats: () => Promise<
+      { id: string; niveau: IdNiveau; dateRealisation: Date; reponses: RéponsesResultatTest }[] | undefined
+    >;
+    enregistreRésultat: (saisie: SaisieRésultatMaturité) => Promise<{ id: string }>;
+    revendiqueRésultat: (id: string) => Promise<'introuvable' | 'interdit' | 'indisponible' | 'revendiqué'>;
+    répartition: (filtres: {
+      region?: string;
+      secteur?: string;
+      tailleOrganisation?: string;
+    }) => Promise<RepartitionResultatsTestPourUnNiveau[] | undefined>;
+    créeSession: () => Promise<ReponseCreationSessionGroupe>;
+    vérifieSession: (code: string) => Promise<boolean>;
+    résultatsSession: (code: string) => Promise<ResultatSession | undefined>;
   };
   miniTests: {
     compteursEtRéactions: () => Promise<StatistiquesMiniTests>;

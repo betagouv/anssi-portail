@@ -1,3 +1,4 @@
+import type { ResultatSession } from '../../../../lib/test-maturite/SessionGroupe.js';
 import { EntrepôtRésultatTestMaturité } from './entrepotResultatTestMaturite.js';
 import { GenerateurCodeSessionDeGroupe } from './generateurCodeSessionDeGroupe.js';
 import {
@@ -8,15 +9,7 @@ import {
   tousLesIdRubrique,
 } from './resultatTestMaturite.js';
 
-type ResumeNiveauMaturite = {
-  total: number;
-  moyennes: Record<IdRubrique, number>;
-};
-
-export type ResultatSession = {
-  nombreParticipants: number;
-  resume: Record<IdNiveauMaturite, ResumeNiveauMaturite>;
-};
+type ResumeNiveauMaturite = ResultatSession['resume'][IdNiveauMaturite];
 
 const moyenne = (numbers: number[]) => {
   if (numbers.length === 0) {
