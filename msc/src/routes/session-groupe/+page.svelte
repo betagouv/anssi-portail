@@ -4,7 +4,7 @@
 
   import axios from '@anssi-portail/axios';
 
-  import type { ReponseCreationSessionGroupe } from '$lib/test-maturite/SessionGroupe';
+  import type { ReponseCreationSessionGroupe } from '$lib/mini-tests/maturite-cyber/SessionGroupe';
   import Bouton from '$lib/ui/Bouton.svelte';
   import ChampTexte from '$lib/ui/ChampTexte.svelte';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';

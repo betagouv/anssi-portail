@@ -9,7 +9,7 @@ import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiqu
 import { TestRealise } from '@bus/evenements/testRealise.js';
 import { ResultatRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
-import type { InfosOrganisation } from '../../../lib/test-maturite/ResultatsTest.type.js';
+import type { InfosOrganisation } from '../../../lib/mini-tests/maturite-cyber/ResultatsTest.type.js';
 import type { ConfigurationServeur } from '../../configurationServeur.js';
 import type { SaisieRésultatMaturité } from './resultatMaturite.js';
 

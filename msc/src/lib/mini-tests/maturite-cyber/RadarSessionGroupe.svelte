@@ -136,7 +136,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .serie:hover {
     stroke-width: 5;

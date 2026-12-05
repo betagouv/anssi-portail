@@ -1,13 +1,13 @@
 <script lang="ts">
-  import '$lib/test-maturite/typographie.css';
+  import '$lib/mini-tests/maturite-cyber/typographie.css';
 
   import { goto, invalidate } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
 
-  import ResultatsTestMaturite from '$lib/test-maturite/ResultatsTestMaturite.svelte';
-  import { verifieResultatTestARevendiquer } from '$lib/test-maturite/resultatTest';
+  import ResultatsTestMaturite from '$lib/mini-tests/maturite-cyber/ResultatsTestMaturite.svelte';
+  import { verifieResultatTestARevendiquer } from '$lib/mini-tests/maturite-cyber/resultatTest';
 
   import type { PageProps } from './$types';
 

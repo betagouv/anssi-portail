@@ -34,7 +34,7 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   dsfr-container {
     padding-top: 48px;

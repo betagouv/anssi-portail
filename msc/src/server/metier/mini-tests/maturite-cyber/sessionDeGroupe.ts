@@ -1,4 +1,4 @@
-import type { ResultatSession } from '../../../../lib/test-maturite/SessionGroupe.js';
+import type { ResultatSession } from '../../../../lib/mini-tests/maturite-cyber/SessionGroupe.js';
 import { EntrepôtRésultatTestMaturité } from './entrepotResultatTestMaturite.js';
 import { GenerateurCodeSessionDeGroupe } from './generateurCodeSessionDeGroupe.js';
 import {

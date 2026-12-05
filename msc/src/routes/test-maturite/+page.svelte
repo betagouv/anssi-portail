@@ -1,10 +1,10 @@
 <script lang="ts">
-  import '$lib/test-maturite/typographie.css';
+  import '$lib/mini-tests/maturite-cyber/typographie.css';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
 
-  import Page from '$lib/test-maturite/TestMaturite.svelte';
+  import Page from '$lib/mini-tests/maturite-cyber/TestMaturite.svelte';
 
   import type { PageProps } from './$types';
 

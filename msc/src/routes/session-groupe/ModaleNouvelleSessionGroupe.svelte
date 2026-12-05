@@ -2,7 +2,7 @@
   import { tick } from 'svelte';
 
   import { peintUnQRCode } from '@plateforme/qrcode';
-  import type { ReponseCreationSessionGroupe } from '$lib/test-maturite/SessionGroupe';
+  import type { ReponseCreationSessionGroupe } from '$lib/mini-tests/maturite-cyber/SessionGroupe';
   import Bouton from '$lib/ui/Bouton.svelte';
   import Lien from '$lib/ui/Lien.svelte';
   import Modale from '$lib/ui/Modale.svelte';

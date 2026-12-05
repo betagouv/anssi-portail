@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
+  import PartageTest from '$lib/mini-tests/maturite-cyber/PartageTest.svelte';
   import EncartPromotionParcoursBasique from '$lib/parcours-securisation/EncartPromotionParcoursBasique.svelte';
   import TagProgrammeGratuit from '$lib/parcours-securisation/TagProgrammeGratuit.svelte';
-  import PartageTest from '$lib/test-maturite/PartageTest.svelte';
 
   type Props = {
     réponses: boolean[];

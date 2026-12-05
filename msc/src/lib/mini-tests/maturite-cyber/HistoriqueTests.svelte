@@ -70,7 +70,7 @@
 {/if}
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   dsfr-container {
     padding-top: 32px;

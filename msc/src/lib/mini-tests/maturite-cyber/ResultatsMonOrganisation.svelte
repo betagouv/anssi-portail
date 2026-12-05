@@ -64,7 +64,7 @@
 {/if}
 
 <style lang="scss">
-  @use '../../styles/responsive' as *;
+  @use '../../../styles/responsive' as *;
 
   .resultats-test {
     padding: 24px 0 48px;
