@@ -6,3 +6,5 @@ export const schemaPostRéponsesVraiFaux = z.strictObject({
   idCorrélation: z.uuidv7(),
   score: z.string().max(3),
 });
+
+export type RéponseVraiFaux = z.output<typeof schemaPostRéponsesVraiFaux>;

@@ -26,7 +26,11 @@
   import ReponseVraiFaux from './ReponseVraiFaux.svelte';
   import ScoreFinalQuizVraiFaux from './ScoreFinalQuizVraiFaux.svelte';
 
-  let { urlBase = '', mode: modeWebc }: { urlBase?: string; mode?: 'autonome' } = $props();
+  let {
+    urlBase = '',
+    mode: modeWebc,
+    questions,
+  }: { urlBase?: string; mode?: 'autonome'; questions?: IdéeReçue[] } = $props();
 
   const idCorrélation = uuidv7();
   let mode: 'question' | 'bonne-réponse' | 'mauvaise-réponse' | 'score-final' = $state('question');
@@ -58,12 +62,14 @@
   };
 
   let indexIdéeReçue = $state(0);
-  let idéesReçues: IdéeReçue[] = $state([]);
+  let questionsDistantes: IdéeReçue[] = $state([]);
+  const idéesReçues = $derived(questions ?? questionsDistantes);
   let réponses: boolean[] = $state([]);
 
   onMount(async () => {
-    const réponse = await axios.get(`${urlBase}/api/mini-tests/vrai-faux`);
-    idéesReçues = réponse.data;
+    if (questions) return;
+    const réponse = await axios.get<IdéeReçue[]>(`${urlBase}/api/mini-tests/vrai-faux`);
+    questionsDistantes = réponse.data;
   });
 
   const idéeReçueCourante = $derived(idéesReçues[indexIdéeReçue]);
@@ -140,7 +146,8 @@
     }
 
     &.conteneur-extensible {
-      min-height: calc(100dvh - 165px - 68px); // 165px correspond au header, 68px correspond au fil d'Ariane
+      /* Hauteur de l’en-tête et du fil d’Ariane. */
+      min-height: calc(100dvh - 165px - 68px);
       @include a-partir-de(md) {
         min-height: initial;
       }

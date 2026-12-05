@@ -1,3 +1,3 @@
 import type { RequestHandler } from './$types';
 
-export const GET: RequestHandler = ({ locals }) => locals.miniTests.questionsVraiFaux();
+export const GET: RequestHandler = async ({ locals }) => Response.json(await locals.miniTests.questionsVraiFaux());
