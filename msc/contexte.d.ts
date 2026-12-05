@@ -75,7 +75,7 @@ export interface ContexteMSC {
     liste: () => Promise<{ ids: string[]; idListeFavoris?: string } | undefined>;
     ajoute: (requête: Request) => Promise<Response>;
     retire: (id: string) => Promise<Response>;
-    partage: (id: string) => Promise<unknown>;
+    partage: (id: string) => Promise<{ prenom: string; favorisPartages: string[] } | undefined>;
   };
   publications: {
     abonnementInfolettre: (requête: Request) => Promise<Response>;
