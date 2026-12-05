@@ -26,7 +26,6 @@ import { chargeMesure, chargeModule, chargeParcoursComplet } from './application
 import { opérationsParcours } from './application/parcours/operationsParcours.js';
 import { publications } from './application/publications/publications.js';
 import { sitemap } from './application/sitemap/chargeSitemap.js';
-import { chargeProfil } from './application/utilisateurs/chargeProfil.js';
 import type { ConfigurationServeur } from './configurationServeur.js';
 import { chargeDocumentPublic } from './http/documentPublic.js';
 import type { RequêteMSC } from './http/requete.js';
@@ -135,6 +134,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
       créeDemandeAide,
       listeFinancements: async () => financements(await utilisateurAuthentifié()),
       parcours: {
+        dernièreMesurePriseEnCompte: async () => (await utilisateurAuthentifié())?.mesuresPrisesEnCompte.at(-1)?.id,
         exporteCsv: parcours.exporteCsv,
         chargeMesure: async (id) => chargeMesure(configuration.entrepotMesure, id, await utilisateurAuthentifié()),
         chargeModule: async (id) => chargeModule(configuration.entrepôtModule, id, await utilisateurAuthentifié()),
@@ -168,7 +168,6 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
         télécharge: async (nom) => outilsMSC.télécharge(nom, await utilisateurAuthentifié()),
         enregistreRetour: outilsMSC.enregistreRetour,
       },
-      chargeProfil: async () => chargeProfil(await utilisateurAuthentifié(), session?.connexionAvecMFA),
       favoris: {
         liste: async () => favorisMSC.liste(await utilisateurAuthentifié()),
         ajoute: async (idItemCyber) => favorisMSC.ajoute(idItemCyber, await utilisateurAuthentifié()),

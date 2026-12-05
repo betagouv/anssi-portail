@@ -8,12 +8,3 @@ export type ProfilNavigation = {
     parcoursActuel: 'complet' | 'allégé' | null | undefined;
   };
 };
-
-export type Profil = ProfilNavigation & {
-  email: string;
-  siret: string;
-  idListeFavoris: string;
-  codeDepartement: string | undefined;
-  peutGererLesGuides: boolean;
-  idDernièreMesurePriseEnCompte?: string;
-};

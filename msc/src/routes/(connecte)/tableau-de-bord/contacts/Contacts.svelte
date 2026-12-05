@@ -1,24 +1,16 @@
 <script lang="ts">
   import { DsfrTabs } from '@lab-anssi/ui-kit';
-  import { onMount, type ComponentProps } from 'svelte';
+  import type { ComponentProps } from 'svelte';
 
-  import axios from '@anssi-portail/axios';
-  import { calculeCodeSecteurContact } from '@anssi-portail/contacts-sectoriels';
-
+  import { enPropriétéWebC } from '@plateforme/webComponent';
   import CarteContactCampus from '$lib/contacts/CarteContactCampus.svelte';
   import CarteContactCOT from '$lib/contacts/CarteContactCOT.svelte';
   import CarteContactCSIRT from '$lib/contacts/CarteContactCSIRT.svelte';
   import CarteContactNational from '$lib/contacts/CarteContactNational.svelte';
   import CarteContactSectoriel from '$lib/contacts/CarteContactSectoriel.svelte';
-  import {
-    estCodeRegion,
-    type ContactNational,
-    type ContactSectoriel,
-    type ContactsInitiaux,
-    type ContactsRegionaux,
-  } from '$lib/contacts/contacts.type';
-  import { profilStore } from '$lib/stores/profil.store';
+  import type { ContactsRegionaux } from '$lib/contacts/contacts.type';
 
+  import type { PageData } from '../$types';
   import TitreDeSection from '../TitreDeSection.svelte';
   import CarteContactTableauDeBord from './CarteContactTableauDeBord.svelte';
   import PanneauContacts from './PanneauContacts.svelte';
@@ -29,34 +21,17 @@
     content: '',
   }));
 
-  let contactsInitiaux = $state<ContactsInitiaux>();
-
-  onMount(async () => {
-    try {
-      const { data } = await axios.get<ContactsInitiaux>('/api/contacts');
-      contactsInitiaux = data;
-    } catch {
-      contactsInitiaux = undefined;
-    }
-  });
-
-  const codeSecteur = $derived(calculeCodeSecteurContact($profilStore?.codeActivite));
-  const contactSectoriel: ContactSectoriel | undefined = $derived(
-    codeSecteur ? contactsInitiaux?.sectoriels[codeSecteur] : undefined
-  );
-
-  const codeRégion = $derived($profilStore?.codeRegion);
-  const contactsRégionaux: ContactsRegionaux | undefined = $derived(
-    codeRégion && estCodeRegion(codeRégion) ? contactsInitiaux?.regionaux[codeRégion] : undefined
-  );
+  let {
+    contactSectoriel,
+    contactsRégionaux,
+    contactsNationaux,
+  }: Pick<PageData, 'contactSectoriel' | 'contactsRégionaux' | 'contactsNationaux'> = $props();
   const contactCOT: ContactsRegionaux['COT'] = $derived(contactsRégionaux?.COT);
   const contactCampus: ContactsRegionaux['campus'] = $derived(contactsRégionaux?.campus);
   const contactCSIRT: ContactsRegionaux['CSIRT'] = $derived(contactsRégionaux?.CSIRT);
   const nombreContactsRégionaux = $derived(
     [contactCOT, contactCSIRT, contactCampus].filter((prédicat) => !!prédicat).length
   );
-
-  const contactsNationaux: ContactNational[] = $derived(contactsInitiaux?.nationaux ?? []);
 
   let indexTabActivée = $derived(contactSectoriel ? 0 : nombreContactsRégionaux > 0 ? 1 : 2);
 
@@ -68,7 +43,7 @@
 <div class="contacts">
   <TitreDeSection libellé="Les contacts cyber pour vous guider" icône="customer-service-line" />
 
-  <dsfr-tabs {tabs} active-tab-index={indexTabActivée} ontabchanged={surChangementDeTab}>
+  <dsfr-tabs tabs={enPropriétéWebC(tabs)} active-tab-index={indexTabActivée} ontabchanged={surChangementDeTab}>
     <div slot="tab-1">
       Contacts sectoriels <span class="tab-tag" class:actif={indexTabActivée === 0}>
         <span>{contactSectoriel ? 1 : 0}</span>

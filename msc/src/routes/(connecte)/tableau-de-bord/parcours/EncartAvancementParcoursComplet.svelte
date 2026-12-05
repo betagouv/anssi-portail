@@ -1,45 +1,23 @@
 <script lang="ts">
   import { DsfrBadge } from '@lab-anssi/ui-kit';
-  import { onMount } from 'svelte';
-
-  import axios from '@anssi-portail/axios';
 
   import CarteMesure from '$lib/parcours-securisation/CarteMesure.svelte';
-  import type { Mesure, Module } from '$lib/parcours-securisation/mesures/mesure';
   import Progression from '$lib/parcours-securisation/Progression.svelte';
-  import { profilStore } from '$lib/stores/profil.store';
   import Lien from '$lib/ui/Lien.svelte';
   import { détecteMédia, requêteMédiaÀPartirDeSm } from '$lib/utils/rendu.svelte';
 
+  import type { PageData } from '../$types';
   import AnneauProgressionTexte from './AnneauProgressionTexte.svelte';
-  import { obtientLaProchaineMesure } from './prochaineMesure';
   import ProgressionParcoursComplet from './ProgressionParcoursComplet.svelte';
 
-  type ModulePrésentation = {
-    id: number;
-    nom: string;
-    description: string;
-    mesures: Mesure[];
-  };
-
+  let {
+    progressionParModule,
+    nombreMesures,
+    nombreMesuresPrisesEnCompte,
+    prochaineMesureÀFaire,
+  }: NonNullable<PageData['parcoursComplet']> = $props();
   const àPartirDeSm = détecteMédia(requêteMédiaÀPartirDeSm);
-  let modules: ModulePrésentation[] = $state([]);
-  let nombreMesuresPrisesEnCompte: number = $state(0);
-  let nombreMesures = $state(0);
-  let parcoursTerminé = $state(false);
-
-  onMount(async () => {
-    const { data } = await axios.get<{ modules: Module[] }>('/api/parcours/complet');
-    modules = data.modules;
-    const mesures = data.modules.flatMap((m) => m.mesures);
-    nombreMesuresPrisesEnCompte = mesures.filter((mesure) => mesure.estPriseEnCompte).length;
-    nombreMesures = mesures.length;
-    parcoursTerminé = nombreMesuresPrisesEnCompte === nombreMesures;
-  });
-
-  const prochaineMesureÀFaire = $derived(
-    parcoursTerminé ? undefined : obtientLaProchaineMesure(modules, $profilStore?.idDernièreMesurePriseEnCompte)
-  );
+  const parcoursTerminé = $derived(nombreMesuresPrisesEnCompte === nombreMesures);
   const pageSource = 'espace-connecté-encart-avancement-parcours-complet';
   const libelléActionRecommandée = $derived(
     nombreMesuresPrisesEnCompte === 0 ? 'première action recommandée' : 'action recommandée'
@@ -61,18 +39,17 @@
     </div>
     <div class="avancement-par-module">
       <p class="texte-mention-xs">PROGRESSION PAR MODULE</p>
-      {#each modules as module (module.id)}
-        {@const mesuresPriseEnCompteParModule = module.mesures.filter((m) => m.estPriseEnCompte).length}
+      {#each progressionParModule as module (module.id)}
         <div class="detail-module">
           <p class="texte-detail-sm">{module.nom}</p>
           <div class="progression-visuelle">
             <Progression
               mode="sans-titre"
-              actuel={mesuresPriseEnCompteParModule}
-              max={module.mesures.length}
+              actuel={module.nombreMesuresPrisesEnCompte}
+              max={module.nombreMesures}
               taille="sm"
             />
-            <p class="texte-standard-md">{mesuresPriseEnCompteParModule}/{module.mesures.length}</p>
+            <p class="texte-standard-md">{module.nombreMesuresPrisesEnCompte}/{module.nombreMesures}</p>
           </div>
         </div>
       {/each}

@@ -51,7 +51,7 @@ describe('La session HTTP', () => {
     await entrepôt.ajoute(jeanneDupont);
     const recherche = vi.spyOn(entrepôt, 'parEmailHache');
 
-    await request(serveur(entrepôt)).get('/api/profil').set('Cookie', encode('valide')).expect(200);
+    await request(serveur(entrepôt)).get('/api/resultats-test').set('Cookie', encode('valide')).expect(200);
     expect(recherche).toHaveBeenCalledExactlyOnceWith(configuration.adaptateurHachage.hache(jeanneDupont.email));
   });
 
@@ -60,9 +60,9 @@ describe('La session HTTP', () => {
     const recherche = vi.spyOn(entrepôt, 'parEmailHache');
     const application = serveur(entrepôt);
 
-    await request(application).get('/api/financements').expect(200);
+    await request(application).get('/mentions-legales').expect(200);
     await request(application)
-      .get('/api/financements')
+      .get('/mentions-legales')
       .set('Cookie', encodeSession({ token: 'valide' }))
       .expect(200);
     expect(recherche).not.toHaveBeenCalled();
@@ -72,16 +72,7 @@ describe('La session HTTP', () => {
     const entrepôt = new EntrepotUtilisateurMemoire();
     entrepôt.echoueSurRechercheParMail();
 
-    await request(serveur(entrepôt)).get('/api/profil').set('Cookie', encode('valide')).expect(500);
-  });
-
-  it('refuse un jeton invalide sur une API personnalisée', async () => {
-    await request(serveur()).get('/api/financements').set('Cookie', encode('invalide')).expect(401);
-  });
-
-  it('vide la session expirée et répond sans profil sur une API publique', async () => {
-    const réponse = await request(serveur()).get('/api/financements').set('Cookie', encode('expiré')).expect(200);
-    expect(réponse.headers['set-cookie']).toEqual(expect.arrayContaining([expect.stringMatching(/^session=;/u)]));
+    await request(serveur(entrepôt)).get('/api/resultats-test').set('Cookie', encode('valide')).expect(500);
   });
 
   it('authentifie les téléchargements et retours sans rechercher l’utilisateur', async () => {
@@ -139,9 +130,9 @@ describe('La session HTTP', () => {
     expect(réponse.headers['set-cookie']).toEqual(expect.arrayContaining([expect.stringMatching(/^session=;/u)]));
   });
 
-  it('renvoie le profil anonyme lorsqu’un jeton valide désigne un utilisateur absent', async () => {
-    const réponse = await request(serveur()).get('/api/profil').set('Cookie', encode('valide')).expect(200);
-    expect(réponse.body.email).toBeUndefined();
-    expect(réponse.body.peutGererLesGuides).toBe(false);
+  it('affiche la navigation anonyme lorsqu’un jeton valide désigne un utilisateur absent', async () => {
+    const réponse = await request(serveur()).get('/mentions-legales').set('Cookie', encode('valide')).expect(200);
+    expect(réponse.text).toContain('href="/connexion"');
+    expect(réponse.text).not.toContain('<dsfr-user');
   });
 });

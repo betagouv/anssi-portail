@@ -1,4 +1,4 @@
-import { setContext } from 'svelte';
+import { getContext, setContext } from 'svelte';
 import { toStore } from 'svelte/store';
 
 export const initialiseFavorisDePage = (lisIds: () => string[]) => {
@@ -14,3 +14,5 @@ export const initialiseFavorisDePage = (lisIds: () => string[]) => {
   };
   return setContext('favorisMSC', favoris);
 };
+
+export const utiliseFavoris = () => getContext<ReturnType<typeof initialiseFavorisDePage>>('favorisMSC');

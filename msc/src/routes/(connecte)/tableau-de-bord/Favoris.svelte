@@ -1,19 +1,16 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
   import CarteItem from '$lib/catalogue/CarteItem.svelte';
-  import { chargeGuidesDansLeStore } from '$lib/catalogue/stores/guides/guides.store';
-  import { itemsCatalogueEnFavori } from '$lib/catalogue/stores/itemsCatalogueEnFavori';
   import Lien from '$lib/ui/Lien.svelte';
   import { détecteRendu } from '$lib/utils/rendu.svelte';
 
+  import type { PageData } from './$types';
   import TitreDeSection from './TitreDeSection.svelte';
 
-  onMount(chargeGuidesDansLeStore);
+  let { itemsFavoris }: Pick<PageData, 'itemsFavoris'> = $props();
 
   const rendu = détecteRendu();
   const nombreMaxDeCartesAffichées = $derived({ mobile: 1, tablette: 2, bureau: 3 }[rendu.affichageCourant]);
-  const nombreDeCartesAffichées = $derived(Math.min($itemsCatalogueEnFavori.length, nombreMaxDeCartesAffichées));
+  const nombreDeCartesAffichées = $derived(Math.min(itemsFavoris.length, nombreMaxDeCartesAffichées));
 </script>
 
 {#if nombreDeCartesAffichées > 0}
@@ -24,7 +21,7 @@
 
     <div class="cartes">
       {#each { length: nombreDeCartesAffichées }, i}
-        <CarteItem item={$itemsCatalogueEnFavori[i]} avecBoutonFavori={true} />
+        <CarteItem item={itemsFavoris[i]} avecBoutonFavori={true} />
       {/each}
     </div>
 

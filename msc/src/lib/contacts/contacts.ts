@@ -1,8 +1,8 @@
 import { calculeCodeSecteurContact } from '@anssi-portail/contacts-sectoriels';
 
-import type { Profil } from '$lib/stores/profil.store';
+import type { ProfilNavigation } from '$lib/stores/profil';
 
-export const creeLienContactsUtiles = (profil: Pick<Profil, 'codeActivite' | 'codeRegion'> | undefined) => {
+export const creeLienContactsUtiles = (profil: Pick<ProfilNavigation, 'codeActivite' | 'codeRegion'> | undefined) => {
   if (profil) {
     const codeSecteurContact = calculeCodeSecteurContact(profil.codeActivite);
     const parametres = new URLSearchParams();

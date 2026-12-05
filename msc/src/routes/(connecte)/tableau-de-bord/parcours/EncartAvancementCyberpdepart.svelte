@@ -1,44 +1,28 @@
 <script lang="ts">
   import { DsfrBadge } from '@lab-anssi/ui-kit';
-  import { onMount } from 'svelte';
-
-  import axios from '@anssi-portail/axios';
 
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import CarteMesure from '$lib/parcours-securisation/CarteMesure.svelte';
   import BadgeCyberdepart from '$lib/parcours-securisation/module-cyberdepart/BadgeCyberdepart.svelte';
   import BoutonPartageBadgeCyberdepart from '$lib/parcours-securisation/module-cyberdepart/BoutonPartageBadgeCyberdepart.svelte';
   import BoutonTelechargementVisuels from '$lib/parcours-securisation/module-cyberdepart/BoutonTelechargementVisuels.svelte';
-  import type { ModuleRéponseApi } from '$lib/parcours-securisation/moduleReponseApi';
-  import { profilStore } from '$lib/stores/profil.store';
   import Lien from '$lib/ui/Lien.svelte';
   import MotEnExergue from '$lib/ui/MotEnExergue.svelte';
   import { détecteMédia, requêteMédiaÀPartirDeSm } from '$lib/utils/rendu.svelte';
 
+  import type { PageData } from '../$types';
   import AnneauProgression from '../AnneauProgression.svelte';
-  import { obtientLaProchaineMesure } from './prochaineMesure';
   import ProgressionCyberdepart from './ProgressionCyberdepart.svelte';
 
   const àPartirDeSm = détecteMédia(requêteMédiaÀPartirDeSm);
 
-  let moduleCyberdépart: ModuleRéponseApi | undefined = $state();
-  let moduleTerminé = $state(false);
-  onMount(async () => {
-    const { data } = await axios.get<ModuleRéponseApi>(`/api/modules/1`);
-    moduleCyberdépart = data;
-    moduleTerminé = data.mesures.every((mesure) => mesure.estPriseEnCompte);
-  });
-
-  const prochaineMesureÀFaire = $derived(
-    moduleCyberdépart
-      ? obtientLaProchaineMesure([moduleCyberdépart], $profilStore?.idDernièreMesurePriseEnCompte)
-      : undefined
-  );
-  const nombreMesures = $derived(moduleCyberdépart?.mesures.length ?? 0);
-  const cibleBadge = $derived(moduleCyberdépart?.cibleBadge ?? 0);
-  const nombreMesuresPrisesEnCompte = $derived(
-    moduleCyberdépart?.mesures.filter((mesure) => mesure.estPriseEnCompte).length ?? 0
-  );
+  let {
+    nombreMesures,
+    nombreMesuresPrisesEnCompte,
+    prochaineMesureÀFaire,
+    cibleBadge,
+  }: NonNullable<PageData['cyberdépart']> = $props();
+  const moduleTerminé = $derived(nombreMesures === nombreMesuresPrisesEnCompte);
   const cibleAtteinte = $derived(nombreMesuresPrisesEnCompte >= cibleBadge);
 
   const pageSource = 'espace-connecté-encart-avancement-cyberdépart';

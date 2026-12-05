@@ -10,7 +10,7 @@ import type { IdNiveau } from './src/lib/niveaux-maturite/NiveauxMaturite.type.j
 import type { Mesure, Module, PriseEnCompteRéponseApi } from './src/lib/parcours-securisation/mesures/mesure.js';
 import type { APIObservatoire } from './src/lib/passerelles/observatoire.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
-import type { Profil, ProfilNavigation } from './src/lib/stores/profil.js';
+import type { ProfilNavigation } from './src/lib/stores/profil.js';
 import type {
   InfosOrganisation,
   RepartitionResultatsTestPourUnNiveau,
@@ -80,6 +80,7 @@ export interface ContexteMSC {
     informationsCréation: (jeton: string) => Promise<InformationsProfessionnelles | undefined>;
   };
   parcours: {
+    dernièreMesurePriseEnCompte: () => Promise<string | undefined>;
     chargeMesure: (id: string) => Promise<Mesure | undefined>;
     chargeModule: (
       id: number
@@ -147,7 +148,6 @@ export interface ContexteMSC {
     exporteCsv: (source: Referentiel, cible: Referentiel, langue: Langue) => Promise<string>;
     exigences: (source: Referentiel, cible: Referentiel) => Promise<Exigence[]>;
   };
-  chargeProfil: () => Promise<Partial<Profil>>;
   favoris: {
     liste: () => Promise<{ ids: string[]; idListeFavoris?: string } | undefined>;
     ajoute: (idItemCyber: string) => Promise<boolean>;

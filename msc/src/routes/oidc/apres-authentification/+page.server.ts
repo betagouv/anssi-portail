@@ -13,4 +13,5 @@ export const load: PageServerLoad = async ({ url, locals, cookies }) => {
     redirect(302, '/creation-compte?token=' + encodeURIComponent(résultat.token));
   if (résultat.type === 'mfa-insuffisante') error(403, 'Authentification multifacteur requise');
   if (résultat.type === 'refusée') error(401, 'Authentification refusée');
+  redirect(302, '/apres-authentification');
 };
