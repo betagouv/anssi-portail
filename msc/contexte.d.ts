@@ -7,6 +7,7 @@ import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
 import type { Article } from './src/server/metier/blog/article.js';
 import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
+import type { AvisUtilisateur, RetourExperience } from './src/server/metier/messagerieInstantanee.js';
 
 export interface RequêteAvecContexte {
   msc?: { statutRendu: number; readonly contexte: ContexteMSC };
@@ -81,9 +82,9 @@ export interface ContexteMSC {
     partage: (id: string) => Promise<{ prenom: string; favorisPartages: string[] } | undefined>;
   };
   publications: {
-    abonnementInfolettre: (requête: Request) => Promise<Response>;
-    avisUtilisateur: (requête: Request, pageSource: string | undefined) => Promise<Response>;
-    retourExpérience: (requête: Request) => Promise<Response>;
+    abonnementInfolettre: (email: string) => Promise<void>;
+    avisUtilisateur: (avis: AvisUtilisateur) => Promise<void>;
+    retourExpérience: (retour: RetourExperience) => Promise<void>;
   };
   contenus: {
     commenteArticle: (requête: Request, slug: string) => Promise<Response>;

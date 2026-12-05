@@ -1,6 +1,5 @@
+import { schemas } from '#server/http/schemas';
 import z from 'zod';
-
-import { schemas } from '../http/schemas.js';
 
 export const schemaRessourceRetoursExperience = z.strictObject({
   raison: z.enum(['pas-clair', 'pas-le-temps', 'pas-decisionnaire', 'autre'], 'La raison est invalide'),
