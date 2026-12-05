@@ -1,7 +1,6 @@
 import type { ServerResponse } from 'node:http';
 import { campagneTéléchargée } from '@api/evenements/campagneTelechargee.js';
 import { apiMiniTests } from '@api/mini-tests/apiMiniTests.js';
-import { apiMaturité } from '@api/mini-tests/maturite-cyber/apiMaturite.js';
 import jsonwebtoken from 'jsonwebtoken';
 
 import { HttpStatusCode, isAxiosError } from '@anssi-portail/axios';
@@ -18,6 +17,7 @@ import { favoris } from './application/favoris/favoris.js';
 import { listeFinancements } from './application/financements/listeFinancements.js';
 import { documentsGuide } from './application/guides/documentsGuide.js';
 import { previsionMaintenance } from './application/maintenance/previsionMaintenance.js';
+import { opérationsMaturité } from './application/mini-tests/maturite.js';
 import { creeDemandeAide } from './application/mon-aide-cyber/creeDemandeAide.js';
 import { opérationsNis2 } from './application/nis2/nis2.js';
 import { chargeObservatoire } from './application/observatoire/chargeObservatoire.js';
@@ -47,7 +47,7 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
   const financements = listeFinancements(configuration);
   const parcours = opérationsParcours(configuration);
   const miniTests = apiMiniTests(configuration);
-  const maturité = apiMaturité(configuration);
+  const maturité = opérationsMaturité(configuration);
   const outilsMSC = outils(configuration);
   const publicationsMSC = publications(configuration);
   const annuaireMSC = annuaire(configuration.adaptateurRechercheEntreprise);
@@ -150,9 +150,8 @@ export const initialiseContexteRequête = (configuration: ConfigurationServeur) 
         ...maturité,
         dernierRésultat: async () => maturité.dernierRésultat(await utilisateurAuthentifié()),
         résultats: async () => maturité.résultats(await utilisateurAuthentifié()),
-        enregistreRésultat: async (requête) => maturité.enregistreRésultat(requête, await utilisateurAuthentifié()),
-        revendiqueRésultat: async (requête, id) =>
-          maturité.revendiqueRésultat(requête, id, await utilisateurAuthentifié()),
+        enregistreRésultat: async (saisie) => maturité.enregistreRésultat(saisie, await utilisateurAuthentifié()),
+        revendiqueRésultat: async (id) => maturité.revendiqueRésultat(id, await utilisateurAuthentifié()),
       },
       miniTests: {
         ...miniTests,
