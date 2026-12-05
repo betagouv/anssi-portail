@@ -3,6 +3,7 @@ import type { InformationsProfessionnelles } from './src/lib/creation-compte/cre
 import type { Financement, RésuméFinancement } from './src/lib/financements/financement.js';
 import type { KitRelais } from './src/lib/kit-relais/kitRelais.js';
 import type { StatistiquesMiniTests } from './src/lib/mini-tests/statistiquesMiniTests.js';
+import type { EtatQuestionnaire } from './src/lib/nis2-simulateur/metier/EtatQuestionnaire.js';
 import type { Mesure, Module } from './src/lib/parcours-securisation/mesures/mesure.js';
 import type { APIStatistiques } from './src/lib/passerelles/statistiquesMSC.js';
 import type { ProfilNavigation } from './src/lib/stores/profil.js';
@@ -11,6 +12,7 @@ import type { DemandeDiagnostic } from './src/server/application/mon-aide-cyber/
 import type { Article } from './src/server/metier/blog/article.js';
 import type { RésuméArticle } from './src/server/metier/blog/resumeArticle.js';
 import type { AvisUtilisateur, RetourExperience } from './src/server/metier/messagerieInstantanee.js';
+import type { Exigence, Langue, Referentiel } from './src/server/metier/nis2/exigence.js';
 import type { FiltresObservatoire } from './src/server/metier/observatoire.js';
 
 export interface RequêteAvecContexte {
@@ -95,8 +97,9 @@ export interface ContexteMSC {
     enregistreRetour: (outil: string, retour: 'POSITIF' | 'NEGATIF', commentaire?: string) => Promise<boolean>;
   };
   nis2: {
-    simulation: (requête: Request) => Promise<Response>;
-    exigences: (paramètres: URLSearchParams, format: 'json' | 'csv') => Promise<Response>;
+    simulation: (réponses: EtatQuestionnaire) => Promise<void>;
+    exporteCsv: (source: Referentiel, cible: Referentiel, langue: Langue) => Promise<string>;
+    exigences: (source: Referentiel, cible: Referentiel) => Promise<Exigence[]>;
   };
   chargeProfil: () => Promise<unknown>;
   favoris: {

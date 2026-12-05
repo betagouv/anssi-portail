@@ -1,14 +1,14 @@
 import {
   Exigence,
   ExigenceAE,
-  ExigenceAvecCorrespondances,
   ExigenceCyFun23,
   ExigenceISO,
   ExigenceNIS2,
-  Langue,
-  Observation,
-  Referentiel,
-} from '@metier/nis2/exigence.js';
+  type ExigenceAvecCorrespondances,
+  type Langue,
+  type Observation,
+  type Referentiel,
+} from '../../metier/nis2/exigence.js';
 
 class ConvertisseurCsvExigence<T extends Exigence> {
   langue: Langue = 'FR';
