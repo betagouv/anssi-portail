@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ProfilNavigation } from '$lib/stores/profil';
+  import type { ProfilNavigation } from '$lib/profils/profil';
 
   import type { PageData } from '../$types';
   import EncartAvancementCyberpdepart from './EncartAvancementCyberpdepart.svelte';

@@ -1,6 +1,6 @@
 <script lang="ts">
   import ContenuFavoris from '$lib/favoris/ContenuFavoris.svelte';
-  import { initialiseFavorisDePage } from '$lib/stores/favorisDePage.svelte';
+  import { initialiseFavorisDePage } from '$lib/favoris/favorisDePage.svelte';
   import Heros from '$lib/ui/Heros.svelte';
   import IllustrationDragonPasDeResultat from '$lib/ui/IllustrationDragonPasDeResultat.svelte';
 

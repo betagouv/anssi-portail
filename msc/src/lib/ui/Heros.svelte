@@ -2,7 +2,7 @@
   import { BandeauPage } from '@lab-anssi/ui-kit';
   import type { ComponentProps, Snippet } from 'svelte';
 
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
 
   import { fabriqueFilAriane, type PropriétésFilAriane } from './filAriane';
 

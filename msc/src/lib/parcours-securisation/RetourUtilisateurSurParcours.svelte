@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
   import { détecteRendu } from '$lib/utils/rendu.svelte';
 

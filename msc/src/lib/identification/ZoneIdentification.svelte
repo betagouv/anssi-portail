@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
 
   import Lien from '../ui/Lien.svelte';
 

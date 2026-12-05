@@ -1,6 +1,6 @@
 <script lang="ts">
   import CarrouselDesInterlocuteurs from '$lib/interlocuteurs/CarrouselDesInterlocuteurs.svelte';
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
 
   const profil = utiliseProfil();
 </script>

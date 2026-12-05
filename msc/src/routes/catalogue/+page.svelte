@@ -20,9 +20,9 @@
   import { rechercheParTypologie } from '$lib/catalogue/stores/rechercheParTypologie.store';
   import { recherches } from '$lib/catalogue/stores/recherches.store';
   import { rechercheTextuelle } from '$lib/catalogue/stores/rechercheTextuelle.store';
+  import { initialiseFavorisDePage } from '$lib/favoris/favorisDePage.svelte';
   import { creeLeFragmentDeNavigation, type FragmentDeNavigation } from '$lib/navigation/fragmentDeNavigation.svelte';
-  import { initialiseFavorisDePage } from '$lib/stores/favorisDePage.svelte';
-  import { utiliseProfil } from '$lib/stores/profil.store';
+  import { utiliseProfil } from '$lib/profils/profil.store';
   import Bouton from '$lib/ui/Bouton.svelte';
   import ChampRecherche from '$lib/ui/ChampRecherche.svelte';
   import type { PropriétésFilAriane } from '$lib/ui/filAriane';

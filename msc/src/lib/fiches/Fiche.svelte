@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
 
   import BoutonFavori from '$lib/favoris/BoutonFavori.svelte';
-  import { initialiseFavorisDePage } from '$lib/stores/favorisDePage.svelte';
+  import { initialiseFavorisDePage } from '$lib/favoris/favorisDePage.svelte';
   import Lien from '$lib/ui/Lien.svelte';
   import { détecteRendu } from '$lib/utils/rendu.svelte';
 
