@@ -119,7 +119,7 @@
       <div class="aucun-resultat">
         <NoteInformation />
         <img src="/assets/images/contacts-resultat-vide.svg" width="188" height="171" alt="Aucun résultat" />
-        <h5>Sélectionnez une région ou un secteur d’activité depuis le menu de filtres.</h5>
+        <p class="invite">Sélectionnez une région ou un secteur d’activité depuis le menu de filtres.</p>
       </div>
     {/if}
   </div>
@@ -178,7 +178,9 @@
       width: 187px;
     }
 
-    h5 {
+    .invite {
+      color: var(--text-title-grey);
+      font-weight: bold;
       font-size: 1.25rem;
       line-height: 1.75rem;
       margin: 0 0 24px;
