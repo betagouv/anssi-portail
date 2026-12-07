@@ -211,7 +211,7 @@
     {#if élémentsDuCatalogue.length > 0}
       <div class="cartes-catalogue">
         {#each élémentsDuCatalogue as élément (élément.id)}
-          <CarteItem item={élément} avecBoutonFavori />
+          <CarteItem item={élément} avecBoutonFavori baliseTitre="h2" />
         {/each}
       </div>
     {:else}

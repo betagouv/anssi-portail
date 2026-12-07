@@ -10,9 +10,10 @@
   interface Props {
     item: ItemCyber | Guide;
     avecBoutonFavori?: boolean;
+    baliseTitre?: 'h2' | 'h3';
   }
 
-  let { item, avecBoutonFavori = false }: Props = $props();
+  let { item, avecBoutonFavori = false, baliseTitre = 'h3' }: Props = $props();
 
   const LONGUEUR_MAX_DESCRIPTION = 54;
 
@@ -58,7 +59,7 @@
     hasDetailStart={!!detailHaut}
     hasHeaderBadge
     href={lien}
-    markup="h3"
+    markup={baliseTitre}
     noLink={sansLien}
     size="sm"
     title={titreCoupe}
@@ -72,9 +73,9 @@
     {/if}
 
     <div slot="seo">
-      <h3>
+      <svelte:element this={baliseTitre}>
         <a href={lien}>{titre}</a>
-      </h3>
+      </svelte:element>
     </div>
 
     {#if item.sources || item.tagsSpecifiques}
