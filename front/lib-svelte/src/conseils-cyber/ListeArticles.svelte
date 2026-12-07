@@ -33,14 +33,14 @@
         actionMarkup="a"
         enlarge="true"
         href={`/conseils-cyber/${résumé.slug}`}
-        markup="h3"
+        markup="h2"
         title={résumé.titre}
         size="sm"
       >
         <div slot="seo">
-          <h3>
+          <h2>
             <a href={`/conseils-cyber/${résumé.slug}`}>{résumé.titre}</a>
-          </h3>
+          </h2>
         </div>
       </dsfr-card>
     {/each}
