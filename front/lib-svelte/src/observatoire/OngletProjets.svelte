@@ -28,6 +28,7 @@
     {@const { services, mesuresFaites, homologations } = données}
     <Rangee>
       <ChiffreCle
+        niveauTitre={3}
         id="systemes-securises"
         titre="Systèmes d’information sécurisés"
         valeur={formateNombre(services.total)}
@@ -36,6 +37,7 @@
         date={services.date}
       />
       <EvolutionMensuelle
+        niveauTitre={3}
         id="evolution-systemes-securises"
         série={services.cumulMensuel}
         libellé="SI sécurisés"
@@ -47,6 +49,7 @@
 
     <Rangee pleineLargeur>
       <CarteDonnees
+        niveauTitre={3}
         id="repartition-besoins-securite"
         titre="Répartition par besoins de sécurité des projets"
         infobulle="Répartition des systèmes selon leur sensibilité&nbsp;: «&nbsp;Élémentaires&nbsp;», «&nbsp;Modérés&nbsp;» ou «&nbsp;Importants&nbsp;». Plus le besoin est important, plus les mesures de sécurité demandées sont nombreuses."
@@ -70,6 +73,7 @@
 
     <Rangee>
       <ChiffreCle
+        niveauTitre={3}
         id="faiblesses-corrigees"
         titre="Faiblesses corrigées"
         valeur={formateNombre(dernièreValeur(mesuresFaites.parMois))}
@@ -78,6 +82,7 @@
         date={mesuresFaites.date}
       />
       <EvolutionMensuelle
+        niveauTitre={3}
         id="evolution-faiblesses-corrigees"
         série={mesuresFaites.parMois}
         libellé="Mesures faites"
@@ -89,6 +94,7 @@
 
     <Rangee>
       <ChiffreCle
+        niveauTitre={3}
         id="homologations-realisees"
         titre="Homologations réalisées"
         valeur={formateNombre(dernièreValeur(homologations.cumulMensuel))}
@@ -97,6 +103,7 @@
         date={homologations.date}
       />
       <EvolutionMensuelle
+        niveauTitre={3}
         id="evolution-homologations-realisees"
         série={homologations.cumulMensuel}
         libellé="Homologations"
