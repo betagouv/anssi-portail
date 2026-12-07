@@ -7,9 +7,10 @@
 
   interface Props {
     financement: RésuméFinancement;
+    baliseTitre?: 'h2' | 'h3';
   }
 
-  let { financement }: Props = $props();
+  let { financement, baliseTitre = 'h3' }: Props = $props();
 
   const tags = $derived(financement.entitésÉligibles.map((e) => ({ label: e, id: e })));
   const badges: Badge[] = $derived(
@@ -22,7 +23,7 @@
   enlarge
   has-detail-end
   href={`/financements/${financement.id}`}
-  markup="h6"
+  markup={baliseTitre}
   title={financement.nom}
   has-header-badge
   has-badge

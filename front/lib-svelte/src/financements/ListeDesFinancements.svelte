@@ -84,7 +84,7 @@
           <SqueletteCarteFinancement />
         {:else}
           {#each $financementsFiltre.resultat as financement (financement.id)}
-            <CarteFinancement {financement} />
+            <CarteFinancement {financement} baliseTitre="h2" />
           {:else}
             <div class="aucun-resultat">
               <div class="illustration">
