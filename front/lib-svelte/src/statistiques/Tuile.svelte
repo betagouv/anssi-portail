@@ -10,7 +10,7 @@
   const { image, mesure, description: titre }: Props = $props();
 </script>
 
-<Tuile {titre}>
+<Tuile {titre} niveauTitre={2}>
   {#snippet illustration()}
     <img src={`/assets/images/${image}.svg`} width="96" height="96" alt={titre} />
   {/snippet}
