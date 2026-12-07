@@ -6,7 +6,7 @@ const fabriqueMaintenant = (représentationIso?: string): (() => Temporal.Instan
   if (!représentationIso) return () => Temporal.Now.instant();
 
   if (estUneDate(représentationIso)) {
-    return () => Temporal.PlainDate.from(représentationIso).toZonedDateTime(Temporal.Now.timeZoneId()).toInstant();
+    return () => Temporal.PlainDate.from(représentationIso).toZonedDateTime('UTC').toInstant();
   }
 
   return () => Temporal.Instant.from(représentationIso);
@@ -17,6 +17,6 @@ export const fabriqueAdaptateurHorloge = (représentationIso?: string): Adaptate
 
   return {
     maintenant,
-    maintenantZoné: () => maintenant().toZonedDateTimeISO(Temporal.Now.timeZoneId()),
+    maintenantZoné: () => maintenant().toZonedDateTimeISO('UTC'),
   };
 };
