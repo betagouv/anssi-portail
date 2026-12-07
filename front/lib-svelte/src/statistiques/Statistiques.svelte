@@ -155,7 +155,7 @@
         <section class="pas-assez-de-resultats">
           <div class="contenu-section">
             <IllustrationDragonPasDeResultat texteAlternatif="Pas assez de résultats" petit />
-            <h4>Pas de résultat 😔</h4>
+            <h3 class="fr-h4">Pas de résultat 😔</h3>
             <p>
               Nous n’avons pas encore assez de données pour afficher une comparaison fiable avec les filtres
               sélectionnés.
@@ -265,7 +265,7 @@
         text-align: center;
       }
 
-      h4 {
+      h3 {
         font-size: 1.375rem;
         line-height: 1.75rem;
         max-width: 588px;

@@ -19,6 +19,7 @@
     titre: string;
     pictogramme?: string;
     taille?: 'sm' | 'md';
+    niveauTitre?: 2 | 3;
   };
 
   let {
@@ -31,6 +32,7 @@
     titre: title,
     pictogramme: pictogram,
     taille: size,
+    niveauTitre = 3,
   }: Props = $props();
 
   const compact = untrack(() => compactInitial);
@@ -44,7 +46,18 @@
   size ??= compact ? 'sm' : undefined; // garde la taille par défaut
 </script>
 
-<dsfr-tile {title} {description} {hasDescription} {enlarge} {pictogram} {horizontal} {size} {actionMarkup} {href}>
+<dsfr-tile
+  {title}
+  {description}
+  {hasDescription}
+  {enlarge}
+  {pictogram}
+  {horizontal}
+  {size}
+  {actionMarkup}
+  {href}
+  markupLevel={niveauTitre}
+>
   {#if illustration}
     <span slot="pictogram">{@render illustration()}</span>
   {/if}
@@ -52,7 +65,7 @@
     <span slot="description">{@render descriptionSnippet()}</span>
   {/if}
   <hgroup slot="seo">
-    <h3><a {href}>{title}</a></h3>
+    <svelte:element this={`h${niveauTitre}`}><a {href}>{title}</a></svelte:element>
     {#if hasDescription}
       {#if descriptionSnippet}
         {@render descriptionSnippet()}
