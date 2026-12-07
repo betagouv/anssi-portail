@@ -10,6 +10,7 @@ import { creeServeur } from '@api/msc/index.js';
 import { OutilTéléchargé } from '@bus/evenements/outilTelecharge.js';
 
 import { MockBusEvenement } from '../../bus/busPourLesTests.js';
+import { fabriqueAdaptateurHorloge } from '../../infra/adaptateurHorlogePourLesTests.js';
 import { EntrepotUtilisateurMemoire } from '../../persistance/entrepotUtilisateurMemoire.js';
 import { encodeSession } from '../cookie.js';
 import { configurationDeTestDuServeur, fauxRapporteur } from '../fauxObjets.js';
@@ -36,13 +37,10 @@ describe('La ressource générique de rappel ICS', () => {
     entrepotUtilisateur = new EntrepotUtilisateurMemoire();
     await entrepotUtilisateur.ajoute(jeanneDupont);
 
-    const instant = Temporal.Instant.from('2026-10-14T05:00:00Z');
+    const adaptateurHorloge = fabriqueAdaptateurHorloge('2026-10-14T05:00:00Z');
     serveur = creeServeur({
       ...configurationDeTestDuServeur,
-      adaptateurHorloge: {
-        maintenant: () => instant,
-        maintenantZoné: () => instant.toZonedDateTimeISO('UTC'),
-      },
+      adaptateurHorloge: adaptateurHorloge,
       busEvenements,
       entrepotUtilisateur,
     });
