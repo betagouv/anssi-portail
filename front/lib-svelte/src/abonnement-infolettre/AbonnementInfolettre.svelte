@@ -44,9 +44,9 @@
   <Formulaire>
     <div class="formulaire">
       <hgroup>
-        <h2>
+        <h1 class="fr-h2">
           <lab-anssi-icone nom="mail-line" taille="lg"></lab-anssi-icone>Abonnement à la newsletter
-        </h2>
+        </h1>
         <p class="texte-standard-md">
           Directive NIS 2, guides de l’ANSSI&nbsp;: recevez gratuitement toute l’actualité de MesServicesCyber.
         </p>
@@ -54,7 +54,7 @@
 
       {#if formulaireEnvoye}
         <div class="confirmation">
-          <Alerte type="information" taille="sm" titre="Une dernière étape">
+          <Alerte baliseTitre="h2" type="information" taille="sm" titre="Une dernière étape">
             Un e-mail de confirmation vous a été envoyé. Consultez votre boîte de réception pour confirmer votre
             abonnement à la newsletter.
           </Alerte>
@@ -90,7 +90,13 @@
         </CaseACocher>
         <Bouton libelle="S'abonner à la newsletter" surClic={soumetsFormulaire} />
         {#if erreur}
-          <Alerte type="erreur" taille="sm" titre="Erreur lors de la demande d’abonnement" estRejetable>
+          <Alerte
+            baliseTitre="h2"
+            type="erreur"
+            taille="sm"
+            titre="Erreur lors de la demande d’abonnement"
+            estRejetable
+          >
             {erreur}
           </Alerte>
         {/if}
@@ -130,7 +136,7 @@
     }
   }
 
-  h2 {
+  h1 {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;

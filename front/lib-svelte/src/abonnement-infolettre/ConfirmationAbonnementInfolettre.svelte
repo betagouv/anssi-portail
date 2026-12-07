@@ -12,11 +12,11 @@
 
   <div class="formulaire">
     <hgroup>
-      <h2>
+      <h1 class="fr-h2">
         <lab-anssi-icone nom="mail-line" taille="lg"></lab-anssi-icone>Abonnement à la newsletter
-      </h2>
+      </h1>
     </hgroup>
-    <Alerte type="succès" taille="sm" titre="Merci&#8239;!">
+    <Alerte baliseTitre="h2" type="succès" taille="sm" titre="Merci&#8239;!">
       Votre inscription à la newsletter MesServicesCyber a bien été prise en compte.
     </Alerte>
     <img src="/assets/images/dragon-coeur-entier.svg" width="340" height="255" alt="Le dragon vous remercie" />
@@ -60,7 +60,7 @@
     }
   }
 
-  h2 {
+  h1 {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;

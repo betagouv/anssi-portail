@@ -6,6 +6,7 @@
   export type Props = {
     type?: TypeAlerte;
     estRejetable?: boolean;
+    baliseTitre?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   } &
     // Voir les conditions d'affichage de titre et description du DSFR :
     // https://www.systeme-de-design.gouv.fr/version-courante/fr/composants/alerte/design-de-l-alerte
@@ -26,7 +27,7 @@
 <script lang="ts">
   import { DsfrAlert } from '@lab-anssi/ui-kit';
 
-  let { type = 'neutre', estRejetable = false, titre, taille, children }: Props = $props();
+  let { type = 'neutre', estRejetable = false, baliseTitre = 'h3', titre, taille, children }: Props = $props();
 
   const typeDsfr = $derived(
     (
@@ -45,6 +46,7 @@
   type={typeDsfr}
   size={taille}
   title={titre}
+  titleTag={baliseTitre}
   hasTitle={!!titre}
   hasDescription={!!children}
   dismissible={estRejetable}
