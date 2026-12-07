@@ -625,4 +625,31 @@ export class ConsoleAdministration {
       await knexObservatoire.destroy();
     }
   }
+
+  async supprimeUtilisateurParEmail(email: string, persiste: boolean = false) {
+    const emailHaché = this.adaptateurHachage.hache(email);
+
+    try {
+      await this.knexMSC.transaction(async (trx) => {
+        const nbFavoris = await trx('favoris').delete().where({ email_utilisateur_hache: emailHaché });
+        console.log('Nombre de favoris impactés', nbFavoris);
+
+        const nbResultatsTest = await trx('resultats_test').delete().where({ email_utilisateur_hache: emailHaché });
+        console.log('Nombre de résultats de test impactés', nbResultatsTest);
+
+        const nbPrisesEnCompte = await trx('prises_en_compte').delete().where({ email_utilisateur_hache: emailHaché });
+        console.log('Nombre de prises en compte impactées', nbPrisesEnCompte);
+
+        const nbUtilisateurs = await trx('utilisateurs').delete().where({ email_hache: emailHaché });
+        console.log("Nombre d'utilisateurs", nbUtilisateurs);
+        if (!persiste) {
+          trx.rollback();
+        }
+      });
+    } catch (erreur) {
+      if (persiste) {
+        console.error('Erreur lors de la suppression : ', erreur);
+      }
+    }
+  }
 }
