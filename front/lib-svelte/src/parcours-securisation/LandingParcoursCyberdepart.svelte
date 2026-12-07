@@ -91,9 +91,10 @@
   <div class="section-tuiles">
     <dsfr-container class="conteneur-tuiles">
       <lab-anssi-carrousel-tuiles>
-        <dsfr-tile title="Gratuit" action-markup="false" no-link size="sm"></dsfr-tile>
-        <dsfr-tile title="Conçu par l'agence cyber de l'État" action-markup="false" no-link size="sm"></dsfr-tile>
-        <dsfr-tile title="100% en ligne" action-markup="false" no-link size="sm"></dsfr-tile>
+        <dsfr-tile title="Gratuit" action-markup="false" no-link size="sm" markup-level="2"></dsfr-tile>
+        <dsfr-tile title="Conçu par l'agence cyber de l'État" action-markup="false" no-link size="sm" markup-level="2"
+        ></dsfr-tile>
+        <dsfr-tile title="100% en ligne" action-markup="false" no-link size="sm" markup-level="2"></dsfr-tile>
       </lab-anssi-carrousel-tuiles>
     </dsfr-container>
   </div>
