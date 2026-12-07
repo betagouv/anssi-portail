@@ -68,7 +68,7 @@
   <div class="contenu-section">
     <div class="bloc-role organisateur">
       <div class="role">Organisateur</div>
-      <h3>Lancer une session de groupe</h3>
+      <h2 class="fr-h3">Lancer une session de groupe</h2>
       <p>
         <b> Vous organisez un atelier ou un événement autour de la cybersécurité&#8239;? </b>
         <br /><br />
@@ -86,7 +86,7 @@
 
     <div class="bloc-role participant">
       <div class="role">Participant</div>
-      <h3>Rejoindre une session de groupe</h3>
+      <h2 class="fr-h3">Rejoindre une session de groupe</h2>
       <p>
         <b>Vous participez à une session de groupe&#8239;?</b>
         <br /><br />
@@ -144,7 +144,7 @@
       }
     }
 
-    h3 {
+    h2 {
       margin: 4px 0 8px;
     }
 
