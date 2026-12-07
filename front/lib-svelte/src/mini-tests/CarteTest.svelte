@@ -42,7 +42,7 @@
     enlarge
     hasDescription={false}
     {href}
-    markup="h3"
+    markup="h2"
     size="md"
     title={titre}
     onmouseenter={() => (survol = true)}
@@ -57,9 +57,9 @@
       {@render image(survol)}
     </div>
     <div slot="seo">
-      <h3>
+      <h2>
         <a {href}>{titre}</a>
-      </h3>
+      </h2>
     </div>
     <div slot="contentend" class="estimation texte-mention-xs">
       <lab-anssi-icone nom="timer-line" taille="sm"></lab-anssi-icone>
