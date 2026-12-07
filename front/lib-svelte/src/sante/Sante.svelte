@@ -30,12 +30,12 @@
 </script>
 
 <dsfr-container>
-  <h2>Santé des guides</h2>
+  <h1 class="fr-h2">Santé des guides</h1>
 
-  <h3>Documents/images absents</h3>
+  <h2 class="fr-h3">Documents/images absents</h2>
   <TableSanteGuides guides={guidesAvecDocumentsManquants}></TableSanteGuides>
 
-  <h3>Ok</h3>
+  <h2 class="fr-h3">Ok</h2>
   <TableSanteGuides guides={guidesOk}></TableSanteGuides>
 </dsfr-container>
 
