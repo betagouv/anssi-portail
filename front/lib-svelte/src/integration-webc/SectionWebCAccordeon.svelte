@@ -13,9 +13,9 @@
   const { fichierPhp, lienDémo, lienProd, nomDuWebComponent, codeHead }: Props = $props();
 </script>
 
-<h2 class="fr-h4">Installation</h2>
+<h3 class="fr-h4">Installation</h3>
 
-<h3 class="texte-article-lg">WordPress</h3>
+<h4 class="texte-article-lg">WordPress</h4>
 <p>
   Télécharger le fichier <code>{fichierPhp}</code> en fonction de l'environnement cible&nbsp;:
 </p>
@@ -30,7 +30,7 @@
 <BlocDeCode code={`require_once( get_stylesheet_directory() . '/lab-anssi/${fichierPhp}' );`} />
 
 <hr />
-<h3 class="texte-article-lg">Intégration dans les pages HTML</h3>
+<h4 class="texte-article-lg">Intégration dans les pages HTML</h4>
 {#if codeHead}
   <p>
     Dans la balise <code>&lt;head&gt;</code> de la page, ajouter les feuilles de style et scripts nécessaires&nbsp;:

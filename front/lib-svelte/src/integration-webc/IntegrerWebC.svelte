@@ -31,7 +31,7 @@
 
 <dsfr-container>
   <div class="accordeons">
-    <Accordeon libelle="Test • Quelle est la maturité cyber de votre organisation&#8239;?">
+    <Accordeon niveauTitre={2} libelle="Test • Quelle est la maturité cyber de votre organisation&#8239;?">
       <SectionWebCAccordeon
         fichierPhp="mini-test-maturite.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-maturite.php"
@@ -40,7 +40,10 @@
         codeHead={codeHead('mini-test-maturite')}
       />
     </Accordeon>
-    <Accordeon libelle="Test • Cyber&ZeroWidthSpace;attaques&nbsp;: saurez-vous démêler le vrai du faux&#8239;?">
+    <Accordeon
+      niveauTitre={2}
+      libelle="Test • Cyber&ZeroWidthSpace;attaques&nbsp;: saurez-vous démêler le vrai du faux&#8239;?"
+    >
       <SectionWebCAccordeon
         fichierPhp="mini-test-vrai-faux.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-vrai-faux.php"
@@ -49,7 +52,10 @@
         codeHead={codeHead('mini-test-vrai-faux')}
       />
     </Accordeon>
-    <Accordeon libelle="Test • Quels types de cyber&ZeroWidthSpace;attaques peuvent cibler mon organisation&#8239;?">
+    <Accordeon
+      niveauTitre={2}
+      libelle="Test • Quels types de cyber&ZeroWidthSpace;attaques peuvent cibler mon organisation&#8239;?"
+    >
       <SectionWebCAccordeon
         fichierPhp="mini-test-expostion.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-exposition.php"
@@ -58,7 +64,10 @@
         codeHead={codeHead('mini-test-exposition')}
       />
     </Accordeon>
-    <Accordeon libelle="Test • Hameçonnage&nbsp;: saurez-vous distinguer le mail légitime du faux&#8239;?">
+    <Accordeon
+      niveauTitre={2}
+      libelle="Test • Hameçonnage&nbsp;: saurez-vous distinguer le mail légitime du faux&#8239;?"
+    >
       <SectionWebCAccordeon
         fichierPhp="mini-test-hameconnage.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-hameconnage.php"
@@ -67,7 +76,10 @@
         codeHead={codeHead('mini-test-hameconnage')}
       />
     </Accordeon>
-    <Accordeon libelle="Test • Réflexes Cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&#8239;?">
+    <Accordeon
+      niveauTitre={2}
+      libelle="Test • Réflexes Cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&#8239;?"
+    >
       <SectionWebCAccordeon
         fichierPhp="mini-test-reflexes-cyber.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-reflexes-cyber.php"
@@ -76,7 +88,7 @@
         codeHead={codeHead('mini-test-reflexes-cyber')}
       />
     </Accordeon>
-    <Accordeon libelle="Demande de diagnostic cyber">
+    <Accordeon niveauTitre={2} libelle="Demande de diagnostic cyber">
       <SectionWebCAccordeon
         fichierPhp="demande-diag.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.3/demo/demande-diag.php"
