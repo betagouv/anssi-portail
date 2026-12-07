@@ -22,6 +22,8 @@ export type Profil = {
 
 const { subscribe, set } = writable<Profil | undefined>(undefined);
 
+const { subscribe: subscribeProfilChargé, set: setProfilChargé } = writable<boolean>(false);
+
 // import.meta.env.VITE_API_URL n'est défini que pour les builds webc-externes (voir leurs
 // scripts build:*) : dans ce contexte, l'utilisateur est toujours anonyme, donc pas de profil à
 // récupérer, et l'appel relatif /api/profil ciblerait de toute façon le mauvais serveur une fois
@@ -37,12 +39,15 @@ if (typeof window !== 'undefined' && !import.meta.env.VITE_API_URL) {
       }
       set(undefined);
     })
-    .catch(() => {
-      set(undefined);
-    });
+    .catch(() => set(undefined))
+    .finally(() => setProfilChargé(true));
 }
 
 export const profilStore = {
   subscribe,
   utilisateurEstConnecte: (): boolean => !!get(profilStore)?.email,
+};
+
+export const profilChargé = {
+  subscribe: subscribeProfilChargé,
 };
