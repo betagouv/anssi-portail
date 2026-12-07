@@ -12,13 +12,15 @@
     infobulle: string;
     source: string;
     date: Date | null;
+    niveauTitre?: 3 | 4;
   }
 
-  let { id, série, libellé, infobulle, source, date }: Props = $props();
+  let { id, série, libellé, infobulle, source, date, niveauTitre }: Props = $props();
 </script>
 
 <CarteDonnees
   {id}
+  {niveauTitre}
   titre="Évolution par mois (cumul)"
   {infobulle}
   {source}

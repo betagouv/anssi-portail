@@ -20,9 +20,21 @@
     tableau?: TableauDeDonnees;
     réglages?: Snippet;
     children: Snippet;
+    niveauTitre?: 3 | 4;
   }
 
-  let { id, titre, description, infobulle, source, date, tableau, réglages, children }: Props = $props();
+  let {
+    id,
+    titre,
+    description,
+    infobulle,
+    source,
+    date,
+    tableau,
+    réglages,
+    children,
+    niveauTitre = 4,
+  }: Props = $props();
 
   let vue: 'graphique' | 'tableau' = $state('graphique');
 
@@ -36,7 +48,7 @@
 
 <article class="carte-donnees">
   <header>
-    <h4>{titre}</h4>
+    <svelte:element this={`h${niveauTitre}`} class="titre">{titre}</svelte:element>
     {#if infobulle}
       <dsfr-tooltip id="infobulle-{id}" content={infobulle} type="hover">
         <Bouton
@@ -113,7 +125,7 @@
       align-items: flex-start;
       gap: 1rem;
 
-      h4 {
+      .titre {
         flex: 1;
         color: var(--text-title-grey);
         font-size: 1.25rem;

@@ -11,12 +11,13 @@
     infobulle: string;
     source: string;
     date: Date | null;
+    niveauTitre?: 3 | 4;
   }
 
-  let { id, titre, valeur, description, infobulle, source, date }: Props = $props();
+  let { id, titre, valeur, description, infobulle, source, date, niveauTitre }: Props = $props();
 </script>
 
-<CarteDonnees {id} {titre} {description} {infobulle} {source} date={date ? formateDate(date) : undefined}>
+<CarteDonnees {id} {titre} {description} {infobulle} {source} date={date ? formateDate(date) : undefined} {niveauTitre}>
   <p class="chiffre-cle">{valeur}</p>
 </CarteDonnees>
 
