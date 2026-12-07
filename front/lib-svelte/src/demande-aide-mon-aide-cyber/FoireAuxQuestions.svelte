@@ -4,9 +4,10 @@
 
   interface Props {
     urlBase?: string;
+    niveauTitre?: 3 | 4;
   }
 
-  let { urlBase = '' }: Props = $props();
+  let { urlBase = '', niveauTitre = 4 }: Props = $props();
 
   let videoRisques: HTMLVideoElement | undefined = $state();
   let videoRisquesMetadataLoaded = $state(false);
@@ -22,7 +23,7 @@
 </script>
 
 <div class="accordeon">
-  <Accordeon libelle="Mon organisation est-elle concernée&#8239;?" niveauTitre={4}>
+  <Accordeon libelle="Mon organisation est-elle concernée&#8239;?" {niveauTitre}>
     <div class="corps">
       <p>
         ✅ <strong>
@@ -41,7 +42,7 @@
   <Accordeon
     libelle="Que risque mon organisation en cas de cyberattaques&#8239;?"
     onclick={afficheLaVideo}
-    niveauTitre={4}
+    {niveauTitre}
   >
     <div class="corps">
       <p>
@@ -87,7 +88,7 @@
       </p>
     </div>
   </Accordeon>
-  <Accordeon libelle="Qu’est-ce qu’un Aidant cyber&#8239;?" niveauTitre={4}>
+  <Accordeon libelle="Qu’est-ce qu’un Aidant cyber&#8239;?" {niveauTitre}>
     <div class="corps">
       <p>
         👤 Un Aidant cyber est un tiers de confiance, issu d’un organisme public ou adhérent d’une association à but non
@@ -106,7 +107,7 @@
       </p>
     </div>
   </Accordeon>
-  <Accordeon libelle="Que se passe-t-il après la demande de diagnostic&#8239;?" niveauTitre={4}>
+  <Accordeon libelle="Que se passe-t-il après la demande de diagnostic&#8239;?" {niveauTitre}>
     <div class="corps">
       <p>📩 Une fois votre demande envoyée&nbsp;:</p>
       <ol>
@@ -126,7 +127,7 @@
       </p>
     </div>
   </Accordeon>
-  <Accordeon libelle="Le diagnostic est-il confidentiel et anonyme&#8239;?" niveauTitre={4}>
+  <Accordeon libelle="Le diagnostic est-il confidentiel et anonyme&#8239;?" {niveauTitre}>
     <div class="corps">
       <p>
         🔒 Oui, le diagnostic est

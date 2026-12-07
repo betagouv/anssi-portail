@@ -121,8 +121,8 @@
 </dsfr-container>
 <dsfr-container class="zone-faq">
   <div class="contenu-section">
-    <h6>Questions les plus fréquentes</h6>
-    <FoireAuxQuestions />
+    <h2 class="fr-h6">Questions les plus fréquentes</h2>
+    <FoireAuxQuestions niveauTitre={3} />
   </div>
 </dsfr-container>
 <Separateur />
@@ -136,7 +136,7 @@
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
-  h6 {
+  h2 {
     margin: 0;
     margin-bottom: 24px;
     font-size: 1.25rem;
