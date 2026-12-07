@@ -73,6 +73,32 @@ describe('La recherche entreprise', () => {
 
       expect(get).toHaveBeenCalledTimes(3);
     });
+
+    it("signale l'erreur de l'API et renvoie un résultat vide", async () => {
+      const erreur = vi.fn();
+      vi.spyOn(axios, 'get').mockRejectedValue(new Error('API indisponible'));
+      const adaptateur = new AdaptateurRechercheEntrepriseGouv(fauxAdaptateurEnvironnement, { erreur });
+
+      const resultats = await adaptateur.rechercheOrganisations('Organisation', '92');
+
+      expect(resultats).toEqual([]);
+      expect(erreur).toHaveBeenCalledTimes(1);
+    });
+
+    it("ne met pas en cache l'échec de la recherche", async () => {
+      const get = vi
+        .spyOn(axios, 'get')
+        .mockRejectedValueOnce(new Error('API indisponible'))
+        .mockResolvedValueOnce({ data: { results: [resultatSirene()] } });
+      const adaptateur = new AdaptateurRechercheEntrepriseGouv(fauxAdaptateurEnvironnement, fauxRapporteur);
+
+      const premierResultat = await adaptateur.rechercheOrganisations('Organisation', '92');
+      const secondResultat = await adaptateur.rechercheOrganisations('Organisation', '92');
+
+      expect(premierResultat).toEqual([]);
+      expect(secondResultat).toHaveLength(1);
+      expect(get).toHaveBeenCalledTimes(2);
+    });
   });
 
   it('exclut les dossiers INPI sans siège et conserve les organisations identifiées', async () => {

@@ -33,9 +33,13 @@ export class AdaptateurRechercheEntrepriseGouv implements AdaptateurRechercheEnt
   }
 
   async rechercheOrganisations(terme: string, département: string | null): Promise<ResultatRechercheEntreprise[]> {
-    return this.cache.get(`${terme}-${département}`, () => {
-      return this.#rechercheOrganisations(terme, département);
-    });
+    try {
+      return await this.cache.get(`${terme}-${département}`, () => {
+        return this.#rechercheOrganisations(terme, département);
+      });
+    } catch {
+      return [];
+    }
   }
 
   async rechercheOrganisationDetaillee(siret: string): Promise<OrganisationDetaillee | undefined> {
@@ -98,7 +102,7 @@ export class AdaptateurRechercheEntrepriseGouv implements AdaptateurRechercheEnt
         `Erreur de recherche entreprise${e instanceof AxiosError ? ` (HTTP ${e.response?.status})` : ''}`
       );
 
-      return [];
+      throw e;
     }
   }
 }
