@@ -1,4 +1,4 @@
-import { financementCyberPME, guideDevsecops, guideZeroTrust } from '../tests/api/objetsPretsALEmploi.js';
+import { financementCyberPME, guideDevsecops, guideZeroTrust, jeanneDupont } from '../tests/api/objetsPretsALEmploi.js';
 
 const articleConseilCyber = {
   id: 'article-1',
@@ -27,4 +27,6 @@ export const donneesTestsAccessibilite = {
   financements: [financementCyberPME],
   articles: [articleConseilCyber],
   kitRelais,
+  // A le rôle de gestion des guides, pour accéder à toutes les pages connectées.
+  utilisateurConnecte: jeanneDupont,
 };
