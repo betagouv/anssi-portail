@@ -33,6 +33,7 @@ process.chdir('back');
 const { configurationDeTestDuServeur } = await import('../tests/api/fauxObjets.js');
 const { EntrepôtArticleMémoire } = await import('../tests/persistance/entrepotArticleMemoire.js');
 const { EntrepotFinancementMemoire } = await import('../tests/persistance/entrepotFinancementMemoire.js');
+const { EntrepotExigenceMemoire } = await import('../tests/persistance/entrepotExigenceMemoire.js');
 const { EntrepotGuideMemoire } = await import('../tests/persistance/entrepotGuideMemoire.js');
 const { EntrepotGuideTravailMemoire } = await import('../tests/persistance/entrepotGuideTravailMemoire.js');
 const { EntrepotMesureMemoire } = await import('../tests/persistance/entrepotMesureMemoire.js');
@@ -48,10 +49,12 @@ const entrepotFinancement = new EntrepotFinancementMemoire();
 const entrepôtArticle = new EntrepôtArticleMémoire();
 const entrepôtModule = new EntrepôtModuleMémoire();
 const entrepotMesure = new EntrepotMesureMemoire();
+const entrepotExigence = new EntrepotExigenceMemoire();
 
 for (const guide of donneesTestsAccessibilite.guides) await entrepotGuide.ajoute(guide);
 for (const guide of donneesTestsAccessibilite.guidesDeTravail) await entrepotGuideTravail.ajoute(guide);
 for (const financement of donneesTestsAccessibilite.financements) await entrepotFinancement.ajoute(financement);
+for (const exigence of donneesTestsAccessibilite.exigencesNis2) await entrepotExigence.ajoute(exigence);
 for (const article of donneesTestsAccessibilite.articles) await entrepôtArticle.ajoute(article);
 entrepôtArticle.kitRelais = async () => donneesTestsAccessibilite.kitRelais;
 for (const module of donneesTestsAccessibilite.modulesDuParcours) {
@@ -60,7 +63,6 @@ for (const module of donneesTestsAccessibilite.modulesDuParcours) {
 }
 
 const {
-  entrepotExigence,
   entrepôtContact,
   entrepotUtilisateur,
   entrepotFavori,
@@ -163,6 +165,7 @@ const configuration: ConfigurationServeur = {
   entrepotGuide,
   entrepotGuideTravail,
   entrepotFinancement,
+  entrepotExigence,
   // Le faux générateur des tests renvoie un code trop court pour qu'un participant puisse rejoindre la session.
   generateurCodeSessionDeGroupe: new GenerateurAleatoireCodeSessionDeGroupe(
     configurationDeTestDuServeur.entrepotSessionDeGroupe
