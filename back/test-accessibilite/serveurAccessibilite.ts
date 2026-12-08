@@ -120,6 +120,19 @@ const cellar: ConfigurationServeur['cellar'] = {
   }),
 };
 
+// Le faux service de recherche d'entreprise renvoie une organisation sans nom, refusée par les formulaires.
+const { adaptateurRechercheEntreprise: rechercheEntrepriseDeTest } = configurationDeTestDuServeur;
+const avecUnNom = <T extends { nom: string }>(organisation: T): T => ({ ...organisation, nom: 'Boulangerie Martin' });
+const adaptateurRechercheEntreprise: ConfigurationServeur['adaptateurRechercheEntreprise'] = {
+  ...rechercheEntrepriseDeTest,
+  rechercheOrganisation: async (siret, departement) => {
+    const organisation = await rechercheEntrepriseDeTest.rechercheOrganisation(siret, departement);
+    return organisation && avecUnNom(organisation);
+  },
+  rechercheOrganisations: async (recherche, departement) =>
+    (await rechercheEntrepriseDeTest.rechercheOrganisations(recherche, departement)).map(avecUnNom),
+};
+
 const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
   adaptateurEnvironnement,
   fournisseurChemin,
@@ -149,6 +162,7 @@ const configuration: ConfigurationServeur = {
   entrepotGuide,
   entrepotGuideTravail,
   entrepotFinancement,
+  adaptateurRechercheEntreprise,
   entrepôtQuestionVraieFausse: new EntrepôtQuestionVraieFausseStatique(),
   cellar,
   entrepôtArticle,
