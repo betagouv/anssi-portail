@@ -24,6 +24,8 @@ const { configurationDeTestDuServeur } = await import('../tests/api/fauxObjets.j
 const { EntrepôtArticleMémoire } = await import('../tests/persistance/entrepotArticleMemoire.js');
 const { EntrepotFinancementMemoire } = await import('../tests/persistance/entrepotFinancementMemoire.js');
 const { EntrepotGuideMemoire } = await import('../tests/persistance/entrepotGuideMemoire.js');
+const { EntrepotMesureMemoire } = await import('../tests/persistance/entrepotMesureMemoire.js');
+const { EntrepôtModuleMémoire } = await import('../tests/persistance/entrepotModuleMemoire.js');
 const { ResultatTestMaturiteCreateur } =
   await import('../tests/metier/mini-tests/maturite-cyber/ResultatTestMaturiteCreateur.js');
 const { donneesTestsAccessibilite } = await import('./donneesTestsAccessibilite.js');
@@ -32,11 +34,17 @@ process.chdir(racineDuDepot);
 const entrepotGuide = new EntrepotGuideMemoire();
 const entrepotFinancement = new EntrepotFinancementMemoire();
 const entrepôtArticle = new EntrepôtArticleMémoire();
+const entrepôtModule = new EntrepôtModuleMémoire();
+const entrepotMesure = new EntrepotMesureMemoire();
 
 for (const guide of donneesTestsAccessibilite.guides) await entrepotGuide.ajoute(guide);
 for (const financement of donneesTestsAccessibilite.financements) await entrepotFinancement.ajoute(financement);
 for (const article of donneesTestsAccessibilite.articles) await entrepôtArticle.ajoute(article);
 entrepôtArticle.kitRelais = async () => donneesTestsAccessibilite.kitRelais;
+for (const module of donneesTestsAccessibilite.modulesDuParcours) {
+  await entrepôtModule.ajoute(module);
+  for (const mesure of module.mesures) await entrepotMesure.ajoute(mesure);
+}
 
 const { entrepotExigence, entrepôtContact, entrepotUtilisateur, entrepôtRésultatTestMaturité } =
   configurationDeTestDuServeur;
@@ -78,6 +86,8 @@ const configuration: ConfigurationServeur = {
   entrepotGuide,
   entrepotFinancement,
   entrepôtArticle,
+  entrepôtModule,
+  entrepotMesure,
   reseau: {
     // Les tests envoient `X-Forwarded-Proto: https` : le cookie de session, sécurisé comme en production,
     // peut ainsi être posé sur ce serveur HTTP.
