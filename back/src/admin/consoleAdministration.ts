@@ -46,6 +46,7 @@ type DonnéesUtilisateurDéchiffrées = {
 
 const CENT_MILLISECONDES = Temporal.Duration.from({ milliseconds: 100 });
 const CENT_CINQUANTE_MILLISECONDES = Temporal.Duration.from({ milliseconds: 150 });
+const DATE_LIMITE_RATTRAPAGE_MINI_TESTS = '2026-11-22';
 
 export class ConsoleAdministration {
   private entrepotUtilisateur: EntrepotUtilisateur;
@@ -655,127 +656,74 @@ export class ConsoleAdministration {
   }
 
   async rattrapeMiniTests() {
-    const questionnairesVraiFauxRealisés = await this.knexJournal.raw(`SELECT
+    const rattrapeMiniTestAvecScore = async ({
+      typeEvenementReponse,
+      typeEvenementTermine,
+      champBonneReponse,
+      valeurBonneReponse,
+      nombreQuestions,
+      typeTest,
+    }: {
+      typeEvenementReponse: string;
+      typeEvenementTermine: string;
+      champBonneReponse: string;
+      valeurBonneReponse: string;
+      nombreQuestions: number;
+      typeTest: string;
+    }) => {
+      const testsRealises = await this.knexJournal.raw(
+        `SELECT
   donnees ->> 'idUtilisateur' AS id_utilisateur,
   donnees ->> 'idCorrélation' AS id_correlation,
-  count(*) || '/6' AS score,
+  count(*) || ?::text AS score,
   max(date) date_realisation
 FROM
   journal_msc.evenements
 WHERE
-  type = 'QUESTIONNAIRE_VRAI_FAUX_REPONSE_SOUMISE'
+  type = ?
   AND donnees ->> 'idUtilisateur' IS NOT NULL
-  AND donnees ->> 'réponseCorrecte' = 'true'
-  AND date < '2026-11-22'
+  AND donnees ->> ? = ?
+  AND date < ?
   AND donnees ->> 'idCorrélation' IN (
     SELECT
       donnees ->> 'idCorrélation'
     FROM
       journal_msc.evenements
     WHERE
-      type = 'QUESTIONNAIRE_VRAI_FAUX_TERMINE'
+      type = ?
   )
 GROUP BY
   donnees ->> 'idUtilisateur',
-  donnees ->> 'idCorrélation',
-  type
+  donnees ->> 'idCorrélation'
 ORDER BY
-  max(date) DESC`);
+  max(date) DESC`,
+        [
+          `/${nombreQuestions}`,
+          typeEvenementReponse,
+          champBonneReponse,
+          valeurBonneReponse,
+          DATE_LIMITE_RATTRAPAGE_MINI_TESTS,
+          typeEvenementTermine,
+        ]
+      );
 
-    for (const résultat of questionnairesVraiFauxRealisés.rows) {
-      await this.knexMSC('resultats_test')
-        .insert({
-          id: résultat.id_correlation,
-          date_realisation: résultat.date_realisation,
-          email_utilisateur_hache: résultat.id_utilisateur,
-          type_test: 'vrai-faux',
-          score: résultat.score,
-        })
-        .onConflict()
-        .ignore();
-    }
+      for (const résultat of testsRealises.rows) {
+        await this.knexMSC('resultats_test')
+          .insert({
+            id: résultat.id_correlation,
+            date_realisation: résultat.date_realisation,
+            email_utilisateur_hache: résultat.id_utilisateur,
+            type_test: typeTest,
+            score: résultat.score,
+          })
+          .onConflict()
+          .ignore();
+      }
+    };
 
-    const testsHameçonnageRealisés = await this.knexJournal.raw(`SELECT
-  donnees ->> 'idUtilisateur' AS id_utilisateur,
-  donnees ->> 'idCorrélation' AS id_correlation,
-  count(*) || '/9' AS score,
-  max(date) date_realisation
-FROM
-  journal_msc.evenements
-WHERE
-  type = 'TEST_HAMECONNAGE_REPONSE_SOUMISE'
-  AND donnees ->> 'idUtilisateur' IS NOT NULL
-  AND donnees ->> 'réponseCorrecte' = 'true'
-  AND date < '2026-11-22'
-  AND donnees ->> 'idCorrélation' IN (
-    SELECT
-      donnees ->> 'idCorrélation'
-    FROM
-      journal_msc.evenements
-    WHERE
-      type = 'TEST_HAMECONNAGE_TERMINE'
-  )
-GROUP BY
-  donnees ->> 'idUtilisateur',
-  donnees ->> 'idCorrélation',
-  type
-ORDER BY
-  max(date) DESC`);
-
-    for (const résultat of testsHameçonnageRealisés.rows) {
-      await this.knexMSC('resultats_test')
-        .insert({
-          id: résultat.id_correlation,
-          date_realisation: résultat.date_realisation,
-          email_utilisateur_hache: résultat.id_utilisateur,
-          type_test: 'hameçonnage',
-          score: résultat.score,
-        })
-        .onConflict()
-        .ignore();
-    }
-
-    const reflexesCyberRealisés = await this.knexJournal.raw(`SELECT
-  donnees ->> 'idUtilisateur' AS id_utilisateur,
-  donnees ->> 'idCorrélation' AS id_correlation,
-  count(*) || '/6' AS score,
-  max(date) date_realisation
-FROM
-  journal_msc.evenements
-WHERE
-  type = 'SIMULATION_REFLEXES_CYBER_REPONSE_SOUMISE'
-  AND donnees ->> 'idUtilisateur' IS NOT NULL
-  AND donnees ->> 'réflexe' = 'bon'
-  AND date < '2026-11-22'
-  AND donnees ->> 'idCorrélation' IN (
-    SELECT
-      donnees ->> 'idCorrélation'
-    FROM
-      journal_msc.evenements
-    WHERE
-      type = 'SIMULATION_REFLEXES_CYBER_TERMINEE'
-  )
-GROUP BY
-  donnees ->> 'idUtilisateur',
-  donnees ->> 'idCorrélation',
-  type
-ORDER BY
-  max(date) DESC`);
-
-    for (const résultat of reflexesCyberRealisés.rows) {
-      await this.knexMSC('resultats_test')
-        .insert({
-          id: résultat.id_correlation,
-          date_realisation: résultat.date_realisation,
-          email_utilisateur_hache: résultat.id_utilisateur,
-          type_test: 'réflexes cyber',
-          score: résultat.score,
-        })
-        .onConflict()
-        .ignore();
-    }
-
-    const testsExpositionRealisés = await this.knexJournal.raw(`SELECT
+    const rattrapeTestsExposition = async () => {
+      const testsExpositionRealisés = await this.knexJournal.raw(
+        `SELECT
   donnees ->> 'idUtilisateur' AS id_utilisateur,
   max(date) date_realisation
 FROM
@@ -783,32 +731,53 @@ FROM
 WHERE
   type = 'TEST_EXPOSITION_REALISE'
   AND donnees ->> 'idUtilisateur' IS NOT NULL
-  AND date < '2026-11-22'
+  AND date < ?
 GROUP BY
-  donnees ->> 'idUtilisateur',
-  type
+  donnees ->> 'idUtilisateur'
 ORDER BY
-  max(date) DESC`);
-
-    for (const résultat of testsExpositionRealisés.rows) {
-      await this.knexMSC('resultats_test').insert(
-        this.knexMSC
-          .select(
-            this.knexMSC.raw('?', [v7()]),
-            this.knexMSC.raw('?', [résultat.date_realisation]),
-            this.knexMSC.raw('?', [résultat.id_utilisateur]),
-            this.knexMSC.raw('?', ['exposition']),
-            this.knexMSC.raw('?', [null])
-          )
-          .whereNotExists(
-            this.knexMSC('resultats_test').select(this.knexMSC.raw('1')).where({
-              date_realisation: résultat.date_realisation,
-              email_utilisateur_hache: résultat.id_utilisateur,
-              type_test: 'exposition',
-            })
-          ),
-        ['id', 'date_realisation', 'email_utilisateur_hache', 'type_test', 'score']
+  max(date) DESC`,
+        [DATE_LIMITE_RATTRAPAGE_MINI_TESTS]
       );
-    }
+
+      for (const résultat of testsExpositionRealisés.rows) {
+        const filtre = {
+          date_realisation: résultat.date_realisation,
+          email_utilisateur_hache: résultat.id_utilisateur,
+          type_test: 'exposition',
+        };
+        const existe = await this.knexMSC('resultats_test').where(filtre).first();
+        if (!existe) {
+          await this.knexMSC('resultats_test').insert({ id: v7(), ...filtre, score: null });
+        }
+      }
+    };
+
+    await rattrapeMiniTestAvecScore({
+      typeEvenementReponse: 'QUESTIONNAIRE_VRAI_FAUX_REPONSE_SOUMISE',
+      typeEvenementTermine: 'QUESTIONNAIRE_VRAI_FAUX_TERMINE',
+      champBonneReponse: 'réponseCorrecte',
+      valeurBonneReponse: 'true',
+      nombreQuestions: 6,
+      typeTest: 'vrai-faux',
+    });
+
+    await rattrapeMiniTestAvecScore({
+      typeEvenementReponse: 'TEST_HAMECONNAGE_REPONSE_SOUMISE',
+      typeEvenementTermine: 'TEST_HAMECONNAGE_TERMINE',
+      champBonneReponse: 'réponseCorrecte',
+      valeurBonneReponse: 'true',
+      nombreQuestions: 9,
+      typeTest: 'hameçonnage',
+    });
+
+    await rattrapeMiniTestAvecScore({
+      typeEvenementReponse: 'SIMULATION_REFLEXES_CYBER_REPONSE_SOUMISE',
+      typeEvenementTermine: 'SIMULATION_REFLEXES_CYBER_TERMINEE',
+      champBonneReponse: 'réflexe',
+      valeurBonneReponse: 'bon',
+      nombreQuestions: 6,
+      typeTest: 'réflexes cyber',
+    });
+    await rattrapeTestsExposition();
   }
 }
