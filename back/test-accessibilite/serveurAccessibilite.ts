@@ -61,13 +61,13 @@ const {
   entrepôtRésultatTestHameçonnage,
   entrepôtRésultatTestRéflexesCyber,
 } = configurationDeTestDuServeur;
-const { utilisateurConnecte, utilisateurAvecFavoris, utilisateurParcoursAllégé, utilisateurParcoursComplet } =
-  donneesTestsAccessibilite;
+const { utilisateurConnecte, utilisateurParcoursAllégé } = donneesTestsAccessibilite;
 for (const utilisateur of [
   utilisateurConnecte,
-  utilisateurAvecFavoris,
+  donneesTestsAccessibilite.utilisateurAvecFavoris,
   utilisateurParcoursAllégé,
-  utilisateurParcoursComplet,
+  donneesTestsAccessibilite.utilisateurParcoursComplet,
+  donneesTestsAccessibilite.utilisateurPriseEnCompte,
 ]) {
   await entrepotUtilisateur.ajoute(utilisateur);
 }

@@ -74,6 +74,15 @@ const financementPourTPE = new Financement({
   contact: 'contact@region.fr',
 });
 
+// Prend en compte les autres mesures de Cyberdépart pendant son scénario : badge débloqué puis module terminé.
+const utilisateurPriseEnCompte = new ConstructeurDUtilisateur()
+  .avecLEmail('paul.roux@mail.com')
+  .avecLePrenom('Paul')
+  .avecLeNom('Roux')
+  .avecLeParcours('allégé')
+  .avecUneMesurePriseEnCompte(mesureDuParcours('AUTH.1'))
+  .construis();
+
 export const donneesTestsAccessibilite = {
   guides: [guideZeroTrust(), guideDevsecops()],
   financements: [financementCyberPME, financementPourTPE],
@@ -87,5 +96,6 @@ export const donneesTestsAccessibilite = {
   // mini-tests réalisés : toutes les sections du tableau de bord s'affichent.
   utilisateurParcoursAllégé,
   utilisateurParcoursComplet,
+  utilisateurPriseEnCompte,
   modulesDuParcours,
 };
