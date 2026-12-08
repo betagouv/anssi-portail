@@ -1,8 +1,9 @@
-import { messageDErreur, problemesDAccessibiliteDeLaPage } from '@lab-anssi/lib/accessibilite';
+import { captureDEcran, messageDErreur, problemesDAccessibiliteDeLaPage } from '@lab-anssi/lib/accessibilite';
 import { expect, test } from '@playwright/test';
 
 import { configurationAccessibilite } from './configurationAccessibilite.js';
 import { seConnecte } from './connexion.js';
+import { nomDeCapture } from './nomDeCapture.js';
 
 const pages = [
   { nom: 'Tableau de bord', url: '/tableau-de-bord' },
@@ -22,6 +23,7 @@ for (const { nom, url } of pages) {
     await expect(page).toHaveURL(new RegExp(`${url}$`));
 
     const problemes = await problemesDAccessibiliteDeLaPage(configurationAccessibilite, page);
+    await captureDEcran(configurationAccessibilite, page, nomDeCapture('connectees', url));
 
     expect(problemes.length, messageDErreur(problemes)).toBe(0);
   });
