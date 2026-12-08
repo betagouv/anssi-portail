@@ -14,6 +14,9 @@ const pages = [
   { nom: 'Parcours complet', url: '/parcours-complet' },
   { nom: 'Module Cyberdépart', url: '/modules/1' },
   { nom: 'Module du parcours complet', url: '/modules/2' },
+  { nom: 'Mesure avec procédures, liens et plusieurs exigences NIS 2', url: '/mesures/AUTH.4' },
+  { nom: 'Mesure avec boîte à outils personnalisée', url: '/mesures/RECENSEMENT.1' },
+  { nom: 'Mesure avec procédure', url: '/mesures/INCIDENT.3' },
 ];
 
 for (const { nom, url } of pages) {
