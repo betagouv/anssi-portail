@@ -227,7 +227,7 @@
             />
 
             <div class="commandes">
-              <Bouton type="secondaire" libelle="Précédent" surClic={questionnaireStore.reviensEnArriere} />
+              <Bouton type="secondaire" libelle="Précédent" surClic={reviensEnArriere} />
               {#if organisateurSession}
                 <Bouton type="primaire" libelle="Afficher les résultats" surClic={afficheResultatSessionGroupe} />
               {:else}
