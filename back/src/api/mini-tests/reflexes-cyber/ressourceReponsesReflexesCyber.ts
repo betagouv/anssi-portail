@@ -30,15 +30,16 @@ export const ressourceRéponsesRéflexesCyber = ({
     middleware.ajouteUtilisateurARequete(entrepotUtilisateur, adaptateurHachage),
     filetRouteAsynchrone(
       async (requête: CorpsDeRequeteTypee<z.output<typeof schemaPostRéponsesRéflexesCyber>>, reponse) => {
-        const simulation = new RéflexesCyber();
-        await simulation.consommeLaRéponse({
-          entrepôtRésultatTestRéflexesCyber,
+        const simulation = new RéflexesCyber(
+          requête.body.numéroÉvènement,
+          requête.body.idScénario,
+          requête.body.idRôle,
+          requête.body.réflexe,
+          entrepôtRésultatTestRéflexesCyber
+        );
+        await simulation.évalue({
           busÉvénements: busEvenements,
           idCorrélation: requête.body.idCorrélation,
-          idScénario: requête.body.idScénario,
-          idRôle: requête.body.idRôle,
-          numéroÉvènement: requête.body.numéroÉvènement,
-          réflexe: requête.body.réflexe,
           utilisateur: requête.utilisateur,
           score: requête.body.score,
         });
