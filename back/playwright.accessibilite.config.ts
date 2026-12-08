@@ -18,6 +18,8 @@ export default defineConfig({
   forbidOnly: enCI,
   use: {
     baseURL: `http://localhost:${PORT}`,
+    // Fait passer les requêtes pour du HTTPS derrière un proxy, pour que le serveur pose le cookie de session.
+    extraHTTPHeaders: { 'X-Forwarded-Proto': 'https' },
   },
   webServer: {
     // Lancé depuis la racine du dépôt, comme le vrai serveur, pour servir le site Jekyll construit.

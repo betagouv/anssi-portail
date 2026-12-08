@@ -14,6 +14,8 @@ import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { fabriqueAdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
 
+import { adaptateurOIDCTestsAccessibilite } from './adaptateurOIDCTestsAccessibilite.js';
+
 // Les objets de test (`back/tests`) résolvent leurs fichiers depuis `back/` dès leur import :
 // on les charge depuis ce dossier, puis on revient à la racine pour servir le site.
 const racineDuDepot = process.cwd();
@@ -22,6 +24,8 @@ const { configurationDeTestDuServeur } = await import('../tests/api/fauxObjets.j
 const { EntrepôtArticleMémoire } = await import('../tests/persistance/entrepotArticleMemoire.js');
 const { EntrepotFinancementMemoire } = await import('../tests/persistance/entrepotFinancementMemoire.js');
 const { EntrepotGuideMemoire } = await import('../tests/persistance/entrepotGuideMemoire.js');
+const { ResultatTestMaturiteCreateur } =
+  await import('../tests/metier/mini-tests/maturite-cyber/ResultatTestMaturiteCreateur.js');
 const { donneesTestsAccessibilite } = await import('./donneesTestsAccessibilite.js');
 process.chdir(racineDuDepot);
 
@@ -34,7 +38,16 @@ for (const financement of donneesTestsAccessibilite.financements) await entrepot
 for (const article of donneesTestsAccessibilite.articles) await entrepôtArticle.ajoute(article);
 entrepôtArticle.kitRelais = async () => donneesTestsAccessibilite.kitRelais;
 
-const { entrepotExigence, entrepôtContact } = configurationDeTestDuServeur;
+const { entrepotExigence, entrepôtContact, entrepotUtilisateur, entrepôtRésultatTestMaturité } =
+  configurationDeTestDuServeur;
+const { utilisateurConnecte } = donneesTestsAccessibilite;
+await entrepotUtilisateur.ajoute(utilisateurConnecte);
+
+await new ResultatTestMaturiteCreateur()
+  .deNiveau('intermediaire')
+  .pour(utilisateurConnecte)
+  .dansEntrepot(entrepôtRésultatTestMaturité)
+  .cree();
 
 const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
   adaptateurEnvironnement,
@@ -53,6 +66,7 @@ const configuration: ConfigurationServeur = {
   ...configurationDeTestDuServeur,
   adaptateurEnvironnement,
   adaptateurJWT: jwt,
+  adaptateurOIDC: adaptateurOIDCTestsAccessibilite,
   rapporteur: rapporteurConsole,
   fournisseurChemin,
   middleware: fabriqueMiddleware({
@@ -65,7 +79,9 @@ const configuration: ConfigurationServeur = {
   entrepotFinancement,
   entrepôtArticle,
   reseau: {
-    trustProxy: 0,
+    // Les tests envoient `X-Forwarded-Proto: https` : le cookie de session, sécurisé comme en production,
+    // peut ainsi être posé sur ce serveur HTTP.
+    trustProxy: 1,
     maxRequetesParMinutes: 10_000,
     maxRequetesParMinuteAPI: 10_000,
     maxRequetesParMinuteRetoursUtilisateurs: 10_000,
