@@ -6,7 +6,6 @@ import { seConnecte } from './connexion.js';
 import { nomDeCapture } from './nomDeCapture.js';
 
 const pages = [
-  { nom: 'Tableau de bord', url: '/tableau-de-bord' },
   { nom: 'Ma maturité', url: '/ma-maturite' },
   { nom: 'Campagne de sensibilisation', url: '/campagne-de-sensibilisation' },
   { nom: 'Gestion des guides', url: '/gestion-guides' },
