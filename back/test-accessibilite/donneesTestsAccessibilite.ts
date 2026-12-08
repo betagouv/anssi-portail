@@ -1,4 +1,10 @@
-import { financementCyberPME, guideDevsecops, guideZeroTrust, jeanneDupont } from '../tests/api/objetsPretsALEmploi.js';
+import {
+  financementCyberPME,
+  guideDevsecops,
+  guideZeroTrust,
+  hectorDurant,
+  jeanneDupont,
+} from '../tests/api/objetsPretsALEmploi.js';
 import { modulesDuParcours } from './donneesParcours.js';
 
 const articleConseilCyber = {
@@ -30,5 +36,7 @@ export const donneesTestsAccessibilite = {
   kitRelais,
   // A le rôle de gestion des guides, pour accéder à toutes les pages connectées.
   utilisateurConnecte: jeanneDupont,
+  // Ajoute des favoris pendant son scénario : un utilisateur à part ne change pas les autres pages testées.
+  utilisateurAvecFavoris: hectorDurant,
   modulesDuParcours,
 };

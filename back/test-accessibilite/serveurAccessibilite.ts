@@ -48,8 +48,9 @@ for (const module of donneesTestsAccessibilite.modulesDuParcours) {
 
 const { entrepotExigence, entrepôtContact, entrepotUtilisateur, entrepôtRésultatTestMaturité } =
   configurationDeTestDuServeur;
-const { utilisateurConnecte } = donneesTestsAccessibilite;
+const { utilisateurConnecte, utilisateurAvecFavoris } = donneesTestsAccessibilite;
 await entrepotUtilisateur.ajoute(utilisateurConnecte);
+await entrepotUtilisateur.ajoute(utilisateurAvecFavoris);
 
 await new ResultatTestMaturiteCreateur()
   .deNiveau('intermediaire')
