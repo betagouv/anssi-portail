@@ -31,8 +31,13 @@
   let introFaite = $state(false);
 
   let secteur = $state('');
+  let secteurEnErreur = $state(false);
+
   let region = $state('');
+  let régionEnErreur = $state(false);
+
   let tailleOrganisation = $state('');
+  let tailleOrganisationEnErreur = $state(false);
 
   questionnaireStore.initialise();
 
@@ -70,7 +75,19 @@
 
   const utilisateurEstConnecte = () => profilStore.utilisateurEstConnecte();
 
+  const valideInformationComplémentaires = () => {
+    secteurEnErreur = !secteur;
+    régionEnErreur = !region;
+    tailleOrganisationEnErreur = !tailleOrganisation;
+    return !(secteurEnErreur || régionEnErreur || tailleOrganisationEnErreur);
+  };
+
   async function obtiensResultat() {
+    const estValide = valideInformationComplémentaires();
+    if (!estValide) {
+      return;
+    }
+
     const reponse = await axios.post<CreationTest>(`${urlBase}/api/resultats-test`, {
       reponses: $resultatsQuestionnaire,
       secteur: secteur ? secteur : null,
@@ -194,16 +211,19 @@
               libelle="Quel est le secteur d’activité de votre organisation&#8239;?"
               bind:secteur
               {urlBase}
+              enErreur={secteurEnErreur && !secteur}
             />
             <SelectRegion
               libelle="Dans quelle région ou quel territoire se trouve votre organisation&#8239;?"
               bind:region
               {urlBase}
+              enErreur={régionEnErreur && !region}
             />
             <SelectTailleOrganisation
               libelle="Quelle est la taille de votre organisation&#8239;?"
               bind:tailleOrganisation
               {urlBase}
+              enErreur={tailleOrganisationEnErreur && !tailleOrganisation}
             />
 
             <div class="commandes">
