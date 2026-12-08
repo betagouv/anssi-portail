@@ -128,6 +128,85 @@
       display: none;
     }
   }
+
+  table {
+    width: 100%;
+    min-width: 36rem; // mobile : le .table-wrapper assure le défilement horizontal
+    table-layout: fixed;
+    border-collapse: collapse;
+    border-spacing: 0;
+    border: 1px solid var(--border-default-grey);
+    font-family: 'Marianne', arial, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--text-default-grey);
+    background-color: #fff;
+    caption-side: top;
+
+    @include a-partir-de(sm) {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+
+    @include a-partir-de(md) {
+      min-width: 0; // le tableau tient dans la page, plus de défilement
+    }
+  }
+
+  caption {
+    text-align: left;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    padding-bottom: 0.75rem;
+
+    @include a-partir-de(md) {
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+      padding-bottom: 1rem;
+    }
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    border-left: 1px solid var(--border-default-grey);
+    border-right: 1px solid var(--border-default-grey);
+
+    @include a-partir-de(sm) {
+      padding: 0.75rem 1rem;
+    }
+
+    @include a-partir-de(lg) {
+      padding: 1rem 1.5rem;
+    }
+  }
+
+  thead th {
+    background-color: var(--background-contrast-grey);
+    font-weight: 700;
+    border-bottom: 2px solid var(--border-plain-grey);
+
+    // 1ère colonne étroite, les 2 autres se partagent le reste (42,5 % chacune)
+    &:first-child {
+      width: 15%;
+    }
+  }
+
+  tbody th,
+  tbody td {
+    border-bottom: 1px solid var(--border-default-grey);
+  }
+
+  // Première colonne en en-tête de ligne
+  tbody td:first-child,
+  tbody th[scope='row'] {
+    font-weight: 700;
+    background-color: var(--background-contrast-grey);
+  }
 }
 
 .cible {
