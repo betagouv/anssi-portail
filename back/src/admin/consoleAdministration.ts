@@ -733,5 +733,45 @@ ORDER BY
         .onConflict()
         .ignore();
     }
+
+    const reflexesCyberRealisés = await this.knexJournal.raw(`SELECT
+  donnees ->> 'idUtilisateur' AS id_utilisateur,
+  donnees ->> 'idCorrélation' AS id_correlation,
+  count(*) || '/6' AS score,
+  max(date) date_realisation
+FROM
+  journal_msc.evenements
+WHERE
+  type = 'SIMULATION_REFLEXES_CYBER_REPONSE_SOUMISE'
+  AND donnees ->> 'idUtilisateur' IS NOT NULL
+  AND donnees ->> 'réflexe' = 'bon'
+  AND date < '2026-11-22'
+  AND donnees ->> 'idCorrélation' IN (
+    SELECT
+      donnees ->> 'idCorrélation'
+    FROM
+      journal_msc.evenements
+    WHERE
+      type = 'SIMULATION_REFLEXES_CYBER_TERMINEE'
+  )
+GROUP BY
+  donnees ->> 'idUtilisateur',
+  donnees ->> 'idCorrélation',
+  type
+ORDER BY
+  max(date) DESC`);
+
+    for (const résultat of reflexesCyberRealisés.rows) {
+      await this.knexMSC('resultats_test')
+        .insert({
+          id: résultat.id_correlation,
+          date_realisation: résultat.date_realisation,
+          email_utilisateur_hache: résultat.id_utilisateur,
+          type_test: 'réflexes cyber',
+          score: résultat.score,
+        })
+        .onConflict()
+        .ignore();
+    }
   }
 }
