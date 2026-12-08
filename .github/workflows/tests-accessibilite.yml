@@ -59,11 +59,15 @@ jobs:
           MATTERMOST_WEBHOOK_URL: ${{ secrets.ACCESSIBILITE_MATTERMOST_WEBHOOK_URL }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          RESUME=$(awk '/^## Résumé/{found=1} found && /^## Violations/{exit} found{print}' back/test-accessibilite/rapport/rapport-accessibilite.md)
-          MESSAGE="$(printf '%s\n\n[Voir le rapport complet sur Github](%s)' "$RESUME" "$RUN_URL")"
-          curl -X POST "$MATTERMOST_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -d "$(jq -n --arg text "$MESSAGE" '{"text": $text}')"
+          # Le résumé s'arrête à la section suivante, quelle qu'elle soit : sans violation, le rapport passe
+          # directement aux points à vérifier manuellement.
+          RESUME=$(awk '/^## Résumé/{found=1; print; next} found && /^## /{exit} found{print}' back/test-accessibilite/rapport/rapport-accessibilite.md)
+          # Le message passe par l'entrée standard plutôt qu'en argument, pour ne dépendre d'aucune limite de taille.
+          printf '%s\n\n[Voir le rapport complet sur Github](%s)' "$RESUME" "$RUN_URL" \
+            | jq -Rs '{text: .}' \
+            | curl --fail-with-body -X POST "$MATTERMOST_WEBHOOK_URL" \
+              -H "Content-Type: application/json" \
+              --data-binary @-
 
       - name: Publie les captures d'écran en artefact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
