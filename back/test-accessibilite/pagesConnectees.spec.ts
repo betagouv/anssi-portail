@@ -27,3 +27,24 @@ for (const { nom, url } of pages) {
     expect(problemes.length, messageDErreur(problemes)).toBe(0);
   });
 }
+
+const mesures = ['AUTH.4', 'RECENSEMENT.1', 'INCIDENT.3'];
+
+for (const idMesure of mesures) {
+  test(`La boîte à outils de la mesure ${idMesure} n'a aucune violation grave d'accessibilité`, async ({ page }) => {
+    await seConnecte(page);
+    await page.goto(`/mesures/${idMesure}`);
+    const ongletBoiteAOutils = page.getByRole('tab', { name: 'Boîte à outils' });
+    await ongletBoiteAOutils.click();
+    await expect(ongletBoiteAOutils).toHaveAttribute('aria-selected', 'true');
+
+    const problemes = await problemesDAccessibiliteDeLaPage(configurationAccessibilite, page);
+    await captureDEcran(
+      configurationAccessibilite,
+      page,
+      nomDeCapture('connectees', `/mesures/${idMesure}/boite-a-outils`)
+    );
+
+    expect(problemes.length, messageDErreur(problemes)).toBe(0);
+  });
+}
