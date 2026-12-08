@@ -6,6 +6,7 @@
   import SelecteurSimple from './SelecteurSimple.svelte';
 
   type Props = {
+    enErreur?: boolean;
     id?: string;
     libelle: string;
     region: string;
@@ -15,6 +16,7 @@
   };
 
   let {
+    enErreur,
     id = undefined,
     libelle,
     region = $bindable(),
@@ -30,6 +32,8 @@
 
   let options = $state<Option[]>([]);
 
+  const messageErreur = $derived(enErreur ? 'Veuillez saisir une région / un territoire' : undefined);
+
   onMount(async () => {
     const reponse = await axios.get<Region[]>(`${urlBase}/api/annuaire/regions`);
     options = reponse.data.map((region) => ({
@@ -40,8 +44,10 @@
 </script>
 
 <SelecteurSimple
+  {enErreur}
   {id}
   {libelle}
+  {messageErreur}
   {options}
   bind:valeurSelectionnee={region}
   {optionDefautIntitule}
