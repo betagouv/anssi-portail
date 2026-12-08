@@ -11,6 +11,7 @@
   };
 
   type Props = {
+    enErreur?: boolean;
     id?: string;
     libelle: string;
     tailleOrganisation: string;
@@ -19,6 +20,7 @@
     urlBase?: string;
   };
   let {
+    enErreur,
     id = undefined,
     libelle = "Sélectionner une taille d'organisation",
     tailleOrganisation = $bindable(),
@@ -28,6 +30,8 @@
   }: Props = $props();
 
   let options = $state<Option[]>([]);
+
+  const messageErreur = $derived(enErreur ? "Veuillez saisir une taille d'organisation" : undefined);
 
   onMount(async () => {
     const reponse = await axios.get<TrancheEffectif[]>(`${urlBase}/api/annuaire/tranches-effectif`);
@@ -41,8 +45,10 @@
 </script>
 
 <SelecteurSimple
+  {enErreur}
   {id}
   {libelle}
+  {messageErreur}
   {options}
   bind:valeurSelectionnee={tailleOrganisation}
   {optionDefautIntitule}

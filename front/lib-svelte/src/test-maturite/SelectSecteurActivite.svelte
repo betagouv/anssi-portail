@@ -11,24 +11,28 @@
   };
 
   type Props = {
+    enErreur?: boolean;
     id?: string;
     libelle: string;
-    secteur: string;
     optionDefautIntitule?: string;
     optionDefautSelectionnable?: boolean;
+    secteur: string;
     urlBase?: string;
   };
 
   let {
+    enErreur,
     id = undefined,
     libelle = 'Sélectionner un secteur d’activité',
-    secteur = $bindable(),
     optionDefautIntitule = "Sélectionner un secteur d'activité",
     optionDefautSelectionnable = false,
+    secteur = $bindable(),
     urlBase = '',
   }: Props = $props();
 
   let options = $state<Option[]>([]);
+
+  const messageErreur = $derived(enErreur ? "Veuillez saisir un secteur d'activité" : undefined);
 
   onMount(async () => {
     const reponse = await axios.get<SecteurActivite[]>(`${urlBase}/api/annuaire/secteurs-activite`);
@@ -40,10 +44,12 @@
 </script>
 
 <SelecteurSimple
+  {enErreur}
   {id}
   {libelle}
-  {options}
-  bind:valeurSelectionnee={secteur}
+  {messageErreur}
   {optionDefautIntitule}
   {optionDefautSelectionnable}
+  {options}
+  bind:valeurSelectionnee={secteur}
 />
