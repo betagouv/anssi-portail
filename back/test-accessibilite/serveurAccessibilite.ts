@@ -5,6 +5,10 @@
 //
 // À lancer depuis la racine du dépôt, comme le vrai serveur : le fournisseur de chemins réel résout le site
 // Jekyll depuis `process.cwd()`.
+import { readFile } from 'node:fs/promises';
+import { Readable } from 'node:stream';
+import JSZip from 'jszip';
+
 import { RésultatTestExposition } from '@metier/mini-tests/exposition/resultatTestExposition.js';
 import { RésultatTestHameçonnage } from '@metier/mini-tests/hameconnage/resultatTestHameconnage.js';
 import { RésultatTestRéflexesCyber } from '@metier/mini-tests/reflexes-cyber/resultatTestReflexesCyber.js';
@@ -97,6 +101,24 @@ for (const guide of donneesTestsAccessibilite.guides) {
   await entrepotFavori.ajoute({ utilisateur: utilisateurParcoursAllégé, idItemCyber: `/guides/${guide.id}` });
 }
 
+// Le kit de la campagne de sensibilisation vient du Cellar : on en sert une version réduite, avec un vrai PDF par
+// affiche, pour que l'aperçu personnalisé avec un logo puisse être généré.
+const pdfDAffiche = await readFile('back/tests/ressources/snapshot-attestation-cyberdepart.pdf');
+const kitDeSensibilisation = new JSZip();
+for (const affiche of ['01_mots_de_passe', '02_hameconnage']) {
+  kitDeSensibilisation.file(`${affiche}_logo.pdf`, pdfDAffiche);
+  kitDeSensibilisation.file(`${affiche}_sans_logo.pdf`, pdfDAffiche);
+}
+const archiveDuKit = await kitDeSensibilisation.generateAsync({ type: 'nodebuffer' });
+const cellar: ConfigurationServeur['cellar'] = {
+  ...configurationDeTestDuServeur.cellar,
+  getStream: async () => ({
+    flux: Readable.from(archiveDuKit),
+    typeDeContenu: 'application/zip',
+    tailleDuContenu: archiveDuKit.length,
+  }),
+};
+
 const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
   adaptateurEnvironnement,
   fournisseurChemin,
@@ -126,6 +148,7 @@ const configuration: ConfigurationServeur = {
   entrepotGuide,
   entrepotGuideTravail,
   entrepotFinancement,
+  cellar,
   entrepôtArticle,
   entrepôtModule,
   entrepotMesure,
