@@ -11,6 +11,7 @@ import JSZip from 'jszip';
 
 import { RésultatTestExposition } from '@metier/mini-tests/exposition/resultatTestExposition.js';
 import { RésultatTestHameçonnage } from '@metier/mini-tests/hameconnage/resultatTestHameconnage.js';
+import { GenerateurAleatoireCodeSessionDeGroupe } from '@metier/mini-tests/maturite-cyber/generateurCodeSessionDeGroupe.js';
 import { RésultatTestRéflexesCyber } from '@metier/mini-tests/reflexes-cyber/resultatTestReflexesCyber.js';
 import { RésultatTestVraiFaux } from '@metier/mini-tests/vrai-faux/resultatTestVraiFaux.js';
 import { adaptateurJWT } from '@api/adaptateurJWT.js';
@@ -162,6 +163,10 @@ const configuration: ConfigurationServeur = {
   entrepotGuide,
   entrepotGuideTravail,
   entrepotFinancement,
+  // Le faux générateur des tests renvoie un code trop court pour qu'un participant puisse rejoindre la session.
+  generateurCodeSessionDeGroupe: new GenerateurAleatoireCodeSessionDeGroupe(
+    configurationDeTestDuServeur.entrepotSessionDeGroupe
+  ),
   adaptateurRechercheEntreprise,
   entrepôtQuestionVraieFausse: new EntrepôtQuestionVraieFausseStatique(),
   cellar,
