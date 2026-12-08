@@ -41,7 +41,6 @@ const pages = [
   { nom: 'Vrai / faux', url: '/vrai-faux' },
   { nom: 'Réflexes cyber', url: '/reflexes-cyber-en-ligne' },
   { nom: 'Hameçonnage', url: '/hameconnage' },
-  { nom: 'Hameçonnage : test', url: '/hameconnage/test' },
   { nom: 'Conseils cyber', url: '/conseils-cyber' },
   { nom: 'Article de conseil cyber', url: '/conseils-cyber/proteger-sa-messagerie' },
   { nom: 'Guide', url: '/guides/zero-trust' },
