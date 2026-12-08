@@ -35,7 +35,6 @@ const pages = [
   { nom: 'Parcours de sécurisation', url: '/parcours-securisation' },
   { nom: 'Parcours Cyberdépart', url: '/parcours-cyberdepart' },
   { nom: 'Parcours de sécurisation complet', url: '/parcours-securisation-complet' },
-  { nom: 'Test de maturité', url: '/test-maturite' },
   { nom: 'Niveaux de maturité', url: '/niveaux-maturite' },
   { nom: 'Session de groupe', url: '/session-groupe' },
   { nom: 'Mini-tests', url: '/faire-le-test' },
