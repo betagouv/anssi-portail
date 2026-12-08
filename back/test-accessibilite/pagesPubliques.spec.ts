@@ -26,7 +26,6 @@ const pages = [
   { nom: 'Entreprises', url: '/entreprises' },
   { nom: 'Santé', url: '/sante' },
   { nom: 'NIS 2', url: '/nis2' },
-  { nom: 'Simulateur NIS 2', url: '/simulateur-nis2' },
   { nom: 'Abonnement à l’infolettre', url: '/abonnement-infolettre' },
   { nom: 'Confirmation d’abonnement à l’infolettre', url: '/confirmation-abonnement-infolettre' },
   { nom: 'Kit relais', url: '/kit-relais' },
