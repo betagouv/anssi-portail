@@ -1,5 +1,6 @@
 import Knex from 'knex';
 import pThrottle from 'p-throttle';
+import { v7 } from 'uuid';
 
 import { AxiosError } from '@anssi-portail/axios';
 
@@ -772,6 +773,42 @@ ORDER BY
         })
         .onConflict()
         .ignore();
+    }
+
+    const testsExpositionRealisés = await this.knexJournal.raw(`SELECT
+  donnees ->> 'idUtilisateur' AS id_utilisateur,
+  max(date) date_realisation
+FROM
+  journal_msc.evenements
+WHERE
+  type = 'TEST_EXPOSITION_REALISE'
+  AND donnees ->> 'idUtilisateur' IS NOT NULL
+  AND date < '2026-11-22'
+GROUP BY
+  donnees ->> 'idUtilisateur',
+  type
+ORDER BY
+  max(date) DESC`);
+
+    for (const résultat of testsExpositionRealisés.rows) {
+      await this.knexMSC('resultats_test').insert(
+        this.knexMSC
+          .select(
+            this.knexMSC.raw('?', [v7()]),
+            this.knexMSC.raw('?', [résultat.date_realisation]),
+            this.knexMSC.raw('?', [résultat.id_utilisateur]),
+            this.knexMSC.raw('?', ['exposition']),
+            this.knexMSC.raw('?', [null])
+          )
+          .whereNotExists(
+            this.knexMSC('resultats_test').select(this.knexMSC.raw('1')).where({
+              date_realisation: résultat.date_realisation,
+              email_utilisateur_hache: résultat.id_utilisateur,
+              type_test: 'exposition',
+            })
+          ),
+        ['id', 'date_realisation', 'email_utilisateur_hache', 'type_test', 'score']
+      );
     }
   }
 }
