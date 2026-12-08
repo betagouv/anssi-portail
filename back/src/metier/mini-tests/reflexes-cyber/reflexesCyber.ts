@@ -1,10 +1,8 @@
-import { BusEvenements } from '@bus/busEvenements.js';
+import { ÉvaluateurRéponseMiniTest } from '@metier/mini-tests/mini-test.js';
+import { EntrepôtRésultatTest } from '@metier/mini-tests/resultat-test/entrepotResultatTest.js';
 import { SimulationRéflexesCyberRéponseSoumise } from '@bus/evenements/simulationReflexesCyberReponseSoumise.js';
 import { SimulationRéflexesCyberTerminé } from '@bus/evenements/simulationReflexesCyberTermine.js';
 
-import { CodeRégion } from '../../referentielRegions.js';
-import { CodeSecteur } from '../../referentielSecteurs.js';
-import { CodeTrancheEffectif } from '../../referentielTranchesEffectifEtablissement.js';
 import { Utilisateur } from '../../utilisateur.js';
 import { EntrepôtRésultatTestRéflexesCyber } from './entrepotResultatTestReflexesCyber.js';
 import { RésultatTestRéflexesCyber } from './resultatTestReflexesCyber.js';
@@ -13,69 +11,53 @@ export type Scénario = 'entreprise' | 'collectivité';
 export type Rôle = 'direction' | 'si' | 'communication' | 'juridique' | 'rh' | 'relations';
 export type Réflexe = 'bon' | 'mauvais' | 'aucun';
 
-export class RéflexesCyber {
+export class RéflexesCyber extends ÉvaluateurRéponseMiniTest<RésultatTestRéflexesCyber> {
   private readonly NUMÉRO_ÉVÉNEMENT_FIN_SIMULATION = 6;
-  consommeLaRéponse = async ({
-    entrepôtRésultatTestRéflexesCyber,
-    busÉvénements,
-    idCorrélation,
-    idScénario,
-    idRôle,
-    numéroÉvènement,
-    réflexe,
-    utilisateur,
-    score,
-  }: {
-    entrepôtRésultatTestRéflexesCyber: EntrepôtRésultatTestRéflexesCyber;
-    busÉvénements: BusEvenements;
-    idCorrélation: string;
-    idScénario: Scénario;
-    idRôle: Rôle;
-    numéroÉvènement: number;
-    réflexe: Réflexe;
-    utilisateur?: Utilisateur;
-    score: string;
-  }) => {
-    let email: string | undefined;
-    let codeRegion: CodeRégion | undefined;
-    let codeSecteur: CodeSecteur | undefined;
-    let codeTrancheEffectif: CodeTrancheEffectif | undefined;
 
-    if (utilisateur) {
-      email = utilisateur.email;
-      codeRegion = await utilisateur.codeRegion();
-      codeSecteur = await utilisateur.codeSecteur();
-      codeTrancheEffectif = await utilisateur.codeTrancheEffectif();
-    }
-    await busÉvénements.publie(
-      new SimulationRéflexesCyberRéponseSoumise({
-        idCorrélation,
-        idScénario,
-        idRôle,
-        numéroÉvènement,
-        réflexe,
-        email,
-        codeRegion,
-        codeSecteur,
-        codeTrancheEffectif,
-      })
-    );
-    if (numéroÉvènement === this.NUMÉRO_ÉVÉNEMENT_FIN_SIMULATION) {
-      if (utilisateur) {
-        await entrepôtRésultatTestRéflexesCyber.ajoute(new RésultatTestRéflexesCyber({ utilisateur, score }));
-      }
+  constructor(
+    private numéroÉvènement: number,
+    private idScénario: Scénario,
+    private idRôle: Rôle,
+    private réflexe: Réflexe,
+    private entrepôtRésultatTestRéflexesCyber: EntrepôtRésultatTestRéflexesCyber
+  ) {
+    super();
+  }
+  protected async événementTestTerminé(idCorrélation: string, utilisateur: Utilisateur | undefined) {
+    const informationsUtilisateurs = await this.informationsUtilisateur(utilisateur);
 
-      await busÉvénements.publie(
-        new SimulationRéflexesCyberTerminé({
-          idCorrélation,
-          idScénario,
-          idRôle,
-          email,
-          codeRegion,
-          codeSecteur,
-          codeTrancheEffectif,
-        })
-      );
-    }
-  };
+    return new SimulationRéflexesCyberTerminé({
+      idCorrélation,
+      idScénario: this.idScénario,
+      idRôle: this.idRôle,
+      ...informationsUtilisateurs,
+    });
+  }
+
+  protected créeRésultatTest(utilisateur: Utilisateur, score: string) {
+    return new RésultatTestRéflexesCyber({
+      utilisateur,
+      score,
+    });
+  }
+
+  protected entrepôt(): EntrepôtRésultatTest<RésultatTestRéflexesCyber> {
+    return this.entrepôtRésultatTestRéflexesCyber;
+  }
+
+  protected async événementRéponseSoumise(idCorrélation: string, utilisateur: Utilisateur | undefined) {
+    const informationsUtilisateurs = await this.informationsUtilisateur(utilisateur);
+    return new SimulationRéflexesCyberRéponseSoumise({
+      idCorrélation,
+      idScénario: this.idScénario,
+      idRôle: this.idRôle,
+      numéroÉvènement: this.numéroÉvènement,
+      réflexe: this.réflexe,
+      ...informationsUtilisateurs,
+    });
+  }
+
+  protected testFini() {
+    return this.numéroÉvènement === this.NUMÉRO_ÉVÉNEMENT_FIN_SIMULATION;
+  }
 }

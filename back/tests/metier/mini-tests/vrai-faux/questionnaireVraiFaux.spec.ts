@@ -14,10 +14,6 @@ import { EntrepôtRésultatTestVraiFauxMémoire } from '../../../persistance/ent
 describe('Un questionnaire vrai-faux', () => {
   let entrepôtRésultatTestVraiFaux: EntrepôtRésultatTestVraiFauxMémoire;
 
-  const questionnaire = new QuestionnaireVraiFaux([
-    questionVraieFaussePME,
-    new ConstructeurDeQuestionVraieFausse().avecLIdQuestion('dernièreQuestion').construis(),
-  ]);
   let busÉvénements: MockBusEvenement;
 
   beforeEach(() => {
@@ -26,15 +22,22 @@ describe('Un questionnaire vrai-faux', () => {
     busÉvénements = fabriqueBusPourLesTests(fauxRapporteur);
   });
 
+  function creeQuestionnaire(idQuestion: string, réponseUtilisateur: boolean) {
+    return new QuestionnaireVraiFaux(
+      [questionVraieFaussePME, new ConstructeurDeQuestionVraieFausse().avecLIdQuestion('dernièreQuestion').construis()],
+      idQuestion,
+      réponseUtilisateur,
+      entrepôtRésultatTestVraiFaux
+    );
+  }
+
   describe("lors de l'évaluation d'une réponse", () => {
     describe('anonyme', () => {
       it('reconnait une bonne réponse', async () => {
-        await questionnaire.évalueRéponse({
-          entrepôtRésultatTestVraiFaux,
+        const questionnaire = creeQuestionnaire('idQuestion1', false);
+        await questionnaire.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
-          idQuestion: 'idQuestion1',
-          réponseUtilisateur: false,
           score: '4/6',
         });
 
@@ -51,12 +54,10 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it('reconnait une mauvaise réponse', async () => {
-        await questionnaire.évalueRéponse({
-          entrepôtRésultatTestVraiFaux,
+        const questionnaire = creeQuestionnaire('idQuestion1', true);
+        await questionnaire.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
-          idQuestion: 'idQuestion1',
-          réponseUtilisateur: true,
           score: '4/6',
         });
 
@@ -73,13 +74,11 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it('lève une erreur si la question est inconnue', async () => {
+        const questionnaire = creeQuestionnaire('idInconnu', true);
         await expect(
-          questionnaire.évalueRéponse({
-            entrepôtRésultatTestVraiFaux,
+          questionnaire.évalue({
             busÉvénements,
             idCorrélation: 'idCorrélation',
-            idQuestion: 'idInconnu',
-            réponseUtilisateur: true,
             score: '4/6',
           })
         ).rejects.toMatchObject({ message: 'réponse à une question inconnue : idInconnu' });
@@ -87,12 +86,10 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it('signale la complétion du questionnaire si la réponse cible la dernière question', async () => {
-        await questionnaire.évalueRéponse({
-          entrepôtRésultatTestVraiFaux,
+        const questionnaire = creeQuestionnaire('dernièreQuestion', true);
+        await questionnaire.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
-          idQuestion: 'dernièreQuestion',
-          réponseUtilisateur: true,
           score: '4/6',
         });
 
@@ -101,12 +98,11 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it('ne signale pas la complétion du questionnaire si la réponse ne cible pas la dernière question', async () => {
-        await questionnaire.évalueRéponse({
-          entrepôtRésultatTestVraiFaux,
+        const questionnaire = creeQuestionnaire(questionVraieFaussePME.idQuestion, true);
+
+        await questionnaire.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
-          idQuestion: questionVraieFaussePME.idQuestion,
-          réponseUtilisateur: true,
           score: '4/6',
         });
 
@@ -114,12 +110,10 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it("n'entrepose pas la complétion du test", async () => {
-        await questionnaire.évalueRéponse({
-          entrepôtRésultatTestVraiFaux,
+        const questionnaire = creeQuestionnaire('dernièreQuestion', true);
+        await questionnaire.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
-          idQuestion: 'dernièreQuestion',
-          réponseUtilisateur: true,
           score: '1/6',
         });
 
@@ -129,12 +123,10 @@ describe('Un questionnaire vrai-faux', () => {
 
     describe("venant d'un utilisateur connecté", () => {
       it("enrichit l'événement de réponse avec les données utilisateur", async () => {
-        await questionnaire.évalueRéponse({
-          entrepôtRésultatTestVraiFaux,
+        const questionnaire = creeQuestionnaire('idQuestion1', false);
+        await questionnaire.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
-          idQuestion: 'idQuestion1',
-          réponseUtilisateur: false,
           utilisateur: jeanneDupont,
           score: '4/6',
         });
@@ -147,12 +139,10 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it("enrichit l'événement de complétion du questionnaire avec les données utilisateur", async () => {
-        await questionnaire.évalueRéponse({
-          entrepôtRésultatTestVraiFaux,
+        const questionnaire = creeQuestionnaire('dernièreQuestion', true);
+        await questionnaire.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
-          idQuestion: 'dernièreQuestion',
-          réponseUtilisateur: true,
           utilisateur: jeanneDupont,
           score: '6/6',
         });
@@ -165,12 +155,10 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it('entrepose la complétion du test avec son score', async () => {
-        await questionnaire.évalueRéponse({
-          entrepôtRésultatTestVraiFaux,
+        const questionnaire = creeQuestionnaire('dernièreQuestion', true);
+        await questionnaire.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
-          idQuestion: 'dernièreQuestion',
-          réponseUtilisateur: true,
           utilisateur: jeanneDupont,
           score: '1/6',
         });
