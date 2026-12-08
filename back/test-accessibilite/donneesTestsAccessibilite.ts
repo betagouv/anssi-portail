@@ -1,4 +1,5 @@
 import { Financement } from '@metier/financement.js';
+import { Correspondance, ExigenceNIS2 } from '@metier/nis2/exigence.js';
 
 import { ConstructeurDUtilisateur } from '../tests/api/mesures/constructeurDUtilisateur.js';
 import {
@@ -87,12 +88,51 @@ const utilisateurPriseEnCompte = new ConstructeurDUtilisateur()
 const guideDeTravail = guideZeroTrust();
 guideDeTravail.ajouteLeDocument({ libelle: 'Télécharger le guide', nomFichier: 'anssi-guide-zero-trust.pdf' });
 
+// Le dépôt en mémoire renvoie ces exigences quel que soit le référentiel demandé : elles portent une
+// correspondance ISO pour que la comparaison ReCyF vers ISO affiche un tableau rempli.
+const exigencesNis2 = [
+  new ExigenceNIS2({
+    reference: '10.B.5-EI/EE',
+    entitesCible: ['EntiteEssentielle', 'EntiteImportante'],
+    objectifSecurite:
+      'Objectif de sécurité 10 : Gestion des identités et des accès des utilisateurs aux systèmes d’information',
+    thematique: 'Authentification',
+    contenu: 'L’entité met en œuvre une authentification à plusieurs facteurs pour les accès à distance.',
+    contenuEnAnglais: 'The entity implements multi-factor authentication for remote access.',
+    referentielCompare: 'ISO',
+    correspondance: new Correspondance('moyen', { contenu: 'La norme ne précise pas le nombre de facteurs.' }, [
+      {
+        reference: '8.5',
+        contenu: 'Des technologies et procédures d’authentification sécurisées doivent être mises en œuvre.',
+        contenuEnAnglais: 'Secure authentication technologies and procedures shall be implemented.',
+      },
+    ]),
+  }),
+  new ExigenceNIS2({
+    reference: '1.A.1-EI',
+    entitesCible: ['EntiteImportante'],
+    objectifSecurite: 'Objectif de sécurité 1 : Gouvernance de la sécurité des systèmes d’information',
+    thematique: 'Politique de sécurité',
+    contenu: 'L’entité élabore et tient à jour une politique de sécurité des systèmes d’information.',
+    contenuEnAnglais: 'The entity develops and maintains an information systems security policy.',
+    referentielCompare: 'ISO',
+    correspondance: new Correspondance('élevé', {}, [
+      {
+        reference: '5.1',
+        contenu: 'Une politique de sécurité de l’information doit être définie et approuvée par la direction.',
+        contenuEnAnglais: 'An information security policy shall be defined and approved by management.',
+      },
+    ]),
+  }),
+];
+
 export const donneesTestsAccessibilite = {
   guides: [guideZeroTrust(), guideDevsecops()],
   guidesDeTravail: [guideDeTravail],
   financements: [financementCyberPME, financementPourTPE],
   articles: [articleConseilCyber],
   kitRelais,
+  exigencesNis2,
   // A le rôle de gestion des guides, pour accéder à toutes les pages connectées.
   utilisateurConnecte: jeanneDupont,
   // Ajoute des favoris pendant son scénario : un utilisateur à part ne change pas les autres pages testées.
