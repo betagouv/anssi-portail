@@ -33,3 +33,28 @@ test("La création de compte n'a aucune violation grave d'accessibilité, de l'i
   ).toBeVisible();
   await checkIntermediaire.valideEtape(page);
 });
+
+test("La création de compte sans SIRET n'a aucune violation grave d'accessibilité, de la saisie de l'organisation à sa sélection", async ({
+  page,
+}) => {
+  const checkIntermediaire = new CheckIntermediaire(
+    configurationAccessibilite,
+    'connectees/creation-compte-sans-siret'
+  );
+  await seConnecte(page, 'sans-siret@mail.com');
+  await expect(page).toHaveURL(/\/creation-compte\?token=/);
+  await page.getByRole('button', { name: 'Suivant' }).click();
+  await expect(page.getByRole('heading', { name: 'Votre organisation' })).toBeVisible();
+  await checkIntermediaire.valideEtape(page);
+
+  await page.getByRole('button', { name: 'Suivant' }).click();
+  await expect(page.getByText('Veuillez saisir un domaine de spécialité.')).toBeVisible();
+  await checkIntermediaire.valideEtape(page);
+
+  await page.locator('input#departement').fill('35');
+  await page.locator('.selection-departement .liste-suggestions [role="button"]').first().click();
+  await page.locator('input#selection-id-guide').fill('Boulangerie');
+  await page.locator('.conteneur-selection-organisation .liste-suggestions [role="button"]').first().click();
+  await expect(page.locator('input#selection-id-guide')).toHaveValue(/Boulangerie Martin/);
+  await checkIntermediaire.valideEtape(page);
+});
