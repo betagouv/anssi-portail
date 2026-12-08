@@ -39,7 +39,6 @@ const pages = [
   { nom: 'Session de groupe', url: '/session-groupe' },
   { nom: 'Mini-tests', url: '/faire-le-test' },
   { nom: 'Vrai / faux', url: '/vrai-faux' },
-  { nom: 'Vrai / faux : quiz', url: '/vrai-faux/quiz' },
   { nom: 'Réflexes cyber', url: '/reflexes-cyber-en-ligne' },
   { nom: 'Réflexes cyber : parcours', url: '/reflexes-cyber-en-ligne/parcours' },
   { nom: 'Exposition', url: '/exposition' },

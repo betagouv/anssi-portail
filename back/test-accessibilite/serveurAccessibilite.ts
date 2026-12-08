@@ -20,6 +20,7 @@ import { fabriqueMiddleware } from '@api/middlewares/middleware.js';
 import { creeServeur } from '@api/msc/index.js';
 import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { fabriqueAdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
+import { EntrepôtQuestionVraieFausseStatique } from '@infra/entrepotQuestionVraieFausseStatique.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
 
 import { adaptateurOIDCTestsAccessibilite } from './adaptateurOIDCTestsAccessibilite.js';
@@ -148,6 +149,7 @@ const configuration: ConfigurationServeur = {
   entrepotGuide,
   entrepotGuideTravail,
   entrepotFinancement,
+  entrepôtQuestionVraieFausse: new EntrepôtQuestionVraieFausseStatique(),
   cellar,
   entrepôtArticle,
   entrepôtModule,
