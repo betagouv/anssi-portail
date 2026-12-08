@@ -31,13 +31,15 @@ export const ressourceRéponsesVraiFaux = ({
     filetRouteAsynchrone(async (requête: CorpsDeRequeteTypee<z.output<typeof schemaPostRéponsesVraiFaux>>, reponse) => {
       const toutesLesQuestions = await entrepôtQuestionVraieFausse.tous();
 
-      const questionnaire = new QuestionnaireVraiFaux(toutesLesQuestions);
-      await questionnaire.évalueRéponse({
-        entrepôtRésultatTestVraiFaux,
+      const questionnaire = new QuestionnaireVraiFaux(
+        toutesLesQuestions,
+        requête.body.idQuestion,
+        requête.body.réponseUtilisateur,
+        entrepôtRésultatTestVraiFaux
+      );
+      await questionnaire.évalue({
         busÉvénements: busEvenements,
         idCorrélation: requête.body.idCorrélation,
-        idQuestion: requête.body.idQuestion,
-        réponseUtilisateur: requête.body.réponseUtilisateur,
         utilisateur: requête.utilisateur,
         score: requête.body.score,
       });
