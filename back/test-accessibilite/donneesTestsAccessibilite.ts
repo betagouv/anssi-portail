@@ -1,3 +1,6 @@
+import { Financement } from '@metier/financement.js';
+
+import { ConstructeurDUtilisateur } from '../tests/api/mesures/constructeurDUtilisateur.js';
 import {
   financementCyberPME,
   guideDevsecops,
@@ -29,14 +32,60 @@ const kitRelais = {
   tableDesMatières: [{ profondeur: 2, texte: 'Présenter MesServicesCyber', id: 'presenter-messervicescyber' }],
 };
 
+const mesureDuParcours = (id: string) =>
+  modulesDuParcours.flatMap((module) => module.mesures).find((m) => m.id === id)!;
+
+// Deux mesures sur les quatre de Cyberdépart : le badge est débloqué.
+const utilisateurParcoursAllégé = new ConstructeurDUtilisateur()
+  .avecLEmail('camille.martin@mail.com')
+  .avecLePrenom('Camille')
+  .avecLeNom('Martin')
+  .avecLeParcours('allégé')
+  .avecUneMesurePriseEnCompte(mesureDuParcours('AUTH.1'))
+  .avecUneMesurePriseEnCompte(mesureDuParcours('CRISE.8'))
+  .construis();
+
+const utilisateurParcoursComplet = new ConstructeurDUtilisateur()
+  .avecLEmail('louis.bernard@mail.com')
+  .avecLePrenom('Louis')
+  .avecLeNom('Bernard')
+  .avecLeParcours('complet')
+  .avecUneMesurePriseEnCompte(mesureDuParcours('AUTH.1'))
+  .avecUneMesurePriseEnCompte(mesureDuParcours('RECENSEMENT.1'))
+  .avecUneMesurePriseEnCompte(mesureDuParcours('RECENSEMENT.2'))
+  .construis();
+
+// Les utilisateurs de test appartiennent à une TPE (faux service de recherche d'entreprise) : le tableau de bord
+// ne leur propose que les financements qui leur sont ouverts.
+const financementPourTPE = new Financement({
+  id: 2,
+  nom: 'Pass Cyber Conseil',
+  financeur: 'Région',
+  typesDeFinancement: ['Accompagnement'],
+  entitésÉligibles: ['TPE', 'PME'],
+  périmètresGéographiques: ['France'],
+  régions: ['France'],
+  objectifs: 'Faire réaliser un diagnostic de cybersécurité.',
+  opérationsÉligibles: 'Diagnostic et plan d’action.',
+  bénéficiaires: 'TPE et PME',
+  montant: 'Jusqu’à 5 000 €',
+  condition: 'Avoir son siège en France',
+  sources: ['Région'],
+  contact: 'contact@region.fr',
+});
+
 export const donneesTestsAccessibilite = {
   guides: [guideZeroTrust(), guideDevsecops()],
-  financements: [financementCyberPME],
+  financements: [financementCyberPME, financementPourTPE],
   articles: [articleConseilCyber],
   kitRelais,
   // A le rôle de gestion des guides, pour accéder à toutes les pages connectées.
   utilisateurConnecte: jeanneDupont,
   // Ajoute des favoris pendant son scénario : un utilisateur à part ne change pas les autres pages testées.
   utilisateurAvecFavoris: hectorDurant,
+  // Ont chacun un parcours, des mesures prises en compte et, pour le parcours allégé, des favoris et tous les
+  // mini-tests réalisés : toutes les sections du tableau de bord s'affichent.
+  utilisateurParcoursAllégé,
+  utilisateurParcoursComplet,
   modulesDuParcours,
 };

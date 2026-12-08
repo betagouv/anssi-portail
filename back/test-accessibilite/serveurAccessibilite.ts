@@ -5,6 +5,10 @@
 //
 // À lancer depuis la racine du dépôt, comme le vrai serveur : le fournisseur de chemins réel résout le site
 // Jekyll depuis `process.cwd()`.
+import { RésultatTestExposition } from '@metier/mini-tests/exposition/resultatTestExposition.js';
+import { RésultatTestHameçonnage } from '@metier/mini-tests/hameconnage/resultatTestHameconnage.js';
+import { RésultatTestRéflexesCyber } from '@metier/mini-tests/reflexes-cyber/resultatTestReflexesCyber.js';
+import { RésultatTestVraiFaux } from '@metier/mini-tests/vrai-faux/resultatTestVraiFaux.js';
 import { adaptateurJWT } from '@api/adaptateurJWT.js';
 import type { ConfigurationServeur } from '@api/configurationServeur.js';
 import { fournisseurChemin } from '@api/fournisseurChemin.js';
@@ -46,17 +50,49 @@ for (const module of donneesTestsAccessibilite.modulesDuParcours) {
   for (const mesure of module.mesures) await entrepotMesure.ajoute(mesure);
 }
 
-const { entrepotExigence, entrepôtContact, entrepotUtilisateur, entrepôtRésultatTestMaturité } =
-  configurationDeTestDuServeur;
-const { utilisateurConnecte, utilisateurAvecFavoris } = donneesTestsAccessibilite;
-await entrepotUtilisateur.ajoute(utilisateurConnecte);
-await entrepotUtilisateur.ajoute(utilisateurAvecFavoris);
-
-await new ResultatTestMaturiteCreateur()
-  .deNiveau('intermediaire')
-  .pour(utilisateurConnecte)
-  .dansEntrepot(entrepôtRésultatTestMaturité)
-  .cree();
+const {
+  entrepotExigence,
+  entrepôtContact,
+  entrepotUtilisateur,
+  entrepotFavori,
+  entrepôtRésultatTestMaturité,
+  entrepôtRésultatTestVraiFaux,
+  entrepôtRésultatTestExposition,
+  entrepôtRésultatTestHameçonnage,
+  entrepôtRésultatTestRéflexesCyber,
+} = configurationDeTestDuServeur;
+const { utilisateurConnecte, utilisateurAvecFavoris, utilisateurParcoursAllégé, utilisateurParcoursComplet } =
+  donneesTestsAccessibilite;
+for (const utilisateur of [
+  utilisateurConnecte,
+  utilisateurAvecFavoris,
+  utilisateurParcoursAllégé,
+  utilisateurParcoursComplet,
+]) {
+  await entrepotUtilisateur.ajoute(utilisateur);
+}
+// Sans résultat de test, la page « Ma maturité » redirige vers le test.
+for (const utilisateur of [utilisateurConnecte, utilisateurParcoursAllégé]) {
+  await new ResultatTestMaturiteCreateur()
+    .deNiveau('intermediaire')
+    .pour(utilisateur)
+    .dansEntrepot(entrepôtRésultatTestMaturité)
+    .cree();
+}
+await entrepôtRésultatTestVraiFaux.ajoute(
+  new RésultatTestVraiFaux({ utilisateur: utilisateurParcoursAllégé, score: '3' })
+);
+await entrepôtRésultatTestExposition.ajoute(new RésultatTestExposition({ utilisateur: utilisateurParcoursAllégé }));
+await entrepôtRésultatTestHameçonnage.ajoute(
+  new RésultatTestHameçonnage({ utilisateur: utilisateurParcoursAllégé, score: '3' })
+);
+await entrepôtRésultatTestRéflexesCyber.ajoute(
+  new RésultatTestRéflexesCyber({ utilisateur: utilisateurParcoursAllégé, score: '3' })
+);
+for (const guide of donneesTestsAccessibilite.guides) {
+  // Côté front, un guide en favori est identifié par son chemin.
+  await entrepotFavori.ajoute({ utilisateur: utilisateurParcoursAllégé, idItemCyber: `/guides/${guide.id}` });
+}
 
 const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
   adaptateurEnvironnement,
