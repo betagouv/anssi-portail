@@ -8,7 +8,6 @@ import { nomDeCapture } from './nomDeCapture.js';
 const pages = [
   { nom: 'Ma maturité', url: '/ma-maturite' },
   { nom: 'Campagne de sensibilisation', url: '/campagne-de-sensibilisation' },
-  { nom: 'Gestion des guides', url: '/gestion-guides' },
   { nom: 'Parcours complet', url: '/parcours-complet' },
   { nom: 'Module Cyberdépart', url: '/modules/1' },
   { nom: 'Module du parcours complet', url: '/modules/2' },

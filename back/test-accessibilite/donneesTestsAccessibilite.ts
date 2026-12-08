@@ -83,8 +83,13 @@ const utilisateurPriseEnCompte = new ConstructeurDUtilisateur()
   .avecUneMesurePriseEnCompte(mesureDuParcours('AUTH.1'))
   .construis();
 
+// La gestion des guides travaille sur les guides « de travail », distincts des guides publiés.
+const guideDeTravail = guideZeroTrust();
+guideDeTravail.ajouteLeDocument({ libelle: 'Télécharger le guide', nomFichier: 'anssi-guide-zero-trust.pdf' });
+
 export const donneesTestsAccessibilite = {
   guides: [guideZeroTrust(), guideDevsecops()],
+  guidesDeTravail: [guideDeTravail],
   financements: [financementCyberPME, financementPourTPE],
   articles: [articleConseilCyber],
   kitRelais,

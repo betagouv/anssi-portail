@@ -28,6 +28,7 @@ const { configurationDeTestDuServeur } = await import('../tests/api/fauxObjets.j
 const { EntrepôtArticleMémoire } = await import('../tests/persistance/entrepotArticleMemoire.js');
 const { EntrepotFinancementMemoire } = await import('../tests/persistance/entrepotFinancementMemoire.js');
 const { EntrepotGuideMemoire } = await import('../tests/persistance/entrepotGuideMemoire.js');
+const { EntrepotGuideTravailMemoire } = await import('../tests/persistance/entrepotGuideTravailMemoire.js');
 const { EntrepotMesureMemoire } = await import('../tests/persistance/entrepotMesureMemoire.js');
 const { EntrepôtModuleMémoire } = await import('../tests/persistance/entrepotModuleMemoire.js');
 const { ResultatTestMaturiteCreateur } =
@@ -36,12 +37,14 @@ const { donneesTestsAccessibilite } = await import('./donneesTestsAccessibilite.
 process.chdir(racineDuDepot);
 
 const entrepotGuide = new EntrepotGuideMemoire();
+const entrepotGuideTravail = new EntrepotGuideTravailMemoire();
 const entrepotFinancement = new EntrepotFinancementMemoire();
 const entrepôtArticle = new EntrepôtArticleMémoire();
 const entrepôtModule = new EntrepôtModuleMémoire();
 const entrepotMesure = new EntrepotMesureMemoire();
 
 for (const guide of donneesTestsAccessibilite.guides) await entrepotGuide.ajoute(guide);
+for (const guide of donneesTestsAccessibilite.guidesDeTravail) await entrepotGuideTravail.ajoute(guide);
 for (const financement of donneesTestsAccessibilite.financements) await entrepotFinancement.ajoute(financement);
 for (const article of donneesTestsAccessibilite.articles) await entrepôtArticle.ajoute(article);
 entrepôtArticle.kitRelais = async () => donneesTestsAccessibilite.kitRelais;
@@ -121,6 +124,7 @@ const configuration: ConfigurationServeur = {
     adaptateurEnrichissement,
   }),
   entrepotGuide,
+  entrepotGuideTravail,
   entrepotFinancement,
   entrepôtArticle,
   entrepôtModule,
