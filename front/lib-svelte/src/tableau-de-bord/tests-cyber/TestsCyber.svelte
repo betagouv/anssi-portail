@@ -53,7 +53,7 @@
       altIcone: 'Émoticône alerte',
       couleurIcone: 'purple-glycine',
       lien: '/reflexes-cyber-en-ligne',
-      libelléLien: 'Quels types de cyber\u00ADattaques peuvent cibler mon organisation\u00a0?',
+      libelléLien: 'Comment réagirez-vous en cas de cyberattaque\u00a0?',
     },
     {
       id: 'hameçonnage',
