@@ -30,7 +30,6 @@ const pages = [
   { nom: 'Confirmation d’abonnement à l’infolettre', url: '/confirmation-abonnement-infolettre' },
   { nom: 'Kit relais', url: '/kit-relais' },
   { nom: 'Intégrer les web components', url: '/integrer-webc' },
-  { nom: 'Cyberdépart : diagnostic gratuit', url: '/cyberdepart/diagnostic-gratuit' },
   { nom: 'Parcours de sécurisation', url: '/parcours-securisation' },
   { nom: 'Parcours Cyberdépart', url: '/parcours-cyberdepart' },
   { nom: 'Parcours de sécurisation complet', url: '/parcours-securisation-complet' },
