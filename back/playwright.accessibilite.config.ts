@@ -38,6 +38,9 @@ export default defineConfig({
       BASE_DONNEES_JOURNAL_EN_MEMOIRE: 'true',
       FEATURE_FLAG_OBSERVATOIRE: 'true',
       CACHE_CONTROL_FICHIERS_STATIQUES: 'public, max-age=0',
+      // Adresses fictives des documents de guides : le dépôt passe par le faux Cellar des tests, sans réseau.
+      CELLAR_BASE_URL: 'https://cellar.invalid/',
+      CELLAR_BUCKET_GESTION_GUIDES: 'gestion-guides',
     },
     stdout: 'pipe',
     stderr: 'pipe',
