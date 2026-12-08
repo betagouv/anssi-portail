@@ -38,11 +38,11 @@ cible: |
 
 liens:
   - accompagnement:
-    titre: RÉFLEXES CYBER & RÉFLEXES CYBER +
+    titre: Réflexes Cyber - Collectivité
     lien: /documents-ressources/ReflexesCyber%20-%20Pack%20Collectivite.zip
     illustration: reflexes-cyber/RC-Coll.png
   - commencer:
-    titre: RÉFLEXES CYBER & RÉFLEXES CYBER +
+    titre: Réflexes Cyber - Entreprise
     lien: /documents-ressources/ReflexesCyber%20-%20Pack%20Entreprise.zip
     illustration: reflexes-cyber/RC-Ent.png
   - commencer:
