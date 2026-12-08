@@ -40,7 +40,6 @@ const pages = [
   { nom: 'Mini-tests', url: '/faire-le-test' },
   { nom: 'Vrai / faux', url: '/vrai-faux' },
   { nom: 'Réflexes cyber', url: '/reflexes-cyber-en-ligne' },
-  { nom: 'Réflexes cyber : parcours', url: '/reflexes-cyber-en-ligne/parcours' },
   { nom: 'Hameçonnage', url: '/hameconnage' },
   { nom: 'Hameçonnage : test', url: '/hameconnage/test' },
   { nom: 'Conseils cyber', url: '/conseils-cyber' },
