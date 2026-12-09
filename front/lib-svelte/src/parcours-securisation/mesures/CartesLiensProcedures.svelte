@@ -30,7 +30,6 @@
         horizontalProportion="tier"
         size="sm"
         actionMarkup="button"
-        role="button"
         use:clic={() => selectionneLaProcédure(index)}
       >
         <div slot="badgesgroup" class="badge">
