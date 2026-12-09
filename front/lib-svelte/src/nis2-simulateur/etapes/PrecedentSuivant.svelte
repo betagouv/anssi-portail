@@ -31,7 +31,7 @@
 
     p {
       font-size: 0.9rem;
-      color: var(--text-disabled-grey);
+      color: var(--text-mention-grey);
     }
   }
 </style>
