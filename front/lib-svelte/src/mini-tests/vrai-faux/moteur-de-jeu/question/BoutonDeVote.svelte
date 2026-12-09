@@ -22,7 +22,6 @@
   class:est-cible={estCible}
   class:vote-faux={réponse === 'faux'}
   class:vote-vrai={réponse === 'vrai'}
-  aria-label={`Vote-${libellé}`}
 >
   <lab-anssi-icone nom={icône}></lab-anssi-icone>
   <p class="texte-standard-md" class:vote-faux={réponse === 'faux'} class:vote-vrai={réponse === 'vrai'}>

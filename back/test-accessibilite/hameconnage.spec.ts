@@ -15,7 +15,7 @@ test("Le test d'hameçonnage n'a aucune violation grave d'accessibilité, de la 
   await checkIntermediaire.valideEtape(page);
 
   // Les actions existent en double (panneau bureau et panneau mobile) : on n'utilise que celles affichées.
-  const voteHameçonnage = page.getByRole('button', { name: 'Vote-Hameçonnage' }).filter({ visible: true });
+  const voteHameçonnage = page.getByRole('button', { name: 'Hameçonnage', exact: true }).filter({ visible: true });
   const emailSuivant = page.getByRole('button', { name: 'Email suivant' }).filter({ visible: true });
   const obtenirMonRésultat = page.getByRole('button', { name: 'Obtenir mon résultat' }).filter({ visible: true });
 
