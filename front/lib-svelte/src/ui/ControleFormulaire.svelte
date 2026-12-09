@@ -5,19 +5,28 @@
     libelle: string;
     sousTitre?: string;
     requis?: boolean;
+    // Pour plusieurs champs (ex. boutons radio) : un label ne peut nommer qu'un seul champ,
+    // on regroupe alors les champs sous le libellé sans changer l'affichage.
+    groupe?: boolean;
     children?: Snippet;
   }
 
-  let { libelle, sousTitre = '', requis = false, children }: Props = $props();
+  let { libelle, sousTitre = '', requis = false, groupe = false, children }: Props = $props();
+  const idLibelle = $props.id();
 </script>
 
-<label class="controle-formulaire">
-  <span class:requis>{libelle}</span>
+<svelte:element
+  this={groupe ? 'div' : 'label'}
+  class="controle-formulaire"
+  role={groupe ? 'group' : undefined}
+  aria-labelledby={groupe ? idLibelle : undefined}
+>
+  <span id={idLibelle} class:requis>{libelle}</span>
   {#if sousTitre}<span class="sousTitre">{sousTitre}</span>{/if}
   <span class="contenu">
     {@render children?.()}
   </span>
-</label>
+</svelte:element>
 
 <style lang="scss">
   .controle-formulaire {
