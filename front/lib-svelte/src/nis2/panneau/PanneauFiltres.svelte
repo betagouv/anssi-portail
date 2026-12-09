@@ -49,6 +49,7 @@
 <div class="panneau-filtres" class:bureau={estBureau}>
   {#if source === 'NIS2'}
     <dsfr-select
+      id="filtre-entite-nis2"
       label="Type d'entité"
       placeholder="Sélectionner une option"
       options={enPropriétéWebC([
@@ -59,6 +60,7 @@
       onvaluechanged={(e: CustomEvent) => ($rechercheParEntiteNis2 = e.detail)}
     ></dsfr-select>
     <dsfr-select
+      id="filtre-objectif-nis2"
       label="Objectif de sécurité"
       placeholder="Sélectionner une option"
       options={enPropriétéWebC($exigencesFiltrees.objectifs)}
@@ -66,6 +68,7 @@
       onvaluechanged={(e: CustomEvent) => ($rechercheParObjectifNis2 = e.detail)}
     ></dsfr-select>
     <dsfr-select
+      id="filtre-thematique-nis2"
       label="Thématique"
       placeholder="Sélectionner une option"
       options={enPropriétéWebC($exigencesFiltrees.thematiques)}
@@ -74,6 +77,7 @@
     ></dsfr-select>
   {:else if source === 'ISO'}
     <dsfr-select
+      id="filtre-norme-iso"
       label="Norme ISO"
       placeholder="Sélectionner une option"
       options={enPropriétéWebC($exigencesFiltrees.normesISO)}
@@ -82,6 +86,7 @@
     ></dsfr-select>
   {:else if source === 'CyFun23'}
     <dsfr-select
+      id="filtre-fonction-cyfun23"
       label="Fonction"
       placeholder="Sélectionner une option"
       options={enPropriétéWebC(optionsFonctionsCyFun23)}
@@ -89,6 +94,7 @@
       onvaluechanged={(e: CustomEvent) => ($rechercheParFonctionCyFun23 = e.detail)}
     ></dsfr-select>
     <dsfr-select
+      id="filtre-niveau-assurance-cyfun23"
       label="Niveau d'assurance"
       placeholder="Sélectionner une option"
       options={enPropriétéWebC(optionsNiveauxAssuranceCyFun23)}
@@ -98,6 +104,7 @@
   {/if}
   {#if cible}
     <dsfr-select
+      id="filtre-correspondance"
       label="Correspondance"
       placeholder="Sélectionner une option"
       options={enPropriétéWebC(optionsCorrespondances)}
