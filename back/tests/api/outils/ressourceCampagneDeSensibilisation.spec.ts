@@ -80,7 +80,7 @@ describe('La ressource du campagne de sensibilisation', () => {
 
       expect(body).toEqual(contenuDuZip);
       expect(demandes).toEqual([
-        { nomDuFichier: 'campagne-de-sensibilisation-V1.zip', cleDuBucket: 'RESSOURCES_CYBER' },
+        { nomDuFichier: 'campagne-de-sensibilisation-V2.zip', cleDuBucket: 'RESSOURCES_CYBER' },
       ]);
     });
 
