@@ -83,7 +83,14 @@
       {erreur}
     </Alerte>
   {/if}
-  <input bind:this={fichier} type="file" id="document-guide" name="document-guide" oninput={surAjoutDocument} />
+  <input
+    bind:this={fichier}
+    type="file"
+    id="document-guide"
+    name="document-guide"
+    aria-label="Document à ajouter"
+    oninput={surAjoutDocument}
+  />
   <dsfr-input
     id="libelleDuLien"
     label="Nom du lien de téléchargement"
