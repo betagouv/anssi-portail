@@ -49,7 +49,7 @@ async function prépareAjoutLogoAuPdf(
   const ZONE_LOGO = {
     x: 39,
     y: 22.5,
-    width: 129,
+    width: 189,
     height: 74,
   } as const;
 
