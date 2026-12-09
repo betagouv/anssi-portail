@@ -59,7 +59,9 @@
       <div class="selecteurs" class:inverse={sensComparaison === 'SOURCE_VERS_NIS2'}>
         <dsfr-select
           id="referentielNIS2"
-          label=""
+          class="label-masque"
+          label="Référentiel de référence"
+          hide-label
           options={enPropriétéWebC([{ label: 'ReCyF (NIS 2)', value: 'NIS2' }])}
           value="NIS2"
           disabled
@@ -74,7 +76,9 @@
         ></Bouton>
         <dsfr-select
           id="referentielAutre"
-          label=""
+          class="label-masque"
+          label="Référentiel à comparer"
+          hide-label
           value={referentielSelectionne}
           onvaluechanged={(e: CustomEvent) => {
             selectionneLeReferentiel(e.detail);
@@ -87,7 +91,9 @@
     </div>
     <dsfr-select
       id="langue"
-      label={estBureau ? '' : 'Sélectionner la langue'}
+      class:label-masque={estBureau}
+      label="Sélectionner la langue"
+      hide-label={estBureau || undefined}
       value={langueSelectionnee}
       onvaluechanged={(e: CustomEvent) => {
         selectionneLaLangue(e.detail);
@@ -105,6 +111,11 @@
 </div>
 
 <style lang="scss">
+  // Un label masqué sort du flux : on rétablit l'espace que laissait la marge du label vide.
+  .label-masque {
+    padding-top: 0.5rem;
+  }
+
   .panneau-comparaison {
     display: flex;
     flex-direction: column;
