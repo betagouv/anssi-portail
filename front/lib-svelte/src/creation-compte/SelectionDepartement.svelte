@@ -5,11 +5,12 @@
   import type { Departement } from '@ui/formulaire/SelectionOrganisation.types';
 
   interface Props {
+    libelle: string;
     departements: Departement[];
     valeur?: Departement | '';
   }
 
-  let { departements, valeur = $bindable() }: Props = $props();
+  let { libelle, departements, valeur = $bindable() }: Props = $props();
 
   let saisie = $state('');
   let minuteur: ReturnType<typeof setTimeout> | undefined;
@@ -48,7 +49,8 @@
 <div class="selection-departement conteneur">
   <ChampTexte
     id="departement"
-    libelle=""
+    {libelle}
+    libelleMasque
     nom="departement"
     bind:valeur={saisie}
     oninput={() => avecTemporisation(rechercheSuggestions)}

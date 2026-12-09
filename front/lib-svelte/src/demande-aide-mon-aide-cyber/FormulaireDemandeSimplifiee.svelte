@@ -101,7 +101,12 @@
       {/if}
       <div class="champ recherche-organisation">
         <label class="libelle" for="entite">Recherchez votre organisation</label>
-        <SelectionOrganisation bind:valeur={entite} filtreDepartement={undefined} {urlBase} />
+        <SelectionOrganisation
+          libelle="Recherchez votre organisation"
+          bind:valeur={entite}
+          filtreDepartement={undefined}
+          {urlBase}
+        />
         {#if entite}
           <div>Votre entreprise&nbsp;: {entite.nom} ({entite.departement})</div>
         {/if}

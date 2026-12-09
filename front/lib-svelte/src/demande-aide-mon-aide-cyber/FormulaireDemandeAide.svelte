@@ -82,7 +82,7 @@
 <Formulaire classe="carte-formulaire" bind:this={formulaire} {id}>
   <div class="champ recherche-organisation">
     <label class="libelle" for="entite">Recherchez votre organisation</label>
-    <SelectionOrganisation bind:valeur={entite} filtreDepartement={undefined} />
+    <SelectionOrganisation libelle="Recherchez votre organisation" bind:valeur={entite} filtreDepartement={undefined} />
     {#if entite}
       <div>Votre entreprise&nbsp;: {entite.nom} ({entite.departement})</div>
     {/if}
