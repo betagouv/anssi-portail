@@ -6,6 +6,7 @@
   import Lien from '@ui/Lien.svelte';
   import Modale from '@ui/Modale.svelte';
   import { copieDansLePressePapier } from '@ui/presse-papier';
+  import { détecteRendu } from '@utils/rendu.svelte';
 
   import type { ReponseCreationSessionGroupe } from './SessionGroupe';
 
@@ -42,6 +43,8 @@
     const copié = await copieDansLePressePapier(lienPourOrganisateur);
     alert(copié ? 'Lien organisateur copié dans le presse-papier.' : 'Échec de la copie dans le presse-papier.');
   };
+
+  const rendu = détecteRendu();
 </script>
 
 <Modale bind:estOuverte={modaleEstOuverte} titre="Nouvelle session de groupe" icone="team-fill">
@@ -89,7 +92,14 @@
       href={`/test-maturite?session-groupe=${codeSession}&organisateur`}
       etire
     />
-    <Bouton libelle="Annuler" titre="Annuler" type="secondaire" taille="md" surClic={ferme} etire />
+    <Bouton
+      libelle="Annuler"
+      titre="Annuler"
+      type="secondaire"
+      taille="md"
+      surClic={ferme}
+      etire={rendu.estPlusPetitQueBureau}
+    />
   {/snippet}
 </Modale>
 
