@@ -92,7 +92,7 @@
     <div class="champs-requis-libelle">
       <span class="requis">Champ obligatoire</span>
     </div>
-    <div class="champ">
+    <div class="champ email-contact">
       <ChampTexte
         aideSaisie="Ex&nbsp;: jean.dupont@mail.com"
         id="email"
@@ -237,6 +237,11 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .champ.email-contact,
+  .champ-aidant {
+    margin-bottom: 32px;
   }
 
   .champ-aidant {
