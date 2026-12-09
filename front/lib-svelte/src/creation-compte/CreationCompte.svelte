@@ -216,7 +216,7 @@
                 bind:valeur={formulaireInscription.telephone}
               />
             </div>
-            <ControleFormulaire requis={true} libelle="Domaine de spécialité">
+            <ControleFormulaire requis={true} libelle="Domaine de spécialité" groupe>
               <SelectionDomaineSpecialite
                 id="domaine-specialite"
                 requis
