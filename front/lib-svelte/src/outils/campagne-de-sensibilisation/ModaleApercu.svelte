@@ -69,7 +69,8 @@
         <Bouton desactive libelle="Suivant" type="secondaire" taille="sm" />
       </div>
     {:then URLsImages}
-      <div class="aperçu">
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+      <div class="aperçu" tabindex="0" role="region" aria-label="Aperçu de l’affiche">
         <img
           src={URLsImages[indexPrévisualisation]}
           alt={`Aperçu de l’affiche ${indexPrévisualisation + 1} sur ${URLsImages.length}`}
