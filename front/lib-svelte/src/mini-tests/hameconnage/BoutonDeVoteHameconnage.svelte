@@ -18,7 +18,6 @@
   use:clic={surVote}
   class:vote-hameconnage={réponse === 'Hameçonnage'}
   class:vote-legitime={réponse === 'Légitime'}
-  aria-label={`Vote-${libellé}`}
 >
   <lab-anssi-icone nom={icône} taille="lg"></lab-anssi-icone>
   <p

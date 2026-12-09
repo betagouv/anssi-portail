@@ -10,7 +10,7 @@ test("Le Vrai / faux n'a aucune violation grave d'accessibilité, de la premièr
   const checkIntermediaire = new CheckIntermediaire(configurationAccessibilite, 'publiques/vrai-faux');
 
   await page.goto('/vrai-faux/quiz');
-  const voteFaux = page.getByRole('button', { name: 'Vote-Faux' });
+  const voteFaux = page.getByRole('button', { name: 'Faux', exact: true });
   await expect(voteFaux).toBeVisible();
   await checkIntermediaire.valideEtape(page);
 
