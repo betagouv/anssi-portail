@@ -184,8 +184,8 @@ settings:
 catalogs:
   default:
     '@lab-anssi/ui-kit':
-      specifier: 2.4.1
-      version: 2.4.1
+      specifier: 2.4.2
+      version: 2.4.2
     '@types/node':
       specifier: ^26.0.0
       version: 26.6.11
@@ -531,7 +531,7 @@ importers:
         version: 2.1.1
       '@lab-anssi/ui-kit':
         specifier: 'catalog:'
-        version: 2.4.1(svelte@5.60.0(@typescript-eslint/types@8.74.0))
+        version: 2.4.2(svelte@5.60.0(@typescript-eslint/types@8.74.0))
       '@pdfme/pdf-lib':
         specifier: ^6.2.8
         version: 6.2.8
@@ -1576,11 +1576,11 @@ packages:
       '@playwright/test':
         optional: true
 
-  '@lab-anssi/ui-kit@2.4.1':
-    resolution: {integrity: sha512-RQ1MGc+944k5tVMmh4Qw+wAjSCEvMJBgK2iSS61HnLB2n2EV1YGVo3H9J6HMF9BMYPFcaw5PjQQdFo/ERdsrTQ==}
-    engines: {node: '>=26.13.1'}
+  '@lab-anssi/ui-kit@2.4.2':
+    resolution: {integrity: sha512-E5+XJzk6LiwTd7aJNw7Bk6p/LE0j0j78/Mwpm36fVERNKs2jQoVQqqx4ybR/37baU89Snny75Uiv8Z/MzCP8pg==}
+    engines: {node: '>=26.14.0'}
     peerDependencies:
-      svelte: ^5.59.1
+      svelte: ^5.59.2
 
   '@myriaddreamin/typst-ts-node-compiler-android-arm-eabi@0.7.0':
     resolution: {integrity: sha512-25gKyErQai/u/EWBOSSZvV0rFfSL4tqHgYEyd4rZPXSHMpkvvgPmfA/Ees8InB1nnPV9Jlu9r0sftV6oiccprg==}
@@ -6124,7 +6124,7 @@ snapshots:
       - debug
       - supports-color
 
-  '@lab-anssi/ui-kit@2.4.1(svelte@5.60.0(@typescript-eslint/types@8.74.0))':
+  '@lab-anssi/ui-kit@2.4.2(svelte@5.60.0(@typescript-eslint/types@8.74.0))':
     dependencies:
       svelte: 5.60.0(@typescript-eslint/types@8.74.0)
 
