@@ -4,6 +4,7 @@
     desactive?: boolean;
     id: string;
     libelle: string;
+    libelleMasque?: boolean;
     messageErreur?: string;
     modele?: string;
     nom: string;
@@ -22,6 +23,7 @@
     desactive,
     id,
     libelle,
+    libelleMasque,
     messageErreur,
     modele,
     nom,
@@ -48,6 +50,7 @@
   errorMessage={messageErreur}
   hint={sousTitre}
   label={libelle}
+  hideLabel={libelleMasque}
   maxlength={tailleMaximale}
   name={nom}
   {onvaluechanged}

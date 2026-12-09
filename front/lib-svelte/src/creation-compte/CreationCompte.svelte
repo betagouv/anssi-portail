@@ -185,6 +185,7 @@
               <h1>Votre organisation</h1>
               <ControleFormulaire requis={true} libelle="Département de votre organisation">
                 <SelectionDepartement
+                  libelle="Département de votre organisation"
                   bind:valeur={departement}
                   {departements}
                   bind:this={elementSelectionDepartement}
@@ -192,6 +193,7 @@
               </ControleFormulaire>
               <ControleFormulaire requis={true} libelle="Nom ou SIRET de votre organisation">
                 <SelectionOrganisation
+                  libelle="Nom ou SIRET de votre organisation"
                   bind:valeur={organisation}
                   filtreDepartement={departement}
                   surOrganisationChoisie={modifieDepartementApresChoixOrganisation}

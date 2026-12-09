@@ -16,13 +16,14 @@
   };
 
   interface Props {
+    libelle: string;
     filtreDepartement: Departement | undefined;
     valeur?: Organisation;
     urlBase?: string;
     surOrganisationChoisie?: (organisation: Organisation) => void;
   }
 
-  let { filtreDepartement, valeur = $bindable(), urlBase = '', surOrganisationChoisie }: Props = $props();
+  let { libelle, filtreDepartement, valeur = $bindable(), urlBase = '', surOrganisationChoisie }: Props = $props();
 
   let saisie = $state('');
   let minuteur: ReturnType<typeof setTimeout> | undefined;
@@ -92,7 +93,8 @@
 <div class="conteneur-selection-organisation">
   <ChampTexte
     id="selection-id-guide"
-    libelle=""
+    {libelle}
+    libelleMasque
     nom="organisation"
     bind:valeur={saisie}
     oninput={() => avecTemporisation(rechercheSuggestions)}
