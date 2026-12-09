@@ -108,6 +108,7 @@
     <div class="champ champ-radios">
       <ControleFormulaire
         requis
+        groupe
         libelle="Êtes-vous déjà en contact avec un Aidant cyber ou un prestataire ayant proposé de vous accompagner dans la réalisation de ce diagnostic&#8239;?"
       >
         <div>
