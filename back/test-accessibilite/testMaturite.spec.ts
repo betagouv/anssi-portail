@@ -28,6 +28,9 @@ test("Le test de maturité n'a aucune violation grave d'accessibilité, de l'int
   await expect(page.getByRole('button', { name: 'Obtenir mon résultat' })).toBeVisible();
   await checkIntermediaire.valideEtape(page);
 
+  await page.getByLabel(/secteur d’activité de votre organisation/).selectOption({ index: 1 });
+  await page.getByLabel(/région ou quel territoire/).selectOption({ index: 1 });
+  await page.getByLabel(/taille de votre organisation/).selectOption({ index: 1 });
   await page.getByRole('button', { name: 'Obtenir mon résultat' }).click();
   await expect(page.getByRole('button', { name: 'Obtenir mon résultat' })).toBeHidden();
   await checkIntermediaire.valideEtape(page);
