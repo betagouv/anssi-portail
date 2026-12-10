@@ -64,7 +64,7 @@
       />
     {/if}
   {:else}
-    <h3 class="fr-h6">Vrai ou faux mail&#8239;?</h3>
+    <h2 class="fr-h6">Vrai ou faux mail&#8239;?</h2>
     <div class="boutons-vote">
       <BoutonDeVoteHameconnage réponse="Légitime" surVote={surVote('Légitime')} />
       <BoutonDeVoteHameconnage réponse="Hameçonnage" surVote={surVote('Hameçonnage')} />
@@ -84,7 +84,7 @@
       background-color: unset;
       padding: unset;
     }
-    h3 {
+    h2 {
       display: none;
     }
 
@@ -106,7 +106,7 @@
       @include a-partir-de(lg) {
         display: flex;
         flex-direction: column;
-        h3 {
+        h2 {
           display: block;
           margin-bottom: 0.5rem;
         }
