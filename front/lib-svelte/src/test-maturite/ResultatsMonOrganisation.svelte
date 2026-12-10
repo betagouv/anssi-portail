@@ -47,7 +47,7 @@
     <h2>Niveau de maturité le plus proche&nbsp;: {niveau.label}</h2>
     <TuilesMaturite niveauCourant={niveau} {animeTuiles} {defilementAutomatique} {urlBase} />
     <div class="description-niveau">
-      <h5>{niveau.label}</h5>
+      <h3>{niveau.label}</h3>
       <p>
         {niveau.description}
         <Lien href={`${urlBase}/niveaux-maturite`} neutre blank libelle="En savoir plus sur les niveaux"></Lien>
