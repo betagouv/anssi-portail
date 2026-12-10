@@ -148,6 +148,7 @@
       <div class="lien-retour">
         <Lien href="/" libelle="Retour à l'accueil" icone="arrow-go-back-line"></Lien>
       </div>
+      <h1 class="titre-masque">Quelle est la maturité cyber de votre organisation&#8239;?</h1>
     {/if}
     {#if organisateurSessionGroupe}
       <div class="alerte-organisateur">
@@ -252,6 +253,18 @@
 {/if}
 
 <style lang="scss">
+  .titre-masque {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .informations-complementaires {
     display: flex;
     flex-direction: column;
