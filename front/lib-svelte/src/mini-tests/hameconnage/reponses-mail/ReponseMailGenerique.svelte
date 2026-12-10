@@ -10,10 +10,10 @@
   const { estLégitime = false, résumé, children }: Props = $props();
 </script>
 
-<h3 class="fr-h6">
+<h2 class="fr-h6">
   {estLégitime ? 'Cet email est un mail légitime.' : "Cet email est bien une tentative d'hameçonnage."}<br />
   Les indices clés à retenir&nbsp;:
-</h3>
+</h2>
 <ul class="texte-article-lg">
   {@render children()}
 </ul>
@@ -23,7 +23,7 @@
 {/if}
 
 <style lang="scss">
-  h3 {
+  h2 {
     margin: 0;
   }
 
