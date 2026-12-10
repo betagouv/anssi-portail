@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { clic } from '@directives/actions.svelte';
   import Badge from '@ui/Badge.svelte';
 
   import type { Mesure } from './mesure';
@@ -23,6 +22,8 @@
 {#if aDesProcédures || aDesLiens}
   <div class="contenu-section">
     {#each mesure.procédures as tutoriel, index (index)}
+      <!-- La carte contient un vrai <button> (actionMarkup="button") : son clic, déclenché aussi au clavier, remonte jusqu'ici. -->
+      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
       <dsfr-card
         hasBadge
         title={tutoriel.titre}
@@ -30,7 +31,7 @@
         horizontalProportion="tier"
         size="sm"
         actionMarkup="button"
-        use:clic={() => selectionneLaProcédure(index)}
+        onclick={() => selectionneLaProcédure(index)}
       >
         <div slot="badgesgroup" class="badge">
           <Badge libellé="Boite à outils" accent="purple-glycine" />
