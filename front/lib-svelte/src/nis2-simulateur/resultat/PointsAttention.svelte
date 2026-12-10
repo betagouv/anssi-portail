@@ -16,7 +16,7 @@
   <div class="points-attention">
     <Accordeon id="points-attention-details" libelle="Points d'attention" estOuvert={true}>
       {#each precisions as p, i (i)}
-        <h6>{Precisions[p].titre}</h6>
+        <h4 class="fr-h6">{Precisions[p].titre}</h4>
         <!-- eslint-disable svelte/no-at-html-tags -->
         <p>{@html aseptiseHtml(Precisions[p].texte)}</p>
       {/each}
@@ -26,7 +26,7 @@
 
 <style lang="scss">
   .points-attention {
-    h6 {
+    h4 {
       margin-bottom: 0;
       font-size: 1rem;
     }

@@ -14,9 +14,9 @@
 </script>
 
 <div class="tampon" class:eligible={resultat.regulation === 'Regule'}>
-  <h4 class="resume">
+  <h2 class="resume fr-h4">
     {@html aseptiseHtml(titres[resultat.regulation][resultat.typeEntite])}
-  </h4>
+  </h2>
   <p class="texte-detail-sm">{@html aseptiseHtml(description)}</p>
   <p class="texte-mention-xs">
     Ce simulateur ne se substitue pas à une analyse approfondie (notamment d’ordre juridique) dont la responsabilité
@@ -38,7 +38,7 @@
       padding: 2rem;
     }
 
-    h4,
+    h2,
     p {
       margin-bottom: 0;
     }
@@ -47,7 +47,7 @@
   .eligible {
     background-color: var(--background-contrast-success);
 
-    h4,
+    h2,
     p {
       color: var(--text-default-success);
     }
