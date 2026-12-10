@@ -112,7 +112,7 @@
         id="demande-diagnostic"
       />
     {:else}
-      <ConfirmationCreationDemandeAide />
+      <ConfirmationCreationDemandeAide niveauTitre={2} />
     {/if}
     <p class="texte-mention-xs">
       Ce diagnostic proposé par l'État n'est pas adapté aux particuliers et aux entreprises mono-salariées.
