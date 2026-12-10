@@ -13,7 +13,7 @@
 
 <div class="grille">
   {#each itemsEnFavori as itemCyber (itemCyber.id)}
-    <CarteItem item={itemCyber} {avecBoutonFavori} />
+    <CarteItem item={itemCyber} {avecBoutonFavori} baliseTitre="h2" />
   {/each}
 </div>
 
