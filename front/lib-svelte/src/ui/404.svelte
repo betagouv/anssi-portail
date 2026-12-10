@@ -4,7 +4,7 @@
 
 <dsfr-container>
   <div class="contenu-section">
-    <h2>Oups&#8239;! Cette page est introuvable.</h2>
+    <h1 class="fr-h2">Oups&#8239;! Cette page est introuvable.</h1>
     <p class="texte-chapo-xl">Nous sommes désolés, la page que vous recherchez n'existe pas.</p>
     <div class="action">
       <Lien apparence="bouton" href="/" libelle="Revenir à la page d’accueil" />
@@ -22,7 +22,7 @@
     .contenu-section {
       margin: 6rem 0;
 
-      h2 {
+      h1 {
         margin-bottom: 0.5rem;
       }
 
@@ -58,7 +58,7 @@
           'apres illustration';
         gap: 0 1.5rem;
 
-        h2 {
+        h1 {
           grid-area: titre;
         }
 
