@@ -67,7 +67,7 @@
   </ÉtapesProcédure>
 
   <div class="bloc-complementaire">
-    <h5 class="fr-h6 petit-titre">Mesure associée</h5>
+    <h3 class="fr-h6 petit-titre">Mesure associée</h3>
     <Lien
       href="/mesures/RECENSEMENT.3"
       libelle="Réexaminer la liste des activités et systèmes à protéger a minima annuellement et en tant que de besoin"

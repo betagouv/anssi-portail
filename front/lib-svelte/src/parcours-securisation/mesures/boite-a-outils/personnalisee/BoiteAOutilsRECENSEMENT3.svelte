@@ -56,7 +56,7 @@
   </ÉtapesProcédure>
 
   <div class="bloc-complementaire">
-    <h5 class="fr-h6 petit-titre">Pour aller plus loin</h5>
+    <h3 class="fr-h6 petit-titre">Pour aller plus loin</h3>
     <Lien
       blank
       href="https://messervices.cyber.gouv.fr/documents-guides/20181213_anssi_guide_cartographie_v1b.pdf"
@@ -65,7 +65,7 @@
   </div>
 
   <div class="bloc-complementaire">
-    <h5 class="fr-h6 petit-titre">Mesures associées</h5>
+    <h3 class="fr-h6 petit-titre">Mesures associées</h3>
     <ul>
       <li>
         <Lien href="/mesures/RECENSEMENT.1" libelle="Lister les activités et les systèmes à protéger" />

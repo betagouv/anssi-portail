@@ -15,7 +15,7 @@
     <p class="texte-standard-md">{procédure.description}</p>
   {/if}
 
-  <h5 class="fr-h6">Étapes générales</h5>
+  <h3 class="fr-h6">Étapes générales</h3>
 
   <EtapesProcedure>
     {#each procédure.étapes as étape, index (index)}
@@ -26,7 +26,7 @@
 
   {#if procédure.note}
     <div class="bloc-note">
-      <h5 class="fr-h6 petit-titre">Remarque</h5>
+      <h3 class="fr-h6 petit-titre">Remarque</h3>
       <!-- eslint-disable-next-line svelte/no-at-html-tags-->
       <div class="texte-standard-md">{@html aseptiseHtml(procédure.note)}</div>
     </div>
@@ -34,7 +34,7 @@
 
   {#if procédure.lienPourAllerPlusLoin}
     <div class="bloc-pour-aller-plus-loin">
-      <h5 class="fr-h6 petit-titre">Pour aller plus loin</h5>
+      <h3 class="fr-h6 petit-titre">Pour aller plus loin</h3>
       <Lien href={procédure.lienPourAllerPlusLoin.url} libelle={procédure.lienPourAllerPlusLoin.libelle}></Lien>
     </div>
   {/if}
