@@ -9,7 +9,7 @@
 </script>
 
 <dsfr-container class="actions-en-avant">
-  <h4>🚀 Lancez-vous avec ces premières actions</h4>
+  <h2 class="fr-h4">🚀 Lancez-vous avec ces premières actions</h2>
   <GrilleCartesMesures mesures={mesuresMisesEnAvant}></GrilleCartesMesures>
 </dsfr-container>
 
@@ -22,7 +22,7 @@
     background-color: var(--yellow-moutarde-925-125);
     padding-block: 3rem;
 
-    h4 {
+    h2 {
       margin-bottom: 2rem;
     }
   }

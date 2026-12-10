@@ -123,7 +123,7 @@
   </div>
   <div class="footer">
     {#if moduleTerminé}
-      <BadgeCyberdepart />
+      <BadgeCyberdepart niveauTitre={3} />
     {/if}
     <Lien
       libelle={`Accédez aux ${nombreMesures} mesures`}

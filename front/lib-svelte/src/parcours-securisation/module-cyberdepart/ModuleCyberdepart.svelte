@@ -90,7 +90,7 @@
       ></Progression>
     {/if}
     {#if badgeDebloqué}
-      <BadgeCyberdépart />
+      <BadgeCyberdépart niveauTitre={2} />
     {/if}
   </div>
 </dsfr-container>
