@@ -48,6 +48,7 @@
         src={`/assets/images/parcours-securisation/module-${module.id}.svg`}
         title={module.titre}
         has-detail-end={true}
+        markup="h2"
       >
         <div slot="headerbadges">
           <Badge accent="green-emeraude" icone="checkbox-circle-fill" libellé="Terminé" taille="md"></Badge>
