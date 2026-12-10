@@ -169,7 +169,7 @@
   </Formulaire>
 {:else}
   <div class="confirmation">
-    <ConfirmationCreationDemandeAide mode="embarque" cacheLesLiens={cacheLesLiensDeRetour} />
+    <ConfirmationCreationDemandeAide mode="embarque" cacheLesLiens={cacheLesLiensDeRetour} niveauTitre={3} />
   </div>
 {/if}
 

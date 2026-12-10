@@ -4,13 +4,14 @@
   interface Props {
     mode?: 'carte' | 'embarque';
     cacheLesLiens?: boolean;
+    niveauTitre: 2 | 3;
   }
 
-  let { mode = 'carte', cacheLesLiens = false }: Props = $props();
+  let { mode = 'carte', cacheLesLiens = false, niveauTitre }: Props = $props();
 </script>
 
 <div class={['confirmation', mode]}>
-  <h3>Votre demande a bien été envoyée&#8239;!</h3>
+  <svelte:element this={`h${niveauTitre}`} class="fr-h3">Votre demande a bien été envoyée&#8239;!</svelte:element>
   <p>Un Aidant cyber prendra bientôt contact avec vous pour vous accompagner dans les prochaines étapes.</p>
   {#if !cacheLesLiens}
     <div class="retour-accueil">
@@ -43,7 +44,7 @@
       }
     }
 
-    h3 {
+    .fr-h3 {
       margin: 24px 0 10px 0;
     }
     p {
