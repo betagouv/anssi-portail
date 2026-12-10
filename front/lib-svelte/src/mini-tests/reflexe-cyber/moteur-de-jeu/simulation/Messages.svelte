@@ -67,7 +67,7 @@
 <div class="messages">
   <div class="titre">
     <lab-anssi-icone nom="message-2-line" taille="md"> </lab-anssi-icone>
-    <h6>Messages</h6>
+    <h2 class="fr-h6">Messages</h2>
     <div class="nombre">{nombreMessagesAffichés}</div>
   </div>
   {#if défilementActif}
@@ -92,7 +92,7 @@
       color: var(--text-title-blue-france);
       margin-bottom: 1rem;
 
-      h6 {
+      h2 {
         color: var(--text-title-blue-france);
         margin: 0;
         flex: 1;
