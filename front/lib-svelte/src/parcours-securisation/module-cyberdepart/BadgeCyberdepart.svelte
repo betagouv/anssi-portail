@@ -4,6 +4,12 @@
   import BoutonPartageBadgeCyberdépart from './BoutonPartageBadgeCyberdepart.svelte';
   import BoutonTelechargementVisuels from './BoutonTelechargementVisuels.svelte';
 
+  type Props = {
+    niveauTitre: 2 | 3;
+  };
+
+  const { niveauTitre }: Props = $props();
+
   const titre = afficheBadgeCyberdépart ? 'Badge Cyberdépart' : 'Vous avez validé votre Cyberdépart\u00a0!';
   const description = afficheBadgeCyberdépart
     ? `Ce badge témoigne de l’engagement de votre organisation dans une première démarche de sécurisation. Il valorise les
@@ -17,7 +23,7 @@
     <img src="/assets/images/parcours-securisation/visuel-cyberdepart.svg" width="391" height="220" alt={titre} />
   </div>
   <div class="explications">
-    <h6>{titre}</h6>
+    <svelte:element this={`h${niveauTitre}`} class="fr-h6">{titre}</svelte:element>
     <p class="texte-standard-md">
       {description}
     </p>
@@ -55,7 +61,7 @@
       }
     }
 
-    h6 {
+    .fr-h6 {
       margin-bottom: 1rem;
     }
 

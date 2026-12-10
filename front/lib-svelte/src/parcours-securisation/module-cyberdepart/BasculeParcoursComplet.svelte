@@ -16,7 +16,7 @@
   text="Passez au niveau supérieur et continuez à progresser avec des mesures plus avancées pour renforcer vos pratiques,
     mieux structurer vos actions et protéger votre organisation dans la durée."
   title="Protégez votre organisation dans la durée"
-  titleMarkup="h4"
+  titleMarkup="h2"
   buttonLabel="En savoir plus"
   icon="info-line"
   accent="blue-ecume"
@@ -38,7 +38,7 @@
 <MiseEnAvant
   accent="blue-ecume"
   libelléBouton="En savoir plus"
-  niveauTitre={4}
+  niveauTitre={2}
   texte="Passez au niveau supérieur et continuez à progresser avec des mesures plus avancées pour renforcer vos pratiques,
     mieux structurer vos actions et protéger votre organisation dans la durée."
   titre="Protégez votre organisation dans la durée"
