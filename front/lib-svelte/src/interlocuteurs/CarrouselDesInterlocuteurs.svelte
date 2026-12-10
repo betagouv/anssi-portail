@@ -10,7 +10,10 @@
   Trouvez les interlocuteurs et dispositifs pour vous soutenir dans vos efforts.
 </svelte:element>
 
-<lab-anssi-carrousel-tuiles class={mode}>
+<lab-anssi-carrousel-tuiles
+  class={mode}
+  region-label="Trouvez les interlocuteurs et dispositifs pour vous soutenir dans vos efforts."
+>
   <Tuile
     titre="Contacts cyber"
     description="Des contacts cyber de proximité pour vous orienter et répondre à vos questions."

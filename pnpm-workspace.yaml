@@ -22,7 +22,7 @@ allowBuilds:
   esbuild: false
 
 catalog:
-  '@lab-anssi/ui-kit': 2.4.3
+  '@lab-anssi/ui-kit': 2.4.4
   '@types/node': ^26.0.0
   axios: ^1.21.0
   entities: ^9.0.0
