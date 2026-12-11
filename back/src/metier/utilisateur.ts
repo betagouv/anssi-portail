@@ -147,7 +147,9 @@ export class Utilisateur {
     if (!this._organisation) {
       const organisation = await this.adaptateurRechercheEntreprise.rechercheOrganisation(this.siretEntite, null);
       if (!organisation) {
-        throw new ErreurChargementOrganisation("Impossible de récupérer via l'API RechercheEntreprise");
+        throw new ErreurChargementOrganisation(
+          `Impossible de récupérer via l'API RechercheEntreprise pour le SIRET: ${this.siretEntite}`
+        );
       }
       this._organisation = new Organisation(organisation);
     }
