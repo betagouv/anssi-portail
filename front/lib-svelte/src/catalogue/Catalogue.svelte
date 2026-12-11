@@ -223,7 +223,7 @@
           <p class="fr-h3">Chargement...</p>
         {:else}
           <p class="fr-h3">Désolé, aucun résultat trouvé</p>
-          <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
+          <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} />
         {/if}
       </div>
     {/if}
