@@ -153,6 +153,62 @@ describe('La ressource utilisateur', () => {
       expect((await jeanne?.organisation())?.siret).toBe('11223344556677');
     });
 
+    describe('quand le SIRET du token est inexploitable', () => {
+      const SIRET_SIEGE_ETRANGER = '91423521300016';
+      const SIRET_ETABLISSEMENT_FRANCAIS = '91423521300032';
+      const SIRET_AUTRE_ENTITE = '13000766900018';
+
+      const tokenAvecSiret = (siret: string | null) =>
+        JSON.stringify({ email: 'jeanne.dupont@user.com', prenom: 'Jeanne', nom: 'Dupont', siret }) + '-code';
+
+      const organisationTrouvee = (siret: string) => ({
+        nom: '',
+        departement: '74',
+        siret,
+        codeTrancheEffectif: '01',
+        codeRegion: 'FR-ARA',
+        codeSecteur: 'D',
+        estAssociation: false,
+        estCollectivite: false,
+        codeActivite: '62.01Z',
+      });
+
+      const creeUnCompteAvec = async (siretToken: string | null, siretFormulaire: string) => {
+        adaptateurRechercheEntreprise.rechercheOrganisation = async (siret) =>
+          siret === SIRET_SIEGE_ETRANGER ? undefined : organisationTrouvee(siret);
+
+        await request(serveur)
+          .post('/api/utilisateurs')
+          .send({ ...donneesUtilisateur, siretEntite: siretFormulaire, token: tokenAvecSiret(siretToken) });
+
+        return entrepotUtilisateur.parEmailHache('jeanne.dupont@user.com-hache');
+      };
+
+      it("utilise le SIRET du formulaire s'il a le même SIREN que celui du token", async () => {
+        const jeanne = await creeUnCompteAvec(SIRET_SIEGE_ETRANGER, SIRET_ETABLISSEMENT_FRANCAIS);
+
+        expect(jeanne?.siretEntite).toBe(SIRET_ETABLISSEMENT_FRANCAIS);
+      });
+
+      it("n'utilise pas le SIRET du formulaire s'il appartient à une autre entité", async () => {
+        const jeanne = await creeUnCompteAvec(SIRET_SIEGE_ETRANGER, SIRET_AUTRE_ENTITE);
+
+        expect(jeanne?.siretEntite).toBe(SIRET_SIEGE_ETRANGER);
+      });
+
+      it("utilise le SIRET du formulaire quand le token n'a pas de SIRET", async () => {
+        const jeanne = await creeUnCompteAvec(null, SIRET_AUTRE_ENTITE);
+
+        expect(jeanne?.siretEntite).toBe(SIRET_AUTRE_ENTITE);
+      });
+
+      it('garde le SIRET du token quand il est exploitable, même si le formulaire en fournit un autre', async () => {
+        const jeanne = await creeUnCompteAvec(SIRET_ETABLISSEMENT_FRANCAIS, SIRET_AUTRE_ENTITE);
+
+        expect(jeanne?.siretEntite).toBe(SIRET_ETABLISSEMENT_FRANCAIS);
+      });
+    });
+
     it('publie un événement de création de compte', async () => {
       await request(serveur).post('/api/utilisateurs').send(donneesUtilisateur);
 
