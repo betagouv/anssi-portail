@@ -8,6 +8,7 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 import { UtilisateurDéjàExistant } from '@metier/entrepotUtilisateur.js';
 import { Utilisateur } from '@metier/utilisateur.js';
 import { CompteCree, payloadDeCréationDeCompte } from '@bus/evenements/compteCree.js';
+import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
 import { Erreur } from '../erreur.js';
 import { ConfigurationServeur } from './configurationServeur.js';
@@ -25,6 +26,28 @@ class ErreurAjoutUtilisateur extends Erreur {
     this.cause = cause;
   }
 }
+
+const LONGUEUR_SIREN = 9;
+
+const ontLeMêmeSiren = (siretA: string, siretB: string) => {
+  const sirenA = siretA.slice(0, LONGUEUR_SIREN);
+  return /^\d+$/.test(sirenA) && sirenA.length === LONGUEUR_SIREN && sirenA === siretB.slice(0, LONGUEUR_SIREN);
+};
+
+// Le SIRET du token ProConnect prime pour empêcher l'usurpation. S'il est inexploitable (ex. siège à l'étranger),
+// on retient celui du formulaire, à condition qu'il appartienne à la même entité légale (même SIREN).
+const choisisSiret = async (
+  siretToken: string | null | undefined,
+  siretFormulaire: string,
+  adaptateurRechercheEntreprise: AdaptateurRechercheEntreprise
+): Promise<string> => {
+  if (!siretToken) return siretFormulaire;
+
+  const organisationDuToken = await adaptateurRechercheEntreprise.rechercheOrganisation(siretToken, null);
+  if (organisationDuToken) return siretToken;
+
+  return ontLeMêmeSiren(siretToken, siretFormulaire) ? siretFormulaire : siretToken;
+};
 
 const construitLeSuiviDepuisLaRequête = (
   requête: CorpsDeRequeteTypee<z.output<typeof schemaRessourceUtilisateurs>>
@@ -78,6 +101,7 @@ const ressourceUtilisateurs = ({
 
         try {
           const { email, nom, prenom, siret } = adaptateurJWT.decode(token);
+          const siretRetenu = await choisisSiret(siret, siretEntite, adaptateurRechercheEntreprise);
 
           const utilisateur = new Utilisateur(
             {
@@ -86,7 +110,7 @@ const ressourceUtilisateurs = ({
               nom,
               telephone,
               domainesSpecialite,
-              siretEntite: siret ?? siretEntite,
+              siretEntite: siretRetenu,
               cguAcceptees,
               infolettreAcceptee,
               pixelDeSuiviAccepté,
