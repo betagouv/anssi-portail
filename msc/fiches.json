@@ -1,0 +1,577 @@
+{
+  "/ressources/avis-bulletin": {
+    "typologie": "contenu",
+    "nom": "Avis, alertes, bulletins...",
+    "titreHtml": "Avis, alertes, bulletins...",
+    "description": "Accéder aux publications du CERT-FR",
+    "illustration": "avis-bulletin/avis-bulletin.avif",
+    "lien": "https://www.cert.ssi.gouv.fr/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI", "CERT-FR"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/cnil-ensemble": {
+    "typologie": "contenu",
+    "nom": "Protection des données",
+    "titreHtml": "Protection des données",
+    "description": "Apprendre la prudence sur internet",
+    "illustration": "cnil-ensemble/cnil-ensemble.avif",
+    "lien": "https://www.cnil.fr/fr/education",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["CNIL"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/cnil-reco": {
+    "typologie": "contenu",
+    "nom": "Protection des données",
+    "titreHtml": "Protection des données",
+    "description": "Les recommandations de la CNIL",
+    "illustration": "cnil-reco/cnil-reco.avif",
+    "lien": "https://www.cnil.fr/fr/technologies/cybersecurite",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["CNIL"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/cyber-dico": {
+    "typologie": "outil",
+    "nom": "CyberDico",
+    "titreHtml": "CyberDico",
+    "description": "Consulter le dictionnaire de la cyber",
+    "illustration": "cyber-dico/cyber-dico.avif",
+    "lien": "https://cyber.gouv.fr/cyberdico/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-12-08"
+  },
+  "/ressources/cyber-enjeux": {
+    "typologie": "outil",
+    "nom": "Cyber​Enjeux​",
+    "titreHtml": "CyberEnjeux",
+    "description": "Former à la cybersécurité par le jeu",
+    "lien": "https://messervicescyber-ressources.cellar-c2.services.clever-cloud.com/CyberEnJeux.zip",
+    "illustration": "cyber-enjeux/cyber-enjeux.avif",
+    "avecFicheDetaillee": true,
+    "sources": ["ANSSI"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "descriptionSeo": "Enseignez la cybersécurité de façon ludique avec CyberEnJeux : un outil pédagogique innovant pour collégiens et lycéens basé sur la création de jeux vidéo.",
+    "modifieLe": "2025-11-27",
+    "cartes": [
+      {
+        "titre": "Découvrez DemainSpécialisteCyber",
+        "lien": "/services/demainspecialistecyber",
+        "illustration": "cyber-enjeux/cyber-enjeux-demainspe.avif"
+      },
+      {
+        "titre": "Téléchargez les différents supports !",
+        "lien": "https://messervicescyber-ressources.cellar-c2.services.clever-cloud.com/CyberEnJeux.zip",
+        "illustration": "cyber-enjeux/cyber-enjeux.avif"
+      }
+    ]
+  },
+  "/ressources/cyber-enjeux-pro": {
+    "typologie": "outil",
+    "nom": "Cyber​Enjeux Pro",
+    "titreHtml": "CyberEnjeux Pro",
+    "description": "Former les équipes à la cybersécurité par le jeu",
+    "lien": "https://messervicescyber-ressources.cellar-c2.services.clever-cloud.com/CyberEnJeux-Pro.zip",
+    "illustration": "cyber-enjeux-pro/cyber-enjeux-pro.avif",
+    "avecFicheDetaillee": true,
+    "sources": ["ANSSI"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "descriptionSeo": "Sensibilisez vos équipes à la cybersécurité avec CyberEnJeux Pro : formation et cohésion par le jeu sérieux, pour entreprises et établissements d'enseignement.",
+    "modifieLe": "2025-11-27",
+    "cartes": [
+      {
+        "titre": "Téléchargez les différents supports !",
+        "lien": "https://messervicescyber-ressources.cellar-c2.services.clever-cloud.com/CyberEnJeux-Pro.zip",
+        "illustration": "cyber-enjeux-pro/cyber-enjeux-pro.avif"
+      }
+    ]
+  },
+  "/ressources/cybermalveillance": {
+    "typologie": "contenu",
+    "nom": "Cybermalveillance",
+    "titreHtml": "Cybermalveillance",
+    "description": "Comprendre les risques et adopter les bonnes pratiques",
+    "illustration": "cybermalveillance/cybermalveillance.avif",
+    "lien": "https://www.cybermalveillance.gouv.fr/bonnes-pratiques",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["Cybermalveillance"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/demainspecialistecyber-affiches": {
+    "typologie": "outil",
+    "nom": "Demain​Spécialiste​Cyber",
+    "titreHtml": "DemainSpécialisteCyber",
+    "description": "Téléchargez 6 affiches sur les métiers de la cyber",
+    "illustration": "demainspecialistecyber/demainspecialistecyber.avif",
+    "lien": "https://prod-ressources-cyber.cellar-c2.services.clever-cloud.com/DemainSpecialisteCyber_Affiches_et_visuels.zip",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI", "Innovation ANSSI"],
+    "modifieLe": "2025-12-15"
+  },
+  "/ressources/ebios": {
+    "typologie": "outil",
+    "nom": "EBIOS Risk Manager",
+    "titreHtml": "EBIOS Risk Manager",
+    "description": "Réaliser une analyse de risque",
+    "illustration": "ebios/ebios.avif",
+    "lien": "https://cyber.gouv.fr/securisation/analyse-des-risques/methode-ebios-rm/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-12-08"
+  },
+  "/ressources/label-expert-cyber": {
+    "typologie": "outil",
+    "nom": "Label ExpertCyber",
+    "titreHtml": "Label ExpertCyber",
+    "description": "Trouver un prestataire ExpertCyber",
+    "lien": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/label-expertcyber/decouvrir-le-label-expertcyber",
+    "illustration": "label-cyber-expert/label-cyber-expert.avif",
+    "sources": ["Cybermalveillance"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/livret-cyber-enjeux": {
+    "typologie": "contenu",
+    "nom": "Fiches formation",
+    "titreHtml": "Fiches formation",
+    "description": "Découvrir les enjeux de la cybersécurité",
+    "illustration": "livret-cyber-enjeux/livret-cyber-enjeux.avif",
+    "lien": "https://demainspecialiste.cyber.gouv.fr/cyber-en-jeux#guides-et-ressources",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/mallette-cyber": {
+    "typologie": "outil",
+    "nom": "La Mallette Cyber",
+    "titreHtml": "La Mallette Cyber",
+    "description": "Mener des actions de sensibilisation",
+    "illustration": "mallette-cyber/mallette-cyber.avif",
+    "lien": "https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/lancement-mallette-cyber-inclusion-numerique",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["Cybermalveillance"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/nl-industrie": {
+    "typologie": "contenu",
+    "nom": "Infolettre Industrie",
+    "titreHtml": "Infolettre Industrie",
+    "description": "S'informer sur les actus industrielles cyber",
+    "illustration": "nl-industries/nl-industries.avif",
+    "lien": "https://cyber.gouv.fr/offre-de-service/politique-industrielle/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/panorama": {
+    "typologie": "contenu",
+    "nom": "Panorama de la menace",
+    "titreHtml": "Panorama de la menace",
+    "description": "Découvrir les tendances de la menace",
+    "illustration": "panorama/panorama.avif",
+    "lien": "https://cyber.gouv.fr/nous-connaitre/publications/panoramas-de-la-cybermenace/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/prestas-ebios": {
+    "typologie": "outil",
+    "nom": "EBIOS RM",
+    "titreHtml": "EBIOS RM",
+    "description": "Accéder aux solutions labellisées EBIOS RM",
+    "illustration": "prestas-ebios/prestas-ebios.avif",
+    "lien": "https://cyber.gouv.fr/securisation/analyse-des-risques/label-ebios-risk-manager/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/publications": {
+    "typologie": "contenu",
+    "nom": "Publications",
+    "titreHtml": "Publications",
+    "description": "Accéder à toutes les publications de l'ANSSI",
+    "illustration": "publications/publications.avif",
+    "lien": "https://cyber.gouv.fr/nous-connaitre/publications/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/rapport-menace": {
+    "typologie": "contenu",
+    "nom": "Rapports sur la menace",
+    "titreHtml": "Rapports sur la menace",
+    "description": "Connaître l'état de la menace",
+    "illustration": "rapport-menace/rapport-menace.avif",
+    "lien": "https://www.cert.ssi.gouv.fr/cti/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI", "CERT-FR"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/reflexes-cyber": {
+    "typologie": "outil",
+    "nom": "Réflexes Cyber",
+    "titreHtml": "Réflexes Cyber",
+    "description": "Simuler une crise cyber",
+    "lien": "/documents-ressources/ReflexesCyber%20-%20Packs%20Collectivites%20et%20Entreprises.zip",
+    "illustration": "reflexes-cyber/RC-home.png",
+    "avecFicheDetaillee": true,
+    "sources": ["ANSSI", "Innovation ANSSI"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "modifieLe": "2025-03-26",
+    "cartes": [
+      {
+        "titre": "Réflexes Cyber - Collectivité",
+        "lien": "/documents-ressources/ReflexesCyber%20-%20Pack%20Collectivite.zip",
+        "illustration": "reflexes-cyber/RC-Coll.png"
+      },
+      {
+        "titre": "Réflexes Cyber - Entreprise",
+        "lien": "/documents-ressources/ReflexesCyber%20-%20Pack%20Entreprise.zip",
+        "illustration": "reflexes-cyber/RC-Ent.png"
+      },
+      {
+        "titre": "FICHES RÉFLEXES CYBER",
+        "lien": "/documents-ressources/ReflexesCyber%20-%20Fiches%20Reflexes.pdf",
+        "illustration": "reflexes-cyber/RC-FR.png"
+      }
+    ]
+  },
+  "/ressources/revue-presse": {
+    "typologie": "contenu",
+    "nom": "Revue de presse du CERT-FR",
+    "titreHtml": "Revue de presse du CERT-FR",
+    "description": "Recevoir l'actu quotidienne cyber (bientôt)",
+    "illustration": "revue-presse/revue-presse.avif",
+    "droitsAcces": ["ENTITES_PUBLIQUES", "REGULES_NIS2"],
+    "sources": ["ANSSI", "CERT-FR"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/risques-cyber": {
+    "typologie": "contenu",
+    "nom": "Vidéo",
+    "titreHtml": "Vidéo",
+    "description": "Découvrir les risques cyber en 2mn",
+    "illustration": "risques-cyber/risques-cyber.avif",
+    "lien": "https://messervicescyber-ressources.cellar-c2.services.clever-cloud.com/Video_Risques.mp4",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/secnumedu": {
+    "typologie": "outil",
+    "nom": "SecNumEdu",
+    "titreHtml": "SecNumEdu",
+    "description": "Trouver une formation initiale",
+    "illustration": "secnumedu/secnumedu.avif",
+    "lien": "https://cyber.gouv.fr/offre-de-service/formations-entrainement-et-decouverte-des-metiers/formations/formation-labellisees-par-lanssi/la-formation-initiale-en-cybers%C3%A9curite/",
+    "avecFicheDetaillee": true,
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "descriptionSeo": "Trouvez des formations initiales labellisées SecNumEdu par l'ANSSI pour débuter ou approfondir une carrière dans la cybersécurité.",
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/secnumedufc": {
+    "typologie": "outil",
+    "nom": "SecNumEdu FC",
+    "titreHtml": "SecNumEdu FC",
+    "description": "Trouver une formation continue",
+    "illustration": "secnumedufc/secnumedufc.avif",
+    "lien": "https://cyber.gouv.fr/offre-de-service/formations-entrainement-et-decouverte-des-metiers/formations/formation-labellisees-par-lanssi/formation-secnumedu-fc/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/sensy-crise": {
+    "typologie": "outil",
+    "nom": "SensCy-Crise",
+    "titreHtml": "SensCy-Crise",
+    "description": "S’initier à la gestion de crise cyber",
+    "illustration": "sensy-crise/sensy-crise.avif",
+    "lien": "https://www.cybermalveillance.gouv.fr/gestion-de-crise/sency-crise",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["Cybermalveillance"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/visa-secu": {
+    "typologie": "outil",
+    "nom": "Visas de sécurité",
+    "titreHtml": "Visas de sécurité",
+    "description": "Être accompagné par un prestataire qualifié par l’ANSSI",
+    "illustration": "visa-secu/visa-secu.avif",
+    "lien": "https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/decouvrir-les-solutions-certifiees-qualifiees/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-11-27"
+  },
+  "/ressources/visa-secu-produit": {
+    "typologie": "outil",
+    "nom": "Visas de sécurité",
+    "titreHtml": "Visas de sécurité",
+    "description": "Trouver un produit qualifié par l’ANSSI",
+    "illustration": "visa-secu/visa-secu.avif",
+    "lien": "https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/decouvrir-les-solutions-certifiees-qualifiees/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-11-27"
+  },
+  "/services/ads": {
+    "typologie": "service",
+    "nom": "ADS (Active Directory Security)",
+    "avecFicheDetaillee": true,
+    "description": "Auditer vos annuaires Active Directory",
+    "titreHtml": "ADS",
+    "illustration": "ads/active-directory-security.avif",
+    "lien": "https://club.ssi.gouv.fr/beta/#/login",
+    "droitsAcces": ["ENTITES_PUBLIQUES", "REGULES_NIS2"],
+    "sources": ["ANSSI", "CERT-FR"],
+    "modifieLe": "2025-09-15"
+  },
+  "/services/assistance-reponse-incidents": {
+    "typologie": "service",
+    "nom": "Assistance CERT-FR",
+    "titreHtml": "Assistance CERT-FR",
+    "description": "Faire une déclaration d'incident au CERT-FR",
+    "lien": "https://club.ssi.gouv.fr/#/declaration-incident",
+    "illustration": "assistance-reponse-incidents/assistance-reponse-incidents.avif",
+    "sources": ["ANSSI", "CERT-FR"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "modifieLe": "2025-02-12"
+  },
+  "/services/conseil-technique": {
+    "nom": "Conseil Technique",
+    "description": "Poser une question technique",
+    "typologie": "service",
+    "illustration": "conseil-technique/conseil-technique.avif",
+    "avecFicheDetaillee": true,
+    "sources": ["ANSSI"],
+    "droitsAcces": ["ENTITES_PUBLIQUES", "REGULES_NIS2"],
+    "titreHtml": "Conseil Technique",
+    "modifieLe": "2025-04-04"
+  },
+  "/services/cot": {
+    "typologie": "service",
+    "nom": "Les délégués ANSSI dans les territoires",
+    "titreHtml": "Les délégués ANSSI dans les territoires",
+    "description": "Contacter un délégué ANSSI de proximité",
+    "lien": "https://cyber.gouv.fr/action-territoriale",
+    "illustration": "cot/cot.avif",
+    "sources": ["ANSSI"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "modifieLe": "2025-02-12"
+  },
+  "/services/demainspecialistecyber": {
+    "typologie": "service",
+    "nom": "Demain​Spécialiste​Cyber",
+    "avecFicheDetaillee": true,
+    "titreHtml": "DemainSpécialisteCyber",
+    "description": "S’informer sur la cybersécurité et ses métiers",
+    "illustration": "demainspecialistecyber/demainspecialistecyber.avif",
+    "lien": "https://demainspecialiste.cyber.gouv.fr/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI", "Innovation ANSSI"],
+    "descriptionSeo": "Découvrez les métiers de la cybersécurité avec DemainSpécialisteCyber : ressources pédagogiques pour élèves, enseignants et parents sur les carrières cyber.",
+    "modifieLe": "2025-12-15",
+    "cartes": [
+      {
+        "titre": "CyberEnJeux",
+        "lien": "/ressources/cyber-enjeux",
+        "illustration": "demainspecialistecyber/demainspecialistecyber-cyberenjeux.avif"
+      }
+    ]
+  },
+  "/services/diagnostic-17cyber": {
+    "typologie": "service",
+    "nom": "17Cyber",
+    "titreHtml": "17Cyber",
+    "description": "Être assisté en cas de cybermalveillance",
+    "illustration": "diagnostic-17cyber/diagnostic-17cyber.avif",
+    "lien": "https://www.cybermalveillance.gouv.fr/17cyber",
+    "sources": ["Police et Gendarmerie Nationales", "Cybermalveillance"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "modifieLe": "2025-03-12"
+  },
+  "/services/hackropole": {
+    "typologie": "service",
+    "nom": "Hackropole",
+    "titreHtml": "Hackropole",
+    "description": "Relever des défis cyber&nbsp;!",
+    "lien": "https://hackropole.fr/fr/",
+    "illustration": "hackropole/hackropole.avif",
+    "sources": ["ANSSI"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "modifieLe": "2025-02-12"
+  },
+  "/services/mon-aide-cyber": {
+    "typologie": "service",
+    "nom": "Le diagnostic cyber gratuit",
+    "avecFicheDetaillee": true,
+    "description": "Bénéficier d'un diagnostic cyber gratuit et accompagné",
+    "titreHtml": "MonAideCyber",
+    "illustration": "mac/mac-diag.avif",
+    "lien": "https://messervices.cyber.gouv.fr/cyberdepart/diagnostic-gratuit",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI", "Innovation ANSSI"],
+    "descriptionSeo": "Bénéficiez d'un diagnostic cyber gratuit et personnalisé de 1h30 avec MonAideCyber. Des aidants formés par l'ANSSI vous accompagnent sans engagement.",
+    "modifieLe": "2025-06-17",
+    "cartes": [
+      {
+        "titre": "Bénéficiez d’un accompagnement",
+        "lien": "https://messervices.cyber.gouv.fr/cyberdepart/diagnostic-gratuit",
+        "illustration": "mac/mac-diag.avif"
+      }
+    ]
+  },
+  "/services/mon-aide-cyber-aidants": {
+    "typologie": "service",
+    "nom": "Mon​Aide​Cyber",
+    "avecFicheDetaillee": true,
+    "description": "Devenir Aidant cyber !",
+    "titreHtml": "MonAideCyber",
+    "illustration": "mac/mac.avif",
+    "lien": "https://monaide.cyber.gouv.fr/",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI", "Innovation ANSSI"],
+    "descriptionSeo": "Devenez aidant MonAideCyber et aidez gratuitement des organisations à renforcer leur cybersécurité. Rejoignez une communauté de bénévoles formés par l'ANSSI.",
+    "modifieLe": "2025-06-16",
+    "cartes": [
+      {
+        "titre": "Devenir Aidant cyber !",
+        "lien": "https://www.monaide.cyber.gouv.fr/",
+        "illustration": "mac/mac-accompagnement.avif"
+      },
+      {
+        "titre": "Découvrez notre vidéo&nbsp;!",
+        "lien": "https://ressources-mac.cellar-c2.services.clever-cloud.com/Video_MAC.mp4",
+        "illustration": "mac/mac.avif",
+        "video": true
+      }
+    ]
+  },
+  "/services/mon-service-securise": {
+    "typologie": "service",
+    "nom": "Mon​Service​Sécurisé",
+    "avecFicheDetaillee": true,
+    "titreHtml": "MonServiceSécurisé",
+    "description": "Sécuriser et homologuer en équipe",
+    "lien": "https://monservicesecurise.cyber.gouv.fr/",
+    "illustration": "mss/mss.avif",
+    "sources": ["ANSSI", "Innovation ANSSI"],
+    "droitsAcces": ["ENTITES_PUBLIQUES"],
+    "descriptionSeo": "Sécurisez et homologuez vos services numériques publics avec MonServiceSécurisé : identifiez vos besoins, construisez un plan d'action et gérez la conformité.",
+    "modifieLe": "2025-03-13",
+    "cartes": [
+      {
+        "titre": "Bénéficier d’un accompagnement",
+        "lien": "https://calendly.com/fabien-giraud/presentation-de-monservicesecurise-1",
+        "illustration": "mss/mss-accompagnement.avif"
+      },
+      {
+        "titre": "Commencer à sécuriser",
+        "lien": "https://monservicesecurise-ressources.cellar-c2.services.clever-cloud.com/MonServiceSecurise%20video.mp4",
+        "illustration": "mss/mss-securiser.webp",
+        "video": true
+      }
+    ]
+  },
+  "/services/mooc-ebios-rm": {
+    "typologie": "service",
+    "nom": "MooC EBIOS RM",
+    "avecFicheDetaillee": true,
+    "description": "Se former à l’analyse de risque avec EBIOS RM",
+    "titreHtml": "MooC EBIOS RM",
+    "illustration": "mooc-ebios-rm/mooc-ebios-rm.avif",
+    "lien": "https://lms.club-ebios.org/formations/ebiosrm",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-10-09"
+  },
+  "/services/nis2": {
+    "typologie": "service",
+    "nom": "NIS2",
+    "titreHtml": "NIS2",
+    "description": "Se pré-enregistrer auprès de l'ANSSI",
+    "illustration": "nis2/nis2.avif",
+    "lien": "https://club.ssi.gouv.fr/#/nis2/introduction",
+    "sources": ["ANSSI"],
+    "droitsAcces": ["ENTITES_PUBLIQUES", "REGULES_NIS2"],
+    "modifieLe": "2025-11-24"
+  },
+  "/services/pack-parcours-secu": {
+    "typologie": "service",
+    "nom": "Pack parcours cybersécurité",
+    "titreHtml": "Pack parcours cybersécurité",
+    "description": "Adopter la méthodologie France Relance",
+    "illustration": "pack-parcours-secu/pack-parcours-secu.avif",
+    "lien": "https://cyber.gouv.fr/parcours-de-cybersecurite",
+    "droitsAcces": ["ACCES_LIBRE"],
+    "sources": ["ANSSI"],
+    "modifieLe": "2025-02-12"
+  },
+  "/services/pix": {
+    "typologie": "service",
+    "nom": "PIX",
+    "titreHtml": "PIX",
+    "description": "Évaluer ses compétences cyber et numériques",
+    "lien": "https://pix.fr/",
+    "illustration": "pix/pix.avif",
+    "sources": ["PIX"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "modifieLe": "2025-02-12"
+  },
+  "/services/secnum-academie": {
+    "typologie": "service",
+    "nom": "SecNumAcadémie",
+    "titreHtml": "SecNumAcadémie",
+    "avecFicheDetaillee": true,
+    "description": "Se former avec le MOOC de l'ANSSI",
+    "lien": "https://secnumacademie.gouv.fr/",
+    "illustration": "secnumacademie/secnum-academie.avif",
+    "sources": ["ANSSI"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "descriptionSeo": "Formez-vous à la cybersécurité gratuitement avec SecNumAcadémie, le MOOC de l'ANSSI : SSI, authentification, sécurité du poste de travail et internet.",
+    "modifieLe": "2025-08-27",
+    "cartes": [
+      {
+        "titre": "Découvrir le service",
+        "lien": "https://www.dailymotion.com/video/x8ad119",
+        "illustration": "secnumacademie/secnumacademie-video.avif"
+      }
+    ]
+  },
+  "/services/sens-cyber": {
+    "typologie": "service",
+    "nom": "Sens​Cyber",
+    "titreHtml": "SensCyber",
+    "description": "Découvrir la cybersécurité et se tester",
+    "lien": "https://www.cybermalveillance.gouv.fr/sens-cyber/apprendre/",
+    "illustration": "sens-cyber/sens-cyber.avif",
+    "sources": ["Cybermalveillance"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "modifieLe": "2025-02-12"
+  },
+  "/services/silene": {
+    "typologie": "service",
+    "nom": "SILENE",
+    "avecFicheDetaillee": true,
+    "description": "Cartographier son exposition sur internet",
+    "titreHtml": "SILENE",
+    "illustration": "silene/silene.avif",
+    "lien": "https://club.ssi.gouv.fr/beta/#/login",
+    "droitsAcces": ["ENTITES_PUBLIQUES", "REGULES_NIS2"],
+    "sources": ["ANSSI", "CERT-FR"],
+    "modifieLe": "2025-02-12"
+  },
+  "/services/transmission-signalements": {
+    "typologie": "service",
+    "nom": "Signalement",
+    "titreHtml": "Signalement",
+    "description": "Signaler une vulnérabilité produit au CERT-FR",
+    "lien": "https://club.ssi.gouv.fr/#/declaration-art-2321-4-1",
+    "illustration": "transmission-signalements/transmission-signalements.avif",
+    "sources": ["ANSSI", "CERT-FR"],
+    "droitsAcces": ["ACCES_LIBRE"],
+    "modifieLe": "2025-03-26"
+  }
+}

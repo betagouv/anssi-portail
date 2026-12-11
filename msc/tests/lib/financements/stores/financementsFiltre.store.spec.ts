@@ -1,0 +1,45 @@
+import { get, readable } from 'svelte/store';
+import { describe, expect, it } from 'vitest';
+
+import { filtreLesFinancements } from '$lib/financements/stores/financementsFiltre.store';
+
+describe('Le store qui contient la liste des financements', () => {
+  const financementsFiltre = filtreLesFinancements(
+    readable([
+      {
+        id: 1,
+        nom: 'Cyber PME',
+        financeur: 'BPI France',
+        typesDeFinancement: ['Formation', 'Audits'],
+        entitésÉligibles: ['PME', 'ETI'],
+        périmètresGéographiques: ['France'],
+        régions: ['FRANCE'],
+      },
+      {
+        id: 2,
+        nom: 'Cyber PME 2',
+        financeur: 'BPI France',
+        typesDeFinancement: ['Formation', "Aide à l'innovation cyber"],
+        entitésÉligibles: ['PME', 'TPE', 'Associations', 'Collectivités', 'ETI', 'Entreprises'],
+        périmètresGéographiques: ['France'],
+        régions: ['FRANCE'],
+      },
+    ])
+  );
+
+  it('retourne la liste dédupliquée des types de financements existants', () => {
+    const typesFinancementAttendus = ['Audits', 'Formation', "Aide à l'innovation cyber"];
+
+    const resultat = get(financementsFiltre).typesFinancement;
+
+    expect(resultat).toEqual(typesFinancementAttendus);
+  });
+
+  it("retourne la liste dédupliquée des types d'organisations existants", () => {
+    const typesOrganisationsAttendus = ['TPE', 'PME', 'ETI', 'Entreprises', 'Collectivités', 'Associations'];
+
+    const resultat = get(financementsFiltre).typesOrganisation;
+
+    expect(resultat).toEqual(typesOrganisationsAttendus);
+  });
+});

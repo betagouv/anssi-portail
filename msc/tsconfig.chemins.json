@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "$lib/*": ["./src/lib/*"],
+      "@plateforme/*": ["./src/lib/plateforme/*.client", "./src/lib/plateforme/*.serveur"],
+      "@http/*": ["./src/server/http/*"],
+      "@bus/*": ["./src/server/bus/*"],
+      "@infra/*": ["./src/server/infra/*"],
+      "@metier/*": ["./src/server/metier/*"]
+    }
+  }
+}

@@ -9,15 +9,8 @@ Les contrôles ci-dessous sont objectifs et rapides.
 
 ## Monter une page d'essai
 
-Le serveur Vite de `front/lib-svelte` sert la racine du paquet, pas
-`front/assets`. Exposer les images sous `front/lib-svelte/public/assets/…` le
-temps du test, puis supprimer ce dossier.
-
-```bash
-cd front/lib-svelte
-mkdir -p public/assets/images && cp -r ../assets/images/<domaine> public/assets/images/
-pnpm exec vite --port 3099 --strictPort
-```
+Lancer `pnpm dev` depuis la racine du dépôt. Placer les médias dans
+`msc/static/assets/images/<domaine>/` et ouvrir la page du portail qui utilise l'illustration.
 
 Monter la scène ou l'enveloppe dans une page minimale, et isoler les calques à
 observer avec `visibility: hidden` sur les autres.
@@ -108,9 +101,8 @@ terminée : l'écart doit être nul à quelques pixels près.
 ## Avant de rendre la main
 
 ```bash
-python3 .agents/skills/animer-illustration/scripts/auditer_traces.py front/lib-svelte/src
-pnpm lint && pnpm --filter @anssi-portail/svelte build
+python3 .agents/skills/animer-illustration/scripts/auditer_traces.py msc/src/lib
+pnpm lint && pnpm --filter @anssi-portail/msc build
 ```
 
-Arrêter les serveurs de test, supprimer `front/lib-svelte/public` et les pages
-d'essai, et vérifier que `git status` ne montre que les fichiers attendus.
+Arrêter les serveurs de test, supprimer les pages d'essai, et vérifier que `git status` ne montre que les fichiers attendus.

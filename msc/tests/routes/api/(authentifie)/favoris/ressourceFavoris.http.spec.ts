@@ -1,0 +1,83 @@
+import type { Server } from 'node:http';
+import { fabriqueBusPourLesTests, MockBusEvenement } from '#tests/support/bus/busPourLesTests';
+import { encodeSession } from '#tests/support/cookie';
+import { configurationDeTestDuServeur, fauxRapporteur } from '#tests/support/fauxObjets';
+import { jeanneDupont } from '#tests/support/objetsPretsALEmploi';
+import { EntrepotFavoriMemoire } from '#tests/support/persistance/entrepotFavoriMemoire';
+import { EntrepotUtilisateurMemoire } from '#tests/support/persistance/entrepotUtilisateurMemoire';
+import request from 'supertest';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { HttpStatusCode } from '@anssi-portail/axios';
+
+import { MiseAJourFavorisUtilisateur } from '@bus/miseAJourFavorisUtilisateur.js';
+import { creeServeur } from '@http/serveur.js';
+
+describe('La ressource des services et ressources favoris', () => {
+  let serveur: Server;
+  let entrepotFavori: EntrepotFavoriMemoire;
+  let cookieJeanneDupont: string;
+  let busEvenements: MockBusEvenement;
+
+  beforeEach(() => {
+    entrepotFavori = new EntrepotFavoriMemoire();
+    const entrepotUtilisateur = new EntrepotUtilisateurMemoire();
+    entrepotUtilisateur.ajoute(jeanneDupont);
+    cookieJeanneDupont = encodeSession({
+      email: jeanneDupont.email,
+      token: 'token',
+    });
+    busEvenements = fabriqueBusPourLesTests(fauxRapporteur);
+
+    serveur = creeServeur({
+      ...configurationDeTestDuServeur,
+      busEvenements,
+      entrepotFavori,
+      entrepotUtilisateur,
+    });
+  });
+
+  describe('Sur requête POST', () => {
+    it('refuse la requête en l’absence de session', async () => {
+      await request(serveur).post('/api/favoris').send({ idItemCyber: 'exemple' }).expect(HttpStatusCode.Unauthorized);
+    });
+
+    it("retourne 400 si l'id est vide", async () => {
+      const reponse = await request(serveur).post('/api/favoris').set('Cookie', [cookieJeanneDupont]).send({});
+
+      await entrepotFavori.tousCeuxDeUtilisateur(jeanneDupont);
+
+      expect(reponse.status).toBe(HttpStatusCode.BadRequest);
+    });
+
+    it('sauvegarde un favori', async () => {
+      const reponse = await request(serveur)
+        .post('/api/favoris')
+        .set('Cookie', [cookieJeanneDupont])
+        .send({ idItemCyber: 'unId' });
+
+      const ceuxDeUtilisateur = await entrepotFavori.tousCeuxDeUtilisateur(jeanneDupont);
+
+      expect(reponse.status).toBe(HttpStatusCode.Created);
+      expect(ceuxDeUtilisateur).toHaveLength(1);
+      expect(ceuxDeUtilisateur[0].idItemCyber).toBe('unId');
+      expect(ceuxDeUtilisateur[0].utilisateur).toEqual(jeanneDupont);
+    });
+
+    it('publie un événement de mise à jour de la liste des favoris', async () => {
+      await entrepotFavori.ajoute({
+        idItemCyber: '/services/mon-super-service',
+        utilisateur: jeanneDupont,
+      });
+
+      await request(serveur)
+        .post('/api/favoris')
+        .set('Cookie', [cookieJeanneDupont])
+        .send({ idItemCyber: '/services/mon-service-service' });
+
+      busEvenements.aRecuUnEvenement(MiseAJourFavorisUtilisateur);
+      const evenement = busEvenements.recupereEvenement(MiseAJourFavorisUtilisateur);
+      expect(evenement!.utilisateur).toBe(jeanneDupont);
+    });
+  });
+});
