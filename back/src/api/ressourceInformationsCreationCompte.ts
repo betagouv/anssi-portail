@@ -28,8 +28,13 @@ const ressourceInformationsCreationCompte = ({
 
         const profilAnssi = await adaptateurProfilAnssi.recupere(informationsUtilisateur.email);
 
+        // eslint-disable-next-line no-console
+        console.log(`INFO CREATION COMPTE avec le SIRET récupéré par ProConnect: ${informationsUtilisateur.siret}`);
+
         if (!profilAnssi && informationsUtilisateur.siret) {
           organisation = await adaptateurRechercheEntreprise.rechercheOrganisation(informationsUtilisateur.siret, null);
+          // eslint-disable-next-line no-console
+          console.log(`INFO CREATION COMPTE organisation retrouvée via API recherche: ${JSON.stringify(organisation)}`);
         }
 
         reponse.send({
