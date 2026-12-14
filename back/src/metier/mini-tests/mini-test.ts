@@ -23,9 +23,12 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
     busÉvénements: BusEvenements;
     idCorrélation: string;
     utilisateur?: Utilisateur;
-    score: string;
+    score?: string;
   }) => {
-    await busÉvénements.publie(await this.événementRéponseSoumise(idCorrélation, utilisateur));
+    const événementRéponseSoumise = await this.événementRéponseSoumise(idCorrélation, utilisateur);
+    if (événementRéponseSoumise) {
+      await busÉvénements.publie(événementRéponseSoumise);
+    }
 
     if (this.testFini()) {
       if (utilisateur) {
@@ -41,10 +44,12 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
     utilisateur: Utilisateur | undefined
   ): Promise<EvenementDuBus>;
 
-  protected abstract événementRéponseSoumise(
-    idCorrélation: string,
-    utilisateur: Utilisateur | undefined
-  ): Promise<EvenementDuBus>;
+  protected async événementRéponseSoumise(
+    _idCorrélation: string,
+    _utilisateur: Utilisateur | undefined
+  ): Promise<EvenementDuBus | undefined> {
+    return undefined;
+  }
 
   protected async informationsUtilisateur(utilisateur: Utilisateur | undefined) {
     let email: string | undefined;
@@ -65,5 +70,5 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
 
   protected abstract entrepôt(): EntrepôtRésultatTest<T>;
 
-  protected abstract créeRésultatTest(utilisateur: Utilisateur, score: string): T;
+  protected abstract créeRésultatTest(utilisateur: Utilisateur, score?: string): T;
 }
