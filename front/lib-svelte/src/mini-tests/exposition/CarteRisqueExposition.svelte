@@ -7,16 +7,17 @@
   import type { MenaceEvaluee } from './expositionCyberattaques';
 
   interface Props {
+    ancre: string;
     menace: MenaceEvaluee;
     urlBase?: string;
   }
 
-  let { menace, urlBase = '' }: Props = $props();
+  let { ancre, menace, urlBase = '' }: Props = $props();
 
   let détailOuvert = $state(false);
 </script>
 
-<div class="carte-et-modale">
+<div id={ancre} class="carte-et-modale" tabindex="-1">
   <dsfr-card
     title={menace.nom}
     has-description
@@ -93,6 +94,13 @@
 <style lang="scss">
   .carte-et-modale {
     display: flex;
+    scroll-margin-block-start: 1rem;
+
+    dsfr-card {
+      flex: 1;
+      min-inline-size: 0;
+    }
+
     .icone {
       align-items: center;
       border-radius: 0.5rem;
