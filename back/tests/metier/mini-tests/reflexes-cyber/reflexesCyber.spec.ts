@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { RéflexesCyber } from '@metier/mini-tests/reflexes-cyber/reflexesCyber.js';
+import { ÉvaluateurRéponseRéflexesCyber } from '@metier/mini-tests/reflexes-cyber/reflexesCyber.js';
 
 import { fauxRapporteur } from '../../../api/fauxObjets.js';
 import { jeanneDupont } from '../../../api/objetsPretsALEmploi.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '../../../bus/busPourLesTests.js';
 import { EntrepôtRésultatTestRéflexesCyberMémoire } from '../../../persistance/entrepotResultatTestReflexesCyberMemoire.js';
 
-describe('La simulation Réflexes Cyber', () => {
+describe('Un évaluateur de réponse Réflexes Cyber', () => {
   let entrepôtRésultatTestRéflexesCyber: EntrepôtRésultatTestRéflexesCyberMémoire;
   let busÉvénements: MockBusEvenement;
 
@@ -17,14 +17,14 @@ describe('La simulation Réflexes Cyber', () => {
   });
 
   const évalueLaRéponse = async (numéroÉvènement: number, utilisateur?: typeof jeanneDupont) => {
-    const simulation = new RéflexesCyber(
+    const évaluateur = new ÉvaluateurRéponseRéflexesCyber(
       numéroÉvènement,
       'entreprise',
       'direction',
       'bon',
       entrepôtRésultatTestRéflexesCyber
     );
-    return await simulation.évalue({
+    return await évaluateur.évalue({
       busÉvénements,
       idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
       utilisateur,
