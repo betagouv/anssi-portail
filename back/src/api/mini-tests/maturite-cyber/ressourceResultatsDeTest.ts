@@ -4,9 +4,7 @@ import z from 'zod';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { RésultatTestMaturité } from '@metier/mini-tests/maturite-cyber/resultatTestMaturite.js';
-import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
-import { TestRealise } from '@bus/evenements/testRealise.js';
+import { ÉvaluateurRéponseMaturité } from '@metier/mini-tests/maturite-cyber/evaluateurReponseMaturite.js';
 
 import { ConfigurationServeur } from '../../configurationServeur.js';
 import { filetRouteAsynchrone } from '../../middlewares/middleware.js';
@@ -34,40 +32,23 @@ const ressourceResultatsDeTest = ({
       async (requete: CorpsDeRequeteTypee<z.output<typeof schemaRessourceResultatsDeTest>>, reponse: Response) => {
         const { tailleOrganisation, region, secteur, reponses, codeSessionGroupe } = requete.body;
 
-        const utilisateur = requete.utilisateur;
-        const resultatTest = new RésultatTestMaturité({
-          tailleOrganisation: tailleOrganisation ?? undefined,
-          region: region ?? undefined,
-          secteur: secteur ?? undefined,
-          reponses,
-          codeSessionGroupe,
-        });
-        if (utilisateur) {
-          await resultatTest.revendiquePropriete(utilisateur, adaptateurRechercheEntreprise);
-        }
-
-        await entrepôtRésultatTestMaturité.ajoute(resultatTest);
-
-        await busEvenements.publie(
-          new TestRealise({
-            region: resultatTest.region,
-            secteur: resultatTest.secteur,
-            tailleOrganisation: resultatTest.tailleOrganisation,
+        const évaluateur = new ÉvaluateurRéponseMaturité(
+          {
+            tailleOrganisation: tailleOrganisation ?? undefined,
+            region: region ?? undefined,
+            secteur: secteur ?? undefined,
             reponses,
             codeSessionGroupe,
-            idResultatTest: resultatTest.id,
-          })
+          },
+          entrepôtRésultatTestMaturité,
+          adaptateurRechercheEntreprise
         );
-        if (utilisateur) {
-          await busEvenements.publie(
-            new ProprieteTestRevendiquee({
-              idResultatTest: resultatTest.id,
-              utilisateur,
-            })
-          );
-        }
+        const résultatTest = await évaluateur.évalue({
+          busÉvénements: busEvenements,
+          utilisateur: requete.utilisateur,
+        });
 
-        reponse.status(HttpStatusCode.Created).send({ id: resultatTest.id });
+        reponse.status(HttpStatusCode.Created).send({ id: résultatTest.id });
       }
     )
   );
