@@ -4,15 +4,12 @@ import { z } from 'zod';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { RésultatTestHameçonnage } from '@metier/mini-tests/hameconnage/resultatTestHameconnage.js';
-import { Utilisateur } from '@metier/utilisateur.js';
-import { TestHameçonnageRéponseSoumise } from '@bus/evenements/testHameconnageReponseSoumise.js';
-import { TestHameçonnageTerminé } from '@bus/evenements/testHameconnageTermine.js';
+import { ÉvaluateurRéponseHameçonnage } from '@metier/mini-tests/hameconnage/evaluateurReponseHameconnage.js';
 
 import { ConfigurationServeur } from '../../configurationServeur.js';
 import { filetRouteAsynchrone } from '../../middlewares/middleware.js';
 import { valideCorpsRequete } from '../../zod.js';
-import { NOMBRE_DE_MAILS_HAMEÇONNAGE, schémaPostRéponsesHameçonnage } from './ressourceReponsesHameconnage.schema.js';
+import { schémaPostRéponsesHameçonnage } from './ressourceReponsesHameconnage.schema.js';
 
 import CorpsDeRequeteTypee = Express.CorpsDeRequeteTypee;
 
@@ -32,33 +29,18 @@ export const ressourceRéponsesHameçonnage = ({
     middleware.ajouteUtilisateurARequete(entrepotUtilisateur, adaptateurHachage),
     filetRouteAsynchrone(
       async (requête: CorpsDeRequeteTypee<z.output<typeof schémaPostRéponsesHameçonnage>>, réponse) => {
-        const utilisateur = requête.utilisateur as Utilisateur | undefined;
-        const informationsUtilisateur = {
-          email: utilisateur?.email,
-          codeRegion: await utilisateur?.codeRegion(),
-          codeSecteur: await utilisateur?.codeSecteur(),
-          codeTrancheEffectif: await utilisateur?.codeTrancheEffectif(),
-          parcours: utilisateur?.parcoursActuel() ?? undefined,
-        };
-        await busEvenements.publie(
-          new TestHameçonnageRéponseSoumise({
-            idCorrélation: requête.body.idCorrélation,
-            idMail: requête.body.idMail,
-            réponseCorrecte: requête.body.réponse === 'bonne',
-            ...informationsUtilisateur,
-          })
+        const évaluateur = new ÉvaluateurRéponseHameçonnage(
+          requête.body.idMail,
+          requête.body.réponse,
+          requête.body.numéroRéponse,
+          requête.body.idCorrélation,
+          entrepôtRésultatTestHameçonnage
         );
-        if (requête.body.numéroRéponse === NOMBRE_DE_MAILS_HAMEÇONNAGE) {
-          if (utilisateur) {
-            await entrepôtRésultatTestHameçonnage.ajoute(
-              new RésultatTestHameçonnage({ utilisateur, score: requête.body.score })
-            );
-          }
-
-          await busEvenements.publie(
-            new TestHameçonnageTerminé({ idCorrélation: requête.body.idCorrélation, ...informationsUtilisateur })
-          );
-        }
+        await évaluateur.évalue({
+          busÉvénements: busEvenements,
+          utilisateur: requête.utilisateur,
+          score: requête.body.score,
+        });
         return réponse.sendStatus(HttpStatusCode.Created);
       }
     )

@@ -1,8 +1,6 @@
 import { z } from 'zod';
 
-const idsMails = ['ENEDIS', 'PROCONNECT', 'INPI', 'CPF', 'LAPOSTE', 'AMENDESGOUV', 'ORANGE', 'BANQUEPOSTALE', 'ANSSI'];
-
-export const NOMBRE_DE_MAILS_HAMEÇONNAGE = idsMails.length;
+import { idsMails, NOMBRE_DE_MAILS_HAMEÇONNAGE } from '@metier/mini-tests/hameconnage/hameconnage.js';
 
 export const schémaPostRéponsesHameçonnage = z.strictObject({
   idCorrélation: z.uuidv7(),
