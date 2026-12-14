@@ -13,16 +13,17 @@ export class ÉvaluateurRéponseVraiFaux extends ÉvaluateurRéponseMiniTest<Ré
     private readonly questions: QuestionVraieFausse[],
     private idQuestion: string,
     private réponseUtilisateur: boolean,
+    private readonly idCorrélation: string,
     private entrepôtRésultatTestVraiFaux: EntrepôtRésultatTestVraiFaux
   ) {
     super();
   }
 
-  protected async événementTestTerminé(idCorrélation: string, utilisateur: Utilisateur | undefined) {
+  protected async événementTestTerminé(utilisateur: Utilisateur | undefined) {
     const informationsUtilisateurs = await this.informationsUtilisateur(utilisateur);
 
     return new QuestionnaireVraiFauxTerminé({
-      idCorrélation,
+      idCorrélation: this.idCorrélation,
       ...informationsUtilisateurs,
     });
   }
@@ -38,10 +39,10 @@ export class ÉvaluateurRéponseVraiFaux extends ÉvaluateurRéponseMiniTest<Ré
     return this.entrepôtRésultatTestVraiFaux;
   }
 
-  protected async événementRéponseSoumise(idCorrélation: string, utilisateur: Utilisateur | undefined) {
+  protected async événementRéponseSoumise(utilisateur: Utilisateur | undefined) {
     const informationsUtilisateurs = await this.informationsUtilisateur(utilisateur);
     return new QuestionnaireVraiFauxRéponseSoumise({
-      idCorrélation,
+      idCorrélation: this.idCorrélation,
       idQuestion: this.idQuestion,
       réponseCorrecte: this.getRéponseCorrecte(this.réponseUtilisateur),
       ...informationsUtilisateurs,

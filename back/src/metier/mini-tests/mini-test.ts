@@ -16,16 +16,14 @@ export const estMiniTest = (valeur: unknown): valeur is MiniTest => {
 export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
   évalue = async ({
     busÉvénements,
-    idCorrélation,
     utilisateur,
     score,
   }: {
     busÉvénements: BusEvenements;
-    idCorrélation: string;
     utilisateur?: Utilisateur;
     score?: string;
   }) => {
-    const événementRéponseSoumise = await this.événementRéponseSoumise(idCorrélation, utilisateur);
+    const événementRéponseSoumise = await this.événementRéponseSoumise(utilisateur);
     if (événementRéponseSoumise) {
       await busÉvénements.publie(événementRéponseSoumise);
     }
@@ -35,19 +33,13 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
         await this.entrepôt().ajoute(this.créeRésultatTest(utilisateur, score));
       }
 
-      await busÉvénements.publie(await this.événementTestTerminé(idCorrélation, utilisateur));
+      await busÉvénements.publie(await this.événementTestTerminé(utilisateur));
     }
   };
 
-  protected abstract événementTestTerminé(
-    idCorrélation: string,
-    utilisateur: Utilisateur | undefined
-  ): Promise<EvenementDuBus>;
+  protected abstract événementTestTerminé(utilisateur: Utilisateur | undefined): Promise<EvenementDuBus>;
 
-  protected async événementRéponseSoumise(
-    _idCorrélation: string,
-    _utilisateur: Utilisateur | undefined
-  ): Promise<EvenementDuBus | undefined> {
+  protected async événementRéponseSoumise(_utilisateur: Utilisateur | undefined): Promise<EvenementDuBus | undefined> {
     return undefined;
   }
 

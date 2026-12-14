@@ -26,7 +26,6 @@ describe('Un évaluateur de réponse Exposition', () => {
     );
     await évaluateur.évalue({
       busÉvénements,
-      idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
       utilisateur,
     });
   };

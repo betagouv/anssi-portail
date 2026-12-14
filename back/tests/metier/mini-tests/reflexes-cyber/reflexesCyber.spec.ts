@@ -22,11 +22,11 @@ describe('Un évaluateur de réponse Réflexes Cyber', () => {
       'entreprise',
       'direction',
       'bon',
+      '01a0a561-2416-726f-84c5-7912f3dfb57e',
       entrepôtRésultatTestRéflexesCyber
     );
     return await évaluateur.évalue({
       busÉvénements,
-      idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
       utilisateur,
       score: '5/6',
     });
