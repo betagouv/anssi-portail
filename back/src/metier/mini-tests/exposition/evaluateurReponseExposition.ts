@@ -1,0 +1,45 @@
+import { FacteurAggravant, Secteur, TypeOrganisation } from '@metier/mini-tests/exposition/exposition.js';
+import { ÉvaluateurRéponseMiniTest } from '@metier/mini-tests/mini-test.js';
+import { EntrepôtRésultatTest } from '@metier/mini-tests/resultat-test/entrepotResultatTest.js';
+import { TestExpositionRéalisé } from '@bus/evenements/TestExpositionRealise.js';
+
+import { Utilisateur } from '../../utilisateur.js';
+import { EntrepôtRésultatTestExposition } from './entrepotResultatTestExposition.js';
+import { RésultatTestExposition } from './resultatTestExposition.js';
+
+export class ÉvaluateurRéponseExposition extends ÉvaluateurRéponseMiniTest<RésultatTestExposition> {
+  constructor(
+    private readonly typeOrganisation: TypeOrganisation,
+    private readonly secteur: Secteur,
+    private readonly facteursAggravant: FacteurAggravant[],
+    private readonly entrepôtRésultatTestExposition: EntrepôtRésultatTestExposition
+  ) {
+    super();
+  }
+
+  protected async événementTestTerminé(_idCorrélation: string, utilisateur: Utilisateur | undefined) {
+    const { email, codeRegion, codeSecteur, codeTrancheEffectif } = await this.informationsUtilisateur(utilisateur);
+
+    return new TestExpositionRéalisé(
+      this.typeOrganisation,
+      this.secteur,
+      this.facteursAggravant,
+      email,
+      codeRegion,
+      codeSecteur,
+      codeTrancheEffectif
+    );
+  }
+
+  protected créeRésultatTest(utilisateur: Utilisateur) {
+    return new RésultatTestExposition({ utilisateur });
+  }
+
+  protected entrepôt(): EntrepôtRésultatTest<RésultatTestExposition> {
+    return this.entrepôtRésultatTestExposition;
+  }
+
+  protected testFini() {
+    return true;
+  }
+}

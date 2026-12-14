@@ -1,11 +1,10 @@
+import { randomUUID } from 'node:crypto';
 import cors from 'cors';
 import { Router } from 'express';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { RésultatTestExposition } from '@metier/mini-tests/exposition/resultatTestExposition.js';
-import { Utilisateur } from '@metier/utilisateur.js';
-import { TestExpositionRéalisé } from '@bus/evenements/TestExpositionRealise.js';
+import { ÉvaluateurRéponseExposition } from '@metier/mini-tests/exposition/evaluateurReponseExposition.js';
 
 import { ConfigurationServeur } from '../../configurationServeur.js';
 import { valideCorpsRequete } from '../../zod.js';
@@ -27,23 +26,18 @@ export const ressourceTestsExposition = ({
     middleware.ajouteUtilisateurARequete(entrepotUtilisateur, adaptateurHachage),
     async (requête, réponse) => {
       const { typeOrganisation, secteur, facteursAggravant } = requête.body;
-      const utilisateur = requête.utilisateur as Utilisateur;
 
-      if (utilisateur) {
-        await entrepôtRésultatTestExposition.ajoute(new RésultatTestExposition({ utilisateur }));
-      }
-
-      await busEvenements.publie(
-        new TestExpositionRéalisé(
-          typeOrganisation,
-          secteur,
-          facteursAggravant,
-          utilisateur?.email,
-          await utilisateur?.codeRegion(),
-          await utilisateur?.codeSecteur(),
-          await utilisateur?.codeTrancheEffectif()
-        )
+      const évaluateur = new ÉvaluateurRéponseExposition(
+        typeOrganisation,
+        secteur,
+        facteursAggravant,
+        entrepôtRésultatTestExposition
       );
+      await évaluateur.évalue({
+        busÉvénements: busEvenements,
+        idCorrélation: randomUUID(),
+        utilisateur: requête.utilisateur,
+      });
       réponse.sendStatus(HttpStatusCode.Created);
     }
   );

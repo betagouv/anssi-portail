@@ -1,0 +1,76 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { ÉvaluateurRéponseExposition } from '@metier/mini-tests/exposition/evaluateurReponseExposition.js';
+import { TestExpositionRéalisé } from '@bus/evenements/TestExpositionRealise.js';
+
+import { fauxRapporteur } from '../../../api/fauxObjets.js';
+import { jeanneDupont } from '../../../api/objetsPretsALEmploi.js';
+import { fabriqueBusPourLesTests, MockBusEvenement } from '../../../bus/busPourLesTests.js';
+import { EntrepôtRésultatTestExpositionMémoire } from '../../../persistance/entrepotResultatTestExpositionMemoire.js';
+
+describe('Un évaluateur de réponse Exposition', () => {
+  let entrepôtRésultatTestExposition: EntrepôtRésultatTestExpositionMémoire;
+  let busÉvénements: MockBusEvenement;
+
+  beforeEach(() => {
+    entrepôtRésultatTestExposition = new EntrepôtRésultatTestExpositionMémoire();
+    busÉvénements = fabriqueBusPourLesTests(fauxRapporteur);
+  });
+
+  const évalue = async (utilisateur?: typeof jeanneDupont) => {
+    const évaluateur = new ÉvaluateurRéponseExposition(
+      'association',
+      'energie',
+      ['subco', 'rd'],
+      entrepôtRésultatTestExposition
+    );
+    await évaluateur.évalue({
+      busÉvénements,
+      idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
+      utilisateur,
+    });
+  };
+
+  describe('pour un utilisateur anonyme', () => {
+    it('publie l’événement de réalisation du test avec les réponses', async () => {
+      await évalue();
+
+      expect(busÉvénements.recupereEvenement(TestExpositionRéalisé)).toEqual({
+        typeOrganisation: 'association',
+        secteur: 'energie',
+        facteursAggravant: ['subco', 'rd'],
+        email: undefined,
+        codeRegion: undefined,
+        codeSecteur: undefined,
+        codeTrancheEffectif: undefined,
+      });
+    });
+
+    it('n’entrepose pas de résultat', async () => {
+      await évalue();
+
+      expect(await entrepôtRésultatTestExposition.taille()).toBe(0);
+    });
+  });
+
+  describe('pour un utilisateur connecté', () => {
+    it('enrichit l’événement avec les données utilisateur', async () => {
+      await évalue(jeanneDupont);
+
+      const événement = busÉvénements.recupereEvenement(TestExpositionRéalisé);
+      expect(événement?.email).toBe('jeanne.dupont@user.com');
+      expect(événement?.codeSecteur).toBe('A');
+      expect(événement?.codeRegion).toBe('FR-971');
+      expect(événement?.codeTrancheEffectif).toBe('11');
+    });
+
+    it('entrepose la réalisation du test avec sa date', async () => {
+      await évalue(jeanneDupont);
+
+      expect(await entrepôtRésultatTestExposition.taille()).toBe(1);
+      const résultat = (await entrepôtRésultatTestExposition.tous())[0];
+      expect(résultat.utilisateur.email).toBe(jeanneDupont.email);
+      expect(résultat.dateRealisation).toBeInstanceOf(Date);
+    });
+  });
+});
