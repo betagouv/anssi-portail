@@ -70,6 +70,15 @@ describe('La ressource des tests d’exposition', () => {
       });
     });
 
+    it('accepte une requête sans secteur', async () => {
+      const réponse = await request(serveur)
+        .post('/api/mini-tests/exposition/tests')
+        .send({ typeOrganisation: 'collectivite', facteursAggravant: [] });
+
+      expect(réponse.status).toBe(HttpStatusCode.Created);
+      expect(busEvenements.recupereEvenement(TestExpositionRéalisé)?.secteur).toBeUndefined();
+    });
+
     describe('venant d’un utilisateur connu', () => {
       let cookie: string;
 
