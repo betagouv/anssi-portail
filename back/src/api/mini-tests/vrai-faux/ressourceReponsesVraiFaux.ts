@@ -35,11 +35,11 @@ export const ressourceRéponsesVraiFaux = ({
         toutesLesQuestions,
         requête.body.idQuestion,
         requête.body.réponseUtilisateur,
+        requête.body.idCorrélation,
         entrepôtRésultatTestVraiFaux
       );
       await évaluateur.évalue({
         busÉvénements: busEvenements,
-        idCorrélation: requête.body.idCorrélation,
         utilisateur: requête.utilisateur,
         score: requête.body.score,
       });

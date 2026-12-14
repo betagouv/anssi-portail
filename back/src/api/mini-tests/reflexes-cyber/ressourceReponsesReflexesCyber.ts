@@ -35,11 +35,11 @@ export const ressourceRéponsesRéflexesCyber = ({
           requête.body.idScénario,
           requête.body.idRôle,
           requête.body.réflexe,
+          requête.body.idCorrélation,
           entrepôtRésultatTestRéflexesCyber
         );
         await évaluateur.évalue({
           busÉvénements: busEvenements,
-          idCorrélation: requête.body.idCorrélation,
           utilisateur: requête.utilisateur,
           score: requête.body.score,
         });

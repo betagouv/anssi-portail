@@ -27,6 +27,7 @@ describe('Un évaluateur de réponse vrai-faux', () => {
       [questionVraieFaussePME, new ConstructeurDeQuestionVraieFausse().avecLIdQuestion('dernièreQuestion').construis()],
       idQuestion,
       réponseUtilisateur,
+      'idCorrélation',
       entrepôtRésultatTestVraiFaux
     );
   }
@@ -37,7 +38,6 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         const évaluateur = créeÉvaluateur('idQuestion1', false);
         await évaluateur.évalue({
           busÉvénements,
-          idCorrélation: 'idCorrélation',
           score: '4/6',
         });
 
@@ -57,7 +57,6 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         const évaluateur = créeÉvaluateur('idQuestion1', true);
         await évaluateur.évalue({
           busÉvénements,
-          idCorrélation: 'idCorrélation',
           score: '4/6',
         });
 
@@ -78,7 +77,6 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         await expect(
           évaluateur.évalue({
             busÉvénements,
-            idCorrélation: 'idCorrélation',
             score: '4/6',
           })
         ).rejects.toMatchObject({ message: 'réponse à une question inconnue : idInconnu' });
@@ -89,7 +87,6 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         const évaluateur = créeÉvaluateur('dernièreQuestion', true);
         await évaluateur.évalue({
           busÉvénements,
-          idCorrélation: 'idCorrélation',
           score: '4/6',
         });
 
@@ -102,7 +99,6 @@ describe('Un évaluateur de réponse vrai-faux', () => {
 
         await évaluateur.évalue({
           busÉvénements,
-          idCorrélation: 'idCorrélation',
           score: '4/6',
         });
 
@@ -113,7 +109,6 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         const évaluateur = créeÉvaluateur('dernièreQuestion', true);
         await évaluateur.évalue({
           busÉvénements,
-          idCorrélation: 'idCorrélation',
           score: '1/6',
         });
 
@@ -126,7 +121,6 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         const évaluateur = créeÉvaluateur('idQuestion1', false);
         await évaluateur.évalue({
           busÉvénements,
-          idCorrélation: 'idCorrélation',
           utilisateur: jeanneDupont,
           score: '4/6',
         });
@@ -142,7 +136,6 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         const évaluateur = créeÉvaluateur('dernièreQuestion', true);
         await évaluateur.évalue({
           busÉvénements,
-          idCorrélation: 'idCorrélation',
           utilisateur: jeanneDupont,
           score: '6/6',
         });
@@ -158,7 +151,6 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         const évaluateur = créeÉvaluateur('dernièreQuestion', true);
         await évaluateur.évalue({
           busÉvénements,
-          idCorrélation: 'idCorrélation',
           utilisateur: jeanneDupont,
           score: '1/6',
         });

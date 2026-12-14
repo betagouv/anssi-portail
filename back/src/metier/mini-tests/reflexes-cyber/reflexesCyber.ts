@@ -19,15 +19,16 @@ export class ÉvaluateurRéponseRéflexesCyber extends ÉvaluateurRéponseMiniTe
     private idScénario: Scénario,
     private idRôle: Rôle,
     private réflexe: Réflexe,
+    private readonly idCorrélation: string,
     private entrepôtRésultatTestRéflexesCyber: EntrepôtRésultatTestRéflexesCyber
   ) {
     super();
   }
-  protected async événementTestTerminé(idCorrélation: string, utilisateur: Utilisateur | undefined) {
+  protected async événementTestTerminé(utilisateur: Utilisateur | undefined) {
     const informationsUtilisateurs = await this.informationsUtilisateur(utilisateur);
 
     return new SimulationRéflexesCyberTerminé({
-      idCorrélation,
+      idCorrélation: this.idCorrélation,
       idScénario: this.idScénario,
       idRôle: this.idRôle,
       ...informationsUtilisateurs,
@@ -45,10 +46,10 @@ export class ÉvaluateurRéponseRéflexesCyber extends ÉvaluateurRéponseMiniTe
     return this.entrepôtRésultatTestRéflexesCyber;
   }
 
-  protected async événementRéponseSoumise(idCorrélation: string, utilisateur: Utilisateur | undefined) {
+  protected async événementRéponseSoumise(utilisateur: Utilisateur | undefined) {
     const informationsUtilisateurs = await this.informationsUtilisateur(utilisateur);
     return new SimulationRéflexesCyberRéponseSoumise({
-      idCorrélation,
+      idCorrélation: this.idCorrélation,
       idScénario: this.idScénario,
       idRôle: this.idRôle,
       numéroÉvènement: this.numéroÉvènement,

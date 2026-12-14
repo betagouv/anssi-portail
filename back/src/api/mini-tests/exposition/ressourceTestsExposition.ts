@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import cors from 'cors';
 import { Router } from 'express';
 
@@ -35,7 +34,6 @@ export const ressourceTestsExposition = ({
       );
       await évaluateur.évalue({
         busÉvénements: busEvenements,
-        idCorrélation: randomUUID(),
         utilisateur: requête.utilisateur,
       });
       réponse.sendStatus(HttpStatusCode.Created);

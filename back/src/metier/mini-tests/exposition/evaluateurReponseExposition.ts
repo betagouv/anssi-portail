@@ -17,7 +17,7 @@ export class ÉvaluateurRéponseExposition extends ÉvaluateurRéponseMiniTest<R
     super();
   }
 
-  protected async événementTestTerminé(_idCorrélation: string, utilisateur: Utilisateur | undefined) {
+  protected async événementTestTerminé(utilisateur: Utilisateur | undefined) {
     const { email, codeRegion, codeSecteur, codeTrancheEffectif } = await this.informationsUtilisateur(utilisateur);
 
     return new TestExpositionRéalisé(
