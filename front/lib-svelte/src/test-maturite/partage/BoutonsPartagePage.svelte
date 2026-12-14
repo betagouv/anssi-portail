@@ -51,7 +51,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../assets/styles/responsive' as *;
   .partage {
     @include a-partir-de(lg) {
       width: 152px;

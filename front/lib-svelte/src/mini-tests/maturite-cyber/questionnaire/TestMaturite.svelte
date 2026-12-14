@@ -11,13 +11,13 @@
   import Etapier from '@ui/Etapier.svelte';
   import Lien from '@ui/Lien.svelte';
 
+  import { enregistreIdResultatTestPourRevendication } from '../../../test-maturite/resultats/resultatTest';
+  import SelectRegion from '../../../test-maturite/selecteurs/SelectRegion.svelte';
+  import SelectSecteurActivite from '../../../test-maturite/selecteurs/SelectSecteurActivite.svelte';
+  import SelectTailleOrganisation from '../../../test-maturite/selecteurs/SelectTailleOrganisation.svelte';
+  import ResultatsTestMaturite from '../resultats-individuels/ResultatsTestMaturite.svelte';
   import IntroductionTestMaturite from './IntroductionTestMaturite.svelte';
-  import ResultatsTestMaturite from './ResultatsTestMaturite.svelte';
-  import { enregistreIdResultatTestPourRevendication } from './resultatTest';
-  import SelectRegion from './SelectRegion.svelte';
-  import SelectSecteurActivite from './SelectSecteurActivite.svelte';
-  import SelectTailleOrganisation from './SelectTailleOrganisation.svelte';
-  import { questionnaireStore, resultatsQuestionnaire } from './stores/questionnaire.store';
+  import { questionnaireStore, resultatsQuestionnaire } from './questionnaire.store';
   import { etapesTestMaturite } from './TestMaturite.donnees';
 
   interface Props {

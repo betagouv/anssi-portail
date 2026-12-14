@@ -4,9 +4,9 @@
   import Accordeon from '@ui/Accordeon.svelte';
   import { arrondisAuCentieme } from '@utils/arrondis';
 
-  import type { SerieRadar } from './Serie';
-  import { rubriques } from './TestMaturite.donnees';
-  import type { IdRubrique } from './TestMaturite.type';
+  import type { SerieRadar } from '../../../../test-maturite/graphiques/Serie';
+  import type { IdRubrique } from '../../../../test-maturite/TestMaturite.type';
+  import { rubriques } from '../../questionnaire/TestMaturite.donnees';
 
   interface Props {
     series: SerieRadar[];
@@ -48,7 +48,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../../assets/styles/responsive' as *;
 
   .legende {
     display: none;

@@ -8,10 +8,10 @@
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
 
-  import ComparaisonTest from './ComparaisonTest.svelte';
-  import HistoriqueTests from './HistoriqueTests.svelte';
+  import ComparaisonTest from './comparaison/ComparaisonTest.svelte';
+  import HistoriqueTests from './historique/HistoriqueTests.svelte';
+  import ResultatsMonOrganisation from './organisation/ResultatsMonOrganisation.svelte';
   import PropositionRefaireTest from './PropositionRefaireTest.svelte';
-  import ResultatsMonOrganisation from './ResultatsMonOrganisation.svelte';
 
   const clesOnglet = ['#votre-organisation', '#comparaison', '#historique'] as const;
   type CleOnglet = (typeof clesOnglet)[number];

@@ -4,9 +4,9 @@
   import { niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
   import { récupèreStatistiquesMSC, type Statistiques } from '@passerelles/statistiquesMSC';
 
-  import GraphiqueAnneau from './GraphiqueAnneau.svelte';
-  import LegendeLigne from './LegendeLigne.svelte';
-  import { pourcentagesSerie, type Serie } from './Serie';
+  import GraphiqueAnneau from './graphiques/GraphiqueAnneau.svelte';
+  import LegendeLigne from './graphiques/LegendeLigne.svelte';
+  import { pourcentagesSerie, type Serie } from './graphiques/Serie';
 
   let serie: Serie = $state([]);
 

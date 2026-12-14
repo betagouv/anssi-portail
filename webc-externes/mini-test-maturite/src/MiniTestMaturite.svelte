@@ -6,7 +6,7 @@
 />
 
 <script lang="ts">
-  import TestMaturite from '@anssi-portail/svelte/src/test-maturite/TestMaturite.svelte';
+  import TestMaturite from '@anssi-portail/svelte/src/mini-tests/maturite-cyber/questionnaire/TestMaturite.svelte';
 
   const urlBase = import.meta.env.VITE_API_URL;
 </script>

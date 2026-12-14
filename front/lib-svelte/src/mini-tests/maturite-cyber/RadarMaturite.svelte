@@ -3,8 +3,8 @@
   import { arrondisAuCentieme } from '@utils/arrondis';
   import { détecteMédia, requêteMédiaPetitÉcran } from '@utils/rendu.svelte';
 
-  import type { SerieRadar } from './Serie';
-  import { rubriques } from './TestMaturite.donnees';
+  import type { SerieRadar } from '../../test-maturite/graphiques/Serie';
+  import { rubriques } from './questionnaire/TestMaturite.donnees';
 
   interface Props {
     series: SerieRadar[];
@@ -136,7 +136,7 @@
 </div>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../assets/styles/responsive' as *;
 
   .serie:hover {
     stroke-width: 5;

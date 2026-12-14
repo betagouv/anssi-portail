@@ -4,14 +4,14 @@
 
   import { niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
   import { récupèreStatistiquesMSC, type Statistiques } from '@passerelles/statistiquesMSC';
-  import GraphiqueAnneau from '@test-maturite/GraphiqueAnneau.svelte';
-  import LegendeAnneau from '@test-maturite/LegendeAnneau.svelte';
-  import type { RepartitionResultatsTestPourUnNiveau } from '@test-maturite/ResultatsTest.type';
-  import { construisSerie } from '@test-maturite/resultatTest';
-  import SelectRegion from '@test-maturite/SelectRegion.svelte';
-  import SelectSecteurActivite from '@test-maturite/SelectSecteurActivite.svelte';
-  import SelectTailleOrganisation from '@test-maturite/SelectTailleOrganisation.svelte';
-  import type { Serie } from '@test-maturite/Serie';
+  import GraphiqueAnneau from '@test-maturite/graphiques/GraphiqueAnneau.svelte';
+  import LegendeAnneau from '@test-maturite/graphiques/LegendeAnneau.svelte';
+  import type { Serie } from '@test-maturite/graphiques/Serie';
+  import type { RepartitionResultatsTestPourUnNiveau } from '@test-maturite/resultats/ResultatsTest.type';
+  import { construisSerie } from '@test-maturite/resultats/resultatTest';
+  import SelectRegion from '@test-maturite/selecteurs/SelectRegion.svelte';
+  import SelectSecteurActivite from '@test-maturite/selecteurs/SelectSecteurActivite.svelte';
+  import SelectTailleOrganisation from '@test-maturite/selecteurs/SelectTailleOrganisation.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import Heros from '@ui/Heros.svelte';
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';

@@ -1,6 +1,6 @@
 import { hydrate } from 'svelte';
 
-import TestMaturite from '@test-maturite/TestMaturite.svelte';
+import TestMaturite from '@mini-tests/maturite-cyber/questionnaire/TestMaturite.svelte';
 
 hydrate(TestMaturite, {
   target: document.getElementById('test-maturite')!,
