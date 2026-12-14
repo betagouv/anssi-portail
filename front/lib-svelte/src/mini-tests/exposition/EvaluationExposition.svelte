@@ -1,15 +1,16 @@
 <script lang="ts">
-  import EncartPromotionParcoursBasique from '@parcours-securisation/EncartPromotionParcoursBasique.svelte';
-  import TagProgrammeGratuit from '@parcours-securisation/TagProgrammeGratuit.svelte';
-  import EncartInvitationARenforcerCybersecurite from '@test-maturite/EncartInvitationARenforcerCybersecurite.svelte';
+  import { DsfrTag } from '@lab-anssi/ui-kit';
+
+  import RésultatMiniTest from '@mini-tests/resultat-mini-test/ResultatMiniTest.svelte';
   import PartageTest from '@test-maturite/PartageTest.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
-  import Notice from '@ui/Notice.svelte';
 
   import CarteRisqueExposition from './CarteRisqueExposition.svelte';
   import type { MenaceEvaluee } from './expositionCyberattaques';
 
   const { menaces, mode, urlBase = '' }: { menaces: MenaceEvaluee[]; mode?: 'autonome'; urlBase?: string } = $props();
+  const idÉvaluation = $props.id();
+  const ancreRisque = (id: MenaceEvaluee['id']) => `${idÉvaluation}-risque-${id}`;
 </script>
 
 {#if mode === 'autonome'}
@@ -24,38 +25,34 @@
 {/if}
 
 {#snippet conteneur()}
+  <RésultatMiniTest promotionParcours="allégé" {mode} {urlBase}>
+    <div class="conteneur-score">
+      <img src={`${urlBase}/assets/images/attention.svg`} alt="" />
+      <h2 class="fr-h6">Votre organisation présente des facteurs d'exposition aux cyber&shy;attaques</h2>
+      <div class="badges">
+        {#each menaces as menace (menace.id)}
+          <DsfrTag
+            label={menace.nom}
+            size="sm"
+            type="clickable"
+            accent="pink-macaron"
+            href={`#${ancreRisque(menace.id)}`}
+          ></DsfrTag>
+        {/each}
+      </div>
+    </div>
+  </RésultatMiniTest>
   <dsfr-container class="conteneur">
     <div class="résultats">
-      <Notice
-        type="attention"
-        estRejetable={false}
-        aUneIcone
-        titre="Votre organisation présente des facteurs d’exposition aux cyberattaques"
-      />
-
-      <h2>Détail des risques</h2>
+      <h2 class="fr-h4">Détail des risques</h2>
       <div class="grille-cartes">
         {#each menaces as menace (menace.id)}
-          <CarteRisqueExposition {menace} {urlBase} />
+          <CarteRisqueExposition ancre={ancreRisque(menace.id)} {menace} {urlBase} />
         {/each}
       </div>
     </div>
   </dsfr-container>
 {/snippet}
-
-<EncartInvitationARenforcerCybersecurite />
-<section class="section-parcours-basique">
-  <EncartPromotionParcoursBasique
-    titre="12 mesures simples pour protéger votre organisation contre les cyberattaques"
-    description="Accédez à 12 mesures simples pour protéger dès maintenant votre organisation contre les cyberattaques et prendre votre Cyberdépart&#8239;! 🚀"
-    {mode}
-    {urlBase}
-  >
-    {#snippet tags()}
-      <TagProgrammeGratuit />
-    {/snippet}
-  </EncartPromotionParcoursBasique>
-</section>
 
 {#if mode !== 'autonome'}
   <PartageTest
@@ -81,9 +78,43 @@
   @use '../../../../assets/styles/responsive' as *;
   @use '../../../../assets/styles/grille' as *;
 
+  .conteneur-score {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    text-align: center;
+
+    @include a-partir-de(lg) {
+      height: 100%;
+      justify-content: center;
+    }
+
+    h2 {
+      color: var(--text-default-warning, #b34000);
+      margin-bottom: 0.5rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+
+      align-items: center;
+
+      @include a-partir-de(sm) {
+        text-wrap: nowrap;
+        flex-wrap: wrap;
+        justify-content: center;
+        flex-direction: row;
+      }
+    }
+  }
+
   dsfr-container {
     &.conteneur {
       display: block;
+      margin-top: 2rem;
       margin-bottom: 2rem;
     }
   }
@@ -110,12 +141,6 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
-  }
-
-  .section-parcours-basique {
-    background-color: var(--background-alt-yellow-moutarde);
-    padding-block: 6rem;
-    margin-top: 3.5rem;
   }
 
   .note-source {
