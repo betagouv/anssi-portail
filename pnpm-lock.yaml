@@ -403,7 +403,7 @@ importers:
         version: 4.14.1(playwright-core@1.65.2)
       '@electric-sql/pglite':
         specifier: ^0.6.0
-        version: 0.6.1
+        version: 0.6.2
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.2
@@ -448,7 +448,7 @@ importers:
         version: 0.6.1
       knex-pglite:
         specifier: ^0.14.0
-        version: 0.14.0(@electric-sql/pglite@0.6.1)(knex@3.3.0(pg@8.23.1)(supports-color@11.0.0))
+        version: 0.14.0(@electric-sql/pglite@0.6.2)(knex@3.3.0(pg@8.23.1)(supports-color@11.0.0))
       node-mocks-http:
         specifier: ^1.17.2
         version: 1.18.1(@types/express@5.0.6)(@types/node@26.6.11)
@@ -964,8 +964,8 @@ packages:
     resolution: {integrity: sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA==}
     engines: {node: '>=20.19.0'}
 
-  '@electric-sql/pglite@0.6.1':
-    resolution: {integrity: sha512-vdKk6mgzw8uqouCyPa20eNhPafF1OI5LXTvdWBj2plJhDHT2j5ohDdVdZUClJrWwU5MZZB018z68qZec/JmjRw==}
+  '@electric-sql/pglite@0.6.2':
+    resolution: {integrity: sha512-YsK+TkngVxQ203VMfHSJYiIYMkHsLVVSRvzxead0DC9EiMePMNUZ701kloy1iPdsUtLXo+UPorguqfC5UKTn2Q==}
 
   '@emnapi/core@2.0.0-beta.3':
     resolution: {integrity: sha512-KA+gOBtbifRATmUa/Gpf5C2B2EJ0r4brHUT3XSgACeHREcuiObXH56xd+B3fFsEFbUT04VBEe6MuZiCtMp0tQg==}
@@ -5660,7 +5660,7 @@ snapshots:
 
   '@csstools/css-tokenizer@4.0.3': {}
 
-  '@electric-sql/pglite@0.6.1': {}
+  '@electric-sql/pglite@0.6.2': {}
 
   '@emnapi/core@2.0.0-beta.3':
     dependencies:
@@ -8178,9 +8178,9 @@ snapshots:
 
   kind-of@6.0.3: {}
 
-  knex-pglite@0.14.0(@electric-sql/pglite@0.6.1)(knex@3.3.0(pg@8.23.1)(supports-color@11.0.0)):
+  knex-pglite@0.14.0(@electric-sql/pglite@0.6.2)(knex@3.3.0(pg@8.23.1)(supports-color@11.0.0)):
     dependencies:
-      '@electric-sql/pglite': 0.6.1
+      '@electric-sql/pglite': 0.6.2
       knex: 3.3.0(pg@8.23.1)(supports-color@11.0.0)
 
   knex@3.3.0(pg@8.23.1)(supports-color@11.0.0):
