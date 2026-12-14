@@ -10,7 +10,7 @@ import { RésultatTestExposition } from './resultatTestExposition.js';
 export class ÉvaluateurRéponseExposition extends ÉvaluateurRéponseMiniTest<RésultatTestExposition> {
   constructor(
     private readonly typeOrganisation: TypeOrganisation,
-    private readonly secteur: Secteur,
+    private readonly secteur: Secteur | undefined,
     private readonly facteursAggravant: FacteurAggravant[],
     private readonly entrepôtRésultatTestExposition: EntrepôtRésultatTestExposition
   ) {
