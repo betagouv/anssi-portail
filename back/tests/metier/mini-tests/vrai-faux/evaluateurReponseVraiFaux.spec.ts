@@ -1,7 +1,7 @@
 import { validate as uuidValidate } from 'uuid';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { QuestionnaireVraiFaux } from '@metier/mini-tests/vrai-faux/questionnaireVraiFaux.js';
+import { ÉvaluateurRéponseVraiFaux } from '@metier/mini-tests/vrai-faux/evaluateurReponseVraiFaux.js';
 import { QuestionnaireVraiFauxRéponseSoumise } from '@bus/evenements/questionnaireVraiFauxReponseSoumise.js';
 import { QuestionnaireVraiFauxTerminé } from '@bus/evenements/questionnaireVraiFauxTermine.js';
 
@@ -11,7 +11,7 @@ import { jeanneDupont, questionVraieFaussePME } from '../../../api/objetsPretsAL
 import { fabriqueBusPourLesTests, MockBusEvenement } from '../../../bus/busPourLesTests.js';
 import { EntrepôtRésultatTestVraiFauxMémoire } from '../../../persistance/entrepotResultatTestVraiFauxMemoire.js';
 
-describe('Un questionnaire vrai-faux', () => {
+describe('Un évaluateur de réponse vrai-faux', () => {
   let entrepôtRésultatTestVraiFaux: EntrepôtRésultatTestVraiFauxMémoire;
 
   let busÉvénements: MockBusEvenement;
@@ -22,8 +22,8 @@ describe('Un questionnaire vrai-faux', () => {
     busÉvénements = fabriqueBusPourLesTests(fauxRapporteur);
   });
 
-  function creeQuestionnaire(idQuestion: string, réponseUtilisateur: boolean) {
-    return new QuestionnaireVraiFaux(
+  function créeÉvaluateur(idQuestion: string, réponseUtilisateur: boolean) {
+    return new ÉvaluateurRéponseVraiFaux(
       [questionVraieFaussePME, new ConstructeurDeQuestionVraieFausse().avecLIdQuestion('dernièreQuestion').construis()],
       idQuestion,
       réponseUtilisateur,
@@ -34,8 +34,8 @@ describe('Un questionnaire vrai-faux', () => {
   describe("lors de l'évaluation d'une réponse", () => {
     describe('anonyme', () => {
       it('reconnait une bonne réponse', async () => {
-        const questionnaire = creeQuestionnaire('idQuestion1', false);
-        await questionnaire.évalue({
+        const évaluateur = créeÉvaluateur('idQuestion1', false);
+        await évaluateur.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
           score: '4/6',
@@ -54,8 +54,8 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it('reconnait une mauvaise réponse', async () => {
-        const questionnaire = creeQuestionnaire('idQuestion1', true);
-        await questionnaire.évalue({
+        const évaluateur = créeÉvaluateur('idQuestion1', true);
+        await évaluateur.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
           score: '4/6',
@@ -74,9 +74,9 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it('lève une erreur si la question est inconnue', async () => {
-        const questionnaire = creeQuestionnaire('idInconnu', true);
+        const évaluateur = créeÉvaluateur('idInconnu', true);
         await expect(
-          questionnaire.évalue({
+          évaluateur.évalue({
             busÉvénements,
             idCorrélation: 'idCorrélation',
             score: '4/6',
@@ -85,9 +85,9 @@ describe('Un questionnaire vrai-faux', () => {
         expect(busÉvénements.naPasRecuDEvenement(QuestionnaireVraiFauxRéponseSoumise)).toBeTruthy();
       });
 
-      it('signale la complétion du questionnaire si la réponse cible la dernière question', async () => {
-        const questionnaire = creeQuestionnaire('dernièreQuestion', true);
-        await questionnaire.évalue({
+      it('signale la complétion de l’évaluateur si la réponse cible la dernière question', async () => {
+        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
+        await évaluateur.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
           score: '4/6',
@@ -97,10 +97,10 @@ describe('Un questionnaire vrai-faux', () => {
         expect(événement?.idCorrélation).toBe('idCorrélation');
       });
 
-      it('ne signale pas la complétion du questionnaire si la réponse ne cible pas la dernière question', async () => {
-        const questionnaire = creeQuestionnaire(questionVraieFaussePME.idQuestion, true);
+      it('ne signale pas la complétion du évaluateur si la réponse ne cible pas la dernière question', async () => {
+        const évaluateur = créeÉvaluateur(questionVraieFaussePME.idQuestion, true);
 
-        await questionnaire.évalue({
+        await évaluateur.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
           score: '4/6',
@@ -110,8 +110,8 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it("n'entrepose pas la complétion du test", async () => {
-        const questionnaire = creeQuestionnaire('dernièreQuestion', true);
-        await questionnaire.évalue({
+        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
+        await évaluateur.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
           score: '1/6',
@@ -123,8 +123,8 @@ describe('Un questionnaire vrai-faux', () => {
 
     describe("venant d'un utilisateur connecté", () => {
       it("enrichit l'événement de réponse avec les données utilisateur", async () => {
-        const questionnaire = creeQuestionnaire('idQuestion1', false);
-        await questionnaire.évalue({
+        const évaluateur = créeÉvaluateur('idQuestion1', false);
+        await évaluateur.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
           utilisateur: jeanneDupont,
@@ -138,9 +138,9 @@ describe('Un questionnaire vrai-faux', () => {
         expect(événement?.codeTrancheEffectif).toBe('11');
       });
 
-      it("enrichit l'événement de complétion du questionnaire avec les données utilisateur", async () => {
-        const questionnaire = creeQuestionnaire('dernièreQuestion', true);
-        await questionnaire.évalue({
+      it("enrichit l'événement de complétion de l’évaluateur avec les données utilisateur", async () => {
+        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
+        await évaluateur.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
           utilisateur: jeanneDupont,
@@ -155,8 +155,8 @@ describe('Un questionnaire vrai-faux', () => {
       });
 
       it('entrepose la complétion du test avec son score', async () => {
-        const questionnaire = creeQuestionnaire('dernièreQuestion', true);
-        await questionnaire.évalue({
+        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
+        await évaluateur.évalue({
           busÉvénements,
           idCorrélation: 'idCorrélation',
           utilisateur: jeanneDupont,

@@ -8,7 +8,7 @@ import { EntrepôtRésultatTestVraiFaux } from './entrepotResultatTestVraiFaux.j
 import { QuestionVraieFausse } from './questionVraieFausse.js';
 import { RésultatTestVraiFaux } from './resultatTestVraiFaux.js';
 
-export class QuestionnaireVraiFaux extends ÉvaluateurRéponseMiniTest<RésultatTestVraiFaux> {
+export class ÉvaluateurRéponseVraiFaux extends ÉvaluateurRéponseMiniTest<RésultatTestVraiFaux> {
   constructor(
     private readonly questions: QuestionVraieFausse[],
     private idQuestion: string,

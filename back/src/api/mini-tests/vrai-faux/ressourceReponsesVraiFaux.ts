@@ -4,7 +4,7 @@ import z from 'zod';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { QuestionnaireVraiFaux } from '@metier/mini-tests/vrai-faux/questionnaireVraiFaux.js';
+import { ÉvaluateurRéponseVraiFaux } from '@metier/mini-tests/vrai-faux/evaluateurReponseVraiFaux.js';
 
 import { ConfigurationServeur } from '../../configurationServeur.js';
 import { filetRouteAsynchrone } from '../../middlewares/middleware.js';
@@ -31,13 +31,13 @@ export const ressourceRéponsesVraiFaux = ({
     filetRouteAsynchrone(async (requête: CorpsDeRequeteTypee<z.output<typeof schemaPostRéponsesVraiFaux>>, reponse) => {
       const toutesLesQuestions = await entrepôtQuestionVraieFausse.tous();
 
-      const questionnaire = new QuestionnaireVraiFaux(
+      const évaluateur = new ÉvaluateurRéponseVraiFaux(
         toutesLesQuestions,
         requête.body.idQuestion,
         requête.body.réponseUtilisateur,
         entrepôtRésultatTestVraiFaux
       );
-      await questionnaire.évalue({
+      await évaluateur.évalue({
         busÉvénements: busEvenements,
         idCorrélation: requête.body.idCorrélation,
         utilisateur: requête.utilisateur,
