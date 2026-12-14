@@ -24,7 +24,11 @@
   );
 
   const vignetteAnimée = $derived.by(async () => {
-    return (await vignettesAnimées[`./animation/mesures/Mesure${mesure.id.replaceAll('.', '')}.svelte`]?.())?.default;
+    try {
+      return (await vignettesAnimées[`./animation/mesures/Mesure${mesure.id.replaceAll('.', '')}.svelte`]?.())?.default;
+    } catch {
+      // On se rabat sur une vignette figée, on ignore les erreurs de chargement qui peuvent survenir
+    }
   });
 </script>
 
