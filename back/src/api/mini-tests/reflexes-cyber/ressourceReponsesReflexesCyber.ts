@@ -4,7 +4,7 @@ import z from 'zod';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { RéflexesCyber } from '@metier/mini-tests/reflexes-cyber/reflexesCyber.js';
+import { ÉvaluateurRéponseRéflexesCyber } from '@metier/mini-tests/reflexes-cyber/reflexesCyber.js';
 
 import { ConfigurationServeur } from '../../configurationServeur.js';
 import { filetRouteAsynchrone } from '../../middlewares/middleware.js';
@@ -30,14 +30,14 @@ export const ressourceRéponsesRéflexesCyber = ({
     middleware.ajouteUtilisateurARequete(entrepotUtilisateur, adaptateurHachage),
     filetRouteAsynchrone(
       async (requête: CorpsDeRequeteTypee<z.output<typeof schemaPostRéponsesRéflexesCyber>>, reponse) => {
-        const simulation = new RéflexesCyber(
+        const évaluateur = new ÉvaluateurRéponseRéflexesCyber(
           requête.body.numéroÉvènement,
           requête.body.idScénario,
           requête.body.idRôle,
           requête.body.réflexe,
           entrepôtRésultatTestRéflexesCyber
         );
-        await simulation.évalue({
+        await évaluateur.évalue({
           busÉvénements: busEvenements,
           idCorrélation: requête.body.idCorrélation,
           utilisateur: requête.utilisateur,

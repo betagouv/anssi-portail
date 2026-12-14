@@ -11,7 +11,7 @@ export type Scénario = 'entreprise' | 'collectivité';
 export type Rôle = 'direction' | 'si' | 'communication' | 'juridique' | 'rh' | 'relations';
 export type Réflexe = 'bon' | 'mauvais' | 'aucun';
 
-export class RéflexesCyber extends ÉvaluateurRéponseMiniTest<RésultatTestRéflexesCyber> {
+export class ÉvaluateurRéponseRéflexesCyber extends ÉvaluateurRéponseMiniTest<RésultatTestRéflexesCyber> {
   private readonly NUMÉRO_ÉVÉNEMENT_FIN_SIMULATION = 6;
 
   constructor(
