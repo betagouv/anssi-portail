@@ -61,186 +61,30 @@ describe('La ressource qui gère les résultats de test de maturité', () => {
       expect(reponse.status).toBe(HttpStatusCode.Created);
     });
 
-    describe('concernant la publication des evenements', () => {
-      it('publie un évènement du bus TestRealise', async () => {
-        await request(serveur)
-          .post('/api/resultats-test')
-          .send({
-            region: 'FR-NOR',
-            secteur: 'J',
-            tailleOrganisation: '51',
-            reponses: {
-              'prise-en-compte-risque': 2,
-              pilotage: 3,
-              budget: 5,
-              'ressources-humaines': 3,
-              'adoption-solutions': 2,
-              posture: 3,
-            },
-          });
-
-        busEvenements.aRecuUnEvenement(TestRealise);
-        const evenement = busEvenements.recupereEvenement(TestRealise);
-        expect(evenement!.region).toBe('FR-NOR');
-        expect(evenement!.secteur).toBe('J');
-        expect(evenement!.tailleOrganisation).toBe('51');
-        expect(evenement!.reponses).toEqual({
-          'prise-en-compte-risque': 2,
-          pilotage: 3,
-          budget: 5,
-          'ressources-humaines': 3,
-          'adoption-solutions': 2,
-          posture: 3,
-        });
-      });
-
-      it('publie un évènement du bus TestRealise avec un code de session de groupe ', async () => {
-        await request(serveur)
-          .post('/api/resultats-test')
-          .send({
-            region: 'FR-NOR',
-            secteur: 'J',
-            tailleOrganisation: '51',
-            reponses: {
-              'prise-en-compte-risque': 2,
-              pilotage: 3,
-              budget: 5,
-              'ressources-humaines': 3,
-              'adoption-solutions': 2,
-              posture: 3,
-            },
-            codeSessionGroupe: 'ABC2ED',
-          });
-
-        busEvenements.aRecuUnEvenement(TestRealise);
-        const evenement = busEvenements.recupereEvenement(TestRealise);
-        expect(evenement!.codeSessionGroupe).toBe('ABC2ED');
-      });
-    });
-
-    describe("lorsque l'utilisateur est connecte", () => {
-      let cookie: string;
-
-      beforeEach(() => {
-        cookie = encodeSession({ email: jeanneDupont.email, token: 'valide' });
-      });
-
-      it("sauvegarde le résultat de test avec l'email de l'utilisateur", async () => {
-        await request(serveur)
-          .post('/api/resultats-test')
-          .set('Cookie', [cookie])
-          .send({
-            region: 'FR-NOR',
-            secteur: 'J',
-            tailleOrganisation: '51',
-            reponses: {
-              'prise-en-compte-risque': 2,
-              pilotage: 3,
-              budget: 5,
-              'ressources-humaines': 3,
-              'adoption-solutions': 2,
-              posture: 3,
-            },
-          });
-
-        const resultatSauvegarde = await entrepôtRésultatTestMaturité.dernierPourUtilisateur(jeanneDupont);
-
-        expect(resultatSauvegarde).toBeDefined();
-        expect(resultatSauvegarde?.utilisateur).toBe(jeanneDupont);
-        expect(resultatSauvegarde!.region).toBe('FR-NOR');
-        expect(resultatSauvegarde!.secteur).toBe('J');
-        expect(resultatSauvegarde!.tailleOrganisation).toBe('51');
-        expect(resultatSauvegarde!.reponses).toEqual({
-          'prise-en-compte-risque': 2,
-          pilotage: 3,
-          budget: 5,
-          'ressources-humaines': 3,
-          'adoption-solutions': 2,
-          posture: 3,
-        });
-      });
-
-      it("retourne l'identifiant du résultat de test", async () => {
-        const reponse = await request(serveur)
-          .post('/api/resultats-test')
-          .set('Cookie', [cookie])
-          .send(donneesCorrectes);
-
-        const resultatSauvegarde = await entrepôtRésultatTestMaturité.dernierPourUtilisateur(jeanneDupont);
-        expect(resultatSauvegarde!.id).toMatch(REGEX_UUID);
-        expect(reponse.body).toEqual({ id: resultatSauvegarde!.id });
-      });
-
-      it("publie un événement sur le bus qui indique que l'utilisateur est relié au test", async () => {
-        const reponse = await request(serveur)
-          .post('/api/resultats-test')
-          .set('Cookie', [cookie])
-          .send(donneesCorrectes);
-
-        busEvenements.aRecuUnEvenement(ProprieteTestRevendiquee);
-        const evenement = busEvenements.recupereEvenement(ProprieteTestRevendiquee);
-        expect(evenement!.utilisateur).toBe(jeanneDupont);
-        expect(evenement!.idResultatTest).toBe(reponse.body.id);
-      });
-      describe("et n'a pas renseigné des informations d'organisaton", () => {
-        it("récupère les informations d'organisation et les enregistre en base", async () => {
-          await request(serveur)
-            .post('/api/resultats-test')
-            .set('Cookie', [cookie])
-            .send({
-              reponses: {
-                'prise-en-compte-risque': 2,
-                pilotage: 3,
-                budget: 5,
-                'ressources-humaines': 3,
-                'adoption-solutions': 2,
-                posture: 3,
-              },
-            });
-
-          const resultatSauvegarde = await entrepôtRésultatTestMaturité.dernierPourUtilisateur(jeanneDupont);
-
-          expect(resultatSauvegarde?.region).toBe('FR-971');
-          expect(resultatSauvegarde?.secteur).toBe('A');
-          expect(resultatSauvegarde?.tailleOrganisation).toBe('11');
-        });
-
-        it("récupère les informations d'organisation et les publie dans le bus d'évènements", async () => {
-          await request(serveur)
-            .post('/api/resultats-test')
-            .set('Cookie', [cookie])
-            .send({
-              reponses: {
-                'prise-en-compte-risque': 2,
-                pilotage: 3,
-                budget: 5,
-                'ressources-humaines': 3,
-                'adoption-solutions': 2,
-                posture: 3,
-              },
-            });
-
-          busEvenements.aRecuUnEvenement(TestRealise);
-          const evenement = busEvenements.recupereEvenement(TestRealise);
-          expect(evenement?.region).toBe('FR-971');
-          expect(evenement?.secteur).toBe('A');
-          expect(evenement?.tailleOrganisation).toBe('11');
-        });
-      });
-    });
-
-    describe("lorsque l'utilisateur n'est pas connecté", () => {
-      it('sauvegarde le résultat du test sans email', async () => {
+    describe('concernant la délégation à l’évaluateur', () => {
+      it('publie l’évènement TestRealise', async () => {
         await request(serveur).post('/api/resultats-test').send(donneesCorrectes);
+
+        expect(busEvenements.aRecuUnEvenement(TestRealise)).toBeTruthy();
+      });
+
+      it("retourne l'identifiant du résultat entreposé", async () => {
+        const reponse = await request(serveur).post('/api/resultats-test').send(donneesCorrectes);
 
         const resultatSauvegarde = (await entrepôtRésultatTestMaturité.tous())[0];
-        expect(resultatSauvegarde).toBeDefined();
-        expect(resultatSauvegarde?.utilisateur).toBeUndefined();
+        expect(resultatSauvegarde.id).toMatch(REGEX_UUID);
+        expect(reponse.body).toEqual({ id: resultatSauvegarde.id });
       });
-      it("ne publie pas d'événement sur le bus qui indique que l'utilisateur est relié au test", async () => {
-        await request(serveur).post('/api/resultats-test').send(donneesCorrectes);
 
-        busEvenements.naPasRecuDEvenement(ProprieteTestRevendiquee);
+      it("transmet l'utilisateur connecté à l'évaluateur", async () => {
+        const cookie = encodeSession({ email: jeanneDupont.email, token: 'valide' });
+
+        await request(serveur).post('/api/resultats-test').set('Cookie', [cookie]).send(donneesCorrectes);
+
+        expect((await entrepôtRésultatTestMaturité.dernierPourUtilisateur(jeanneDupont))?.utilisateur).toBe(
+          jeanneDupont
+        );
+        expect(busEvenements.recupereEvenement(ProprieteTestRevendiquee)?.utilisateur).toBe(jeanneDupont);
       });
     });
 

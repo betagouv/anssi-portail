@@ -13,34 +13,57 @@ export const estMiniTest = (valeur: unknown): valeur is MiniTest => {
   return typeof valeur === 'string' && miniTest.includes(valeur as MiniTest);
 };
 
+export type ParamètresÉvaluation = {
+  busÉvénements: BusEvenements;
+  utilisateur?: Utilisateur;
+  score?: string;
+};
+
 export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
-  évalue = async ({
-    busÉvénements,
-    utilisateur,
-    score,
-  }: {
-    busÉvénements: BusEvenements;
-    utilisateur?: Utilisateur;
-    score?: string;
-  }) => {
+  async évalue({ busÉvénements, utilisateur, score }: ParamètresÉvaluation): Promise<T | undefined> {
     const événementRéponseSoumise = await this.événementRéponseSoumise(utilisateur);
     if (événementRéponseSoumise) {
       await busÉvénements.publie(événementRéponseSoumise);
     }
 
-    if (this.testFini()) {
-      if (utilisateur) {
-        await this.entrepôt().ajoute(this.créeRésultatTest(utilisateur, score));
-      }
-
-      await busÉvénements.publie(await this.événementTestTerminé(utilisateur));
+    if (!this.testFini()) {
+      return undefined;
     }
-  };
 
-  protected abstract événementTestTerminé(utilisateur: Utilisateur | undefined): Promise<EvenementDuBus>;
+    let résultat: T | undefined;
+    if (this.doitEntreposerLeRésultat(utilisateur)) {
+      résultat = await this.créeRésultatTest(utilisateur, score);
+      await this.entrepôt().ajoute(résultat);
+    }
+
+    await busÉvénements.publie(await this.événementTestTerminé(utilisateur, résultat));
+
+    const événementRevendication = await this.événementRevendication(utilisateur, résultat);
+    if (événementRevendication) {
+      await busÉvénements.publie(événementRevendication);
+    }
+
+    return résultat;
+  }
+
+  protected abstract événementTestTerminé(
+    utilisateur: Utilisateur | undefined,
+    résultat: T | undefined
+  ): Promise<EvenementDuBus>;
 
   protected async événementRéponseSoumise(_utilisateur: Utilisateur | undefined): Promise<EvenementDuBus | undefined> {
     return undefined;
+  }
+
+  protected async événementRevendication(
+    _utilisateur: Utilisateur | undefined,
+    _résultat: T | undefined
+  ): Promise<EvenementDuBus | undefined> {
+    return undefined;
+  }
+
+  protected doitEntreposerLeRésultat(utilisateur: Utilisateur | undefined): boolean {
+    return utilisateur !== undefined;
   }
 
   protected async informationsUtilisateur(utilisateur: Utilisateur | undefined) {
@@ -62,5 +85,5 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
 
   protected abstract entrepôt(): EntrepôtRésultatTest<T>;
 
-  protected abstract créeRésultatTest(utilisateur: Utilisateur, score?: string): T;
+  protected abstract créeRésultatTest(utilisateur: Utilisateur | undefined, score?: string): T | Promise<T>;
 }

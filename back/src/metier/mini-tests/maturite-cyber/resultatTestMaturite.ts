@@ -8,13 +8,15 @@ import { Utilisateur } from './../../utilisateur.js';
 
 export type ReponsesTestMaturite = Record<IdRubrique, number>;
 
-export type DonneesCreationResultatTestMaturite = {
+export type DonnéesTestMaturité = {
   region: CodeRégion | undefined;
   secteur: CodeSecteur | undefined;
   tailleOrganisation: CodeTrancheEffectif | undefined;
   reponses: ReponsesTestMaturite;
   codeSessionGroupe?: string;
-} & DonnéesCréationRésultatTest;
+};
+
+export type DonneesCreationResultatTestMaturite = DonnéesTestMaturité & DonnéesCréationRésultatTest;
 
 export const tousLesIdNiveauMaturite = ['insuffisant', 'emergent', 'intermediaire', 'confirme', 'optimal'] as const;
 
