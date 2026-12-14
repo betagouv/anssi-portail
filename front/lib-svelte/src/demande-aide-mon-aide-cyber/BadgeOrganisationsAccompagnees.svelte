@@ -4,12 +4,12 @@
   import { récupèreStatistiquesMSC, type Statistiques } from '@passerelles/statistiquesMSC';
   import Badge from '@ui/Badge.svelte';
 
-  const { taille = 'sm' }: { taille?: 'sm' | 'md' } = $props();
+  const { taille = 'sm', urlBase = '' }: { taille?: 'sm' | 'md'; urlBase?: string } = $props();
 
   let statistiques: Statistiques | undefined = $state();
 
   onMount(async () => {
-    statistiques = await récupèreStatistiquesMSC();
+    statistiques = await récupèreStatistiquesMSC({ urlBase });
   });
 </script>
 
