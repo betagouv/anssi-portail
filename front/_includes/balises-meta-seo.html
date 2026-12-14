@@ -9,8 +9,7 @@
 <link rel="canonical" href="{{ site.env.URL_BASE_MSC }}{{ urlSansSlashFinal }}" />
 {% assign metaDescription = site.data.meta-description[page.url] | escape %}
 <meta name="description" content="{{ metaDescription }}">
-{% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
-
+{% if page.noindex or site.env.APP_ENV != 'production' %}<meta name="robots" content="noindex, nofollow">{% endif %}
 {% assign ogImage = page.og_image | default: '/assets/images/logo-anssi.png' %}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
