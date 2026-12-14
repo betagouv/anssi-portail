@@ -2,8 +2,6 @@
   import EncartPromotionParcoursBasique from '@parcours-securisation/EncartPromotionParcoursBasique.svelte';
   import TagProgrammeGratuit from '@parcours-securisation/TagProgrammeGratuit.svelte';
 
-  import EncartInvitationARenforcerCybersecurite from './EncartInvitationARenforcerCybersecurite.svelte';
-
   interface Props {
     urlBase?: string;
   }
@@ -11,7 +9,18 @@
   let { urlBase = '' }: Props = $props();
 </script>
 
-<EncartInvitationARenforcerCybersecurite />
+<dsfr-container class="invitation">
+  <div class="contenu-section">
+    <hgroup class="preambule">
+      <h1>Renforcez votre cybersécurité dès maintenant</h1>
+      <p>
+        Votre organisation n’est pas suffisamment protégée face aux cybermenaces. L’ANSSI vous recommande de
+        <b>mettre en place des premières mesures simples</b> pour vous protéger rapidement.
+      </p>
+    </hgroup>
+    <lab-anssi-icone nom="arrow-down-s-line" taille="lg"></lab-anssi-icone>
+  </div>
+</dsfr-container>
 <div class="contenu-encart-parcours-securisation">
   <EncartPromotionParcoursBasique
     titre="12 mesures simples pour protéger votre organisation contre les cyberattaques"
@@ -34,10 +43,39 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../../assets/styles/responsive' as *;
+  @use '../../../../../../assets/styles/grille' as *;
 
-  dsfr-container {
-    padding-top: 48px;
+  .invitation {
+    margin-top: 4rem;
+
+    .contenu-section {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+
+      p {
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+        margin: 0;
+      }
+
+      hgroup.preambule {
+        text-align: center;
+        align-self: center;
+        @include a-partir-de(lg) {
+          max-width: taille-pour-colonnes(10);
+        }
+
+        h1 {
+          margin: 0 0 24px;
+        }
+      }
+
+      lab-anssi-icone {
+        align-self: center;
+      }
+    }
   }
 
   .contenu-encart-cyberdepart {

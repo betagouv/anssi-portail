@@ -3,7 +3,7 @@
 
   import EncartScore from '@mini-tests/resultat-mini-test/EncartScore.svelte';
   import RésultatMiniTest from '@mini-tests/resultat-mini-test/ResultatMiniTest.svelte';
-  import PartageTest from '@test-maturite/PartageTest.svelte';
+  import PartageTest from '@test-maturite/partage/PartageTest.svelte';
 
   type Props = {
     réponses: boolean[];

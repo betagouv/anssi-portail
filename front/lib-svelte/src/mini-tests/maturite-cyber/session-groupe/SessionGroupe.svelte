@@ -115,7 +115,7 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../assets/styles/responsive' as *;
 
   .contenu-section {
     padding: 56px 0 56px;

@@ -9,12 +9,12 @@
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';
   import Lien from '@ui/Lien.svelte';
 
-  import GraphiqueAnneau from './GraphiqueAnneau.svelte';
-  import LegendeAnneau from './LegendeAnneau.svelte';
+  import GraphiqueAnneau from '../../../test-maturite/graphiques/GraphiqueAnneau.svelte';
+  import LegendeAnneau from '../../../test-maturite/graphiques/LegendeAnneau.svelte';
+  import { type Serie, type SerieRadar } from '../../../test-maturite/graphiques/Serie';
+  import type { RéponsesResultatTest } from '../../../test-maturite/resultats/ResultatsTest.type';
+  import RadarMaturite from '../RadarMaturite.svelte';
   import LegendeRadarSessionGroupe from './LegendeRadarSessionGroupe.svelte';
-  import RadarSessionGroupe from './RadarSessionGroupe.svelte';
-  import type { RéponsesResultatTest } from './ResultatsTest.type';
-  import { type Serie, type SerieRadar } from './Serie';
   import TuilesMaturiteSessionGroupe from './TuilesMaturiteSessionGroupe.svelte';
 
   type ResumeNiveau = {
@@ -104,7 +104,7 @@
   <dsfr-container>
     <div class="contenu-section repartition-reponses">
       <h2>Répartition des réponses</h2>
-      <RadarSessionGroupe series={seriesRadar} />
+      <RadarMaturite series={seriesRadar} />
       <LegendeRadarSessionGroupe />
       <div class="message-information texte-mention-xs">
         Le résultat obtenu est une évaluation indicative basée sur un modèle élaboré par l’ANSSI. La maturité cyber
@@ -126,7 +126,7 @@
 {/if}
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../assets/styles/responsive' as *;
 
   dsfr-container {
     padding: 48px 0 0;

@@ -3,8 +3,8 @@
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
   import Lien from '@ui/Lien.svelte';
 
+  import PartageTest from '../../../../test-maturite/partage/PartageTest.svelte';
   import EncartDeRecommandationSelonMaturite from './EncartDeRecommandationSelonMaturite.svelte';
-  import PartageTest from './PartageTest.svelte';
   import TuilesMaturite from './TuilesMaturite.svelte';
 
   interface Props {

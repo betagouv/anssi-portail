@@ -1,7 +1,7 @@
 <script module lang="ts">
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
 
-  import type { RéponsesResultatTest } from './ResultatsTest.type';
+  import type { RéponsesResultatTest } from '../../../../test-maturite/resultats/ResultatsTest.type';
 
   export type RésultatTest = {
     dateRealisation: string;
@@ -45,7 +45,7 @@
 </a>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../../assets/styles/responsive' as *;
 
   .carte {
     padding: 24px;

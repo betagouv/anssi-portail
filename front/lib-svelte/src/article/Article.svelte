@@ -4,7 +4,7 @@
 
   import { estServeur } from '@plateforme/environnement';
   import { récupèreArticle } from '@passerelles/blog/articles';
-  import BoutonsPartagePage from '@test-maturite/BoutonsPartagePage.svelte';
+  import BoutonsPartagePage from '@test-maturite/partage/BoutonsPartagePage.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
   import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';

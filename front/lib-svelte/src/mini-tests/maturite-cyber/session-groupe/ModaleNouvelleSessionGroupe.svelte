@@ -104,7 +104,7 @@
 </Modale>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../assets/styles/responsive' as *;
 
   p {
     margin: 0 0 16px;

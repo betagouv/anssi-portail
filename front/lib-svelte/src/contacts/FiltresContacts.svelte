@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SelectRegion from '@test-maturite/SelectRegion.svelte';
+  import SelectRegion from '@test-maturite/selecteurs/SelectRegion.svelte';
   import Bouton from '@ui/Bouton.svelte';
 
   import SelectSecteurContacts from './SelectSecteurContacts.svelte';

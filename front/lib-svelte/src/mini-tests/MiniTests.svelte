@@ -3,7 +3,7 @@
   import { onMount } from 'svelte';
 
   import { profilStore } from '@stores/profil.store';
-  import BoutonsPartagePage from '@test-maturite/BoutonsPartagePage.svelte';
+  import BoutonsPartagePage from '@test-maturite/partage/BoutonsPartagePage.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import HerosRiche from '@ui/HerosRiche.svelte';
   import Lien from '@ui/Lien.svelte';

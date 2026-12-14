@@ -4,8 +4,8 @@
 
   import Lien from '@ui/Lien.svelte';
 
+  import ResultatsMonOrganisation from '../organisation/ResultatsMonOrganisation.svelte';
   import CarteTestMaturite, { type RésultatTest } from './CarteTestMaturite.svelte';
-  import ResultatsMonOrganisation from './ResultatsMonOrganisation.svelte';
 
   interface Props {
     idRésultatTest?: string;
@@ -69,7 +69,7 @@
 {/if}
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../../assets/styles/responsive' as *;
 
   dsfr-container {
     padding-top: 32px;

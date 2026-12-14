@@ -1,6 +1,6 @@
 import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
 
-import type { RéponsesResultatTest } from './ResultatsTest.type';
+import type { RéponsesResultatTest } from '../resultats/ResultatsTest.type';
 
 type ElementSerie = {
   valeur: number;

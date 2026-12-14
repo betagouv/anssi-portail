@@ -7,18 +7,18 @@
   import Bouton from '@ui/Bouton.svelte';
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';
 
-  import GraphiqueAnneau from './GraphiqueAnneau.svelte';
-  import LegendeAnneau from './LegendeAnneau.svelte';
-  import PartageTest from './PartageTest.svelte';
-  import RadarSessionGroupe from './RadarSessionGroupe.svelte';
+  import GraphiqueAnneau from '../../../../test-maturite/graphiques/GraphiqueAnneau.svelte';
+  import LegendeAnneau from '../../../../test-maturite/graphiques/LegendeAnneau.svelte';
+  import type { Serie, SerieRadar } from '../../../../test-maturite/graphiques/Serie';
+  import PartageTest from '../../../../test-maturite/partage/PartageTest.svelte';
   import type {
     DernierResultatTest,
     InfosOrganisation,
     RepartitionResultatsTestPourUnNiveau,
-  } from './ResultatsTest.type';
-  import { construisSerie } from './resultatTest';
+  } from '../../../../test-maturite/resultats/ResultatsTest.type';
+  import { construisSerie } from '../../../../test-maturite/resultats/resultatTest';
+  import RadarMaturite from '../../RadarMaturite.svelte';
   import ResumeRadarComparaison from './ResumeRadarComparaison.svelte';
-  import type { Serie, SerieRadar } from './Serie';
 
   const libelleDeNiveau = (idNiveau: IdNiveau) => {
     return niveauxMaturite.find((niveau) => niveau.id === idNiveau)!.label;
@@ -157,7 +157,7 @@
   <dsfr-container class="repartition-reponses">
     <div class="contenu-section">
       <h2>Répartition des réponses</h2>
-      <RadarSessionGroupe series={seriesRadar} affichageReduit />
+      <RadarMaturite series={seriesRadar} affichageReduit />
       <ResumeRadarComparaison series={seriesRadar} actif={niveauCourant} />
       <div class="message-information texte-mention-xs">
         Le résultat obtenu est une évaluation indicative basée sur un modèle élaboré par l’ANSSI. La maturité cyber
@@ -182,7 +182,7 @@
 <PartageTest cheminPartagé="/test-maturite" sujetMail="Test de maturité Cyber" typeDeRetour="test-maturité" />
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../../../assets/styles/responsive' as *;
 
   hr {
     height: 1px;
