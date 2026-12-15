@@ -1,13 +1,11 @@
 import axios from 'axios';
 
 import type { FacteurAggravant, Secteur, TypeOrganisation } from '@mini-tests/exposition/expositionCyberattaques';
+import type { MiniTest } from '@mini-tests/miniTest';
 import { profilStore } from '@stores/profil.store';
-import {
-  enregistreIdResultatTestPourRevendication,
-  type TypeTestRevendicable,
-} from '@test-maturite/resultats/resultatTest';
+import { enregistreIdResultatTestPourRevendication } from '@test-maturite/resultats/resultatTest';
 
-const enregistreIdPourRevendicationSiAnonyme = (typeTest: TypeTestRevendicable, donnees?: { id?: string }) => {
+const enregistreIdPourRevendicationSiAnonyme = (typeTest: MiniTest, donnees?: { id?: string }) => {
   if (profilStore.utilisateurEstConnecte()) return;
   if (donnees?.id) enregistreIdResultatTestPourRevendication(donnees.id, typeTest);
 };

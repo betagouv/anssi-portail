@@ -1,5 +1,6 @@
 <script lang="ts">
-  import RetourUtilisateurSurContenu, { type TypeDeRetourMiniTests } from '@ui/RetourUtilisateurSurContenu.svelte';
+  import type { MiniTest } from '@mini-tests/miniTest';
+  import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';
 
   import BoutonsPartagePage from './BoutonsPartagePage.svelte';
 
@@ -7,7 +8,7 @@
     cheminPartagé,
     sujetMail,
     typeDeRetour,
-  }: { cheminPartagé: string; sujetMail: string; typeDeRetour: TypeDeRetourMiniTests } = $props();
+  }: { cheminPartagé: string; sujetMail: string; typeDeRetour: MiniTest } = $props();
 </script>
 
 <dsfr-container class="partage-test">

@@ -1,6 +1,7 @@
 <script module lang="ts">
-  export type TypeDeRetour = TypeDeRetourMiniTests | TypeDeRetourRessourcesIdentifiées;
-  export type TypeDeRetourMiniTests = 'test-maturité' | 'vrai-faux' | 'exposition' | 'reflexes-cyber' | 'hameconnage';
+  import type { MiniTest } from '@mini-tests/miniTest';
+
+  export type TypeDeRetour = MiniTest | TypeDeRetourRessourcesIdentifiées;
   export type TypeDeRetourRessourcesIdentifiées = 'article' | 'mesure' | 'outil';
 </script>
 
@@ -22,7 +23,7 @@
         identifiantCible: string;
       }
     | {
-        typeDeRetour: TypeDeRetourMiniTests;
+        typeDeRetour: MiniTest;
         identifiantCible?: never;
       }
   );

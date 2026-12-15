@@ -1,25 +1,16 @@
 import axios from 'axios';
 
+import { miniTests, type MiniTest } from '@mini-tests/miniTest';
 import { niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
 
 import type { Serie } from '../graphiques/Serie';
 import type { RepartitionResultatsTestPourUnNiveau } from './ResultatsTest.type';
 
-export type TypeTestRevendicable = 'test-maturité' | 'vrai-faux' | 'exposition' | 'reflexes-cyber' | 'hameconnage';
-
-const typesTestRevendicables: TypeTestRevendicable[] = [
-  'test-maturité',
-  'vrai-faux',
-  'exposition',
-  'reflexes-cyber',
-  'hameconnage',
-];
-
-const cleStockageLocal = (typeTest: TypeTestRevendicable) =>
+const cleStockageLocal = (typeTest: MiniTest) =>
   typeTest === 'test-maturité' ? 'idTestMaturite' : `idTestRevendication-${typeTest}`;
 
 export const verifieResultatTestARevendiquer = async () => {
-  for (const typeTest of typesTestRevendicables) {
+  for (const typeTest of miniTests) {
     const cle = cleStockageLocal(typeTest);
     const id = localStorage.getItem(cle);
     if (!id) continue;
@@ -32,7 +23,7 @@ export const verifieResultatTestARevendiquer = async () => {
   }
 };
 
-export function enregistreIdResultatTestPourRevendication(id: string, typeTest: TypeTestRevendicable) {
+export function enregistreIdResultatTestPourRevendication(id: string, typeTest: MiniTest) {
   localStorage.setItem(cleStockageLocal(typeTest), id);
 }
 
