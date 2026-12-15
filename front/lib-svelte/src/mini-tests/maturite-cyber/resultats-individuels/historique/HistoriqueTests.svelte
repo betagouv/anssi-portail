@@ -46,7 +46,6 @@
     <Lien href="/ma-maturite#historique" libelle="Retour" icone="arrow-go-back-line" />
   </dsfr-container>
   <ResultatsMonOrganisation
-    animeTuiles={false}
     dateRealisation={new Date(résultatTestSelectionné.dateRealisation)}
     defilementAutomatique={false}
     idNiveau={résultatTestSelectionné.niveau}
@@ -72,12 +71,12 @@
   @use '../../../../../../assets/styles/responsive' as *;
 
   dsfr-container {
-    padding-top: 32px;
+    margin-top: 2rem;
     padding-bottom: 72px;
   }
 
   .section-retour-historique {
-    padding: 32px 0 8px;
+    padding-bottom: 8px;
   }
 
   h2 {
