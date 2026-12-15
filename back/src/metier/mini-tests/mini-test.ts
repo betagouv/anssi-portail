@@ -36,9 +36,8 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
 
     await busÉvénements.publie(await this.événementTestTerminé(utilisateur, résultat));
 
-    const événementRevendication = await this.événementRevendication(utilisateur, résultat);
-    if (événementRevendication) {
-      await busÉvénements.publie(événementRevendication);
+    if (utilisateur) {
+      await busÉvénements.publie(new ProprieteTestRevendiquee({ idResultatTest: résultat.id, utilisateur }));
     }
 
     return résultat;
@@ -49,17 +48,6 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
   protected async événementRéponseSoumise(_utilisateur: Utilisateur | undefined): Promise<EvenementDuBus | undefined> {
     return undefined;
   }
-
-  protected async événementRevendication(
-    utilisateur: Utilisateur | undefined,
-    résultat: T
-  ): Promise<EvenementDuBus | undefined> {
-    if (!utilisateur) {
-      return undefined;
-    }
-    return new ProprieteTestRevendiquee({ idResultatTest: résultat.id, utilisateur });
-  }
-
   protected async informationsUtilisateur(utilisateur: Utilisateur | undefined) {
     let email: string | undefined;
     let codeRegion: CodeRégion | undefined;
