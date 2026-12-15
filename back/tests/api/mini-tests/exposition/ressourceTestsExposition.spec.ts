@@ -101,7 +101,7 @@ describe('La ressource des tests d’exposition', () => {
 
         const résultats = await entrepôtRésultatTestExposition.tous();
         expect(résultats).toHaveLength(1);
-        expect(résultats[0].utilisateur.email).toBe(jeanneDupont.email);
+        expect(résultats[0].utilisateur?.email).toBe(jeanneDupont.email);
         expect(résultats[0].dateRealisation).toBeInstanceOf(Date);
       });
     });

@@ -28,7 +28,7 @@ export class ÉvaluateurRéponseVraiFaux extends ÉvaluateurRéponseMiniTest<Ré
     });
   }
 
-  protected créeRésultatTest(utilisateur: Utilisateur, score: string) {
+  protected créeRésultatTest(utilisateur: Utilisateur | undefined, score: string) {
     return new RésultatTestVraiFaux({
       utilisateur,
       score,

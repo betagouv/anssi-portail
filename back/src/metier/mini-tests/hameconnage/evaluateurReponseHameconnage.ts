@@ -37,7 +37,7 @@ export class ÉvaluateurRéponseHameçonnage extends ÉvaluateurRéponseMiniTest
     });
   }
 
-  protected créeRésultatTest(utilisateur: Utilisateur, score: string) {
+  protected créeRésultatTest(utilisateur: Utilisateur | undefined, score: string) {
     return new RésultatTestHameçonnage({ utilisateur, score });
   }
 

@@ -39,7 +39,7 @@ describe('Un évaluateur de réponse Réflexes Cyber', () => {
       expect(await entrepôtRésultatTestRéflexesCyber.taille()).toBe(1);
       const résultat = (await entrepôtRésultatTestRéflexesCyber.tous())[0];
       expect(résultat.score).toBe('5/6');
-      expect(résultat.utilisateur.email).toBe(jeanneDupont.email);
+      expect(résultat.utilisateur?.email).toBe(jeanneDupont.email);
       expect(résultat.dateRealisation).toBeInstanceOf(Date);
     });
 

@@ -11,11 +11,9 @@ export class EntrepôtRésultatTestHameçonnagePostgres
   protected readonly typeTest = 'hameçonnage';
 
   protected async versRésultat(entrée: EntréePostgresRésultatTestHameçonnage): Promise<RésultatTestHameçonnage> {
-    const utilisateur = await this.entrepotUtilisateur.parEmailHache(entrée.email_utilisateur_hache);
-
-    if (!utilisateur) {
-      throw new Error(`Utilisateur introuvable pour le résultat de test ${entrée.id}`);
-    }
+    const utilisateur = entrée.email_utilisateur_hache
+      ? await this.entrepotUtilisateur.parEmailHache(entrée.email_utilisateur_hache)
+      : undefined;
 
     return new RésultatTestHameçonnage({
       id: entrée.id,
@@ -29,7 +27,7 @@ export class EntrepôtRésultatTestHameçonnagePostgres
     return {
       id: résultat.id,
       date_realisation: résultat.dateRealisation,
-      email_utilisateur_hache: this.adaptateurHachage.hache(résultat.utilisateur.email),
+      email_utilisateur_hache: résultat.utilisateur ? this.adaptateurHachage.hache(résultat.utilisateur.email) : null,
       type_test: this.typeTest,
       score: résultat.score,
     };

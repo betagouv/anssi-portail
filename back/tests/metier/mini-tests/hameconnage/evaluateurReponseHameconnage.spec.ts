@@ -106,7 +106,7 @@ describe('Un évaluateur de réponse hameçonnage', () => {
 
       expect(await entrepôtRésultatTestHameçonnage.taille()).toBe(1);
       const résultat = (await entrepôtRésultatTestHameçonnage.tous())[0];
-      expect(résultat.utilisateur.email).toBe(jeanneDupont.email);
+      expect(résultat.utilisateur?.email).toBe(jeanneDupont.email);
       expect(résultat.score).toBe('5/9');
     });
   });

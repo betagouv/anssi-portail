@@ -31,7 +31,7 @@ export class ÉvaluateurRéponseExposition extends ÉvaluateurRéponseMiniTest<R
     );
   }
 
-  protected créeRésultatTest(utilisateur: Utilisateur) {
+  protected créeRésultatTest(utilisateur: Utilisateur | undefined) {
     return new RésultatTestExposition({ utilisateur });
   }
 
