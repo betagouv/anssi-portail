@@ -5,6 +5,7 @@
   import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
   import { profilStore } from '@stores/profil.store';
+  import EnteteAutonome from '@ui/EnteteAutonome.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
   import Lien from '@ui/Lien.svelte';
@@ -56,16 +57,22 @@
   };
 </script>
 
-<Heros
-  description="Votre résultat vous permet de situer votre niveau de maturité cyber actuel et de suivre son évolution au fil de vos actions."
-  format="banniere"
-  propriétésFilAriane={mode === 'autonome' ? undefined : propriétésFilAriane}
-  theme="clair"
-  titre="Maturité cyber de votre organisation"
-></Heros>
+{#if mode === 'autonome'}
+  <dsfr-container>
+    <EnteteAutonome {urlBase} />
+  </dsfr-container>
+{:else}
+  <Heros
+    description="Votre résultat vous permet de situer votre niveau de maturité cyber actuel et de suivre son évolution au fil de vos actions."
+    format="banniere"
+    {propriétésFilAriane}
+    theme="clair"
+    titre="Maturité cyber de votre organisation"
+  ></Heros>
+{/if}
 
 {#if mode !== 'autonome' && $profilStore}
-  <dsfr-container>
+  <dsfr-container class="navigation-resultats">
     <p>
       Vous avez mené un plan d'action cyber et souhaitez mesurer vos progrès&#8239;?
       <Lien href="/test-maturite" libelle="Refaire le test" />
@@ -76,7 +83,7 @@
 {/if}
 
 {#if mode === 'autonome' || lienActif === '#votre-organisation'}
-  <div class="conteneur-resultat">
+  <div class:conteneur-resultat={mode !== 'autonome'}>
     <ResultatsMonOrganisation {dateRealisation} {defilementAutomatique} {idNiveau} {mode} {urlBase} />
   </div>
 {:else if lienActif === '#historique' && $profilStore}
@@ -86,7 +93,7 @@
 {/if}
 
 <style lang="scss">
-  dsfr-container {
+  .navigation-resultats {
     padding-top: 3rem;
   }
 

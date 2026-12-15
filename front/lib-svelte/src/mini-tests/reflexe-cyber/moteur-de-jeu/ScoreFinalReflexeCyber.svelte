@@ -4,6 +4,7 @@
   import EncartScore from '@mini-tests/resultat-mini-test/EncartScore.svelte';
   import RésultatMiniTest from '@mini-tests/resultat-mini-test/ResultatMiniTest.svelte';
   import PartageTest from '@test-maturite/partage/PartageTest.svelte';
+  import EnteteAutonome from '@ui/EnteteAutonome.svelte';
 
   type Props = {
     réponses: boolean[];
@@ -33,6 +34,12 @@
   });
   onMount(() => surMontage());
 </script>
+
+{#if mode === 'autonome'}
+  <dsfr-container>
+    <EnteteAutonome {urlBase} />
+  </dsfr-container>
+{/if}
 
 <RésultatMiniTest promotionParcours="allégé" {mode} {urlBase}>
   <EncartScore {nombreDeQuestions} {nombreDeBonnesRéponses} {réponses} {résumé} {urlBase} />
