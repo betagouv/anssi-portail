@@ -106,14 +106,6 @@ describe('La ressource des tests d’exposition', () => {
       });
     });
 
-    describe('venant d’un utilisateur anonyme', () => {
-      it('n’entrepose pas de résultat', async () => {
-        await request(serveur).post('/api/mini-tests/exposition/tests').send(corpsParDéfaut);
-
-        expect(await entrepôtRésultatTestExposition.taille()).toBe(0);
-      });
-    });
-
     describe('répond un 400', () => {
       it('si un type d’organisation est inconnu', async () => {
         const reponse = await request(serveur).post('/api/mini-tests/exposition/tests').send({

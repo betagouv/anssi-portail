@@ -105,14 +105,15 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         expect(busÉvénements.naPasRecuDEvenement(QuestionnaireVraiFauxTerminé)).toBeTruthy();
       });
 
-      it("n'entrepose pas la complétion du test", async () => {
+      it('entrepose la complétion du test sans utilisateur', async () => {
         const évaluateur = créeÉvaluateur('dernièreQuestion', true);
         await évaluateur.évalue({
           busÉvénements,
           score: '1/6',
         });
 
-        expect(await entrepôtRésultatTestVraiFaux.taille()).toEqual(0);
+        expect(await entrepôtRésultatTestVraiFaux.taille()).toEqual(1);
+        expect((await entrepôtRésultatTestVraiFaux.tous())[0].utilisateur).toBeUndefined();
       });
     });
 

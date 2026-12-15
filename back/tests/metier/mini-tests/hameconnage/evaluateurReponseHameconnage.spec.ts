@@ -63,10 +63,11 @@ describe('Un évaluateur de réponse hameçonnage', () => {
       expect(busÉvénements.recupereEvenement(TestHameçonnageRéponseSoumise)?.réponseCorrecte).toBe(false);
     });
 
-    it('n’entrepose pas de résultat à la fin du test', async () => {
+    it('entrepose un résultat sans utilisateur à la fin du test', async () => {
       await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
 
-      expect(await entrepôtRésultatTestHameçonnage.taille()).toBe(0);
+      expect(await entrepôtRésultatTestHameçonnage.taille()).toBe(1);
+      expect((await entrepôtRésultatTestHameçonnage.tous())[0].utilisateur).toBeUndefined();
     });
   });
 
