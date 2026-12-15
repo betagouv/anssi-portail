@@ -197,7 +197,7 @@
   }
 
   .filtres {
-    padding: 32px 0 0;
+    margin-top: 2rem;
 
     .contenu-section {
       display: flex;

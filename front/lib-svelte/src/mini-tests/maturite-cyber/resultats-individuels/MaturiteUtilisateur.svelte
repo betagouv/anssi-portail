@@ -23,7 +23,6 @@
 
 {#if dernierRésultatTest}
   <ResultatsTestMaturite
-    animeTuiles={false}
     dateRealisation={new Date(dernierRésultatTest.dateRealisation)}
     idNiveau={dernierRésultatTest.idNiveau}
     defilementAutomatique={false}
