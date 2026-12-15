@@ -61,30 +61,32 @@ describe('Un évaluateur de réponse maturité', () => {
     return évaluateur.évalue({ busÉvénements, utilisateur });
   };
 
-  it('retourne le résultat entreposé', async () => {
-    const résultat = await évalue();
+  describe('quel que soit l’utilisateur', () => {
+    it('retourne le résultat entreposé', async () => {
+      const résultat = await évalue();
 
-    expect(résultat.id).toMatch(REGEX_UUID);
-    expect(await entrepôtRésultatTestMaturité.parId(résultat.id)).toEqual(résultat);
-  });
-
-  it('publie l’événement de réalisation du test avec les réponses et l’organisation', async () => {
-    const résultat = await évalue();
-
-    expect(busÉvénements.recupereEvenement(TestRealise)).toEqual({
-      region: 'FR-NOR',
-      secteur: 'J',
-      tailleOrganisation: '51',
-      reponses,
-      codeSessionGroupe: undefined,
-      idResultatTest: résultat.id,
+      expect(résultat.id).toMatch(REGEX_UUID);
+      expect(await entrepôtRésultatTestMaturité.parId(résultat.id)).toEqual(résultat);
     });
-  });
 
-  it('publie le code de session de groupe dans l’événement de réalisation du test', async () => {
-    await évalue({ codeSessionGroupe: 'ABC2ED' });
+    it('publie l’événement de réalisation du test avec les réponses et l’organisation', async () => {
+      const résultat = await évalue();
 
-    expect(busÉvénements.recupereEvenement(TestRealise)?.codeSessionGroupe).toBe('ABC2ED');
+      expect(busÉvénements.recupereEvenement(TestRealise)).toEqual({
+        region: 'FR-NOR',
+        secteur: 'J',
+        tailleOrganisation: '51',
+        reponses,
+        codeSessionGroupe: undefined,
+        idResultatTest: résultat.id,
+      });
+    });
+
+    it('publie le code de session de groupe dans l’événement de réalisation du test', async () => {
+      await évalue({ codeSessionGroupe: 'ABC2ED' });
+
+      expect(busÉvénements.recupereEvenement(TestRealise)?.codeSessionGroupe).toBe('ABC2ED');
+    });
   });
 
   describe('pour un utilisateur anonyme', () => {
