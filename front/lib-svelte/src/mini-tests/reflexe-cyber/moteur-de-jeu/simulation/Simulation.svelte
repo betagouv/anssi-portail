@@ -1,10 +1,10 @@
 <script lang="ts">
-  import axios from 'axios';
   import { cubicInOut, cubicOut } from 'svelte/easing';
   import { prefersReducedMotion, Tween } from 'svelte/motion';
   import { fly } from 'svelte/transition';
   import { v7 as uuidv7 } from 'uuid';
 
+  import { publieRéponseSimulationRéflexesCyber } from '@passerelles/mini-tests/publicationReponses';
   import Alerte from '@ui/Alerte.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
 
@@ -69,14 +69,17 @@
 
   const prendEnCompteRéflexe = async (réflexe: 'bon' | 'mauvais' | 'aucun'): Promise<void> => {
     score.push(réflexe === 'bon');
-    await axios.post(`${urlBase}/api/mini-tests/reflexes-cyber/reponses`, {
-      idCorrélation,
-      idScénario: scénario.id,
-      idRôle: rôle.id,
-      numéroÉvènement: numéroÉvènementCourant,
-      réflexe,
-      score: `${score.filter((s) => s).length}/${score.length}`,
-    });
+    await publieRéponseSimulationRéflexesCyber(
+      {
+        idCorrélation,
+        idScénario: scénario.id,
+        idRôle: rôle.id,
+        numéroÉvènement: numéroÉvènementCourant,
+        réflexe,
+        score: `${score.filter((s) => s).length}/${score.length}`,
+      },
+      { urlBase }
+    );
   };
 
   const joueSonSiActivé = (son: Son) => {
