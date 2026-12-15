@@ -1,5 +1,5 @@
 import { FacteurAggravant, Secteur, TypeOrganisation } from '@metier/mini-tests/exposition/exposition.js';
-import { ÉvaluateurRéponseMiniTest } from '@metier/mini-tests/mini-test.js';
+import { ÉvaluateurRéponseMiniTest, ParamètresÉvaluation } from '@metier/mini-tests/mini-test.js';
 import { EntrepôtRésultatTest } from '@metier/mini-tests/resultat-test/entrepotResultatTest.js';
 import { TestExpositionRéalisé } from '@bus/evenements/TestExpositionRealise.js';
 
@@ -15,6 +15,14 @@ export class ÉvaluateurRéponseExposition extends ÉvaluateurRéponseMiniTest<R
     private readonly entrepôtRésultatTestExposition: EntrepôtRésultatTestExposition
   ) {
     super();
+  }
+
+  async évalue(paramètres: ParamètresÉvaluation): Promise<RésultatTestExposition> {
+    const résultat = await super.évalue(paramètres);
+    if (!résultat) {
+      throw new Error("le test d'exposition doit toujours produire un résultat");
+    }
+    return résultat;
   }
 
   protected async événementTestTerminé(utilisateur: Utilisateur | undefined) {

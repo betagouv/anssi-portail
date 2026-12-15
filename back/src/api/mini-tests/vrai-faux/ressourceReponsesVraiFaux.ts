@@ -38,13 +38,16 @@ export const ressourceRéponsesVraiFaux = ({
         requête.body.idCorrélation,
         entrepôtRésultatTestVraiFaux
       );
-      await évaluateur.évalue({
+      const résultat = await évaluateur.évalue({
         busÉvénements: busEvenements,
         utilisateur: requête.utilisateur,
         score: requête.body.score,
       });
 
-      return reponse.sendStatus(HttpStatusCode.Created);
+      if (!résultat) {
+        return reponse.sendStatus(HttpStatusCode.Created);
+      }
+      return reponse.status(HttpStatusCode.Created).send({ id: résultat.id });
     })
   );
   return routeur;

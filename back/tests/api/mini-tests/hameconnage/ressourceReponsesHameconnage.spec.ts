@@ -74,6 +74,21 @@ describe('La ressource des réponses au mini test hameçonnage', () => {
       expect(réponse.status).toBe(HttpStatusCode.Created);
     });
 
+    it("retourne l'identifiant du résultat entreposé à la dernière réponse", async () => {
+      const réponse = await request(serveur)
+        .post('/api/mini-tests/hameconnage/reponses')
+        .send({ ...corpsValide, numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
+
+      const [résultatEntreposé] = await entrepôtRésultatTestHameçonnage.tous();
+      expect(réponse.body).toEqual({ id: résultatEntreposé.id });
+    });
+
+    it("ne retourne pas d'identifiant si la réponse n'est pas la dernière", async () => {
+      const réponse = await request(serveur).post('/api/mini-tests/hameconnage/reponses').send(corpsValide);
+
+      expect(réponse.body).toEqual({});
+    });
+
     it('confie l’évaluation de la réponse à l’évaluateur', async () => {
       await request(serveur).post('/api/mini-tests/hameconnage/reponses').send(corpsValide);
 

@@ -42,6 +42,13 @@ describe('La ressource des tests d’exposition', () => {
       expect(réponse.status).toBe(HttpStatusCode.Created);
     });
 
+    it("retourne l'identifiant du résultat entreposé", async () => {
+      const réponse = await request(serveur).post('/api/mini-tests/exposition/tests').send(corpsParDéfaut);
+
+      const [résultatEntreposé] = await entrepôtRésultatTestExposition.tous();
+      expect(réponse.body).toEqual({ id: résultatEntreposé.id });
+    });
+
     it('émet un événement sur le bus', async () => {
       await request(serveur).post('/api/mini-tests/exposition/tests').send(corpsParDéfaut);
 

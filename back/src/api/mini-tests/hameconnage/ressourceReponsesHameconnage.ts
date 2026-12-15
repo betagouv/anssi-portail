@@ -36,12 +36,15 @@ export const ressourceRéponsesHameçonnage = ({
           requête.body.idCorrélation,
           entrepôtRésultatTestHameçonnage
         );
-        await évaluateur.évalue({
+        const résultat = await évaluateur.évalue({
           busÉvénements: busEvenements,
           utilisateur: requête.utilisateur,
           score: requête.body.score,
         });
-        return réponse.sendStatus(HttpStatusCode.Created);
+        if (!résultat) {
+          return réponse.sendStatus(HttpStatusCode.Created);
+        }
+        return réponse.status(HttpStatusCode.Created).send({ id: résultat.id });
       }
     )
   );
