@@ -84,7 +84,7 @@
     <img
       loading="lazy"
       src="/assets/images/parcours-securisation/six-modules-dont-premier-termine.svg"
-      alt="modules du parcours complet"
+      alt="modules du programme complet"
     />
   </div>
 {/if}

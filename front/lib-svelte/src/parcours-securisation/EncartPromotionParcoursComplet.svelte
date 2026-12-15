@@ -92,7 +92,7 @@
       <Lien
         apparence="bouton"
         href={`/parcours-complet?pageSource=${pageSource}`}
-        libelle="Rejoindre le parcours complet"
+        libelle="Rejoindre le programme complet"
         taille="lg"
         type="primaire"
       />
