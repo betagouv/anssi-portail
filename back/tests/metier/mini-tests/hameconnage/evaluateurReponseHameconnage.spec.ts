@@ -102,6 +102,13 @@ describe('Un évaluateur de réponse hameçonnage', () => {
       expect(événement?.parcours).toBe('allégé');
     });
 
+    it('porte l’identifiant du résultat entreposé dans l’événement de fin de test', async () => {
+      await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
+
+      const événement = busÉvénements.recupereEvenement(TestHameçonnageTerminé);
+      expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestHameçonnage.tous())[0].id);
+    });
+
     it('entrepose le score final à la dernière réponse', async () => {
       await évalue({ utilisateur: jeanneDupont, numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
 

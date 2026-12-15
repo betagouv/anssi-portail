@@ -10,6 +10,7 @@ export class TestExpositionRéalisé implements EvenementDuBus {
     public readonly typeOrganisation: TypeOrganisation,
     readonly secteur: Secteur | undefined,
     readonly facteursAggravant: FacteurAggravant[],
+    readonly idResultatTest: string,
     readonly email?: string,
     readonly codeRegion?: CodeRégion,
     readonly codeSecteur?: CodeSecteur,

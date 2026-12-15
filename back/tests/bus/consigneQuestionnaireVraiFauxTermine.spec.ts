@@ -24,6 +24,7 @@ describe('L’abonnement qui consigne la fin d’un questionnaire vrai/faux dans
     })(
       new QuestionnaireVraiFauxTerminé({
         idCorrélation: 'id-correlation',
+        idResultatTest: 'id-resultat-test',
         email: 'u1@example.com',
         codeRegion: 'FR-IDF',
         codeSecteur: 'A',
@@ -35,6 +36,7 @@ describe('L’abonnement qui consigne la fin d’un questionnaire vrai/faux dans
       type: 'QUESTIONNAIRE_VRAI_FAUX_TERMINE',
       donnees: {
         idCorrélation: 'id-correlation',
+        idResultatTest: 'id-resultat-test',
         idUtilisateur: 'u1@example.com-hacheHMAC',
         codeRegion: 'FR-IDF',
         codeSecteur: 'A',
@@ -59,6 +61,7 @@ describe('L’abonnement qui consigne la fin d’un questionnaire vrai/faux dans
     })(
       new QuestionnaireVraiFauxTerminé({
         idCorrélation: 'id-correlation',
+        idResultatTest: 'id-resultat-test',
       })
     );
 
@@ -66,6 +69,7 @@ describe('L’abonnement qui consigne la fin d’un questionnaire vrai/faux dans
       type: 'QUESTIONNAIRE_VRAI_FAUX_TERMINE',
       donnees: {
         idCorrélation: 'id-correlation',
+        idResultatTest: 'id-resultat-test',
       },
       date: Temporal.Instant.from('2025-03-10T00:00:00Z'),
     });

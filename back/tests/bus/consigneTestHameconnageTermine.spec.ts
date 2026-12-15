@@ -19,6 +19,7 @@ describe("L'abonnement qui consigne la fin du test d'hameçonnage dans le journa
     })(
       new TestHameçonnageTerminé({
         idCorrélation: 'id-correlation',
+        idResultatTest: 'id-resultat-test',
         email: 'u1@example.com',
         codeRegion: 'FR-IDF',
         codeSecteur: 'A',
@@ -31,6 +32,7 @@ describe("L'abonnement qui consigne la fin du test d'hameçonnage dans le journa
       type: 'TEST_HAMECONNAGE_TERMINE',
       donnees: {
         idCorrélation: 'id-correlation',
+        idResultatTest: 'id-resultat-test',
         idUtilisateur: 'u1@example.com-hache',
         codeRegion: 'FR-IDF',
         codeSecteur: 'A',
@@ -52,6 +54,7 @@ describe("L'abonnement qui consigne la fin du test d'hameçonnage dans le journa
     })(
       new TestHameçonnageTerminé({
         idCorrélation: 'id-correlation',
+        idResultatTest: 'id-resultat-test',
       })
     );
 
@@ -59,6 +62,7 @@ describe("L'abonnement qui consigne la fin du test d'hameçonnage dans le journa
       type: 'TEST_HAMECONNAGE_TERMINE',
       donnees: {
         idCorrélation: 'id-correlation',
+        idResultatTest: 'id-resultat-test',
       },
       date: Temporal.Instant.from('2025-03-10T00:00:00Z'),
     });

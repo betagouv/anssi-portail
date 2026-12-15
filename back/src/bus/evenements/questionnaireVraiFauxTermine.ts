@@ -6,24 +6,28 @@ import { EvenementDuBus } from '../busEvenements.js';
 
 export class QuestionnaireVraiFauxTerminé implements EvenementDuBus {
   readonly idCorrélation: string;
+  readonly idResultatTest: string;
   readonly email?: string;
   readonly codeRegion?: CodeRégion;
   readonly codeSecteur?: CodeSecteur;
   readonly codeTrancheEffectif?: CodeTrancheEffectif;
   constructor({
     idCorrélation,
+    idResultatTest,
     email,
     codeRegion,
     codeSecteur,
     codeTrancheEffectif,
   }: {
     idCorrélation: string;
+    idResultatTest: string;
     email?: string;
     codeRegion?: CodeRégion;
     codeSecteur?: CodeSecteur;
     codeTrancheEffectif?: CodeTrancheEffectif;
   }) {
     this.idCorrélation = idCorrélation;
+    this.idResultatTest = idResultatTest;
     this.email = email;
     this.codeRegion = codeRegion;
     this.codeSecteur = codeSecteur;

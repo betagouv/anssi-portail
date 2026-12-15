@@ -70,6 +70,7 @@ describe('La ressource des tests d’exposition', () => {
         typeOrganisation: 'association',
         secteur: 'energie',
         facteursAggravant: ['subco', 'rd'],
+        idResultatTest: expect.any(String),
         email: undefined,
         codeRegion: undefined,
         codeSecteur: undefined,

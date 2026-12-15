@@ -20,6 +20,7 @@ export const consigneTestExpositionRealise = ({
         typeOrganisation: evenement.typeOrganisation,
         secteur: evenement.secteur,
         facteursAggravant: evenement.facteursAggravant,
+        idResultatTest: evenement.idResultatTest,
         ...(idUtilisateur && { idUtilisateur }),
         ...(evenement.codeRegion && { codeRegion: evenement.codeRegion }),
         ...(evenement.codeSecteur && { codeSecteur: evenement.codeSecteur }),

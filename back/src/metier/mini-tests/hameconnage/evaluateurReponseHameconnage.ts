@@ -21,9 +21,10 @@ export class ÉvaluateurRéponseHameçonnage extends ÉvaluateurRéponseMiniTest
     super();
   }
 
-  protected async événementTestTerminé(utilisateur: Utilisateur | undefined) {
+  protected async événementTestTerminé(utilisateur: Utilisateur | undefined, résultat: RésultatTestHameçonnage) {
     return new TestHameçonnageTerminé({
       idCorrélation: this.idCorrélation,
+      idResultatTest: résultat.id,
       ...(await this.informationsUtilisateurAvecParcours(utilisateur)),
     });
   }

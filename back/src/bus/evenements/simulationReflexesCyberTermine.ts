@@ -9,6 +9,7 @@ export class SimulationRéflexesCyberTerminé implements EvenementDuBus {
   readonly idCorrélation: string;
   readonly idScénario: Scénario;
   readonly idRôle: Rôle;
+  readonly idResultatTest: string;
   readonly email?: string;
   readonly codeRegion?: CodeRégion;
   readonly codeSecteur?: CodeSecteur;
@@ -17,6 +18,7 @@ export class SimulationRéflexesCyberTerminé implements EvenementDuBus {
     idCorrélation,
     idScénario,
     idRôle,
+    idResultatTest,
     email,
     codeRegion,
     codeSecteur,
@@ -25,6 +27,7 @@ export class SimulationRéflexesCyberTerminé implements EvenementDuBus {
     idCorrélation: string;
     idScénario: Scénario;
     idRôle: Rôle;
+    idResultatTest: string;
     email?: string;
     codeRegion?: CodeRégion;
     codeSecteur?: CodeSecteur;
@@ -33,6 +36,7 @@ export class SimulationRéflexesCyberTerminé implements EvenementDuBus {
     this.idCorrélation = idCorrélation;
     this.idScénario = idScénario;
     this.idRôle = idRôle;
+    this.idResultatTest = idResultatTest;
     this.email = email;
     this.codeRegion = codeRegion;
     this.codeSecteur = codeSecteur;

@@ -26,6 +26,7 @@ describe('L’abonnement qui consigne la fin d’une simulation réflexes cyber 
         idCorrélation: 'id-correlation',
         idScénario: 'collectivité',
         idRôle: 'direction',
+        idResultatTest: 'id-resultat-test',
         email: 'u1@example.com',
         codeRegion: 'FR-IDF',
         codeSecteur: 'A',
@@ -39,6 +40,7 @@ describe('L’abonnement qui consigne la fin d’une simulation réflexes cyber 
         idCorrélation: 'id-correlation',
         idScénario: 'collectivité',
         idRôle: 'direction',
+        idResultatTest: 'id-resultat-test',
         idUtilisateur: 'u1@example.com-hacheHMAC',
         codeRegion: 'FR-IDF',
         codeSecteur: 'A',
@@ -61,6 +63,7 @@ describe('L’abonnement qui consigne la fin d’une simulation réflexes cyber 
         idCorrélation: 'id-correlation',
         idScénario: 'collectivité',
         idRôle: 'direction',
+        idResultatTest: 'id-resultat-test',
       })
     );
 
@@ -70,6 +73,7 @@ describe('L’abonnement qui consigne la fin d’une simulation réflexes cyber 
         idCorrélation: 'id-correlation',
         idScénario: 'collectivité',
         idRôle: 'direction',
+        idResultatTest: 'id-resultat-test',
       },
       date: Temporal.Instant.from('2025-03-10T00:00:00Z'),
     });

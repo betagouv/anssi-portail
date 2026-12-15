@@ -18,6 +18,7 @@ export const consigneTestHameconnageTermine = ({
     await adaptateurJournal.consigneEvenement({
       donnees: {
         idCorrélation: evenement.idCorrélation,
+        idResultatTest: evenement.idResultatTest,
         ...(idUtilisateur && { idUtilisateur }),
         ...(evenement.codeRegion && { codeRegion: evenement.codeRegion }),
         ...(evenement.codeSecteur && { codeSecteur: evenement.codeSecteur }),

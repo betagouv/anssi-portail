@@ -24,13 +24,14 @@ export class ÉvaluateurRéponseRéflexesCyber extends ÉvaluateurRéponseMiniTe
   ) {
     super();
   }
-  protected async événementTestTerminé(utilisateur: Utilisateur | undefined) {
+  protected async événementTestTerminé(utilisateur: Utilisateur | undefined, résultat: RésultatTestRéflexesCyber) {
     const informationsUtilisateurs = await this.informationsUtilisateur(utilisateur);
 
     return new SimulationRéflexesCyberTerminé({
       idCorrélation: this.idCorrélation,
       idScénario: this.idScénario,
       idRôle: this.idRôle,
+      idResultatTest: résultat.id,
       ...informationsUtilisateurs,
     });
   }
