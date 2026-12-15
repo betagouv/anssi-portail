@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { ÉvaluateurRéponseRéflexesCyber } from '@metier/mini-tests/reflexes-cyber/reflexesCyber.js';
+import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
+import { SimulationRéflexesCyberRéponseSoumise } from '@bus/evenements/simulationReflexesCyberReponseSoumise.js';
 import { SimulationRéflexesCyberTerminé } from '@bus/evenements/simulationReflexesCyberTermine.js';
 
 import { fauxRapporteur } from '../../../api/fauxObjets.js';
@@ -51,11 +53,71 @@ describe('Un évaluateur de réponse Réflexes Cyber', () => {
       expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestRéflexesCyber.tous())[0].id);
     });
 
+    it('publie l’événement de fin de simulation', async () => {
+      await évalueLaRéponse(6);
+
+      expect(busÉvénements.aRecuUnEvenement(SimulationRéflexesCyberTerminé)).toBeTruthy();
+    });
+
+    it('enrichit l’événement de fin avec les informations de l’utilisateur', async () => {
+      await évalueLaRéponse(6, jeanneDupont);
+
+      const événement = busÉvénements.recupereEvenement(SimulationRéflexesCyberTerminé);
+      expect(événement?.codeRegion).toBe('FR-971');
+      expect(événement?.codeSecteur).toBe('A');
+      expect(événement?.codeTrancheEffectif).toBe('11');
+    });
+
+    it('publie l’événement de revendication de la propriété pour un utilisateur connecté', async () => {
+      await évalueLaRéponse(6, jeanneDupont);
+
+      const événement = busÉvénements.recupereEvenement(ProprieteTestRevendiquee);
+      expect(événement?.utilisateur).toBe(jeanneDupont);
+      expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestRéflexesCyber.tous())[0].id);
+    });
+
+    it('ne publie pas d’événement de revendication de la propriété pour un utilisateur anonyme', async () => {
+      await évalueLaRéponse(6);
+
+      expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
+    });
+
     it('entrepose un résultat sans utilisateur pour un utilisateur anonyme', async () => {
       await évalueLaRéponse(6);
 
       expect(await entrepôtRésultatTestRéflexesCyber.taille()).toBe(1);
       expect((await entrepôtRésultatTestRéflexesCyber.tous())[0].utilisateur).toBeUndefined();
+    });
+  });
+
+  describe('à chaque réponse', () => {
+    it('publie l’événement de réponse soumise', async () => {
+      await évalueLaRéponse(1);
+
+      expect(busÉvénements.aRecuUnEvenement(SimulationRéflexesCyberRéponseSoumise)).toBeTruthy();
+    });
+
+    it('enrichit l’événement avec les informations de l’utilisateur', async () => {
+      await évalueLaRéponse(4, jeanneDupont);
+
+      const événement = busÉvénements.recupereEvenement(SimulationRéflexesCyberRéponseSoumise);
+      expect(événement?.codeRegion).toBe('FR-971');
+      expect(événement?.codeSecteur).toBe('A');
+      expect(événement?.codeTrancheEffectif).toBe('11');
+    });
+  });
+
+  describe('avant la dernière réponse', () => {
+    it('ne publie pas d’événement de fin de simulation', async () => {
+      await évalueLaRéponse(4);
+
+      expect(busÉvénements.naPasRecuDEvenement(SimulationRéflexesCyberTerminé)).toBeTruthy();
+    });
+
+    it('ne publie pas d’événement de revendication de la propriété', async () => {
+      await évalueLaRéponse(5, jeanneDupont);
+
+      expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
     });
   });
 

@@ -5,9 +5,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { creeServeur } from '@api/msc/index.js';
-import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
-import { SimulationRéflexesCyberRéponseSoumise } from '@bus/evenements/simulationReflexesCyberReponseSoumise.js';
-import { SimulationRéflexesCyberTerminé } from '@bus/evenements/simulationReflexesCyberTermine.js';
 
 import { fabriqueBusPourLesTests, MockBusEvenement } from '../../../bus/busPourLesTests.js';
 import { EntrepôtRésultatTestRéflexesCyberMémoire } from '../../../persistance/entrepotResultatTestReflexesCyberMemoire.js';
@@ -33,17 +30,6 @@ describe('La ressource des réponses à la simulation Réflexes Cyber', () => {
       entrepotUtilisateur,
     });
   });
-
-  const posteUneRéponseValide = async () => {
-    await request(serveur).post('/api/mini-tests/reflexes-cyber/reponses').send({
-      idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
-      idScénario: 'entreprise',
-      idRôle: 'direction',
-      numéroÉvènement: 1,
-      réflexe: 'bon',
-      score: '5/6',
-    });
-  };
 
   it('autorise l’envoi de réponses JSON depuis un site externe', async () => {
     const url = '/api/mini-tests/reflexes-cyber/reponses';
@@ -139,103 +125,6 @@ describe('La ressource des réponses à la simulation Réflexes Cyber', () => {
       });
 
       expect(reponse.status).toBe(HttpStatusCode.BadRequest);
-    });
-
-    it("publie un événement lorsqu'une réponse est fournie", async () => {
-      await posteUneRéponseValide();
-
-      expect(busÉvénements.aRecuUnEvenement(SimulationRéflexesCyberRéponseSoumise)).toBeTruthy();
-    });
-
-    it('publie un événement de fin de simulation sur la dernière question', async () => {
-      await request(serveur).post('/api/mini-tests/reflexes-cyber/reponses').send({
-        idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
-        idScénario: 'entreprise',
-        idRôle: 'direction',
-        numéroÉvènement: 6,
-        réflexe: 'bon',
-        score: '5/6',
-      });
-
-      expect(busÉvénements.aRecuUnEvenement(SimulationRéflexesCyberTerminé)).toBeTruthy();
-    });
-
-    it("ne publie pas d'événement de fin de simulation si la réponse n'est pas la derniere", async () => {
-      await request(serveur).post('/api/mini-tests/reflexes-cyber/reponses').send({
-        idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
-        idScénario: 'entreprise',
-        idRôle: 'direction',
-        numéroÉvènement: 4,
-        réflexe: 'bon',
-        score: '5/6',
-      });
-
-      expect(busÉvénements.naPasRecuDEvenement(SimulationRéflexesCyberTerminé)).toBeTruthy();
-    });
-
-    it("publie les informations de l’utilisateur si elles sont disponibles sur soumission d'une réponse", async () => {
-      const cookieJeanneDupont = encodeSession({ email: jeanneDupont.email, token: 'token' });
-      await request(serveur).post('/api/mini-tests/reflexes-cyber/reponses').set('Cookie', [cookieJeanneDupont]).send({
-        idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
-        idScénario: 'entreprise',
-        idRôle: 'direction',
-        numéroÉvènement: 4,
-        réflexe: 'bon',
-        score: '5/6',
-      });
-
-      const événement = busÉvénements.recupereEvenement(SimulationRéflexesCyberRéponseSoumise);
-
-      expect(événement?.codeRegion).toBe('FR-971');
-      expect(événement?.codeSecteur).toBe('A');
-      expect(événement?.codeTrancheEffectif).toBe('11');
-    });
-
-    it('publie les informations de l’utilisateur si elles sont disponibles sur fin de simulation', async () => {
-      const cookieJeanneDupont = encodeSession({ email: jeanneDupont.email, token: 'token' });
-      await request(serveur).post('/api/mini-tests/reflexes-cyber/reponses').set('Cookie', [cookieJeanneDupont]).send({
-        idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
-        idScénario: 'entreprise',
-        idRôle: 'direction',
-        numéroÉvènement: 6,
-        réflexe: 'bon',
-        score: '5/6',
-      });
-
-      const événement = busÉvénements.recupereEvenement(SimulationRéflexesCyberTerminé);
-
-      expect(événement?.codeRegion).toBe('FR-971');
-      expect(événement?.codeSecteur).toBe('A');
-      expect(événement?.codeTrancheEffectif).toBe('11');
-    });
-
-    it('publie l’événement de revendication de la propriété à la fin de simulation pour un utilisateur connecté', async () => {
-      const cookie = encodeSession({ email: jeanneDupont.email, token: 'token' });
-      await request(serveur).post('/api/mini-tests/reflexes-cyber/reponses').set('Cookie', [cookie]).send({
-        idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
-        idScénario: 'entreprise',
-        idRôle: 'direction',
-        numéroÉvènement: 6,
-        réflexe: 'bon',
-        score: '5/6',
-      });
-
-      const événement = busÉvénements.recupereEvenement(ProprieteTestRevendiquee);
-      expect(événement?.utilisateur.email).toBe(jeanneDupont.email);
-      expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestRéflexesCyber.tous())[0].id);
-    });
-
-    it('ne publie pas d’événement de revendication de la propriété pour un utilisateur anonyme', async () => {
-      await request(serveur).post('/api/mini-tests/reflexes-cyber/reponses').send({
-        idCorrélation: '01a0a561-2416-726f-84c5-7912f3dfb57e',
-        idScénario: 'entreprise',
-        idRôle: 'direction',
-        numéroÉvènement: 6,
-        réflexe: 'bon',
-        score: '5/6',
-      });
-
-      expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
     });
 
     it('entrepose le score final pour un utilisateur connecté', async () => {
