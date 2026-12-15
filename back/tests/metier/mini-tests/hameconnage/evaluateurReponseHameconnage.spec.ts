@@ -43,12 +43,6 @@ describe('Un évaluateur de réponse hameçonnage', () => {
   };
 
   describe('pour un utilisateur anonyme', () => {
-    it('ne publie pas d’événement de revendication de la propriété', async () => {
-      await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
-
-      expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
-    });
-
     it('publie l’événement de réponse soumise pour une bonne réponse', async () => {
       await évalue({ réponse: 'bonne' });
 
@@ -69,24 +63,9 @@ describe('Un évaluateur de réponse hameçonnage', () => {
 
       expect(busÉvénements.recupereEvenement(TestHameçonnageRéponseSoumise)?.réponseCorrecte).toBe(false);
     });
-
-    it('entrepose un résultat sans utilisateur à la fin du test', async () => {
-      await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
-
-      expect(await entrepôtRésultatTestHameçonnage.taille()).toBe(1);
-      expect((await entrepôtRésultatTestHameçonnage.tous())[0].utilisateur).toBeUndefined();
-    });
   });
 
   describe('pour un utilisateur connecté', () => {
-    it('publie l’événement de revendication de la propriété à la dernière réponse', async () => {
-      await évalue({ utilisateur: jeanneDupont, numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
-
-      const événement = busÉvénements.recupereEvenement(ProprieteTestRevendiquee);
-      expect(événement?.utilisateur).toBe(jeanneDupont);
-      expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestHameçonnage.tous())[0].id);
-    });
-
     it('enrichit l’événement de réponse soumise avec les données utilisateur', async () => {
       await évalue({ utilisateur: jeanneDupont });
 
@@ -103,34 +82,6 @@ describe('Un évaluateur de réponse hameçonnage', () => {
       await évalue({ utilisateur: jeanneDupont });
 
       expect(busÉvénements.recupereEvenement(TestHameçonnageRéponseSoumise)?.parcours).toBe('allégé');
-    });
-
-    it('enrichit l’événement de fin de test avec les données utilisateur et le parcours', async () => {
-      await jeanneDupont.rejoinsParcours('allégé', busÉvénements, 'visite-page-mesure');
-
-      await évalue({ utilisateur: jeanneDupont, numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
-
-      const événement = busÉvénements.recupereEvenement(TestHameçonnageTerminé);
-      expect(événement?.idCorrélation).toBe('idCorrélation');
-      expect(événement?.email).toBe(jeanneDupont.email);
-      expect(événement?.codeRegion).toBe('FR-971');
-      expect(événement?.parcours).toBe('allégé');
-    });
-
-    it('porte l’identifiant du résultat entreposé dans l’événement de fin de test', async () => {
-      await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
-
-      const événement = busÉvénements.recupereEvenement(TestHameçonnageTerminé);
-      expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestHameçonnage.tous())[0].id);
-    });
-
-    it('entrepose le score final à la dernière réponse', async () => {
-      await évalue({ utilisateur: jeanneDupont, numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
-
-      expect(await entrepôtRésultatTestHameçonnage.taille()).toBe(1);
-      const résultat = (await entrepôtRésultatTestHameçonnage.tous())[0];
-      expect(résultat.utilisateur?.email).toBe(jeanneDupont.email);
-      expect(résultat.score).toBe('5/9');
     });
   });
 
@@ -159,6 +110,59 @@ describe('Un évaluateur de réponse hameçonnage', () => {
       await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
 
       expect(busÉvénements.aRecuUnEvenement(TestHameçonnageTerminé)).toBeTruthy();
+    });
+
+    it('porte l’identifiant du résultat entreposé dans l’événement de fin de test', async () => {
+      await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
+
+      const événement = busÉvénements.recupereEvenement(TestHameçonnageTerminé);
+      expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestHameçonnage.tous())[0].id);
+    });
+
+    describe('pour un utilisateur anonyme', () => {
+      it('ne publie pas d’événement de revendication de la propriété', async () => {
+        await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
+
+        expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
+      });
+
+      it('entrepose un résultat sans utilisateur', async () => {
+        await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
+
+        expect(await entrepôtRésultatTestHameçonnage.taille()).toBe(1);
+        expect((await entrepôtRésultatTestHameçonnage.tous())[0].utilisateur).toBeUndefined();
+      });
+    });
+
+    describe('pour un utilisateur connecté', () => {
+      it('publie l’événement de revendication de la propriété', async () => {
+        await évalue({ utilisateur: jeanneDupont, numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
+
+        const événement = busÉvénements.recupereEvenement(ProprieteTestRevendiquee);
+        expect(événement?.utilisateur).toBe(jeanneDupont);
+        expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestHameçonnage.tous())[0].id);
+      });
+
+      it('enrichit l’événement de fin de test avec les données utilisateur et le parcours', async () => {
+        await jeanneDupont.rejoinsParcours('allégé', busÉvénements, 'visite-page-mesure');
+
+        await évalue({ utilisateur: jeanneDupont, numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
+
+        const événement = busÉvénements.recupereEvenement(TestHameçonnageTerminé);
+        expect(événement?.idCorrélation).toBe('idCorrélation');
+        expect(événement?.email).toBe(jeanneDupont.email);
+        expect(événement?.codeRegion).toBe('FR-971');
+        expect(événement?.parcours).toBe('allégé');
+      });
+
+      it('entrepose le résultat avec son score', async () => {
+        await évalue({ utilisateur: jeanneDupont, numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
+
+        expect(await entrepôtRésultatTestHameçonnage.taille()).toBe(1);
+        const résultat = (await entrepôtRésultatTestHameçonnage.tous())[0];
+        expect(résultat.utilisateur?.email).toBe(jeanneDupont.email);
+        expect(résultat.score).toBe('5/9');
+      });
     });
   });
 });

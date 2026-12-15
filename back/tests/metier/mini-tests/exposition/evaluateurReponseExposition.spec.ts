@@ -9,7 +9,7 @@ import { jeanneDupont } from '../../../api/objetsPretsALEmploi.js';
 import { fabriqueBusPourLesTests, MockBusEvenement } from '../../../bus/busPourLesTests.js';
 import { EntrepôtRésultatTestExpositionMémoire } from '../../../persistance/entrepotResultatTestExpositionMemoire.js';
 
-describe('Un évaluateur de réponse Exposition', () => {
+describe('Un évaluateur de réponse exposition', () => {
   let entrepôtRésultatTestExposition: EntrepôtRésultatTestExpositionMémoire;
   let busÉvénements: MockBusEvenement;
 
@@ -48,17 +48,17 @@ describe('Un évaluateur de réponse Exposition', () => {
       });
     });
 
+    it('ne publie pas d’événement de revendication de la propriété', async () => {
+      await évalue();
+
+      expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
+    });
+
     it('entrepose un résultat sans utilisateur', async () => {
       await évalue();
 
       expect(await entrepôtRésultatTestExposition.taille()).toBe(1);
       expect((await entrepôtRésultatTestExposition.tous())[0].utilisateur).toBeUndefined();
-    });
-
-    it('ne publie pas d’événement de revendication de la propriété', async () => {
-      await évalue();
-
-      expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
     });
   });
 

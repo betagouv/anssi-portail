@@ -23,142 +23,130 @@ describe('Un évaluateur de réponse vrai-faux', () => {
     busÉvénements = fabriqueBusPourLesTests(fauxRapporteur);
   });
 
-  function créeÉvaluateur(idQuestion: string, réponseUtilisateur: boolean) {
-    return new ÉvaluateurRéponseVraiFaux(
+  const évalue = async ({
+    idQuestion = 'idQuestion1',
+    réponseUtilisateur = true,
+    utilisateur,
+    score = '4/6',
+  }: {
+    idQuestion?: string;
+    réponseUtilisateur?: boolean;
+    utilisateur?: typeof jeanneDupont;
+    score?: string;
+  } = {}) => {
+    const évaluateur = new ÉvaluateurRéponseVraiFaux(
       [questionVraieFaussePME, new ConstructeurDeQuestionVraieFausse().avecLIdQuestion('dernièreQuestion').construis()],
       idQuestion,
       réponseUtilisateur,
       'idCorrélation',
       entrepôtRésultatTestVraiFaux
     );
-  }
+    await évaluateur.évalue({ busÉvénements, utilisateur, score });
+  };
 
-  describe("lors de l'évaluation d'une réponse", () => {
-    describe('anonyme', () => {
-      it('reconnait une bonne réponse', async () => {
-        const évaluateur = créeÉvaluateur('idQuestion1', false);
-        await évaluateur.évalue({
-          busÉvénements,
-          score: '4/6',
-        });
+  describe('pour un utilisateur anonyme', () => {
+    it('reconnaît une bonne réponse', async () => {
+      await évalue({ idQuestion: 'idQuestion1', réponseUtilisateur: false });
 
-        const événement = busÉvénements.recupereEvenement(QuestionnaireVraiFauxRéponseSoumise);
-        expect(événement).toEqual({
-          idCorrélation: 'idCorrélation',
-          idQuestion: 'idQuestion1',
-          réponseCorrecte: true,
-          email: undefined,
-          codeRegion: undefined,
-          codeSecteur: undefined,
-          codeTrancheEffectif: undefined,
-        });
+      expect(busÉvénements.recupereEvenement(QuestionnaireVraiFauxRéponseSoumise)).toEqual({
+        idCorrélation: 'idCorrélation',
+        idQuestion: 'idQuestion1',
+        réponseCorrecte: true,
+        email: undefined,
+        codeRegion: undefined,
+        codeSecteur: undefined,
+        codeTrancheEffectif: undefined,
       });
+    });
 
-      it('reconnait une mauvaise réponse', async () => {
-        const évaluateur = créeÉvaluateur('idQuestion1', true);
-        await évaluateur.évalue({
-          busÉvénements,
-          score: '4/6',
-        });
+    it('reconnaît une mauvaise réponse', async () => {
+      await évalue({ idQuestion: 'idQuestion1', réponseUtilisateur: true });
 
-        const événement = busÉvénements.recupereEvenement(QuestionnaireVraiFauxRéponseSoumise);
-        expect(événement).toEqual({
-          idCorrélation: 'idCorrélation',
-          idQuestion: 'idQuestion1',
-          réponseCorrecte: false,
-          email: undefined,
-          codeRegion: undefined,
-          codeSecteur: undefined,
-          codeTrancheEffectif: undefined,
-        });
+      expect(busÉvénements.recupereEvenement(QuestionnaireVraiFauxRéponseSoumise)).toEqual({
+        idCorrélation: 'idCorrélation',
+        idQuestion: 'idQuestion1',
+        réponseCorrecte: false,
+        email: undefined,
+        codeRegion: undefined,
+        codeSecteur: undefined,
+        codeTrancheEffectif: undefined,
       });
+    });
 
-      it('lève une erreur si la question est inconnue', async () => {
-        const évaluateur = créeÉvaluateur('idInconnu', true);
-        await expect(
-          évaluateur.évalue({
-            busÉvénements,
-            score: '4/6',
-          })
-        ).rejects.toMatchObject({ message: 'réponse à une question inconnue : idInconnu' });
-        expect(busÉvénements.naPasRecuDEvenement(QuestionnaireVraiFauxRéponseSoumise)).toBeTruthy();
+    it('lève une erreur si la question est inconnue', async () => {
+      await expect(évalue({ idQuestion: 'idInconnu' })).rejects.toMatchObject({
+        message: 'réponse à une question inconnue : idInconnu',
       });
+      expect(busÉvénements.naPasRecuDEvenement(QuestionnaireVraiFauxRéponseSoumise)).toBeTruthy();
+    });
+  });
 
-      it('signale la complétion de l’évaluateur si la réponse cible la dernière question', async () => {
-        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
-        await évaluateur.évalue({
-          busÉvénements,
-          score: '4/6',
-        });
+  describe('pour un utilisateur connecté', () => {
+    it('enrichit l’événement de réponse soumise avec les données utilisateur', async () => {
+      await évalue({ idQuestion: 'idQuestion1', réponseUtilisateur: false, utilisateur: jeanneDupont });
 
-        const événement = busÉvénements.recupereEvenement(QuestionnaireVraiFauxTerminé);
-        expect(événement?.idCorrélation).toBe('idCorrélation');
-      });
+      const événement = busÉvénements.recupereEvenement(QuestionnaireVraiFauxRéponseSoumise);
+      expect(événement?.email).toBe('jeanne.dupont@user.com');
+      expect(événement?.codeSecteur).toBe('A');
+      expect(événement?.codeRegion).toBe('FR-971');
+      expect(événement?.codeTrancheEffectif).toBe('11');
+    });
+  });
 
-      it('porte l’identifiant du résultat entreposé dans l’événement de fin de test', async () => {
-        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
-        await évaluateur.évalue({
-          busÉvénements,
-          score: '4/6',
-        });
+  describe('lorsque la réponse n’est pas la dernière', () => {
+    it('ne publie pas d’événement de fin de test', async () => {
+      await évalue({ idQuestion: questionVraieFaussePME.idQuestion });
 
-        const événement = busÉvénements.recupereEvenement(QuestionnaireVraiFauxTerminé);
-        expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestVraiFaux.tous())[0].id);
-      });
+      expect(busÉvénements.naPasRecuDEvenement(QuestionnaireVraiFauxTerminé)).toBeTruthy();
+    });
 
-      it('ne signale pas la complétion du évaluateur si la réponse ne cible pas la dernière question', async () => {
-        const évaluateur = créeÉvaluateur(questionVraieFaussePME.idQuestion, true);
+    it('ne publie pas d’événement de revendication de la propriété', async () => {
+      await évalue({ idQuestion: 'idQuestion1', utilisateur: jeanneDupont });
 
-        await évaluateur.évalue({
-          busÉvénements,
-          score: '4/6',
-        });
+      expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
+    });
+  });
 
-        expect(busÉvénements.naPasRecuDEvenement(QuestionnaireVraiFauxTerminé)).toBeTruthy();
-      });
+  describe('lorsque la réponse est la dernière', () => {
+    it('publie l’événement de fin de test', async () => {
+      await évalue({ idQuestion: 'dernièreQuestion' });
 
+      expect(busÉvénements.recupereEvenement(QuestionnaireVraiFauxTerminé)?.idCorrélation).toBe('idCorrélation');
+    });
+
+    it('porte l’identifiant du résultat entreposé dans l’événement de fin de test', async () => {
+      await évalue({ idQuestion: 'dernièreQuestion' });
+
+      const événement = busÉvénements.recupereEvenement(QuestionnaireVraiFauxTerminé);
+      expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestVraiFaux.tous())[0].id);
+    });
+
+    describe('pour un utilisateur anonyme', () => {
       it('ne publie pas d’événement de revendication de la propriété', async () => {
-        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
-        await évaluateur.évalue({ busÉvénements, score: '4/6' });
+        await évalue({ idQuestion: 'dernièreQuestion' });
 
         expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
       });
 
-      it('entrepose la complétion du test sans utilisateur', async () => {
-        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
-        await évaluateur.évalue({
-          busÉvénements,
-          score: '1/6',
-        });
+      it('entrepose un résultat sans utilisateur', async () => {
+        await évalue({ idQuestion: 'dernièreQuestion', score: '1/6' });
 
         expect(await entrepôtRésultatTestVraiFaux.taille()).toEqual(1);
         expect((await entrepôtRésultatTestVraiFaux.tous())[0].utilisateur).toBeUndefined();
       });
     });
 
-    describe("venant d'un utilisateur connecté", () => {
-      it("enrichit l'événement de réponse avec les données utilisateur", async () => {
-        const évaluateur = créeÉvaluateur('idQuestion1', false);
-        await évaluateur.évalue({
-          busÉvénements,
-          utilisateur: jeanneDupont,
-          score: '4/6',
-        });
+    describe('pour un utilisateur connecté', () => {
+      it('publie l’événement de revendication de la propriété', async () => {
+        await évalue({ idQuestion: 'dernièreQuestion', utilisateur: jeanneDupont });
 
-        const événement = busÉvénements.recupereEvenement(QuestionnaireVraiFauxRéponseSoumise);
-        expect(événement?.email).toBe('jeanne.dupont@user.com');
-        expect(événement?.codeSecteur).toBe('A');
-        expect(événement?.codeRegion).toBe('FR-971');
-        expect(événement?.codeTrancheEffectif).toBe('11');
+        const événement = busÉvénements.recupereEvenement(ProprieteTestRevendiquee);
+        expect(événement?.utilisateur).toBe(jeanneDupont);
+        expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestVraiFaux.tous())[0].id);
       });
 
-      it("enrichit l'événement de complétion de l’évaluateur avec les données utilisateur", async () => {
-        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
-        await évaluateur.évalue({
-          busÉvénements,
-          utilisateur: jeanneDupont,
-          score: '6/6',
-        });
+      it('enrichit l’événement de fin de test avec les données utilisateur', async () => {
+        await évalue({ idQuestion: 'dernièreQuestion', utilisateur: jeanneDupont, score: '6/6' });
 
         const événement = busÉvénements.recupereEvenement(QuestionnaireVraiFauxTerminé);
         expect(événement?.email).toBe('jeanne.dupont@user.com');
@@ -167,37 +155,14 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         expect(événement?.codeTrancheEffectif).toBe('11');
       });
 
-      it('publie l’événement de revendication de la propriété à la dernière question', async () => {
-        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
-        await évaluateur.évalue({ busÉvénements, utilisateur: jeanneDupont, score: '4/6' });
-
-        const événement = busÉvénements.recupereEvenement(ProprieteTestRevendiquee);
-        expect(événement?.utilisateur).toBe(jeanneDupont);
-        expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestVraiFaux.tous())[0].id);
-      });
-
-      it('ne publie pas d’événement de revendication tant que le test n’est pas fini', async () => {
-        const évaluateur = créeÉvaluateur('idQuestion1', true);
-        await évaluateur.évalue({ busÉvénements, utilisateur: jeanneDupont, score: '4/6' });
-
-        expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
-      });
-
-      it('entrepose la complétion du test avec son score', async () => {
-        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
-        await évaluateur.évalue({
-          busÉvénements,
-          utilisateur: jeanneDupont,
-          score: '1/6',
-        });
+      it('entrepose le résultat avec son score', async () => {
+        await évalue({ idQuestion: 'dernièreQuestion', utilisateur: jeanneDupont, score: '1/6' });
 
         expect(await entrepôtRésultatTestVraiFaux.taille()).toEqual(1);
-
-        const résultatDeTest = (await entrepôtRésultatTestVraiFaux.tous())[0];
-        expect(résultatDeTest).toBeDefined();
-        expect(résultatDeTest.utilisateur).toEqual(jeanneDupont);
-        expect(résultatDeTest.score).toEqual('1/6');
-        expect(uuidValidate(résultatDeTest.id)).toBeTruthy();
+        const résultat = (await entrepôtRésultatTestVraiFaux.tous())[0];
+        expect(résultat.utilisateur).toEqual(jeanneDupont);
+        expect(résultat.score).toEqual('1/6');
+        expect(uuidValidate(résultat.id)).toBeTruthy();
       });
     });
   });
