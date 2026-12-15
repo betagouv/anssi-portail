@@ -45,10 +45,11 @@ describe('Un évaluateur de réponse Exposition', () => {
       });
     });
 
-    it('n’entrepose pas de résultat', async () => {
+    it('entrepose un résultat sans utilisateur', async () => {
       await évalue();
 
-      expect(await entrepôtRésultatTestExposition.taille()).toBe(0);
+      expect(await entrepôtRésultatTestExposition.taille()).toBe(1);
+      expect((await entrepôtRésultatTestExposition.tous())[0].utilisateur).toBeUndefined();
     });
   });
 

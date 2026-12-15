@@ -21,10 +21,6 @@ export class ÉvaluateurRéponseMaturité extends ÉvaluateurRéponseMiniTest<R�
     return this.résultatObligatoire(await super.évalue(paramètres));
   }
 
-  protected doitEntreposerLeRésultat() {
-    return true;
-  }
-
   protected async créeRésultatTest(utilisateur: Utilisateur | undefined) {
     const résultat = new RésultatTestMaturité(this.donnéesTest);
     if (utilisateur) {

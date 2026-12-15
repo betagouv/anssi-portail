@@ -71,9 +71,6 @@ describe('La ressource des réponses à la simulation Réflexes Cyber', () => {
       })
       .expect('Access-Control-Allow-Origin', '*')
       .expect(HttpStatusCode.Created);
-
-    expect(busÉvénements.aRecuUnEvenement(SimulationRéflexesCyberTerminé)).toBeTruthy();
-    expect(await entrepôtRésultatTestRéflexesCyber.tous()).toEqual([]);
   });
 
   describe('sur une requête POST', () => {

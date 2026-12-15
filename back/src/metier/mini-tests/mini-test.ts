@@ -30,11 +30,8 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
       return undefined;
     }
 
-    let résultat: T | undefined;
-    if (this.doitEntreposerLeRésultat(utilisateur)) {
-      résultat = await this.créeRésultatTest(utilisateur, score);
-      await this.entrepôt().ajoute(résultat);
-    }
+    const résultat = await this.créeRésultatTest(utilisateur, score);
+    await this.entrepôt().ajoute(résultat);
 
     await busÉvénements.publie(await this.événementTestTerminé(utilisateur, résultat));
 
@@ -60,10 +57,6 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
     _résultat: T | undefined
   ): Promise<EvenementDuBus | undefined> {
     return undefined;
-  }
-
-  protected doitEntreposerLeRésultat(utilisateur: Utilisateur | undefined): boolean {
-    return utilisateur !== undefined;
   }
 
   protected async informationsUtilisateur(utilisateur: Utilisateur | undefined) {

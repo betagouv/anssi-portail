@@ -43,10 +43,11 @@ describe('Un évaluateur de réponse Réflexes Cyber', () => {
       expect(résultat.dateRealisation).toBeInstanceOf(Date);
     });
 
-    it('n’entrepose pas de résultat pour un utilisateur anonyme', async () => {
+    it('entrepose un résultat sans utilisateur pour un utilisateur anonyme', async () => {
       await évalueLaRéponse(6);
 
-      expect(await entrepôtRésultatTestRéflexesCyber.taille()).toBe(0);
+      expect(await entrepôtRésultatTestRéflexesCyber.taille()).toBe(1);
+      expect((await entrepôtRésultatTestRéflexesCyber.tous())[0].utilisateur).toBeUndefined();
     });
   });
 
