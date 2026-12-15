@@ -19,11 +19,12 @@ export class ÉvaluateurRéponseVraiFaux extends ÉvaluateurRéponseMiniTest<Ré
     super();
   }
 
-  protected async événementTestTerminé(utilisateur: Utilisateur | undefined) {
+  protected async événementTestTerminé(utilisateur: Utilisateur | undefined, résultat: RésultatTestVraiFaux) {
     const informationsUtilisateurs = await this.informationsUtilisateur(utilisateur);
 
     return new QuestionnaireVraiFauxTerminé({
       idCorrélation: this.idCorrélation,
+      idResultatTest: résultat.id,
       ...informationsUtilisateurs,
     });
   }

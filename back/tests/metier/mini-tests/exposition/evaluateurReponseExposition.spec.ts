@@ -34,10 +34,12 @@ describe('Un évaluateur de réponse Exposition', () => {
     it('publie l’événement de réalisation du test avec les réponses', async () => {
       await évalue();
 
+      const résultatEntreposé = (await entrepôtRésultatTestExposition.tous())[0];
       expect(busÉvénements.recupereEvenement(TestExpositionRéalisé)).toEqual({
         typeOrganisation: 'association',
         secteur: 'energie',
         facteursAggravant: ['subco', 'rd'],
+        idResultatTest: résultatEntreposé.id,
         email: undefined,
         codeRegion: undefined,
         codeSecteur: undefined,

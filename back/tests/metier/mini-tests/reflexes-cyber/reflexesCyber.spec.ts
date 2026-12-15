@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { ÉvaluateurRéponseRéflexesCyber } from '@metier/mini-tests/reflexes-cyber/reflexesCyber.js';
+import { SimulationRéflexesCyberTerminé } from '@bus/evenements/simulationReflexesCyberTermine.js';
 
 import { fauxRapporteur } from '../../../api/fauxObjets.js';
 import { jeanneDupont } from '../../../api/objetsPretsALEmploi.js';
@@ -41,6 +42,13 @@ describe('Un évaluateur de réponse Réflexes Cyber', () => {
       expect(résultat.score).toBe('5/6');
       expect(résultat.utilisateur?.email).toBe(jeanneDupont.email);
       expect(résultat.dateRealisation).toBeInstanceOf(Date);
+    });
+
+    it('porte l’identifiant du résultat entreposé dans l’événement de fin de test', async () => {
+      await évalueLaRéponse(6);
+
+      const événement = busÉvénements.recupereEvenement(SimulationRéflexesCyberTerminé);
+      expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestRéflexesCyber.tous())[0].id);
     });
 
     it('entrepose un résultat sans utilisateur pour un utilisateur anonyme', async () => {

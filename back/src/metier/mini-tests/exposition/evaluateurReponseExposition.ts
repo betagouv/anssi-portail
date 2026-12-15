@@ -25,13 +25,14 @@ export class ÉvaluateurRéponseExposition extends ÉvaluateurRéponseMiniTest<R
     return résultat;
   }
 
-  protected async événementTestTerminé(utilisateur: Utilisateur | undefined) {
+  protected async événementTestTerminé(utilisateur: Utilisateur | undefined, résultat: RésultatTestExposition) {
     const { email, codeRegion, codeSecteur, codeTrancheEffectif } = await this.informationsUtilisateur(utilisateur);
 
     return new TestExpositionRéalisé(
       this.typeOrganisation,
       this.secteur,
       this.facteursAggravant,
+      résultat.id,
       email,
       codeRegion,
       codeSecteur,

@@ -101,6 +101,7 @@ type DonneesEvenementTestExpositionRealise = Evenement<
     typeOrganisation: TypeOrganisation;
     secteur?: Secteur;
     facteursAggravant: FacteurAggravant[];
+    idResultatTest: string;
     idUtilisateur?: string;
     codeRegion?: CodeRégion;
     codeSecteur?: CodeSecteur;
@@ -200,6 +201,7 @@ type DonneesQuestionnaireVraiFauxTerminé = Evenement<
   'QUESTIONNAIRE_VRAI_FAUX_TERMINE',
   {
     idCorrélation: string;
+    idResultatTest: string;
     idUtilisateur?: string;
     codeRegion?: CodeRégion;
     codeSecteur?: CodeSecteur;

@@ -7,6 +7,7 @@ import { EvenementDuBus } from '../busEvenements.js';
 
 export class TestHameçonnageTerminé implements EvenementDuBus {
   readonly idCorrélation: string;
+  readonly idResultatTest: string;
   readonly email?: string;
   readonly codeRegion?: CodeRégion;
   readonly codeSecteur?: CodeSecteur;
@@ -15,6 +16,7 @@ export class TestHameçonnageTerminé implements EvenementDuBus {
 
   constructor({
     idCorrélation,
+    idResultatTest,
     email,
     codeRegion,
     codeSecteur,
@@ -22,6 +24,7 @@ export class TestHameçonnageTerminé implements EvenementDuBus {
     parcours,
   }: {
     idCorrélation: string;
+    idResultatTest: string;
     email?: string;
     codeRegion?: CodeRégion;
     codeSecteur?: CodeSecteur;
@@ -29,6 +32,7 @@ export class TestHameçonnageTerminé implements EvenementDuBus {
     parcours?: Parcours;
   }) {
     this.idCorrélation = idCorrélation;
+    this.idResultatTest = idResultatTest;
     this.email = email;
     this.codeRegion = codeRegion;
     this.codeSecteur = codeSecteur;

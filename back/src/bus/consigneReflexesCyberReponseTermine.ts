@@ -20,6 +20,7 @@ export const consigneRéflexesCyberTerminé = ({
         idCorrélation: evenement.idCorrélation,
         idScénario: evenement.idScénario,
         idRôle: evenement.idRôle,
+        idResultatTest: evenement.idResultatTest,
         ...(idUtilisateur && { idUtilisateur }),
         ...(evenement.codeRegion && { codeRegion: evenement.codeRegion }),
         ...(evenement.codeSecteur && { codeSecteur: evenement.codeSecteur }),

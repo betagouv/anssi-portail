@@ -94,6 +94,17 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         expect(événement?.idCorrélation).toBe('idCorrélation');
       });
 
+      it('porte l’identifiant du résultat entreposé dans l’événement de fin de test', async () => {
+        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
+        await évaluateur.évalue({
+          busÉvénements,
+          score: '4/6',
+        });
+
+        const événement = busÉvénements.recupereEvenement(QuestionnaireVraiFauxTerminé);
+        expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestVraiFaux.tous())[0].id);
+      });
+
       it('ne signale pas la complétion du évaluateur si la réponse ne cible pas la dernière question', async () => {
         const évaluateur = créeÉvaluateur(questionVraieFaussePME.idQuestion, true);
 
