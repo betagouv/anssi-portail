@@ -7,6 +7,7 @@ import { ressourceRéponsesRéflexesCyber } from '../../../mini-tests/reflexes-c
 import { ressourceInfoMiniTests } from '../../../mini-tests/ressourceInfoMiniTests.js';
 import { ressourceMesMiniTests } from '../../../mini-tests/ressourceMesMiniTests.js';
 import { ressourceReactionMiniTest } from '../../../mini-tests/ressourceReactionMiniTest.js';
+import { ressourceResultatMiniTest } from '../../../mini-tests/ressourceResultatMiniTest.js';
 import { ressourceRetourMiniTest } from '../../../mini-tests/ressourceRetourMiniTest.js';
 import { ressourceRéponsesVraiFaux } from '../../../mini-tests/vrai-faux/ressourceReponsesVraiFaux.js';
 import { ressourceVraiFaux } from '../../../mini-tests/vrai-faux/ressourceVraiFaux.js';
@@ -18,6 +19,7 @@ export const enregistreLesMiniTests = (app: Express, configurationServeur: Confi
 
   enregistreRoute('/reactions-mini-tests', ressourceReactionMiniTest(configurationServeur));
   enregistreRoute('/info-mini-tests', ressourceInfoMiniTests(configurationServeur));
+  enregistreRoute('/mini-tests', ressourceResultatMiniTest(configurationServeur));
   enregistreRoute('/mini-tests/vrai-faux', ressourceVraiFaux(configurationServeur));
   enregistreRoute('/mini-tests/vrai-faux/reponses', ressourceRéponsesVraiFaux(configurationServeur));
   enregistreRoute('/mini-tests/reflexes-cyber/reponses', ressourceRéponsesRéflexesCyber(configurationServeur));

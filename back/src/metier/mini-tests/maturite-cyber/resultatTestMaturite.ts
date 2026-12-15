@@ -66,8 +66,11 @@ export class RésultatTestMaturité extends RésultatTest {
     this.codeSessionGroupe = codeSessionGroupe;
   }
 
-  async revendiquePropriete(utilisateur: Utilisateur, adaptateurRechercheEntreprise: AdaptateurRechercheEntreprise) {
-    this.utilisateur = utilisateur;
+  override async revendiquePropriete(
+    utilisateur: Utilisateur,
+    adaptateurRechercheEntreprise: AdaptateurRechercheEntreprise
+  ) {
+    await super.revendiquePropriete(utilisateur, adaptateurRechercheEntreprise);
     const { codeRegion, codeSecteur, codeTrancheEffectif } =
       (await adaptateurRechercheEntreprise.rechercheOrganisation(utilisateur.siretEntite, null)) ?? {};
     this.region = this.region ?? (estCodeRegion(codeRegion) ? codeRegion : undefined);

@@ -7,7 +7,7 @@ import { Utilisateur } from '@metier/utilisateur.js';
 import { BusEvenements, EvenementDuBus } from '@bus/busEvenements.js';
 import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
 
-const miniTest = ['test-maturité', 'vrai-faux', 'exposition', 'reflexes-cyber', 'hameconnage'] as const;
+export const miniTest = ['test-maturité', 'vrai-faux', 'exposition', 'reflexes-cyber', 'hameconnage'] as const;
 export type MiniTest = (typeof miniTest)[number];
 
 export const estMiniTest = (valeur: unknown): valeur is MiniTest => {
