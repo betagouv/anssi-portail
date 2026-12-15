@@ -2,6 +2,7 @@ import { validate as uuidValidate } from 'uuid';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { ÉvaluateurRéponseVraiFaux } from '@metier/mini-tests/vrai-faux/evaluateurReponseVraiFaux.js';
+import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
 import { QuestionnaireVraiFauxRéponseSoumise } from '@bus/evenements/questionnaireVraiFauxReponseSoumise.js';
 import { QuestionnaireVraiFauxTerminé } from '@bus/evenements/questionnaireVraiFauxTermine.js';
 
@@ -116,6 +117,13 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         expect(busÉvénements.naPasRecuDEvenement(QuestionnaireVraiFauxTerminé)).toBeTruthy();
       });
 
+      it('ne publie pas d’événement de revendication de la propriété', async () => {
+        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
+        await évaluateur.évalue({ busÉvénements, score: '4/6' });
+
+        expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
+      });
+
       it('entrepose la complétion du test sans utilisateur', async () => {
         const évaluateur = créeÉvaluateur('dernièreQuestion', true);
         await évaluateur.évalue({
@@ -157,6 +165,22 @@ describe('Un évaluateur de réponse vrai-faux', () => {
         expect(événement?.codeSecteur).toBe('A');
         expect(événement?.codeRegion).toBe('FR-971');
         expect(événement?.codeTrancheEffectif).toBe('11');
+      });
+
+      it('publie l’événement de revendication de la propriété à la dernière question', async () => {
+        const évaluateur = créeÉvaluateur('dernièreQuestion', true);
+        await évaluateur.évalue({ busÉvénements, utilisateur: jeanneDupont, score: '4/6' });
+
+        const événement = busÉvénements.recupereEvenement(ProprieteTestRevendiquee);
+        expect(événement?.utilisateur).toBe(jeanneDupont);
+        expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestVraiFaux.tous())[0].id);
+      });
+
+      it('ne publie pas d’événement de revendication tant que le test n’est pas fini', async () => {
+        const évaluateur = créeÉvaluateur('idQuestion1', true);
+        await évaluateur.évalue({ busÉvénements, utilisateur: jeanneDupont, score: '4/6' });
+
+        expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
       });
 
       it('entrepose la complétion du test avec son score', async () => {
