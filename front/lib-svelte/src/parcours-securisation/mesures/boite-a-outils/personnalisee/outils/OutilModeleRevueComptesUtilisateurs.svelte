@@ -6,6 +6,6 @@
   href="/api/outils/modele-revue-comptes-utilisateurs.xlsx"
   identifiant="modele-revue-comptes-utilisateurs.xlsx"
   taille="91 Ko"
-  titre="Télécharger le modèle de compte rendu de revue de comptes utilisateurs"
+  titre="Téléchargez le modèle de compte rendu de revue des comptes utilisateurs"
   typeFichier="XLSX"
 />
