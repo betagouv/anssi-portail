@@ -32,11 +32,11 @@ export const ressourceTestsExposition = ({
         facteursAggravant,
         entrepôtRésultatTestExposition
       );
-      await évaluateur.évalue({
+      const résultat = await évaluateur.évalue({
         busÉvénements: busEvenements,
         utilisateur: requête.utilisateur,
       });
-      réponse.sendStatus(HttpStatusCode.Created);
+      réponse.status(HttpStatusCode.Created).send({ id: résultat.id });
     }
   );
 

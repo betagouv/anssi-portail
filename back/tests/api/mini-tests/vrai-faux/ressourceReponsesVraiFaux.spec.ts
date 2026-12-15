@@ -57,6 +57,22 @@ describe('La ressource des réponses aux questionnaire Vrai-Faux', () => {
       expect(reponse.status).toBe(HttpStatusCode.Created);
     });
 
+    it("retourne l'identifiant du résultat entreposé à la dernière réponse", async () => {
+      const reponse = await posteUneRéponseValide();
+
+      const [résultatEntreposé] = await entrepôtRésultatTestVraiFaux.tous();
+      expect(reponse.body).toEqual({ id: résultatEntreposé.id });
+    });
+
+    it("ne retourne pas d'identifiant si la réponse fournie n'est pas la dernière", async () => {
+      await entrepôtQuestionVraieFausse.ajoute(questionVraieFausseDeTest().avecLIdQuestion('idQuestion2').construis());
+
+      const reponse = await posteUneRéponseValide();
+
+      expect(reponse.status).toBe(HttpStatusCode.Created);
+      expect(reponse.body).toEqual({});
+    });
+
     it("publie un événement lorsqu'une réponse est fournie", async () => {
       await posteUneRéponseValide();
 
