@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { ÉvaluateurRéponseExposition } from '@metier/mini-tests/exposition/evaluateurReponseExposition.js';
+import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
 import { TestExpositionRéalisé } from '@bus/evenements/TestExpositionRealise.js';
 
 import { fauxRapporteur } from '../../../api/fauxObjets.js';
@@ -53,9 +54,23 @@ describe('Un évaluateur de réponse Exposition', () => {
       expect(await entrepôtRésultatTestExposition.taille()).toBe(1);
       expect((await entrepôtRésultatTestExposition.tous())[0].utilisateur).toBeUndefined();
     });
+
+    it('ne publie pas d’événement de revendication de la propriété', async () => {
+      await évalue();
+
+      expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
+    });
   });
 
   describe('pour un utilisateur connecté', () => {
+    it('publie l’événement de revendication de la propriété du résultat', async () => {
+      await évalue(jeanneDupont);
+
+      const événement = busÉvénements.recupereEvenement(ProprieteTestRevendiquee);
+      expect(événement?.utilisateur).toBe(jeanneDupont);
+      expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestExposition.tous())[0].id);
+    });
+
     it('enrichit l’événement avec les données utilisateur', async () => {
       await évalue(jeanneDupont);
 

@@ -5,6 +5,7 @@ import { CodeSecteur } from '@metier/referentielSecteurs.js';
 import { CodeTrancheEffectif } from '@metier/referentielTranchesEffectifEtablissement.js';
 import { Utilisateur } from '@metier/utilisateur.js';
 import { BusEvenements, EvenementDuBus } from '@bus/busEvenements.js';
+import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
 
 const miniTest = ['test-maturité', 'vrai-faux', 'exposition', 'reflexes-cyber', 'hameconnage'] as const;
 export type MiniTest = (typeof miniTest)[number];
@@ -50,10 +51,13 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
   }
 
   protected async événementRevendication(
-    _utilisateur: Utilisateur | undefined,
-    _résultat: T
+    utilisateur: Utilisateur | undefined,
+    résultat: T
   ): Promise<EvenementDuBus | undefined> {
-    return undefined;
+    if (!utilisateur) {
+      return undefined;
+    }
+    return new ProprieteTestRevendiquee({ idResultatTest: résultat.id, utilisateur });
   }
 
   protected async informationsUtilisateur(utilisateur: Utilisateur | undefined) {

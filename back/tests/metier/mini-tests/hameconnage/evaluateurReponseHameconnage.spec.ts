@@ -5,6 +5,7 @@ import {
   RéponseHameçonnage,
 } from '@metier/mini-tests/hameconnage/evaluateurReponseHameconnage.js';
 import { NOMBRE_DE_MAILS_HAMEÇONNAGE } from '@metier/mini-tests/hameconnage/hameconnage.js';
+import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
 import { TestHameçonnageRéponseSoumise } from '@bus/evenements/testHameconnageReponseSoumise.js';
 import { TestHameçonnageTerminé } from '@bus/evenements/testHameconnageTermine.js';
 
@@ -42,6 +43,12 @@ describe('Un évaluateur de réponse hameçonnage', () => {
   };
 
   describe('pour un utilisateur anonyme', () => {
+    it('ne publie pas d’événement de revendication de la propriété', async () => {
+      await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
+
+      expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
+    });
+
     it('publie l’événement de réponse soumise pour une bonne réponse', async () => {
       await évalue({ réponse: 'bonne' });
 
@@ -72,6 +79,14 @@ describe('Un évaluateur de réponse hameçonnage', () => {
   });
 
   describe('pour un utilisateur connecté', () => {
+    it('publie l’événement de revendication de la propriété à la dernière réponse', async () => {
+      await évalue({ utilisateur: jeanneDupont, numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE });
+
+      const événement = busÉvénements.recupereEvenement(ProprieteTestRevendiquee);
+      expect(événement?.utilisateur).toBe(jeanneDupont);
+      expect(événement?.idResultatTest).toBe((await entrepôtRésultatTestHameçonnage.tous())[0].id);
+    });
+
     it('enrichit l’événement de réponse soumise avec les données utilisateur', async () => {
       await évalue({ utilisateur: jeanneDupont });
 
@@ -124,6 +139,12 @@ describe('Un évaluateur de réponse hameçonnage', () => {
       await évalue({ numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE - 1 });
 
       expect(busÉvénements.naPasRecuDEvenement(TestHameçonnageTerminé)).toBeTruthy();
+    });
+
+    it('ne publie pas d’événement de revendication de la propriété', async () => {
+      await évalue({ utilisateur: jeanneDupont, numéroRéponse: NOMBRE_DE_MAILS_HAMEÇONNAGE - 1 });
+
+      expect(busÉvénements.naPasRecuDEvenement(ProprieteTestRevendiquee)).toBeTruthy();
     });
 
     it('n’entrepose pas de résultat', async () => {

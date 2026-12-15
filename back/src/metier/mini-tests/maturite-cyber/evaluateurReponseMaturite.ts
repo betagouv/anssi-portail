@@ -1,6 +1,5 @@
 import { ÉvaluateurRéponseMiniTest, ParamètresÉvaluation } from '@metier/mini-tests/mini-test.js';
 import { EntrepôtRésultatTest } from '@metier/mini-tests/resultat-test/entrepotResultatTest.js';
-import { ProprieteTestRevendiquee } from '@bus/evenements/proprieteTestRevendiquee.js';
 import { TestRealise } from '@bus/evenements/testRealise.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 
@@ -46,16 +45,6 @@ export class ÉvaluateurRéponseMaturité extends ÉvaluateurRéponseMiniTest<R�
       codeSessionGroupe: this.donnéesTest.codeSessionGroupe,
       idResultatTest: id,
     });
-  }
-
-  protected async événementRevendication(
-    utilisateur: Utilisateur | undefined,
-    résultat: RésultatTestMaturité | undefined
-  ) {
-    if (!utilisateur) {
-      return undefined;
-    }
-    return new ProprieteTestRevendiquee({ idResultatTest: this.résultatObligatoire(résultat).id, utilisateur });
   }
 
   protected testFini() {
