@@ -128,3 +128,18 @@ export const rappelRevuePolitiquesDeSécurité = unRappelAnnuel()
   )
   .avecDescriptionAlarme('RAPPEL : faire la revue annuelle des politiques de sécurité')
   .construis();
+
+export const rappelTestRestaurationSauvegardes = unRappelAnnuel()
+  .avecTitre('MesServicesCyber - Tester la restauration des sauvegardes')
+  .avecDescription(
+    "Il y a un an, vous avez testé vos procédures de sauvegarde et de restauration. Une sauvegarde qui n'a jamais été restaurée n'est pas une garantie : seul un test permet de savoir si vous pourrez repartir après un incident.",
+    `Prenez le temps de renouveler ce test :
+- Pour chaque système à protéger, pouvez-vous restaurer les données dans un délai acceptable ?
+- Les données restaurées sont-elles complètes ?
+- Le système restauré fonctionne-t-il correctement ?
+- De nouveaux systèmes ont-ils été ajoutés et doivent-ils être testés ?`,
+    'Pensez ensuite à tracer les résultats (date, périmètre, succès ou échec, actions correctives), et à corriger puis tester à nouveau toute sauvegarde défaillante.',
+    'Retrouvez la mesure sur MesServicesCyber : https://messervices.cyber.gouv.fr'
+  )
+  .avecDescriptionAlarme('RAPPEL : tester la restauration des sauvegardes')
+  .construis();

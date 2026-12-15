@@ -21,6 +21,7 @@ const outils = [
   'rappel-mise-a-jour-liste-prestataires-et-fournisseurs.ics',
   'rappel-mise-a-jour-liste-interconnexions.ics',
   'rappel-mise-a-jour-inventaire-composants-obsoletes.ics',
+  'rappel-test-restauration-sauvegardes.ics',
   'modele-suivi-des-arrivees.docx',
   'modele-suivi-de-changement-de-fonction.docx',
   'modele-suivi-des-departs.docx',
