@@ -1,6 +1,16 @@
 import axios from 'axios';
 
 import type { FacteurAggravant, Secteur, TypeOrganisation } from '@mini-tests/exposition/expositionCyberattaques';
+import { profilStore } from '@stores/profil.store';
+import {
+  enregistreIdResultatTestPourRevendication,
+  type TypeTestRevendicable,
+} from '@test-maturite/resultats/resultatTest';
+
+const enregistreIdPourRevendicationSiAnonyme = (typeTest: TypeTestRevendicable, donnees?: { id?: string }) => {
+  if (profilStore.utilisateurEstConnecte()) return;
+  if (donnees?.id) enregistreIdResultatTestPourRevendication(donnees.id, typeTest);
+};
 
 export const publieRéponseQuestionnaireVraiFaux = async (
   réponse: {
@@ -11,7 +21,8 @@ export const publieRéponseQuestionnaireVraiFaux = async (
   },
   options?: { urlBase?: string }
 ): Promise<void> => {
-  await axios.post(`${options?.urlBase ?? ''}/api/mini-tests/vrai-faux/reponses`, réponse);
+  const { data } = await axios.post(`${options?.urlBase ?? ''}/api/mini-tests/vrai-faux/reponses`, réponse);
+  enregistreIdPourRevendicationSiAnonyme('vrai-faux', data);
 };
 
 export const publieRéponseQuestionnaireExposition = async (
@@ -22,7 +33,8 @@ export const publieRéponseQuestionnaireExposition = async (
   },
   options?: { urlBase?: string }
 ): Promise<void> => {
-  await axios.post(`${options?.urlBase ?? ''}/api/mini-tests/exposition/tests`, réponse);
+  const { data } = await axios.post(`${options?.urlBase ?? ''}/api/mini-tests/exposition/tests`, réponse);
+  enregistreIdPourRevendicationSiAnonyme('exposition', data);
 };
 
 export const publieRéponseTestHameçonnage = async (
@@ -35,7 +47,8 @@ export const publieRéponseTestHameçonnage = async (
   },
   options?: { urlBase?: string }
 ): Promise<void> => {
-  await axios.post(`${options?.urlBase ?? ''}/api/mini-tests/hameconnage/reponses`, réponse);
+  const { data } = await axios.post(`${options?.urlBase ?? ''}/api/mini-tests/hameconnage/reponses`, réponse);
+  enregistreIdPourRevendicationSiAnonyme('hameconnage', data);
 };
 
 export const publieRéponseSimulationRéflexesCyber = async (
@@ -49,5 +62,6 @@ export const publieRéponseSimulationRéflexesCyber = async (
   },
   options?: { urlBase?: string }
 ) => {
-  await axios.post(`${options?.urlBase ?? ''}/api/mini-tests/reflexes-cyber/reponses`, réponse);
+  const { data } = await axios.post(`${options?.urlBase ?? ''}/api/mini-tests/reflexes-cyber/reponses`, réponse);
+  enregistreIdPourRevendicationSiAnonyme('reflexes-cyber', data);
 };

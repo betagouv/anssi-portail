@@ -5,18 +5,35 @@ import { niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
 import type { Serie } from '../graphiques/Serie';
 import type { RepartitionResultatsTestPourUnNiveau } from './ResultatsTest.type';
 
-const cleStockageLocal = 'idTestMaturite';
+export type TypeTestRevendicable = 'test-maturité' | 'vrai-faux' | 'exposition' | 'reflexes-cyber' | 'hameconnage';
+
+const typesTestRevendicables: TypeTestRevendicable[] = [
+  'test-maturité',
+  'vrai-faux',
+  'exposition',
+  'reflexes-cyber',
+  'hameconnage',
+];
+
+const cleStockageLocal = (typeTest: TypeTestRevendicable) =>
+  typeTest === 'test-maturité' ? 'idTestMaturite' : `idTestRevendication-${typeTest}`;
 
 export const verifieResultatTestARevendiquer = async () => {
-  const idTestMaturite = localStorage.getItem(cleStockageLocal);
-  if (idTestMaturite) {
-    await axios.put(`/api/resultats-test/${idTestMaturite}`, {});
-    localStorage.removeItem(cleStockageLocal);
+  for (const typeTest of typesTestRevendicables) {
+    const cle = cleStockageLocal(typeTest);
+    const id = localStorage.getItem(cle);
+    if (!id) continue;
+    try {
+      await axios.put(`/api/mini-tests/${typeTest}/resultats/${encodeURIComponent(id)}`, {});
+      localStorage.removeItem(cle);
+    } catch {
+      // La clé est conservée pour une nouvelle tentative, sans empêcher la revendication des autres tests.
+    }
   }
 };
 
-export function enregistreIdResultatTestPourRevendication(id: string) {
-  localStorage.setItem(cleStockageLocal, id);
+export function enregistreIdResultatTestPourRevendication(id: string, typeTest: TypeTestRevendicable) {
+  localStorage.setItem(cleStockageLocal(typeTest), id);
 }
 
 export function construisSerie({

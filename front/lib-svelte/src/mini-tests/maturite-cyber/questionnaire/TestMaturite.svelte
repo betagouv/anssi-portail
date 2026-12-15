@@ -100,7 +100,7 @@
     if (estConnecte) {
       window.location.href = '/ma-maturite';
     } else {
-      enregistreIdResultatTestPourRevendication(id);
+      enregistreIdResultatTestPourRevendication(id, 'test-maturité');
       afficheResultats = true;
     }
   }
