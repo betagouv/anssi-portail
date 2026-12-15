@@ -69,11 +69,7 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
 
   enregistreRoute('/informations-creation-compte', ressourceInformationsCreationCompte(configurationServeur));
 
-  enregistreRoute(
-    '/resultats-test',
-    ressourceResultatsDeTest(configurationServeur),
-    ressourceResultatDeTest(configurationServeur)
-  );
+  enregistreRoute('/resultats-test', ressourceResultatsDeTest(configurationServeur), ressourceResultatDeTest());
   enregistreRoute('/resultats-test/dernier', ressourceDernierResultatDeTest(configurationServeur));
 
   enregistreRoute(
