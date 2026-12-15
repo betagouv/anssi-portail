@@ -37,3 +37,17 @@ export const publieRéponseTestHameçonnage = async (
 ): Promise<void> => {
   await axios.post(`${options?.urlBase ?? ''}/api/mini-tests/hameconnage/reponses`, réponse);
 };
+
+export const publieRéponseSimulationRéflexesCyber = async (
+  réponse: {
+    idCorrélation: string;
+    idScénario: string;
+    idRôle: string;
+    numéroÉvènement: number;
+    réflexe: 'bon' | 'mauvais' | 'aucun';
+    score: string;
+  },
+  options?: { urlBase?: string }
+) => {
+  await axios.post(`${options?.urlBase ?? ''}/api/mini-tests/reflexes-cyber/reponses`, réponse);
+};
