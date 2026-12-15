@@ -13,6 +13,7 @@ import {
   rappelRevueComptesUtilisateurs,
   rappelRevueDroitsDAccès,
   rappelRevuePolitiquesDeSécurité,
+  rappelTestRestaurationSauvegardes,
 } from '@metier/outils/rappelsDeMiseAJour.js';
 
 import { ConfigurationServeur } from '../../../configurationServeur.js';
@@ -72,6 +73,7 @@ export const enregistreLesOutils = (app: Express, configurationServeur: Configur
       ['rappel-revue-droits-d-acces.ics', rappelRevueDroitsDAccès],
       ['rappel-mise-a-jour-cartographie.ics', rappelMiseAJourCartographie],
       ['rappel-revue-politiques-de-securite.ics', rappelRevuePolitiquesDeSécurité],
+      ['rappel-test-restauration-sauvegardes.ics', rappelTestRestaurationSauvegardes],
     ] satisfies [Outil, RappelAnnuel][]
   ).forEach(([outil, rappel]) => {
     enregistreRoute(`/${outil}`, ressourceRappelIcsGénérique(configurationServeur, rappel, outil));

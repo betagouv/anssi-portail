@@ -20,6 +20,7 @@ const rappelRevueComptesUtilisateurs = 'rappel-revue-comptes-utilisateurs.ics';
 const rappelRevueDroitsDAccès = 'rappel-revue-droits-d-acces.ics';
 const rappelMiseAJourCartographie = 'rappel-mise-a-jour-cartographie.ics';
 const rappelRevuePolitiquesDeSécurité = 'rappel-revue-politiques-de-securite.ics';
+const rappelTestRestaurationSauvegardes = 'rappel-test-restauration-sauvegardes.ics';
 
 describe('La ressource générique de rappel ICS', () => {
   const outilsIcs = [
@@ -32,6 +33,7 @@ describe('La ressource générique de rappel ICS', () => {
     rappelRevueDroitsDAccès,
     rappelMiseAJourCartographie,
     rappelRevuePolitiquesDeSécurité,
+    rappelTestRestaurationSauvegardes,
   ] satisfies Outil[];
 
   let serveur: Express;
@@ -136,6 +138,20 @@ describe('La ressource générique de rappel ICS', () => {
         'Les nouveaux outils, sites ou services sont-ils bien couverts ?',
         "Faut-il reconduire le document en l'état, le mettre à jour à la marge ou le refondre ?",
         'faire revalider les documents modifiés par le dirigeant, à les rediffuser et à tracer la revue',
+      ],
+    },
+    {
+      outil: rappelTestRestaurationSauvegardes,
+      titre: 'MesServicesCyber - Tester la restauration des sauvegardes',
+      alarme: 'RAPPEL : tester la restauration des sauvegardes',
+      pointsDeRevue: [
+        "Une sauvegarde qui n'a jamais été restaurée n'est pas une garantie",
+        'Prenez le temps de renouveler ce test',
+        'Pour chaque système à protéger, pouvez-vous restaurer les données dans un délai acceptable ?',
+        'Les données restaurées sont-elles complètes ?',
+        'Le système restauré fonctionne-t-il correctement ?',
+        'De nouveaux systèmes ont-ils été ajoutés et doivent-ils être testés ?',
+        'Pensez ensuite à tracer les résultats (date, périmètre, succès ou échec, actions correctives), et à corriger puis tester à nouveau toute sauvegarde défaillante.',
       ],
     },
   ])('programme le rappel annuel $outil avec ses consignes', async ({ outil, titre, alarme, pointsDeRevue }) => {
