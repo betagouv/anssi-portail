@@ -6,6 +6,6 @@
   href="/api/outils/modele-liste-d-activites.xlsx"
   identifiant="modele-liste-d-activites.xlsx"
   taille="19,9 Ko"
-  titre="Télécharger notre modèle d’activités"
+  titre="Téléchargez notre modèle d’activités"
   typeFichier="XLSX"
 />

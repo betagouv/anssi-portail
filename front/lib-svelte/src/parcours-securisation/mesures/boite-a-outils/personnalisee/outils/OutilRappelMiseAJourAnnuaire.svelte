@@ -6,6 +6,7 @@
   href="/api/outils/rappel-mise-a-jour-annuaire-contacts.ics"
   identifiant="rappel-mise-a-jour-annuaire-contacts.ics"
   taille="1 Ko"
-  titre="Télécharger un rappel annuel"
+  titre="Téléchargez un rappel annuel"
   typeFichier="ICS"
+  description="Un rappel à ajouter à votre agenda pour mettre à jour votre annuaire de crise chaque année."
 />
