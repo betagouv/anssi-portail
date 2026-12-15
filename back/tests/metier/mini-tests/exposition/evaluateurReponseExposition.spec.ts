@@ -68,7 +68,7 @@ describe('Un évaluateur de réponse Exposition', () => {
 
       expect(await entrepôtRésultatTestExposition.taille()).toBe(1);
       const résultat = (await entrepôtRésultatTestExposition.tous())[0];
-      expect(résultat.utilisateur.email).toBe(jeanneDupont.email);
+      expect(résultat.utilisateur?.email).toBe(jeanneDupont.email);
       expect(résultat.dateRealisation).toBeInstanceOf(Date);
     });
   });

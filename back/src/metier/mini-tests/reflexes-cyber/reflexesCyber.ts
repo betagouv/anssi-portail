@@ -35,7 +35,7 @@ export class ÉvaluateurRéponseRéflexesCyber extends ÉvaluateurRéponseMiniTe
     });
   }
 
-  protected créeRésultatTest(utilisateur: Utilisateur, score: string) {
+  protected créeRésultatTest(utilisateur: Utilisateur | undefined, score: string) {
     return new RésultatTestRéflexesCyber({
       utilisateur,
       score,
