@@ -43,10 +43,7 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
     return résultat;
   }
 
-  protected abstract événementTestTerminé(
-    utilisateur: Utilisateur | undefined,
-    résultat: T | undefined
-  ): Promise<EvenementDuBus>;
+  protected abstract événementTestTerminé(utilisateur: Utilisateur | undefined, résultat: T): Promise<EvenementDuBus>;
 
   protected async événementRéponseSoumise(_utilisateur: Utilisateur | undefined): Promise<EvenementDuBus | undefined> {
     return undefined;
@@ -54,7 +51,7 @@ export abstract class ÉvaluateurRéponseMiniTest<T extends RésultatTest> {
 
   protected async événementRevendication(
     _utilisateur: Utilisateur | undefined,
-    _résultat: T | undefined
+    _résultat: T
   ): Promise<EvenementDuBus | undefined> {
     return undefined;
   }
