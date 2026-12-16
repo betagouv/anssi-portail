@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { FichierInconnu, FournisseurChemin } from '@api/fournisseurChemin.js';
+import { FournisseurChemin } from '@api/fournisseurChemin.js';
 import { creeServeur } from '@api/msc/index.js';
 
 import { configurationDeTestDuServeur, fauxFournisseurDeChemin, ressourceFactice } from './fauxObjets.js';
@@ -37,14 +37,14 @@ describe('La ressource page Service', () => {
 
     it('sers le fichier html de jekyll', async () => {
       let idDemandé: string;
-      fournisseurChemin.jekyll.service = (id: string) => {
+      vi.spyOn(fournisseurChemin.jekyll, 'page').mockImplementation((id: string) => {
         idDemandé = id;
         return ressourceFactice();
-      };
+      });
 
       await request(serveur).get('/services/mon-service-securise');
 
-      expect(idDemandé!).toBe('mon-service-securise');
+      expect(idDemandé!).toBe('fiche-item-cyber');
     });
   });
 
@@ -78,10 +78,6 @@ describe('La ressource page Service', () => {
   );
 
   it('retourne une erreur 404 si la page n’est pas trouvée', async () => {
-    fournisseurChemin.jekyll.service = (_id: string) => {
-      throw new FichierInconnu('');
-    };
-
     const page404 = vi.spyOn(fournisseurChemin.jekyll, 'page404').mockReturnValue(ressourceFactice());
 
     const réponse = await request(serveur).get('/services/inconnu').accept('text/html');

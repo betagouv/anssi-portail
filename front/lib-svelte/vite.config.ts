@@ -84,8 +84,7 @@ export default defineConfig(({ command, mode }) => {
           'creation-compte': 'src/main-creation-compte.ts',
           'demande-aide-mon-aide-cyber': 'src/main-demande-aide-mon-aide-cyber.ts',
           'demande-diagnostic': 'src/main-demande-diagnostic.ts',
-          'popover-lien-vers-parcours-allege-pour-reflexes-cyber':
-            'src/main-popover-lien-vers-parcours-allege-pour-reflexes-cyber.ts',
+          'fiche-item-cyber': 'src/main-fiche-item-cyber.ts',
           'entete-site': 'src/main-entete-site.ts',
           'equipe-biz-dev': 'src/main-equipe-biz-dev.ts',
           'favoris-partages': 'src/main-favoris-partages.ts',

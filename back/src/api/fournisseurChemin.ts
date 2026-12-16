@@ -44,8 +44,6 @@ export interface FournisseurChemin {
     llmsTxt: () => string;
 
     page: (nom: string) => string;
-    ressource: (nom: string) => string;
-    service: (nom: string) => string;
     composantSvelteCompilé: (nom: string) => string;
 
     assets: () => string;
@@ -129,8 +127,6 @@ export const fournisseurChemin: FournisseurChemin = {
     llmsTxt: () => construisCheminVersArtefactJekyll('llms.txt'),
 
     page: (nom: string) => construisCheminVersArtefactJekyll(nom, 'index.html'),
-    ressource: (nom: string) => construisCheminVersArtefactJekyll('ressources', `${nom}.html`),
-    service: (nom: string) => construisCheminVersArtefactJekyll('services', `${nom}.html`),
     composantSvelteCompilé: (nom: string) =>
       construisCheminVersArtefactJekyll('lib-svelte', 'dist', 'serveur', 'assets', `${nom}.js`),
 

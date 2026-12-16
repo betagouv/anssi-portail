@@ -11,8 +11,7 @@ import { ressourceDocumentRessource } from '../ressourceDocumentRessource.js';
 import { ressourceLlmsTxt } from '../ressourceLlmsTxt.js';
 import { ressourcePageAccueil } from '../ressourcePageAccueil.js';
 import { ressourcePageContact } from '../ressourcePageContact.js';
-import { ressourcePageRessource } from '../ressourcePageRessource.js';
-import { ressourcePageService } from '../ressourcePageService.js';
+import { ressourcePageItemCyber } from '../ressourcePageItemCyber.js';
 import { ressourcePagesJekyll } from '../ressourcePagesJekyll.js';
 import { ressourcePagesJekyllConnectees } from '../ressourcePagesJekyllConnectees.js';
 import { ressourceRobotsTxt } from '../ressourceRobotsTxt.js';
@@ -73,9 +72,9 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
     enregistreRoute(`/${page}`, ressourcePagesJekyllConnectees(configurationServeur, page))
   );
 
-  enregistreRoute(`/services`, ressourcePageService(configurationServeur));
+  enregistreRoute(`/services`, ressourcePageItemCyber(['service'], configurationServeur));
 
-  enregistreRoute(`/ressources`, ressourcePageRessource(configurationServeur));
+  enregistreRoute(`/ressources`, ressourcePageItemCyber(['outil', 'contenu'], configurationServeur));
 
   enregistreRoute(`/contacts`, ressourcePageContact(configurationServeur));
 

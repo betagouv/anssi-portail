@@ -1,0 +1,12 @@
+@use '../../../../assets/styles/responsive' as *;
+
+h2 {
+  margin: 32px 0;
+  font-size: 1.5rem;
+  line-height: 1.875rem;
+
+  @include a-partir-de(md) {
+    font-size: 2rem;
+    line-height: 2.5rem;
+  }
+}
