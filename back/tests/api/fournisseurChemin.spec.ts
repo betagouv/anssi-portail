@@ -38,20 +38,6 @@ describe('le fournisseurChemin', () => {
       expect(() => fournisseurChemin.jekyll.page('index')).not.toThrow();
     });
 
-    it('résout une URL de ressource sans extension vers le fichier HTML', () => {
-      const chemin = `${process.cwd()}/front/_site/ressources/cyber-enjeux-pro.html`;
-      siteFront.fichiers = () => [chemin];
-
-      expect(fournisseurChemin.jekyll.ressource('cyber-enjeux-pro')).toBe(chemin);
-    });
-
-    it('résout une URL de service sans extension vers le fichier HTML', () => {
-      const chemin = `${process.cwd()}/front/_site/services/demainspecialistecyber.html`;
-      siteFront.fichiers = () => [chemin];
-
-      expect(fournisseurChemin.jekyll.service('demainspecialistecyber')).toBe(chemin);
-    });
-
     it('refuse un fichier qui ne se trouve pas dans le site', () => {
       siteFront.fichiers = () => [];
 

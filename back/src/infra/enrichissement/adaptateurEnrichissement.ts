@@ -16,6 +16,7 @@ import { AdaptateurLienCanonique } from './adaptateurDom/adaptateurLienCanonique
 import { AdaptateurLiensSeo } from './adaptateurDom/adaptateurLiensSeo.js';
 import {
   AdaptateurMétadonnées,
+  AdaptateurMétadonnéesFichesItemCyber,
   MétadonnéesDArticle,
   MétadonnéesDeContactsRegion,
   MétadonnéesDeFinancement,
@@ -32,6 +33,7 @@ import { ChargeurArticle } from './chargementProprietes/chargeurArticle.js';
 import { ChargeurContacts } from './chargementProprietes/chargeurContacts.js';
 import { ChargeurDeProps } from './chargementProprietes/chargeurDeProps.js';
 import { ChargeurExigences } from './chargementProprietes/chargeurExigences.js';
+import { ChargeurFicheItemCyber } from './chargementProprietes/chargeurFicheItemCyber.js';
 import { ChargeurFilAriane } from './chargementProprietes/chargeurFilAriane.js';
 import { ChargeurFinancements } from './chargementProprietes/chargeurFinancements.js';
 import { ChargeurGuide } from './chargementProprietes/chargeurGuides.js';
@@ -124,6 +126,7 @@ export const fabriqueAdaptateurEnrichissement = async (
     new ChargeurFinancements(résolveurDePage, entrepôtFinancement),
     new ChargeurContacts(résolveurDePage, entrepôtContact),
     new ChargeurArticle(résolveurDePage, entrepôtArticle),
+    new ChargeurFicheItemCyber(entrepôtItemsCyber),
     new ChargeurFilAriane(),
   ];
 
@@ -142,6 +145,7 @@ export const fabriqueAdaptateurEnrichissement = async (
       new MétadonnéesDeContactsRegion(résolveurDePage),
       new MétadonnéesDArticle(résolveurDePage),
     ]),
+    new AdaptateurMétadonnéesFichesItemCyber(entrepôtItemsCyber),
   ];
 
   return new AdaptateurEnrichissementSvelte(

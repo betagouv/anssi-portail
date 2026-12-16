@@ -1,6 +1,8 @@
+import { JSDOM } from 'jsdom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
+import { AdaptateurMétadonnéesFichesItemCyber } from '@infra/enrichissement/adaptateurDom/adaptateurMetadonnees.js';
 import {
   AdaptateurEnrichissement,
   fabriqueAdaptateurEnrichissement,
@@ -175,6 +177,25 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   });
 
   describe('sait modifier la description', () => {
+    it('renseigne les métadonnées SEO d’une fiche item cyber', async () => {
+      const { entrepôtItemsCyber } = configurationDeTestDuServeur;
+      const item = (await entrepôtItemsCyber.parNom('mon-service-securise'))!;
+      const description = item.metaDescription;
+      const dom = new JSDOM(fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'));
+      dom.window.document.body.innerHTML += '<div id="fiche-item-cyber"></div>';
+      const adaptateur = new AdaptateurMétadonnéesFichesItemCyber(entrepôtItemsCyber);
+
+      await adaptateur.adapte(dom, '/Services/%6Don-service-securise?utm_source=catalogue');
+
+      const rendu = dom.serialize();
+      expect(description).toBeTruthy();
+      expect(dom.window.document.title).toBe(item.titreHtml);
+      expect(rendu).toContain(`<link rel="canonical" href="http://localhost:3000${item.id}">`);
+      expect(rendu).toContain(`<meta name="description" content="${description}">`);
+      expect(rendu).toContain(`<meta property="og:description" content="${description}">`);
+      expect(rendu).toContain(`<meta name="twitter:description" content="${description}">`);
+    });
+
     it("lorsqu'on sert une page de guide", async () => {
       await entrepôtGuide.ajoute(guideDevsecops());
       const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/guides');

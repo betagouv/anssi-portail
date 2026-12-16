@@ -2,6 +2,7 @@ import DOMPurify from 'isomorphic-dompurify';
 import { JSDOM } from 'jsdom';
 
 import { libellesRegionsContacts } from '@metier/contacts/libellesRegions.js';
+import type { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
 
 import { RésolveurDePage } from '../resolveurDePage.js';
 import { AdaptateurDom } from './adaptateurDom.js';
@@ -63,8 +64,67 @@ export class AdaptateurMétadonnées implements AdaptateurDom {
       return;
     }
 
-    dom.window.document.querySelector('meta[name="description"]')?.setAttribute('content', description);
-    dom.window.document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
-    dom.window.document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
+    renseigneDescription(dom.window.document, description);
+  }
+}
+
+const renseigneDescription = (document: Document, description: string) => {
+  document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+  document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', description);
+};
+
+export class AdaptateurMétadonnéesFichesItemCyber implements AdaptateurDom {
+  constructor(private readonly entrepôtItemsCyber: EntrepôtItemsCyber) {}
+
+  async adapte(dom: JSDOM, route: string) {
+    const document = dom.window.document;
+    if (!document.getElementById('fiche-item-cyber')) return;
+
+    const fiche = /^\/(services|ressources)\/([^/?]+)$/i.exec(route.split('?', 1)[0]);
+    if (!fiche) return;
+
+    const [, collection, segment] = fiche;
+    let nom: string;
+    try {
+      nom = decodeURIComponent(segment);
+    } catch {
+      return;
+    }
+
+    const item = await this.entrepôtItemsCyber.parNom(nom);
+    if (item?.id !== `/${collection.toLowerCase()}/${nom}`) return;
+
+    document.title = item.titreHtml;
+    const canonique = document.querySelector('link[rel="canonical"]');
+    const href = canonique?.getAttribute('href')?.replace(/\/fiche-item-cyber$/, item.id);
+    if (href) canonique?.setAttribute('href', href);
+    const métadonnées = {
+      'meta[property="og:url"]': href ?? item.id,
+      'meta[property="og:title"]': item.titreHtml,
+      'meta[name="twitter:title"]': item.titreHtml,
+    };
+    for (const [sélecteur, valeur] of Object.entries(métadonnées)) {
+      document.querySelector(sélecteur)?.setAttribute('content', valeur);
+    }
+
+    renseigneDescription(document, item.metaDescription ?? '');
+
+    for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
+      const données = JSON.parse(script.textContent ?? '{}');
+      if (données['@type'] === 'GovernmentService') {
+        données.name = item.nom;
+        données.description = item.description;
+        données.url = href ?? item.id;
+        if (item.lienExterne) {
+          données.availableChannel = { '@type': 'ServiceChannel', serviceUrl: item.lienExterne };
+        }
+      } else if (données['@type'] === 'BreadcrumbList') {
+        données.itemListElement[2].name = item.nom;
+      } else {
+        continue;
+      }
+      script.textContent = JSON.stringify(données).replaceAll('<', '\\u003c');
+    }
   }
 }
