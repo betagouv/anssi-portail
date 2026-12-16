@@ -233,7 +233,7 @@ importers:
         version: 26.6.11
       clever-tools:
         specifier: ^5.3.0
-        version: 5.5.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(supports-color@11.0.0)
+        version: 5.6.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(supports-color@11.0.0)
       concurrently:
         specifier: ^10.0.0
         version: 10.1.0
@@ -2861,8 +2861,8 @@ packages:
   clean-git-ref@2.0.1:
     resolution: {integrity: sha512-bLSptAy2P0s6hU4PzuIMKmMJJSE6gLXGH1cntDu7bWJUksvuM+7ReOK61mozULErYvP6a15rnYl0zFDef+pyPw==}
 
-  clever-tools@5.5.0:
-    resolution: {integrity: sha512-7fpw5mfsssOR2GkozTmvnq6tofIZ1jh44sTpWO9CRbbtn+eyuDM1NlADN4Hjd5mTPKa+t0BqTK7qMIzwig/gRg==}
+  clever-tools@5.6.0:
+    resolution: {integrity: sha512-GHKVJMKwx7PjH96FOW0X8SDZmo8U1mzX8/QUIPPVD66xRERaJ9twJMozwBkfUdbqE5J5Abr1NyecOpX316RjcA==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -7186,7 +7186,7 @@ snapshots:
 
   clean-git-ref@2.0.1: {}
 
-  clever-tools@5.5.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(supports-color@11.0.0):
+  clever-tools@5.6.0(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(supports-color@11.0.0):
     dependencies:
       '@clevercloud/client': 12.6.3(eventsource@4.1.0)
       '@clevercloud/reglage': 0.0.5(zod@4.6.7)
