@@ -141,8 +141,8 @@ export class MiseAJourObservatoire {
     const { traités, avecProfil } = await this.metsAJourUtilisateurs();
     trace.push(`👤 ${traités} utilisateur(s) sans profil traité(s), ${avecProfil} profil(s) trouvé(s)`);
     trace.push(`🧭 ${await this.metsAJourTestsMaturite(debut)} test(s) de maturité écrit(s)`);
-    trace.push(`🔗 ${await this.rattacheTestsRevendiques(debut)} test(s) rattaché(s) à un compte`);
     trace.push(`🧪 ${await this.metsAJourAutresTests(debut)} autre(s) test(s) de sensibilisation ajouté(s)`);
+    trace.push(`🔗 ${await this.rattacheTestsRevendiques(debut)} test(s) rattaché(s) à un compte`);
     trace.push(`🚀 ${await this.metsAJourParcoursRejoints(debut)} parcours rejoint(s) ajouté(s)`);
     trace.push(`🏅 ${await this.metsAJourBadgesCyberdepart(debut)} badge(s) Cyberdépart ajouté(s)`);
     trace.push(`📈 ${await this.metsAJourCompletions(debut)} seuil(s) de complétion ajouté(s)`);
@@ -279,7 +279,7 @@ export class MiseAJourObservatoire {
   private async metsAJourAutresTests(debut: Date | undefined): Promise<number> {
     const événements = await this.evenements(Object.keys(typeTestParÉvénement) as TypeÉvénement[], debut);
     const lignes = événements.map(({ id, type, date, donnees }) => ({
-      id_hash: this.adaptateurHachage.hache(id),
+      id_hash: this.adaptateurHachage.hache(donnees.idResultatTest ?? id),
       type_test: typeTestParÉvénement[type],
       date_realisation: versJour(date),
       id_hash_utilisateur: donnees.idUtilisateur ?? null,

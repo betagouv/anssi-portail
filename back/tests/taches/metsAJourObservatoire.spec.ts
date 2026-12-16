@@ -308,6 +308,53 @@ describe("La tâche de mise à jour de l'observatoire MSC", () => {
 
   describe('concernant les autres tests de sensibilisation', () => {
     const idEvenement = '01932f0a-0000-7000-8000-000000000001';
+    const idResultatTest = '01932f0a-0000-7000-8000-000000000002';
+    const evenementsDeFin = [
+      'QUESTIONNAIRE_VRAI_FAUX_TERMINE',
+      'TEST_EXPOSITION_REALISE',
+      'SIMULATION_REFLEXES_CYBER_TERMINEE',
+      'TEST_HAMECONNAGE_TERMINE',
+    ];
+
+    it("se replie sur l'identifiant de l'événement lorsque l'identifiant du résultat est absent", async () => {
+      await unEvenement('TEST_HAMECONNAGE_TERMINE', '2026-11-20T10:00:00.000Z', {}, idEvenement);
+
+      await tache().execute();
+
+      expect(await trx('msc.tests_realises').select('id_hash')).toEqual([{ id_hash: hache(idEvenement) }]);
+    });
+
+    it.each(evenementsDeFin)('rattache à son compte un test %s revendiqué après coup', async (evenement) => {
+      await unUtilisateurDeMSC('jeanne@example.com');
+      await unEvenement(evenement, '2026-11-20T10:00:00.000Z', { idResultatTest });
+      await tache().execute();
+      await unEvenement('PROPRIETE_TEST_REVENDIQUEE', '2026-11-25T03:00:00.000Z', {
+        idResultatTest,
+        idUtilisateur: hache('jeanne@example.com'),
+      });
+      vi.setSystemTime(new Date('2026-11-26T02:30:00.000Z'));
+
+      await tache().execute();
+
+      expect(await trx('msc.tests_realises').select('id_hash_utilisateur')).toEqual([
+        { id_hash_utilisateur: hache('jeanne@example.com') },
+      ]);
+    });
+
+    it('rattache un test revendiqué dans la même exécution que sa publication', async () => {
+      await unUtilisateurDeMSC('jeanne@example.com');
+      await unEvenement('TEST_HAMECONNAGE_TERMINE', '2026-11-20T10:00:00.000Z', { idResultatTest });
+      await unEvenement('PROPRIETE_TEST_REVENDIQUEE', '2026-11-20T11:00:00.000Z', {
+        idResultatTest,
+        idUtilisateur: hache('jeanne@example.com'),
+      });
+
+      await tache().execute();
+
+      expect(await trx('msc.tests_realises').select('id_hash_utilisateur')).toEqual([
+        { id_hash_utilisateur: hache('jeanne@example.com') },
+      ]);
+    });
 
     it.each([
       { evenement: 'QUESTIONNAIRE_VRAI_FAUX_TERMINE', typeTest: 'vrai-faux' },
@@ -319,7 +366,7 @@ describe("La tâche de mise à jour de l'observatoire MSC", () => {
       await unEvenement(
         evenement,
         '2026-11-20T10:00:00.000Z',
-        { idUtilisateur: hache('jeanne@example.com') },
+        { idUtilisateur: hache('jeanne@example.com'), idResultatTest },
         idEvenement
       );
 
@@ -335,7 +382,7 @@ describe("La tâche de mise à jour de l'observatoire MSC", () => {
         ])
       ).toEqual([
         {
-          id_hash: hache(idEvenement),
+          id_hash: hache(idResultatTest),
           type_test: typeTest,
           date_realisation: '2026-11-20',
           niveau: null,
