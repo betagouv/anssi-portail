@@ -36,7 +36,11 @@ type ActivitesPetrole = (typeof ValeursActivitesPetrole)[number];
 type ActivitesGaz = (typeof ValeursActivitesGaz)[number];
 type ActivitesHydrogene = (typeof ValeursActivitesHydrogene)[number];
 type ActivitesEnergie =
-  ActivitesElectricite | ActivitesReseauxChaleurFroid | ActivitesPetrole | ActivitesGaz | ActivitesHydrogene;
+  | ActivitesElectricite
+  | ActivitesReseauxChaleurFroid
+  | ActivitesPetrole
+  | ActivitesGaz
+  | ActivitesHydrogene;
 type ActivitesTransportsAeriens = (typeof ValeursActivitesTransportsAeriens)[number];
 type ActivitesTransportsFerroviaires = (typeof ValeursActivitesTransportsFerroviaires)[number];
 type ActivitesTransportsParEau = (typeof ValeursActivitesTransportsParEau)[number];
