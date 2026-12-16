@@ -274,6 +274,13 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
       ]);
     });
 
+    it('filtrent une région à un chiffre INSEE comme la Guadeloupe', async () => {
+      await trx('msc.utilisateurs').insert({ id_hash: 'guadeloupéen', region: '01' });
+      await trx('msc.badges_cyberdepart').insert({ id_hash_utilisateur: 'guadeloupéen', date: '2026-01-01' });
+
+      expect(await cyberdepartsValidesAvec({ region: 'FR-971' })).toBe(1);
+    });
+
     it("s'appliquent aux complétions du parcours", async () => {
       await trx('msc.completions_parcours').insert([
         { id_hash_utilisateur: 'parisien', seuil: 50, date: '2026-01-01' },

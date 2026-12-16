@@ -102,7 +102,7 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
     const tailles = typesOrganisation.filter(estTailleOrganisation);
     const categories = typesOrganisation.filter((type) => !estTailleOrganisation(type));
     const utilisateurs = this.knex('msc.utilisateurs').select('id_hash');
-    if (region) utilisateurs.where({ region: regionParCode(region).codeINSEE });
+    if (region) utilisateurs.where({ region: regionParCode(region).codeINSEE.padStart(2, '0') });
     if (departement) utilisateurs.where({ departement });
     if (secteurActivite) utilisateurs.where({ secteur_activite: secteurActivite });
     if (typesOrganisation.length > 0)
