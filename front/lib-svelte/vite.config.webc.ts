@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import { defineConfig, loadConfigFromFile, mergeConfig } from 'vite';
 
-import { aliasSvelte } from './alias.plugin.js';
+import { aliasSvelte } from './alias.plugin.ts';
 
 export default defineConfig(async (environnement) => {
   const chemin = resolve('vite.config.ts');

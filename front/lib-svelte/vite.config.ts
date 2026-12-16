@@ -7,9 +7,9 @@ import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { createLogger, defineConfig, loadEnv } from 'vite';
 
-import { aliasSvelte } from './alias.plugin.js';
-import { appEnvDepuisValeur } from './src/app-env.js';
-import { injecteNonce } from './src/utils/injecteNonce.plugin.js';
+import { aliasSvelte } from './alias.plugin.ts';
+import { appEnvDepuisValeur } from './src/app-env.ts';
+import { injecteNonce } from './src/utils/injecteNonce.plugin.ts';
 
 // Le `.env` est à la racine du dépôt, deux dossiers au-dessus de ce fichier, indépendamment du cwd d'où `vite` est lancé.
 const racineDuDepot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');

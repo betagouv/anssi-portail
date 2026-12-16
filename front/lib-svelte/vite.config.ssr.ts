@@ -1,10 +1,10 @@
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig, type UserConfig } from 'vite';
 
-import { aliasSvelte } from './alias.plugin.js';
-import { emetComposantsAutorisés } from './src/utils/composantsAutorises.plugin.js';
-import { injecteNonce } from './src/utils/injecteNonce.plugin.js';
-import { retireCustomElementUiKit } from './src/utils/retireCustomElementUiKit.plugin';
+import { aliasSvelte } from './alias.plugin.ts';
+import { emetComposantsAutorisés } from './src/utils/composantsAutorises.plugin.ts';
+import { injecteNonce } from './src/utils/injecteNonce.plugin.ts';
+import { retireCustomElementUiKit } from './src/utils/retireCustomElementUiKit.plugin.ts';
 
 const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
   input: {
