@@ -11,7 +11,7 @@ const TAILLES_ORGANISATION = ['TPE', 'PME', 'ETI', 'GE'] as const;
 
 type TailleOrganisation = (typeof TAILLES_ORGANISATION)[number];
 
-export const TYPES_ORGANISATION = [...TAILLES_ORGANISATION, 'collectivite', 'etat', 'association'] as const;
+export const TYPES_ORGANISATION = [...TAILLES_ORGANISATION, 'collectivite', 'association'] as const;
 
 export type TypeOrganisation = (typeof TYPES_ORGANISATION)[number];
 

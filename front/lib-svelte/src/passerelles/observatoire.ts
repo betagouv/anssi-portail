@@ -2,7 +2,7 @@ import axios from 'axios';
 
 export type PointMensuel = { mois: string; valeur: number };
 
-export type TypeOrganisation = 'TPE' | 'PME' | 'ETI' | 'GE' | 'collectivite' | 'etat' | 'association';
+export type TypeOrganisation = 'TPE' | 'PME' | 'ETI' | 'GE' | 'collectivite' | 'association';
 
 export type FiltresObservatoire = {
   region?: string;
