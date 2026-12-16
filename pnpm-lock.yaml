@@ -242,7 +242,7 @@ importers:
         version: 10.16.0(jiti@2.7.0)(supports-color@11.0.0)
       knip:
         specifier: ^6.46.1
-        version: 6.54.0
+        version: 6.55.0
       node:
         specifier: runtime:26.15.0
         version: runtime:26.15.0
@@ -3833,8 +3833,8 @@ packages:
       tedious:
         optional: true
 
-  knip@6.54.0:
-    resolution: {integrity: sha512-RRTgdAqE2ejZCX/6MnYhL6Id/orW4ZFPawukRbO6NKcuTyxBWnw2t8JOX2PfIhf+N2cBOGlMmochxVLJl1GMlg==}
+  knip@6.55.0:
+    resolution: {integrity: sha512-in9W70/o85y4Ogy060DARmwvzVkvqfurrVX0yOyOFyMV2qlqVXIAt9GumiG5pIH1WfK5ZjUZllLNQ253N5HxXQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -8216,7 +8216,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  knip@6.54.0:
+  knip@6.55.0:
     dependencies:
       formatly: 0.12.3
       get-tsconfig: 4.14.6
