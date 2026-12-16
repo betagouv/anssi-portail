@@ -7,12 +7,13 @@
 
   let { valeur, libelle, icone }: { valeur: Typologie; libelle: string; icone: string } = $props();
 
+  const id = $props.id();
   let actif = $derived($rechercheParTypologie.includes(valeur));
 </script>
 
 <div class="choix">
   <CaseACocher
-    id={valeur}
+    {id}
     coché={actif}
     surChangement={() => {
       if (!actif) {
