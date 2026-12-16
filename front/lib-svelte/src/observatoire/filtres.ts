@@ -16,7 +16,6 @@ export const typesOrganisation: { valeur: TypeOrganisation; libellé: string }[]
   { valeur: 'ETI', libellé: 'ETI' },
   { valeur: 'GE', libellé: 'Grand groupe' },
   { valeur: 'collectivite', libellé: 'Collectivité' },
-  { valeur: 'etat', libellé: 'État' },
   { valeur: 'association', libellé: 'Association' },
 ];
 

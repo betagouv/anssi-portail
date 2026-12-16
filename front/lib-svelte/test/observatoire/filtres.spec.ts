@@ -32,8 +32,8 @@ describe('Les filtres de l’observatoire', () => {
     });
 
     it('accorde le nombre de types sélectionnés', () => {
-      expect(résuméDesTypes(['TPE'])).toBe('1 type sélectionné sur 7.');
-      expect(résuméDesTypes(['TPE', 'PME'])).toBe('2 types sélectionnés sur 7.');
+      expect(résuméDesTypes(['TPE'])).toBe('1 type sélectionné sur 6.');
+      expect(résuméDesTypes(['TPE', 'PME'])).toBe('2 types sélectionnés sur 6.');
     });
   });
 
