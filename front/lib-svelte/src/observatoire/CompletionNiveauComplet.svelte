@@ -41,7 +41,7 @@
   <Rangee>
     <DonneesInsuffisantes
       id="completion-niveau-complet"
-      titre="Niveau complet&nbsp;: complétion globale"
+      titre="Niveau complet&nbsp;: niveau de complétion"
       source={complétions.source}
       date={complétions.date}
     />
@@ -56,7 +56,7 @@
   <Rangee>
     <ChiffreCle
       id="completion-niveau-complet"
-      titre="Niveau complet&nbsp;: complétion globale"
+      titre="Niveau complet&nbsp;: niveau de complétion"
       valeur={formateNombre(complétion.total)}
       infobulle="Nombre d’organisations qui ont appliqué au moins la part choisie (50&nbsp;%, 80&nbsp;% ou 100&nbsp;%) des mesures du niveau complet."
       source={complétions.source}
