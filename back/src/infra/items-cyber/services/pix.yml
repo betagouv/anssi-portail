@@ -1,0 +1,12 @@
+nom: PIX
+besoins:
+  - SE_FORMER
+titreHtml: PIX
+description: Évaluer ses compétences cyber et numériques
+illustration: pix/pix.avif
+sources:
+  - PIX
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-02-12'
+lienExterne: https://pix.fr/

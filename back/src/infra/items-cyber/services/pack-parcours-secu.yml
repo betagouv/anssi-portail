@@ -1,0 +1,12 @@
+nom: Pack parcours cybersécurité
+besoins:
+  - SECURISER
+titreHtml: Pack parcours cybersécurité
+description: Adopter la méthodologie France Relance
+illustration: pack-parcours-secu/pack-parcours-secu.avif
+sources:
+  - ANSSI
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-02-12'
+lienExterne: https://cyber.gouv.fr/parcours-de-cybersecurite

@@ -1,0 +1,52 @@
+import { Express } from 'express';
+import request from 'supertest';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { creeServeur } from '@api/msc/index.js';
+
+import { configurationDeTestDuServeur } from './fauxObjets.js';
+
+describe('Les items cyber', () => {
+  let serveur: Express;
+
+  beforeEach(() => {
+    serveur = creeServeur(configurationDeTestDuServeur);
+  });
+
+  it('expose 43 items uniques et redirige l’URL avec slash final', async () => {
+    const liste = await request(serveur).get('/api/items-cyber').expect(200).expect('Content-Type', /json/);
+    await request(serveur).get('/api/items-cyber/').expect(308).expect('Location', '/api/items-cyber');
+    expect(liste.body).toHaveLength(43);
+    const typologies = liste.body.map(({ typologie }: { typologie: string }) => typologie);
+    expect(typologies.slice(0, 18)).toEqual(Array(18).fill('service'));
+    expect(typologies.filter((typologie: string) => typologie === 'outil')).toHaveLength(14);
+    expect(typologies.filter((typologie: string) => typologie === 'contenu')).toHaveLength(11);
+    expect(new Set(liste.body.map(({ id }: { id: string }) => id)).size).toBe(43);
+    expect(liste.body.filter(({ lienInterne }: { lienInterne?: string }) => lienInterne)).toHaveLength(13);
+  });
+
+  it('retrouve l’item par son nom de fichier et conserve ses données de fiche', async () => {
+    const { body: reflexes } = await request(serveur).get('/api/items-cyber/reflexes-cyber').expect(200);
+    expect(reflexes).toMatchObject({
+      id: '/ressources/reflexes-cyber',
+      typologie: 'outil',
+      contenuHtml: expect.stringContaining('<table>'),
+      cibleHtml: expect.stringContaining('organisations'),
+      besoins: expect.arrayContaining(['ETRE_SENSIBILISE', 'SECURISER', 'REAGIR']),
+      modifiéLe: '2025-03-26',
+    });
+    expect(reflexes.liens).toHaveLength(3);
+
+    const { body: cnil } = await request(serveur).get('/api/items-cyber/cnil-reco').expect(200);
+    expect(cnil.nom).toBe('Protection des données');
+    expect(cnil.typologie).toBe('contenu');
+    expect(cnil).not.toHaveProperty('lienInterne');
+
+    const { body: presse } = await request(serveur).get('/api/items-cyber/revue-presse').expect(200);
+    expect(presse).not.toHaveProperty('lienExterne');
+  });
+
+  it('répond 404 pour un nom inconnu', async () => {
+    await request(serveur).get('/api/items-cyber/inconnu').expect(404).expect('Content-Type', /json/);
+  });
+});
