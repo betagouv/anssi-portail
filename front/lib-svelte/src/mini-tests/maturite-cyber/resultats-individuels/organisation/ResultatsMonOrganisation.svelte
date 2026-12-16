@@ -24,10 +24,10 @@
 
   const niveauFaible = $derived(['insuffisant', 'emergent', 'intermediaire'].includes(niveauCourant.id));
 
-  const ParcoursPromu = $derived(niveauFaible ? 'allégé' : 'complet');
+  const parcoursPromu = $derived(niveauFaible ? 'allégé' : 'complet');
 </script>
 
-<ResultatMiniTest promotionParcours={ParcoursPromu} {mode} {urlBase}>
+<ResultatMiniTest promotionParcours={parcoursPromu} {mode} {urlBase}>
   <div class="conteneur-resultat">
     <div>
       {#if dateFormatée}

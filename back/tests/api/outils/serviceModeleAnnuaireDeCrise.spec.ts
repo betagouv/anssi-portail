@@ -102,14 +102,14 @@ describe("Le service du modèle de l'annuaire de crise", () => {
 
   describe('gère les contacts sectoriels', () => {
     it("en les ajoutant dans les bonnes lignes lorsqu'ils existent", async () => {
-      const LigneDeContactSectoriel = 66;
+      const ligneDeContactSectoriel = 66;
       const codeActivité = '84.22Y';
 
       const feuille = await récupèreModèleExcel({ codeActivité });
 
       const [_entête, nom, fonction, téléphone, email, emailDeSecours, _status, donnéesComplémentaire] = getCellsInRow(
         feuille,
-        LigneDeContactSectoriel
+        ligneDeContactSectoriel
       );
 
       expect(nom.value).toBe('CERT Entreprise Défense (CERT ED)');
@@ -132,14 +132,14 @@ describe("Le service du modèle de l'annuaire de crise", () => {
     });
 
     it("en ne modfiant rien lorsqu'ils n'existent pas", async () => {
-      const LigneDeContactSectoriel = 66;
+      const ligneDeContactSectoriel = 66;
       const codeActivité = '01.11Y';
 
       const feuille = await récupèreModèleExcel({ codeActivité });
 
       const [_entête, nom, fonction, téléphone, email, emailDeSecours, _status, donnéesComplémentaire] = getCellsInRow(
         feuille,
-        LigneDeContactSectoriel
+        ligneDeContactSectoriel
       );
 
       expect(nom.value).toBeNull();
@@ -162,7 +162,7 @@ describe("Le service du modèle de l'annuaire de crise", () => {
 
   describe('gère les contacts régionaux', () => {
     it("en les ajoutant dans les bonnes lignes lorsqu'ils existent", async () => {
-      const LigneDeContactRégionaux = 62;
+      const ligneDeContactRégionaux = 62;
       const codeRégion: CodeRégion = 'FR-BRE';
 
       const feuille = await récupèreModèleExcel({ codeRégion });
@@ -176,7 +176,7 @@ describe("Le service du modèle de l'annuaire de crise", () => {
         emailDeSecoursCOT,
         _statusCOT,
         donnéesComplémentaireCOT,
-      ] = getCellsInRow(feuille, LigneDeContactRégionaux);
+      ] = getCellsInRow(feuille, ligneDeContactRégionaux);
 
       expect(nomCOT.value).toBe('Jérôme LAINE');
       expect(fonctionCOT.value).toBeNull();
@@ -194,7 +194,7 @@ describe("Le service du modèle de l'annuaire de crise", () => {
         emailDeSecoursCSIRT,
         _statusCSIRT,
         donnéesComplémentaireCSIRT,
-      ] = getCellsInRow(feuille, LigneDeContactRégionaux + 1);
+      ] = getCellsInRow(feuille, ligneDeContactRégionaux + 1);
 
       expect(nomCSIRT.value).toBe('Breizh Cyber');
       expect(fonctionCSIRT.value).toBeNull();
@@ -221,7 +221,7 @@ describe("Le service du modèle de l'annuaire de crise", () => {
         emailDeSecoursCampus,
         _statusCampus,
         donnéesComplémentaireCampus,
-      ] = getCellsInRow(feuille, LigneDeContactRégionaux + 2);
+      ] = getCellsInRow(feuille, ligneDeContactRégionaux + 2);
 
       expect(nomCampus.value).toBe('Bretagne Cyber Alliance');
       expect(fonctionCampus.value).toBeNull();
