@@ -1,0 +1,15 @@
+nom: Revue de presse du CERT-FR
+besoins:
+  - ETRE_SENSIBILISE
+  - REAGIR
+  - SE_FORMER
+titreHtml: Revue de presse du CERT-FR
+description: Recevoir l'actu quotidienne cyber (bientôt)
+illustration: revue-presse/revue-presse.avif
+sources:
+  - ANSSI
+  - CERT-FR
+droitsAcces:
+  - ENTITES_PUBLIQUES
+  - REGULES_NIS2
+modifiéLe: '2025-11-27'

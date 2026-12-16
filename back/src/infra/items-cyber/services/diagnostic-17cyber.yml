@@ -1,0 +1,13 @@
+nom: 17Cyber
+besoins:
+  - REAGIR
+titreHtml: 17Cyber
+description: Être assisté en cas de cybermalveillance
+illustration: diagnostic-17cyber/diagnostic-17cyber.avif
+sources:
+  - Police et Gendarmerie Nationales
+  - Cybermalveillance
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-03-12'
+lienExterne: https://www.cybermalveillance.gouv.fr/17cyber

@@ -38,6 +38,7 @@ import { ressourceFinancement } from '../../../ressourceFinancement.js';
 import { ressourceFinancements } from '../../../ressourceFinancements.js';
 import { ressourceInformationsCreationCompte } from '../../../ressourceInformationsCreationCompte.js';
 import { ressourceInfosSite } from '../../../ressourceInfosSite.js';
+import { ressourceItemsCyber } from '../../../ressourceItemsCyber.js';
 import { ressourceObservatoire } from '../../../ressourceObservatoire.js';
 import { ressourceProfil } from '../../../ressourceProfil.js';
 import { ressourceRetoursExperience } from '../../../ressourceRetoursExperience.js';
@@ -56,6 +57,8 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
   enregistreLesOutils(app, configurationServeur);
   enregistreLesAnnuaires(app, configurationServeur);
   enregistreLesMiniTests(app, configurationServeur);
+
+  enregistreRoute('/items-cyber', ressourceItemsCyber(configurationServeur));
 
   enregistreRoute('/profil', ressourceProfil(configurationServeur));
 

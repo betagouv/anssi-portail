@@ -1,0 +1,12 @@
+nom: Publications
+besoins:
+  - SECURISER
+titreHtml: Publications
+description: Accéder à toutes les publications de l'ANSSI
+illustration: publications/publications.avif
+sources:
+  - ANSSI
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-11-27'
+lienExterne: https://cyber.gouv.fr/nous-connaitre/publications/

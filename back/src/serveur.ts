@@ -68,6 +68,7 @@ import { EntrepotSecretHachagePostgres } from '@infra/entrepotSecretHachagePostg
 import { EntrepotSessionDeGroupePostgres } from '@infra/entrepotSessionDeGroupePostgres.js';
 import { EntrepotUtilisateurMPAPostgres } from '@infra/entrepotUtilisateurMPAPostgres.js';
 import { GenerateurImageAvif } from '@infra/generateurImage.js';
+import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
 import { messagerieMattermost } from '@infra/messagerieMattermost.js';
 import { EntrepotExigenceGrist } from '@infra/nis2/entrepotExigenceGrist.js';
 import { AdaptateurObservatoireMenaceCyber } from '@infra/observatoireDesDonnees/adaptateurObservatoireMenaceCyberMemoire.js';
@@ -109,6 +110,7 @@ const entrepotFinancement = new EntrepotFinancementGrist({
   adaptateurEnvironnement,
 });
 const entrepôtContact = new EntrepôtContactStatique();
+const entrepôtItemsCyber = new EntrepôtItemsCyberStatique();
 const entrepotSessionDeGroupe = new EntrepotSessionDeGroupePostgres();
 const entrepotSecretHachage = new EntrepotSecretHachagePostgres();
 const adaptateurRechercheEntreprise = new AdaptateurRechercheEntrepriseGouv(adaptateurEnvironnement, rapporteur);
@@ -272,6 +274,7 @@ const host = process.env.HOST;
     messagerieInstantanee,
     entrepôtArticle,
     entrepôtContact,
+    entrepôtItemsCyber,
     entrepotFinancement,
     entrepotGuide,
     entrepotGuideTravail: entrepotGuideTravail,

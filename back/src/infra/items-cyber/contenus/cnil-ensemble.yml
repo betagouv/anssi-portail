@@ -1,0 +1,12 @@
+nom: Protection des données
+besoins:
+  - ETRE_SENSIBILISE
+titreHtml: Protection des données
+description: Apprendre la prudence sur internet
+illustration: cnil-ensemble/cnil-ensemble.avif
+sources:
+  - CNIL
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-11-27'
+lienExterne: https://www.cnil.fr/fr/education

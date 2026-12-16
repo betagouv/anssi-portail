@@ -1,0 +1,12 @@
+nom: Cybermalveillance
+besoins:
+  - ETRE_SENSIBILISE
+titreHtml: Cybermalveillance
+description: Comprendre les risques et adopter les bonnes pratiques
+illustration: cybermalveillance/cybermalveillance.avif
+sources:
+  - Cybermalveillance
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-11-27'
+lienExterne: https://www.cybermalveillance.gouv.fr/bonnes-pratiques

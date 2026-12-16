@@ -1,0 +1,13 @@
+nom: SensCy-Crise
+besoins:
+  - REAGIR
+  - SE_FORMER
+titreHtml: SensCy-Crise
+description: S’initier à la gestion de crise cyber
+illustration: sensy-crise/sensy-crise.avif
+sources:
+  - Cybermalveillance
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-11-27'
+lienExterne: https://www.cybermalveillance.gouv.fr/gestion-de-crise/sency-crise

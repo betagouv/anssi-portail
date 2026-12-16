@@ -1,0 +1,12 @@
+nom: Panorama de la menace
+besoins:
+  - ETRE_SENSIBILISE
+titreHtml: Panorama de la menace
+description: Découvrir les tendances de la menace
+illustration: panorama/panorama.avif
+sources:
+  - ANSSI
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-11-27'
+lienExterne: https://cyber.gouv.fr/nous-connaitre/publications/panoramas-de-la-cybermenace/

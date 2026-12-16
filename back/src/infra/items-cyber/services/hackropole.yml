@@ -1,0 +1,12 @@
+nom: Hackropole
+besoins:
+  - SE_FORMER
+titreHtml: Hackropole
+description: Relever des défis cyber&nbsp;!
+illustration: hackropole/hackropole.avif
+sources:
+  - ANSSI
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-02-12'
+lienExterne: https://hackropole.fr/fr/

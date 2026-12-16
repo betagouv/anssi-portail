@@ -1,0 +1,13 @@
+nom: Assistance CERT-FR
+besoins:
+  - REAGIR
+titreHtml: Assistance CERT-FR
+description: Faire une déclaration d'incident au CERT-FR
+illustration: assistance-reponse-incidents/assistance-reponse-incidents.avif
+sources:
+  - ANSSI
+  - CERT-FR
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-02-12'
+lienExterne: https://club.ssi.gouv.fr/#/declaration-incident

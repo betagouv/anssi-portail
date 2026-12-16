@@ -1,0 +1,13 @@
+nom: Avis, alertes, bulletins...
+besoins:
+  - REAGIR
+titreHtml: Avis, alertes, bulletins...
+description: Accéder aux publications du CERT-FR
+illustration: avis-bulletin/avis-bulletin.avif
+sources:
+  - ANSSI
+  - CERT-FR
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-11-27'
+lienExterne: https://www.cert.ssi.gouv.fr/

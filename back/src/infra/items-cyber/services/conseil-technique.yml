@@ -1,0 +1,19 @@
+nom: Conseil Technique
+besoins:
+  - SECURISER
+titreHtml: Conseil Technique
+description: Poser une question technique
+illustration: conseil-technique/conseil-technique.avif
+sources:
+  - ANSSI
+droitsAcces:
+  - ENTITES_PUBLIQUES
+  - REGULES_NIS2
+modifiéLe: '2025-04-04'
+lienInterne: '/services/conseil-technique'
+metaDescription: Posez vos questions techniques sur les guides de l'ANSSI et obtenez
+  des conseils d'experts pour mettre en œuvre les bonnes pratiques de cybersécurité.
+contenuHtml: |
+  <p>Pour toute question simple portant sur les guides techniques publiés par l’ANSSI, posez une question en envoyant un mail à <code class="language-plaintext highlighter-rouge">conseil.technique [at] ssi.gouv.fr</code>.</p>
+cibleHtml: |
+  Le service conseil technique est accessible à tous.

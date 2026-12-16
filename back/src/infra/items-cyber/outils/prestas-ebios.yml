@@ -1,0 +1,12 @@
+nom: EBIOS RM
+besoins:
+  - SECURISER
+titreHtml: EBIOS RM
+description: Accéder aux solutions labellisées EBIOS RM
+illustration: prestas-ebios/prestas-ebios.avif
+sources:
+  - ANSSI
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-11-27'
+lienExterne: https://cyber.gouv.fr/securisation/analyse-des-risques/label-ebios-risk-manager/

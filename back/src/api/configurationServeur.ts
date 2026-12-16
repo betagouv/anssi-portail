@@ -12,6 +12,7 @@ import { EntrepotMesure } from '@metier/entrepotMesure.js';
 import { EntrepôtModule } from '@metier/EntrepotModule.js';
 import { EntrepotPriseEnCompte } from '@metier/entrepotPriseEnCompte.js';
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
+import type { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
 import { MessagerieInstantanee } from '@metier/messagerieInstantanee.js';
 import { AdaptateurStatistiqueMiniTests } from '@metier/mini-tests/adaptateurStatistiqueMiniTests.js';
 import { EntrepotReactionMiniTest } from '@metier/mini-tests/entrepotReactionMiniTest.js';
@@ -73,6 +74,7 @@ export type ConfigurationServeur = {
   busEvenements: BusEvenements;
   entrepôtArticle: EntrepôtArticle;
   entrepôtContact: EntrepôtContact;
+  entrepôtItemsCyber: EntrepôtItemsCyber;
   entrepotFavori: EntrepotFavori;
   entrepotFinancement: EntrepotFinancement;
   entrepotGuide: EntrepotGuide;

@@ -1,0 +1,14 @@
+nom: Les délégués ANSSI dans les territoires
+besoins:
+  - ETRE_SENSIBILISE
+  - SECURISER
+  - REAGIR
+titreHtml: Les délégués ANSSI dans les territoires
+description: Contacter un délégué ANSSI de proximité
+illustration: cot/cot.avif
+sources:
+  - ANSSI
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-02-12'
+lienExterne: https://cyber.gouv.fr/action-territoriale

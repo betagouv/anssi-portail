@@ -1,0 +1,12 @@
+nom: Infolettre Industrie
+besoins:
+  - SECURISER
+titreHtml: Infolettre Industrie
+description: S'informer sur les actus industrielles cyber
+illustration: nl-industries/nl-industries.avif
+sources:
+  - ANSSI
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-11-27'
+lienExterne: https://cyber.gouv.fr/offre-de-service/politique-industrielle/

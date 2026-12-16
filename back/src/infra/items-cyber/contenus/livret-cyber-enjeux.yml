@@ -1,0 +1,12 @@
+nom: Fiches formation
+besoins:
+  - SE_FORMER
+titreHtml: Fiches formation
+description: Découvrir les enjeux de la cybersécurité
+illustration: livret-cyber-enjeux/livret-cyber-enjeux.avif
+sources:
+  - ANSSI
+droitsAcces:
+  - ACCES_LIBRE
+modifiéLe: '2025-11-27'
+lienExterne: https://demainspecialiste.cyber.gouv.fr/cyber-en-jeux#guides-et-ressources
