@@ -670,7 +670,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.0.1(postcss@8.5.34)
+        version: 10.1.0(postcss@8.5.34)
       sass:
         specifier: ^1.98.0
         version: 1.109.0
@@ -695,7 +695,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.0.1(postcss@8.5.34)
+        version: 10.1.0(postcss@8.5.34)
       sass:
         specifier: ^1.104.0
         version: 1.109.0
@@ -720,7 +720,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.0.1(postcss@8.5.34)
+        version: 10.1.0(postcss@8.5.34)
       sass:
         specifier: ^1.104.0
         version: 1.109.0
@@ -745,7 +745,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.0.1(postcss@8.5.34)
+        version: 10.1.0(postcss@8.5.34)
       sass:
         specifier: ^1.104.0
         version: 1.109.0
@@ -770,7 +770,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.0.1(postcss@8.5.34)
+        version: 10.1.0(postcss@8.5.34)
       sass:
         specifier: ^1.104.0
         version: 1.109.0
@@ -795,7 +795,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.0.1(postcss@8.5.34)
+        version: 10.1.0(postcss@8.5.34)
       sass:
         specifier: ^1.104.0
         version: 1.109.0
@@ -2825,8 +2825,8 @@ packages:
     resolution: {integrity: sha512-L28STB170nwWS63UjtlEOE3dldQApaJXZkOI1uMFfzf3rRuPegHaHesyee+YxQ+W6SvRDQV6UrdOdRiR153wJg==}
     engines: {node: '>=6'}
 
-  caniuse-lite@1.0.30001829:
-    resolution: {integrity: sha512-FeVvlaVr3r+cdHIYXyZhtVkqroSYjYaoNxItxQNjusurUE+IqODawDsbzk02HJgi2RdKiaGGFm+EKbXku+yITg==}
+  caniuse-lite@1.0.30001832:
+    resolution: {integrity: sha512-0KbDOsXFf/+Ix/qEevRwpAiXFlsOzDcLU0dJsM9uc8G4q+6lzuJ60mz0qZoRPmdXD4lrd6Vl5iC1fn1zw8Qgvw==}
 
   chai@6.3.0:
     resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
@@ -3000,8 +3000,8 @@ packages:
     resolution: {integrity: sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0}
 
-  cssnano@10.0.1:
-    resolution: {integrity: sha512-DQme3LsWE8PlaM4pyNY4XeCtRTLBSm1I82ovKUPcZHtsnHYbgxvxgGm187J+tyTj7j0zoWCOKClvJR/ugMu2MQ==}
+  cssnano@10.1.0:
+    resolution: {integrity: sha512-aOiQXXC3wYkxLRizjNgyCVewbnkORJxa/tfAlMIagHrJvihzkhlzHDd2gm+qs5yLUXTQDB96BhWORCa8t2kVfg==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0}
     peerDependencies:
       postcss: ^8.5.34
@@ -7103,7 +7103,7 @@ snapshots:
   browserslist@4.29.6:
     dependencies:
       baseline-browser-mapping: 2.11.38
-      caniuse-lite: 1.0.30001829
+      caniuse-lite: 1.0.30001832
       electron-to-chromium: 1.5.491
       node-releases: 2.0.65
       update-browserslist-db: 1.4.0(browserslist@4.29.6)
@@ -7152,7 +7152,7 @@ snapshots:
 
   camelcase@5.3.1: {}
 
-  caniuse-lite@1.0.30001829: {}
+  caniuse-lite@1.0.30001832: {}
 
   chai@6.3.0: {}
 
@@ -7354,12 +7354,12 @@ snapshots:
       mdn-data: 2.27.1
       source-map-js: 1.2.4
 
-  cssnano@10.0.1(postcss@8.5.34):
+  cssnano@10.1.0(postcss@8.5.34):
     dependencies:
       '@colordx/core': 7.5.0
       '@csstools/css-tokenizer': 4.0.3
       browserslist: 4.29.6
-      caniuse-lite: 1.0.30001829
+      caniuse-lite: 1.0.30001832
       postcss: 8.5.34
       postcss-calc: 11.3.0(postcss@8.5.34)
 
