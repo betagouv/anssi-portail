@@ -1,11 +1,10 @@
-import fs, { writeFileSync } from 'fs';
-import { basename } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import fs from 'node:fs';
 import matter from '@11ty/gray-matter';
 import { Request, Response, Router } from 'express';
 import { SitemapStream, streamToPromise } from 'sitemap';
 
 import { ConfigurationServeur } from './configurationServeur.js';
-import { siteFront } from './fournisseurChemin.js';
 import { corpsVide, valideCorpsRequete } from './zod.js';
 
 interface LienSitemap {
@@ -45,44 +44,42 @@ const récupèreLiens = (pages: string[], { fournisseurChemin }: ConfigurationSe
   });
 };
 
+const génèreSitemapXml = async (
+  fichier: string,
+  pagesStatiques: string[],
+  configurationServeur: ConfigurationServeur
+) => {
+  try {
+    const items = await configurationServeur.entrepôtItemsCyber.tous();
+    const liensItems = items.flatMap((item) =>
+      item.lienInterne ? [{ url: item.lienInterne, modifiéLe: new Date(item.modifiéLe).toISOString() }] : []
+    );
+    const liens = [
+      ...récupèreLiens(pagesStatiques, configurationServeur),
+      ...(await construitRoutesDynamiques(configurationServeur)),
+      ...liensItems,
+    ];
+    const flux = new SitemapStream({ hostname: 'https://messervices.cyber.gouv.fr' });
+    const contenu = streamToPromise(flux);
+    for (const lien of liens) flux.write({ url: lien.url, lastmod: lien.modifiéLe });
+    flux.end();
+    const xml = await contenu;
+    const temporaire = `${fichier}.${randomUUID()}.tmp`;
+    try {
+      fs.writeFileSync(temporaire, xml);
+      fs.renameSync(temporaire, fichier);
+    } finally {
+      fs.rmSync(temporaire, { force: true });
+    }
+  } catch (erreur) {
+    configurationServeur.rapporteur.erreur(erreur, 'Erreur lors de la génération du sitemap');
+  }
+};
+
 export const ressourceSitemapXml = (pagesStatiques: string[], configurationServeur: ConfigurationServeur) => {
   const cheminVersSitemapXml = configurationServeur.fournisseurChemin.front.sitemapXml();
-  const rapporteur = configurationServeur.rapporteur;
-  if (cheminVersSitemapXml.length === 0) return () => {};
-  try {
-    const sitemapStream = new SitemapStream({ hostname: 'https://messervices.cyber.gouv.fr' });
-
-    const liensStatiques = récupèreLiens(pagesStatiques, configurationServeur);
-    liensStatiques.forEach((lien) => {
-      sitemapStream.write({
-        url: lien.url,
-        lastmod: lien.modifiéLe,
-      });
-    });
-
-    construitRoutesDynamiques(configurationServeur).then((liensDynamiques) => {
-      liensDynamiques.forEach((lien: LienSitemap) => {
-        sitemapStream.write({
-          url: lien.url,
-          lastmod: lien.modifiéLe,
-        });
-      });
-
-      sitemapStream.end();
-
-      streamToPromise(sitemapStream)
-        .then((data) => {
-          writeFileSync(cheminVersSitemapXml, data.toString());
-          // eslint-disable-next-line no-console
-          console.log(`Sitemap généré : ${cheminVersSitemapXml}`);
-        })
-        .catch((err) => {
-          rapporteur.erreur(err, 'Erreur lors de la génération');
-        });
-    });
-  } catch (error) {
-    rapporteur.erreur(error, 'Erreur lors de la génération du sitemap');
-  }
+  if (!cheminVersSitemapXml) return () => {};
+  void génèreSitemapXml(cheminVersSitemapXml, pagesStatiques, configurationServeur);
 
   const routeur = Router();
   routeur.get('', valideCorpsRequete(corpsVide), (_requete: Request, reponse: Response) => {
@@ -111,45 +108,9 @@ const construitRoutesDynamiques = async ({
     url: `/conseils-cyber/${résuméDArticle.slug}`,
   }));
 
-  const contientFicheDétaillée = (chemin: string) => {
-    chemin = chemin.replace('site/', '').replace('.html', '.md');
-    const contenuDuFichier = fs.readFileSync(chemin, 'utf-8');
-    return contenuDuFichier.includes('avecFicheDetaillee: true');
-  };
-
-  const liensRessources = siteFront
-    .fichiers()
-    .filter((f) => f.indexOf('front/_site/ressources') >= 0)
-    .filter((f) => f.indexOf('.html') >= 0)
-    .filter(contientFicheDétaillée)
-    .map((f): LienSitemap => {
-      const cheminOriginel = f.replace('/_site/ressources/', '/_ressources/').replace('.html', '.md');
-      const données = matter(fs.readFileSync(cheminOriginel, 'utf-8')).data;
-      return { url: `/ressources/${basename(f, '.html')}`, modifiéLe: new Date(données.modifiéLe).toISOString() };
-    });
-
-  const liensServices = siteFront
-    .fichiers()
-    .filter((f) => f.indexOf('front/_site/services') >= 0)
-    .filter((f) => f.indexOf('.html') >= 0)
-    .filter((f) => f.indexOf('index.html') < 0)
-    .filter(contientFicheDétaillée)
-    .map((f): LienSitemap => {
-      const cheminOriginel = f.replace('/_site/services/', '/_services/').replace('.html', '.md');
-      const données = matter(fs.readFileSync(cheminOriginel, 'utf-8')).data;
-      return { url: `/services/${basename(f, '.html')}`, modifiéLe: new Date(données.modifiéLe).toISOString() };
-    });
-
   const liensContactsRégionaux = Object.keys(await entrepôtContact.régionaux()).map((codeRegion): LienSitemap => ({
     url: `/contacts/${codeRegion.toLowerCase()}`,
   }));
 
-  return [
-    ...liensFinancement,
-    ...liensGuides,
-    ...liensArticlesBlog,
-    ...liensRessources,
-    ...liensServices,
-    ...liensContactsRégionaux,
-  ];
+  return [...liensFinancement, ...liensGuides, ...liensArticlesBlog, ...liensContactsRégionaux];
 };
