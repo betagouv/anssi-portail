@@ -36,7 +36,6 @@
       : `/assets/images/illustrations-services/${(item as ItemCyber).illustration}`
   );
 
-  const altImage = $derived(estGuide ? 'Illustration du guide' : 'Illustration du service');
   const detailHaut = $derived(estGuide ? (item as Guide).thematique : decodeEntiteHtml(item.nom));
   const detailBas = $derived(estGuide ? (item as Guide).dateMiseAJourFormatee : undefined);
 
@@ -69,7 +68,7 @@
     </div>
 
     {#if image}
-      <img loading="lazy" src={image} alt={altImage} slot="image" class="illustration" width="311" height="150" />
+      <img loading="lazy" src={image} alt="" slot="image" class="illustration" width="311" height="150" />
     {/if}
 
     <div slot="seo">
