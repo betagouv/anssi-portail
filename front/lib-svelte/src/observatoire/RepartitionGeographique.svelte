@@ -9,9 +9,10 @@
   interface Props {
     cyberdépartsValidés: DonnéesObservatoire['organisations']['cyberdépartsValidés'];
     complétions: DonnéesObservatoire['organisations']['complétions'];
+    région?: string;
   }
 
-  let { cyberdépartsValidés, complétions }: Props = $props();
+  let { cyberdépartsValidés, complétions, région }: Props = $props();
 
   type Indicateur = {
     libellé: string;
@@ -81,7 +82,7 @@
   {#if estSecretStatistique(indicateur)}
     <p class="message">Pas assez de données pour afficher un résultat avec ces filtres.</p>
   {:else}
-    <CarteDepartements totaux={départementsCommuniqués} nom={indicateur.nom} totalNational={indicateur.total} />
+    <CarteDepartements totaux={départementsCommuniqués} nom={indicateur.nom} total={indicateur.total} {région} />
   {/if}
 </CarteDonnees>
 

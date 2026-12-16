@@ -9,7 +9,7 @@
   import DonneesInsuffisantes from './DonneesInsuffisantes.svelte';
   import EtatDuChargement from './EtatDuChargement.svelte';
   import EvolutionMensuelle from './EvolutionMensuelle.svelte';
-  import { résuméDesFiltres, type Référentiels } from './filtres';
+  import { régionDeLaCarte, résuméDesFiltres, type Référentiels } from './filtres';
   import { formateDate, formateNombre } from './formatage';
   import Onglet from './Onglet.svelte';
   import Rangee from './Rangee.svelte';
@@ -195,7 +195,11 @@
       </Rangee>
       <CompletionNiveauComplet {complétions} />
       <Rangee pleineLargeur>
-        <RepartitionGeographique {cyberdépartsValidés} {complétions} />
+        <RepartitionGeographique
+          {cyberdépartsValidés}
+          {complétions}
+          région={régionDeLaCarte(filtres, référentiels.départements)}
+        />
       </Rangee>
     </SousSection>
   {:else}

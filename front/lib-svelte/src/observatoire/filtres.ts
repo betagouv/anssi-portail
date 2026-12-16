@@ -29,6 +29,40 @@ export const nombreDeFiltresActivité = ({ secteurActivite }: FiltresObservatoir
 export const nombreDeFiltres = (filtres: FiltresObservatoire) =>
   nombreDeFiltresTerritoire(filtres) + nombreDeFiltresActivité(filtres) + filtres.typesOrganisation.length;
 
+// Codes des régions que DSFR Chart sait afficher avec <map-chart-reg> : ISO 3166-2 sans le préfixe « FR- ».
+const RÉGIONS_DE_LA_CARTE = [
+  'ARA',
+  'BFC',
+  'BRE',
+  'CVL',
+  '20R',
+  'GES',
+  'HDF',
+  'IDF',
+  'NOR',
+  'NAQ',
+  'OCC',
+  'PDL',
+  'PAC',
+  '971',
+  '972',
+  '973',
+  '974',
+  '976',
+];
+
+const sansPréfixe = (codeIso: string) => codeIso.replace(/^FR-/, '');
+
+export const régionDeLaCarte = (
+  { region, departement }: FiltresObservatoire,
+  départements: Département[]
+): string | undefined => {
+  const codeIso = departement ? départements.find(({ code }) => code === departement)?.codeRegion : region;
+  if (!codeIso) return undefined;
+  const code = sansPréfixe(codeIso);
+  return RÉGIONS_DE_LA_CARTE.includes(code) ? code : undefined;
+};
+
 export const libelléDépartement = ({ code, nom }: Département) => `${nom} (${code})`;
 
 export const résuméDesTypes = (types: TypeOrganisation[]) => {

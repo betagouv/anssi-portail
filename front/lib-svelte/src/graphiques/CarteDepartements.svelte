@@ -6,11 +6,13 @@
   interface Props {
     totaux: Array<{ code: string; total: number }>;
     nom: string;
-    totalNational: number;
+    total: number;
+    // Code DSFR Chart de la région à afficher seule (ex. « IDF »). Sans région, la carte montre la France entière.
+    région?: string;
     palette?: 'sequentialAscending';
   }
 
-  let { totaux, nom, totalNational, palette = 'sequentialAscending' }: Props = $props();
+  let { totaux, nom, total, région, palette = 'sequentialAscending' }: Props = $props();
 
   const CODES_OUTRE_MER_DE_LA_CARTE = ['971', '972', '973', '974', '976'];
 
@@ -43,7 +45,19 @@
 
 <div {@attach placeInfobulleÀCôtéDuCurseur}>
   <ConteneurGraphiqueDsfr>
-    <map-chart data={JSON.stringify(données)} name={nom} value={totalNational} level="dep" selected-palette={palette}
-    ></map-chart>
+    {#if région}
+      {#key région}
+        <map-chart-reg
+          data={JSON.stringify(données)}
+          name={nom}
+          value={total}
+          region={région}
+          selected-palette={palette}
+        ></map-chart-reg>
+      {/key}
+    {:else}
+      <map-chart data={JSON.stringify(données)} name={nom} value={total} level="dep" selected-palette={palette}
+      ></map-chart>
+    {/if}
   </ConteneurGraphiqueDsfr>
 </div>

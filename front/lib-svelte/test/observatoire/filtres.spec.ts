@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { aucunFiltre, nombreDeFiltres, résuméDesFiltres, résuméDesTypes } from '@observatoire/filtres';
+import { aucunFiltre, nombreDeFiltres, régionDeLaCarte, résuméDesFiltres, résuméDesTypes } from '@observatoire/filtres';
 
 const référentiels = {
   régions: [{ codeIso: 'FR-IDF', nom: 'Île-de-France' }],
-  départements: [{ code: '75', nom: 'Paris', codeRegion: 'FR-IDF' }],
+  départements: [
+    { code: '75', nom: 'Paris', codeRegion: 'FR-IDF' },
+    { code: '92', nom: 'Hauts-de-Seine', codeRegion: 'FR-IDF' },
+    { code: '35', nom: 'Ille-et-Vilaine', codeRegion: 'FR-BRE' },
+    { code: '2A', nom: 'Corse-du-Sud', codeRegion: 'FR-20R' },
+    { code: '971', nom: 'Guadeloupe', codeRegion: 'FR-971' },
+  ],
   secteurs: [{ code: 'C', libelle: 'Industrie manufacturière' }],
 };
 
@@ -57,6 +63,26 @@ describe('Les filtres de l’observatoire', () => {
           référentiels
         )
       ).toBe('Paris (75) · Industrie manufacturière · TPE, Grand groupe');
+    });
+  });
+
+  describe('concernant la région affichée sur la carte', () => {
+    it('est absente sans filtre de territoire : la carte montre la France entière', () => {
+      expect(régionDeLaCarte(aucunFiltre(), référentiels.départements)).toBeUndefined();
+    });
+
+    it('est la région filtrée, au format attendu par DSFR Chart', () => {
+      expect(régionDeLaCarte({ region: 'FR-IDF', typesOrganisation: [] }, référentiels.départements)).toBe('IDF');
+      expect(régionDeLaCarte({ region: 'FR-20R', typesOrganisation: [] }, référentiels.départements)).toBe('20R');
+      expect(régionDeLaCarte({ region: 'FR-971', typesOrganisation: [] }, référentiels.départements)).toBe('971');
+    });
+
+    it('est la région du département filtré', () => {
+      expect(régionDeLaCarte({ departement: '35', typesOrganisation: [] }, référentiels.départements)).toBe('BRE');
+    });
+
+    it('est absente pour une collectivité d’outre-mer, que DSFR Chart ne sait pas afficher', () => {
+      expect(régionDeLaCarte({ region: 'FR-NC', typesOrganisation: [] }, référentiels.départements)).toBeUndefined();
     });
   });
 });
