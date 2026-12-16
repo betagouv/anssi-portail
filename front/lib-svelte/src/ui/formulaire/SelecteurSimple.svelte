@@ -1,7 +1,6 @@
 <script lang="ts">
   import { enPropriétéWebC } from '@plateforme/webComponent';
-
-  import type { Option } from './SelecteurSimple';
+  import type { Option } from '@ui/formulaire/SelecteurSimple';
 
   type Props = {
     enErreur?: boolean;

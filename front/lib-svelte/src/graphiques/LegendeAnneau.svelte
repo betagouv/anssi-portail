@@ -1,6 +1,6 @@
 <script lang="ts">
-  import LegendeLigne from './LegendeLigne.svelte';
-  import { pourcentagesSerie, type Serie } from './Serie';
+  import LegendeLigne from '@graphiques/LegendeLigne.svelte';
+  import { pourcentagesSerie, type Serie } from '@graphiques/Serie';
 
   interface Props {
     serie: Serie;

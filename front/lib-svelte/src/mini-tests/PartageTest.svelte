@@ -1,8 +1,7 @@
 <script lang="ts">
   import type { MiniTest } from '@mini-tests/miniTest';
+  import BoutonsPartagePage from '@ui/BoutonsPartagePage.svelte';
   import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';
-
-  import BoutonsPartagePage from './BoutonsPartagePage.svelte';
 
   const {
     cheminPartagé,
@@ -23,7 +22,7 @@
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../../../assets/styles/responsive' as *;
+  @use '../../../assets/styles/responsive' as *;
 
   .partage-test {
     padding: 2rem 0;

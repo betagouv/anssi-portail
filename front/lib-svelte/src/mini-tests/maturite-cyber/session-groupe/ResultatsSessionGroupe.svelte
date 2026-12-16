@@ -2,6 +2,9 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
+  import GraphiqueAnneau from '@graphiques/GraphiqueAnneau.svelte';
+  import LegendeAnneau from '@graphiques/LegendeAnneau.svelte';
+  import type { Serie } from '@graphiques/Serie';
   import { couleursDeNiveau, niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -9,11 +12,8 @@
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';
   import Lien from '@ui/Lien.svelte';
 
-  import GraphiqueAnneau from '../../../test-maturite/graphiques/GraphiqueAnneau.svelte';
-  import LegendeAnneau from '../../../test-maturite/graphiques/LegendeAnneau.svelte';
-  import { type Serie, type SerieRadar } from '../../../test-maturite/graphiques/Serie';
-  import type { RéponsesResultatTest } from '../../../test-maturite/resultats/ResultatsTest.type';
-  import RadarMaturite from '../RadarMaturite.svelte';
+  import RadarMaturite, { type SerieRadar } from '../RadarMaturite.svelte';
+  import type { RéponsesResultatTest } from '../resultats/ResultatsTest.type';
   import LegendeRadarSessionGroupe from './LegendeRadarSessionGroupe.svelte';
   import TuilesMaturiteSessionGroupe from './TuilesMaturiteSessionGroupe.svelte';
 

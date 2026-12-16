@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { get, writable } from 'svelte/store';
 
-import { verifieResultatTestARevendiquer } from '@test-maturite/resultats/resultatTest';
+import { verifieResultatTestARevendiquer } from '@mini-tests/maturite-cyber/resultats/resultatTest';
 
 export type Profil = {
   prenom: string;

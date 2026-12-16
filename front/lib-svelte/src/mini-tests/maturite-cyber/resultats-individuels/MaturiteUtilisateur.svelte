@@ -2,7 +2,7 @@
   import axios, { AxiosError } from 'axios';
   import { onMount } from 'svelte';
 
-  import type { DernierResultatTest } from '../../../test-maturite/resultats/ResultatsTest.type';
+  import type { DernierResultatTest } from '../resultats/ResultatsTest.type';
   import ResultatsTestMaturite from './ResultatsTestMaturite.svelte';
 
   let dernierRésultatTest: DernierResultatTest | undefined = $state();

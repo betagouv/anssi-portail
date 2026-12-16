@@ -1,10 +1,10 @@
 <script lang="ts">
+  import PartageTest from '@mini-tests/PartageTest.svelte';
   import ResultatMiniTest from '@mini-tests/resultat-mini-test/ResultatMiniTest.svelte';
   import { niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
   import Lien from '@ui/Lien.svelte';
 
-  import PartageTest from '../../../../test-maturite/partage/PartageTest.svelte';
   import TuilesMaturite from './TuilesMaturite.svelte';
 
   interface Props {

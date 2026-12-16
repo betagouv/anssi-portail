@@ -1,9 +1,9 @@
 import axios from 'axios';
 
 import type { FacteurAggravant, Secteur, TypeOrganisation } from '@mini-tests/exposition/expositionCyberattaques';
+import { enregistreIdResultatTestPourRevendication } from '@mini-tests/maturite-cyber/resultats/resultatTest';
 import type { MiniTest } from '@mini-tests/miniTest';
 import { profilStore } from '@stores/profil.store';
-import { enregistreIdResultatTestPourRevendication } from '@test-maturite/resultats/resultatTest';
 
 const enregistreIdPourRevendicationSiAnonyme = (typeTest: MiniTest, donnees?: { id?: string }) => {
   if (profilStore.utilisateurEstConnecte()) return;

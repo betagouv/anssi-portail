@@ -1,18 +1,8 @@
-import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
-
-import type { RéponsesResultatTest } from '../resultats/ResultatsTest.type';
-
 type ElementSerie = {
   valeur: number;
   libelle: string;
 };
 export type Serie = ElementSerie[];
-
-export type SerieRadar = {
-  id: IdNiveau;
-  valeurs: RéponsesResultatTest;
-  couleur: string;
-};
 
 export const totalSerie = (serie: Serie) => serie.reduce((valeurCumulee, element) => valeurCumulee + element.valeur, 0);
 

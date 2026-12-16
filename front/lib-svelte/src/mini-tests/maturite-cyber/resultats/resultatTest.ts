@@ -1,10 +1,9 @@
 import axios from 'axios';
 
+import type { Serie } from '@graphiques/Serie';
+import type { RepartitionResultatsTestPourUnNiveau } from '@mini-tests/maturite-cyber/resultats/ResultatsTest.type';
 import { miniTests, type MiniTest } from '@mini-tests/miniTest';
 import { niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
-
-import type { Serie } from '../graphiques/Serie';
-import type { RepartitionResultatsTestPourUnNiveau } from './ResultatsTest.type';
 
 const cleStockageLocal = (typeTest: MiniTest) =>
   typeTest === 'test-maturité' ? 'idTestMaturite' : `idTestRevendication-${typeTest}`;

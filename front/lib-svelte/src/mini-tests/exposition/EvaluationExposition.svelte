@@ -2,9 +2,9 @@
   import { DsfrTag } from '@lab-anssi/ui-kit';
 
   import RésultatMiniTest from '@mini-tests/resultat-mini-test/ResultatMiniTest.svelte';
-  import PartageTest from '@test-maturite/partage/PartageTest.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
 
+  import PartageTest from '../PartageTest.svelte';
   import CarteRisqueExposition from './CarteRisqueExposition.svelte';
   import type { MenaceEvaluee } from './expositionCyberattaques';
 

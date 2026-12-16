@@ -1,7 +1,7 @@
 <script module lang="ts">
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
 
-  import type { RéponsesResultatTest } from '../../../../test-maturite/resultats/ResultatsTest.type';
+  import type { RéponsesResultatTest } from '../../resultats/ResultatsTest.type';
 
   export type RésultatTest = {
     dateRealisation: string;

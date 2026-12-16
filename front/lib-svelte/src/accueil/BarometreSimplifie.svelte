@@ -1,12 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
+  import GraphiqueAnneau from '@graphiques/GraphiqueAnneau.svelte';
+  import LegendeLigne from '@graphiques/LegendeLigne.svelte';
+  import { pourcentagesSerie, type Serie } from '@graphiques/Serie';
   import { niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
   import { récupèreStatistiquesMSC, type Statistiques } from '@passerelles/statistiquesMSC';
-
-  import GraphiqueAnneau from './graphiques/GraphiqueAnneau.svelte';
-  import LegendeLigne from './graphiques/LegendeLigne.svelte';
-  import { pourcentagesSerie, type Serie } from './graphiques/Serie';
 
   let serie: Serie = $state([]);
 
