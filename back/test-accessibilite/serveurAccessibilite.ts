@@ -22,6 +22,7 @@ import { creeServeur } from '@api/msc/index.js';
 import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { fabriqueAdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
 import { EntrepôtQuestionVraieFausseStatique } from '@infra/entrepotQuestionVraieFausseStatique.js';
+import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
 
 import { adaptateurOIDCTestsAccessibilite } from './adaptateurOIDCTestsAccessibilite.js';
@@ -50,6 +51,7 @@ const entrepôtArticle = new EntrepôtArticleMémoire();
 const entrepôtModule = new EntrepôtModuleMémoire();
 const entrepotMesure = new EntrepotMesureMemoire();
 const entrepotExigence = new EntrepotExigenceMemoire();
+const entrepôtItemsCyber = new EntrepôtItemsCyberStatique();
 
 for (const guide of donneesTestsAccessibilite.guides) await entrepotGuide.ajoute(guide);
 for (const guide of donneesTestsAccessibilite.guidesDeTravail) await entrepotGuideTravail.ajoute(guide);
@@ -144,6 +146,7 @@ const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
   entrepotFinancement,
   entrepôtArticle,
   entrepôtContact,
+  entrepôtItemsCyber,
   rapporteurConsole
 );
 

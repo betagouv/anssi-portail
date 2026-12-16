@@ -192,6 +192,7 @@ const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
   entrepotFinancement,
   entrepôtArticle,
   entrepôtContact,
+  entrepôtItemsCyber,
   rapporteur
 );
 

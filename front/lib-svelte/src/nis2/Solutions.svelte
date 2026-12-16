@@ -38,7 +38,7 @@
       id: 'se-declarer',
       titre: 'Se déclarer',
       explication: "Vérifiez si votre entité est concernée et procédez à son enregistrement auprès de l'ANSSI.",
-      items: versMesItems(['/services/NIS2', '/services/mon-espace-nis2']),
+      items: versMesItems(['/services/nis2']),
       ancre: 'solutions/se-declarer',
     },
     {

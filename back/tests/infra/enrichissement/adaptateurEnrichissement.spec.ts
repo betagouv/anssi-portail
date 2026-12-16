@@ -1,13 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
 import {
   AdaptateurEnrichissement,
   fabriqueAdaptateurEnrichissement,
 } from '@infra/enrichissement/adaptateurEnrichissement.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
+import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
 
 import { ConstructeurDArticleAvecToutesLesMétadonnées } from '../../api/blog/constructeurDeResumeDArticle.js';
-import { fauxAdaptateurEnvironnement, fauxFournisseurDeChemin } from '../../api/fauxObjets.js';
+import {
+  configurationDeTestDuServeur,
+  fauxAdaptateurEnvironnement,
+  fauxFournisseurDeChemin,
+} from '../../api/fauxObjets.js';
 import { financementCyberPME, guideDevsecops, kitRelais } from '../../api/objetsPretsALEmploi.js';
 import { EntrepôtArticleMémoire } from '../../persistance/entrepotArticleMemoire.js';
 import { EntrepotExigenceMemoire } from '../../persistance/entrepotExigenceMemoire.js';
@@ -20,12 +26,14 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   let entrepôtGuide: EntrepotGuideMemoire;
   let entrepôtFinancement: EntrepotFinancementMemoire;
   let entrepôtArticle: EntrepôtArticleMémoire;
+  let entrepôtItemsCyber: EntrepôtItemsCyber;
 
   beforeEach(async () => {
     rapporteur = { erreur: vi.fn() };
     entrepôtGuide = new EntrepotGuideMemoire();
     entrepôtFinancement = new EntrepotFinancementMemoire();
     entrepôtArticle = new EntrepôtArticleMémoire();
+    entrepôtItemsCyber = new EntrepôtItemsCyberStatique();
     adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
       fauxAdaptateurEnvironnement,
       fauxFournisseurDeChemin,
@@ -34,6 +42,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       entrepôtFinancement,
       entrepôtArticle,
       new EntrepôtContactStatique(),
+      entrepôtItemsCyber,
       rapporteur
     );
   });

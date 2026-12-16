@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
 
-  import { estServeur } from '@plateforme/environnement';
   import ControleSegmente from '@navigation/ControleSegmente.svelte';
   import { creeLeFragmentDeNavigation, type FragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
   import { profilStore } from '@stores/profil.store';
@@ -14,14 +13,7 @@
   import IllustrationPasDeResultatDeRecherche from '@ui/IllustrationPasDeResultatDeRecherche.svelte';
 
   import CarteItem from './CarteItem.svelte';
-  import {
-    DroitAcces,
-    Source,
-    Typologie,
-    type BesoinCyber,
-    type ItemCyber,
-    type RepartitionParBesoin,
-  } from './Catalogue.types';
+  import { BesoinCyber, DroitAcces, Source, Typologie, type ItemCyber } from './Catalogue.types';
   import EncartParcoursAllégé from './EncartParcoursAllege.svelte';
   import FiltreAccessibilite from './FiltreAccessibilite.svelte';
   import FiltreBesoin from './FiltreBesoin.svelte';
@@ -47,17 +39,15 @@
 
   type Props = {
     itemsCyber?: ItemCyber[];
-    repartition?: RepartitionParBesoin;
     guides?: Guide[];
   };
 
-  let { itemsCyber, repartition, guides }: Props = $props();
+  let { itemsCyber, guides }: Props = $props();
   const itemsCyberInitiaux = untrack(() => itemsCyber);
   const guidesInitiaux = untrack(() => guides);
-  const repartitionInitiale = untrack(() => repartition);
 
   if (itemsCyberInitiaux) {
-    catalogueStore.initialise(itemsCyberInitiaux, repartitionInitiale);
+    catalogueStore.initialise(itemsCyberInitiaux);
   }
   if (guidesInitiaux) {
     guidesStore.initialise(guidesInitiaux.map(guidePourCarteItem));
@@ -88,14 +78,15 @@
   let fragmentDeNavigation = creeLeFragmentDeNavigation();
 
   // Gestion de la section
+  let monté = $state(false);
   let idÉlémentSélectionné = $derived(
-    fragmentDeNavigation.section === 'ressourcesEtServices' ? 'ressources-et-services' : 'guides'
+    monté && fragmentDeNavigation.section === 'ressourcesEtServices' ? 'ressources-et-services' : 'guides'
   );
 
   // Gestion des filtres
   const reinitialiseFiltres = () => recherches.reinitialise();
   const appliqueLesFiltres = (fragmentDeNavigation: FragmentDeNavigation) => {
-    $rechercheParBesoin = fragmentDeNavigation.extraisValeur<BesoinCyber>('besoin', null);
+    $rechercheParBesoin = fragmentDeNavigation.extraisValeur<BesoinCyber>('besoin') ?? BesoinCyber.TOUS;
     $rechercheParLangue = fragmentDeNavigation.extraisTableau<Langue>('langues');
     $rechercheParCollection = depuisIdsCollection(fragmentDeNavigation.extraisTableau<CollectionGuide>('collections'));
     $rechercheTextuelle = fragmentDeNavigation.extraisValeur('q', '') ?? '';
@@ -105,7 +96,7 @@
   };
   $effect(() => appliqueLesFiltres(fragmentDeNavigation));
   $effect(() => {
-    fragmentDeNavigation.change('besoin', $rechercheParBesoin);
+    fragmentDeNavigation.change('besoin', $rechercheParBesoin === BesoinCyber.TOUS ? null : $rechercheParBesoin);
     fragmentDeNavigation.change('langues', $rechercheParLangue);
     fragmentDeNavigation.change('collections', versIdsCollection($rechercheParCollection));
     fragmentDeNavigation.change('q', $rechercheTextuelle);
@@ -118,6 +109,7 @@
   // Gestion du chargement
   let chargement = $state(false);
   onMount(async () => {
+    monté = true;
     try {
       chargement = true;
       await chargeGuidesDansLeStore();
@@ -127,7 +119,7 @@
   });
 
   const élémentsDuCatalogue = $derived.by(() => {
-    if (estServeur) {
+    if (!monté) {
       return [...$guidesFiltres.resultats, ...$catalogueFiltre.resultats];
     }
     return idÉlémentSélectionné === 'guides' ? $guidesFiltres.resultats : $catalogueFiltre.resultats;

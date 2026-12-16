@@ -18,6 +18,7 @@ export enum Langue {
 }
 export interface Guide extends Item {
   type: 'Guide';
+  lienInterne: string;
   description: string;
   langue: keyof typeof Langue;
   collections: CollectionGuide[];
