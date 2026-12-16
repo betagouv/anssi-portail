@@ -1,7 +1,6 @@
 import { get } from 'svelte/store';
 import { describe, expect, it } from 'vitest';
 
-import type { ItemCyber } from '@catalogue/Catalogue.types';
 import { catalogueStore } from '@catalogue/stores/catalogue.store';
 
 import { livretEnJeux, mss } from './objetsExemples';
@@ -13,25 +12,15 @@ describe('Le store du catalogue', () => {
     expect(store.items.length).toBe(0);
   });
 
-  const initialiseStoreCatalogue = (tous: ItemCyber[]) => {
-    catalogueStore.initialise(tous, {
-      REAGIR: [],
-      SE_FORMER: [],
-      SECURISER: [],
-      ETRE_SENSIBILISE: [],
-      TOUS: tous.map((item) => item.id),
-    });
-  };
-
   it('peut être initialisé avec des services', () => {
-    initialiseStoreCatalogue([mss()]);
+    catalogueStore.initialise([mss()]);
 
     expect(get(catalogueStore).items.length).toBe(1);
     expect(get(catalogueStore).items[0].nom).toBe('mss');
   });
 
   it('peut être initialisé avec des ressources', () => {
-    initialiseStoreCatalogue([livretEnJeux()]);
+    catalogueStore.initialise([livretEnJeux()]);
 
     expect(get(catalogueStore).items.length).toBe(1);
     expect(get(catalogueStore).items[0].nom).toBe('enjeux');

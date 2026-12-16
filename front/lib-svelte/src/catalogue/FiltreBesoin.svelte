@@ -36,9 +36,9 @@
 <div class="conteneur-filtres">
   <FiltresCatalogue
     {filtres}
-    elementActif={$rechercheParBesoin ?? BesoinCyber.TOUS}
+    elementActif={$rechercheParBesoin}
     onvaleurachangee={(valeur) => {
-      $rechercheParBesoin = valeur === BesoinCyber.TOUS ? null : (valeur as BesoinCyber);
+      $rechercheParBesoin = valeur as BesoinCyber;
     }}
   ></FiltresCatalogue>
 </div>

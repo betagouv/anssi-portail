@@ -5,6 +5,7 @@ import { EntrepôtArticle } from '@metier/blog/entrepotArticle.js';
 import { EntrepôtContact } from '@metier/contacts/entrepotContact.js';
 import { EntrepotFinancement } from '@metier/entrepotFinancement.js';
 import { EntrepotGuide } from '@metier/entrepotGuide.js';
+import type { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
 import { EntrepotExigence } from '@metier/nis2/entrepotExigence.js';
 import { Rapporteur } from '@metier/rapporteur.js';
 import { FournisseurChemin } from '@api/fournisseurChemin.js';
@@ -111,12 +112,13 @@ export const fabriqueAdaptateurEnrichissement = async (
   entrepôtFinancement: EntrepotFinancement,
   entrepôtArticle: EntrepôtArticle,
   entrepôtContact: EntrepôtContact,
+  entrepôtItemsCyber: EntrepôtItemsCyber,
   rapporteur: Rapporteur
 ): Promise<AdaptateurEnrichissement> => {
   const résolveurDePage = new RésolveurDePage(entrepotGuide, entrepôtFinancement, entrepôtArticle);
 
   const chargeursDeProps: ChargeurDeProps[] = [
-    new ChargeurRessourcesCyber(entrepotGuide, adaptateurEnvironnement),
+    new ChargeurRessourcesCyber(entrepôtItemsCyber, entrepotGuide, adaptateurEnvironnement),
     new ChargeurGuide(résolveurDePage, adaptateurEnvironnement),
     new ChargeurExigences(entrepôtExigence),
     new ChargeurFinancements(résolveurDePage, entrepôtFinancement),

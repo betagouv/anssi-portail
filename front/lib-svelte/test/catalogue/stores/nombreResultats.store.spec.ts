@@ -1,25 +1,16 @@
 import { get } from 'svelte/store';
 import { describe, expect, it } from 'vitest';
 
-import { DroitAcces, Source, Typologie, type ItemCyber } from '@catalogue/Catalogue.types';
+import { DroitAcces, Source, Typologie } from '@catalogue/Catalogue.types';
 import { catalogueStore } from '@catalogue/stores/catalogue.store';
 import { nombreResultats } from '@catalogue/stores/nombreResultats.store';
 
 import { demainSpecialisteCyber, guidesTechniques, kitCyber, monEspaceNIS2, mss } from './objetsExemples';
 
 describe('Le store du nombre de résultats', () => {
-  const initialiseStoreCatalogue = (tous: ItemCyber[]) => {
-    catalogueStore.initialise(tous, {
-      REAGIR: [],
-      SE_FORMER: [],
-      SECURISER: [],
-      ETRE_SENSIBILISE: [],
-      TOUS: tous.map((item) => item.id),
-    });
-  };
   describe("peut retourner le nombre par droit d'accès", () => {
     it('pour une entité publique', () => {
-      initialiseStoreCatalogue([mss()]);
+      catalogueStore.initialise([mss()]);
 
       const parDroitAcces = get(nombreResultats).parDroitAcces;
 
@@ -28,7 +19,7 @@ describe('Le store du nombre de résultats', () => {
     });
 
     it('pour un accès libre', () => {
-      initialiseStoreCatalogue([demainSpecialisteCyber()]);
+      catalogueStore.initialise([demainSpecialisteCyber()]);
 
       const parDroitAcces = get(nombreResultats).parDroitAcces;
 
@@ -37,7 +28,7 @@ describe('Le store du nombre de résultats', () => {
     });
 
     it('pour une entité régulée / NIS2 qui est également en accès libre', () => {
-      initialiseStoreCatalogue([monEspaceNIS2()]);
+      catalogueStore.initialise([monEspaceNIS2()]);
 
       const parDroitAcces = get(nombreResultats).parDroitAcces;
 
@@ -50,7 +41,7 @@ describe('Le store du nombre de résultats', () => {
       const sansDroitAcces = monEspaceNIS2();
       // @ts-expect-error On simule ici un markdown invalide
       delete sansDroitAcces.droitsAcces;
-      initialiseStoreCatalogue([sansDroitAcces]);
+      catalogueStore.initialise([sansDroitAcces]);
 
       const parDroitAcces = get(nombreResultats).parDroitAcces;
 
@@ -62,7 +53,7 @@ describe('Le store du nombre de résultats', () => {
 
   describe('peut retourner le nombre par typologie', () => {
     it('pour un service', () => {
-      initialiseStoreCatalogue([mss()]);
+      catalogueStore.initialise([mss()]);
 
       const parTypologie = get(nombreResultats).parTypologie;
 
@@ -72,7 +63,7 @@ describe('Le store du nombre de résultats', () => {
     });
 
     it('pour une ressource', () => {
-      initialiseStoreCatalogue([guidesTechniques()]);
+      catalogueStore.initialise([guidesTechniques()]);
 
       const parTypologie = get(nombreResultats).parTypologie;
 
@@ -84,7 +75,7 @@ describe('Le store du nombre de résultats', () => {
 
   describe('peut retourner le nombre par source', () => {
     it('pour les partenaires', () => {
-      initialiseStoreCatalogue([kitCyber()]);
+      catalogueStore.initialise([kitCyber()]);
 
       const parSource = get(nombreResultats).parSource;
 
@@ -95,7 +86,7 @@ describe('Le store du nombre de résultats', () => {
     it("lorsque un service n'a pas de source", () => {
       const sansSource = monEspaceNIS2();
       delete sansSource.sources;
-      initialiseStoreCatalogue([sansSource]);
+      catalogueStore.initialise([sansSource]);
 
       const parSource = get(nombreResultats).parSource;
 
@@ -104,7 +95,7 @@ describe('Le store du nombre de résultats', () => {
     });
 
     it('pour tous les items ANSSI', () => {
-      initialiseStoreCatalogue([guidesTechniques(), mss(), kitCyber()]);
+      catalogueStore.initialise([guidesTechniques(), mss(), kitCyber()]);
 
       const parSource = get(nombreResultats).parSource;
 

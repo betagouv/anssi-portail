@@ -1,5 +1,6 @@
 import { derived } from 'svelte/store';
 
+import { BesoinCyber } from '../Catalogue.types';
 import { rechercheParCollection } from './guides/rechercheParCollection.store';
 import { rechercheParLangue } from './guides/rechercheParLangue.store';
 import { rechercheParBesoin } from './rechercheParBesoin.store';
@@ -29,7 +30,7 @@ const recherches2 = derived(
   ]) => ({
     filtreActif:
       $rechercheParDroitAcces.length !== 0 ||
-      !!$rechercheParBesoin ||
+      $rechercheParBesoin !== BesoinCyber.TOUS ||
       $rechercheParTypologie.length !== 0 ||
       $rechercheParSource.length !== 0 ||
       $rechercheParLangue.length !== 0 ||

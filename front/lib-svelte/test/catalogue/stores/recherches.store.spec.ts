@@ -15,7 +15,7 @@ import { rechercheTextuelle } from '@catalogue/stores/rechercheTextuelle.store';
 describe('Le store des recherches', () => {
   beforeEach(() => {
     rechercheParDroitAcces.set([]);
-    rechercheParBesoin.set(null);
+    rechercheParBesoin.reinitialise();
     rechercheParTypologie.set([]);
     rechercheParSource.set([]);
     rechercheParLangue.set([]);

@@ -5,16 +5,29 @@ export interface Item {
   id: IdItem;
   nom: string;
   sources?: string[];
-  lienInterne: string;
+  lienInterne?: string;
   tagsSpecifiques?: string[];
 }
 
 export interface ItemCyber extends Item {
   type: 'ItemCyber';
   typologie: Typologie;
+  besoins: Exclude<BesoinCyber, BesoinCyber.TOUS>[];
   description: string;
   droitsAcces: DroitAcces[];
-  lienExterne: string;
+  lienExterne?: string;
+  titreHtml: string;
+  modifiéLe: string;
+  contenuHtml?: string;
+  cibleHtml?: string;
+  metaDescription?: string;
+  liens?: {
+    catégorie: 'accompagnement' | 'commencer';
+    titre: string;
+    lien: string;
+    illustration: string;
+    video?: boolean;
+  }[];
   illustration: string;
 }
 
@@ -25,8 +38,6 @@ export enum BesoinCyber {
   SECURISER = 'SECURISER',
   TOUS = 'TOUS',
 }
-
-export type RepartitionParBesoin = Record<BesoinCyber, IdItem[]>;
 
 export enum DroitAcces {
   ACCES_LIBRE = 'ACCES_LIBRE',

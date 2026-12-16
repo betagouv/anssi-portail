@@ -1,16 +1,25 @@
 import { derived, get } from 'svelte/store';
 
-import { catalogueParBesoin } from './catalogueParBesoin';
+import { catalogueStore } from './catalogue.store';
 import { limitationRecherche } from './limitationRecherche';
+import { rechercheParBesoin } from './rechercheParBesoin.store';
 import { rechercheParDroitAcces } from './rechercheParDroitAcces.store';
 import { rechercheParSource } from './rechercheParSource.store';
 import { rechercheParTypologie } from './rechercheParTypologie.store';
 import { rechercheTextuelle } from './rechercheTextuelle.store';
 
 export const catalogueFiltre = derived(
-  [catalogueParBesoin, rechercheParDroitAcces, rechercheParTypologie, rechercheParSource, rechercheTextuelle],
-  ([$catalogueParBesoin]) => {
-    let resultats = $catalogueParBesoin
+  [
+    catalogueStore,
+    rechercheParBesoin,
+    rechercheParDroitAcces,
+    rechercheParTypologie,
+    rechercheParSource,
+    rechercheTextuelle,
+  ],
+  ([$catalogueStore]) => {
+    let resultats = $catalogueStore.items
+      .filter(rechercheParBesoin.ok)
       .filter(rechercheParDroitAcces.ok)
       .filter(rechercheParTypologie.ok)
       .filter(rechercheParSource.ok)

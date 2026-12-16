@@ -7,12 +7,12 @@ import { rechercheParBesoin } from '@catalogue/stores/rechercheParBesoin.store';
 import { guideZeroTrust } from './objetsExemples';
 
 describe('La recherche par besoin', () => {
-  it('est vide quand on la réinitialise', () => {
+  it('sélectionne tous les besoins quand on la réinitialise', () => {
     rechercheParBesoin.set(BesoinCyber.REAGIR);
 
     rechercheParBesoin.reinitialise();
 
-    expect(get(rechercheParBesoin)).toBeNull();
+    expect(get(rechercheParBesoin)).toBe(BesoinCyber.TOUS);
   });
 
   describe("lorsqu'elle traite des guides", () => {
