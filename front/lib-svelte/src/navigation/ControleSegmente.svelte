@@ -21,6 +21,9 @@
     lorsDuClic,
   }: Props = $props();
 
+  const idUnique = $props.id();
+  const nomGroupe = `controle-segmente-${idUnique}`;
+
   const hasIcon = $derived(elements.some((e) => !!e.icone));
   const indexÉlémentSélectionné = $derived.by(() => {
     const idx = elements.findIndex((e) => e.id === idÉlémentSélectionné);
@@ -43,7 +46,7 @@
   noLegend
   {hasIcon}
   elements={enPropriétéWebC(
-    elements?.map((e, idx) => ({ id: e.id, name: e.id, label: e.titre, icon: e.icone, value: idx }))
+    elements?.map((e, idx) => ({ id: e.id, name: nomGroupe, label: e.titre, icon: e.icone, value: idx }))
   )}
   value={indexÉlémentSélectionné}
   onvaluechanged={(e: CustomEvent<number>) => changeDeSection(e.detail)}
