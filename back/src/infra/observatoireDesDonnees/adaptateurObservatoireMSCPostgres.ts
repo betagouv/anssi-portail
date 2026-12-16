@@ -19,6 +19,14 @@ import { regionParCode } from '@metier/referentielRegions.js';
 import { AdaptateurObservatoireMSC } from './adaptateurObservatoireMSC.js';
 import { cumulMensuel, total } from './requetesObservatoire.js';
 
+type ColonneProfil = 'region' | 'secteur_activite' | 'taille_organisation';
+
+const COLONNES_DECLAREES_DES_TESTS: Record<ColonneProfil, string> = {
+  region: 'region_declaree',
+  secteur_activite: 'secteur_activite_declare',
+  taille_organisation: 'taille_organisation_declaree',
+};
+
 export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoireMSC {
   constructor(private readonly knex: Knex) {}
 
@@ -39,11 +47,11 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
   }
 
   async totalTestsSensibilisation(filtres: FiltresObservatoire): Promise<Comptage> {
-    return this.comptage(this.filtre(this.knex('msc.tests_realises'), filtres));
+    return this.comptage(this.testsRealises(filtres));
   }
 
   async cumulMensuelTestsSensibilisation(filtres: FiltresObservatoire): Promise<CumulMensuel[]> {
-    return cumulMensuel(this.knex, this.filtre(this.knex('msc.tests_realises'), filtres), 'date_realisation');
+    return cumulMensuel(this.knex, this.testsRealises(filtres), 'date_realisation');
   }
 
   async totalParcoursRejoints(): Promise<number> {
@@ -82,8 +90,12 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
     return resultat?.date ?? null;
   }
 
+  private testsRealises(filtres: FiltresObservatoire) {
+    return this.filtre(this.knex('msc.tests_realises'), filtres, COLONNES_DECLAREES_DES_TESTS);
+  }
+
   private testsMaturite(filtres: FiltresObservatoire) {
-    return this.filtre(this.knex('msc.tests_realises').where({ type_test: 'maturité cyber' }), filtres);
+    return this.testsRealises(filtres).where({ type_test: 'maturité cyber' });
   }
 
   private cyberdepartsValides(filtres: FiltresObservatoire) {
@@ -94,24 +106,43 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
     return this.filtre(this.knex('msc.completions_parcours').where({ seuil }), filtres);
   }
 
-  private filtre(requeteKnex: Knex.QueryBuilder, filtres: FiltresObservatoire): Knex.QueryBuilder {
+  private filtre(
+    requeteKnex: Knex.QueryBuilder,
+    filtres: FiltresObservatoire,
+    colonnesDeclarees: Partial<Record<ColonneProfil, string>> = {}
+  ): Knex.QueryBuilder {
     if (!estFiltre(filtres)) return requeteKnex;
 
     const { region, departement, secteurActivite, typesOrganisation = [] } = filtres;
 
+    const colonne = (nomColonne: ColonneProfil): [string, string[]] => {
+      const declaree = colonnesDeclarees[nomColonne];
+      return declaree
+        ? ['coalesce(??, ??)', [`utilisateur.${nomColonne}`, declaree]]
+        : ['??', [`utilisateur.${nomColonne}`]];
+    };
+    const égal = (nom: ColonneProfil, valeur: string) => {
+      const [sql, identifiants] = colonne(nom);
+      return [`${sql} = ?`, [...identifiants, valeur]] as const;
+    };
+    const parmi = (nom: ColonneProfil, valeurs: string[]) => {
+      const [sql, identifiants] = colonne(nom);
+      return [`${sql} in (${valeurs.map(() => '?').join(', ')})`, [...identifiants, ...valeurs]] as const;
+    };
     const tailles = typesOrganisation.filter(estTailleOrganisation);
     const categories = typesOrganisation.filter((type) => !estTailleOrganisation(type));
-    const utilisateurs = this.knex('msc.utilisateurs').select('id_hash');
-    if (region) utilisateurs.where({ region: regionParCode(region).codeINSEE.padStart(2, '0') });
-    if (departement) utilisateurs.where({ departement });
-    if (secteurActivite) utilisateurs.where({ secteur_activite: secteurActivite });
+
+    requeteKnex.leftJoin('msc.utilisateurs as utilisateur', 'utilisateur.id_hash', 'id_hash_utilisateur');
+    if (region) requeteKnex.whereRaw(...égal('region', regionParCode(region).codeINSEE.padStart(2, '0')));
+    if (departement) requeteKnex.where('utilisateur.departement', departement);
+    if (secteurActivite) requeteKnex.whereRaw(...égal('secteur_activite', secteurActivite));
     if (typesOrganisation.length > 0)
-      utilisateurs.where((requete) => {
-        if (tailles.length > 0) requete.orWhereIn('taille_organisation', tailles);
-        if (categories.length > 0) requete.orWhereIn('type_organisation', categories);
+      requeteKnex.where((requete) => {
+        if (tailles.length > 0) requete.orWhereRaw(...parmi('taille_organisation', tailles));
+        if (categories.length > 0) requete.orWhereIn('utilisateur.type_organisation', categories);
       });
 
-    return requeteKnex.whereIn('id_hash_utilisateur', utilisateurs);
+    return requeteKnex;
   }
 
   private async comptage(lignes: Knex.QueryBuilder): Promise<Comptage> {
@@ -124,12 +155,12 @@ export class AdaptateurObservatoireMSCPostgres implements AdaptateurObservatoire
   private async parDepartement(lignes: Knex.QueryBuilder): Promise<TotalParDepartement[]> {
     const totaux: { departement: string; total: string; organisations: string }[] = await lignes
       .join('msc.utilisateurs', 'msc.utilisateurs.id_hash', 'id_hash_utilisateur')
-      .select('departement')
+      .select('msc.utilisateurs.departement')
       .count('* as total')
       .countDistinct('id_hash_utilisateur as organisations')
-      .whereNotNull('departement')
-      .groupBy('departement')
-      .orderBy('departement');
+      .whereNotNull('msc.utilisateurs.departement')
+      .groupBy('msc.utilisateurs.departement')
+      .orderBy('msc.utilisateurs.departement');
     return totaux.map(({ departement, total, organisations }) => ({
       departement,
       total: Number(total),

@@ -257,21 +257,97 @@ describe("L'adaptateur PostgreSQL de l'observatoire des données de MSC", () => 
       );
     });
 
-    it('excluent les tests anonymes', async () => {
-      await trx('msc.tests_realises').insert([
-        { id_hash: 'test-parisien', type_test: 'maturité cyber', niveau: 'Optimal', id_hash_utilisateur: 'parisien' },
-        { id_hash: 'test-anonyme', type_test: 'maturité cyber', niveau: 'Optimal' },
-      ]);
-      const adaptateur = new AdaptateurObservatoireMSCPostgres(trx);
-
-      expect(await adaptateur.totalTestsSensibilisation({ region: 'FR-IDF' })).toStrictEqual({
-        total: 1,
-        organisations: 1,
+    describe('concernant les tests réalisés', () => {
+      beforeEach(async () => {
+        await trx('msc.utilisateurs').insert({ id_hash: 'sans-profil' });
       });
-      expect(await adaptateur.totalTestsMaturite({ region: 'FR-IDF' })).toStrictEqual({ total: 1, organisations: 1 });
-      expect(await adaptateur.testsMaturiteParNiveau({ region: 'FR-IDF' })).toStrictEqual([
-        { niveau: 'Optimal', total: 1 },
-      ]);
+
+      const unTest = (id_hash: string, colonnes: Record<string, unknown> = {}) =>
+        trx('msc.tests_realises').insert({ id_hash, type_test: 'maturité cyber', niveau: 'Optimal', ...colonnes });
+
+      it('excluent les tests sans profil, ni dans le compte ni déclaré', async () => {
+        await unTest('test-parisien', { id_hash_utilisateur: 'parisien' });
+        await unTest('test-anonyme');
+        await unTest('test-sans-profil', { id_hash_utilisateur: 'sans-profil' });
+        const adaptateur = new AdaptateurObservatoireMSCPostgres(trx);
+
+        expect(await adaptateur.totalTestsSensibilisation({ region: 'FR-IDF' })).toStrictEqual({
+          total: 1,
+          organisations: 1,
+        });
+        expect(await adaptateur.totalTestsMaturite({ region: 'FR-IDF' })).toStrictEqual({ total: 1, organisations: 1 });
+        expect(await adaptateur.testsMaturiteParNiveau({ region: 'FR-IDF' })).toStrictEqual([
+          { niveau: 'Optimal', total: 1 },
+        ]);
+      });
+
+      it('se rabattent sur la région déclarée dans le test quand le compte est absent ou sans profil', async () => {
+        await unTest('test-anonyme', { region_declaree: '11' });
+        await unTest('test-sans-profil', { id_hash_utilisateur: 'sans-profil', region_declaree: '11' });
+        await unTest('test-anonyme-breton', { region_declaree: '53' });
+
+        const comptage = await new AdaptateurObservatoireMSCPostgres(trx).totalTestsMaturite({ region: 'FR-IDF' });
+
+        expect(comptage).toStrictEqual({ total: 2, organisations: 1 });
+      });
+
+      it("se rabattent sur le secteur d'activité déclaré dans le test", async () => {
+        await unTest('test-anonyme', { secteur_activite_declare: 'C' });
+        await unTest('test-sans-profil', { id_hash_utilisateur: 'sans-profil', secteur_activite_declare: 'C' });
+        await unTest('test-anonyme-autre-secteur', { secteur_activite_declare: 'L' });
+
+        const comptage = await new AdaptateurObservatoireMSCPostgres(trx).totalTestsMaturite({ secteurActivite: 'C' });
+
+        expect(comptage.total).toBe(2);
+      });
+
+      it("se rabattent sur la taille d'organisation déclarée dans le test", async () => {
+        await unTest('test-anonyme', { taille_organisation_declaree: 'TPE' });
+        await unTest('test-sans-profil', { id_hash_utilisateur: 'sans-profil', taille_organisation_declaree: 'TPE' });
+        await unTest('test-anonyme-pme', { taille_organisation_declaree: 'PME' });
+
+        const comptage = await new AdaptateurObservatoireMSCPostgres(trx).totalTestsMaturite({
+          typesOrganisation: ['TPE', 'association'],
+        });
+
+        expect(comptage.total).toBe(2);
+      });
+
+      it('préfèrent le profil du compte à celui déclaré dans le test', async () => {
+        await unTest('test-parisien', {
+          id_hash_utilisateur: 'parisien',
+          region_declaree: '53',
+          secteur_activite_declare: 'L',
+          taille_organisation_declaree: 'PME',
+        });
+        const adaptateur = new AdaptateurObservatoireMSCPostgres(trx);
+
+        expect((await adaptateur.totalTestsMaturite({ region: 'FR-BRE' })).total).toBe(0);
+        expect((await adaptateur.totalTestsMaturite({ secteurActivite: 'L' })).total).toBe(0);
+        expect((await adaptateur.totalTestsMaturite({ typesOrganisation: ['PME'] })).total).toBe(0);
+        expect(
+          (await adaptateur.totalTestsMaturite({ region: 'FR-IDF', secteurActivite: 'C', typesOrganisation: ['TPE'] }))
+            .total
+        ).toBe(1);
+      });
+
+      it("n'ont pas de repli pour le département", async () => {
+        await unTest('test-anonyme', { region_declaree: '11' });
+
+        const comptage = await new AdaptateurObservatoireMSCPostgres(trx).totalTestsMaturite({ departement: '75' });
+
+        expect(comptage.total).toBe(0);
+      });
+
+      it("s'appliquent au cumul mensuel des tests de sensibilisation", async () => {
+        await unTest('test-anonyme', { region_declaree: '11', date_realisation: '2026-03-15' });
+
+        const cumul = await new AdaptateurObservatoireMSCPostgres(trx).cumulMensuelTestsSensibilisation({
+          region: 'FR-IDF',
+        });
+
+        expect(cumul).toStrictEqual([{ mois: '2026-03', cumul: 1 }]);
+      });
     });
 
     it('filtrent une région à un chiffre INSEE comme la Guadeloupe', async () => {
