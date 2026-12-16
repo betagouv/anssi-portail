@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { CodeSecteurContact } from '@anssi-portail/contacts-sectoriels';
 
-  import type { Option } from '@test-maturite/selecteurs/SelecteurSimple';
-  import SelecteurSimple from '@test-maturite/selecteurs/SelecteurSimple.svelte';
+  import type { Option } from '@ui/formulaire/SelecteurSimple';
+  import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
 
   type Props = {
     id?: string;

@@ -2,22 +2,22 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
+  import GraphiqueAnneau from '@graphiques/GraphiqueAnneau.svelte';
+  import LegendeAnneau from '@graphiques/LegendeAnneau.svelte';
+  import type { Serie } from '@graphiques/Serie';
+  import PartageTest from '@mini-tests/PartageTest.svelte';
   import { couleursDeNiveau, niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
   import Bouton from '@ui/Bouton.svelte';
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';
 
-  import GraphiqueAnneau from '../../../../test-maturite/graphiques/GraphiqueAnneau.svelte';
-  import LegendeAnneau from '../../../../test-maturite/graphiques/LegendeAnneau.svelte';
-  import type { Serie, SerieRadar } from '../../../../test-maturite/graphiques/Serie';
-  import PartageTest from '../../../../test-maturite/partage/PartageTest.svelte';
+  import RadarMaturite, { type SerieRadar } from '../../RadarMaturite.svelte';
   import type {
     DernierResultatTest,
     InfosOrganisation,
     RepartitionResultatsTestPourUnNiveau,
-  } from '../../../../test-maturite/resultats/ResultatsTest.type';
-  import { construisSerie } from '../../../../test-maturite/resultats/resultatTest';
-  import RadarMaturite from '../../RadarMaturite.svelte';
+  } from '../../resultats/ResultatsTest.type';
+  import { construisSerie } from '../../resultats/resultatTest';
   import ResumeRadarComparaison from './ResumeRadarComparaison.svelte';
 
   const libelleDeNiveau = (idNiveau: IdNiveau) => {

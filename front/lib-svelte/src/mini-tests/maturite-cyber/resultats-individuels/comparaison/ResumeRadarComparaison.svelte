@@ -4,9 +4,9 @@
   import Accordeon from '@ui/Accordeon.svelte';
   import { arrondisAuCentieme } from '@utils/arrondis';
 
-  import type { SerieRadar } from '../../../../test-maturite/graphiques/Serie';
-  import type { IdRubrique } from '../../../../test-maturite/TestMaturite.type';
   import { rubriques } from '../../questionnaire/TestMaturite.donnees';
+  import type { SerieRadar } from '../../RadarMaturite.svelte';
+  import type { IdRubrique } from '../../TestMaturite.type';
 
   interface Props {
     series: SerieRadar[];

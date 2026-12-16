@@ -9,13 +9,13 @@
   import Bouton from '@ui/Bouton.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
   import Etapier from '@ui/Etapier.svelte';
+  import SelectRegion from '@ui/formulaire/SelectRegion.svelte';
+  import SelectSecteurActivite from '@ui/formulaire/SelectSecteurActivite.svelte';
+  import SelectTailleOrganisation from '@ui/formulaire/SelectTailleOrganisation.svelte';
   import Lien from '@ui/Lien.svelte';
 
-  import { enregistreIdResultatTestPourRevendication } from '../../../test-maturite/resultats/resultatTest';
-  import SelectRegion from '../../../test-maturite/selecteurs/SelectRegion.svelte';
-  import SelectSecteurActivite from '../../../test-maturite/selecteurs/SelectSecteurActivite.svelte';
-  import SelectTailleOrganisation from '../../../test-maturite/selecteurs/SelectTailleOrganisation.svelte';
   import ResultatsTestMaturite from '../resultats-individuels/ResultatsTestMaturite.svelte';
+  import { enregistreIdResultatTestPourRevendication } from '../resultats/resultatTest';
   import IntroductionTestMaturite from './IntroductionTestMaturite.svelte';
   import { questionnaireStore, resultatsQuestionnaire } from './questionnaire.store';
   import { etapesTestMaturite } from './TestMaturite.donnees';

@@ -1,4 +1,4 @@
-import type { EtapeTest, Question, Rubrique } from '../../../test-maturite/TestMaturite.type';
+import type { EtapeTest, Question, Rubrique } from '../TestMaturite.type';
 
 const questions: Question[] = [
   {

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   enregistreIdResultatTestPourRevendication,
   verifieResultatTestARevendiquer,
-} from '@test-maturite/resultats/resultatTest';
+} from '@mini-tests/maturite-cyber/resultats/resultatTest';
 
 vi.mock('axios');
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SelecteurSimple from '@test-maturite/selecteurs/SelecteurSimple.svelte';
+  import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
 
   import { niveauxMaturite } from './NiveauxMaturite.donnees';
   import type { IdNiveau } from './NiveauxMaturite.type';

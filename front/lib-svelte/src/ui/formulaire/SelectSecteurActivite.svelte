@@ -2,8 +2,8 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
-  import type { Option } from './SelecteurSimple';
-  import SelecteurSimple from './SelecteurSimple.svelte';
+  import type { Option } from '@ui/formulaire/SelecteurSimple';
+  import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
 
   type SecteurActivite = {
     code: string;

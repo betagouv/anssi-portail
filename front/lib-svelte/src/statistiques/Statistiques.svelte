@@ -2,17 +2,17 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
+  import GraphiqueAnneau from '@graphiques/GraphiqueAnneau.svelte';
+  import LegendeAnneau from '@graphiques/LegendeAnneau.svelte';
+  import type { Serie } from '@graphiques/Serie';
+  import type { RepartitionResultatsTestPourUnNiveau } from '@mini-tests/maturite-cyber/resultats/ResultatsTest.type';
+  import { construisSerie } from '@mini-tests/maturite-cyber/resultats/resultatTest';
   import { niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
   import { récupèreStatistiquesMSC, type Statistiques } from '@passerelles/statistiquesMSC';
-  import GraphiqueAnneau from '@test-maturite/graphiques/GraphiqueAnneau.svelte';
-  import LegendeAnneau from '@test-maturite/graphiques/LegendeAnneau.svelte';
-  import type { Serie } from '@test-maturite/graphiques/Serie';
-  import type { RepartitionResultatsTestPourUnNiveau } from '@test-maturite/resultats/ResultatsTest.type';
-  import { construisSerie } from '@test-maturite/resultats/resultatTest';
-  import SelectRegion from '@test-maturite/selecteurs/SelectRegion.svelte';
-  import SelectSecteurActivite from '@test-maturite/selecteurs/SelectSecteurActivite.svelte';
-  import SelectTailleOrganisation from '@test-maturite/selecteurs/SelectTailleOrganisation.svelte';
   import Bouton from '@ui/Bouton.svelte';
+  import SelectRegion from '@ui/formulaire/SelectRegion.svelte';
+  import SelectSecteurActivite from '@ui/formulaire/SelectSecteurActivite.svelte';
+  import SelectTailleOrganisation from '@ui/formulaire/SelectTailleOrganisation.svelte';
   import Heros from '@ui/Heros.svelte';
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';
 

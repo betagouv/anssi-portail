@@ -49,7 +49,6 @@
       "@statistiques/*": ["./src/statistiques/*"],
       "@stores/*": ["./src/stores/*"],
       "@tableau-de-bord/*": ["./src/tableau-de-bord/*"],
-      "@test-maturite/*": ["./src/test-maturite/*"],
       "@ui/*": ["./src/ui/*"],
       "@utils/*": ["./src/utils/*"]
     }

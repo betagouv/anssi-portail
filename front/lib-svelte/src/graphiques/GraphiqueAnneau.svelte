@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { pourcentagesSerie, totalSerie, type Serie } from './Serie';
+  import { pourcentagesSerie, totalSerie, type Serie } from '@graphiques/Serie';
 
   interface Props {
     serie: Serie;
@@ -93,7 +93,7 @@
 </svg>
 
 <style lang="scss">
-  @use '../../../../assets/styles/responsive' as *;
+  @use '../../../assets/styles/responsive' as *;
   .total {
     font-weight: bold;
   }

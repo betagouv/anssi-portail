@@ -1,8 +1,9 @@
 <script lang="ts">
   import EncartScore from '@mini-tests/resultat-mini-test/EncartScore.svelte';
   import RésultatMiniTest from '@mini-tests/resultat-mini-test/ResultatMiniTest.svelte';
-  import PartageTest from '@test-maturite/partage/PartageTest.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
+
+  import PartageTest from '../../PartageTest.svelte';
 
   type Props = {
     réponses: boolean[];

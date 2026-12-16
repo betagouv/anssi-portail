@@ -1,6 +1,6 @@
 <script lang="ts">
-  import SelectRegion from '@test-maturite/selecteurs/SelectRegion.svelte';
   import Bouton from '@ui/Bouton.svelte';
+  import SelectRegion from '@ui/formulaire/SelectRegion.svelte';
 
   import ChoixFiltreTypeFinancement from './ChoixFiltreTypeFinancement.svelte';
   import ChoixFiltreTypeOrganisation from './ChoixFiltreTypeOrganisation.svelte';

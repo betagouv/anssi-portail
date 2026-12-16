@@ -1,9 +1,20 @@
+<script module lang="ts">
+  import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
+
+  import type { RéponsesResultatTest } from './resultats/ResultatsTest.type';
+
+  export type SerieRadar = {
+    id: IdNiveau;
+    valeurs: RéponsesResultatTest;
+    couleur: string;
+  };
+</script>
+
 <script lang="ts">
   import { niveauxMaturite } from '@niveaux-maturite/NiveauxMaturite.donnees';
   import { arrondisAuCentieme } from '@utils/arrondis';
   import { détecteMédia, requêteMédiaPetitÉcran } from '@utils/rendu.svelte';
 
-  import type { SerieRadar } from '../../test-maturite/graphiques/Serie';
   import { rubriques } from './questionnaire/TestMaturite.donnees';
 
   interface Props {
