@@ -6,6 +6,7 @@
   import Heros from '@ui/Heros.svelte';
 
   import NavigationEtapes from './composants/NavigationEtapes.svelte';
+  import EtapePerimetre from './etapes/EtapePerimetre.svelte';
   import { EtatPssi } from './etat/etatPssi.svelte';
   import { nombreÉtapes, titresÉtapes } from './referentiels/etapes';
 
@@ -59,6 +60,10 @@
           cacheTitreEtapeSuivante={état.estDernièreÉtape}
         />
       </div>
+
+      {#if état.étape === 1}
+        <EtapePerimetre données={état.données} />
+      {/if}
 
       <NavigationEtapes
         estDernièreÉtape={état.estDernièreÉtape}
