@@ -51,7 +51,7 @@
   {#each etapesMarelle as etape, index (index)}
     <lab-anssi-marelle-etape {index}>
       <img slot="etape-illustration" src={etape.illustration.lien} alt={etape.illustration.alt} />
-      <h3 slot="etape-titre" class="fr-h4">{etape.titre}</h3>
+      <h3 slot="etape-titre" class="fr-h4"><span class="sr-only">Étape {index + 1}&nbsp;: </span>{etape.titre}</h3>
       {#if index === 2}
         <p slot="etape-description">
           Mettez en œuvre <Lien
@@ -84,5 +84,17 @@
     img {
       max-width: 100%;
     }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 </style>
