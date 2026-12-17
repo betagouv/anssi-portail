@@ -95,7 +95,7 @@
   </div>
   {#if réalisationMiniTests && réalisationMiniTests['maturité'].réalisé}
     <div class="section maturite">
-      <h3 class="fr-h4">Maturité cyber de votre organisation</h3>
+      <h2 class="fr-h4">Maturité cyber de votre organisation</h2>
       <TuileNiveauMaturité niveau={réalisationMiniTests.maturité.niveau} />
 
       <Lien libelle="Accéder aux détails" href="/ma-maturite" icone="arrow-right-line" iconeADroite />
@@ -134,7 +134,7 @@
         display: flex;
         flex-direction: column;
         gap: 1.5rem;
-        h3 {
+        h2 {
           margin-bottom: 0;
         }
       }

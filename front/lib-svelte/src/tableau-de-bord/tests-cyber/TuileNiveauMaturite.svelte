@@ -24,7 +24,7 @@
 
 <div class="tuile-niveau">
   <img class="plante" src="/assets/images/test-maturite/niveaux/{niveau}.svg" alt="" />
-  <h4 class="fr-h6">{niveauCourant.label}</h4>
+  <h3 class="fr-h6">{niveauCourant.label}</h3>
   <p class="texte-mention-xs">Comme {pourcentageNiveauCourant}&nbsp;% des organisations ayant réalisé le test.</p>
 </div>
 
@@ -71,7 +71,7 @@
       z-index: 2;
     }
 
-    h4,
+    h3,
     .texte-mention-xs {
       margin-bottom: 0;
     }
