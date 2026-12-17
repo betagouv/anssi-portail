@@ -2,11 +2,13 @@
   import { DsfrContainer } from '@lab-anssi/ui-kit';
   import { tick } from 'svelte';
 
+  import Bouton from '@ui/Bouton.svelte';
   import Etapier from '@ui/Etapier.svelte';
   import Heros from '@ui/Heros.svelte';
   import { détecteRendu } from '@utils/rendu.svelte';
 
   import ApercuDocument from './apercu/ApercuDocument.svelte';
+  import ModaleApercu from './apercu/ModaleApercu.svelte';
   import NavigationEtapes from './composants/NavigationEtapes.svelte';
   import { résousCible, type CibleChamp } from './document/ciblesChamps';
   import { créeModèleDocument } from './document/modeleDocument';
@@ -25,6 +27,7 @@
   const documentPssi = $derived(créeModèleDocument(état.données));
 
   let enTêteFormulaire: HTMLDivElement | undefined = $state();
+  let modaleApercuOuverte = $state(false);
   let premièreÉtapeAffichée = true;
   let changementDEtapeParApercu = false;
   /** Étape vers laquelle l'aperçu défile : elle ne suit pas les changements d'étape provoqués par l'aperçu lui-même. */
@@ -93,6 +96,7 @@
   /** Un clic sur un élément à compléter de l'aperçu amène à son champ : bonne étape, accordéon ouvert, focus. */
   const allerAuChamp = async (cible: CibleChamp) => {
     const { id, étape } = résousCible(cible);
+    modaleApercuOuverte = false;
     if (état.étape !== étape) {
       changementDEtapeParApercu = true;
       état.vaÀLÉtape(étape);
@@ -125,6 +129,17 @@
   <DsfrContainer>
     <div class="disposition">
       <div class="formulaire">
+        {#if !rendu.estBureau}
+          <div class="bouton-apercu">
+            <Bouton
+              libelle="Afficher l’aperçu"
+              type="secondaire"
+              icone="eye-line"
+              surClic={() => (modaleApercuOuverte = true)}
+            />
+          </div>
+        {/if}
+
         {#if état.estPremièreÉtape}
           <p class="mention-legale texte-mention-xs">
             Ce générateur n’a valeur ni d’avis juridique ni d’audit. Vous restez responsable de son contenu final, de sa
@@ -174,6 +189,15 @@
     </div>
   </DsfrContainer>
 </div>
+
+{#if !rendu.estBureau}
+  <ModaleApercu
+    bind:estOuverte={modaleApercuOuverte}
+    document={documentPssi}
+    étape={état.étape}
+    surChampÀCompléter={allerAuChamp}
+  />
+{/if}
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
