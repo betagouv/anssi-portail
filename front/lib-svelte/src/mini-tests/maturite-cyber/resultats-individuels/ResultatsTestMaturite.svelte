@@ -19,13 +19,12 @@
 
   interface Props {
     dateRealisation?: Date;
-    defilementAutomatique?: boolean;
     idNiveau: IdNiveau;
     mode?: 'autonome';
     urlBase?: string;
   }
 
-  let { dateRealisation, defilementAutomatique = true, idNiveau, mode, urlBase = '' }: Props = $props();
+  let { dateRealisation, idNiveau, mode, urlBase = '' }: Props = $props();
 
   let lienActif: CléOnglet = $state('#votre-organisation');
   let idRésultatTest: string | undefined = $state();
@@ -84,7 +83,7 @@
 
 {#if mode === 'autonome' || lienActif === '#votre-organisation'}
   <div class:conteneur-resultat={mode !== 'autonome'}>
-    <ResultatsMonOrganisation {dateRealisation} {defilementAutomatique} {idNiveau} {mode} {urlBase} />
+    <ResultatsMonOrganisation {dateRealisation} {idNiveau} {mode} {urlBase} />
   </div>
 {:else if lienActif === '#historique' && $profilStore}
   <HistoriqueTests {idRésultatTest} />

@@ -4,11 +4,10 @@
 
   interface Props {
     niveauCourant: NiveauMaturite;
-    defilementAutomatique?: boolean;
     urlBase?: string;
   }
 
-  let { niveauCourant, defilementAutomatique = true, urlBase = '' }: Props = $props();
+  let { niveauCourant, urlBase = '' }: Props = $props();
   let conteneur: HTMLDivElement | undefined = $state();
   let glissement: { idPointeur: number; origineX: number; défilementInitial: number } | undefined = $state();
 
@@ -41,10 +40,6 @@
     const carrousel = conteneur;
     const tuileCourante = carrousel?.querySelectorAll<HTMLDivElement>('.tuile-niveau')[indexNiveauCourant];
     if (!carrousel || !tuileCourante) return;
-
-    if (defilementAutomatique) {
-      tuileCourante.scrollIntoView({ block: 'center', inline: 'center' });
-    }
 
     const observeLargeur = new ResizeObserver(() => {
       carrousel.scrollTo({

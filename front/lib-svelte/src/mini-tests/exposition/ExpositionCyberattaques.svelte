@@ -25,7 +25,6 @@
   const évalue = (reponses: ReponsesExposition) => {
     menaces = menacesPertinentes(reponses);
     étape = 'résultats';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const basculePause = () => {

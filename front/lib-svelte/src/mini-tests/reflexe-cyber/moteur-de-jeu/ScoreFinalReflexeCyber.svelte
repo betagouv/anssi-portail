@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-
   import EncartScore from '@mini-tests/resultat-mini-test/EncartScore.svelte';
   import RésultatMiniTest from '@mini-tests/resultat-mini-test/ResultatMiniTest.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
@@ -11,10 +9,9 @@
     réponses: boolean[];
     urlBase: string;
     mode?: 'autonome';
-    surMontage: () => void;
   };
 
-  const { réponses, urlBase, mode, surMontage }: Props = $props();
+  const { réponses, urlBase, mode }: Props = $props();
 
   const nombreDeQuestions = $derived(réponses.length);
   const nombreDeBonnesRéponses = $derived(réponses.filter((r) => r).length);
@@ -33,7 +30,6 @@
         return 'Les bons réflexes restent à acquérir.';
     }
   });
-  onMount(() => surMontage());
 </script>
 
 {#if mode === 'autonome'}

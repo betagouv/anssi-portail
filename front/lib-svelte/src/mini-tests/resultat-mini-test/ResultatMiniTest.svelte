@@ -12,11 +12,22 @@
   };
 
   const { children, promotionParcours, mode, urlBase }: Props = $props();
+  let conteneurRésultat: HTMLElement;
 
   let pageSource: string = $state('');
 
   onMount(() => {
     pageSource = `${mode === 'autonome' ? window.location.origin : ''}${window.location.pathname}-resultat`;
+
+    const cadreDéfilement = requestAnimationFrame(() => {
+      if (mode === 'autonome') {
+        conteneurRésultat.scrollIntoView({ behavior: 'instant', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    return () => cancelAnimationFrame(cadreDéfilement);
   });
 
   const titre = $derived(
@@ -49,7 +60,7 @@
   <li>Suivez votre progression et partagez vos résultats</li>
 {/snippet}
 
-<dsfr-container>
+<dsfr-container bind:this={conteneurRésultat}>
   <div class="conteneur">
     <div class="encart-resultat">
       {@render children()}

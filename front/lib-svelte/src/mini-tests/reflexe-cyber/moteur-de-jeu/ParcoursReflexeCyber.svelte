@@ -125,7 +125,7 @@
       surSimulationTerminée={termineSimulation}
     />
   {:else if étape === 'score-final'}
-    <ScoreFinalReflexeCyber réponses={score} {urlBase} {mode} surMontage={remonteAuDébut} />
+    <ScoreFinalReflexeCyber réponses={score} {urlBase} {mode} />
   {/if}
 </div>
 
