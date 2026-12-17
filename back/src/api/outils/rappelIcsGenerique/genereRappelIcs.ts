@@ -16,12 +16,11 @@ export const génèreRappelIcs = async (rappel: RappelAnnuel, adaptateurHorloge:
     alarms: [
       {
         action: 'display',
-        trigger: { hours: 0, minutes: 0, before: true },
+        trigger: { hours: 0, minutes: 0, before: false },
         description: rappel.descriptionAlarme,
       },
     ],
   };
   const évènement = await createEventsAsync([configurationÉvènement]);
-  // La bibliothèque ics omet les unités nulles, y compris pour un déclenchement au début de l’évènement.
-  return (évènement.value as string).replace('\r\nTRIGGER:-PT\r\n', '\r\nTRIGGER:PT0S\r\n');
+  return évènement.value as string;
 };
