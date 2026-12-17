@@ -34,7 +34,7 @@
 </script>
 
 <HerosRiche
-  description="Toutes les collectivités sont exposées au risque de cyberattaques. En 2025, elles ont notamment représenté 11&nbsp;% des victimes de rançongiciels ou ransomware."
+  description="Toutes les collectivités sont exposées au risque de cyber&shy;attaques. En 2025, elles ont notamment représenté 11&nbsp;% des victimes de rançongiciels ou ransomware."
   {propriétésFilAriane}
   variante="vert-clair"
 >

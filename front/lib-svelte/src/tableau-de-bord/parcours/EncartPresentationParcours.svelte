@@ -32,13 +32,13 @@
     <dsfr-tags-group tags={enPropriétéWebC(tagsParcoursAllégé)} hasIcon></dsfr-tags-group>
     <h2>Votre cyber&shy;sécurité <MotEnExergue motif="cercle">décolle</MotEnExergue> en 12 mesures 🚀</h2>
     <p class="texte-standard-md">
-      Commencez à renforcer votre cybersécurité et à vous protéger des cyberattaques avec ces 12 mesures pensées pour
-      les non-spécialistes et applicables en quelques minutes.
+      Commencez à renforcer votre cyber&shy;sécurité et à vous protéger des cyber&shy;attaques avec ces 12 mesures
+      pensées pour les non-spécialistes et applicables en quelques minutes.
     </p>
 
     <div class="test">
       <DsfrCard
-        title="Évitez de tout perdre en cas de cyberattaque 😩"
+        title="Évitez de tout perdre en cas de cyber&shy;attaque 😩"
         hasDescription
         description="Sauvegarder régulièrement les données, vérifier et mettre à l’abri ses sauvegardes"
         size="sm"

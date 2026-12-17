@@ -45,7 +45,7 @@
       class="avec-image-fond"
       badges={[{ label: '⏱️ 2 minutes', accent: 'green-bourgeon' }]}
       tailleBadges="md"
-      description="Rançongiciel, fraude au virement, espionnage, déstabilisation, cyberharcèlement&nbsp;: chaque attaque poursuit un but différent. En 2 minutes, situez celles qui pèsent le plus sur votre organisation."
+      description="Rançongiciel, fraude au virement, espionnage, déstabilisation, cyber&shy;harcèlement&nbsp;: chaque attaque poursuit un but différent. En 2 minutes, situez celles qui pèsent le plus sur votre organisation."
     >
       {#snippet titreHtml()}
         Quels types de cyber&shy;attaques peuvent cibler mon organisation&#8239;?

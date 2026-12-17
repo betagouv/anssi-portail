@@ -1,6 +1,6 @@
 import type { Rule } from 'eslint';
 
-import { BALISES_IGNORÉES_PAR_DÉFAUT, créerVérificateur, type Options } from './commun.js';
+import { BALISES_IGNORÉES_PAR_DÉFAUT, type FabriqueVérificateur, type Options } from './source.js';
 
 /** Sous-ensemble des nœuds de svelte-eslint-parser utilisés par la règle. */
 interface NœudSvelte {
@@ -33,7 +33,10 @@ const estÉlémentSvelte = (nœud: NœudSvelte): nœud is ÉlémentSvelte => nœ
 
 const TYPES_NŒUDS_IGNORÉS = new Set(['SvelteScriptElement', 'SvelteStyleElement']);
 
-export function analyserSvelte(context: Rule.RuleContext): Rule.RuleListener {
+export function analyserSvelte(
+  context: Rule.RuleContext,
+  fabriqueVérificateur: FabriqueVérificateur
+): Rule.RuleListener {
   const [options] = context.options as Options;
   const balisesIgnorées = new Set(options?.balisesIgnorées ?? BALISES_IGNORÉES_PAR_DÉFAUT);
   /** Vrai si le texte est dans <script>, <style> ou une balise ignorée. */
@@ -45,7 +48,7 @@ export function analyserSvelte(context: Rule.RuleContext): Rule.RuleListener {
     return false;
   }
 
-  const vérifier = créerVérificateur(context, estIgnoré);
+  const vérifier = fabriqueVérificateur(context, estIgnoré);
 
   /** Parcourt uniquement les valeurs affichées, sans inspecter les conditions ni les appels. */
   function vérifierExpression(nœud: NœudSvelte) {

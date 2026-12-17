@@ -61,7 +61,7 @@
 
 <div>
   <HeroLandingPage
-    description="12 mesures pensées pour les non-spécialistes, applicables en quelques minutes pour commencer à renforcer votre cybersécurité et prendre votre Cyberdépart&#8239;!"
+    description="12 mesures pensées pour les non-spécialistes, applicables en quelques minutes pour commencer à renforcer votre cyber&shy;sécurité et prendre votre Cyberdépart&#8239;!"
     propriétésFilAriane={{ feuille: 'Protéger mon organisation' }}
     tag={`+${organisationsAccompagnées} organisations déjà accompagnées 🚀`}
     class="hero-landing-page"

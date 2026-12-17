@@ -51,8 +51,8 @@
           Formalisant le dispositif de gestion de crises cyber (gouvernance, rôles, outils, procédures, etc.)&#8239;;
         </li>
         <li>
-          Établissant un plan de continuité d’activité (PCA) robuste aux cyberattaques et un plan de reprise d’activité
-          (PRA)&#8239;;
+          Établissant un plan de continuité d’activité (PCA) robuste aux cyber&shy;attaques et un plan de reprise
+          d’activité (PRA)&#8239;;
         </li>
         <li>
           S’assurant de disposer des capacités de réponse à incident, notamment en cas de perte des moyens informatiques

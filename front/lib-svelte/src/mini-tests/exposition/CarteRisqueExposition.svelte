@@ -49,7 +49,7 @@
         <p class="texte-mention-xs">
           {menace.resume.source === 'ANSSI'
             ? 'Sur la base des signalements ANSSI.'
-            : "Sur la base des demandes d'assistance à Cybermalveillance."}
+            : "Sur la base des demandes d'assistance à Cyber\u00ADmalveillance."}
         </p>
       </div>
     {/if}

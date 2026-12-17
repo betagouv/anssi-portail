@@ -15,13 +15,13 @@
   <div class="introduction">
     <h2>Qu’est-ce que NIS&nbsp;2&#8239;?</h2>
     <p>
-      La directive NIS 2 permet d’élever le niveau global de cybersécurité par l’application de règles harmonisées et
-      simplifiées. Face à une cybermenace qui s’accroît, NIS 2 relève le défi d’une meilleure sécurisation des tissus
-      économique et administratif de la France et des pays membres de l'UE.
+      La directive NIS 2 permet d’élever le niveau global de cyber&shy;sécurité par l’application de règles harmonisées
+      et simplifiées. Face à une cyber&shy;menace qui s’accroît, NIS 2 relève le défi d’une meilleure sécurisation des
+      tissus économique et administratif de la France et des pays membres de l'UE.
     </p>
     <p>
-      L’ANSSI, en tant qu’autorité nationale en matière de cybersécurité et de cyberdéfense, pilote la transposition en
-      droit national de la directive et assure sa mise en œuvre.
+      L’ANSSI, en tant qu’autorité nationale en matière de cyber&shy;sécurité et de cyber&shy;défense, pilote la
+      transposition en droit national de la directive et assure sa mise en œuvre.
     </p>
     <p>
       La transposition de la directive NIS 2 en France est en cours. En attendant la publication de l’ensemble des

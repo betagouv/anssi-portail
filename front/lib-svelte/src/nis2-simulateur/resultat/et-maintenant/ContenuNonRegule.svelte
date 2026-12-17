@@ -16,13 +16,13 @@
 
 <div class="contenu">
   <p class="texte-standard-md">
-    Quelle que soit votre situation réglementaire, renforcer la cybersécurité de votre entité contribue à mieux la
+    Quelle que soit votre situation réglementaire, renforcer la cyber&shy;sécurité de votre entité contribue à mieux la
     protéger face aux risques cyber.
   </p>
 
   <hr />
 
-  <h3>Commencez dès maintenant à protéger votre organisation contre les cyberattaques</h3>
+  <h3>Commencez dès maintenant à protéger votre organisation contre les cyber&shy;attaques</h3>
 
   <div class="presentation">
     <ul class="texte-standard-md" role="list">

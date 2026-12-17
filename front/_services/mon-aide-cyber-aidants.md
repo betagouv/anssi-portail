@@ -32,7 +32,7 @@ liens:
     illustration: mac/mac.avif
 ---
 
-MonAideCyber est un service numérique proposé par le laboratoire d’innovation de l’ANSSI pour aider l’ensemble des entités publiques et privées peu matures sur les enjeux de cybersécurité mais souhaitant passer à l’action&#8239;!
+MonAideCyber est un service numérique proposé par le laboratoire d’innovation de l’ANSSI pour aider l’ensemble des entités publiques et privées peu matures sur les enjeux de cyber&shy;sécurité mais souhaitant passer à l’action&#8239;!
 
 L’objectif de MonAideCyber est de fédérer une communauté d’Aidants cyber volontaires, issus du secteur public ou associatif souhaitant aider des entités publiques, privées et associatives à passer à l’action cyber&#8239;!
 
@@ -42,13 +42,13 @@ Le diagnostic permet de générer une liste personnalisée de 6 recommandations 
 
 Les Aidants cyber sont référencés sur l’annuaire en ligne, et peuvent être mis en relation avec les entités qui font des demandes d’aide via le dispositif et s’engagent à réaliser au moins 2 diagnostics par an.
 
-MonAideCyber est un service numérique proposé par le laboratoire d'innovation de l’ANSSI pour aider l’ensemble des entités publiques et privées peu matures sur les enjeux de cybersécurité mais souhaitant passer à l’action&#8239;!
+MonAideCyber est un service numérique proposé par le laboratoire d'innovation de l’ANSSI pour aider l’ensemble des entités publiques et privées peu matures sur les enjeux de cyber&shy;sécurité mais souhaitant passer à l’action&#8239;!
 
 Avec MonAideCyber, faites-vous accompagner par un “Aidant cyber”&nbsp;:
 
 <ul>
-  <li> Bénéficiez d’un 1er diagnostic de la cybersécurité de votre organisation, en moins de 2h dans vos locaux ou en visio </li>
-  <li>Recevez les recommandations de l’ANSSI sur des premières actions faciles et rapides à mettre en place permettant de réduire les vulnérabilités de votre organisation face au risque de cyberattaques.</li>
+  <li> Bénéficiez d’un 1er diagnostic de la cyber&shy;sécurité de votre organisation, en moins de 2h dans vos locaux ou en visio </li>
+  <li>Recevez les recommandations de l’ANSSI sur des premières actions faciles et rapides à mettre en place permettant de réduire les vulnérabilités de votre organisation face au risque de cyber&shy;attaques.</li>
 </ul>
 
 Accessible gratuitement, MonAideCyber vous propose un espace de confiance pour échanger et identifier ensemble des actions concrètes, faciles et rapides à mettre en œuvre.

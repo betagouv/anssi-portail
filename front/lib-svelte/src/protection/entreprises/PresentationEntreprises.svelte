@@ -10,7 +10,7 @@
 </script>
 
 <HerosRiche
-  description="Toutes les entreprises sont exposées au risque de cyberattaques. En 2025, les TPE/PME et ETI ont notamment représenté 48&nbsp;% des victimes de rançongiciels ou ransomware représentant les premières entités visées."
+  description="Toutes les entreprises sont exposées au risque de cyber&shy;attaques. En 2025, les TPE/PME et ETI ont notamment représenté 48&nbsp;% des victimes de rançongiciels ou ransomware représentant les premières entités visées."
   {propriétésFilAriane}
   variante="vert-clair"
 >

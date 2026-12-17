@@ -40,13 +40,13 @@
     </div>
   </Accordeon>
   <Accordeon
-    libelle="Que risque mon organisation en cas de cyberattaques&#8239;?"
+    libelle="Que risque mon organisation en cas de cyber&shy;attaques&#8239;?"
     onclick={afficheLaVideo}
     {niveauTitre}
   >
     <div class="corps">
       <p>
-        🛡️ Les cyberattaques se sont massivement multipliées ces dernières années, et <strong>
+        🛡️ Les cyber&shy;attaques se sont massivement multipliées ces dernières années, et <strong>
           aucune organisation n’est à l’abri
         </strong>, quelle que soit sa taille ou son secteur.<br />
         <br />
@@ -98,7 +98,7 @@
         <br />
         🤝 Son rôle&#8239;? <strong>Vous accompagner bénévolement,</strong> de façon neutre, confidentielle et
         bienveillante, pour
-        <strong>évaluer la cybersécurité de votre structure</strong>
+        <strong>évaluer la cyber&shy;sécurité de votre structure</strong>
         et vous proposer des
         <strong>actions concrètes,</strong> accessibles et sans jargon technique.<br />
         <br />
@@ -123,7 +123,7 @@
         🤝 L’objectif est simple&nbsp;:
         <strong> vous accompagner pas à pas, </strong>
         sans jargon ni pression, pour
-        <strong>renforcer concrètement votre cybersécurité.</strong>
+        <strong>renforcer concrètement votre cyber&shy;sécurité.</strong>
       </p>
     </div>
   </Accordeon>

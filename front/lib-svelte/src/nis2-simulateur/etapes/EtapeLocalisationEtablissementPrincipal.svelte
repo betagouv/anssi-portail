@@ -59,7 +59,7 @@
 
   <dsfr-radios-group
     value={paysDecision}
-    legend="Dans quel pays sont principalement prises les décisions relatives aux mesures de gestion des risques en matière de cybersécurité&#8239;?"
+    legend="Dans quel pays sont principalement prises les décisions relatives aux mesures de gestion des risques en matière de cyber&shy;sécurité&#8239;?"
     radios={[optionFrance('pays-decision'), optionAutre('pays-decision'), optionHorsUe('pays-decision')]}
     onvaluechanged={choisisDecision}
   ></dsfr-radios-group>
@@ -67,7 +67,7 @@
   {#if paysDecisionEstHorsUE}
     <dsfr-radios-group
       value={paysOperation}
-      legend="Dans quel pays les opérations de cybersécurité sont-elles effectuées&#8239;?"
+      legend="Dans quel pays les opérations de cyber&shy;sécurité sont-elles effectuées&#8239;?"
       radios={[optionFrance('pays-operation'), optionAutre('pays-operation'), optionHorsUe('pays-operation')]}
       onvaluechanged={choisisOperation}
     ></dsfr-radios-group>

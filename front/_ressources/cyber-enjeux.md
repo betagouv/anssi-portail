@@ -26,14 +26,14 @@ liens:
 modifiéLe: 2025-11-27
 ---
 
-Imaginé par le laboratoire d’innovation de L’ANSSI et co-construit avec le ministère de l’Education nationale et l’association Open Serious Game, CyberEnJeux est un dispositif pédagogique innovant permettant de former des élèves à la cybersécurité dans le cadre de leurs enseignements… par la création de jeux par les élèves eux-mêmes.
+Imaginé par le laboratoire d’innovation de L’ANSSI et co-construit avec le ministère de l’Education nationale et l’association Open Serious Game, CyberEnJeux est un dispositif pédagogique innovant permettant de former des élèves à la cyber&shy;sécurité dans le cadre de leurs enseignements… par la création de jeux par les élèves eux-mêmes.
 
 CyberEnJeux c’est&nbsp;:
 
 1/ Pour les enseignants
 
 <ul>
-  <li>3 livrets enseignant présentant le dispositif, se former et former les élèves à la cybersécurité, accompagner les élèves à la création de jeux.</li>
+  <li>3 livrets enseignant présentant le dispositif, se former et former les élèves à la cyber&shy;sécurité, accompagner les élèves à la création de jeux.</li>
   <li>1 présentation (diapositives) permettant de dérouler la formation cyber des élèves en classe.</li>
 </ul>
 
@@ -47,7 +47,7 @@ CyberEnJeux c’est&nbsp;:
 CyberEnJeux s’articule autour de deux temps&nbsp;:
 
 <ul>
-  <li>Un temps de formation des élèves à la cybersécurité</li>
+  <li>Un temps de formation des élèves à la cyber&shy;sécurité</li>
   <li>Un temps de conception de prototypes de jeux «&nbsp;physiques&nbsp;».</li>
 </ul>
 

@@ -26,7 +26,7 @@
       horizontal={estBureau}
       title="NIS 2"
       hasDescription
-      description="Vérifiez si votre organisation est concernée par la directive NIS 2 et et renforcez dès à présent le niveau de cybersécurité de votre organisation."
+      description="Vérifiez si votre organisation est concernée par la directive NIS 2 et et renforcez dès à présent le niveau de cyber&shy;sécurité de votre organisation."
       href="/nis2"
       enlarge
     >

@@ -54,7 +54,7 @@
 <div bind:this={encart} class="encart fond-moutarde">
   <div class="titre-et-contenu">
     <BadgeOrganisationsAccompagnes />
-    <h3>12 mesures simples pour protéger votre organisation contre les cyberattaques</h3>
+    <h3>12 mesures simples pour protéger votre organisation contre les cyber&shy;attaques</h3>
     <p><strong>Rapides</strong> à mettre en place</p>
     <p><strong>Pédagogique&nbsp;:</strong> on vulgarise la cyber pour vous</p>
     <p><strong>Pratico-pratique&nbsp;:</strong> des outils pour vous aider</p>
@@ -83,7 +83,7 @@
   </div>
   <div class="corps">
     <BadgeOrganisationsAccompagnes />
-    <p class="fr-h5">12 mesures simples pour protéger votre organisation contre les cyberattaques</p>
+    <p class="fr-h5">12 mesures simples pour protéger votre organisation contre les cyber&shy;attaques</p>
     <Lien
       apparence="bouton"
       blank

@@ -7,7 +7,7 @@
 
 <div class="contenu-encart-parcours-basique">
   <EncartPromotionParcoursBasique
-    titre="12 mesures simples pour protéger votre organisation contre les cyberattaques"
+    titre="12 mesures simples pour protéger votre organisation contre les cyber&shy;attaques"
     description="Un programme d'accompagnement gratuit, pensé pour les non-experts."
   >
     {#snippet tags()}

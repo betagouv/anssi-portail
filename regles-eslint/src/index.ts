@@ -3,17 +3,21 @@ import type { TSESLint } from '@typescript-eslint/utils';
 import type { ESLint } from 'eslint';
 import type { ConfigObject } from 'eslint/config';
 
+import { markdown } from './analyse-texte-source/markdown.js';
+import césures from './cesures.js';
 import espacesInsécablesPonctuationFrancaise from './espaces-insecables-ponctuation-francaise.js';
-import { markdown } from './espaces-insecables-ponctuation-francaise/markdown.js';
 import routeSansValidation from './route-sans-validation.js';
 
 const rules: Record<string, TSESLint.LooseRuleDefinition> = {
+  césures,
   'espaces-insécables-ponctuation-francaise': espacesInsécablesPonctuationFrancaise,
   'route-sans-validation': routeSansValidation,
 };
 
 // Les types de règles de typescript-eslint et d’ESLint diffèrent à la frontière du plugin.
 const plugin = { rules } as ESLint.Plugin;
+
+const fichiersDeTest = ['**/*.{spec,test}.svelte', '**/{test,tests,__tests__,fixtures,__fixtures__}/**'];
 
 const configs: Record<'all' | 'svelte' | 'html' | 'markdown', ConfigObject[]> = {
   all: [
@@ -42,6 +46,11 @@ const configs: Record<'all' | 'svelte' | 'html' | 'markdown', ConfigObject[]> = 
         'regles-eslint/espaces-insécables-ponctuation-francaise': 'error',
       },
     },
+    {
+      files: ['**/*.svelte'],
+      ignores: fichiersDeTest,
+      rules: { 'regles-eslint/césures': 'error' },
+    },
   ],
   markdown: [
     {
@@ -52,7 +61,7 @@ const configs: Record<'all' | 'svelte' | 'html' | 'markdown', ConfigObject[]> = 
         parserOptions: { templateEngineSyntax: { '{{': '}}', '{%': '%}' } },
       },
       plugins: { 'regles-eslint': plugin },
-      rules: { 'regles-eslint/espaces-insécables-ponctuation-francaise': 'error' },
+      rules: { 'regles-eslint/espaces-insécables-ponctuation-francaise': 'error', 'regles-eslint/césures': 'error' },
     },
   ],
   html: [
@@ -66,7 +75,7 @@ const configs: Record<'all' | 'svelte' | 'html' | 'markdown', ConfigObject[]> = 
         },
       },
       plugins: { 'regles-eslint': plugin },
-      rules: { 'regles-eslint/espaces-insécables-ponctuation-francaise': 'error' },
+      rules: { 'regles-eslint/espaces-insécables-ponctuation-francaise': 'error', 'regles-eslint/césures': 'error' },
     },
   ],
 };
