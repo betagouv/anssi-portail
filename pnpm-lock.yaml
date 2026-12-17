@@ -336,7 +336,7 @@ importers:
         version: 1.4.0
       express-rate-limit:
         specifier: ^8.0.0
-        version: 8.7.5(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)
+        version: 8.7.6(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)
       forwarded-parse:
         specifier: ^2.1.2
         version: 2.2.0
@@ -670,7 +670,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.1.0(postcss@8.5.34)
+        version: 10.1.1(postcss@8.5.34)
       sass:
         specifier: ^1.98.0
         version: 1.109.0
@@ -695,7 +695,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.1.0(postcss@8.5.34)
+        version: 10.1.1(postcss@8.5.34)
       sass:
         specifier: ^1.104.0
         version: 1.109.0
@@ -720,7 +720,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.1.0(postcss@8.5.34)
+        version: 10.1.1(postcss@8.5.34)
       sass:
         specifier: ^1.104.0
         version: 1.109.0
@@ -745,7 +745,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.1.0(postcss@8.5.34)
+        version: 10.1.1(postcss@8.5.34)
       sass:
         specifier: ^1.104.0
         version: 1.109.0
@@ -770,7 +770,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.1.0(postcss@8.5.34)
+        version: 10.1.1(postcss@8.5.34)
       sass:
         specifier: ^1.104.0
         version: 1.109.0
@@ -795,7 +795,7 @@ importers:
         version: 5.0.9
       cssnano:
         specifier: ^10.0.0
-        version: 10.1.0(postcss@8.5.34)
+        version: 10.1.1(postcss@8.5.34)
       sass:
         specifier: ^1.104.0
         version: 1.109.0
@@ -2997,8 +2997,8 @@ packages:
     resolution: {integrity: sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0}
 
-  cssnano@10.1.0:
-    resolution: {integrity: sha512-aOiQXXC3wYkxLRizjNgyCVewbnkORJxa/tfAlMIagHrJvihzkhlzHDd2gm+qs5yLUXTQDB96BhWORCa8t2kVfg==}
+  cssnano@10.1.1:
+    resolution: {integrity: sha512-zYenkTu+/EP6oYn48ysClhPMxBRBTgyUqUS7kVLdnFVFDNDJAg7FyYKoRfdqobK+j0TVe19juq61CgtUfO2uXw==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0}
     peerDependencies:
       postcss: ^8.5.34
@@ -3334,8 +3334,8 @@ packages:
     resolution: {integrity: sha512-Q6+ufo30/gLk7DTe3HEPTkx1LGNyWAt8I5wN8w3W4OIhhzoyNokBp5U4SSjFFcyVZ4USYvMeFNs49v4gBV9U/A==}
     engines: {node: '>=8.9.0'}
 
-  express-rate-limit@8.7.5:
-    resolution: {integrity: sha512-wi+v38cx2EqD0JnhE/e74o5tFqKWUOAPFJIgyEiqJ8v2MNpoOAA3kI2hXYOI+YM+HE5yqbdAlVxm2GqOIeYOgA==}
+  express-rate-limit@8.7.6:
+    resolution: {integrity: sha512-dJhOEVq65pkGdDvM1sw/w8FbZTC+zvbfK53sW/7wXLnIaNw6p9lD9R5jz87T1XAyOKrxU8ICDlibW9VvlZ9p4Q==}
     engines: {node: '>= 16'}
     peerDependencies:
       express: '>= 4.11'
@@ -6119,7 +6119,7 @@ snapshots:
       axios: 1.21.1(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       express: 5.3.0(supports-color@11.0.0)
       express-ipfilter: 1.4.0
-      express-rate-limit: 8.7.5(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)
+      express-rate-limit: 8.7.6(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)
       forwarded-parse: 2.1.2
       html-entities: 2.6.0
       marked: 13.0.3
@@ -7349,7 +7349,7 @@ snapshots:
       mdn-data: 2.27.1
       source-map-js: 1.2.4
 
-  cssnano@10.1.0(postcss@8.5.34):
+  cssnano@10.1.1(postcss@8.5.34):
     dependencies:
       '@colordx/core': 7.5.0
       '@csstools/css-tokenizer': 4.0.3
@@ -7688,7 +7688,7 @@ snapshots:
       proxy-addr: 2.0.8
       range_check: 2.0.4
 
-  express-rate-limit@8.7.5(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0):
+  express-rate-limit@8.7.6(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0):
     dependencies:
       debug: 4.4.3(supports-color@11.0.0)
       express: 5.3.0(supports-color@11.0.0)
