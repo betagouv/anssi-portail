@@ -87,7 +87,7 @@
       />
       <!-- L'écran de score final porte son propre titre de niveau 1. -->
       {#if étape !== 'score-final'}
-        <h1 class="titre-masque">Réflexe cyber&nbsp;: comment réagirez-vous en cas de cyberattaque&nbsp;?</h1>
+        <h1 class="titre-masque">Réflexe cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&#8239;?</h1>
       {/if}
     </dsfr-container>
   {:else if étape === 'scénario'}
