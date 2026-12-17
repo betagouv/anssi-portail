@@ -38,9 +38,9 @@
 
     <div class="test">
       <DsfrCard
-        title="Évitez de tout perdre en cas de cyber&shy;attaque 😩"
+        title="Empêchez un virus d’infecter votre organisation 🤚"
         hasDescription
-        description="Sauvegarder régulièrement les données, vérifier et mettre à l’abri ses sauvegardes"
+        description="Vérifier que la protection antivirus est active et à jour sur tous les postes de travail."
         size="sm"
         hasBadge
         noLink
@@ -54,7 +54,7 @@
           <Lien
             apparence="bouton"
             libelle="Passez à l'action"
-            href={`/mesures/CONTINU.1?pageSource=${pageSource}-allégé`}
+            href={`/mesures/MALWARE.3?pageSource=${pageSource}-allégé`}
             etire
           />
         </div>
