@@ -11,7 +11,6 @@ export const ressourcePageAccueil = ({
   middleware,
   adaptateurHachage,
   fournisseurChemin,
-  adaptateurEnvironnement,
 }: ConfigurationServeur): Router => {
   const routeur = Router();
   routeur.get(
@@ -19,7 +18,7 @@ export const ressourcePageAccueil = ({
     valideCorpsRequete(corpsVide),
     middleware.ajouteUtilisateurARequete(entrepotUtilisateur, adaptateurHachage),
     filetRouteAsynchrone(async (requête: Request, réponse: Response) => {
-      if (adaptateurEnvironnement.fonctionnalites.espaceConnecté() && requête.utilisateur) {
+      if (requête.utilisateur) {
         return réponse.redirect('/tableau-de-bord');
       }
 

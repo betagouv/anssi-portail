@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { espaceConnectéActivé } from '@plateforme/environnement';
   import { profilStore } from '@stores/profil.store';
   import { stockageDeSession } from '@utils/stockageDeSession';
 
@@ -35,28 +34,8 @@
   });
 
   $effect(() => {
-    if (!redirectionParDéfaut) return;
-
-    const profil = $profilStore;
-    if (!profil) return;
-
-    if (espaceConnectéActivé) {
+    if (redirectionParDéfaut && $profilStore) {
       window.location.href = '/tableau-de-bord';
-      return;
     }
-
-    const parcours = profil.parcoursSecurisation.parcoursActuel;
-    const urlRedirection = (() => {
-      switch (parcours) {
-        case 'complet':
-          return '/parcours-complet';
-        case 'allégé':
-          return '/modules/1';
-        default:
-          return '/parcours-securisation';
-      }
-    })();
-
-    window.location.href = urlRedirection;
   });
 </script>

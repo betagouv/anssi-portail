@@ -326,7 +326,6 @@ export const fauxAdaptateurEnvironnement: AdaptateurEnvironnement = {
     duréeCacheStatistiques: () => CINQ_MINUTES,
   },
   fonctionnalites: {
-    espaceConnecté: () => true,
     observatoire: () => true,
   },
   appEnv: () => 'local',
