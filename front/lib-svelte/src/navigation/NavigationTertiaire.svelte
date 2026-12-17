@@ -16,8 +16,10 @@
 
   const changeLeLienCourant = () => {
     const [section] = extraisSegmentsDuFragment(window.location.hash);
-    if (section) {
-      lienActif = liens.find((lien) => lien.fragment === `#${section}`)?.fragment ?? liens[0].fragment;
+    // Un fragment qui ne correspond à aucun onglet (ex. `#top` du lien « Haut de page ») ne change pas l'onglet affiché
+    const lienCorrespondant = liens.find((lien) => lien.fragment === `#${section}`);
+    if (lienCorrespondant) {
+      lienActif = lienCorrespondant.fragment;
     }
   };
 
