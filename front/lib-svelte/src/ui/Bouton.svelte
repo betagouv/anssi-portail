@@ -14,6 +14,7 @@
     iconeSeule?: boolean;
     iconeADroite?: boolean;
     idFormulaire?: string;
+    idsDescription?: string;
     surClic?: (e: MouseEvent | KeyboardEvent) => void;
     preset?: 'close' | 'tooltip' | 'fullscreen' | 'display' | 'account' | 'team' | 'briefcase' | 'sort';
   }
@@ -30,6 +31,7 @@
     iconeSeule = false,
     iconeADroite = false,
     idFormulaire,
+    idsDescription,
     surClic,
     preset,
   }: Props = $props();
@@ -63,6 +65,7 @@
   icon={icone}
   {iconPlace}
   form={idFormulaire}
+  aria-describedby={idsDescription}
   onclick={surClic}
   {preset}
 ></DsfrButton>

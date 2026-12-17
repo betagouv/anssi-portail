@@ -1,6 +1,4 @@
 <script lang="ts">
-  import { clic } from '@directives/actions.svelte';
-
   type Réponse = 'faux' | 'vrai';
 
   interface Props {
@@ -18,7 +16,7 @@
 
 <button
   bind:this={réfBouton}
-  use:clic={surVote}
+  onclick={surVote}
   class:est-cible={estCible}
   class:vote-faux={réponse === 'faux'}
   class:vote-vrai={réponse === 'vrai'}

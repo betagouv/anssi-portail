@@ -12,11 +12,13 @@
     nombreIdéesReçues: number;
     emoji: string;
     mode?: string;
+    focusSurFaux?: boolean;
     surVoteVrai: () => void;
     surVoteFaux: () => void;
   }
 
-  let { question, indexIdéeReçue, nombreIdéesReçues, emoji, mode, surVoteVrai, surVoteFaux }: Props = $props();
+  let { question, indexIdéeReçue, nombreIdéesReçues, emoji, mode, focusSurFaux, surVoteVrai, surVoteFaux }: Props =
+    $props();
 
   type Réponse = 'faux' | 'vrai';
 
@@ -41,6 +43,10 @@
   onMount(() => {
     if (rendu.estPlusPetitQueBureau && mode !== 'autonome') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    // Après « Suivant », le focus serait perdu avec le bouton : on le place sur le premier bouton de vote
+    if (focusSurFaux) {
+      réfBoutonFaux?.focus({ preventScroll: true });
     }
   });
 

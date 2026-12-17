@@ -36,7 +36,11 @@
     indexIdéeReçue = indexIdéeReçue + 1;
   };
 
+  let voteAuClavier = $state(false);
+
   const afficheRéponse = async (réponseDonnée: boolean) => {
+    // Lu avant le changement d'affichage : le bouton de vote a encore le focus
+    voteAuClavier = document.activeElement?.matches(':focus-visible') ?? false;
     const réponseCorrecte = idéeReçueCourante.idéeReçueEstVraie === réponseDonnée;
     mode = réponseCorrecte ? 'bonne-réponse' : 'mauvaise-réponse';
     réponses.push(réponseCorrecte);
@@ -99,6 +103,7 @@
           surVoteVrai={() => afficheRéponse(true)}
           surVoteFaux={() => afficheRéponse(false)}
           mode={modeWebc}
+          focusSurFaux={indexIdéeReçue > 0}
         />
       {:else}
         <ReponseVraiFaux
@@ -108,6 +113,7 @@
           nombreIdéesReçues={idéesReçues.length}
           suivant={afficheIdéeReçueSuivante}
           {obtenirScore}
+          {voteAuClavier}
         />
       {/if}
     {/if}
