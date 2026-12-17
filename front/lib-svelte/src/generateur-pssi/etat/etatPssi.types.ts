@@ -46,7 +46,7 @@ export type PolitiquePersonnalisée = {
   règles: string;
 };
 
-type StatutDocument = '' | 'existant' | 'a-rediger' | 'en-cours' | 'a-reviser' | 'na';
+export type StatutDocument = '' | 'existant' | 'a-rediger' | 'en-cours' | 'a-reviser' | 'na';
 
 export type DocumentAssocié = {
   id: string;
@@ -56,7 +56,7 @@ export type DocumentAssocié = {
   lien: string;
 };
 
-type FréquenceRévision = 'annuelle' | 'semestrielle' | 'trimestrielle';
+export type FréquenceRévision = 'annuelle' | 'semestrielle' | 'trimestrielle';
 
 export type DonnéesPssi = {
   organisation: {
