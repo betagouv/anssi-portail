@@ -1,18 +1,11 @@
 import { hydrate } from 'svelte';
 
 import Catalogue from '@catalogue/Catalogue.svelte';
-import type { ItemCyber } from '@catalogue/Catalogue.types';
-import type { Guide } from '@catalogue/Guide.types';
+import { lisPropsRessourcesCyber } from '@catalogue/lisPropsRessourcesCyber';
 
-const donnees = document.getElementById('donnees-items-cyber')!.textContent;
-if (!donnees) throw new Error('Impossible de trouver les données du catalogue');
-
-const { itemsCyber, guides } = JSON.parse(donnees) as {
-  itemsCyber: ItemCyber[];
-  guides: Guide[];
-};
+const { cible, itemsCyber, guides } = lisPropsRessourcesCyber('catalogue');
 
 hydrate(Catalogue, {
-  target: document.getElementById('catalogue')!,
+  target: cible,
   props: { itemsCyber, guides },
 });

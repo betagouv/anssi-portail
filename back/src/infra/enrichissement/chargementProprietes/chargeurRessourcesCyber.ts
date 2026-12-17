@@ -7,6 +7,9 @@ import { guidePresentation } from '../../../presentation/guides/guidePresentatio
 import { AdaptateurEnvironnement } from '../../adaptateurEnvironnement.js';
 import { ChargeurDeProps } from './chargeurDeProps.js';
 
+const sélecteurComposants =
+  '#catalogue, #collectivites, #page-directive-nis2, #favoris, #favoris-partages, #tableau-de-bord';
+
 export class ChargeurRessourcesCyber implements ChargeurDeProps {
   constructor(
     private readonly entrepôtItemsCyber: EntrepôtItemsCyber,
@@ -15,17 +18,19 @@ export class ChargeurRessourcesCyber implements ChargeurDeProps {
   ) {}
 
   async charge(dom: JSDOM) {
-    const script = dom.window.document.getElementById('donnees-items-cyber');
-    if (!script?.textContent) {
+    const document = dom.window.document;
+    const composants = document.querySelectorAll(sélecteurComposants);
+    if (!composants.length) {
       return;
     }
 
-    const estCatalogue = Boolean(dom.window.document.getElementById('catalogue'));
+    const estCatalogue = Boolean(document.getElementById('catalogue'));
     const guides = estCatalogue ? await this.entrepotGuide.tous() : [];
     const guidesAvecImages = guides.map(guidePresentation(this.adaptateurEnvironnement));
 
     const props = { itemsCyber: await this.entrepôtItemsCyber.tous(), guides: guidesAvecImages };
-    script.textContent = JSON.stringify(props).replaceAll('<', '\\u003c');
+    const propsSérialisées = JSON.stringify(props).replaceAll('<', '\\u003c');
+    for (const composant of composants) composant.setAttribute('data-props', propsSérialisées);
     return props;
   }
 }

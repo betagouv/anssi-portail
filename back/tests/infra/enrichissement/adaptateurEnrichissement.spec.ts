@@ -7,6 +7,7 @@ import {
   AdaptateurEnrichissement,
   fabriqueAdaptateurEnrichissement,
 } from '@infra/enrichissement/adaptateurEnrichissement.js';
+import { ChargeurRessourcesCyber } from '@infra/enrichissement/chargementProprietes/chargeurRessourcesCyber.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
 import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
 
@@ -56,6 +57,35 @@ describe("L'adaptateur qui enrichie le html servi", () => {
 
     expect(await adaptateurEnrichissement.enrichisAvecComposants(contenu, '/guides/test')).toBe(contenu);
     expect(rapporteur.erreur).toHaveBeenCalledExactlyOnceWith(erreur, "Erreur lors de l'injection svelte");
+  });
+
+  it('transmet au navigateur les mêmes props que celles du rendu serveur', async () => {
+    await entrepôtGuide.ajoute(guideDevsecops());
+    const chargeur = new ChargeurRessourcesCyber(entrepôtItemsCyber, entrepôtGuide, fauxAdaptateurEnvironnement);
+    const dom = new JSDOM('<div id="catalogue"></div>');
+
+    const props = await chargeur.charge(dom);
+    const { document } = new JSDOM(dom.serialize()).window;
+
+    expect(props?.itemsCyber).toHaveLength(43);
+    expect(props?.guides).toHaveLength(1);
+    expect(JSON.parse(document.getElementById('catalogue')!.getAttribute('data-props')!)).toEqual(
+      JSON.parse(JSON.stringify(props))
+    );
+  });
+
+  it('transmet les items au tableau de bord sans charger les guides', async () => {
+    const tousLesGuides = vi.spyOn(entrepôtGuide, 'tous');
+    const dom = new JSDOM('<div id="tableau-de-bord"></div>');
+
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(dom.serialize(), '/tableau-de-bord');
+    const cible = new JSDOM(rendu).window.document.getElementById('tableau-de-bord')!;
+
+    expect(tousLesGuides).not.toHaveBeenCalled();
+    expect(JSON.parse(cible.getAttribute('data-props')!)).toEqual({
+      itemsCyber: await entrepôtItemsCyber.tous(),
+      guides: [],
+    });
   });
 
   const fabriqueHtmlFactice = (lienCanonique: string) => {
