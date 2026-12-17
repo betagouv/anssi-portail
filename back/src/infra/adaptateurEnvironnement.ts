@@ -91,7 +91,6 @@ type AdaptateurEnvironnement = {
     duréeCacheStatistiques: () => Temporal.Duration;
   };
   fonctionnalites: {
-    espaceConnecté: () => boolean;
     observatoire: () => boolean;
   };
   rechercheEntreprise: {
@@ -293,10 +292,6 @@ const adaptateurEnvironnement: AdaptateurEnvironnement = {
       duréeEnSecondes(process.env.MON_AIDE_CYBER_DUREE_CACHE_STATISTIQUES_EN_SECONDES, CINQ_MINUTES),
   },
   fonctionnalites: {
-    espaceConnecté: () => {
-      const espaceConnectéActif = process.env.FEATURE_FLAG_ESPACE_CONNECTE;
-      return espaceConnectéActif === 'true';
-    },
     observatoire: () => process.env.FEATURE_FLAG_OBSERVATOIRE === 'true',
   },
   rechercheEntreprise: {
