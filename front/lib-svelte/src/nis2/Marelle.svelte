@@ -47,11 +47,11 @@
   };
 </script>
 
-<lab-anssi-marelle titre="NIS&nbsp;2&nbsp;: Comment se lancer&#8239;?">
+<lab-anssi-marelle titre="NIS&nbsp;2&nbsp;: Comment se lancer&#8239;?" balise-titre="h2">
   {#each etapesMarelle as etape, index (index)}
     <lab-anssi-marelle-etape {index}>
       <img slot="etape-illustration" src={etape.illustration.lien} alt={etape.illustration.alt} />
-      <h4 slot="etape-titre">{etape.titre}</h4>
+      <h3 slot="etape-titre" class="fr-h4">{etape.titre}</h3>
       {#if index === 2}
         <p slot="etape-description">
           Mettez en œuvre <Lien
