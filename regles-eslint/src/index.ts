@@ -39,7 +39,7 @@ const configs: Record<'all' | 'svelte' | 'html' | 'markdown', ConfigObject[]> = 
         'regles-eslint': plugin,
       },
       rules: {
-        'regles-eslint/espaces-insécables-ponctuation-francaise': 'warn',
+        'regles-eslint/espaces-insécables-ponctuation-francaise': 'error',
       },
     },
   ],
@@ -52,7 +52,7 @@ const configs: Record<'all' | 'svelte' | 'html' | 'markdown', ConfigObject[]> = 
         parserOptions: { templateEngineSyntax: { '{{': '}}', '{%': '%}' } },
       },
       plugins: { 'regles-eslint': plugin },
-      rules: { 'regles-eslint/espaces-insécables-ponctuation-francaise': 'warn' },
+      rules: { 'regles-eslint/espaces-insécables-ponctuation-francaise': 'error' },
     },
   ],
   html: [
@@ -66,7 +66,7 @@ const configs: Record<'all' | 'svelte' | 'html' | 'markdown', ConfigObject[]> = 
         },
       },
       plugins: { 'regles-eslint': plugin },
-      rules: { 'regles-eslint/espaces-insécables-ponctuation-francaise': 'warn' },
+      rules: { 'regles-eslint/espaces-insécables-ponctuation-francaise': 'error' },
     },
   ],
 };
