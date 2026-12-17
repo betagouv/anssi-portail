@@ -7,6 +7,7 @@ describe("L'URL de redirection après connexion", () => {
     expect(estUrlRedirectionApresConnexionAutorisee('/ma-maturite')).toBe(true);
     expect(estUrlRedirectionApresConnexionAutorisee('/parcours-complet')).toBe(true);
     expect(estUrlRedirectionApresConnexionAutorisee('/favoris')).toBe(true);
+    expect(estUrlRedirectionApresConnexionAutorisee('/generateur-pssi')).toBe(true);
   });
 
   it('autorise les pages connectées fixes avec paramètres et fragment', () => {

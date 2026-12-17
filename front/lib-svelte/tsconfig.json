@@ -27,6 +27,7 @@
       "@directives/*": ["./src/directives/*"],
       "@favoris/*": ["./src/favoris/*"],
       "@financements/*": ["./src/financements/*"],
+      "@generateur-pssi/*": ["./src/generateur-pssi/*"],
       "@gestion-guides/*": ["./src/gestion-guides/*"],
       "@graphiques/*": ["./src/graphiques/*"],
       "@identification/*": ["./src/identification/*"],
