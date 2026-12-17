@@ -7,6 +7,7 @@
 
   import NavigationEtapes from './composants/NavigationEtapes.svelte';
   import EtapeGouvernance from './etapes/EtapeGouvernance.svelte';
+  import EtapeObjectifs from './etapes/EtapeObjectifs.svelte';
   import EtapePerimetre from './etapes/EtapePerimetre.svelte';
   import { EtatPssi } from './etat/etatPssi.svelte';
   import { nombreÉtapes, titresÉtapes } from './referentiels/etapes';
@@ -66,6 +67,8 @@
         <EtapePerimetre données={état.données} />
       {:else if état.étape === 2}
         <EtapeGouvernance {état} />
+      {:else if état.étape === 3}
+        <EtapeObjectifs {état} />
       {/if}
 
       <NavigationEtapes
