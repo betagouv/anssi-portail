@@ -11,6 +11,6 @@
 <div class="illustration">
   <img
     src="/assets/images/test-maturite/niveaux/{niveauSelectionne.id}.svg"
-    alt={`Illustration niveau ${niveauSelectionne.label}`}
+    alt={`Niveau ${niveauSelectionne.label}`}
   />
 </div>

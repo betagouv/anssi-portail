@@ -26,12 +26,7 @@
           />
         </li>
       </ul>
-      <img
-        src="/assets/images/photo-livret-nis2.avif"
-        width="1584"
-        height="924"
-        alt="Illustration du livret de présentation de la directive NIS 2"
-      />
+      <img src="/assets/images/photo-livret-nis2.avif" width="1584" height="924" alt="" />
     </div>
     <div class="faq">
       <hgroup>
@@ -43,12 +38,7 @@
         </p>
       </hgroup>
       <Lien libelle="Consulter la FAQ" href="https://aide.monespacenis2.cyber.gouv.fr/fr/" blank />
-      <img
-        src="/assets/images/apercu-faq-nis2-dans-laptop.avif"
-        width="1584"
-        height="890"
-        alt="Foire aux questions de mon espace NIS 2"
-      />
+      <img src="/assets/images/apercu-faq-nis2-dans-laptop.avif" width="1584" height="890" alt="" />
     </div>
   </div>
 </dsfr-container>
