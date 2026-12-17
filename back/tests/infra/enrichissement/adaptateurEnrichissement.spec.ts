@@ -2,7 +2,6 @@ import { JSDOM } from 'jsdom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
-import { AdaptateurMétadonnéesFichesItemCyber } from '@infra/enrichissement/adaptateurDom/adaptateurMetadonnees.js';
 import {
   AdaptateurEnrichissement,
   fabriqueAdaptateurEnrichissement,
@@ -12,11 +11,7 @@ import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
 import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
 
 import { ConstructeurDArticleAvecToutesLesMétadonnées } from '../../api/blog/constructeurDeResumeDArticle.js';
-import {
-  configurationDeTestDuServeur,
-  fauxAdaptateurEnvironnement,
-  fauxFournisseurDeChemin,
-} from '../../api/fauxObjets.js';
+import { fauxAdaptateurEnvironnement, fauxFournisseurDeChemin } from '../../api/fauxObjets.js';
 import { financementCyberPME, guideDevsecops, kitRelais } from '../../api/objetsPretsALEmploi.js';
 import { EntrepôtArticleMémoire } from '../../persistance/entrepotArticleMemoire.js';
 import { EntrepotExigenceMemoire } from '../../persistance/entrepotExigenceMemoire.js';
@@ -113,6 +108,28 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   };
 
   describe('sait modifier le lien canonique', () => {
+    it.each([true, false])('renseigne og:url pour une fiche avec balise canonique = %s', async (avecCanonique) => {
+      const dom = new JSDOM(fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'));
+      if (!avecCanonique) dom.window.document.querySelector('link[rel="canonical"]')?.remove();
+
+      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
+        dom.serialize(),
+        '/Services/%6Don-service-securise/?utm_source=catalogue'
+      );
+      const document = new JSDOM(rendu).window.document;
+      const chemin = '/services/mon-service-securise';
+      const canonique = document.querySelector('link[rel="canonical"]');
+      const ogUrl = document.querySelector('meta[property="og:url"]')?.getAttribute('content');
+
+      if (avecCanonique) {
+        expect(canonique?.getAttribute('href')).toBe(`http://localhost:3000${chemin}`);
+        expect(ogUrl).toBe(`http://localhost:3000${chemin}`);
+      } else {
+        expect(canonique).toBeNull();
+        expect(ogUrl).toBe(chemin);
+      }
+    });
+
     it("lorsqu'on sert une page financement", async () => {
       const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/financements');
 
@@ -206,24 +223,99 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     });
   });
 
+  it.each([true, false])('enrichit le JSON-LD d’une fiche avec un fil d’Ariane complet = %s', async (filComplet) => {
+    const item = (await entrepôtItemsCyber.parNom('mon-service-securise'))!;
+    const entrées = filComplet ? '[{},{},{"name":"Fiche"}]' : '[{}]';
+    const filAriane = `{"@type": "BreadcrumbList", "itemListElement": ${entrées}}`;
+    const organisation = '{"@type": "Organization", "name": "ANSSI"}';
+    const html = `
+      ${filComplet ? '<link rel="canonical" href="http://localhost:3000/fiche-item-cyber">' : ''}
+      <script type="application/ld+json">{"@type":"GovernmentService"}</script>
+      <script type="application/ld+json">${filAriane}</script>
+      <script type="application/ld+json">${organisation}</script>
+    `;
+
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, item.id);
+    const scripts = new JSDOM(rendu).window.document.querySelectorAll('script[type="application/ld+json"]');
+    expect(JSON.parse(scripts[0].textContent ?? '{}')).toMatchObject({
+      name: item.nom,
+      url: filComplet ? `http://localhost:3000${item.id}` : item.id,
+    });
+    if (filComplet) {
+      expect(JSON.parse(scripts[1].textContent ?? '{}').itemListElement[2].name).toBe(item.nom);
+    } else {
+      expect(scripts[1].textContent).toBe(filAriane);
+    }
+    expect(scripts[2].textContent).toBe(organisation);
+  });
+
   describe('sait modifier la description', () => {
     it('renseigne les métadonnées SEO d’une fiche item cyber', async () => {
-      const { entrepôtItemsCyber } = configurationDeTestDuServeur;
+      vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+        'data:text/javascript,export default function Composant() {}'
+      );
       const item = (await entrepôtItemsCyber.parNom('mon-service-securise'))!;
       const description = item.metaDescription;
+      const titre = `${item.titreHtml} | MesServicesCyber`;
       const dom = new JSDOM(fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'));
       dom.window.document.body.innerHTML += '<div id="fiche-item-cyber"></div>';
-      const adaptateur = new AdaptateurMétadonnéesFichesItemCyber(entrepôtItemsCyber);
-
-      await adaptateur.adapte(dom, '/Services/%6Don-service-securise?utm_source=catalogue');
-
-      const rendu = dom.serialize();
+      dom.window.document.head.innerHTML += `
+        <script type="application/ld+json">{"@type":"GovernmentService"}</script>
+        <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{},{},{"name":"Fiche"}]}</script>
+      `;
+      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
+        dom.serialize(),
+        '/Services/%6Don-service-securise/?utm_source=catalogue'
+      );
+      const document = new JSDOM(rendu).window.document;
+      const urlCanonique = `http://localhost:3000${item.id}`;
       expect(description).toBeTruthy();
-      expect(dom.window.document.title).toBe(item.titreHtml);
-      expect(rendu).toContain(`<link rel="canonical" href="http://localhost:3000${item.id}">`);
+      expect(document.title).toBe(titre);
+      expect(rendu).toContain(`<meta property="og:title" content="${titre}">`);
+      expect(rendu).toContain(`<meta name="twitter:title" content="${titre}">`);
+      expect(rendu).toContain(`<link rel="canonical" href="${urlCanonique}">`);
+      expect(rendu).toContain(`<meta property="og:url" content="${urlCanonique}">`);
       expect(rendu).toContain(`<meta name="description" content="${description}">`);
       expect(rendu).toContain(`<meta property="og:description" content="${description}">`);
       expect(rendu).toContain(`<meta name="twitter:description" content="${description}">`);
+      const [service, filAriane] = [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) =>
+        JSON.parse(script.textContent ?? '{}')
+      );
+      expect(service).toEqual({
+        '@type': 'GovernmentService',
+        name: item.nom,
+        description: item.description,
+        url: urlCanonique,
+        availableChannel: { '@type': 'ServiceChannel', serviceUrl: item.lienExterne },
+      });
+      expect(filAriane.itemListElement[2].name).toBe(item.nom);
+    });
+
+    it('enrichit le titre d’une fiche à partir de la route seule', async () => {
+      const item = (await entrepôtItemsCyber.parNom('mon-service-securise'))!;
+      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
+        fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'),
+        item.id
+      );
+
+      expect(new JSDOM(rendu).window.document.title).toBe(`${item.titreHtml} | MesServicesCyber`);
+    });
+
+    it('conserve les métadonnées si la route utilise la mauvaise collection', async () => {
+      vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+        'data:text/javascript,export default function Composant() {}'
+      );
+      const dom = new JSDOM(fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'));
+      dom.window.document.body.insertAdjacentHTML('beforeend', '<div id="fiche-item-cyber"></div>');
+
+      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
+        dom.serialize(),
+        '/ressources/mon-service-securise'
+      );
+      const document = new JSDOM(rendu).window.document;
+
+      expect(document.head.innerHTML).toBe(dom.window.document.head.innerHTML);
+      expect(rapporteur.erreur).not.toHaveBeenCalled();
     });
 
     it("lorsqu'on sert une page de guide", async () => {

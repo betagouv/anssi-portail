@@ -11,32 +11,38 @@ import { Rapporteur } from '@metier/rapporteur.js';
 import { FournisseurChemin } from '@api/fournisseurChemin.js';
 
 import { AdaptateurEnvironnement } from '../adaptateurEnvironnement.js';
-import { AdaptateurDom } from './adaptateurDom/adaptateurDom.js';
-import { AdaptateurLienCanonique } from './adaptateurDom/adaptateurLienCanonique.js';
-import { AdaptateurLiensSeo } from './adaptateurDom/adaptateurLiensSeo.js';
 import {
-  AdaptateurMétadonnées,
-  AdaptateurMétadonnéesFichesItemCyber,
-  MétadonnéesDArticle,
-  MétadonnéesDeContactsRegion,
-  MétadonnéesDeFinancement,
-  MétadonnéesDeGuide,
-} from './adaptateurDom/adaptateurMetadonnees.js';
+  AdaptateurDescription,
+  DescriptionDArticle,
+  DescriptionDeContactsRegion,
+  DescriptionDeFinancement,
+  DescriptionDeGuide,
+  DescriptionDItemCyber,
+} from './adaptateurDom/adaptateurDescription.js';
+import { AdaptateurDom } from './adaptateurDom/adaptateurDom.js';
+import { AdaptateurDonnéesLiéesJson, DonnéesLiéesJsonItemCyber } from './adaptateurDom/adaptateurDonneesLieesJson.js';
+import {
+  AdaptateurLienCanonique,
+  LienCanoniqueItmesCyber,
+  LienCanoniquePagesStatiques,
+} from './adaptateurDom/adaptateurLienCanonique.js';
+import { AdaptateurLiensSeo } from './adaptateurDom/adaptateurLiensSeo.js';
 import {
   AdaptateurTitre,
   TitreDArticle,
   TitreDeContactsRegion,
   TitreDeFinancement,
   TitreDeGuide,
+  TitreDItemCyber,
 } from './adaptateurDom/adaptateurTitre.js';
 import { ChargeurArticle } from './chargementProprietes/chargeurArticle.js';
 import { ChargeurContacts } from './chargementProprietes/chargeurContacts.js';
 import { ChargeurDeProps } from './chargementProprietes/chargeurDeProps.js';
 import { ChargeurExigences } from './chargementProprietes/chargeurExigences.js';
-import { ChargeurFicheItemCyber } from './chargementProprietes/chargeurFicheItemCyber.js';
 import { ChargeurFilAriane } from './chargementProprietes/chargeurFilAriane.js';
 import { ChargeurFinancements } from './chargementProprietes/chargeurFinancements.js';
 import { ChargeurGuide } from './chargementProprietes/chargeurGuides.js';
+import { ChargeurItemCyber } from './chargementProprietes/chargeurItemCyber.js';
 import { ChargeurRessourcesCyber } from './chargementProprietes/chargeurRessourcesCyber.js';
 import { composantsAutorisés } from './composantsAutorises.genere.js';
 import { RésolveurDePage } from './resolveurDePage.js';
@@ -117,7 +123,7 @@ export const fabriqueAdaptateurEnrichissement = async (
   entrepôtItemsCyber: EntrepôtItemsCyber,
   rapporteur: Rapporteur
 ): Promise<AdaptateurEnrichissement> => {
-  const résolveurDePage = new RésolveurDePage(entrepotGuide, entrepôtFinancement, entrepôtArticle);
+  const résolveurDePage = new RésolveurDePage(entrepotGuide, entrepôtFinancement, entrepôtArticle, entrepôtItemsCyber);
 
   const chargeursDeProps: ChargeurDeProps[] = [
     new ChargeurRessourcesCyber(entrepôtItemsCyber, entrepotGuide, adaptateurEnvironnement),
@@ -126,26 +132,28 @@ export const fabriqueAdaptateurEnrichissement = async (
     new ChargeurFinancements(résolveurDePage, entrepôtFinancement),
     new ChargeurContacts(résolveurDePage, entrepôtContact),
     new ChargeurArticle(résolveurDePage, entrepôtArticle),
-    new ChargeurFicheItemCyber(entrepôtItemsCyber),
+    new ChargeurItemCyber(résolveurDePage),
     new ChargeurFilAriane(),
   ];
 
   const adaptateursDom: AdaptateurDom[] = [
     new AdaptateurLiensSeo(),
-    new AdaptateurLienCanonique(['/financements', '/guides', '/conseils-cyber', '/contacts']),
+    new AdaptateurLienCanonique([new LienCanoniqueItmesCyber(résolveurDePage), new LienCanoniquePagesStatiques()]),
     new AdaptateurTitre([
+      new TitreDItemCyber(résolveurDePage),
       new TitreDeGuide(résolveurDePage),
       new TitreDeFinancement(résolveurDePage),
       new TitreDeContactsRegion(résolveurDePage),
       new TitreDArticle(résolveurDePage),
     ]),
-    new AdaptateurMétadonnées([
-      new MétadonnéesDeGuide(résolveurDePage),
-      new MétadonnéesDeFinancement(résolveurDePage),
-      new MétadonnéesDeContactsRegion(résolveurDePage),
-      new MétadonnéesDArticle(résolveurDePage),
+    new AdaptateurDescription([
+      new DescriptionDItemCyber(résolveurDePage),
+      new DescriptionDeGuide(résolveurDePage),
+      new DescriptionDeFinancement(résolveurDePage),
+      new DescriptionDeContactsRegion(résolveurDePage),
+      new DescriptionDArticle(résolveurDePage),
     ]),
-    new AdaptateurMétadonnéesFichesItemCyber(entrepôtItemsCyber),
+    new AdaptateurDonnéesLiéesJson([new DonnéesLiéesJsonItemCyber(résolveurDePage)]),
   ];
 
   return new AdaptateurEnrichissementSvelte(
