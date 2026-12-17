@@ -171,12 +171,12 @@
           border: 0;
         }
 
-        .statut {
+        .statut :global(.icone) {
           color: var(--text-disabled-grey);
+        }
 
-          &.realise {
-            color: var(--text-default-success);
-          }
+        .statut.realise :global(.icone) {
+          color: var(--text-default-success);
         }
 
         img {
