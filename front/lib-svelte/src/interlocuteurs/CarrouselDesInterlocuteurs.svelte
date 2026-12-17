@@ -6,9 +6,7 @@
   const compact = $derived(mode === 'compact');
 </script>
 
-<svelte:element this={mode === 'compact' ? 'h4' : 'h2'} class="fr-h4">
-  Trouvez les interlocuteurs et dispositifs pour vous soutenir dans vos efforts.
-</svelte:element>
+<h2 class="fr-h4 {mode}">Trouvez les interlocuteurs et dispositifs pour vous soutenir dans vos efforts.</h2>
 
 <lab-anssi-carrousel-tuiles
   class={mode}
@@ -52,7 +50,7 @@
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
-  h2 {
+  h2.complet {
     text-align: center;
     margin-bottom: 48px;
     margin-inline: auto;
@@ -61,7 +59,7 @@
     }
   }
 
-  h4 {
+  h2.compact {
     margin-bottom: 2rem;
   }
 
