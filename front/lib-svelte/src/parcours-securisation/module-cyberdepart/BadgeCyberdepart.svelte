@@ -28,7 +28,9 @@
       {description}
     </p>
     <div class="actions">
-      <BoutonPartageBadgeCyberdépart typeDuBouton="secondaire" />
+      <div class="action-partage">
+        <BoutonPartageBadgeCyberdépart typeDuBouton="secondaire" />
+      </div>
       <BoutonTelechargementVisuels />
     </div>
   </div>
@@ -73,6 +75,10 @@
 
       @include a-partir-de(md) {
         flex-direction: row;
+      }
+
+      .action-partage {
+        display: flex;
       }
     }
   }
