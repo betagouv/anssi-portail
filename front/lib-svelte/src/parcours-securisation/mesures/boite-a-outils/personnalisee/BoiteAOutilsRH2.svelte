@@ -21,7 +21,7 @@
       <div class="contenu-etape">
         <p>
           Avant toute chose, assurez-vous que les équipes dirigeantes ont conscience des risques cyber pour votre
-          organisation et sont convaincues de la nécessité d’agir pour sa cybersécurité. Les ressources présentées
+          organisation et sont convaincues de la nécessité d’agir pour sa cyber&shy;sécurité. Les ressources présentées
           ci-dessous peuvent être également utilisées pour sensibiliser les équipes.
         </p>
         <p>Vous pouvez partager plusieurs tests cyber en ligne, gratuits et anonymes&nbsp;:</p>
@@ -31,8 +31,8 @@
           <OutilMiniTestReflexesCyber />
         </div>
         <p>
-          Invitez vos équipes dirigeantes à participer à notre formation «&nbsp;dirigeants&nbsp;» sur les cybermenaces
-          (bientôt).
+          Invitez vos équipes dirigeantes à participer à notre formation «&nbsp;dirigeants&nbsp;» sur les
+          cyber&shy;menaces (bientôt).
         </p>
         <p>
           Formation&nbsp;: inscrivez-vous ou vos équipes à notre formation en ligne, gratuite sur les risques cyber
@@ -59,7 +59,7 @@
           </li>
           <li>Organiser une session de sensibilisation réunissant l’ensemble des collaborateurs.</li>
           <li>
-            Tester les connaissances des bonnes pratiques de cybersécurité.
+            Tester les connaissances des bonnes pratiques de cyber&shy;sécurité.
             <div class="outil-liste">
               <OutilMiniTestVraiFaux />
             </div>
@@ -98,14 +98,14 @@
           </li>
         </ul>
         <p>
-          La formation aux enjeux de cybersécurité est également un excellent moyen de renforcer la prise de conscience
-          des risques cyber et l’adoption des bonnes pratiques. Pour cela, découvrez SecNumAcadémie, le MOOC créé par
-          l’ANSSI.
+          La formation aux enjeux de cyber&shy;sécurité est également un excellent moyen de renforcer la prise de
+          conscience des risques cyber et l’adoption des bonnes pratiques. Pour cela, découvrez SecNumAcadémie, le MOOC
+          créé par l’ANSSI.
         </p>
         <Lien
           blank
           href="https://secnumacademie.gouv.fr/"
-          libelle="Le MOOC de l’ANSSI — Formez-vous à la cybersécurité avec le MOOC SecNumAcadémie"
+          libelle="Le MOOC de l’ANSSI — Formez-vous à la cyber&shy;sécurité avec le MOOC SecNumAcadémie"
         />
         <p>
           Des solutions du marché existent également afin de faire passer à l’échelle votre démarche de sensibilisation

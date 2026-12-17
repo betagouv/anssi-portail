@@ -29,7 +29,7 @@
 
 <Onglet
   titre="Organisations"
-  introduction="Comment les organisations s’emparent de la cybersécurité&nbsp;: de la découverte du risque avec les tests de sensibilisation cyber jusqu’à la prise en compte des mesures de sécurité."
+  introduction="Comment les organisations s’emparent de la cyber&shy;sécurité&nbsp;: de la découverte du risque avec les tests de sensibilisation cyber jusqu’à la prise en compte des mesures de sécurité."
 >
   <BandeFiltres {filtres} {référentiels} {surChangement} />
   <p class="vous-consultez">

@@ -70,7 +70,7 @@
       <div class="role">Organisateur</div>
       <h2 class="fr-h3">Lancer une session de groupe</h2>
       <p>
-        <b> Vous organisez un atelier ou un événement autour de la cybersécurité&#8239;? </b>
+        <b> Vous organisez un atelier ou un événement autour de la cyber&shy;sécurité&#8239;? </b>
         <br /><br />
         Générez un code de session à partager avec les participants. Vous pourrez ensuite comparer les résultats obtenus.
       </p>

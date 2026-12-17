@@ -18,7 +18,7 @@
 
 <Popover>
   <BadgeOrganisationsAccompagnées />
-  <h3>12 mesures simples pour protéger votre organisation contre les cyberattaques</h3>
+  <h3>12 mesures simples pour protéger votre organisation contre les cyber&shy;attaques</h3>
 
   <ul>
     <li><strong>Rapide</strong> à mettre en place</li>

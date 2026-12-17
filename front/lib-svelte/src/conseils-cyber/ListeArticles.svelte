@@ -20,7 +20,7 @@
 </script>
 
 <Heros
-  description="Tous nos conseils pour renforcer la cybersécurité de votre organisation."
+  description="Tous nos conseils pour renforcer la cyber&shy;sécurité de votre organisation."
   format="banniere"
   {propriétésFilAriane}
   theme="clair"

@@ -105,10 +105,10 @@
     <Bouton libelle="Évaluer mon exposition" surClic={valide} taille="lg" desactive={!typeOrganisation} />
 
     <p class="texte-mention-xs">
-      Strictement indicatif. Ce simulateur mesure des facteurs d'exposition à l'appui de cas de cyberattaques signalés
-      en 2025 à l'ANSSI (Panorama de la cybermenace) et à Cybermalveillance.gouv.fr (rapport d'activité et demandes
-      d'assistance adressées). Il ne préjuge en rien de la probabilité de survenue d'une cyberattaque pour une
-      organisation particulière, celle-ci dépendant de plusieurs facteurs, dont son niveau de maturité cyber.
+      Strictement indicatif. Ce simulateur mesure des facteurs d'exposition à l'appui de cas de cyber&shy;attaques
+      signalés en 2025 à l'ANSSI (Panorama de la cyber&shy;menace) et à Cybermalveillance.gouv.fr (rapport d'activité et
+      demandes d'assistance adressées). Il ne préjuge en rien de la probabilité de survenue d'une cyber&shy;attaque pour
+      une organisation particulière, celle-ci dépendant de plusieurs facteurs, dont son niveau de maturité cyber.
     </p>
   </div>
 </dsfr-container>

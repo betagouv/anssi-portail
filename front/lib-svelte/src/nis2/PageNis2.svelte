@@ -39,7 +39,7 @@
 </script>
 
 <HerosRiche
-  description="Préparez-vous et renforcez dès à présent le niveau de cybersécurité de votre organisation."
+  description="Préparez-vous et renforcez dès à présent le niveau de cyber&shy;sécurité de votre organisation."
   {propriétésFilAriane}
   variante="bleu-clair"
 >

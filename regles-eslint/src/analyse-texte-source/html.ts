@@ -1,6 +1,6 @@
 import type { Rule } from 'eslint';
 
-import { BALISES_IGNORÉES_PAR_DÉFAUT, créerVérificateur, type NœudSource, type Options } from './commun.js';
+import { BALISES_IGNORÉES_PAR_DÉFAUT, type FabriqueVérificateur, type NœudSource, type Options } from './source.js';
 
 interface NœudHtml extends NœudSource {
   name?: string;
@@ -9,7 +9,7 @@ interface NœudHtml extends NœudSource {
   key?: { value: string };
 }
 
-export function analyserHtml(context: Rule.RuleContext): Rule.RuleListener {
+export function analyserHtml(context: Rule.RuleContext, fabriqueVérificateur: FabriqueVérificateur): Rule.RuleListener {
   const [options] = context.options as Options;
   const balisesIgnorées = new Set(options?.balisesIgnorées ?? BALISES_IGNORÉES_PAR_DÉFAUT);
   const commentairesLiquid = [
@@ -29,7 +29,7 @@ export function analyserHtml(context: Rule.RuleContext): Rule.RuleListener {
     return false;
   }
 
-  const vérifier = créerVérificateur(context, estIgnoré);
+  const vérifier = fabriqueVérificateur(context, estIgnoré);
 
   function vérifierTexte(nœud: NœudHtml) {
     if (!nœud.parts?.length) {

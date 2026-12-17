@@ -95,7 +95,7 @@
       <CarteTest
         cible="VraiFaux"
         couleurDeFond="--background-alt-pink-macaron"
-        titre="Cyberattaques&nbsp: saurez-vous démêler le vrai du faux&nbsp?"
+        titre="Cyber&shy;attaques&nbsp: saurez-vous démêler le vrai du faux&nbsp?"
         href="/vrai-faux"
         réactions={donnéesPage?.réactions.VraiFaux ?? {}}
         badge={{
@@ -111,7 +111,7 @@
       <CarteTest
         cible="Exposition"
         couleurDeFond="--background-alt-blue-ecume"
-        titre="Quels types de cyberattaques peuvent cibler mon organisation&#8239;?"
+        titre="Quels types de cyber&shy;attaques peuvent cibler mon organisation&#8239;?"
         href="/exposition"
         réactions={donnéesPage?.réactions.Exposition ?? {}}
         badge={{
@@ -127,7 +127,7 @@
       <CarteTest
         cible="ReflexesCyber"
         couleurDeFond="--background-alt-purple-glycine"
-        titre="Comment réagirez-vous en cas de cyberattaque&#8239;?"
+        titre="Comment réagirez-vous en cas de cyber&shy;attaque&#8239;?"
         href="/reflexes-cyber-en-ligne"
         réactions={donnéesPage?.réactions.ReflexesCyber ?? {}}
         badge={{

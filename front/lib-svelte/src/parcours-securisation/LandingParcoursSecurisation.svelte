@@ -131,8 +131,8 @@
 
 <section class="section-parcours-basique">
   <EncartPromotionParcoursBasique
-    titre="La cybersécurité est étrangère à votre organisation&#8239;?"
-    description="Accédez à 12 mesures simples pour protéger dès maintenant votre organisation contre les cyberattaques et prendre votre Cyberdépart&#8239;! 🚀"
+    titre="La cyber&shy;sécurité est étrangère à votre organisation&#8239;?"
+    description="Accédez à 12 mesures simples pour protéger dès maintenant votre organisation contre les cyber&shy;attaques et prendre votre Cyberdépart&#8239;! 🚀"
   >
     {#snippet tags()}
       <dsfr-tags-group tags={enPropriétéWebC(tagsParcoursBasique)}></dsfr-tags-group>
@@ -163,7 +163,7 @@
 
 <section class="section-parcours-complet">
   <EncartPromotionParcoursComplet
-    titre="Votre organisation agit déjà pour sa cybersécurité&#8239;?"
+    titre="Votre organisation agit déjà pour sa cyber&shy;sécurité&#8239;?"
     description="Accédez à 58 mesures pour vous protéger contre les 5 risques cyber les plus courants."
   >
     {#snippet tags()}

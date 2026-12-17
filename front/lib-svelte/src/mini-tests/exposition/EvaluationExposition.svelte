@@ -64,7 +64,7 @@
 
 <dsfr-container class="note-source">
   <p class="texte-mention-xs">
-    Sources&nbsp;: Panorama de la cybermenace 2025 — ANSSI (CERTFR-2026-CTI-002)&#8239;; Rapport d'activité 2025 —
+    Sources&nbsp;: Panorama de la cyber&shy;menace 2025 — ANSSI (CERTFR-2026-CTI-002)&#8239;; Rapport d'activité 2025 —
     Cybermalveillance.gouv.fr (GIP ACYMA), fondé sur les signalements et demandes d'assistance de professionnels reçus
     en 2025.<br />
     <br />

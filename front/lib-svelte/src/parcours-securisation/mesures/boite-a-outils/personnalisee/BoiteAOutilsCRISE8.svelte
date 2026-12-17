@@ -11,7 +11,7 @@
   <NoteProcedure />
 
   <ÉtapesProcédure>
-    <ÉtapeProcédure titre="Identifiez les rôles et les contacts à mobiliser en cas de cyberattaque">
+    <ÉtapeProcédure titre="Identifiez les rôles et les contacts à mobiliser en cas de cyber&shy;attaque">
       <p class="texte-standard-md avec-outil">
         Listez, dans votre entité, qui assure la décision, l’informatique, la communication, le juridique et le lien
         avec l’assurance (une personne peut cumuler plusieurs rôles), et ajoutez les contacts externes clés (prestataire

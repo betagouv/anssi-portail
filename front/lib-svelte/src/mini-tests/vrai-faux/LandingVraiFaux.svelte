@@ -22,7 +22,7 @@
 {#snippet herosRiche()}
   <HerosRiche
     {propriétésFilAriane}
-    description="Connaître la réalité des cybermenaces est un premier pas vers leur prise en compte au sein de chaque organisation. Grâce à ce quizz sur les cyberattaques, testez vos connaissances pour mieux vous préparer&#8239;!"
+    description="Connaître la réalité des cyber&shy;menaces est un premier pas vers leur prise en compte au sein de chaque organisation. Grâce à ce quizz sur les cyber&shy;attaques, testez vos connaissances pour mieux vous préparer&#8239;!"
     variante="cafe-creme"
     class="avec-image-fond"
     badges={[{ label: '⏱️ 3 minutes', accent: 'green-bourgeon' }]}

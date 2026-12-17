@@ -20,7 +20,7 @@
           Dans le cadre de notre mission de surveillance de la menace cyber, l'ANSSI a détecté une vulnérabilité
           critique activement exploitée (réf. <span class="reference">ANSSI-CERT-2026-0847</span>) susceptible
           d'affecter votre infrastructure. Nous vous recommandons d'appliquer en urgence le correctif de sécurité
-          ci-dessous, sous peine d'exposition à une cyberattaque imminente.
+          ci-dessous, sous peine d'exposition à une cyber&shy;attaque imminente.
         </p>
         <a href={lienFactice} onclick={(e) => e.preventDefault()}>Télécharger le correctif officiel</a>
       </div>

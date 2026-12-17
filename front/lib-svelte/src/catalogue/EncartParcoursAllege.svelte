@@ -32,10 +32,10 @@
       <div class="badge">
         <BadgeOrganisationsAccompagnées taille="md" />
       </div>
-      <h2 id="titre-encart-parcours-allege">Votre cybersécurité décolle en 12 mesures</h2>
+      <h2 id="titre-encart-parcours-allege">Votre cyber&shy;sécurité décolle en 12 mesures</h2>
       <p>
         12 mesures pensées pour les non-spécialistes, applicables en quelques minutes pour commencer à renforcer votre
-        cybersécurité et prendre votre Cyberdépart&#8239;!
+        cyber&shy;sécurité et prendre votre Cyberdépart&#8239;!
       </p>
       <div class="action">
         <Lien

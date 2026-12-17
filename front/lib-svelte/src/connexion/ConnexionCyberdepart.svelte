@@ -12,7 +12,7 @@
   ];
 </script>
 
-<EncartParcours variante="cyberdepart" {avantages} titre="Votre cybersécurité décolle en 12 mesures&#8239;!">
+<EncartParcours variante="cyberdepart" {avantages} titre="Votre cyber&shy;sécurité décolle en 12 mesures&#8239;!">
   {#snippet visuel()}
     <IllustrationAnimee
       scènes={[IllustrationAnimeeCyberdepart]}

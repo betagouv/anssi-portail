@@ -11,7 +11,7 @@
     <div>
       <p class="texte-chapo-xl">
         Sélectionnez le parcours adapté à votre organisation et commencez dès maintenant à renforcer votre
-        cybersécurité.
+        cyber&shy;sécurité.
       </p>
       <EncartPrésentationParcours />
     </div>

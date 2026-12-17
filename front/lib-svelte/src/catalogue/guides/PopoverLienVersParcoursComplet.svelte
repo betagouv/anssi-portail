@@ -15,7 +15,7 @@
 
 <Popover>
   <BadgeOrganisationsAccompagnées />
-  <h3>Renforcez gratuitement la cybersécurité de votre organisation</h3>
+  <h3>Renforcez gratuitement la cyber&shy;sécurité de votre organisation</h3>
 
   <ul>
     <li>58 mesures pour vous protéger des 5 risques cyber les plus courants.</li>

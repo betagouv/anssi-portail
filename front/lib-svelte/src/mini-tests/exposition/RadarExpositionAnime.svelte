@@ -227,7 +227,7 @@
       <tspan x="397" dy="0">Fraude au</tspan>
       <tspan x="397" dy="20">virement</tspan>
     </text>
-    <text x="306" y="330">Cyberharcèlement</text>
+    <text x="306" y="330">Cyber&shy;harcèlement</text>
     <text x="134.5" y="330" text-anchor="middle">
       <tspan x="134.5" dy="0">Espionnage stratégique</tspan>
       <tspan x="134.5" dy="20">&amp; industriel</tspan>

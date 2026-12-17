@@ -88,7 +88,7 @@
     { label: 'Rapide (1h)', accent: 'purple-glycine' },
     { label: 'Dans vos locaux ou en visio', accent: 'purple-glycine' },
   ]}
-  description="Prenez votre cyberdépart&#8239;! Profitez d’un premier diagnostic cyber gratuit accompagné par un Aidant cyber et recevez 6 recommandations prioritaires à mettre en place pour améliorer la cybersécurité de votre organisation."
+  description="Prenez votre cyberdépart&#8239;! Profitez d’un premier diagnostic cyber gratuit accompagné par un Aidant cyber et recevez 6 recommandations prioritaires à mettre en place pour améliorer la cyber&shy;sécurité de votre organisation."
   propriétésFilAriane={{ feuille: 'Diagnostic cyberdépart' }}
   variante="cafe-creme"
 >

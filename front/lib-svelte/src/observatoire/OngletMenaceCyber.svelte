@@ -16,7 +16,7 @@
 
 <Onglet
   titre="La menace cyber"
-  introduction="Les chiffres clés de la cybermenace en 2025, issus du Panorama de l’ANSSI et des demandes d’assistance reçues par Cybermalveillance.gouv.fr. Ils reflètent les signalements reçus et ne sont pas forcément représentatifs de l’ensemble des incidents en France."
+  introduction="Les chiffres clés de la cyber&shy;menace en 2025, issus du Panorama de l’ANSSI et des demandes d’assistance reçues par Cybermalveillance.gouv.fr. Ils reflètent les signalements reçus et ne sont pas forcément représentatifs de l’ensemble des incidents en France."
 >
   {#if données}
     <SousSection
@@ -45,7 +45,10 @@
       </div>
     </SousSection>
 
-    <SousSection titre="Tendances de la cybermenace" description="Tendances clés de la cybermenace observées en 2025.">
+    <SousSection
+      titre="Tendances de la cyber&shy;menace"
+      description="Tendances clés de la cyber&shy;menace observées en 2025."
+    >
       <div class="chiffres-cles par-quatre">
         <ChiffreCle
           id="rancongiciel"
@@ -61,16 +64,16 @@
           titre="Fraude au virement"
           valeur={données.fraudesVirement.total}
           description="Hausse des fraudes au virement constatées en 2025 (faux RIB, faux ordres de virement)"
-          infobulle="Les fraudes au virement ont bondi de +170 % en 2025 selon Cybermalveillance.gouv.fr&nbsp;: usurpation d’un fournisseur ou d’un dirigeant, souvent après piratage d’une messagerie, pour détourner un paiement. Les données bancaires ayant fait l’objet de violations récentes et exposées concourent à ce risque. Pour les entreprises, elle est l’une des cybermenaces les plus fréquentes constatées en 2025 (+93 %)."
+          infobulle="Les fraudes au virement ont bondi de +170 % en 2025 selon Cybermalveillance.gouv.fr&nbsp;: usurpation d’un fournisseur ou d’un dirigeant, souvent après piratage d’une messagerie, pour détourner un paiement. Les données bancaires ayant fait l’objet de violations récentes et exposées concourent à ce risque. Pour les entreprises, elle est l’une des cyber&shy;menaces les plus fréquentes constatées en 2025 (+93 %)."
           source={données.fraudesVirement.source}
           date={données.fraudesVirement.date}
         />
         <ChiffreCle
           id="cyberharcelement"
-          titre="Cyberharcèlement"
+          titre="Cyber&shy;harcèlement"
           valeur={données.cyberharcèlements.total}
           description="Hausse des cas visant les entreprises en 2025 (dénigrement, faux avis, usurpation d’identité)"
-          infobulle="Le cyberharcèlement des organisations progresse fortement en 2025 selon Cybermalveillance.gouv.fr, visant autant les dirigeants ou agents que la structure elle-même. Une augmentation de +205 % pour les entreprises a été constatée. Une forte présence en ligne y expose davantage&nbsp;: faux avis, dénigrement organisé, parfois assortis d’une demande de rançon pour leur retrait."
+          infobulle="Le cyber&shy;harcèlement des organisations progresse fortement en 2025 selon Cybermalveillance.gouv.fr, visant autant les dirigeants ou agents que la structure elle-même. Une augmentation de +205 % pour les entreprises a été constatée. Une forte présence en ligne y expose davantage&nbsp;: faux avis, dénigrement organisé, parfois assortis d’une demande de rançon pour leur retrait."
           source={données.cyberharcèlements.source}
           date={données.cyberharcèlements.date}
         />

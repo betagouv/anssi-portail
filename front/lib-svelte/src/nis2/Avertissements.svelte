@@ -42,8 +42,8 @@
     </p>
     <p>
       Il ne constitue en aucun cas une décision d’équivalence en application de l’article 15 du projet de loi relative à
-      la résilience des infrastructures critiques et au renforcement de la cybersécurité actuellement en discussion au
-      Parlement.
+      la résilience des infrastructures critiques et au renforcement de la cyber&shy;sécurité actuellement en discussion
+      au Parlement.
     </p>
     <p>
       Les résultats présentés ne sauraient lier l’appréciation qui pourrait être portée par l’Agence dans l’exercice de
