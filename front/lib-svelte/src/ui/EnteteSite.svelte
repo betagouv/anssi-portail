@@ -2,7 +2,6 @@
   import { DsfrHeader as DsfrHeaderUiKit } from '@lab-anssi/ui-kit';
   import type { Component, ComponentProps, Snippet } from 'svelte';
 
-  import { observatoireActivé } from '@plateforme/environnement';
   import BadgeAgentAnssi from '@badge-agent-anssi/BadgeAgentAnssi.svelte';
   import ZoneIdentification from '@identification/ZoneIdentification.svelte';
   import LienObservatoire from '@navigation/LienObservatoire.svelte';
@@ -57,16 +56,12 @@
     <ZoneIdentification />
   {/snippet}
   {#snippet modalToolLinks()}
-    {#if observatoireActivé}
-      <LienObservatoire />
-    {/if}
+    <LienObservatoire />
     <ZoneIdentification />
   {/snippet}
   {#snippet beforetoolslinks()}
     <div class="acces-rapides">
-      {#if observatoireActivé}
-        <LienObservatoire />
-      {/if}
+      <LienObservatoire />
       <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
     </div>
   {/snippet}

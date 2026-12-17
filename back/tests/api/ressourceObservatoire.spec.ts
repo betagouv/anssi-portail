@@ -17,19 +17,6 @@ describe('La ressource Observatoire', () => {
     let serveur: Express;
     let serviceObservatoire: ServiceObservatoire;
 
-    const serveurAvecObservatoire = (actif: boolean) =>
-      creeServeur({
-        ...configurationDeTestDuServeur,
-        serviceObservatoire,
-        adaptateurEnvironnement: {
-          ...configurationDeTestDuServeur.adaptateurEnvironnement,
-          fonctionnalites: {
-            ...configurationDeTestDuServeur.adaptateurEnvironnement.fonctionnalites,
-            observatoire: () => actif,
-          },
-        },
-      });
-
     beforeEach(() => {
       serviceObservatoire = new ServiceObservatoire({
         adaptateurObservatoireMSS: {
@@ -44,7 +31,7 @@ describe('La ressource Observatoire', () => {
         adaptateurObservatoireMAC: new AdaptateurObservatoireMACMemoire(),
         adaptateurObservatoireMenaceCyber: new AdaptateurObservatoireMenaceCyber(),
       });
-      serveur = serveurAvecObservatoire(true);
+      serveur = creeServeur({ ...configurationDeTestDuServeur, serviceObservatoire });
     });
 
     it('renvoie les données du service', async () => {
@@ -111,12 +98,6 @@ describe('La ressource Observatoire', () => {
         expect(reponse.status).toBe(HttpStatusCode.BadRequest);
         expect(donneesOrganisations).not.toHaveBeenCalled();
       });
-    });
-
-    it('répond 404 lorsque la fonctionnalité est désactivée', async () => {
-      const reponse = await request(serveurAvecObservatoire(false)).get('/api/observatoire');
-
-      expect(reponse.status).toBe(HttpStatusCode.NotFound);
     });
   });
 });
