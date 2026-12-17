@@ -9,7 +9,7 @@
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';
-  import Lien from '@ui/Lien.svelte';
+  import LienHautDePage from '@ui/LienHautDePage.svelte';
   import { copieDansLePressePapier } from '@ui/presse-papier';
   import Separateur from '@ui/Separateur.svelte';
 
@@ -210,7 +210,7 @@
         {/if}
 
         <div class="haut-de-page">
-          <Lien href="#haut-de-page" libelle="Haut de page" icone="arrow-up-fill"></Lien>
+          <LienHautDePage />
         </div>
       </div>
     </div>

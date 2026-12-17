@@ -5,6 +5,7 @@
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
   import Lien from '@ui/Lien.svelte';
+  import LienHautDePage from '@ui/LienHautDePage.svelte';
 
   import BadgeTypeFinancement from './BadgeTypeFinancement.svelte';
   import type { Financement } from './financement';
@@ -208,7 +209,7 @@
               libelle="Bénéficier de cette aide"
             />
           {/if}
-          <Lien href="#" libelle="Haut de page" icone="arrow-up-fill" />
+          <LienHautDePage />
           <p class="note-information texte-mention-xs">
             Nous vous recommandons de vous adresser directement aux organismes gestionnaires mentionnés dans la fiche
             pour déterminer si votre projet est éligible à une aide. Enfin, si vous notez des omissions ou des erreurs

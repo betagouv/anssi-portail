@@ -8,6 +8,7 @@
   import Bouton from '@ui/Bouton.svelte';
   import HeroLandingPage from '@ui/HeroLandingPage.svelte';
   import Lien from '@ui/Lien.svelte';
+  import LienHautDePage from '@ui/LienHautDePage.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
 
   import EncartPromotionParcoursBasique from './EncartPromotionParcoursBasique.svelte';
@@ -186,7 +187,7 @@
     </p>
 
     <hr class="separateur" />
-    <Lien href="#" libelle="Haut de page" taille="md" icone="arrow-up-fill" />
+    <LienHautDePage />
   </dsfr-container>
 </section>
 
