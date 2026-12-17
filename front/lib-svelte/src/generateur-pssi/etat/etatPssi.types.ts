@@ -7,7 +7,7 @@ export type ÉlémentCochable = {
   personnalisé: boolean;
 };
 
-type NatureRôle = 'interne' | 'externe';
+export type NatureRôle = 'interne' | 'externe';
 
 export type Rôle = {
   id: string;
