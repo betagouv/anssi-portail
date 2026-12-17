@@ -20,7 +20,7 @@
 <Modale bind:estOuverte titre="Module complété">
   <div class="corps">
     <p class="texte-standard-md">Félicitations, vous avez pris en compte toutes les mesures de ce module.</p>
-    <img src="/assets/images/cotillons-100-pourcents.svg" alt="félicitations" width="524" height="188" />
+    <img src="/assets/images/cotillons-100-pourcents.svg" alt="" width="524" height="188" />
     <p class="texte-standard-md">Poursuivez votre parcours de sécurisation en complétant les modules restants.</p>
   </div>
   {#snippet actions()}

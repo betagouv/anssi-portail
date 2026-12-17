@@ -13,7 +13,7 @@
 <Modale bind:estOuverte {surFermeture} titre="Félicitations&#8239;!">
   <div class="corps">
     <p class="texte-standard-md">Vous avez pris en compte l’ensemble des mesures proposées dans ce parcours.</p>
-    <img src="/assets/images/cotillons-100-pourcents.svg" alt="félicitations" width="524" height="188" />
+    <img src="/assets/images/cotillons-100-pourcents.svg" alt="" width="524" height="188" />
     <p class="texte-standard-md">Cela témoigne d’un niveau d’engagement élevé dans votre démarche de sécurisation.</p>
     <p class="texte-standard-md">
       <strong>Ce parcours est terminé mais votre sécurisation continue&nbsp;:</strong>

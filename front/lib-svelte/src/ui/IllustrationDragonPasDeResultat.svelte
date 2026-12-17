@@ -1,19 +1,12 @@
 <script lang="ts">
   interface Props {
-    texteAlternatif: string;
     petit?: boolean;
   }
 
-  let { texteAlternatif, petit = false }: Props = $props();
+  let { petit = false }: Props = $props();
 </script>
 
-<img
-  src="/assets/images/illustration-dragon-aucun-resultat.svg"
-  width="175"
-  height="150"
-  alt={texteAlternatif}
-  class:petit
-/>
+<img src="/assets/images/illustration-dragon-aucun-resultat.svg" width="175" height="150" alt="" class:petit />
 
 <style lang="scss">
   .petit {

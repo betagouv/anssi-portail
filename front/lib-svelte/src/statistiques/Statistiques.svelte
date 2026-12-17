@@ -154,7 +154,7 @@
       {:else}
         <section class="pas-assez-de-resultats">
           <div class="contenu-section">
-            <IllustrationDragonPasDeResultat texteAlternatif="Pas assez de résultats" petit />
+            <IllustrationDragonPasDeResultat petit />
             <h3 class="fr-h4">Pas de résultat 😔</h3>
             <p>
               Nous n’avons pas encore assez de données pour afficher une comparaison fiable avec les filtres

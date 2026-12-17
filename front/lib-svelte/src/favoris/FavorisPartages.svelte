@@ -53,7 +53,7 @@
     <div class="favoris">
       {#if itemsCyberPartages.length === 0}
         <div class="contenu-sans-favoris">
-          <IllustrationDragonPasDeResultat texteAlternatif="Aucun favori sauvegardé" />
+          <IllustrationDragonPasDeResultat />
           <h2>La liste de services et ressources est vide.</h2>
         </div>
       {:else}

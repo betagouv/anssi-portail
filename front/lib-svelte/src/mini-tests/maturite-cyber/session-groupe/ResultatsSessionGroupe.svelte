@@ -116,7 +116,7 @@
 {:else}
   <dsfr-container>
     <div class="contenu-section contenu-sans-resultat">
-      <IllustrationDragonPasDeResultat texteAlternatif="Pas encore de résultat soumis par les participants" />
+      <IllustrationDragonPasDeResultat />
       <h4>Encouragez vos participants à finaliser le test</h4>
       <p>
         Les résultats seront disponibles dès que les participants auront complété le test.<br /> Invitez-les à le finaliser.

@@ -16,7 +16,7 @@
 </script>
 
 <div class="composition" class:large>
-  <img class="illustration" src="/assets/images/homme-regardant-webinaire.avif" alt="Homme regardant un webinaire" />
+  <img class="illustration" src="/assets/images/homme-regardant-webinaire.avif" alt="" />
   <div class="annotation">
     <p class="fr-h5">+{statistiques?.démarchesDeSécurisationArrondies ?? 0}</p>
     <p class="texte-standard-md">organisations<br />accompagnées</p>

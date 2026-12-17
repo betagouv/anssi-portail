@@ -20,7 +20,7 @@
 
 <div class="badge">
   <div>
-    <img src="/assets/images/parcours-securisation/visuel-cyberdepart.svg" width="391" height="220" alt={titre} />
+    <img src="/assets/images/parcours-securisation/visuel-cyberdepart.svg" width="391" height="220" alt="" />
   </div>
   <div class="explications">
     <svelte:element this={`h${niveauTitre}`} class="fr-h6">{titre}</svelte:element>

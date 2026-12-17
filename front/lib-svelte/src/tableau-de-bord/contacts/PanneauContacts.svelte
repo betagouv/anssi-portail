@@ -20,7 +20,7 @@
   </p>
   {#if aucunRésultat}
     <div class="aucun-contact">
-      <IllustrationDragonPasDeResultat texteAlternatif="Aucun contact sectoriel trouvé" />
+      <IllustrationDragonPasDeResultat />
       <p class="texte-standard-md">{messageAucunRésultat}</p>
     </div>
   {:else}
