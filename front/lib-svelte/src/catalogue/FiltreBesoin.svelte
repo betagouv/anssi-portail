@@ -36,6 +36,7 @@
 <div class="conteneur-filtres">
   <FiltresCatalogue
     {filtres}
+    legende="Filtrer par besoin"
     elementActif={$rechercheParBesoin}
     onvaleurachangee={(valeur) => {
       $rechercheParBesoin = valeur as BesoinCyber;
