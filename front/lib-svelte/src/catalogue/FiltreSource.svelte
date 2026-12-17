@@ -54,9 +54,24 @@
     <span class="compte">{$nombreResultats.parSource[Source.ANSSI_TOUTES]}</span>
   </div>
   <fieldset>
+    <legend class="sr-only">Sources ANSSI</legend>
     <ChoixFiltreSource valeur={Source.CERTFR} libelle="CERT-FR" />
     <ChoixFiltreSource valeur={Source.INNOVATION_ANSSI} libelle="Innovation ANSSI" />
     <ChoixFiltreSource valeur={Source.ANSSI} libelle="ANSSI" />
   </fieldset>
   <ChoixFiltreSource valeur={Source.PARTENAIRES} libelle="Partenaires" />
 </fieldset>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
