@@ -33,7 +33,15 @@
     repliVisible = false;
     encart?.hidePopover?.();
   };
+
+  const fermeAvecÉchap = (evenement: KeyboardEvent) => {
+    if (evenement.key !== 'Escape' || evenement.defaultPrevented) return;
+    const ouvert = repliVisible || !!encart?.matches(':popover-open');
+    if (ouvert) fermeDialogue();
+  };
 </script>
+
+<svelte:window onkeydown={fermeAvecÉchap} />
 
 <div
   bind:this={encart}
