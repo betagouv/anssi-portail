@@ -56,7 +56,7 @@
   @use '../../../../../../assets/styles/responsive' as *;
 
   .tuiles-niveau {
-    --largeur-tuile: 12.5rem;
+    --largeur-tuile: 12rem;
     display: flex;
     gap: 24px;
     padding-top: 0.25rem;
@@ -68,7 +68,6 @@
     position: relative;
 
     @include a-partir-de(lg) {
-      --largeur-tuile: 200px;
       contain: inline-size;
       gap: 16px;
     }
@@ -91,7 +90,7 @@
 
       .plante {
         z-index: 2;
-        height: 11.25rem;
+        height: 10rem;
       }
 
       &.inactif {
@@ -133,7 +132,7 @@
         content: '';
         position: absolute;
         z-index: 0;
-        bottom: 94px;
+        bottom: 65px;
         border: 2px solid var(--border-plain-blue-france);
         left: 0;
         right: 0;

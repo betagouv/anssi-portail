@@ -51,7 +51,7 @@
   .conteneur-resultat {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
 
     h2 {
       margin: 0;
