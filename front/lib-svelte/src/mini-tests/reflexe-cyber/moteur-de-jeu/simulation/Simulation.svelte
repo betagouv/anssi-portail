@@ -268,7 +268,11 @@
       .défilement-évènements {
         display: grid;
         min-width: 0;
+        // Masque les évènements pendant leur défilement vertical. La marge intérieure, compensée par la marge
+        // extérieure, laisse la place au contour de focus (2px + 2px de décalage) des boutons placés en bas.
         overflow: hidden;
+        padding-bottom: 4px;
+        margin-bottom: -4px;
 
         .evenement {
           display: grid;
