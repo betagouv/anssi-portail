@@ -6,6 +6,7 @@ export const routesPagesConnectéesStatiques = [
   'campagne-de-sensibilisation',
   'ma-maturite',
   'tableau-de-bord',
+  'generateur-pssi',
 ] as const;
 
 const cheminsPagesConnecteesStatiques = new Set([

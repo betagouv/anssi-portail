@@ -123,6 +123,7 @@ export default defineConfig(({ command, mode }) => {
           exposition: 'src/main-exposition.ts',
           favoris: 'src/main-favoris.ts',
           financements: 'src/main-financements.ts',
+          'generateur-pssi': 'src/main-generateur-pssi.ts',
           guide: 'src/main-guide.ts',
           mesure: 'src/main-mesure.ts',
           module: 'src/main-module.ts',
