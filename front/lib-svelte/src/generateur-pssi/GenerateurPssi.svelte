@@ -6,6 +6,7 @@
   import Heros from '@ui/Heros.svelte';
 
   import NavigationEtapes from './composants/NavigationEtapes.svelte';
+  import EtapeGouvernance from './etapes/EtapeGouvernance.svelte';
   import EtapePerimetre from './etapes/EtapePerimetre.svelte';
   import { EtatPssi } from './etat/etatPssi.svelte';
   import { nombreÉtapes, titresÉtapes } from './referentiels/etapes';
@@ -63,6 +64,8 @@
 
       {#if état.étape === 1}
         <EtapePerimetre données={état.données} />
+      {:else if état.étape === 2}
+        <EtapeGouvernance {état} />
       {/if}
 
       <NavigationEtapes
