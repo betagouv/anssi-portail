@@ -4,20 +4,31 @@
 
   import Etapier from '@ui/Etapier.svelte';
   import Heros from '@ui/Heros.svelte';
+  import { détecteRendu } from '@utils/rendu.svelte';
 
+  import ApercuDocument from './apercu/ApercuDocument.svelte';
   import NavigationEtapes from './composants/NavigationEtapes.svelte';
+  import { résousCible, type CibleChamp } from './document/ciblesChamps';
+  import { créeModèleDocument } from './document/modeleDocument';
   import EtapeApprobation from './etapes/EtapeApprobation.svelte';
   import EtapeExigencesDocuments from './etapes/EtapeExigencesDocuments.svelte';
   import EtapeGouvernance from './etapes/EtapeGouvernance.svelte';
   import EtapeObjectifs from './etapes/EtapeObjectifs.svelte';
   import EtapePerimetre from './etapes/EtapePerimetre.svelte';
   import { EtatPssi } from './etat/etatPssi.svelte';
+  import type { NuméroÉtape } from './etat/etatPssi.types';
   import { nombreÉtapes, titresÉtapes } from './referentiels/etapes';
 
   const état = new EtatPssi();
+  const rendu = détecteRendu();
+
+  const documentPssi = $derived(créeModèleDocument(état.données));
 
   let enTêteFormulaire: HTMLDivElement | undefined = $state();
   let premièreÉtapeAffichée = true;
+  let changementDEtapeParApercu = false;
+  /** Étape vers laquelle l'aperçu défile : elle ne suit pas les changements d'étape provoqués par l'aperçu lui-même. */
+  let étapeApercu: NuméroÉtape = $state(1);
 
   const titreÉtapeSuivante = $derived(
     état.estDernièreÉtape ? '' : titresÉtapes[(état.étape + 1) as keyof typeof titresÉtapes]
@@ -25,16 +36,81 @@
 
   // À chaque changement d'étape, on ramène le haut du formulaire à l'écran et on y place le focus.
   $effect(() => {
-    void état.étape;
+    const étape = état.étape;
     if (premièreÉtapeAffichée) {
       premièreÉtapeAffichée = false;
       return;
     }
+    if (changementDEtapeParApercu) {
+      changementDEtapeParApercu = false;
+      return;
+    }
+    étapeApercu = étape;
     tick().then(() => {
       enTêteFormulaire?.scrollIntoView({ block: 'start' });
       enTêteFormulaire?.focus({ preventScroll: true });
     });
   });
+
+  const attendProchainAffichage = () => new Promise<void>((résout) => requestAnimationFrame(() => résout()));
+
+  /**
+   * Les composants web du design system gardent leur identifiant en propriété et le posent sur le champ interne :
+   * `getElementById` ne les voit pas, d'où la recherche sur la propriété `id` de tous les éléments.
+   */
+  const trouveChamp = (id: string): HTMLElement | undefined =>
+    document.getElementById(id) ??
+    [...document.querySelectorAll<HTMLElement>('*')].find((élément) => élément.id === id);
+
+  const contrôleFocalisable = (champ: HTMLElement): HTMLElement =>
+    (champ.shadowRoot ?? champ).querySelector<HTMLElement>('input, textarea, select, button') ?? champ;
+
+  const nombreMaximalDEssaisDeFocus = 30;
+  const nombreMaximalDImagesDAttente = 60;
+  const nombreDImagesStables = 3;
+
+  /** L'ouverture d'un accordéon est animée : on attend que sa hauteur ne bouge plus avant de faire défiler la page. */
+  const attendQueLaHauteurSeStabilise = async (élément: Element) => {
+    let hauteurPrécédente = -1;
+    let imagesStables = 0;
+    for (let image = 0; image < nombreMaximalDImagesDAttente && imagesStables < nombreDImagesStables; image++) {
+      await attendProchainAffichage();
+      const hauteur = élément.getBoundingClientRect().height;
+      imagesStables = hauteur === hauteurPrécédente ? imagesStables + 1 : 0;
+      hauteurPrécédente = hauteur;
+    }
+  };
+
+  /** Un champ d'un accordéon qui s'ouvre ou d'une modale qui se ferme n'est focalisable qu'après quelques images. */
+  const donneLeFocus = async (contrôle: HTMLElement) => {
+    for (let essai = 0; essai < nombreMaximalDEssaisDeFocus; essai++) {
+      await attendProchainAffichage();
+      contrôle.focus({ preventScroll: true });
+      if ((contrôle.getRootNode() as Document | ShadowRoot).activeElement === contrôle) return;
+    }
+  };
+
+  /** Un clic sur un élément à compléter de l'aperçu amène à son champ : bonne étape, accordéon ouvert, focus. */
+  const allerAuChamp = async (cible: CibleChamp) => {
+    const { id, étape } = résousCible(cible);
+    if (état.étape !== étape) {
+      changementDEtapeParApercu = true;
+      état.vaÀLÉtape(étape);
+    }
+    await tick();
+    const champ = trouveChamp(id);
+    if (!champ) return;
+    const boutonAccordéon = champ
+      .closest('.fr-accordion')
+      ?.querySelector<HTMLButtonElement>('.fr-accordion__btn[aria-expanded="false"]');
+    if (boutonAccordéon) {
+      boutonAccordéon.click();
+      await tick();
+      await attendQueLaHauteurSeStabilise(champ.closest('.fr-collapse') ?? champ);
+    }
+    await donneLeFocus(contrôleFocalisable(champ));
+    champ.scrollIntoView({ block: 'center' });
+  };
 </script>
 
 <Heros
@@ -47,56 +123,96 @@
 
 <div class="page">
   <DsfrContainer>
-    <div class="formulaire">
-      {#if état.estPremièreÉtape}
-        <p class="mention-legale texte-mention-xs">
-          Ce générateur n’a valeur ni d’avis juridique ni d’audit. Vous restez responsable de son contenu final, de sa
-          conformité et de son approbation par votre dirigeant.
-        </p>
-      {/if}
+    <div class="disposition">
+      <div class="formulaire">
+        {#if état.estPremièreÉtape}
+          <p class="mention-legale texte-mention-xs">
+            Ce générateur n’a valeur ni d’avis juridique ni d’audit. Vous restez responsable de son contenu final, de sa
+            conformité et de son approbation par votre dirigeant.
+          </p>
+        {/if}
 
-      <div class="entete-etape" tabindex="-1" bind:this={enTêteFormulaire}>
-        <Etapier
-          etapeCourante={état.étape}
-          nombreEtapes={nombreÉtapes}
-          titreEtapeCourante={titresÉtapes[état.étape]}
-          titreEtapeSuivante={titreÉtapeSuivante}
-          cacheTitreEtapeSuivante={état.estDernièreÉtape}
+        <div class="entete-etape" tabindex="-1" bind:this={enTêteFormulaire}>
+          <Etapier
+            etapeCourante={état.étape}
+            nombreEtapes={nombreÉtapes}
+            titreEtapeCourante={titresÉtapes[état.étape]}
+            titreEtapeSuivante={titreÉtapeSuivante}
+            cacheTitreEtapeSuivante={état.estDernièreÉtape}
+          />
+        </div>
+
+        {#if état.étape === 1}
+          <EtapePerimetre données={état.données} />
+        {:else if état.étape === 2}
+          <EtapeGouvernance {état} />
+        {:else if état.étape === 3}
+          <EtapeObjectifs {état} />
+        {:else if état.étape === 4}
+          <EtapeExigencesDocuments {état} />
+        {:else}
+          <EtapeApprobation données={état.données} />
+        {/if}
+
+        <NavigationEtapes
+          estDernièreÉtape={état.estDernièreÉtape}
+          estPremièreÉtape={état.estPremièreÉtape}
+          surPrécédente={() => état.étapePrécédente()}
+          surSuivante={() => état.étapeSuivante()}
         />
       </div>
 
-      {#if état.étape === 1}
-        <EtapePerimetre données={état.données} />
-      {:else if état.étape === 2}
-        <EtapeGouvernance {état} />
-      {:else if état.étape === 3}
-        <EtapeObjectifs {état} />
-      {:else if état.étape === 4}
-        <EtapeExigencesDocuments {état} />
-      {:else}
-        <EtapeApprobation données={état.données} />
+      {#if rendu.estBureau}
+        <aside class="apercu" aria-labelledby="titre-apercu">
+          <h2 id="titre-apercu" class="fr-h6">Aperçu de votre PSSI</h2>
+          <p class="aide-apercu texte-mention-xs">
+            Cliquez sur un élément à compléter dans l’aperçu pour accéder au champ correspondant dans le formulaire.
+          </p>
+          <ApercuDocument document={documentPssi} étape={étapeApercu} surChampÀCompléter={allerAuChamp} />
+        </aside>
       {/if}
-
-      <NavigationEtapes
-        estDernièreÉtape={état.estDernièreÉtape}
-        estPremièreÉtape={état.estPremièreÉtape}
-        surPrécédente={() => état.étapePrécédente()}
-        surSuivante={() => état.étapeSuivante()}
-      />
     </div>
   </DsfrContainer>
 </div>
 
 <style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
+
   .page {
     padding: 3rem 0 4.5rem;
+  }
+
+  .disposition {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    @include a-partir-de(lg) {
+      align-items: start;
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+    }
   }
 
   .formulaire {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    max-width: 42rem;
+    min-width: 0;
+  }
+
+  .apercu {
+    --hauteur-maximale-apercu: calc(100vh - 12rem);
+    position: sticky;
+    top: 1.5rem;
+
+    h2 {
+      margin: 0 0 0.5rem;
+    }
+  }
+
+  .aide-apercu {
+    margin: 0 0 1rem;
   }
 
   .mention-legale {
