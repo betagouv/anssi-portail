@@ -11,7 +11,7 @@
     requis?: boolean;
     sousTitre?: string;
     tailleMaximale?: number;
-    type?: 'text' | 'email';
+    type?: 'text' | 'email' | 'date';
     valeur?: string;
     statut?: 'default' | 'valid' | 'error' | 'info';
     oninput?: () => void;
