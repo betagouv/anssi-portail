@@ -34,6 +34,7 @@
     idÉlémentSélectionné = elements[index]?.id;
     if (lorsDuClic) {
       lorsDuClic(index);
+      return;
     }
     const ancre = elements[index].ancre;
     if (ancre) {

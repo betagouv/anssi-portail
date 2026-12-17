@@ -20,6 +20,7 @@
   // Non-reactive flag : supprime l'observateur pendant les scrolls programmatiques
   let scrollProgrammatique = false;
   let composant = $state<HTMLDivElement | undefined>(undefined);
+  let conteneurControle = $state<HTMLDivElement | undefined>(undefined);
   let observateurDIntersection: IntersectionObserver;
 
   const idInitial = () => {
@@ -33,9 +34,12 @@
   const sectionsDuComposant = () => composant?.querySelectorAll(selecteurSections);
   const ancreDeSection = (index: number) => elements[index].ancre ?? elements[index].id;
 
-  // Met à jour le hash sans déclencher de scroll navigateur
+  // Met à jour le hash sans navigation : une navigation vers le fragment donnerait le focus à la
+  // section portant cet id, et le contrôle segmenté perdrait le focus clavier
   const miseAJourHash = (index: number) => {
-    fragmentDeNavigation.changeSection(ancreDeSection(index), true);
+    const ancre = ancreDeSection(index);
+    fragmentDeNavigation.changeSection(ancre, false);
+    history.replaceState(history.state, '', `#${ancre}`);
   };
 
   // Scroll programmatique vers une section, avec suppression temporaire de l'observateur
@@ -55,6 +59,45 @@
     miseAJourHash(index);
     scrollVersSection(index, 'smooth');
   };
+
+  const sélecteurFocalisable =
+    'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  // Parcourt aussi le shadow DOM des web components et le contenu projeté dans leurs slots
+  const premierÉlémentFocalisable = (racine: Element | ShadowRoot): HTMLElement | undefined => {
+    const enfants =
+      racine instanceof HTMLSlotElement && racine.assignedElements().length > 0
+        ? racine.assignedElements({ flatten: true })
+        : Array.from(racine.children);
+    for (const enfant of enfants) {
+      if (enfant instanceof HTMLElement && enfant.matches(sélecteurFocalisable) && enfant.checkVisibility()) {
+        return enfant;
+      }
+      const trouvé = premierÉlémentFocalisable(enfant.shadowRoot ?? enfant);
+      if (trouvé) return trouvé;
+    }
+    return undefined;
+  };
+
+  // Le contrôle sert à aller à une section : Tab mène au premier élément focalisable de la section
+  // choisie, comme après un lien d'ancre, plutôt qu'au contenu de la première section
+  const tabulationVersLaSection = (evenement: KeyboardEvent) => {
+    if (evenement.key !== 'Tab' || evenement.shiftKey || evenement.altKey || evenement.ctrlKey || evenement.metaKey) {
+      return;
+    }
+    const section = sectionsDuComposant()?.[indexActif];
+    const cible = section ? premierÉlémentFocalisable(section) : undefined;
+    if (!cible) return;
+    evenement.preventDefault();
+    cible.focus();
+  };
+
+  $effect(() => {
+    if (!conteneurControle) return;
+    const conteneur = conteneurControle;
+    conteneur.addEventListener('keydown', tabulationVersLaSection);
+    return () => conteneur.removeEventListener('keydown', tabulationVersLaSection);
+  });
 
   const observeLesSections = () => {
     observateurDIntersection = new IntersectionObserver(
@@ -112,7 +155,7 @@
   });
 </script>
 
-<div class="conteneur">
+<div class="conteneur" bind:this={conteneurControle}>
   <ControleSegmente {elements} bind:idÉlémentSélectionné {fragmentDeNavigation} {lorsDuClic}></ControleSegmente>
 </div>
 <div bind:this={composant}>
