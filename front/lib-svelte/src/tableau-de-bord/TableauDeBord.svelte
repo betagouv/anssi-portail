@@ -2,7 +2,7 @@
   import { DsfrContainer } from '@lab-anssi/ui-kit';
 
   import { profilStore } from '@stores/profil.store';
-  import Lien from '@ui/Lien.svelte';
+  import LienHautDePage from '@ui/LienHautDePage.svelte';
 
   import AutresRessources from './AutresRessources.svelte';
   import Contacts from './contacts/Contacts.svelte';
@@ -29,7 +29,7 @@
 
       <AutresRessources />
 
-      <Lien libelle="Haut de page" href="#" taille="md" icone="arrow-up-fill" />
+      <LienHautDePage />
     </div>
   </DsfrContainer>
 </div>

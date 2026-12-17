@@ -4,6 +4,7 @@
 
   import ConteneurLarge from '@ui/ConteneurLarge.svelte';
   import Lien from '@ui/Lien.svelte';
+  import LienHautDePage from '@ui/LienHautDePage.svelte';
   import { détecteRendu } from '@utils/rendu.svelte';
 
   import Avertissements from './Avertissements.svelte';
@@ -136,7 +137,7 @@
   {:else}
     <TableauCorrespondancesExigences {chargement} exigences={$exigencesFiltrees.exigences} comparaison={mode} />
   {/if}
-  <Lien libelle="Haut de page" href="#" taille="md" icone="arrow-up-fill" />
+  <LienHautDePage />
 </ConteneurLarge>
 
 <style lang="scss">
