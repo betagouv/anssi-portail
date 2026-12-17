@@ -10,8 +10,32 @@
 
   let { niveauCourant, defilementAutomatique = true, urlBase = '' }: Props = $props();
   let conteneur: HTMLDivElement | undefined = $state();
+  let glissement: { idPointeur: number; origineX: number; défilementInitial: number } | undefined = $state();
 
   const indexNiveauCourant = $derived(niveauxMaturite.findIndex((niveau) => niveau.id === niveauCourant.id));
+
+  function commenceGlissement(événement: PointerEvent & { currentTarget: HTMLDivElement }) {
+    const carrousel = événement.currentTarget;
+    if (événement.pointerType !== 'mouse' || événement.button !== 0 || carrousel.scrollWidth <= carrousel.clientWidth) {
+      return;
+    }
+
+    événement.preventDefault();
+    carrousel.setPointerCapture(événement.pointerId);
+    glissement = {
+      idPointeur: événement.pointerId,
+      origineX: événement.clientX,
+      défilementInitial: carrousel.scrollLeft,
+    };
+  }
+
+  function déplaceCarrousel(événement: PointerEvent & { currentTarget: HTMLDivElement }) {
+    if (glissement?.idPointeur !== événement.pointerId) return;
+    événement.currentTarget.scrollTo({
+      left: glissement.défilementInitial + glissement.origineX - événement.clientX,
+      behavior: 'instant',
+    });
+  }
 
   $effect(() => {
     const carrousel = conteneur;
@@ -33,7 +57,20 @@
   });
 </script>
 
-<div class="tuiles-niveau" bind:this={conteneur}>
+<!-- svelte-ignore a11y_no_noninteractive_tabindex (Permet de faire défiler la région au clavier.) -->
+<div
+  class="tuiles-niveau"
+  class:glissement-en-cours={!!glissement}
+  role="region"
+  aria-label="Niveaux de maturité"
+  tabindex="0"
+  bind:this={conteneur}
+  onpointerdown={commenceGlissement}
+  onpointermove={déplaceCarrousel}
+  onlostpointercapture={(événement) => {
+    if (glissement?.idPointeur === événement.pointerId) glissement = undefined;
+  }}
+>
   {#each niveauxMaturite as niveau, index (index)}
     <div
       class="tuile-niveau"
@@ -46,8 +83,13 @@
         class="plante"
         src="{urlBase}/assets/images/test-maturite/niveaux/{niveau.id}.svg"
         alt="Niveau de maturité"
+        draggable="false"
       />
-      <img alt="" src="{urlBase}/assets/images/coche-ronde{index > indexNiveauCourant ? '-inactive' : `-active`}.svg" />
+      <img
+        alt=""
+        src="{urlBase}/assets/images/coche-ronde{index > indexNiveauCourant ? '-inactive' : `-active`}.svg"
+        draggable="false"
+      />
     </div>
   {/each}
 </div>
@@ -66,6 +108,16 @@
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     position: relative;
+
+    @media (any-pointer: fine) {
+      cursor: grab;
+    }
+
+    &.glissement-en-cours {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      user-select: none;
+    }
 
     @include a-partir-de(lg) {
       contain: inline-size;
