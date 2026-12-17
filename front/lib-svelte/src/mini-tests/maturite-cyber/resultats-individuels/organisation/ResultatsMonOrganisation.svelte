@@ -9,13 +9,12 @@
 
   interface Props {
     dateRealisation?: Date;
-    defilementAutomatique?: boolean;
     idNiveau: IdNiveau;
     mode?: 'autonome';
     urlBase?: string;
   }
 
-  let { dateRealisation, defilementAutomatique = true, idNiveau, mode, urlBase = '' }: Props = $props();
+  let { dateRealisation, idNiveau, mode, urlBase = '' }: Props = $props();
 
   const niveauCourant = $derived(niveauxMaturite.find((niveau) => niveau.id === idNiveau) || niveauxMaturite[0]);
   const dateFormatée = $derived(
@@ -35,7 +34,7 @@
       {/if}
       <h2 class="fr-h4">Niveau de maturité le plus proche</h2>
     </div>
-    <TuilesMaturite {niveauCourant} {defilementAutomatique} {urlBase} />
+    <TuilesMaturite {niveauCourant} {urlBase} />
     <p>
       {niveauCourant.description}
       <Lien href={`${urlBase}/niveaux-maturite`} neutre libelle="En savoir plus sur les niveaux"></Lien>

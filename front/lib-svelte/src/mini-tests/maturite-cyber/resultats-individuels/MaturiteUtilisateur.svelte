@@ -25,6 +25,5 @@
   <ResultatsTestMaturite
     dateRealisation={new Date(dernierRésultatTest.dateRealisation)}
     idNiveau={dernierRésultatTest.idNiveau}
-    defilementAutomatique={false}
   />
 {/if}

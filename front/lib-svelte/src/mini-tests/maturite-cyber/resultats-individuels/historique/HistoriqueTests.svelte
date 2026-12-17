@@ -47,7 +47,6 @@
   </dsfr-container>
   <ResultatsMonOrganisation
     dateRealisation={new Date(résultatTestSelectionné.dateRealisation)}
-    defilementAutomatique={false}
     idNiveau={résultatTestSelectionné.niveau}
   />
 {:else}
