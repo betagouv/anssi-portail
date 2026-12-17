@@ -74,6 +74,10 @@
   }}
 />
 
+{#if aConsultéLesExigences}
+  <PopoverLienVersParcoursComplet />
+{/if}
+
 <NavigationTertiaire {liens} centré bind:lienActif />
 
 <hr />
@@ -89,10 +93,6 @@
 {/if}
 {#if estServeur || lienActif === '#documentation'}
   <DocumentationNis2 />
-{/if}
-
-{#if aConsultéLesExigences}
-  <PopoverLienVersParcoursComplet />
 {/if}
 
 <style lang="scss">

@@ -142,6 +142,12 @@
     {/snippet}
   </Heros>
 
+  {#if guidesAyantUnPopoverParcoursAllégé.has(guide.id)}
+    <PopoverLienVersParcoursAllégé />
+  {:else if guidesAyantUnPopoverParcoursComplet.has(guide.id)}
+    <PopoverLienVersParcoursComplet />
+  {/if}
+
   <div class="sommaire sommaire-replie">
     <dsfr-side-menu
       active-item={itemMenuActif}
@@ -215,11 +221,6 @@
       </div>
     </div>
   </dsfr-container>
-  {#if guidesAyantUnPopoverParcoursAllégé.has(guide.id)}
-    <PopoverLienVersParcoursAllégé />
-  {:else if guidesAyantUnPopoverParcoursComplet.has(guide.id)}
-    <PopoverLienVersParcoursComplet />
-  {/if}
 {:else if !chargementEnCours}
   <dsfr-container>
     <div class="non-trouve">
