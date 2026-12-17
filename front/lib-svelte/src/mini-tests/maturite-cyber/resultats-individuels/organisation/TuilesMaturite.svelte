@@ -77,7 +77,7 @@
       <img
         class="plante"
         src="{urlBase}/assets/images/test-maturite/niveaux/{niveau.id}.svg"
-        alt="Niveau de maturité"
+        alt=""
         draggable="false"
       />
       <img

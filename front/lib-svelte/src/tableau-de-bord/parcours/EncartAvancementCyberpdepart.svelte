@@ -84,7 +84,7 @@
     <img
       loading="lazy"
       src="/assets/images/parcours-securisation/six-modules-dont-premier-termine.svg"
-      alt="modules du programme complet"
+      alt="Parcours complet&nbsp;: module Cyberdépart terminé, 5 modules restants"
     />
   </div>
 {/if}

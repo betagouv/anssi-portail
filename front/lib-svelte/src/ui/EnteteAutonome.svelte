@@ -8,7 +8,12 @@
 
 <div class="entete-principale">
   <a href={urlBase}>
-    <img src={`${urlBase}/assets/images/marianne-dark.svg`} class="marianne" alt="Marianne" crossorigin="anonymous" />
+    <img
+      src={`${urlBase}/assets/images/marianne-dark.svg`}
+      class="marianne"
+      alt="Retour à l’accueil du site MesServicesCyber - République Française"
+      crossorigin="anonymous"
+    />
   </a>
   <a href="https://cyber.gouv.fr" aria-label="Site de l’ANSSI">
     <img class="logo-anssi" src={`${urlBase}/assets/images/logo-anssi.svg`} alt="" crossorigin="anonymous" />

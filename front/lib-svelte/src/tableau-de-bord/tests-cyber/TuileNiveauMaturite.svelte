@@ -23,7 +23,7 @@
 </script>
 
 <div class="tuile-niveau">
-  <img class="plante" src="/assets/images/test-maturite/niveaux/{niveau}.svg" alt="Niveau de maturité" />
+  <img class="plante" src="/assets/images/test-maturite/niveaux/{niveau}.svg" alt="" />
   <h4 class="fr-h6">{niveauCourant.label}</h4>
   <p class="texte-mention-xs">Comme {pourcentageNiveauCourant}&nbsp;% des organisations ayant réalisé le test.</p>
 </div>
