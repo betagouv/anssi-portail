@@ -196,7 +196,7 @@
           {@html descriptionAspetisee}
 
           <div class="grille-cartes">
-            <img src={guide.illustration.grande} width="354" height="250" alt="Capture d’écran" />
+            <img src={guide.illustration.grande} width="354" height="250" alt="" />
           </div>
 
           <BoutonsDocumentsGuide {guide} autoriseMultiple />

@@ -33,7 +33,7 @@
 
 <a href="#historique/{résultatTest.id}" class="carte">
   <div class="illustration-niveau">
-    <img class="plante" src="/assets/images/test-maturite/niveaux/{résultatTest.niveau}.svg" alt="Niveau de maturité" />
+    <img class="plante" src="/assets/images/test-maturite/niveaux/{résultatTest.niveau}.svg" alt="" />
   </div>
   <span class="date">{dateFormatee}</span>
   <h3>{libelleNiveau}</h3>
