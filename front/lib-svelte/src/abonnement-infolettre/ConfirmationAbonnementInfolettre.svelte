@@ -19,7 +19,7 @@
     <Alerte baliseTitre="h2" type="succès" taille="sm" titre="Merci&#8239;!">
       Votre inscription à la newsletter MesServicesCyber a bien été prise en compte.
     </Alerte>
-    <img src="/assets/images/dragon-coeur-entier.svg" width="340" height="255" alt="Le dragon vous remercie" />
+    <img src="/assets/images/dragon-coeur-entier.svg" width="340" height="255" alt="" />
     <div class="lien">
       <Lien libelle="Accéder à la page d’accueil" href="/" apparence="bouton" type="secondaire" />
     </div>

@@ -16,7 +16,6 @@
   type TestsCyber = {
     id: IdMiniTest;
     icone: string;
-    altIcone: string;
     couleurIcone: 'green-bourgeon' | 'pink-macaron' | 'blue-cumulus' | 'purple-glycine' | 'yellow-moutarde';
     lien: string;
     libelléLien: string;
@@ -26,7 +25,6 @@
     {
       id: 'maturité',
       icone: 'plante',
-      altIcone: 'Plante',
       couleurIcone: 'green-bourgeon',
       lien: '/test-maturite',
       libelléLien: 'Quelle est la maturité cyber de votre organisation\u00a0?',
@@ -34,7 +32,6 @@
     {
       id: 'vraiFaux',
       icone: 'emoticone-penseur',
-      altIcone: 'Émoticône penseur',
       couleurIcone: 'pink-macaron',
       lien: '/vrai-faux',
       libelléLien: 'Cyber\u00ADattaques\u00a0: saurez-vous démêler le vrai du faux\u00a0?',
@@ -42,7 +39,6 @@
     {
       id: 'exposition',
       icone: 'emoticone-anxieux-sueur',
-      altIcone: 'Émoticône anxieux en sueur',
       couleurIcone: 'blue-cumulus',
       lien: '/exposition',
       libelléLien: 'Quels types de cyber\u00ADattaques peuvent cibler mon organisation\u00a0?',
@@ -50,7 +46,6 @@
     {
       id: 'réflexesCyber',
       icone: 'emoticone-alerte',
-      altIcone: 'Émoticône alerte',
       couleurIcone: 'purple-glycine',
       lien: '/reflexes-cyber-en-ligne',
       libelléLien: 'Comment réagirez-vous en cas de cyberattaque\u00a0?',
@@ -58,7 +53,6 @@
     {
       id: 'hameçonnage',
       icone: 'canne-a-peche',
-      altIcone: 'Canne à pêche',
       couleurIcone: 'yellow-moutarde',
       lien: '/hameconnage',
       libelléLien: 'Hame\u00ADçonnage\u00a0: saurez-vous distinguer le mail légitime du faux\u00a0?',
@@ -93,7 +87,7 @@
               <span class="sr-only">mini-test non réalisé</span>
             </div>
           {/if}
-          <img src={`/assets/icones/${test.icone}.avif`} alt={test.altIcone} class={`fond-${test.couleurIcone}`} />
+          <img src={`/assets/icones/${test.icone}.avif`} alt="" class={`fond-${test.couleurIcone}`} />
           <Lien href={test.lien} libelle={test.libelléLien} />
         </li>
       {/each}

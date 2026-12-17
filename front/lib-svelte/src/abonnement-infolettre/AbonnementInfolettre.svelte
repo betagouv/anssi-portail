@@ -58,7 +58,7 @@
             Un e-mail de confirmation vous a été envoyé. Consultez votre boîte de réception pour confirmer votre
             abonnement à la newsletter.
           </Alerte>
-          <img src="/assets/images/dragon-coeur-entier.svg" width="340" height="255" alt="Le dragon vous remercie" />
+          <img src="/assets/images/dragon-coeur-entier.svg" width="340" height="255" alt="" />
           <div class="lien">
             <Lien
               apparence="bouton"

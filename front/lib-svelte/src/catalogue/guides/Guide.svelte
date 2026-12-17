@@ -225,7 +225,7 @@
     <div class="non-trouve">
       <h1>Guide introuvable</h1>
       <p>Le guide demandé n’a pas pu être trouvé.</p>
-      <IllustrationDragonPasDeResultat texteAlternatif="Guide introuvable" />
+      <IllustrationDragonPasDeResultat />
     </div>
   </dsfr-container>
 {/if}

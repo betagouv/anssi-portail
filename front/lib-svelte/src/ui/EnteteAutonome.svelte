@@ -11,7 +11,7 @@
     <img src={`${urlBase}/assets/images/marianne-dark.svg`} class="marianne" alt="Marianne" crossorigin="anonymous" />
   </a>
   <a href="https://cyber.gouv.fr" aria-label="Site de l’ANSSI">
-    <img class="logo-anssi" src={`${urlBase}/assets/images/logo-anssi.svg`} alt="Logo ANSSI" crossorigin="anonymous" />
+    <img class="logo-anssi" src={`${urlBase}/assets/images/logo-anssi.svg`} alt="" crossorigin="anonymous" />
   </a>
   <a href={urlBase} class="titre-msc" aria-label="Site MesServicesCyber">
     <div class="titre-site-msc">

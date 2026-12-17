@@ -12,7 +12,7 @@
 
 <Tuile {titre} niveauTitre={2}>
   {#snippet illustration()}
-    <img src={`/assets/images/${image}.svg`} width="96" height="96" alt={titre} />
+    <img src={`/assets/images/${image}.svg`} width="96" height="96" alt="" />
   {/snippet}
   {#snippet description()}
     <span class="mesure fr-h2">{mesure}</span>

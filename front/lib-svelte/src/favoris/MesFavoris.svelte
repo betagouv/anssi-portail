@@ -33,7 +33,7 @@
   <div class="favoris">
     {#if $itemsCatalogueEnFavori.length === 0}
       <div class="contenu-sans-favoris">
-        <IllustrationDragonPasDeResultat texteAlternatif="Aucun favori sauvegardé" />
+        <IllustrationDragonPasDeResultat />
         <h2>Ajoutez vos services et ressources favoris et partagez-les facilement au sein de votre organisation.</h2>
         <Lien href="/catalogue" apparence="bouton" taille="lg" libelle="Explorer le catalogue"></Lien>
       </div>

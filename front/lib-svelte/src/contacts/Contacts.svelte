@@ -118,7 +118,7 @@
     {:else}
       <div class="aucun-resultat">
         <NoteInformation />
-        <img src="/assets/images/contacts-resultat-vide.svg" width="188" height="171" alt="Aucun résultat" />
+        <img src="/assets/images/contacts-resultat-vide.svg" width="188" height="171" alt="" />
         <p class="invite">Sélectionnez une région ou un secteur d’activité depuis le menu de filtres.</p>
       </div>
     {/if}

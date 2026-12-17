@@ -22,12 +22,7 @@
     élargi
   >
     {#snippet illustration()}
-      <img
-        src="/assets/images/trois-mains-croisees.svg"
-        width={tailleImage}
-        height={tailleImage}
-        alt="Contacts cyber"
-      />
+      <img src="/assets/images/trois-mains-croisees.svg" width={tailleImage} height={tailleImage} alt="" />
     {/snippet}
   </Tuile>
   <Tuile
@@ -38,7 +33,7 @@
     élargi
   >
     {#snippet illustration()}
-      <img src="/assets/images/coche-rouge-dans-cercle-bleu.svg" alt="Prestataires qualifiés et labellisés" />
+      <img src="/assets/images/coche-rouge-dans-cercle-bleu.svg" alt="" />
     {/snippet}
   </Tuile>
   <Tuile
@@ -49,7 +44,7 @@
     élargi
   >
     {#snippet illustration()}
-      <img src="/assets/images/piles-de-pieces.svg" width={tailleImage} height={tailleImage} alt="Financements cyber" />
+      <img src="/assets/images/piles-de-pieces.svg" width={tailleImage} height={tailleImage} alt="" />
     {/snippet}
   </Tuile>
 </lab-anssi-carrousel-tuiles>

@@ -109,7 +109,7 @@
         <div class="anneau">
           <AnneauProgression actuel={nombreMesuresPrisesEnCompte} max={cibleBadge} />
         </div>
-        <img loading="lazy" src={`/assets/images/parcours-securisation/${nomLogo}`} alt="logo cyberdépart" />
+        <img loading="lazy" src={`/assets/images/parcours-securisation/${nomLogo}`} alt="" />
         {#if cibleAtteinte}
           <BoutonPartageBadgeCyberdepart taille="sm" typeDuBouton="secondaire" />
           <BoutonTelechargementVisuels taille="sm" />

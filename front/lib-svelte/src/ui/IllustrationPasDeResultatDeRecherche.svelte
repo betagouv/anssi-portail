@@ -1,7 +1,7 @@
 <script lang="ts">
 </script>
 
-<img src="/assets/images/homme-cherchant-avec-loupe.svg" alt="Aucun résultat" class="taille" />
+<img src="/assets/images/homme-cherchant-avec-loupe.svg" alt="" class="taille" />
 
 <style lang="scss">
   .taille {

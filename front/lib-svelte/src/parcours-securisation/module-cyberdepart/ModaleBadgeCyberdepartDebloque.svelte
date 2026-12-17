@@ -17,12 +17,7 @@
 
 <Modale bind:estOuverte {surFermeture} titre="🎉 Bravo, vous avez pris votre Cyberdépart">
   <div class="corps">
-    <img
-      src="/assets/images/parcours-securisation/visuel-cyberdepart.svg"
-      width="560"
-      height="320"
-      alt="Visuel Cyberdépart"
-    />
+    <img src="/assets/images/parcours-securisation/visuel-cyberdepart.svg" width="560" height="320" alt="" />
     <p class="texte-standard-md">
       {sujet} témoigne de l’engagement de votre organisation dans une démarche de sécurisation, au travers de premières actions
       mises en place pour réduire les risques cyber les plus fréquents.

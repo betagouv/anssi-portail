@@ -11,10 +11,7 @@
 
 <EncartParcours variante="complet" {avantages} titre="Engagez votre organisation dans une démarche cyber complète">
   {#snippet visuel()}
-    <img
-      src="/assets/images/connexion/animation/parcours-complet.avif"
-      alt="Personne commençant son parcours complet"
-    />
+    <img src="/assets/images/connexion/animation/parcours-complet.avif" alt="" />
   {/snippet}
 </EncartParcours>
 

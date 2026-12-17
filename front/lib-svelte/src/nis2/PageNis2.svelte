@@ -47,7 +47,7 @@
     Directive <MotEnExergue motif="cercle">NIS 2</MotEnExergue>
   {/snippet}
   {#snippet illustration()}
-    <img src="/assets/images/nis2-noir.svg" alt="NIS2" />
+    <img src="/assets/images/nis2-noir.svg" alt="" />
   {/snippet}
   {#snippet actions()}
     <Lien
