@@ -140,31 +140,25 @@
         }
       }
     }
+    // Les sources de l'encart suivent les points de rupture sm et lg (voir le <picture> de securite.html)
     img.encart-homologation {
       width: 100%;
 
-      &.encart-tablette,
-      &.encart-desktop {
-        display: none;
-      }
-
       @include a-partir-de(sm) {
-        &.encart-tablette {
-          display: block;
-        }
-        &.encart-mobile {
-          display: none;
-        }
+        display: block;
       }
-      @include a-partir-de(lg) {
-        &.encart-desktop {
-          display: block;
-        }
-        &.encart-tablette,
-        &.encart-mobile {
-          display: none;
-        }
-      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
   }
 }
