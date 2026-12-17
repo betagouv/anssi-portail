@@ -108,6 +108,14 @@
 
   // Gestion du chargement
   let chargement = $state(false);
+
+  const annonceNombreDeRésultats = $derived.by(() => {
+    if (chargement) return '';
+    const nombre = élémentsDuCatalogue.length;
+    if (nombre === 0) return 'Aucun résultat trouvé';
+    return nombre === 1 ? '1 résultat' : `${nombre} résultats`;
+  });
+
   onMount(async () => {
     monté = true;
     try {
@@ -184,6 +192,8 @@
     </div>
   {/if}
 
+  <p class="annonce-resultats" role="status">{annonceNombreDeRésultats}</p>
+
   <div class="grille">
     <FiltresBureau filtreActif={$recherches.filtreActif}>
       {#snippet avantEntete()}
@@ -223,6 +233,18 @@
 </dsfr-container>
 
 <style lang="scss">
+  .annonce-resultats {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .contenu-section {
     flex-direction: column;
   }
