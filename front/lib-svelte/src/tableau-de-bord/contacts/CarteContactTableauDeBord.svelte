@@ -10,7 +10,7 @@
 </script>
 
 <div class="carte-contact">
-  <p class="texte-article-lg">{titre}</p>
+  <h3 class="texte-article-lg">{titre}</h3>
   <div class="informations">
     {@render children()}
   </div>
@@ -25,9 +25,10 @@
     border: 1px solid var(--border-default-grey);
     box-sizing: border-box;
 
-    p {
+    h3 {
       margin-bottom: 0;
       font-weight: bold;
+      color: inherit;
     }
 
     .informations {
