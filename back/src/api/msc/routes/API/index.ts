@@ -85,9 +85,7 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
 
   enregistreRoute('/statistiques', ressourceStatistiques(configurationServeur));
 
-  if (configurationServeur.adaptateurEnvironnement.fonctionnalites.observatoire()) {
-    enregistreRoute('/observatoire', ressourceObservatoire(configurationServeur));
-  }
+  enregistreRoute('/observatoire', ressourceObservatoire(configurationServeur));
 
   enregistreRoute('/repartition-resultats-test', ressourceRepartitionDesResultatsDeTest(configurationServeur));
 

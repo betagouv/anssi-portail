@@ -325,9 +325,7 @@ export const fauxAdaptateurEnvironnement: AdaptateurEnvironnement = {
     url: () => 'https://demo.monaidecyber.fr',
     duréeCacheStatistiques: () => CINQ_MINUTES,
   },
-  fonctionnalites: {
-    observatoire: () => true,
-  },
+  fonctionnalites: undefined,
   appEnv: () => 'local',
   nodeEnv: () => 'developpement',
   rechercheEntreprise: {

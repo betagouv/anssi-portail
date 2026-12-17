@@ -52,7 +52,5 @@ export const enregistreLesRoutesStatiques = (app: Express, configurationServeur:
 
   routesStatiques.forEach((page) => enregistreRoute(`/${page}`, ressourcePagesJekyll(configurationServeur, page)));
 
-  if (configurationServeur.adaptateurEnvironnement.fonctionnalites.observatoire()) {
-    enregistreRoute('/observatoire', ressourcePagesJekyll(configurationServeur, 'observatoire'));
-  }
+  enregistreRoute('/observatoire', ressourcePagesJekyll(configurationServeur, 'observatoire'));
 };

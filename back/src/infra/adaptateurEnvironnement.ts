@@ -90,9 +90,7 @@ type AdaptateurEnvironnement = {
     url: () => string;
     duréeCacheStatistiques: () => Temporal.Duration;
   };
-  fonctionnalites: {
-    observatoire: () => boolean;
-  };
+  fonctionnalites: undefined;
   rechercheEntreprise: {
     apiUrl: () => string;
   };
@@ -291,9 +289,7 @@ const adaptateurEnvironnement: AdaptateurEnvironnement = {
     duréeCacheStatistiques: () =>
       duréeEnSecondes(process.env.MON_AIDE_CYBER_DUREE_CACHE_STATISTIQUES_EN_SECONDES, CINQ_MINUTES),
   },
-  fonctionnalites: {
-    observatoire: () => process.env.FEATURE_FLAG_OBSERVATOIRE === 'true',
-  },
+  fonctionnalites: undefined,
   rechercheEntreprise: {
     apiUrl: () => {
       const valeur = process.env.RECHERCHE_ENTREPRISE_API_URL;
