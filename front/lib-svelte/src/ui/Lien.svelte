@@ -48,6 +48,7 @@
 
   const hasIcon = $derived(!!icone);
   const iconPlace = $derived(iconeADroite ? 'right' : 'left');
+  const titreDuLien = $derived(titre ?? (blank ? `${libelle} - nouvelle fenêtre` : undefined));
 
   const kind = $derived(
     type
@@ -91,6 +92,7 @@
     icon-place={iconPlace}
     {id}
     label={libelle}
+    title={titreDuLien}
     neutral={neutre}
     size={taille}
     use:clic={auClic}
@@ -101,7 +103,7 @@
 {:else}
   <dsfr-button
     label={libelle}
-    title={titre}
+    title={titreDuLien}
     size={taille}
     has-icon={hasIcon}
     icon={icone}
