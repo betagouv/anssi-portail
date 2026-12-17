@@ -46,6 +46,15 @@ export class TitreDArticle implements FournisseurDeTitre {
   }
 }
 
+export class TitreDItemCyber implements FournisseurDeTitre {
+  constructor(private readonly résolveurDePage: RésolveurDePage) {}
+
+  async titre(route: string) {
+    const item = await this.résolveurDePage.itemsCyber(route);
+    return item?.titreHtml;
+  }
+}
+
 export class AdaptateurTitre implements AdaptateurDom {
   constructor(private readonly fournisseurs: FournisseurDeTitre[]) {}
 

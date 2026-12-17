@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ChargeurContacts } from '@infra/enrichissement/chargementProprietes/chargeurContacts.js';
 import { RésolveurDePage } from '@infra/enrichissement/resolveurDePage.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
+import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
 
 import { EntrepôtArticleMémoire } from '../../../persistance/entrepotArticleMemoire.js';
 import { EntrepotFinancementMemoire } from '../../../persistance/entrepotFinancementMemoire.js';
@@ -12,7 +13,12 @@ import { EntrepotGuideMemoire } from '../../../persistance/entrepotGuideMemoire.
 describe('Le chargeur de props des contacts', () => {
   const entrepôtContact = new EntrepôtContactStatique();
   const chargeur = new ChargeurContacts(
-    new RésolveurDePage(new EntrepotGuideMemoire(), new EntrepotFinancementMemoire(), new EntrepôtArticleMémoire()),
+    new RésolveurDePage(
+      new EntrepotGuideMemoire(),
+      new EntrepotFinancementMemoire(),
+      new EntrepôtArticleMémoire(),
+      new EntrepôtItemsCyberStatique()
+    ),
     entrepôtContact
   );
   const dom = new JSDOM('');

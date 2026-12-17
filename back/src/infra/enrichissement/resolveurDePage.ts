@@ -2,13 +2,16 @@ import { Article } from '@metier/blog/article.js';
 import { EntrepôtArticle } from '@metier/blog/entrepotArticle.js';
 import { EntrepotFinancement } from '@metier/entrepotFinancement.js';
 import { EntrepotGuide } from '@metier/entrepotGuide.js';
+import type { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
+import type { ItemCyber } from '@metier/items-cyber/itemCyber.js';
 import { CodeRégion, estCodeRegion } from '@metier/referentielRegions.js';
 
 export class RésolveurDePage {
   constructor(
     private readonly entrepotGuide: EntrepotGuide,
     private readonly entrepôtFinancement: EntrepotFinancement,
-    private readonly entrepôtArticle: EntrepôtArticle
+    private readonly entrepôtArticle: EntrepôtArticle,
+    private readonly entrepôtItemsCyber: EntrepôtItemsCyber
   ) {}
 
   async guide(routeDemandée: string) {
@@ -40,5 +43,28 @@ export class RésolveurDePage {
     if (routeDemandée.match(/\/kit-relais/)) {
       return this.entrepôtArticle.kitRelais();
     }
+  }
+
+  async itemsCyber(routeDemandée: string): Promise<ItemCyber | undefined> {
+    const chemin = routeDemandée.split('?', 1)[0];
+    const fiche = chemin.match(/^\/(services|ressources)\/([^/?]+)\/?$/i);
+    if (!fiche) return;
+
+    const [, collection, segment] = fiche;
+    let nom: string;
+    try {
+      nom = decodeURIComponent(segment);
+    } catch {
+      return;
+    }
+
+    const item = await this.entrepôtItemsCyber.parNom(nom);
+    if (!item) return;
+
+    const typologieCompatible =
+      collection.toLowerCase() === 'services'
+        ? item.typologie === 'service'
+        : item.typologie === 'outil' || item.typologie === 'contenu';
+    return typologieCompatible ? item : undefined;
   }
 }
