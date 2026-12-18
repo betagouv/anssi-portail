@@ -19,6 +19,7 @@ import ItemCyber from '../../src/catalogue/items-cyber/ItemCyber.svelte';
 import ConseilsCyber from '../../src/conseils-cyber/ConseilsCyber.svelte';
 import Contacts from '../../src/contacts/Contacts.svelte';
 import Financements from '../../src/financements/Financements.svelte';
+import MiniTests from '../../src/mini-tests/MiniTests.svelte';
 
 const métadonnées = (route: string): MétadonnéesSeo => ({
   url: new URL('https://example.test' + route),
@@ -86,6 +87,15 @@ describe('Les données structurées rendues côté serveur', () => {
     const [page, , liste] = lisScripts(head);
     expect(page['@type']).toBe('CollectionPage');
     expect(liste).toMatchObject({ '@type': 'ItemList', numberOfItems: 1, itemListElement: [{ name: item.nom }] });
+  });
+
+  it('déclare les cinq mini-tests', () => {
+    const { head, body } = render(MiniTests, { context: contexte('/faire-le-test') });
+    const titres = [...body.matchAll(/<dsfr-card\b[^>]*\btitle="([^"]*)"/g)].map(([, titre]) => titre);
+    expect(titres).toHaveLength(5);
+    expect(titres.every((titre) => !titre.includes('&amp;'))).toBe(true);
+    expect(titres[1]).toBe('Cyber\u00ADattaques\u00a0: saurez-vous démêler le vrai du faux\u00a0?');
+    expect(lisScripts(head).find((donnée) => donnée['@type'] === 'ItemList')).toMatchObject({ numberOfItems: 5 });
   });
 
   const guide = {
