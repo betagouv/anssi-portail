@@ -13,6 +13,7 @@ export const composantsAutorisés: string[] = [
   'pied-de-page',
   'connexion',
   'inscription',
+  'maintenance',
   'entreprises',
   'associations',
   'collectivites',

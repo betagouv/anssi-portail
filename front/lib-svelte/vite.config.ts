@@ -80,6 +80,7 @@ export default defineConfig(({ command, mode }) => {
           inscription: 'src/main-inscription.ts',
           '403': 'src/main-403.ts',
           '404': 'src/main-404.ts',
+          maintenance: 'src/main-maintenance.ts',
           'abonnement-infolettre': 'src/main-abonnement-infolettre.ts',
           'apres-authentification': 'src/main-apres-authentification.ts',
           article: 'src/main-article.ts',
