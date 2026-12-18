@@ -5,6 +5,8 @@
   import Bouton from '@ui/Bouton.svelte';
   import Etapier from '@ui/Etapier.svelte';
   import Heros from '@ui/Heros.svelte';
+  import { toasterStore } from '@ui/toasts/toaster.store';
+  import Toaster from '@ui/toasts/Toaster.svelte';
   import { détecteRendu } from '@utils/rendu.svelte';
 
   import ApercuDocument from './apercu/ApercuDocument.svelte';
@@ -28,6 +30,7 @@
 
   let enTêteFormulaire: HTMLDivElement | undefined = $state();
   let modaleApercuOuverte = $state(false);
+  let téléchargementEnCours = $state(false);
   let premièreÉtapeAffichée = true;
   let changementDEtapeParApercu = false;
   /** Étape vers laquelle l'aperçu défile : elle ne suit pas les changements d'étape provoqués par l'aperçu lui-même. */
@@ -67,6 +70,25 @@
 
   const contrôleFocalisable = (champ: HTMLElement): HTMLElement =>
     (champ.shadowRoot ?? champ).querySelector<HTMLElement>('input, textarea, select, button') ?? champ;
+
+  /** Le générateur de fichier n'est chargé qu'au premier téléchargement : il n'alourdit pas l'affichage de la page. */
+  const téléchargeLeDocument = async () => {
+    if (téléchargementEnCours) return;
+    téléchargementEnCours = true;
+    try {
+      const { créeDocx, nomFichierDocx, typeMimeDocx } = await import('./docx/genereDocx');
+      const { téléchargeFichier } = await import('./docx/telechargement');
+      téléchargeFichier(créeDocx(état.données), nomFichierDocx(état.données.organisation.nom), typeMimeDocx);
+      toasterStore.succes(
+        'PSSI téléchargée',
+        'Le document Word reste modifiable. Les éléments non renseignés apparaissent en orange.'
+      );
+    } catch {
+      toasterStore.erreur('Téléchargement impossible', 'Le document n’a pas pu être généré. Réessayez.');
+    } finally {
+      téléchargementEnCours = false;
+    }
+  };
 
   const nombreMaximalDEssaisDeFocus = 30;
   const nombreMaximalDImagesDAttente = 60;
@@ -174,15 +196,25 @@
           estPremièreÉtape={état.estPremièreÉtape}
           surPrécédente={() => état.étapePrécédente()}
           surSuivante={() => état.étapeSuivante()}
+          surTéléchargement={téléchargeLeDocument}
+          {téléchargementEnCours}
         />
       </div>
 
       {#if rendu.estBureau}
         <aside class="apercu" aria-labelledby="titre-apercu">
           <h2 id="titre-apercu" class="fr-h6">Aperçu de votre PSSI</h2>
-          <p class="aide-apercu texte-mention-xs">
-            Cliquez sur un élément à compléter dans l’aperçu pour accéder au champ correspondant dans le formulaire.
-          </p>
+          <div class="entete-apercu">
+            <p class="aide-apercu texte-mention-xs">
+              Cliquez sur un élément à compléter dans l’aperçu pour accéder au champ correspondant dans le formulaire.
+            </p>
+            <Bouton
+              desactive={téléchargementEnCours}
+              icone="download-line"
+              libelle="Télécharger"
+              surClic={téléchargeLeDocument}
+            />
+          </div>
           <ApercuDocument document={documentPssi} étape={étapeApercu} surChampÀCompléter={allerAuChamp} />
         </aside>
       {/if}
@@ -196,8 +228,12 @@
     document={documentPssi}
     étape={état.étape}
     surChampÀCompléter={allerAuChamp}
+    surTéléchargement={téléchargeLeDocument}
+    {téléchargementEnCours}
   />
 {/if}
+
+<Toaster />
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
@@ -235,8 +271,16 @@
     }
   }
 
-  .aide-apercu {
+  .entete-apercu {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
     margin: 0 0 1rem;
+  }
+
+  .aide-apercu {
+    margin: 0;
   }
 
   .mention-legale {
