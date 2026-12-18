@@ -23,6 +23,7 @@ import Financements from '../../src/financements/Financements.svelte';
 import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
 import TestMaturite from '../../src/mini-tests/maturite-cyber/questionnaire/TestMaturite.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
+import LandingVraiFaux from '../../src/mini-tests/vrai-faux/LandingVraiFaux.svelte';
 import PageNis2 from '../../src/nis2/PageNis2.svelte';
 import LandingCyberdepart from '../../src/parcours-securisation/LandingParcoursCyberdepart.svelte';
 import LandingParcours from '../../src/parcours-securisation/LandingParcoursSecurisation.svelte';
@@ -106,6 +107,11 @@ describe('Les données structurées rendues côté serveur', () => {
     expect(titres.every((titre) => !titre.includes('&amp;'))).toBe(true);
     expect(titres[1]).toBe('Cyber\u00ADattaques\u00a0: saurez-vous démêler le vrai du faux\u00a0?');
     expect(lisScripts(head).find((donnée) => donnée['@type'] === 'ItemList')).toMatchObject({ numberOfItems: 5 });
+  });
+
+  it('déclare le quiz de la page Vrai-Faux', () => {
+    const { head } = render(LandingVraiFaux, { context: contexte('/vrai-faux') });
+    expect(lisScripts(head).find((donnée) => donnée['@type'] === 'Quiz')).toBeDefined();
   });
 
   const guide = {
