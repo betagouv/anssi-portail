@@ -1,3 +1,4 @@
+import type { Component } from 'svelte';
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 
@@ -21,6 +22,7 @@ import Contacts from '../../src/contacts/Contacts.svelte';
 import Financements from '../../src/financements/Financements.svelte';
 import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
+import LandingParcours from '../../src/parcours-securisation/LandingParcoursSecurisation.svelte';
 import PresentationAssociations from '../../src/protection/associations/PresentationAssociations.svelte';
 import PresentationCollectivites from '../../src/protection/collectivites/PresentationCollectivites.svelte';
 import PresentationEntreprises from '../../src/protection/entreprises/PresentationEntreprises.svelte';
@@ -226,6 +228,16 @@ describe('Les données structurées rendues côté serveur', () => {
       '@type': 'ItemList',
       numberOfItems: 6,
     });
+  });
+
+  const sujets = [['/parcours-securisation', LandingParcours, 'GovernmentService']] as const;
+
+  it.each(sujets)('déclare le sujet de %s', (route, composant, type) => {
+    expect(
+      lisScripts(render(composant as Component, { context: contexte(route) }).head).find(
+        (donnée) => donnée['@type'] === type
+      )
+    ).toBeDefined();
   });
 
   it.each([
