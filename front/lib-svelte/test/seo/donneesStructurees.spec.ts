@@ -187,6 +187,9 @@ describe('Les données structurées rendues côté serveur', () => {
     const route = '/guides/devsecops';
     const { head } = render(Guide, { props: { guideInitial: guide }, context: contexte(route) });
     const [page, , document] = lisScripts(head);
+    expect(head).toContain('<title>DevSecOps | MesServicesCyber</title>');
+    expect(head).toContain('name="description" content="Guide"');
+    expect(page).toMatchObject({ name: 'DevSecOps', description: 'Guide' });
     expect(page).toMatchObject({
       '@type': 'ItemPage',
       mainEntity: { '@id': 'https://example.test' + route + '#mainentity' },

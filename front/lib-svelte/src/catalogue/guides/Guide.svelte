@@ -121,6 +121,8 @@
 </script>
 
 <Seo
+  titre={guideInitial ? (guideInitial.langue === 'EN' ? `${guideInitial.nom} (EN)` : guideInitial.nom) : undefined}
+  description={guideInitial ? texteSansHtml(guideInitial.description) : undefined}
   donnéesStructurées={({ url }) => {
     const guide = guideInitial;
     if (!guide) return;

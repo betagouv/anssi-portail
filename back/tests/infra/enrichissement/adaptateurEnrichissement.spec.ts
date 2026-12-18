@@ -186,17 +186,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   });
 
   describe('sait modifier le titre', () => {
-    it("lorsqu'on sert une page de guide", async () => {
-      await entrepôtGuide.ajoute(guideDevsecops());
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/guides');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(htmlFactice, '/guides/devsecops');
-
-      expect(rendu).toMatch(/<title>DevSecOps | MesServicesCyber<\/title>/);
-      expect(rendu).toMatch(/<meta property="og:title" content="DevSecOps | MesServicesCyber">/);
-      expect(rendu).toMatch(/<meta name="twitter:title" content="DevSecOps | MesServicesCyber">/);
-    });
-
     it("lorsqu'on sert une page de financement", async () => {
       await entrepôtFinancement.ajoute(financementCyberPME);
       const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/financements');
@@ -286,23 +275,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
 
       expect(document.head.innerHTML).toBe(dom.window.document.head.innerHTML);
       expect(rapporteur.erreur).not.toHaveBeenCalled();
-    });
-
-    it("lorsqu'on sert une page de guide", async () => {
-      await entrepôtGuide.ajoute(guideDevsecops());
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/guides');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(htmlFactice, '/guides/devsecops');
-
-      expect(rendu).toMatch(
-        /<meta name="description" content="Les Essentiels de l’ANSSI visent à éclairer l’ensemble de nos lecteurs, quel que soit leur niveau de connaissance technique, sur les grands enjeux de la cybersécurité. Ils reflètent le point de vue de l’agence au moment de leur publication et ne se positionnent pas comme des documents de recommandations détaillées, comme nos guides. Il s’agit plutôt de l’énonciation de bonnes pratiques indépendantes pouvant être mises en place de façon complémentaire. Ces recommandations sont susceptibles d’être mises à jour régulièrement suivant l’évolution de la menace, des technologies utilisées, de nos retours d’expérience, etc.">/
-      );
-      expect(rendu).toMatch(
-        /<meta property="og:description" content="Les Essentiels de l’ANSSI visent à éclairer l’ensemble de nos lecteurs, quel que soit leur niveau de connaissance technique, sur les grands enjeux de la cybersécurité. Ils reflètent le point de vue de l’agence au moment de leur publication et ne se positionnent pas comme des documents de recommandations détaillées, comme nos guides. Il s’agit plutôt de l’énonciation de bonnes pratiques indépendantes pouvant être mises en place de façon complémentaire. Ces recommandations sont susceptibles d’être mises à jour régulièrement suivant l’évolution de la menace, des technologies utilisées, de nos retours d’expérience, etc.">/
-      );
-      expect(rendu).toMatch(
-        /<meta name="twitter:description" content="Les Essentiels de l’ANSSI visent à éclairer l’ensemble de nos lecteurs, quel que soit leur niveau de connaissance technique, sur les grands enjeux de la cybersécurité. Ils reflètent le point de vue de l’agence au moment de leur publication et ne se positionnent pas comme des documents de recommandations détaillées, comme nos guides. Il s’agit plutôt de l’énonciation de bonnes pratiques indépendantes pouvant être mises en place de façon complémentaire. Ces recommandations sont susceptibles d’être mises à jour régulièrement suivant l’évolution de la menace, des technologies utilisées, de nos retours d’expérience, etc.">/
-      );
     });
 
     it("lorsqu'on sert une page de financement", async () => {
