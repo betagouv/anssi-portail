@@ -69,31 +69,3 @@ const scrolle = () => {
 window.addEventListener('hashchange', changeSectionActive);
 window.addEventListener('DOMContentLoaded', changeSectionActive);
 window.addEventListener('scroll', scrolle);
-
-const modaleVideoFermee = () => {
-  const video = document.querySelector('#modale-video video');
-  if (!video) return;
-
-  video.pause();
-  video.currentTime = 0;
-};
-
-const brancheBoutonModale = () => {
-  const boutons = document.getElementsByClassName('ouverture-modale');
-  const modale = document.getElementById('modale-video');
-  const video = document.querySelector('#modale-video video');
-  if (!modale || !video) return;
-
-  modale.addEventListener('close', modaleVideoFermee);
-
-  for (const bouton of boutons) {
-    bouton.addEventListener('click', () => {
-      const lien = bouton.dataset.lienVideo;
-      video.setAttribute('src', lien);
-      modale.opened = true;
-      video.play();
-    });
-  }
-};
-
-window.addEventListener('DOMContentLoaded', brancheBoutonModale);
