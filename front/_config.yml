@@ -17,7 +17,6 @@ exclude:
   - lib-svelte/vite.config.ts
   - lib-svelte/test/
   - lib-svelte/*.mjs
-  - test/
   - node_modules/
   - package.json
   - pnpm-lock.yaml

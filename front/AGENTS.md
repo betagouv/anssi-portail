@@ -15,7 +15,6 @@ front/
 ├── gestion-guides/  Guide management
 ├── lib-svelte/      Reusable Svelte components (see lib-svelte/AGENTS.md)
 ├── assets/          Static assets (CSS, JS, images)
-├── test/            Test files (Vitest)
 ├── Gemfile          Ruby dependencies
 ├── _config.yml      Jekyll configuration
 └── *.html           Page templates
@@ -30,7 +29,7 @@ pnpm dev              # Runs Jekyll in watch mode (+ backend, DB, Svelte)
 # From front/ directory
 pnpm watch            # Svelte watch (lib-svelte build)
 pnpm build            # Svelte production build
-pnpm test             # Run tests with Vitest
+pnpm test             # Lint Jekyll templates
 
 # Manual Jekyll commands (requires bundler)
 bundler install       # Install gems
@@ -63,13 +62,8 @@ See [lib-svelte/AGENTS.md](lib-svelte/AGENTS.md) for component details.
 
 ## Testing
 
-**Framework:** Vitest (JavaScript testing)
-
-**Files:** `test/**/*.spec.ts` or `test/**/*.test.ts`
-
-**Running:** `pnpm test` or `pnpm --filter @anssi-portail/front test`
-
-**Scope:** Test Svelte components, utility functions, Jekyll plugin logic
+Run `pnpm --filter @anssi-portail/front test` to lint Jekyll templates.
+Run `pnpm --filter @anssi-portail/svelte test` for component and utility tests in `lib-svelte/test/`.
 
 ## Content & Data
 
