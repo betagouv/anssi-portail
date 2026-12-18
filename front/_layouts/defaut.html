@@ -4,16 +4,7 @@
   <body id="top" data-themeable="true">
 
     {% include composant-svelte.html id="matomo" genere-div=false %}
-    {% if site.env.SENTRY_DSN != '' and site.env.SENTRY_DSN !=
-    undefined %}
-    <script
-      type="module"
-      src="/lib-svelte/dist/client/assets/sentry.js"
-      data-environnement="{{ site.env.SENTRY_ENVIRONNEMENT }}"
-      data-dsn="{{ site.env.SENTRY_DSN }}"
-      id="script-sentry"
-    ></script>
-    {% endif %}
+    {% include composant-svelte.html id="sentry" genere-div=false %}
     {% include composant-svelte.html id="metadonnees-connexion" genere-div=false %}
 
     {% include ui-kit.html %}

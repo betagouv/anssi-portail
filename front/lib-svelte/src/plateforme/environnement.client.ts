@@ -13,3 +13,8 @@ export const configurationMatomo = {
   idSiteMatomo: import.meta.env.MATOMO_ID,
   urlTagManagerMatomo: import.meta.env.MATOMO_URL_TAG_MANAGER,
 };
+
+export const configurationSentry = {
+  dsn: import.meta.env.SENTRY_DSN,
+  environment: import.meta.env.SENTRY_ENVIRONNEMENT,
+};
