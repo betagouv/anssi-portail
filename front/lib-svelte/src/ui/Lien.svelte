@@ -53,7 +53,7 @@
     window._paq?.push([
       'trackLink',
       cible,
-      telechargement ? 'download' : 'link',
+      telechargement !== undefined ? 'download' : 'link',
       {
         dimension2: window.location.href,
       },
