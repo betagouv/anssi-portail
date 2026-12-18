@@ -2,6 +2,7 @@ import { Request, Response, Router } from 'express';
 import { decode } from 'html-entities';
 
 import { estCodeDepartement } from '@metier/referentielDepartements.js';
+import { estCodeSecteur } from '@metier/referentielSecteurs.js';
 import { Organisation, Utilisateur } from '@metier/utilisateur.js';
 
 import { ConfigurationServeur } from './configurationServeur.js';
@@ -37,6 +38,8 @@ const ressourceProfil = ({ entrepotUtilisateur, middleware, adaptateurHachage }:
         codeDepartement,
         codeRegion,
         codeActivite: organisation?.codeActivite,
+        nomOrganisation: organisation?.nom || undefined,
+        codeSecteur: estCodeSecteur(organisation?.codeSecteur) ? organisation.codeSecteur : undefined,
         parcoursSecurisation: utilisateurConnecte
           ? {
               parcoursActuel: utilisateurConnecte.parcoursActuel(),
