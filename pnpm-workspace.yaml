@@ -37,3 +37,4 @@ catalog:
 minimumReleaseAgeExclude:
   - '@lab-anssi/ui-kit'
   - '@lab-anssi/lib'
+  - node@26.15.1
