@@ -5,6 +5,30 @@ permalink: /
 modifiéLe: 2026-08-25
 ---
 
+{% assign siteUrl = site.env.URL_BASE_MSC | default: "https://messervices.cyber.gouv.fr" %}
+{% assign descriptionPage = site.data.meta-description[page.url] %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "{{ siteUrl }}/#webpage",
+  "url": "{{ siteUrl }}/",
+  "name": "Accueil",
+  {% if descriptionPage and descriptionPage != "" %}"description": {{ descriptionPage | jsonify | replace: "<", "\u003c" }},{% endif %}
+  "inLanguage": "fr",
+  "isPartOf": {
+    "@id": "{{ siteUrl }}/#website"
+  },
+  "publisher": {
+    "@id": "{{ siteUrl }}/#organization"
+  },
+  "mainEntity": {
+    "@id": "{{ siteUrl }}/#website"
+  }
+}
+</script>
+
 {% include composant-svelte.html id="heros-accueil" %}
 
 <script type="application/json" id="accueil-donnees-demande-diagnostic">
