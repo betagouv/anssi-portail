@@ -114,9 +114,11 @@ describe('Les données structurées rendues côté serveur', () => {
   };
 
   it('déclare la fiche cyber et son service', () => {
-    const { head } = render(ItemCyber, { props: { item }, context: contexte(item.id) });
+    const { head } = render(ItemCyber, { props: { item }, context: contexte('/fiche-item-cyber') });
     const [page, filAriane, service] = lisScripts(head);
     expect(head).toContain('<title>Service | MesServicesCyber</title>');
+    expect(head).toContain('rel="canonical" href="https://example.test/services/mon-service"');
+    expect(head).toContain('property="og:url" content="https://example.test/services/mon-service"');
     expect(head).toContain('name="description" content="Description du service"');
     expect(page).toMatchObject({ name: 'Service', description: 'Description du service' });
     expect(page).toMatchObject({
@@ -324,12 +326,6 @@ describe('Les données structurées rendues côté serveur', () => {
     const données = lisScripts(render(ItemCyber, { props: { item: service }, context: contexte(route) }).head);
     expect(données[2]['@type']).toEqual(type);
     if (route === '/services/pix') expect(données[2].provider).toBeUndefined();
-  });
-
-  it('ignore une fiche servie pour une autre route canonique', () => {
-    expect(
-      lisScripts(render(ItemCyber, { props: { item }, context: contexte('/ressources/mon-service') }).head)
-    ).toEqual([]);
   });
 
   it('déclare la liste des conseils cyber', () => {

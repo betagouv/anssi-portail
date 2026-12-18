@@ -68,10 +68,11 @@
 </script>
 
 <Seo
+  cheminCanonique={item?.id}
   titre={item?.titreHtml}
   description={item?.metaDescription}
   donnéesStructurées={({ url }) => {
-    if (!item || url.pathname !== item.id) return;
+    if (!item) return;
     return {
       type: 'ItemPage',
       collection: '/catalogue',

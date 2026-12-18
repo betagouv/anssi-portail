@@ -108,28 +108,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   };
 
   describe('sait modifier le lien canonique', () => {
-    it.each([true, false])('renseigne og:url pour une fiche avec balise canonique = %s', async (avecCanonique) => {
-      const dom = new JSDOM(fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'));
-      if (!avecCanonique) dom.window.document.querySelector('link[rel="canonical"]')?.remove();
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
-        dom.serialize(),
-        '/Services/%6Don-service-securise/?utm_source=catalogue'
-      );
-      const document = new JSDOM(rendu).window.document;
-      const chemin = '/services/mon-service-securise';
-      const canonique = document.querySelector('link[rel="canonical"]');
-      const ogUrl = document.querySelector('meta[property="og:url"]')?.getAttribute('content');
-
-      if (avecCanonique) {
-        expect(canonique?.getAttribute('href')).toBe(`http://localhost:3000${chemin}`);
-        expect(ogUrl).toBe(`http://localhost:3000${chemin}`);
-      } else {
-        expect(canonique).toBeNull();
-        expect(ogUrl).toBe(chemin);
-      }
-    });
-
     it("lorsqu'on sert une page financement", async () => {
       const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/financements');
 

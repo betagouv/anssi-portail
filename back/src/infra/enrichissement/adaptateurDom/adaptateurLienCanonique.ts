@@ -1,6 +1,5 @@
 import { JSDOM } from 'jsdom';
 
-import type { RésolveurDePage } from '../resolveurDePage.js';
 import { AdaptateurDom } from './adaptateurDom.js';
 
 export interface FournisseurLienCanonique {
@@ -11,17 +10,6 @@ export class LienCanoniquePagesStatiques implements FournisseurLienCanonique {
   async lienCanonique(routeDemandée: string, href: string | null | undefined) {
     if (href === undefined) return;
     return (href ?? '').replace(/\/(financements|guides|conseils-cyber|contacts)$/, routeDemandée);
-  }
-}
-
-export class LienCanoniqueItmesCyber implements FournisseurLienCanonique {
-  constructor(private readonly résolveurDePage: RésolveurDePage) {}
-
-  async lienCanonique(routeDemandée: string, href: string | null | undefined) {
-    const item = await this.résolveurDePage.itemsCyber(routeDemandée);
-    if (!item) return;
-
-    return href?.replace(/\/fiche-item-cyber$/, item.id) ?? item.id;
   }
 }
 

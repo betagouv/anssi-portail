@@ -12,11 +12,7 @@ import { FournisseurChemin } from '@api/fournisseurChemin.js';
 
 import { AdaptateurEnvironnement } from '../adaptateurEnvironnement.js';
 import { AdaptateurDom } from './adaptateurDom/adaptateurDom.js';
-import {
-  AdaptateurLienCanonique,
-  LienCanoniqueItmesCyber,
-  LienCanoniquePagesStatiques,
-} from './adaptateurDom/adaptateurLienCanonique.js';
+import { AdaptateurLienCanonique, LienCanoniquePagesStatiques } from './adaptateurDom/adaptateurLienCanonique.js';
 import { AdaptateurLiensSeo } from './adaptateurDom/adaptateurLiensSeo.js';
 import { ChargeurArticle } from './chargementProprietes/chargeurArticle.js';
 import { ChargeurContacts } from './chargementProprietes/chargeurContacts.js';
@@ -157,9 +153,7 @@ export const fabriqueAdaptateurEnrichissement = async (
     new ChargeurFilAriane(),
   ];
 
-  const adaptateursDom: AdaptateurDom[] = [
-    new AdaptateurLienCanonique([new LienCanoniqueItmesCyber(résolveurDePage), new LienCanoniquePagesStatiques()]),
-  ];
+  const adaptateursDom: AdaptateurDom[] = [new AdaptateurLienCanonique([new LienCanoniquePagesStatiques()])];
 
   return new AdaptateurEnrichissementSvelte(
     adaptateurEnvironnement,
