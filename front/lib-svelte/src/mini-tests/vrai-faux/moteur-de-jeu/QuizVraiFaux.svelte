@@ -17,7 +17,9 @@
   import { onMount } from 'svelte';
   import { v7 as uuidv7 } from 'uuid';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { publieRéponseQuestionnaireVraiFaux } from '@passerelles/mini-tests/publicationReponses';
+  import { référence } from '@seo/donneesStructurees';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
   import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
@@ -71,16 +73,23 @@
   });
 
   const idéeReçueCourante = $derived(idéesReçues[indexIdéeReçue]);
+  const propriétésFilAriane = {
+    feuille: 'Cyber&shy;attaques&nbsp;: saurez-vous démêler le vrai du faux&nbsp;?',
+    parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
+  };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: référence(url, 'mainentity', '/vrai-faux'),
+  })}
+/>
 
 {#if modeWebc !== 'autonome'}
   <dsfr-container class={mode}>
-    <FilAriane
-      segments={fabriqueFilAriane({
-        feuille: 'Cyber&shy;attaques&nbsp;: saurez-vous démêler le vrai du faux&nbsp;?',
-        parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
-      })}
-    />
+    <FilAriane segments={fabriqueFilAriane(propriétésFilAriane)} />
   </dsfr-container>
 {/if}
 
