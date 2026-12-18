@@ -1,12 +1,13 @@
 <script lang="ts">
   import { DsfrButton } from '@lab-anssi/ui-kit';
 
+  import { variantesBouton, type TypeBouton } from './variantesBouton';
+
   export interface Props {
     etire?: boolean;
     libelle?: string;
     titre?: string;
-    type?:
-      'primaire' | 'primaire-inverse' | 'secondaire' | 'secondaire-inverse' | 'tertiaire' | 'tertiaire-sans-bordure';
+    type?: TypeBouton;
     taille?: 'sm' | 'md' | 'lg';
     desactive?: boolean;
     boutonSoumission?: boolean;
@@ -36,18 +37,6 @@
     preset,
   }: Props = $props();
 
-  const kind = $derived(
-    (
-      {
-        primaire: 'primary',
-        'primaire-inverse': 'inverted-primary',
-        secondaire: 'secondary',
-        'secondaire-inverse': 'inverted-secondary',
-        'tertiaire-sans-bordure': 'tertiary-no-outline',
-        tertiaire: 'tertiary',
-      } as const
-    )[type]
-  );
   const boutonType = $derived(boutonSoumission ? 'submit' : 'button');
   const hasIcon = $derived(!!icone);
   const iconPlace = $derived(iconeSeule ? 'only' : iconeADroite ? 'right' : 'left');
@@ -57,7 +46,7 @@
   centered={etire}
   label={libelle}
   title={titre}
-  {kind}
+  kind={variantesBouton[type]}
   size={taille}
   type={boutonType}
   disabled={desactive || undefined}
