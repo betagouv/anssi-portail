@@ -159,18 +159,6 @@
         gap: 0.75rem;
         align-items: center;
 
-        .sr-only {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          padding: 0;
-          margin: -1px;
-          overflow: hidden;
-          clip: rect(0, 0, 0, 0);
-          white-space: nowrap;
-          border: 0;
-        }
-
         .statut :global(.icone) {
           color: var(--text-disabled-grey);
         }

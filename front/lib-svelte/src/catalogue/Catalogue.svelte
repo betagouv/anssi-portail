@@ -192,7 +192,7 @@
     </div>
   {/if}
 
-  <p class="annonce-resultats" role="status">{annonceNombreDeRésultats}</p>
+  <p class="sr-only" role="status">{annonceNombreDeRésultats}</p>
 
   <div class="grille">
     <FiltresBureau filtreActif={$recherches.filtreActif}>
@@ -233,18 +233,6 @@
 </dsfr-container>
 
 <style lang="scss">
-  .annonce-resultats {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
   .contenu-section {
     flex-direction: column;
   }
