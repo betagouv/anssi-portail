@@ -136,6 +136,7 @@ export default defineConfig(({ command, mode }) => {
           financements: 'src/main-financements.ts',
           'generateur-pssi': 'src/main-generateur-pssi.ts',
           guide: 'src/main-guide.ts',
+          matomo: 'src/suivi/matomo.ts',
           mesure: 'src/main-mesure.ts',
           module: 'src/main-module.ts',
           observatoire: 'src/main-observatoire.ts',
