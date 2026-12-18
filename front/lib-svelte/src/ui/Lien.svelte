@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { estServeur } from '@plateforme/environnement';
-  import { clic } from '@directives/actions.svelte';
+  import { DsfrButton, DsfrLink } from '@lab-anssi/ui-kit';
 
   import { variantesBouton, type TypeBouton } from './variantesBouton';
 
@@ -47,9 +46,7 @@
     surClic,
   }: Props = $props();
 
-  const hasIcon = $derived(!!icone);
   const iconPlace = $derived(iconeADroite ? 'right' : 'left');
-  const titreDuLien = $derived(titre ?? (blank ? `${libelle} - nouvelle fenêtre` : undefined));
 
   const traceClicVersMatomo = () => {
     const cible = href.startsWith('/') ? `${window.location.protocol}//${window.location.host}${href}` : href;
@@ -66,52 +63,39 @@
     traceClicVersMatomo();
     surClic?.(e);
   };
+
+  const propriétésCommunes = $derived({
+    id,
+    href,
+    label: libelle,
+    title: titre ?? (blank ? `${libelle} - nouvelle fenêtre` : undefined),
+    size: taille,
+    hasIcon: !!icone,
+    icon: icone,
+    onclick: auClic,
+    'data-source': source,
+    'data-cible': cible,
+    class: classe ? `matomo_ignore ${classe}` : 'matomo_ignore',
+  });
 </script>
 
-{#if estServeur}
-  <a {href}>{libelle}</a>
-{:else if apparence == 'lien'}
-  <dsfr-link
+{#if apparence === 'lien'}
+  <DsfrLink
+    {...propriétésCommunes}
     {blank}
     detail={telechargementDetails}
     download={telechargement}
-    has-icon={hasIcon}
-    {href}
-    icon={icone}
-    icon-place={iconPlace}
-    {id}
-    label={libelle}
-    title={titreDuLien}
+    {iconPlace}
     neutral={neutre}
-    size={taille}
-    use:clic={auClic}
-    data-source={source}
-    data-cible={cible}
-    class={classe}
-  ></dsfr-link>
+  />
 {:else}
-  <dsfr-button
-    label={libelle}
-    title={titreDuLien}
-    size={taille}
-    has-icon={hasIcon}
-    icon={icone}
-    icon-place={iconeSeule ? 'only' : iconPlace}
-    {id}
+  <DsfrButton
+    {...propriétésCommunes}
+    iconPlace={iconeSeule ? 'only' : iconPlace}
     markup="a"
-    {href}
+    rel={blank ? 'noopener external' : undefined}
     target={blank ? '_blank' : '_self'}
     kind={variantesBouton[type]}
-    use:clic={auClic}
     centered={etire}
-    data-source={source}
-    data-cible={cible}
-    class={classe}
-  ></dsfr-button>
+  />
 {/if}
-
-<style lang="scss">
-  dsfr-link {
-    color: inherit;
-  }
-</style>
