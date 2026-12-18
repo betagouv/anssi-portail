@@ -260,6 +260,7 @@ describe('Les données structurées rendues côté serveur', () => {
     const [page, , document] = lisScripts(head);
     expect(head).toContain('<title>DevSecOps | MesServicesCyber</title>');
     expect(head).toContain('name="description" content="Guide"');
+    expect(head).not.toContain('hreflang=');
     expect(page).toMatchObject({ name: 'DevSecOps', description: 'Guide' });
     expect(page).toMatchObject({
       '@type': 'ItemPage',
@@ -268,6 +269,35 @@ describe('Les données structurées rendues côté serveur', () => {
     expect(document).toMatchObject({
       '@type': 'DigitalDocument',
       hasPart: [{ url: 'https://example.test/guide.pdf' }],
+    });
+  });
+
+  it('référence les traductions et les variantes linguistiques dans les deux sens', () => {
+    const français = render(Guide, {
+      props: { guideInitial: guide, cheminTraduction: '/guides/en-devsecops' },
+      context: contexte('/guides/devsecops?utm_source=test'),
+    });
+    const anglais = render(Guide, {
+      props: {
+        guideInitial: { ...guide, id: 'en-devsecops', langue: Langue.EN },
+        cheminTraduction: '/guides/devsecops',
+      },
+      context: contexte('/guides/en-devsecops/?utm_source=test'),
+    });
+    const liensAlternatifs = (head: string) => [...head.matchAll(/<link rel="alternate"[^>]+>/g)].map(([lien]) => lien);
+    const variantes = [
+      '<link rel="alternate" hreflang="fr" href="https://example.test/guides/devsecops"/>',
+      '<link rel="alternate" hreflang="en" href="https://example.test/guides/en-devsecops"/>',
+    ];
+    expect(liensAlternatifs(français.head)).toEqual(variantes);
+    expect(liensAlternatifs(anglais.head)).toEqual(variantes);
+    expect(français.head).toContain('rel="canonical" href="https://example.test/guides/devsecops"');
+    expect(anglais.head).toContain('rel="canonical" href="https://example.test/guides/en-devsecops"');
+    expect(lisScripts(français.head)[2]).toMatchObject({
+      workTranslation: { '@id': 'https://example.test/guides/en-devsecops#mainentity' },
+    });
+    expect(lisScripts(anglais.head)[2]).toMatchObject({
+      translationOfWork: { '@id': 'https://example.test/guides/devsecops#mainentity' },
     });
   });
 
