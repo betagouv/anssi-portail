@@ -22,6 +22,7 @@ import Financements from '../../src/financements/Financements.svelte';
 import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
 import PresentationAssociations from '../../src/protection/associations/PresentationAssociations.svelte';
+import PresentationCollectivites from '../../src/protection/collectivites/PresentationCollectivites.svelte';
 import PresentationEntreprises from '../../src/protection/entreprises/PresentationEntreprises.svelte';
 
 const métadonnées = (route: string): MétadonnéesSeo => ({
@@ -263,5 +264,13 @@ describe('Les données structurées rendues côté serveur', () => {
     ['/associations', PresentationAssociations],
   ] as const)('déclare la page %s', (route, composant) => {
     expect(lisScripts(render(composant, { context: contexte(route) }).head)[0]['@type']).toBe('WebPage');
+  });
+
+  it('déclare la page collectivités', () => {
+    const { head } = render(PresentationCollectivites, {
+      props: { itemsCyber: [], guides: [] },
+      context: contexte('/collectivites'),
+    });
+    expect(lisScripts(head)[0]['@type']).toBe('WebPage');
   });
 });
