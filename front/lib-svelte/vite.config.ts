@@ -74,6 +74,7 @@ export default defineConfig(({ command, mode }) => {
           accueil: 'src/main-accueil.ts',
           'pied-de-page': 'src/main-pied-de-page.ts',
           connexion: 'src/main-connexion.ts',
+          inscription: 'src/main-inscription.ts',
           '404': 'src/main-404.ts',
           'abonnement-infolettre': 'src/main-abonnement-infolettre.ts',
           'apres-authentification': 'src/main-apres-authentification.ts',
@@ -98,7 +99,6 @@ export default defineConfig(({ command, mode }) => {
           'fil-ariane': 'src/main-fil-ariane.ts',
           'gestion-guides': 'src/main-gestion-guides.ts',
 
-          'illustration-connexion-inscription': 'src/main-illustration-connexion-inscription.ts',
           'integrer-webc': 'src/main-integrer-webc.ts',
           'maturite-utilisateur': 'src/main-maturite-utilisateur.ts',
           'mini-test-hameconnage': 'src/main-mini-test-hameconnage.ts',

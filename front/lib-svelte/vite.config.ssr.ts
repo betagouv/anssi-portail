@@ -15,6 +15,7 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     accueil: 'src/accueil/Accueil.svelte',
     'pied-de-page': 'src/ui/PiedDePage.svelte',
     connexion: 'src/connexion/Connexion.svelte',
+    inscription: 'src/connexion/Inscription.svelte',
     '404': 'src/ui/404.svelte',
     entreprises: 'src/protection/entreprises/PresentationEntreprises.svelte',
     associations: 'src/protection/associations/PresentationAssociations.svelte',
@@ -35,7 +36,7 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     'parcours-securisation': 'src/parcours-securisation/LandingParcoursSecurisation.svelte',
     'parcours-cyberdepart': 'src/parcours-securisation/LandingParcoursCyberdepart.svelte',
     'parcours-securisation-complet': 'src/parcours-securisation/LandingParcoursSecurisationComplet.svelte',
-    'illustration-connexion-inscription': 'src/connexion/IllustrationConnexionInscription.svelte',
+
     'mini-tests': 'src/mini-tests/MiniTests.svelte',
     'mini-test-vrai-faux': 'src/mini-tests/vrai-faux/LandingVraiFaux.svelte',
     'mini-test-hameconnage': 'src/mini-tests/hameconnage/LandingHameconnage.svelte',
