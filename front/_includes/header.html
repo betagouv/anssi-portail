@@ -1,9 +1,3 @@
-{% assign liensEvitement = '[
-  {"label":"Contenu","href":"#contenu"},
-  {"label":"Pied de page","href":"#pied"}
-]' | escape %}
-<dsfr-skiplink items="{{ liensEvitement }}"></dsfr-skiplink>
-
 {% unless include.sansMenu %}
 {% include composant-svelte.html id="entete-site" genere-div=false %}
 {% endunless %}
