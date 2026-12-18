@@ -13,7 +13,7 @@ import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyb
 
 import { ConstructeurDArticleAvecToutesLesMétadonnées } from '../../api/blog/constructeurDeResumeDArticle.js';
 import { fauxAdaptateurEnvironnement, fauxFournisseurDeChemin } from '../../api/fauxObjets.js';
-import { financementCyberPME, guideDevsecops, kitRelais } from '../../api/objetsPretsALEmploi.js';
+import { guideDevsecops, kitRelais } from '../../api/objetsPretsALEmploi.js';
 import { EntrepôtArticleMémoire } from '../../persistance/entrepotArticleMemoire.js';
 import { EntrepotExigenceMemoire } from '../../persistance/entrepotExigenceMemoire.js';
 import { EntrepotFinancementMemoire } from '../../persistance/entrepotFinancementMemoire.js';
@@ -186,17 +186,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   });
 
   describe('sait modifier le titre', () => {
-    it("lorsqu'on sert une page de financement", async () => {
-      await entrepôtFinancement.ajoute(financementCyberPME);
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/financements');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(htmlFactice, '/financements/1');
-
-      expect(rendu).toMatch(/<title>Cyber PME | MesServicesCyber<\/title>/);
-      expect(rendu).toMatch(/<meta property="og:title" content="Cyber PME | MesServicesCyber">/);
-      expect(rendu).toMatch(/<meta name="twitter:title" content="Cyber PME | MesServicesCyber">/);
-    });
-
     it("lorsqu'on sert un article", async () => {
       const article = new ConstructeurDArticleAvecToutesLesMétadonnées().avecLeSlug('slug-article-1').construis();
       await entrepôtArticle.ajoute(article);
@@ -275,17 +264,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
 
       expect(document.head.innerHTML).toBe(dom.window.document.head.innerHTML);
       expect(rapporteur.erreur).not.toHaveBeenCalled();
-    });
-
-    it("lorsqu'on sert une page de financement", async () => {
-      await entrepôtFinancement.ajoute(financementCyberPME);
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/financements');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(htmlFactice, '/financements/1');
-
-      expect(rendu).toMatch(/<meta name="description" content="Cyber PME \(France\)">/);
-      expect(rendu).toMatch(/<meta property="og:description" content="Cyber PME \(France\)">/);
-      expect(rendu).toMatch(/<meta name="twitter:description" content="Cyber PME \(France\)">/);
     });
 
     it("lorsqu'on sert un article de blog", async () => {

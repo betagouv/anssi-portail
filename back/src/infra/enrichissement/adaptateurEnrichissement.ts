@@ -15,7 +15,6 @@ import {
   AdaptateurDescription,
   DescriptionDArticle,
   DescriptionDeContactsRegion,
-  DescriptionDeFinancement,
 } from './adaptateurDom/adaptateurDescription.js';
 import { AdaptateurDom } from './adaptateurDom/adaptateurDom.js';
 import {
@@ -24,12 +23,7 @@ import {
   LienCanoniquePagesStatiques,
 } from './adaptateurDom/adaptateurLienCanonique.js';
 import { AdaptateurLiensSeo } from './adaptateurDom/adaptateurLiensSeo.js';
-import {
-  AdaptateurTitre,
-  TitreDArticle,
-  TitreDeContactsRegion,
-  TitreDeFinancement,
-} from './adaptateurDom/adaptateurTitre.js';
+import { AdaptateurTitre, TitreDArticle, TitreDeContactsRegion } from './adaptateurDom/adaptateurTitre.js';
 import { ChargeurArticle } from './chargementProprietes/chargeurArticle.js';
 import { ChargeurContacts } from './chargementProprietes/chargeurContacts.js';
 import { ChargeurDeProps } from './chargementProprietes/chargeurDeProps.js';
@@ -165,13 +159,8 @@ export const fabriqueAdaptateurEnrichissement = async (
 
   const adaptateursDom: AdaptateurDom[] = [
     new AdaptateurLienCanonique([new LienCanoniqueItmesCyber(résolveurDePage), new LienCanoniquePagesStatiques()]),
-    new AdaptateurTitre([
-      new TitreDeFinancement(résolveurDePage),
-      new TitreDeContactsRegion(résolveurDePage),
-      new TitreDArticle(résolveurDePage),
-    ]),
+    new AdaptateurTitre([new TitreDeContactsRegion(résolveurDePage), new TitreDArticle(résolveurDePage)]),
     new AdaptateurDescription([
-      new DescriptionDeFinancement(résolveurDePage),
       new DescriptionDeContactsRegion(résolveurDePage),
       new DescriptionDArticle(résolveurDePage),
     ]),
