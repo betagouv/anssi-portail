@@ -68,6 +68,7 @@ export default defineConfig(({ command, mode }) => {
       rolldownOptions: {
         input: {
           'a-propos': 'src/main-a-propos.ts',
+          accessibilite: 'src/main-accessibilite.ts',
           '404': 'src/main-404.ts',
           'abonnement-infolettre': 'src/main-abonnement-infolettre.ts',
           'apres-authentification': 'src/main-apres-authentification.ts',
