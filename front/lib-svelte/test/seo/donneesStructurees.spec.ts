@@ -119,6 +119,15 @@ describe('Les données structurées rendues côté serveur', () => {
     contact: '',
   };
 
+  const article = {
+    titre: 'Article',
+    contenu: '<p>Contenu</p>',
+    description: 'Description',
+    dateDePublication: undefined,
+    dateDeMiseÀJour: new Date('2026-01-01'),
+    tableDesMatières: [],
+  };
+
   it('rattache le guide à son document', () => {
     const route = '/guides/devsecops';
     const { head } = render(Guide, { props: { guideInitial: guide }, context: contexte(route) });
@@ -148,6 +157,15 @@ describe('Les données structurées rendues côté serveur', () => {
       context: contexte('/financements'),
     });
     expect(lisScripts(liste.head)[2]).toMatchObject({ '@type': 'ItemList', numberOfItems: 1 });
+  });
+
+  it('déclare un article de conseils cyber sans doublon', () => {
+    const conseil = render(ConseilsCyber, {
+      props: { articlePréchargé: article },
+      context: contexte('/conseils-cyber/article'),
+    });
+    expect(lisScripts(conseil.head)).toHaveLength(3);
+    expect(lisScripts(conseil.head)[2]).toMatchObject({ '@type': 'BlogPosting', headline: 'Article' });
   });
 
   it.each([
