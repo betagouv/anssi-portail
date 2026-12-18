@@ -2,8 +2,10 @@
   import { PageCrisp } from '@lab-anssi/ui-kit';
   import { onMount, untrack } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { estServeur } from '@plateforme/environnement';
   import { récupèreArticle } from '@passerelles/blog/articles';
+  import { référence, texte, texteSansHtml } from '@seo/donneesStructurees';
   import BoutonsPartagePage from '@ui/BoutonsPartagePage.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
@@ -38,6 +40,28 @@
     articlePréchargé ? articlePréchargé.tableDesMatières.filter((e) => e.profondeur === 2) : []
   );
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => {
+    const article = articlePréchargé;
+    if (!article || !parentFilAriane) return;
+    return {
+      type: 'ItemPage',
+      ...(parentFilAriane ? { collection: '/conseils-cyber' as const } : {}),
+      filAriane: propriétésFilAriane,
+      entitéPrincipale: {
+        '@type': 'BlogPosting',
+        name: texte(article.titre),
+        headline: texte(article.titre),
+        description: texteSansHtml(article.description),
+        inLanguage: 'fr',
+        publisher: référence(url, 'organization', '/'),
+        datePublished: article.dateDePublication?.toJSON() ?? undefined,
+        dateModified: article.dateDeMiseÀJour?.toJSON() ?? undefined,
+      },
+    };
+  }}
+/>
 
 {#if article}
   <Heros

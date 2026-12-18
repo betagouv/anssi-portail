@@ -7,8 +7,8 @@ export type EntréeTableDesMatières = {
 export class Article {
   readonly contenu: string;
   readonly description: string;
-  private readonly dateDeMiseÀJour: Date | undefined;
-  private readonly dateDePublication: Date | undefined;
+  readonly dateDeMiseÀJour: Date | undefined;
+  readonly dateDePublication: Date | undefined;
   readonly titre: string;
   readonly tableDesMatières: EntréeTableDesMatières[];
   constructor({
