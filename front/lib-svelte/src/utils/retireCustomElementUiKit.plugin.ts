@@ -3,9 +3,9 @@ import * as Vite from 'vite';
 const CHEMIN_UI_KIT = '/@lab-anssi/ui-kit/';
 const DÉBUT_OPTIONS = '<svelte:options';
 
-const estComposantUiKit = (id: string): boolean => {
+const estComposantUiKit = (id: string, filtre?: RegExp): boolean => {
   const chemin = Vite.normalizePath(id).split('?')[0];
-  return chemin.includes(CHEMIN_UI_KIT) && chemin.endsWith('.svelte');
+  return chemin.includes(CHEMIN_UI_KIT) && chemin.endsWith('.svelte') && (!filtre || filtre.test(chemin));
 };
 
 const trouveFinDesOptions = (code: string, début: number): number => {
@@ -74,12 +74,12 @@ const convertitSlotsEnSnippets = (code: string, avertir: (message: string) => vo
  * Les appels à `$host()` sont remplacés par `undefined`.
  * À placer avant le plugin `svelte()`.
  */
-export const retireCustomElementUiKit = (): Vite.Plugin => ({
+export const retireCustomElementUiKit = (filtre?: RegExp): Vite.Plugin => ({
   name: 'retire-custom-element-ui-kit',
   enforce: 'pre',
 
   transform(code, id) {
-    if (!estComposantUiKit(id)) return;
+    if (!estComposantUiKit(id, filtre)) return;
 
     const codeSansOptions = retireOptionsCustomElement(code);
     if (codeSansOptions === code) return;

@@ -10,6 +10,7 @@ import { createLogger, defineConfig, loadEnv } from 'vite';
 import { aliasSvelte } from './alias.plugin.ts';
 import { appEnvDepuisValeur } from './src/app-env.ts';
 import { injecteNonce } from './src/utils/injecteNonce.plugin.ts';
+import { retireCustomElementUiKit } from './src/utils/retireCustomElementUiKit.plugin.ts';
 
 // Le `.env` est à la racine du dépôt, deux dossiers au-dessus de ce fichier, indépendamment du cwd d'où `vite` est lancé.
 const racineDuDepot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -40,6 +41,8 @@ export default defineConfig(({ command, mode }) => {
   ];
   return {
     base: './',
+    // En développement, le prégroupement du UI Kit contournerait la transformation de DsfrHeader.
+    optimizeDeps: { exclude: ['@lab-anssi/ui-kit'] },
     define: {
       // `loadEnv` ne lit que les fichiers `.env` présents sur le disque : sans fichier `.env`
       // (cas de la CI, où `.env` est gitignoré), il ne reprend pas la variable déjà présente
@@ -62,6 +65,7 @@ export default defineConfig(({ command, mode }) => {
       'import.meta.env.APP_ENV': JSON.stringify(appEnvDepuisValeur(env.APP_ENV)),
     },
     plugins: [
+      retireCustomElementUiKit(/DsfrHeader\.svelte$/),
       svelte({ emitCss: false }),
       sentryVitePlugin({
         disable: !process.env.SENTRY_AUTH_TOKEN || process.env.NODE_ENV !== 'production',
