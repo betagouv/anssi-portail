@@ -5,6 +5,7 @@
 
   import { Seo } from '@plateforme/seo';
   import { creeLeFragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
+  import { cheminDePage } from '@seo/cheminDePage';
   import type { PointDeContact } from '@seo/donneesLieesJson.schema';
   import { texte, urlAbsolue } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
@@ -61,9 +62,11 @@
   });
 
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Contacts cyber' };
+  const cheminCanonique = cheminDePage();
 </script>
 
 <Seo
+  {cheminCanonique}
   titre={libelléRégion ? `Contacts ${libelléRégion}` : undefined}
   description={libelléRégion
     ? `Des contacts cyber de proximité ${libelléRégion} pour vous orienter et répondre à vos questions.`

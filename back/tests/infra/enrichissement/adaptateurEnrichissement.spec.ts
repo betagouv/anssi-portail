@@ -107,15 +107,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       `;
   };
 
-  describe('sait modifier le lien canonique des contacts régionaux', () => {
-    it('lorsqu’on sert la page des contacts de Bretagne', async () => {
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/contacts');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(htmlFactice, '/contacts/fr-bre');
-
-      expect(rendu).toMatch(/<link rel="canonical" href="http:\/\/localhost:3000\/contacts\/fr-bre">/);
-    });
-
+  describe('conserve les métadonnées Jekyll par défaut', () => {
     it('laisse la page /contacts inchangée', async () => {
       const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/contacts');
 
