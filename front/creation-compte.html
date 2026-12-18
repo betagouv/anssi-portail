@@ -4,6 +4,27 @@ permalink: /creation-compte/
 titreHtml: 'Création de compte | MesServicesCyber'
 ---
 
+{% assign siteUrl = site.env.URL_BASE_MSC | default: "https://messervices.cyber.gouv.fr" %}
+{% assign descriptionPage = site.data.meta-description[page.url] %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "{{ siteUrl }}/creation-compte#webpage",
+  "url": "{{ siteUrl }}/creation-compte",
+  "name": "Création de compte",
+  {% if descriptionPage and descriptionPage != "" %}"description": {{ descriptionPage | jsonify | replace: "<", "\u003c" }},{% endif %}
+  "inLanguage": "fr",
+  "isPartOf": {
+    "@id": "{{ siteUrl }}/#website"
+  },
+  "publisher": {
+    "@id": "{{ siteUrl }}/#organization"
+  }
+}
+</script>
+
 <lab-anssi-bandeau-page
   description="Accédez aux services et ressources cyber proposés par l’ANSSI et ses partenaires."
   simple
