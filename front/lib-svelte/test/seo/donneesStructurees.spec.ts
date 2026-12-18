@@ -71,20 +71,29 @@ describe('Les données structurées rendues côté serveur', () => {
     expect(lisScripts(head)).toEqual(données.map((donnée) => ({ '@context': 'https://schema.org', ...donnée })));
     expect(head).not.toContain('<title>');
     expect(head).not.toContain('name="description"');
+    expect(head).not.toContain('rel="canonical"');
   });
 
   it('utilise les métadonnées spécifiques de la page pour le head et le JSON-LD', () => {
     const { head } = render(Seo, {
       props: {
         titre: 'Titre spécifique',
+        cheminCanonique: '/page-canonique',
         description: 'Description spécifique',
         donnéesStructurées: () => ({ type: 'WebPage' as const }),
       },
       context: contexte('/test'),
     });
     expect(head).toContain('<title>Titre spécifique | MesServicesCyber</title>');
+    expect(head).toContain('rel="canonical" href="https://example.test/page-canonique"');
+    expect(head).toContain('property="og:url" content="https://example.test/page-canonique"');
     expect(head).toContain('name="description" content="Description spécifique"');
-    expect(lisScripts(head)[0]).toMatchObject({ name: 'Titre spécifique', description: 'Description spécifique' });
+    expect(lisScripts(head)[0]).toMatchObject({
+      name: 'Titre spécifique',
+      description: 'Description spécifique',
+      url: 'https://example.test/page-canonique',
+      '@id': 'https://example.test/page-canonique#webpage',
+    });
   });
 
   const item: DonnéesItemCyber = {

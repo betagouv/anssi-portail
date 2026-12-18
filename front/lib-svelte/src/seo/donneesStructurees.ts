@@ -30,6 +30,7 @@ export type DéfinitionDePage = {
 export type PropriétésSeo = {
   titre?: string;
   description?: string;
+  cheminCanonique?: string;
   donnéesStructurées: (métadonnées: MétadonnéesSeo) => DéfinitionDePage | undefined;
 };
 
@@ -37,7 +38,7 @@ export const texte = (valeur: string) => decodeHTML(valeur).replace(/\s+/g, ' ')
 
 export const texteSansHtml = (valeur: string) => texte(sansHtml(valeur));
 
-export const urlAbsolue = (href: string | undefined, url: URL) => {
+export const urlAbsolue = (href: string | undefined, url?: URL) => {
   if (!href) return;
   const destination = URL.parse(href, url);
   return destination && ['http:', 'https:'].includes(destination.protocol) ? destination.href : undefined;

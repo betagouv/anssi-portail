@@ -1,16 +1,19 @@
 <script lang="ts">
   import { getContext } from 'svelte';
 
-  import { construitPage, texte, type MétadonnéesSeo, type PropriétésSeo } from './donneesStructurees';
+  import { construitPage, texte, urlAbsolue, type MétadonnéesSeo, type PropriétésSeo } from './donneesStructurees';
 
-  const { titre, description, donnéesStructurées }: PropriétésSeo = $props();
+  const { titre, description, cheminCanonique, donnéesStructurées }: PropriétésSeo = $props();
   const contexte = getContext<MétadonnéesSeo | undefined>('seo');
+  const location = getContext<URL | undefined>('location');
+  const urlCanonique = $derived(cheminCanonique ? urlAbsolue(cheminCanonique, contexte?.url ?? location) : undefined);
   const titreComplet = $derived(titre ? texte(titre) + ' | MesServicesCyber' : undefined);
   const descriptionSeo = $derived(description ? texte(description) : undefined);
   const métadonnées = $derived(
     contexte
       ? {
           ...contexte,
+          url: urlCanonique ? new URL(urlCanonique) : contexte.url,
           titre: titreComplet ?? contexte.titre,
           description: descriptionSeo ?? contexte.description,
         }
@@ -29,6 +32,10 @@
 </script>
 
 <svelte:head>
+  {#if urlCanonique}
+    <link rel="canonical" href={urlCanonique} />
+    <meta property="og:url" content={urlCanonique} />
+  {/if}
   {#if titreComplet}
     <title>{titreComplet}</title>
     <meta property="og:title" content={titreComplet} />
