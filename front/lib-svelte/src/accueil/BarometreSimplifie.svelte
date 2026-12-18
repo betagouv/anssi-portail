@@ -22,21 +22,23 @@
   const pourcentages = $derived(pourcentagesSerie(serie));
 </script>
 
-<div class="barometre-simplifie">
-  <GraphiqueAnneau {serie} nomDeLaDonnee="tests réalisés" />
-  <div class="legende" role="list">
-    {#each serie as element, index (index)}
-      <LegendeLigne
-        actif={false}
-        {index}
-        libelle={element.libelle}
-        valeur={undefined}
-        pourcentage={pourcentages[index]}
-        affichePourcentages={false}
-      />
-    {/each}
+{#if serie.length}
+  <div class="barometre-simplifie">
+    <GraphiqueAnneau {serie} nomDeLaDonnee="tests réalisés" />
+    <div class="legende" role="list">
+      {#each serie as element, index (index)}
+        <LegendeLigne
+          actif={false}
+          {index}
+          libelle={element.libelle}
+          valeur={undefined}
+          pourcentage={pourcentages[index]}
+          affichePourcentages={false}
+        />
+      {/each}
+    </div>
   </div>
-</div>
+{/if}
 
 <style lang="scss">
   .barometre-simplifie {

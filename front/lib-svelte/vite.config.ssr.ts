@@ -12,6 +12,7 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     accessibilite: 'src/pages-statiques/Accessibilite.svelte',
     confidentialite: 'src/pages-statiques/Confidentialite.svelte',
     'mentions-legales': 'src/pages-statiques/MentionsLegales.svelte',
+    accueil: 'src/accueil/Accueil.svelte',
     '404': 'src/ui/404.svelte',
     entreprises: 'src/protection/entreprises/PresentationEntreprises.svelte',
     associations: 'src/protection/associations/PresentationAssociations.svelte',
@@ -25,13 +26,10 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     'fil-ariane': 'src/ui/FilAriane.svelte',
     'test-maturite': 'src/mini-tests/maturite-cyber/questionnaire/TestMaturite.svelte',
     'session-groupe': 'src/mini-tests/maturite-cyber/session-groupe/SessionGroupe.svelte',
-    'demande-diagnostic': 'src/demande-aide-mon-aide-cyber/DemandeDiagnosticSimplifiee.svelte',
-    'carrousel-des-interlocuteurs': 'src/interlocuteurs/CarrouselDesInterlocuteurs.svelte',
-    'equipe-biz-dev': 'src/interlocuteurs/EquipeBizDev.svelte',
+
     'fiche-item-cyber': 'src/catalogue/items-cyber/ItemCyber.svelte',
     'demande-aide-mon-aide-cyber': 'src/demande-aide-mon-aide-cyber/DemandeAideMAC.svelte',
-    'heros-accueil': 'src/accueil/HerosAccueil.svelte',
-    'proteger-organisation': 'src/accueil/ProtegerOrganisation.svelte',
+
     'parcours-securisation': 'src/parcours-securisation/LandingParcoursSecurisation.svelte',
     'parcours-cyberdepart': 'src/parcours-securisation/LandingParcoursCyberdepart.svelte',
     'parcours-securisation-complet': 'src/parcours-securisation/LandingParcoursSecurisationComplet.svelte',
