@@ -3,6 +3,7 @@
 
   import { Seo } from '@plateforme/seo';
   import { récupèreRésumésDArticle, type RésuméArticleAPI } from '@passerelles/blog/articles';
+  import { cheminDePage } from '@seo/cheminDePage';
   import { entréeDePage } from '@seo/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
@@ -19,9 +20,11 @@
   onMount(async () => {
     résumés = await récupèreRésumésDArticle();
   });
+  const cheminCanonique = cheminDePage();
 </script>
 
 <Seo
+  {cheminCanonique}
   donnéesStructurées={({ url }) => {
     if (!résumésPréchargés) return;
     return {

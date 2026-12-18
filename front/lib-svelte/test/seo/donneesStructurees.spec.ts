@@ -240,11 +240,15 @@ describe('Les données structurées rendues côté serveur', () => {
   });
 
   it('déclare un article de conseils cyber sans doublon', () => {
+    const contexteArticle = contexte('/conseils-cyber/article');
+    contexteArticle.set('seo', métadonnées('/conseils-cyber'));
     const conseil = render(ConseilsCyber, {
       props: { articlePréchargé: article },
-      context: contexte('/conseils-cyber/article'),
+      context: contexteArticle,
     });
     expect(conseil.head).toContain('<title>Article | MesServicesCyber</title>');
+    expect(conseil.head).toContain('rel="canonical" href="https://example.test/conseils-cyber/article"');
+    expect(conseil.head).toContain('property="og:url" content="https://example.test/conseils-cyber/article"');
     expect(conseil.head).toContain('name="description" content="Description"');
     expect(lisScripts(conseil.head)[0]).toMatchObject({ name: 'Article', description: 'Description' });
     expect(lisScripts(conseil.head)).toHaveLength(3);

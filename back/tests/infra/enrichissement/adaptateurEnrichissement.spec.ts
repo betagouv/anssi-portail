@@ -107,22 +107,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       `;
   };
 
-  describe('sait modifier le lien canonique', () => {
-    it("lorsqu'on sert un article", async () => {
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/conseils-cyber');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
-        htmlFactice,
-        '/conseils-cyber/slug-article-1'
-      );
-
-      expect(rendu).toMatch(/<link rel="canonical" href="http:\/\/localhost:3000\/conseils-cyber\/slug-article-1">/);
-      expect(rendu).toMatch(
-        /<meta property="og:url" content="http:\/\/localhost:3000\/conseils-cyber\/slug-article-1">/
-      );
-    });
-  });
-
   describe('sait modifier le lien canonique des contacts régionaux', () => {
     it('lorsqu’on sert la page des contacts de Bretagne', async () => {
       const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/contacts');

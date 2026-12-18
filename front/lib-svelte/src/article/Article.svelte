@@ -5,6 +5,7 @@
   import { estServeur } from '@plateforme/environnement';
   import { Seo } from '@plateforme/seo';
   import { récupèreArticle } from '@passerelles/blog/articles';
+  import { cheminDePage } from '@seo/cheminDePage';
   import { référence, texte, texteSansHtml } from '@seo/donneesStructurees';
   import BoutonsPartagePage from '@ui/BoutonsPartagePage.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -39,9 +40,11 @@
   let tableDesMatières = $derived(
     articlePréchargé ? articlePréchargé.tableDesMatières.filter((e) => e.profondeur === 2) : []
   );
+  const cheminCanonique = cheminDePage();
 </script>
 
 <Seo
+  {cheminCanonique}
   titre={articlePréchargé?.titre}
   description={articlePréchargé?.description}
   donnéesStructurées={({ url }) => {
