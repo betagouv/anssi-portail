@@ -27,6 +27,7 @@ import TestMaturite from '../../src/mini-tests/maturite-cyber/questionnaire/Test
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
 import LandingReflexeCyber from '../../src/mini-tests/reflexe-cyber/LandingReflexeCyber.svelte';
 import LandingVraiFaux from '../../src/mini-tests/vrai-faux/LandingVraiFaux.svelte';
+import QuizVraiFaux from '../../src/mini-tests/vrai-faux/moteur-de-jeu/QuizVraiFaux.svelte';
 import PageNis2 from '../../src/nis2/PageNis2.svelte';
 import LandingCyberdepart from '../../src/parcours-securisation/LandingParcoursCyberdepart.svelte';
 import LandingParcours from '../../src/parcours-securisation/LandingParcoursSecurisation.svelte';
@@ -257,6 +258,11 @@ describe('Les données structurées rendues côté serveur', () => {
         (donnée) => donnée['@type'] === type
       )
     ).toBeDefined();
+  });
+
+  it('référence le même quiz dans sa sous-page', () => {
+    const { head } = render(QuizVraiFaux, { context: contexte('/vrai-faux/quiz') });
+    expect(lisScripts(head)[0].mainEntity).toEqual({ '@id': 'https://example.test/vrai-faux#mainentity' });
   });
 
   it.each([
