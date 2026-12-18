@@ -5,15 +5,21 @@
 
     {% include composant-svelte.html id="matomo" genere-div=false %}
     {% include composant-svelte.html id="sentry" genere-div=false %}
-    {% include composant-svelte.html id="metadonnees-connexion" genere-div=false %}
+    {% unless page.sansMenu %}
+      {% include composant-svelte.html id="metadonnees-connexion" genere-div=false %}
+    {% endunless %}
 
     {% include ui-kit.html %}
     {% include header.html %}
     <main id="contenu">
-      {% include composant-svelte.html id="bandeau-maintenance" %}
-      {% include composant-svelte.html id="avis-utilisateur" %}
+      {% unless page.sansMenu %}
+        {% include composant-svelte.html id="bandeau-maintenance" %}
+        {% include composant-svelte.html id="avis-utilisateur" %}
+      {% endunless %}
       {{ content }}
-      {% include composant-svelte.html id="centre-aide" %}
+      {% unless page.sansMenu %}
+        {% include composant-svelte.html id="centre-aide" %}
+      {% endunless %}
     </main>
     {% include composant-svelte.html id="pied-de-page" %}
   </body>
