@@ -1,7 +1,6 @@
 import * as Sentry from '@sentry/browser';
 
-const dsn = document?.getElementById('script-sentry')?.dataset.dsn;
-const environment = document?.getElementById('script-sentry')?.dataset.environnement;
+import { configurationSentry } from '@plateforme/environnement';
 
 const URL_EXTENSION_NAVIGATEUR = /^(chrome|moz|safari|safari-web)-extension:\/\//;
 
@@ -48,30 +47,31 @@ const avantEnvoiSentry = (evenement: Sentry.ErrorEvent, detail: Sentry.EventHint
   return evenement;
 };
 
-Sentry.init({
-  dsn,
-  environment,
-  dataCollection: {
-    userInfo: false,
-    cookies: false,
-    httpHeaders: {
-      request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
-      response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+if (configurationSentry.dsn) {
+  Sentry.init({
+    ...configurationSentry,
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: {
+        request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+        response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      },
+      httpBodies: [],
+      urlQueryParams: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      genAI: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      queues: false,
+      graphQL: { document: false, variables: false },
     },
-    httpBodies: [],
-    urlQueryParams: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
-    genAI: { inputs: false, outputs: false },
-    databaseQueryData: false,
-    queues: false,
-    graphQL: { document: false, variables: false },
-  },
-  beforeSend: avantEnvoiSentry,
-  integrations: [
-    Sentry.thirdPartyErrorFilterIntegration({
-      filterKeys: ['mes-services-cyber'],
-      behaviour: 'drop-error-if-contains-third-party-frames',
-    }),
-  ],
-});
+    beforeSend: avantEnvoiSentry,
+    integrations: [
+      Sentry.thirdPartyErrorFilterIntegration({
+        filterKeys: ['mes-services-cyber'],
+        behaviour: 'drop-error-if-contains-third-party-frames',
+      }),
+    ],
+  });
 
-Sentry.setTag('msc-source', 'frontend');
+  Sentry.setTag('msc-source', 'frontend');
+}

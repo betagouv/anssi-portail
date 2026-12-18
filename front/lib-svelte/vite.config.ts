@@ -54,6 +54,10 @@ export default defineConfig(({ command, mode }) => {
       'import.meta.env.MATOMO_URL_TAG_MANAGER': JSON.stringify(
         env.MATOMO_URL_TAG_MANAGER ?? process.env.MATOMO_URL_TAG_MANAGER ?? ''
       ),
+      'import.meta.env.SENTRY_DSN': JSON.stringify(env.SENTRY_DSN ?? process.env.SENTRY_DSN ?? ''),
+      'import.meta.env.SENTRY_ENVIRONNEMENT': JSON.stringify(
+        env.SENTRY_ENVIRONNEMENT ?? process.env.SENTRY_ENVIRONNEMENT ?? ''
+      ),
 
       'import.meta.env.APP_ENV': JSON.stringify(appEnvDepuisValeur(env.APP_ENV)),
     },

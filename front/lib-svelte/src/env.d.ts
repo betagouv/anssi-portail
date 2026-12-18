@@ -9,5 +9,7 @@ declare global {
     readonly DELAI_AFFICHAGE_AVIS_UTILISATEUR: string;
     readonly MATOMO_ID: string;
     readonly MATOMO_URL_TAG_MANAGER: string;
+    readonly SENTRY_DSN: string;
+    readonly SENTRY_ENVIRONNEMENT: string;
   }
 }
