@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { référence } from '@seo/donneesStructurees';
   import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
 
@@ -69,7 +71,19 @@
   const termineSimulation = () => {
     étape = 'score-final';
   };
+  const propriétésFilAriane = {
+    feuille: 'Réflexe cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&nbsp;?',
+    parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
+  };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: référence(url, 'mainentity', '/reflexes-cyber-en-ligne'),
+  })}
+/>
 
 <div
   class="parcours-reflexe-cyber"
@@ -79,12 +93,7 @@
 >
   {#if mode !== 'autonome'}
     <dsfr-container>
-      <FilAriane
-        segments={fabriqueFilAriane({
-          feuille: 'Réflexe cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&nbsp;?',
-          parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
-        })}
-      />
+      <FilAriane segments={fabriqueFilAriane(propriétésFilAriane)} />
       <!-- L'écran de score final porte son propre titre de niveau 1. -->
       {#if étape !== 'score-final'}
         <h1 class="titre-masque">Réflexe cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&#8239;?</h1>

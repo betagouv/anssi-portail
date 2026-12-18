@@ -27,6 +27,7 @@ import TestHameconnage from '../../src/mini-tests/hameconnage/TestHameconnage.sv
 import TestMaturite from '../../src/mini-tests/maturite-cyber/questionnaire/TestMaturite.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
 import LandingReflexeCyber from '../../src/mini-tests/reflexe-cyber/LandingReflexeCyber.svelte';
+import ParcoursReflexeCyber from '../../src/mini-tests/reflexe-cyber/moteur-de-jeu/ParcoursReflexeCyber.svelte';
 import LandingVraiFaux from '../../src/mini-tests/vrai-faux/LandingVraiFaux.svelte';
 import QuizVraiFaux from '../../src/mini-tests/vrai-faux/moteur-de-jeu/QuizVraiFaux.svelte';
 import PageNis2 from '../../src/nis2/PageNis2.svelte';
@@ -306,14 +307,14 @@ describe('Les données structurées rendues côté serveur', () => {
     ).toBeDefined();
   });
 
-  it.each([['/hameconnage/test', TestHameconnage, '/hameconnage']] as const)(
-    'référence le sujet partagé pour %s',
-    (route, composant, sujet) => {
-      expect(lisScripts(render(composant, { context: contexte(route) }).head)[0].mainEntity).toEqual({
-        '@id': 'https://example.test' + sujet + '#mainentity',
-      });
-    }
-  );
+  it.each([
+    ['/hameconnage/test', TestHameconnage, '/hameconnage'],
+    ['/reflexes-cyber-en-ligne/parcours', ParcoursReflexeCyber, '/reflexes-cyber-en-ligne'],
+  ] as const)('référence le sujet partagé pour %s', (route, composant, sujet) => {
+    expect(lisScripts(render(composant, { context: contexte(route) }).head)[0].mainEntity).toEqual({
+      '@id': 'https://example.test' + sujet + '#mainentity',
+    });
+  });
 
   it.each([
     ['/entreprises', PresentationEntreprises],
