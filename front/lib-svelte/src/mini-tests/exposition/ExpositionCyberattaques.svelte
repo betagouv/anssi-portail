@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { référence } from '@seo/donneesStructurees';
   import Bouton from '@ui/Bouton.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
   import { fabriqueFilAriane, type PropriétésFilAriane } from '@ui/filAriane';
@@ -31,6 +33,20 @@
     enPause = !enPause;
   };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: {
+      '@type': 'WebApplication',
+      name: 'Mon organisation est-elle exposée aux cyberattaques ?',
+      applicationCategory: 'Cybersécurité',
+      inLanguage: 'fr',
+      publisher: référence(url, 'organization', '/'),
+    },
+  })}
+/>
 
 {#if étape === 'formulaire'}
   {#if mode === 'autonome'}
