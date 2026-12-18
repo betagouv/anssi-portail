@@ -1,6 +1,8 @@
 <script lang="ts">
   import axios from 'axios';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { référence } from '@seo/donneesStructurees';
   import Bouton from '@ui/Bouton.svelte';
   import ChampTexte from '@ui/ChampTexte.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -55,6 +57,14 @@
     feuille: 'Session de groupe',
   };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: référence(url, 'mainentity', '/test-maturite'),
+  })}
+/>
 
 <Heros
   titre="Session de groupe"

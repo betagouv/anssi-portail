@@ -26,6 +26,7 @@ import Exposition from '../../src/mini-tests/exposition/ExpositionCyberattaques.
 import LandingHameconnage from '../../src/mini-tests/hameconnage/LandingHameconnage.svelte';
 import TestHameconnage from '../../src/mini-tests/hameconnage/TestHameconnage.svelte';
 import TestMaturite from '../../src/mini-tests/maturite-cyber/questionnaire/TestMaturite.svelte';
+import SessionGroupe from '../../src/mini-tests/maturite-cyber/session-groupe/SessionGroupe.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
 import LandingReflexeCyber from '../../src/mini-tests/reflexe-cyber/LandingReflexeCyber.svelte';
 import ParcoursReflexeCyber from '../../src/mini-tests/reflexe-cyber/moteur-de-jeu/ParcoursReflexeCyber.svelte';
@@ -137,7 +138,6 @@ describe('Les données structurées rendues côté serveur', () => {
     dateMiseAJourFormatee: '',
     lienInterne: '/guides/devsecops',
   };
-
   const financement = {
     id: 1,
     nom: 'Cyber PME',
@@ -154,7 +154,6 @@ describe('Les données structurées rendues côté serveur', () => {
     sources: [],
     contact: '',
   };
-
   const article = {
     titre: 'Article',
     contenu: '<p>Contenu</p>',
@@ -254,7 +253,6 @@ describe('Les données structurées rendues côté serveur', () => {
     ['/parcours-cyberdepart', LandingCyberdepart, 'GovernmentService'],
     ['/parcours-securisation-complet', LandingComplet, 'GovernmentService'],
   ] as const;
-
   it.each(sujets)('déclare le sujet de %s', (route, composant, type) => {
     expect(
       lisScripts(render(composant as Component, { context: contexte(route) }).head).find(
@@ -311,6 +309,7 @@ describe('Les données structurées rendues côté serveur', () => {
   it.each([
     ['/hameconnage/test', TestHameconnage, '/hameconnage'],
     ['/reflexes-cyber-en-ligne/parcours', ParcoursReflexeCyber, '/reflexes-cyber-en-ligne'],
+    ['/session-groupe', SessionGroupe, '/test-maturite'],
     ['/cyberdepart/diagnostic-gratuit', DemandeAideMAC, '/services/mon-aide-cyber'],
   ] as const)('référence le sujet partagé pour %s', (route, composant, sujet) => {
     expect(lisScripts(render(composant, { context: contexte(route) }).head)[0].mainEntity).toEqual({
