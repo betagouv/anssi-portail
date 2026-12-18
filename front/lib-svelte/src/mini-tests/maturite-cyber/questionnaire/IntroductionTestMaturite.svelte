@@ -17,9 +17,10 @@
     introFaite?: boolean;
     mode?: 'autonome';
     urlBase?: string;
+    propriétésFilAriane?: PropriétésFilAriane;
   }
 
-  let { introFaite = $bindable(false), mode, urlBase = '' }: Props = $props();
+  let { introFaite = $bindable(false), mode, urlBase = '', propriétésFilAriane }: Props = $props();
   let enPause = $state(false);
   let nombreOrganisation = new Tween(0, {
     duration: 2000,
@@ -39,15 +40,6 @@
     const réponse = await axios.get<{ compteurs: { MaturiteCyber: number } }>(`${urlBase}/api/info-mini-tests`);
     nombreOrganisation.target = réponse.data.compteurs.MaturiteCyber;
   });
-
-  const propriétésFilAriane: PropriétésFilAriane | undefined = $derived(
-    mode === 'autonome'
-      ? undefined
-      : {
-          parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
-          feuille: 'Test de maturité cyber',
-        }
-  );
 </script>
 
 {#snippet herosRiche()}
