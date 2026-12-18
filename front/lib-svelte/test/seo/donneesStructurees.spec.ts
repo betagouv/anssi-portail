@@ -19,6 +19,7 @@ import Guide from '../../src/catalogue/guides/Guide.svelte';
 import ItemCyber from '../../src/catalogue/items-cyber/ItemCyber.svelte';
 import ConseilsCyber from '../../src/conseils-cyber/ConseilsCyber.svelte';
 import Contacts from '../../src/contacts/Contacts.svelte';
+import DemandeAideMAC from '../../src/demande-aide-mon-aide-cyber/DemandeAideMAC.svelte';
 import Financements from '../../src/financements/Financements.svelte';
 import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
 import Exposition from '../../src/mini-tests/exposition/ExpositionCyberattaques.svelte';
@@ -310,6 +311,7 @@ describe('Les données structurées rendues côté serveur', () => {
   it.each([
     ['/hameconnage/test', TestHameconnage, '/hameconnage'],
     ['/reflexes-cyber-en-ligne/parcours', ParcoursReflexeCyber, '/reflexes-cyber-en-ligne'],
+    ['/cyberdepart/diagnostic-gratuit', DemandeAideMAC, '/services/mon-aide-cyber'],
   ] as const)('référence le sujet partagé pour %s', (route, composant, sujet) => {
     expect(lisScripts(render(composant, { context: contexte(route) }).head)[0].mainEntity).toEqual({
       '@id': 'https://example.test' + sujet + '#mainentity',
