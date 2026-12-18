@@ -86,17 +86,6 @@ a {
     background: url('/assets/images/icone-lien-externe.svg') no-repeat;
   }
 
-  &.lien {
-    // AFAC une fois que tout les liens sont des dsfr-link
-    text-decoration: underline solid var(--noir) 1px;
-    -webkit-text-decoration: underline;
-    text-underline-offset: 4px;
-
-    &:hover {
-      text-decoration-thickness: 2px;
-    }
-  }
-
   &:active {
     background: rgba(0, 0, 0, 0.08);
   }
