@@ -14,6 +14,7 @@ import { AdaptateurEnvironnement } from '../adaptateurEnvironnement.js';
 import { ChargeurArticle } from './chargementProprietes/chargeurArticle.js';
 import { ChargeurContacts } from './chargementProprietes/chargeurContacts.js';
 import { ChargeurDeProps } from './chargementProprietes/chargeurDeProps.js';
+import { ChargeurEnteteSite } from './chargementProprietes/chargeurEnteteSite.js';
 import { ChargeurExigences } from './chargementProprietes/chargeurExigences.js';
 import { ChargeurFilAriane } from './chargementProprietes/chargeurFilAriane.js';
 import { ChargeurFinancements } from './chargementProprietes/chargeurFinancements.js';
@@ -141,6 +142,7 @@ export const fabriqueAdaptateurEnrichissement = async (
     new ChargeurArticle(résolveurDePage, entrepôtArticle),
     new ChargeurItemCyber(résolveurDePage),
     new ChargeurFilAriane(),
+    new ChargeurEnteteSite(),
   ];
 
   return new AdaptateurEnrichissementSvelte(

@@ -102,6 +102,10 @@ a:where(:not(.fr-link, .fr-btn, .fr-footer a)) {
   transform: translateX(-16px);
 }
 
+#haut-de-page .fr-header__operator img {
+  height: 4rem;
+}
+
 .contenu-section {
   margin: 0 auto;
   width: 100%;
