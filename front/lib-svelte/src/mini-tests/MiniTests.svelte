@@ -2,6 +2,8 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { entréeDePage } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
   import BoutonsPartagePage from '@ui/BoutonsPartagePage.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -57,7 +59,34 @@
     ReflexesCyber: appliqueArrondisAuSeuil(donnéesPage.compteurs.ReflexesCyber),
     Hameconnage: appliqueArrondisAuSeuil(donnéesPage.compteurs.Hameconnage),
   });
+
+  const miniTests = {
+    MaturiteCyber: { titre: 'Quelle est la maturité cyber de votre organisation\u00a0?', chemin: '/test-maturite' },
+    VraiFaux: { titre: 'Cyber\u00ADattaques\u00a0: saurez-vous démêler le vrai du faux\u00a0?', chemin: '/vrai-faux' },
+    Exposition: {
+      titre: 'Quels types de cyber\u00ADattaques peuvent cibler mon organisation\u202f?',
+      chemin: '/exposition',
+    },
+    ReflexesCyber: {
+      titre: 'Comment réagirez-vous en cas de cyber\u00ADattaque\u202f?',
+      chemin: '/reflexes-cyber-en-ligne',
+    },
+    Hameconnage: {
+      titre: 'Hameçonnage\u00a0: saurez-vous distinguer le mail légitime du faux\u202f?',
+      chemin: '/hameconnage',
+    },
+  };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => {
+    return {
+      type: 'CollectionPage',
+      filAriane: propriétésFilAriane,
+      liste: Object.values(miniTests).map(({ titre, chemin }) => entréeDePage(url, titre, chemin)),
+    };
+  }}
+/>
 
 <HerosRiche
   {propriétésFilAriane}
@@ -79,8 +108,8 @@
       <CarteTest
         cible="MaturiteCyber"
         couleurDeFond="--background-alt-green-bourgeon"
-        titre="Quelle est la maturité cyber de votre organisation&nbsp?"
-        href={estConnecté ? '/ma-maturite' : '/test-maturite'}
+        titre={miniTests.MaturiteCyber.titre}
+        href={estConnecté ? '/ma-maturite' : miniTests.MaturiteCyber.chemin}
         réactions={donnéesPage?.réactions.MaturiteCyber ?? {}}
         badge={{
           libellé: compteursArrondis.MaturitéCyber ? `+${compteursArrondis.MaturitéCyber} tests réalisés` : undefined,
@@ -95,8 +124,8 @@
       <CarteTest
         cible="VraiFaux"
         couleurDeFond="--background-alt-pink-macaron"
-        titre="Cyber&shy;attaques&nbsp: saurez-vous démêler le vrai du faux&nbsp?"
-        href="/vrai-faux"
+        titre={miniTests.VraiFaux.titre}
+        href={miniTests.VraiFaux.chemin}
         réactions={donnéesPage?.réactions.VraiFaux ?? {}}
         badge={{
           libellé: compteursArrondis.VraiFaux ? `+${compteursArrondis.VraiFaux} tests réalisés` : undefined,
@@ -111,8 +140,8 @@
       <CarteTest
         cible="Exposition"
         couleurDeFond="--background-alt-blue-ecume"
-        titre="Quels types de cyber&shy;attaques peuvent cibler mon organisation&#8239;?"
-        href="/exposition"
+        titre={miniTests.Exposition.titre}
+        href={miniTests.Exposition.chemin}
         réactions={donnéesPage?.réactions.Exposition ?? {}}
         badge={{
           libellé: compteursArrondis.Exposition ? `+${compteursArrondis.Exposition} tests réalisés` : undefined,
@@ -127,8 +156,8 @@
       <CarteTest
         cible="ReflexesCyber"
         couleurDeFond="--background-alt-purple-glycine"
-        titre="Comment réagirez-vous en cas de cyber&shy;attaque&#8239;?"
-        href="/reflexes-cyber-en-ligne"
+        titre={miniTests.ReflexesCyber.titre}
+        href={miniTests.ReflexesCyber.chemin}
         réactions={donnéesPage?.réactions.ReflexesCyber ?? {}}
         badge={{
           libellé: compteursArrondis.ReflexesCyber ? `+${compteursArrondis.ReflexesCyber} tests réalisés` : undefined,
@@ -143,8 +172,8 @@
       <CarteTest
         cible="Hameconnage"
         couleurDeFond="--background-alt-pink-macaron"
-        titre="Hameçonnage&nbsp;: saurez-vous distinguer le mail légitime du faux&#8239;?"
-        href="/hameconnage"
+        titre={miniTests.Hameconnage.titre}
+        href={miniTests.Hameconnage.chemin}
         réactions={donnéesPage?.réactions.Hameconnage ?? {}}
         badge={{
           libellé: compteursArrondis.Hameconnage ? `+${compteursArrondis.Hameconnage} tests réalisés` : undefined,
