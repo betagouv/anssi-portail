@@ -4,9 +4,13 @@
 ]' | escape %}
 <dsfr-skiplink items="{{ liensEvitement }}"></dsfr-skiplink>
 
+{% if include.sansMenu %}
+<div id="entete-sans-menu"></div>
+{% else %}
 <script type="application/json" id="donnees-entete-site">
   {
     "sansNavigation": {% if page.sansNavigation %}true{% else %}false{% endif %}
   }
 </script>
 {% include composant-svelte.html id="entete-site" %}
+{% endif %}

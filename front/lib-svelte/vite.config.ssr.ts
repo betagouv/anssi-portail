@@ -53,6 +53,7 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     'conseils-cyber': 'src/conseils-cyber/ConseilsCyber.svelte',
     'integrer-webc': 'src/integration-webc/IntegrerWebC.svelte',
     'entete-site': 'src/ui/EnteteSite.svelte',
+    'entete-sans-menu': 'src/ui/EnteteSansMenu.svelte',
   },
   output: {
     entryFileNames: `assets/[name].js`,

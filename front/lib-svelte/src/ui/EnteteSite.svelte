@@ -7,6 +7,8 @@
   import LienObservatoire from '@navigation/LienObservatoire.svelte';
   import Navigation from '@navigation/Navigation.svelte';
 
+  import { marque } from './marque';
+
   // Les types de l'ui kit déclarent des slots, que le build client passe tels quels et que le build serveur
   // (plugin `retireCustomElementUiKit`) convertit en snippets. Le slot `toolLinks` porte le même nom qu'une prop
   // (la liste de liens) : côté client on passe donc `toolLinks`, côté serveur `toolLinksSlot`.
@@ -31,16 +33,7 @@
 </script>
 
 <DsfrHeader
-  id="haut-de-page"
-  brandLinkHref="/"
-  brandLinkTitle="Retour à l'accueil du site MesServicesCyber - République Française"
-  brandLogoTitle="République<br>française"
-  hasBrandOperator
-  brandOperatorSrc="/assets/images/logo-anssi.svg"
-  brandOperatorAlt="MesServicesCyber"
-  brandService="MesServicesCyber"
-  hasBrandTagline
-  brandTagline="Innovation ANSSI"
+  {...marque}
   hasToolLinks
   menuId="menu-burger-mobile"
   hasNavigation={!sansNavigation}
@@ -80,9 +73,6 @@
 </DsfrHeader>
 
 <style lang="scss">
-  :global(.fr-header__operator img) {
-    height: 4rem;
-  }
   .acces-rapides {
     display: flex;
     align-items: center;
