@@ -70,6 +70,7 @@ export default defineConfig(({ command, mode }) => {
           'a-propos': 'src/main-a-propos.ts',
           accessibilite: 'src/main-accessibilite.ts',
           securite: 'src/main-securite.ts',
+          'prestataires-labellises': 'src/main-prestataires-labellises.ts',
           cgu: 'src/main-cgu.ts',
           confidentialite: 'src/main-confidentialite.ts',
           'mentions-legales': 'src/main-mentions-legales.ts',
