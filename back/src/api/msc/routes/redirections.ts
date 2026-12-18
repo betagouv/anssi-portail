@@ -8,6 +8,7 @@ export const enregistreLesRedirections = (app: Express) => {
     ['/ressources/malette-cyber.html', '/ressources/mallette-cyber'],
     ['/aPropos', '/a-propos'],
     ['/directive-nis2', '/nis2'],
+    ['/test-maturite/reflexes-cyber-en-ligne', '/reflexes-cyber-en-ligne'],
     ['/guides', '/catalogue'],
     ['/mentionsLegales', '/mentions-legales'],
     ['/guides/la-defense-en-profondeur-appliquee-aux-systemes-dinformation', '/guides/essentiels-defense-profondeur'],
