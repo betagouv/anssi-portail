@@ -26,10 +26,10 @@
     ></script>
     {% include header.html %}
     <main id="contenu">
-      {% include bandeau-maintenance.html %}
+      {% include composant-svelte.html id="bandeau-maintenance" %}
       {% include avis-utilisateur.html %}
       {{ content }}
-      {% include centre-aide.html %}
+      {% include composant-svelte.html id="centre-aide" %}
     </main>
     {% include composant-svelte.html id="pied-de-page" %}
   </body>
