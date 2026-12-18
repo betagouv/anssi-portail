@@ -23,6 +23,7 @@ import Financements from '../../src/financements/Financements.svelte';
 import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
 import Exposition from '../../src/mini-tests/exposition/ExpositionCyberattaques.svelte';
 import LandingHameconnage from '../../src/mini-tests/hameconnage/LandingHameconnage.svelte';
+import TestHameconnage from '../../src/mini-tests/hameconnage/TestHameconnage.svelte';
 import TestMaturite from '../../src/mini-tests/maturite-cyber/questionnaire/TestMaturite.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
 import LandingReflexeCyber from '../../src/mini-tests/reflexe-cyber/LandingReflexeCyber.svelte';
@@ -304,6 +305,15 @@ describe('Les données structurées rendues côté serveur', () => {
       lisScripts(render(composant, { context: contexte(route) }).head).find((donnée) => donnée['@type'] === type)
     ).toBeDefined();
   });
+
+  it.each([['/hameconnage/test', TestHameconnage, '/hameconnage']] as const)(
+    'référence le sujet partagé pour %s',
+    (route, composant, sujet) => {
+      expect(lisScripts(render(composant, { context: contexte(route) }).head)[0].mainEntity).toEqual({
+        '@id': 'https://example.test' + sujet + '#mainentity',
+      });
+    }
+  );
 
   it.each([
     ['/entreprises', PresentationEntreprises],

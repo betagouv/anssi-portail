@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { référence } from '@seo/donneesStructurees';
   import Alerte from '@ui/Alerte.svelte';
   import CanonAConfetti from '@ui/CanonAConfetti.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
@@ -22,16 +24,23 @@
     if (!élémentTitre) return;
     élémentTitre.scrollIntoView({ behavior: 'smooth' });
   });
+  const propriétésFilAriane = {
+    feuille: 'Hameçonnage : saurez-vous distinguer le mail légitime du faux&nbsp;?',
+    parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
+  };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: référence(url, 'mainentity', '/hameconnage'),
+  })}
+/>
 
 {#if modeWebc !== 'autonome'}
   <dsfr-container class={$scoreFinalAffiché ? 'score-final' : classeAvecRéponseUtilisateur}>
-    <FilAriane
-      segments={fabriqueFilAriane({
-        feuille: 'Hameçonnage : saurez-vous distinguer le mail légitime du faux&nbsp;?',
-        parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
-      })}
-    />
+    <FilAriane segments={fabriqueFilAriane(propriétésFilAriane)} />
   </dsfr-container>
 {/if}
 
