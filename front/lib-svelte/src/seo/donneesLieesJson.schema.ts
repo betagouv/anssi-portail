@@ -59,6 +59,8 @@ type Œuvre = EntitéNommée & {
 
 type DocumentNumérique = Œuvre & {
   '@type': 'DigitalDocument';
+  workTranslation?: Référence<'mainentity'>;
+  translationOfWork?: Référence<'mainentity'>;
   dateModified: string;
   image?: string;
   hasPart?: { '@type': 'DigitalDocument'; name: string; url: string }[];

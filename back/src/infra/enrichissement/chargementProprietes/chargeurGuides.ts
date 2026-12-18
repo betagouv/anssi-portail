@@ -17,7 +17,8 @@ export class ChargeurGuide implements ChargeurDeProps {
       return;
     }
 
-    const guideInitial = guidePresentation(this.adaptateurEnvironnement)(guideTrouvé);
-    return { guideInitial };
+    const { guide, traduction } = guideTrouvé;
+    const guideInitial = guidePresentation(this.adaptateurEnvironnement)(guide);
+    return { guideInitial, cheminTraduction: traduction ? `/guides/${traduction.id}` : undefined };
   }
 }

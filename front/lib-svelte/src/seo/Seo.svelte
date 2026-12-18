@@ -10,7 +10,7 @@
     type PropriétésSeo,
   } from './donneesStructurees';
 
-  const { titre, description, cheminCanonique, donnéesStructurées }: PropriétésSeo = $props();
+  const { titre, description, cheminCanonique, variantesLinguistiques, donnéesStructurées }: PropriétésSeo = $props();
   const contexte = getContext<MétadonnéesSeo | undefined>('seo');
   const location = getContext<URL | undefined>('location');
   const urlCanonique = $derived(cheminCanonique ? urlAbsolue(cheminCanonique, contexte?.url ?? location) : undefined);
@@ -36,6 +36,12 @@
     <link rel="canonical" href={urlCanonique} />
     <meta property="og:url" content={urlCanonique} />
   {/if}
+  {#each Object.entries(variantesLinguistiques ?? {}) as [langue, chemin] (langue)}
+    {@const href = urlAbsolue(chemin, contexte?.url ?? location)}
+    {#if href}
+      <link rel="alternate" hreflang={langue} {href} />
+    {/if}
+  {/each}
   {#if titreComplet}
     <title>{titreComplet}</title>
     <meta property="og:title" content={titreComplet} />
