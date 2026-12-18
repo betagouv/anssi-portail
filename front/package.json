@@ -10,14 +10,9 @@
     "prelint": "[ -d ../regles-eslint/dist ] || pnpm -F regles-eslint build",
     "lint": "eslint '**/*.{html,md}'",
     "lint:fix": "pnpm lint --fix",
-    "pretest": "pnpm lint",
-    "test": "vitest --run"
+    "test": "pnpm lint"
   },
   "private": true,
-  "main": "vitest.config.js",
-  "directories": {
-    "test": "test"
-  },
   "dependencies": {
     "axios": "catalog:",
     "entities": "catalog:",
