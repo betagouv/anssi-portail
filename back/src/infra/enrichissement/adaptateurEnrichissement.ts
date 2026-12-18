@@ -11,7 +11,6 @@ import { Rapporteur } from '@metier/rapporteur.js';
 import { FournisseurChemin } from '@api/fournisseurChemin.js';
 
 import { AdaptateurEnvironnement } from '../adaptateurEnvironnement.js';
-import { AdaptateurDescription, DescriptionDeContactsRegion } from './adaptateurDom/adaptateurDescription.js';
 import { AdaptateurDom } from './adaptateurDom/adaptateurDom.js';
 import {
   AdaptateurLienCanonique,
@@ -19,7 +18,6 @@ import {
   LienCanoniquePagesStatiques,
 } from './adaptateurDom/adaptateurLienCanonique.js';
 import { AdaptateurLiensSeo } from './adaptateurDom/adaptateurLiensSeo.js';
-import { AdaptateurTitre, TitreDeContactsRegion } from './adaptateurDom/adaptateurTitre.js';
 import { ChargeurArticle } from './chargementProprietes/chargeurArticle.js';
 import { ChargeurContacts } from './chargementProprietes/chargeurContacts.js';
 import { ChargeurDeProps } from './chargementProprietes/chargeurDeProps.js';
@@ -155,8 +153,6 @@ export const fabriqueAdaptateurEnrichissement = async (
 
   const adaptateursDom: AdaptateurDom[] = [
     new AdaptateurLienCanonique([new LienCanoniqueItmesCyber(résolveurDePage), new LienCanoniquePagesStatiques()]),
-    new AdaptateurTitre([new TitreDeContactsRegion(résolveurDePage)]),
-    new AdaptateurDescription([new DescriptionDeContactsRegion(résolveurDePage)]),
   ];
 
   return new AdaptateurEnrichissementSvelte(

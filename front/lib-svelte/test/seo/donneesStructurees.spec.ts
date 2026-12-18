@@ -246,6 +246,7 @@ describe('Les données structurées rendues côté serveur', () => {
   it('déclare la page des contacts', () => {
     const données = lisScripts(render(Contacts, { context: contexte('/contacts') }).head);
     expect(données.map((donnée) => donnée['@type'])).toEqual(['ContactPage', 'BreadcrumbList']);
+    expect(données[0]).toMatchObject({ name: 'Titre', description: 'Description' });
   });
 
   it('déclare les contacts régionaux', () => {
@@ -258,6 +259,11 @@ describe('Les données structurées rendues côté serveur', () => {
       props: { contactsInitiaux: contactsInitiaux as never, regionInitiale: 'FR-BRE' },
       context: contexte('/contacts/fr-bre'),
     });
+    expect(région.head).toContain('<title>Contacts de Bretagne | MesServicesCyber</title>');
+    expect(région.head).toContain(
+      'name="description" content="Des contacts cyber de proximité de Bretagne pour vous orienter et répondre à vos questions."'
+    );
+    expect(lisScripts(région.head)[0]).toMatchObject({ name: 'Contacts de Bretagne' });
     expect(lisScripts(région.head)[2]).toMatchObject({
       '@type': 'ItemList',
       itemListElement: [{ item: { '@type': 'ContactPoint' } }],
