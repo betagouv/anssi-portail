@@ -297,7 +297,7 @@ importers:
         version: 3.1188.0
       '@lab-anssi/lib':
         specifier: ^3.3.1
-        version: 3.3.1(@axe-core/playwright@4.14.1(playwright-core@1.65.2))(@playwright/test@1.65.2)(debug@4.4.3(supports-color@11.0.0))(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)
+        version: 3.3.1(@axe-core/playwright@4.14.1(playwright-core@1.66.0))(@playwright/test@1.66.0)(debug@4.4.3(supports-color@11.0.0))(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)
       '@myriaddreamin/typst-ts-node-compiler':
         specifier: ^0.7.0
         version: 0.7.0
@@ -403,13 +403,13 @@ importers:
     devDependencies:
       '@axe-core/playwright':
         specifier: ^4.14.1
-        version: 4.14.1(playwright-core@1.65.2)
+        version: 4.14.1(playwright-core@1.66.0)
       '@electric-sql/pglite':
         specifier: ^0.6.0
         version: 0.6.3
       '@playwright/test':
         specifier: ^1.65.1
-        version: 1.65.2
+        version: 1.66.0
       '@types/bcrypt':
         specifier: ^6.0.0
         version: 6.0.0
@@ -2212,8 +2212,8 @@ packages:
   '@pdfme/pdf-lib@6.2.8':
     resolution: {integrity: sha512-CT8expve+fFcYkJCRWgvouy0aAszvUrV0W2lRe1fOYfeBqY8T3WeNDpgZerh8LEOBWBa3Y9fyLWa1CI56O48cg==}
 
-  '@playwright/test@1.65.2':
-    resolution: {integrity: sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==}
+  '@playwright/test@1.66.0':
+    resolution: {integrity: sha512-P+EWb/ZNUIcVi5ohPAEZaNk1udV7Q+aW+AuQ4P2QKKOrU90AGjBL4TV0zZKNTON7KkEX6i7OQJisgwIqfozbAw==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -4558,13 +4558,13 @@ packages:
     resolution: {integrity: sha512-uB80kBFb/tfd68bVleG9T5GGsGPjJrLAUpR5PZIrhBnIaRTQRjqdJSsIKkOP6OAIFbj7GOrcudc5pNjZ+geV2g==}
     engines: {node: '>=6'}
 
-  playwright-core@1.65.2:
-    resolution: {integrity: sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==}
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
     engines: {node: '>=20'}
     hasBin: true
 
-  playwright@1.65.2:
-    resolution: {integrity: sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==}
+  playwright@1.66.0:
+    resolution: {integrity: sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -5596,10 +5596,10 @@ snapshots:
 
   '@aws/lambda-invoke-store@0.3.0': {}
 
-  '@axe-core/playwright@4.14.1(playwright-core@1.65.2)':
+  '@axe-core/playwright@4.14.1(playwright-core@1.66.0)':
     dependencies:
       axe-core: 4.14.1
-      playwright-core: 1.65.2
+      playwright-core: 1.66.0
 
   '@babel/code-frame@7.29.7':
     dependencies:
@@ -6121,7 +6121,7 @@ snapshots:
 
   '@kwsites/promise-deferred@1.1.1': {}
 
-  '@lab-anssi/lib@3.3.1(@axe-core/playwright@4.14.1(playwright-core@1.65.2))(@playwright/test@1.65.2)(debug@4.4.3(supports-color@11.0.0))(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)':
+  '@lab-anssi/lib@3.3.1(@axe-core/playwright@4.14.1(playwright-core@1.66.0))(@playwright/test@1.66.0)(debug@4.4.3(supports-color@11.0.0))(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)':
     dependencies:
       axios: 1.21.1(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       express: 5.3.0(supports-color@11.0.0)
@@ -6132,8 +6132,8 @@ snapshots:
       marked: 13.0.3
       sanitize-html: 2.18.2
     optionalDependencies:
-      '@axe-core/playwright': 4.14.1(playwright-core@1.65.2)
-      '@playwright/test': 1.65.2
+      '@axe-core/playwright': 4.14.1(playwright-core@1.66.0)
+      '@playwright/test': 1.66.0
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -6520,9 +6520,9 @@ snapshots:
       node-html-better-parser: 1.5.9
       pako: 3.0.3
 
-  '@playwright/test@1.65.2':
+  '@playwright/test@1.66.0':
     dependencies:
-      playwright: 1.65.2
+      playwright: 1.66.0
 
   '@redis/client@6.2.1(@opentelemetry/api@1.9.1)':
     dependencies:
@@ -8858,11 +8858,11 @@ snapshots:
 
   pify@4.0.1: {}
 
-  playwright-core@1.65.2: {}
+  playwright-core@1.66.0: {}
 
-  playwright@1.65.2:
+  playwright@1.66.0:
     dependencies:
-      playwright-core: 1.65.2
+      playwright-core: 1.66.0
 
   plimit-lit@1.6.1:
     dependencies:
