@@ -1,4 +1,8 @@
-document.addEventListener('DOMContentLoaded', () => {
+import { hydrate } from 'svelte';
+
+import Page from '@connexion/Connexion.svelte';
+
+const prépareRedirection = () => {
   sessionStorage.removeItem('pagePostConnexion');
   const paramètresRecherche = new URLSearchParams(window.location.search);
 
@@ -13,4 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (urlPostConnexion.origin === window.location.origin) {
     sessionStorage.setItem('pagePostConnexion', urlPostConnexion.href);
   }
-});
+};
+prépareRedirection();
+
+hydrate(Page, { target: document.getElementById('connexion')! });
