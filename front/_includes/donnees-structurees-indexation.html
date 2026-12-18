@@ -1,15 +1,4 @@
 {% assign siteUrl = site.env.URL_BASE_MSC | default: 'https://messervices.cyber.gouv.fr' %}
-{% assign descriptionPage = site.data.meta-description[page.url] %}
-{% assign urlPage = page.url | default: '' | strip %}
-{% if urlPage != '' and urlPage != '/' %}
-  {% assign last_char = urlPage | slice: -1 %}
-  {% if last_char == '/' %}
-    {% assign longueurSansSlash = urlPage | size | minus: 1 %}
-    {% assign urlPage = urlPage | slice: 0, longueurSansSlash %}
-  {% endif %}
-{% endif %}
-{% assign urlComplete = siteUrl | append: urlPage %}
-{% assign nomPage = page.titreHtml | split: ' | ' | first %}
 
 <script type="application/ld+json">
 {
@@ -44,19 +33,3 @@
   "description": "La plateforme de l'ANSSI pour faciliter l'accès de tous aux services et ressources de cybersécurité."
 }
 </script>
-
-{% if page.url != '/' %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": {{ nomPage | jsonify }},
-    {% if descriptionPage %}"description": {{ descriptionPage | jsonify }},{% endif %}
-    "url": "{{ urlComplete }}",
-    "isPartOf": {
-      "@id": "{{ siteUrl }}/#website"
-    },
-    "inLanguage": "fr"
-  }
-  </script>
-{% endif %}
