@@ -3,6 +3,7 @@ export const composantsAutorisés: string[] = [
   '404',
   'a-propos',
   'accessibilite',
+  'cgu',
   'confidentialite',
   'mentions-legales',
   'accueil',
