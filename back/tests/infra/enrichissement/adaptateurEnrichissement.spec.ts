@@ -183,14 +183,18 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     });
   });
 
-  it('fusionne les métadonnées déclarées dans le head SSR avec celles de Jekyll', async () => {
-    const composant = `
+  it.each([true, false])(
+    'fusionne les métadonnées SSR avec Jekyll (canonique présente = %s)',
+    async (avecCanonique) => {
+      const composant = `
       <script>
         import { getContext } from 'svelte';
         const { url, titre } = getContext('seo');
       </script>
       <svelte:head>
         <title>Titre SSR</title>
+        <link rel="canonical" href="http://localhost:3000/page-canonique" />
+        <meta property="og:url" content="http://localhost:3000/page-canonique" />
         <meta property="og:title" content="Titre SSR" />
         <meta name="twitter:title" content="Titre SSR" />
         <meta name="description" content="Description SSR" />
@@ -198,36 +202,48 @@ describe("L'adaptateur qui enrichie le html servi", () => {
         <meta name="twitter:description" content="Description SSR" />
         {@html '<script type="application/ld+json">' + JSON.stringify({ url: url.href, name: titre }) + '<' + '/script>'}
       </svelte:head>`;
-    const module = compile(composant, { generate: 'server' }).js.code.replace(
-      /from '(svelte[^']*)'/g,
-      (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom))
-    );
-    vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
-      'data:text/javascript,' + encodeURIComponent(module)
-    );
-    const html = fabriqueHtmlFactice('http://localhost:3000/catalogue')
-      .replace('</body>', '<div id="catalogue"></div></body>')
-      .replace('</head>', '<script type="application/ld+json">{"@type":"GovernmentOrganization"}</script></head>');
-    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, '/catalogue');
-    const { document } = new JSDOM(rendu).window;
-    expect([...document.head.querySelectorAll('title')].map((balise) => balise.textContent)).toEqual(['Titre SSR']);
-    for (const [sélecteur, valeur] of [
-      ['meta[property="og:title"]', 'Titre SSR'],
-      ['meta[name="twitter:title"]', 'Titre SSR'],
-      ['meta[name="description"]', 'Description SSR'],
-      ['meta[property="og:description"]', 'Description SSR'],
-      ['meta[name="twitter:description"]', 'Description SSR'],
-    ]) {
-      expect([...document.head.querySelectorAll(sélecteur)].map((balise) => balise.getAttribute('content'))).toEqual([
-        valeur,
+      const module = compile(composant, { generate: 'server' }).js.code.replace(
+        /from '(svelte[^']*)'/g,
+        (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom))
+      );
+      vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+        'data:text/javascript,' + encodeURIComponent(module)
+      );
+      const html = fabriqueHtmlFactice('http://localhost:3000/catalogue')
+        .replace('</body>', '<div id="catalogue"></div></body>')
+        .replace('</head>', '<script type="application/ld+json">{"@type":"GovernmentOrganization"}</script></head>');
+      const dom = new JSDOM(html);
+      if (!avecCanonique) dom.window.document.querySelector('link[rel="canonical"]')?.remove();
+      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(dom.serialize(), '/catalogue');
+      const { document } = new JSDOM(rendu).window;
+      expect([...document.head.querySelectorAll('title')].map((balise) => balise.textContent)).toEqual(['Titre SSR']);
+      expect(
+        [...document.head.querySelectorAll('link[rel="canonical"]')].map((balise) => balise.getAttribute('href'))
+      ).toEqual(['http://localhost:3000/page-canonique']);
+      for (const [sélecteur, valeur] of [
+        ['meta[property="og:title"]', 'Titre SSR'],
+        ['meta[property="og:url"]', 'http://localhost:3000/page-canonique'],
+        ['meta[name="twitter:title"]', 'Titre SSR'],
+        ['meta[name="description"]', 'Description SSR'],
+        ['meta[property="og:description"]', 'Description SSR'],
+        ['meta[name="twitter:description"]', 'Description SSR'],
+      ]) {
+        expect([...document.head.querySelectorAll(sélecteur)].map((balise) => balise.getAttribute('content'))).toEqual([
+          valeur,
+        ]);
+      }
+      const scripts = [...document.head.querySelectorAll('script[type="application/ld+json"]')];
+      expect(scripts.map((script) => JSON.parse(script.textContent!))).toEqual([
+        { '@type': 'GovernmentOrganization' },
+        {
+          url: avecCanonique
+            ? 'http://localhost:3000/catalogue'
+            : `${fauxAdaptateurEnvironnement.urlBaseMSC()}/catalogue`,
+          name: 'titre',
+        },
       ]);
     }
-    const scripts = [...document.head.querySelectorAll('script[type="application/ld+json"]')];
-    expect(scripts.map((script) => JSON.parse(script.textContent!))).toEqual([
-      { '@type': 'GovernmentOrganization' },
-      { url: 'http://localhost:3000/catalogue', name: 'titre' },
-    ]);
-  });
+  );
 
   it('conserve les métadonnées si la route utilise la mauvaise collection', async () => {
     vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(

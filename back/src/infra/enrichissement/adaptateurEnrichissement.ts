@@ -55,7 +55,11 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
       }
 
       const document = dom.window.document;
-      const url = URL.parse(document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '');
+      const canonique = URL.parse(document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '');
+      const url =
+        canonique && ['http:', 'https:'].includes(canonique.protocol)
+          ? canonique
+          : URL.parse(chemin, this.adaptateurEnvironnement.urlBaseMSC());
       const seo =
         url && ['http:', 'https:'].includes(url.protocol)
           ? {
@@ -73,6 +77,8 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
 
       for (const sélecteur of [
         'title',
+        'link[rel="canonical"]',
+        'meta[property="og:url"]',
         'meta[name="description"]',
         'meta[property="og:title"]',
         'meta[property="og:description"]',
