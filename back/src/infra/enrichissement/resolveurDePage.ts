@@ -5,6 +5,7 @@ import { EntrepotGuide } from '@metier/entrepotGuide.js';
 import type { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
 import type { ItemCyber } from '@metier/items-cyber/itemCyber.js';
 import { CodeRégion, estCodeRegion } from '@metier/referentielRegions.js';
+import { traductionDuGuide } from '@metier/traductionsGuides.js';
 
 export class RésolveurDePage {
   constructor(
@@ -19,7 +20,10 @@ export class RésolveurDePage {
     if (!idGuide) {
       return;
     }
-    return (await this.entrepotGuide.tous()).find((g) => g.id === idGuide);
+    const guides = await this.entrepotGuide.tous();
+    const guide = guides.find((g) => g.id === idGuide);
+    if (!guide) return;
+    return { guide, traduction: traductionDuGuide(guide, guides) };
   }
 
   async financement(routeDemandée: string) {

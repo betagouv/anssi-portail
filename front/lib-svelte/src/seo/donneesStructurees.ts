@@ -31,6 +31,7 @@ export type PropriétésSeo = {
   titre?: string;
   description?: string;
   cheminCanonique?: string;
+  variantesLinguistiques?: Record<string, string>;
   donnéesStructurées: (métadonnées: MétadonnéesSeo) => DéfinitionDePage | undefined;
 };
 
