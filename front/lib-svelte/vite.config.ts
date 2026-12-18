@@ -51,7 +51,7 @@ export default defineConfig(({ command, mode }) => {
       'import.meta.env.APP_ENV': JSON.stringify(appEnvDepuisValeur(env.APP_ENV)),
     },
     plugins: [
-      svelte(),
+      svelte({ emitCss: false }),
       sentryVitePlugin({
         disable: !process.env.SENTRY_AUTH_TOKEN || process.env.NODE_ENV !== 'production',
         project: process.env.SENTRY_PROJET,
@@ -86,7 +86,6 @@ export default defineConfig(({ command, mode }) => {
           'campagne-de-sensibilisation': 'src/main-campagne-de-sensibilisation.ts',
 
           'centre-aide': 'src/main-centre-aide.ts',
-          'composants-ui': 'src/main-composants-ui.ts',
           'confirmation-abonnement-infolettre': 'src/main-confirmation-abonnement-infolettre.ts',
           'conseils-cyber': 'src/main-conseils-cyber.ts',
           'creation-compte': 'src/main-creation-compte.ts',
