@@ -2,6 +2,8 @@
   import axios from 'axios';
   import { onMount, untrack } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { entréeDePage } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -25,8 +27,8 @@
     financementsInitiaux?: RésuméFinancement[];
   };
 
-  const { financementsInitiaux = [] }: Props = $props();
-  financementsStore.initialise(untrack(() => financementsInitiaux));
+  const { financementsInitiaux }: Props = $props();
+  financementsStore.initialise(untrack(() => financementsInitiaux ?? []));
 
   let financements = $state<RésuméFinancement[]>([]);
   let chargement = $state(false);
@@ -53,6 +55,19 @@
   });
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Financements cyber' };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => {
+    if (!financementsInitiaux) return;
+    return {
+      type: 'CollectionPage',
+      filAriane: propriétésFilAriane,
+      liste: financementsInitiaux.map((financement) =>
+        entréeDePage(url, financement.nom, '/financements/' + financement.id)
+      ),
+    };
+  }}
+/>
 
 <Heros
   titre="Financements cyber"

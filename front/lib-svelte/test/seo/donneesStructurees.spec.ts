@@ -14,6 +14,7 @@ import {
 import { Langue } from '../../src/catalogue/Guide.types';
 import Guide from '../../src/catalogue/guides/Guide.svelte';
 import ItemCyber from '../../src/catalogue/items-cyber/ItemCyber.svelte';
+import Financements from '../../src/financements/Financements.svelte';
 
 const métadonnées = (route: string): MétadonnéesSeo => ({
   url: new URL('https://example.test' + route),
@@ -100,6 +101,23 @@ describe('Les données structurées rendues côté serveur', () => {
     lienInterne: '/guides/devsecops',
   };
 
+  const financement = {
+    id: 1,
+    nom: 'Cyber PME',
+    financeur: 'BPI France',
+    typesDeFinancement: ['Formation'],
+    entitésÉligibles: ['PME'],
+    périmètresGéographiques: ['France'],
+    régions: ['France'],
+    objectifs: 'Objectif',
+    opérationsÉligibles: '',
+    bénéficiaires: '',
+    montant: '',
+    condition: '',
+    sources: [],
+    contact: '',
+  };
+
   it('rattache le guide à son document', () => {
     const route = '/guides/devsecops';
     const { head } = render(Guide, { props: { guideInitial: guide }, context: contexte(route) });
@@ -112,6 +130,14 @@ describe('Les données structurées rendues côté serveur', () => {
       '@type': 'DigitalDocument',
       hasPart: [{ url: 'https://example.test/guide.pdf' }],
     });
+  });
+
+  it('déclare la liste des financements', () => {
+    const liste = render(Financements, {
+      props: { financementsInitiaux: [financement] },
+      context: contexte('/financements'),
+    });
+    expect(lisScripts(liste.head)[2]).toMatchObject({ '@type': 'ItemList', numberOfItems: 1 });
   });
 
   it.each([
