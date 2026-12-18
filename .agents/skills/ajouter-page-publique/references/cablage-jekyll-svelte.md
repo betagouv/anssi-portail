@@ -2,7 +2,7 @@
 
 ## Page Jekyll
 
-Créer `front/<nom>.html` :
+Créer `front/pages/<nom>.html` :
 
 ```html
 ---
