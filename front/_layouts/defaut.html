@@ -5,15 +5,21 @@
 
     {% include matomo.html %}
     {% include sentry.html %}
-    {% include composant-svelte.html id="metadonnees-connexion" genere-div=false %}
+    {% unless page.sansMenu %}
+      {% include composant-svelte.html id="metadonnees-connexion" genere-div=false %}
+    {% endunless %}
 
     {% include ui-kit.html %}
     {% include header.html %}
     <main id="contenu">
-      {% include composant-svelte.html id="bandeau-maintenance" %}
-      {% include avis-utilisateur.html %}
+      {% unless page.sansMenu %}
+        {% include composant-svelte.html id="bandeau-maintenance" %}
+        {% include avis-utilisateur.html %}
+      {% endunless %}
       {{ content }}
-      {% include composant-svelte.html id="centre-aide" %}
+      {% unless page.sansMenu %}
+        {% include composant-svelte.html id="centre-aide" %}
+      {% endunless %}
     </main>
     {% include composant-svelte.html id="pied-de-page" %}
   </body>
