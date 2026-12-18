@@ -371,6 +371,7 @@ describe('Les données structurées rendues côté serveur', () => {
       context: contexteRégion,
     });
     expect(région.head).toContain('<title>Contacts de Bretagne | MesServicesCyber</title>');
+    expect(région.body.replaceAll('<!---->', '')).toMatch(/<h1[^>]*>Contacts cyber de Bretagne<\/h1>/);
     expect(région.head).toContain('rel="canonical" href="https://example.test/contacts/fr-bre"');
     expect(région.head).toContain('property="og:url" content="https://example.test/contacts/fr-bre"');
     expect(région.head).toContain(

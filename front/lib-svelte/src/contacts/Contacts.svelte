@@ -121,7 +121,7 @@
   format="banniere"
   {propriétésFilAriane}
   theme="clair"
-  titre="Contacts cyber"
+  titre={libelléRégion ? `Contacts cyber ${libelléRégion}` : 'Contacts cyber'}
 />
 
 {#snippet filtres()}
