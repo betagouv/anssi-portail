@@ -53,15 +53,6 @@ export class DescriptionDArticle implements FournisseurDeDescription {
   }
 }
 
-export class DescriptionDItemCyber implements FournisseurDeDescription {
-  constructor(private readonly résolveurDePage: RésolveurDePage) {}
-
-  async description(route: string) {
-    const item = await this.résolveurDePage.itemsCyber(route);
-    return item?.metaDescription;
-  }
-}
-
 export class AdaptateurDescription implements AdaptateurDom {
   constructor(private readonly fournisseurs: FournisseurDeDescription[]) {}
 
