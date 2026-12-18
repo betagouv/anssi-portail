@@ -1,7 +1,9 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { récupèreRésumésDArticle, type RésuméArticleAPI } from '@passerelles/blog/articles';
+  import { entréeDePage } from '@seo/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
 
@@ -9,15 +11,26 @@
     résumésPréchargés?: RésuméArticleAPI[];
   };
 
-  const { résumésPréchargés = [] }: Props = $props();
+  const { résumésPréchargés }: Props = $props();
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Conseils cyber' };
 
-  let résumés: RésuméArticleAPI[] = $state(untrack(() => résumésPréchargés));
+  let résumés: RésuméArticleAPI[] = $state(untrack(() => résumésPréchargés ?? []));
 
   onMount(async () => {
     résumés = await récupèreRésumésDArticle();
   });
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => {
+    if (!résumésPréchargés) return;
+    return {
+      type: 'CollectionPage',
+      filAriane: propriétésFilAriane,
+      liste: résumésPréchargés.map((article) => entréeDePage(url, article.titre, '/conseils-cyber/' + article.slug)),
+    };
+  }}
+/>
 
 <Heros
   description="Tous nos conseils pour renforcer la cyber&shy;sécurité de votre organisation."

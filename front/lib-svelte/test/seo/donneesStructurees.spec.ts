@@ -14,6 +14,7 @@ import {
 import { Langue } from '../../src/catalogue/Guide.types';
 import Guide from '../../src/catalogue/guides/Guide.svelte';
 import ItemCyber from '../../src/catalogue/items-cyber/ItemCyber.svelte';
+import ConseilsCyber from '../../src/conseils-cyber/ConseilsCyber.svelte';
 import Financements from '../../src/financements/Financements.svelte';
 
 const métadonnées = (route: string): MétadonnéesSeo => ({
@@ -166,5 +167,17 @@ describe('Les données structurées rendues côté serveur', () => {
     expect(
       lisScripts(render(ItemCyber, { props: { item }, context: contexte('/ressources/mon-service') }).head)
     ).toEqual([]);
+  });
+
+  it('déclare la liste des conseils cyber', () => {
+    const { head } = render(ConseilsCyber, {
+      props: { résumésPréchargés: [{ id: '1', slug: 'article', titre: 'Article' }] },
+      context: contexte('/conseils-cyber'),
+    });
+    expect(lisScripts(head)[2]).toMatchObject({
+      '@type': 'ItemList',
+      numberOfItems: 1,
+      itemListElement: [{ url: 'https://example.test/conseils-cyber/article' }],
+    });
   });
 });
