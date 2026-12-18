@@ -7,6 +7,52 @@ sousTitrePageStatique: 'En vigueur à partir du 04/03/2025'
 modifiéLe: 2026-05-13
 ---
 
+{% assign siteUrl = site.env.URL_BASE_MSC | default: "https://messervices.cyber.gouv.fr" %}
+{% assign descriptionPage = site.data.meta-description[page.url] %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "{{ siteUrl }}/confidentialite#webpage",
+  "url": "{{ siteUrl }}/confidentialite",
+  "name": "Politique de confidentialité",
+  {% if descriptionPage and descriptionPage != "" %}"description": {{ descriptionPage | jsonify | replace: "<", "\u003c" }},{% endif %}
+  "inLanguage": "fr",
+  "isPartOf": {
+    "@id": "{{ siteUrl }}/#website"
+  },
+  "publisher": {
+    "@id": "{{ siteUrl }}/#organization"
+  },
+  "breadcrumb": {
+    "@id": "{{ siteUrl }}/confidentialite#breadcrumb"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "{{ siteUrl }}/confidentialite#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "{{ siteUrl }}/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Politique de confidentialité",
+      "item": "{{ siteUrl }}/confidentialite"
+    }
+  ]
+}
+</script>
+
 <script type="module" src="/scripts/optOutMatomo.js"></script>
 <h2>Qui sommes-nous&#8239;?</h2>
 <p>
