@@ -1,9 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import IllustrationProtegerOrganisation from '@accueil/animation/proteger-organisation/IllustrationProtegerOrganisation.svelte';
   import { récupèreStatistiquesMSC } from '@passerelles/statistiquesMSC';
+  import { référence } from '@seo/donneesStructurees';
   import BlocDiagnostic from '@ui/BlocDiagnostic.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import HeroLandingPage from '@ui/HeroLandingPage.svelte';
@@ -71,12 +73,26 @@
     const { démarchesDeSécurisationArrondies } = await récupèreStatistiquesMSC();
     organisationsAccompagnées = démarchesDeSécurisationArrondies;
   });
+  const propriétésFilAriane = { feuille: 'Protéger mon organisation' };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: {
+      '@type': 'GovernmentService',
+      name: 'Parcours de sécurisation',
+      serviceType: 'Accompagnement à la cybersécurité',
+      provider: référence(url, 'organization', '/'),
+    },
+  })}
+/>
 
 <div class="section-hero-et-tuiles">
   <HeroLandingPage
     description="Rejoignez notre programme d'accompagnement gratuit."
-    propriétésFilAriane={{ feuille: 'Protéger mon organisation' }}
+    {propriétésFilAriane}
     tag={`+${organisationsAccompagnées} organisations déjà accompagnées 🚀`}
     class="hero-landing-page"
   >
