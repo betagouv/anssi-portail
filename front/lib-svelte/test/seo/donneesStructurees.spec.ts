@@ -21,6 +21,7 @@ import ConseilsCyber from '../../src/conseils-cyber/ConseilsCyber.svelte';
 import Contacts from '../../src/contacts/Contacts.svelte';
 import Financements from '../../src/financements/Financements.svelte';
 import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
+import Exposition from '../../src/mini-tests/exposition/ExpositionCyberattaques.svelte';
 import TestMaturite from '../../src/mini-tests/maturite-cyber/questionnaire/TestMaturite.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
 import LandingVraiFaux from '../../src/mini-tests/vrai-faux/LandingVraiFaux.svelte';
@@ -285,14 +286,14 @@ describe('Les données structurées rendues côté serveur', () => {
     });
   });
 
-  it.each([['/test-maturite', TestMaturite, 'WebApplication']] as const)(
-    'déclare le sujet de %s',
-    (route, composant, type) => {
-      expect(
-        lisScripts(render(composant, { context: contexte(route) }).head).find((donnée) => donnée['@type'] === type)
-      ).toBeDefined();
-    }
-  );
+  it.each([
+    ['/test-maturite', TestMaturite, 'WebApplication'],
+    ['/exposition', Exposition, 'WebApplication'],
+  ] as const)('déclare le sujet de %s', (route, composant, type) => {
+    expect(
+      lisScripts(render(composant, { context: contexte(route) }).head).find((donnée) => donnée['@type'] === type)
+    ).toBeDefined();
+  });
 
   it.each([
     ['/entreprises', PresentationEntreprises],
