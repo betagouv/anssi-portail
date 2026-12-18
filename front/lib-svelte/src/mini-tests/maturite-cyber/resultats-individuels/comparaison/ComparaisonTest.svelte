@@ -134,7 +134,7 @@
           ></dsfr-tag>
         {/if}
       </div>
-      <p class="note texte-mention-xs">
+      <p class="texte-mention-xs">
         Certains filtres peuvent ne pas donner de résultat. Nos données s’enrichissent régulièrement grâce aux tests
         réalisés.
       </p>
@@ -184,16 +184,17 @@
 <style lang="scss">
   @use '../../../../../../assets/styles/responsive' as *;
 
+  h2,
+  h4,
+  p {
+    margin: 0;
+  }
+
   hr {
     height: 1px;
     border: 0;
     background-color: var(--background-default-grey) ddd;
     max-width: var(--largeur-max-contenu);
-  }
-
-  .note {
-    font-style: normal;
-    margin: 0;
   }
 
   .filtres {
@@ -209,11 +210,6 @@
         flex-wrap: wrap;
         margin-bottom: 8px;
         margin-top: 16px;
-      }
-
-      .note {
-        font-style: normal;
-        margin: 0;
       }
     }
   }

@@ -278,6 +278,83 @@
 {/if}
 
 <style lang="scss">
+  @use '../../../../../assets/styles/responsive' as *;
+
+  .test-maturite {
+    @include a-partir-de(lg) {
+      padding: 24px 0;
+    }
+
+    @include a-partir-de(xl) {
+      padding: 48px 0;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.375rem;
+      font-weight: bold;
+      line-height: 1.75rem;
+    }
+  }
+
+  .contenu-test {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 48px;
+
+    @include a-partir-de(lg) {
+      flex-direction: row;
+    }
+
+    @include a-partir-de(xl) {
+      gap: 48px;
+    }
+  }
+
+  .formulaire {
+    width: 100%;
+  }
+
+  .illustration {
+    display: none;
+    background-color: var(--brown-cafe-creme-975-75);
+    border-radius: 8px;
+
+    @include a-partir-de(lg) {
+      display: flex;
+      flex: 0 0;
+    }
+
+    img {
+      padding: 0 27px;
+      width: 261px;
+
+      @include a-partir-de(xl) {
+        width: 432px;
+      }
+    }
+  }
+
+  .propositions {
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .commandes {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 16px;
+    text-align: center;
+
+    @include a-partir-de(sm) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
   .titre-masque {
     position: absolute;
     width: 1px;
@@ -291,6 +368,7 @@
   }
 
   .informations-complementaires {
+    margin-top: 8px;
     display: flex;
     flex-direction: column;
     gap: 16px;

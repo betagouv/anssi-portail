@@ -94,6 +94,10 @@
 <style lang="scss">
   .navigation-resultats {
     padding-top: 3rem;
+
+    p {
+      margin: 0;
+    }
   }
 
   .conteneur-resultat {
