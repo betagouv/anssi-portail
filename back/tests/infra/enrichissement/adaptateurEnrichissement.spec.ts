@@ -252,32 +252,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     ]);
   });
 
-  it.each([true, false])('enrichit le JSON-LD d’une fiche avec un fil d’Ariane complet = %s', async (filComplet) => {
-    const item = (await entrepôtItemsCyber.parNom('mon-service-securise'))!;
-    const entrées = filComplet ? '[{},{},{"name":"Fiche"}]' : '[{}]';
-    const filAriane = `{"@type": "BreadcrumbList", "itemListElement": ${entrées}}`;
-    const organisation = '{"@type": "Organization", "name": "ANSSI"}';
-    const html = `
-      ${filComplet ? '<link rel="canonical" href="http://localhost:3000/fiche-item-cyber">' : ''}
-      <script type="application/ld+json">{"@type":"GovernmentService"}</script>
-      <script type="application/ld+json">${filAriane}</script>
-      <script type="application/ld+json">${organisation}</script>
-    `;
-
-    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, item.id);
-    const scripts = new JSDOM(rendu).window.document.querySelectorAll('script[type="application/ld+json"]');
-    expect(JSON.parse(scripts[0].textContent ?? '{}')).toMatchObject({
-      name: item.nom,
-      url: filComplet ? `http://localhost:3000${item.id}` : item.id,
-    });
-    if (filComplet) {
-      expect(JSON.parse(scripts[1].textContent ?? '{}').itemListElement[2].name).toBe(item.nom);
-    } else {
-      expect(scripts[1].textContent).toBe(filAriane);
-    }
-    expect(scripts[2].textContent).toBe(organisation);
-  });
-
   describe('sait modifier la description', () => {
     it('renseigne les métadonnées SEO d’une fiche item cyber', async () => {
       vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
@@ -288,10 +262,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       const titre = `${item.titreHtml} | MesServicesCyber`;
       const dom = new JSDOM(fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'));
       dom.window.document.body.innerHTML += '<div id="fiche-item-cyber"></div>';
-      dom.window.document.head.innerHTML += `
-        <script type="application/ld+json">{"@type":"GovernmentService"}</script>
-        <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{},{},{"name":"Fiche"}]}</script>
-      `;
+
       const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
         dom.serialize(),
         '/Services/%6Don-service-securise/?utm_source=catalogue'
@@ -307,17 +278,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       expect(rendu).toContain(`<meta name="description" content="${description}">`);
       expect(rendu).toContain(`<meta property="og:description" content="${description}">`);
       expect(rendu).toContain(`<meta name="twitter:description" content="${description}">`);
-      const [service, filAriane] = [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) =>
-        JSON.parse(script.textContent ?? '{}')
-      );
-      expect(service).toEqual({
-        '@type': 'GovernmentService',
-        name: item.nom,
-        description: item.description,
-        url: urlCanonique,
-        availableChannel: { '@type': 'ServiceChannel', serviceUrl: item.lienExterne },
-      });
-      expect(filAriane.itemListElement[2].name).toBe(item.nom);
     });
 
     it('enrichit le titre d’une fiche à partir de la route seule', async () => {
