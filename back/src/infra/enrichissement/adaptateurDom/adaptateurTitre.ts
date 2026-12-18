@@ -9,16 +9,6 @@ export interface FournisseurDeTitre {
   titre(routeDemandée: string): Promise<string | undefined>;
 }
 
-export class TitreDeGuide implements FournisseurDeTitre {
-  constructor(private readonly résolveurDePage: RésolveurDePage) {}
-
-  async titre(route: string) {
-    const guide = await this.résolveurDePage.guide(route);
-    if (!guide) return undefined;
-    return guide.langue === 'EN' ? `${guide.nom} (EN)` : guide.nom;
-  }
-}
-
 export class TitreDeFinancement implements FournisseurDeTitre {
   constructor(private readonly résolveurDePage: RésolveurDePage) {}
 

@@ -1,4 +1,3 @@
-import DOMPurify from 'isomorphic-dompurify';
 import { JSDOM } from 'jsdom';
 
 import { libellesRegionsContacts } from '@metier/contacts/libellesRegions.js';
@@ -8,20 +7,6 @@ import { AdaptateurDom } from './adaptateurDom.js';
 
 export interface FournisseurDeDescription {
   description(routeDemandée: string): Promise<string | undefined>;
-}
-
-export class DescriptionDeGuide implements FournisseurDeDescription {
-  constructor(private readonly résolveurDePage: RésolveurDePage) {}
-
-  async description(route: string) {
-    const guide = await this.résolveurDePage.guide(route);
-    if (!guide) return undefined;
-
-    return DOMPurify.sanitize(guide.description, {
-      ALLOWED_TAGS: [],
-      ALLOWED_ATTR: [],
-    });
-  }
 }
 
 export class DescriptionDeFinancement implements FournisseurDeDescription {
