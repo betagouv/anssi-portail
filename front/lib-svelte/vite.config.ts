@@ -78,6 +78,7 @@ export default defineConfig(({ command, mode }) => {
           'pied-de-page': 'src/main-pied-de-page.ts',
           connexion: 'src/main-connexion.ts',
           inscription: 'src/main-inscription.ts',
+          '403': 'src/main-403.ts',
           '404': 'src/main-404.ts',
           'abonnement-infolettre': 'src/main-abonnement-infolettre.ts',
           'apres-authentification': 'src/main-apres-authentification.ts',
