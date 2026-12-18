@@ -21,6 +21,7 @@ import Contacts from '../../src/contacts/Contacts.svelte';
 import Financements from '../../src/financements/Financements.svelte';
 import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
+import PresentationAssociations from '../../src/protection/associations/PresentationAssociations.svelte';
 import PresentationEntreprises from '../../src/protection/entreprises/PresentationEntreprises.svelte';
 
 const métadonnées = (route: string): MétadonnéesSeo => ({
@@ -257,7 +258,10 @@ describe('Les données structurées rendues côté serveur', () => {
     });
   });
 
-  it.each([['/entreprises', PresentationEntreprises]] as const)('déclare la page %s', (route, composant) => {
+  it.each([
+    ['/entreprises', PresentationEntreprises],
+    ['/associations', PresentationAssociations],
+  ] as const)('déclare la page %s', (route, composant) => {
     expect(lisScripts(render(composant, { context: contexte(route) }).head)[0]['@type']).toBe('WebPage');
   });
 });

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import HerosRiche from '@ui/HerosRiche.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
@@ -8,6 +9,13 @@
 
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Protéger mon association' };
 </script>
+
+<DonneesStructurees
+  définit={() => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+  })}
+/>
 
 <HerosRiche
   description="Les associations sont aussi concernées par le risque de cyber&shy;attaques. Elles peuvent être la cible de campagnes de
