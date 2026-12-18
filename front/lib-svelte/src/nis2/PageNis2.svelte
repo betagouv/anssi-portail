@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { estServeur } from '@plateforme/environnement';
   import PopoverLienVersParcoursComplet from '@catalogue/guides/PopoverLienVersParcoursComplet.svelte';
   import { réécritFragmentDepuis } from '@navigation/fragmentDeNavigation.svelte';
@@ -37,6 +38,20 @@
     réécritFragmentDepuis(fragments, '&');
   });
 </script>
+
+<DonneesStructurees
+  définit={() => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: {
+      '@type': 'Legislation',
+      name: 'Directive NIS 2',
+      legislationIdentifier: '2022/2555',
+      sameAs: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj',
+      inLanguage: 'fr',
+    },
+  })}
+/>
 
 <HerosRiche
   description="Préparez-vous et renforcez dès à présent le niveau de cyber&shy;sécurité de votre organisation."
