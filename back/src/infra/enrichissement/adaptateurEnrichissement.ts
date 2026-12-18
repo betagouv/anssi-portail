@@ -11,8 +11,6 @@ import { Rapporteur } from '@metier/rapporteur.js';
 import { FournisseurChemin } from '@api/fournisseurChemin.js';
 
 import { AdaptateurEnvironnement } from '../adaptateurEnvironnement.js';
-import { AdaptateurDom } from './adaptateurDom/adaptateurDom.js';
-import { AdaptateurLienCanonique, LienCanoniquePagesStatiques } from './adaptateurDom/adaptateurLienCanonique.js';
 import { AdaptateurLiensSeo } from './adaptateurDom/adaptateurLiensSeo.js';
 import { ChargeurArticle } from './chargementProprietes/chargeurArticle.js';
 import { ChargeurContacts } from './chargementProprietes/chargeurContacts.js';
@@ -36,7 +34,6 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
     private readonly composantsAutorisés: string[],
     private readonly fournisseurDeChemin: FournisseurChemin,
     private readonly chargeursDeProps: ChargeurDeProps[],
-    private readonly adaptateursDom: AdaptateurDom[],
     private readonly rapporteur: Rapporteur
   ) {}
 
@@ -45,10 +42,6 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
       const dom = new JSDOM(contenuPage);
       const chemin = routeDemandée.split('?', 1)[0].replace(/\/$/, '') || '/';
       const props = await this.chargeProps(dom, chemin);
-
-      for (const adaptateur of this.adaptateursDom) {
-        await adaptateur.adapte(dom, chemin);
-      }
 
       const document = dom.window.document;
       const canonique = URL.parse(document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '');
@@ -153,14 +146,11 @@ export const fabriqueAdaptateurEnrichissement = async (
     new ChargeurFilAriane(),
   ];
 
-  const adaptateursDom: AdaptateurDom[] = [new AdaptateurLienCanonique([new LienCanoniquePagesStatiques()])];
-
   return new AdaptateurEnrichissementSvelte(
     adaptateurEnvironnement,
     composantsAutorisés,
     fournisseurDeChemin,
     chargeursDeProps,
-    adaptateursDom,
     rapporteur
   );
 };

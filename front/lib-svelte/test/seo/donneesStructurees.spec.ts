@@ -273,6 +273,8 @@ describe('Les données structurées rendues côté serveur', () => {
   });
 
   it('déclare les contacts régionaux', () => {
+    const contexteRégion = contexte('/contacts/fr-bre');
+    contexteRégion.set('seo', métadonnées('/contacts'));
     const contactsInitiaux = {
       regionaux: { 'FR-BRE': { designation: 'région', COT: { nom: 'Contact', email: 'contact@example.org' } } },
       sectoriels: {},
@@ -280,9 +282,11 @@ describe('Les données structurées rendues côté serveur', () => {
     };
     const région = render(Contacts, {
       props: { contactsInitiaux: contactsInitiaux as never, regionInitiale: 'FR-BRE' },
-      context: contexte('/contacts/fr-bre'),
+      context: contexteRégion,
     });
     expect(région.head).toContain('<title>Contacts de Bretagne | MesServicesCyber</title>');
+    expect(région.head).toContain('rel="canonical" href="https://example.test/contacts/fr-bre"');
+    expect(région.head).toContain('property="og:url" content="https://example.test/contacts/fr-bre"');
     expect(région.head).toContain(
       'name="description" content="Des contacts cyber de proximité de Bretagne pour vous orienter et répondre à vos questions."'
     );
