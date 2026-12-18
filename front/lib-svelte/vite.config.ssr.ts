@@ -66,7 +66,6 @@ export const configSsr: UserConfig = {
     svelte({
       compilerOptions: {
         css: 'injected',
-        customElement: false,
       },
     }),
     injecteNonce(),

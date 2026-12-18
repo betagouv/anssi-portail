@@ -11,7 +11,6 @@ import { Rapporteur } from '@metier/rapporteur.js';
 import { FournisseurChemin } from '@api/fournisseurChemin.js';
 
 import { AdaptateurEnvironnement } from '../adaptateurEnvironnement.js';
-import { AdaptateurLiensSeo } from './adaptateurDom/adaptateurLiensSeo.js';
 import { ChargeurArticle } from './chargementProprietes/chargeurArticle.js';
 import { ChargeurContacts } from './chargementProprietes/chargeurContacts.js';
 import { ChargeurDeProps } from './chargementProprietes/chargeurDeProps.js';
@@ -77,8 +76,6 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
         const balises = [...document.head.querySelectorAll(sélecteur)];
         balises.slice(0, -1).forEach((balise) => balise.remove());
       }
-
-      new AdaptateurLiensSeo().adapte(dom);
 
       return dom.serialize();
     } catch (e) {

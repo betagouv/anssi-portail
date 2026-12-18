@@ -319,18 +319,6 @@ dsfr-button {
   }
 }
 
-msc-lien[apparence='bouton'] {
-  min-height: 40px;
-
-  &[taille='sm'] {
-    min-height: 32px;
-  }
-
-  &[taille='lg'] {
-    min-height: 48px;
-  }
-}
-
 main > #maturite-utilisateur,
 main > #catalogue,
 main > #page-directive-nis2,
