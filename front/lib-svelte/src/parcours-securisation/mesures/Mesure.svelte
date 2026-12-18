@@ -9,6 +9,7 @@
   import Accordeon from '@ui/Accordeon.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
+  import Lien from '@ui/Lien.svelte';
   import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';
 
   import InterlocuteursParcoursSecurisation from '../InterlocuteursParcoursSecurisation.svelte';
@@ -137,7 +138,7 @@
                 <div class="liens">
                   <p class="texte-article-lg">Fiche Pratique</p>
                   {#each mesure.liens as lien (lien.libelle)}
-                    <msc-lien href={lien.url} libelle={lien.libelle}></msc-lien>
+                    <Lien href={lien.url} libelle={lien.libelle} />
                   {/each}
                 </div>
               {/if}

@@ -96,7 +96,7 @@
     {#each nouveauxDocuments as { libelle, nomFichier }, id (id)}
       <div class="document">
         <p>
-          <msc-lien href="#" blank libelle={nomFichier}></msc-lien>
+          <Lien href="#" blank libelle={nomFichier} />
         </p>
         <p>{libelle}</p>
         <div class="bouton">

@@ -67,7 +67,7 @@ button {
   color: var(--noir);
 }
 
-a {
+a:where(:not(.fr-link, .fr-btn)) {
   color: var(--noir);
   gap: 2px;
   align-items: center;
