@@ -4,6 +4,8 @@
   import { BesoinCyber } from './Catalogue.types';
   import { rechercheParBesoin } from './stores/rechercheParBesoin.store';
 
+  let { vertical = false }: { vertical?: boolean } = $props();
+
   const filtres: { libelle: string; valeur: string; icone: string }[] = $derived([
     {
       libelle: 'Tous les besoins',
@@ -33,7 +35,7 @@
   ]);
 </script>
 
-<div class="conteneur-filtres">
+<div class="conteneur-filtres" class:vertical>
   <FiltresCatalogue
     {filtres}
     legende="Filtrer par besoin"
@@ -47,5 +49,10 @@
 <style>
   .conteneur-filtres {
     padding: 24px 0;
+  }
+  .vertical :global(fieldset) {
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
   }
 </style>

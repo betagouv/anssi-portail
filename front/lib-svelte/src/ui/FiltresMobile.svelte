@@ -17,7 +17,7 @@
   <div class="sommaire sommaire-replie">
     <details>
       <summary>
-        <EnteteFiltres {filtreActif} />
+        <EnteteFiltres variante="mobile" {filtreActif} />
       </summary>
       <div class="barre-filtres">
         {@render children?.()}
