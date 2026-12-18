@@ -4,6 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { construitPage, type MétadonnéesSeo } from '@seo/donneesStructurees';
 import DonneesStructurees from '@seo/DonneesStructurees.svelte';
 
+import {
+  BesoinCyber,
+  DroitAcces,
+  Typologie,
+  type ItemCyber as DonnéesItemCyber,
+} from '../../src/catalogue/Catalogue.types';
+import ItemCyber from '../../src/catalogue/items-cyber/ItemCyber.svelte';
+
 const métadonnées = (route: string): MétadonnéesSeo => ({
   url: new URL('https://example.test' + route),
   titre: 'Titre | MesServicesCyber',
@@ -13,6 +21,12 @@ const métadonnées = (route: string): MétadonnéesSeo => ({
 
 const lisScripts = (head: string) =>
   [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+
+const contexte = (route: string) =>
+  new Map<string, unknown>([
+    ['seo', métadonnées(route)],
+    ['location', new URL('https://example.test' + route)],
+  ]);
 
 describe('Les données structurées rendues côté serveur', () => {
   it('sérialise des scripts JSON-LD sans injection de balise', () => {
@@ -27,5 +41,54 @@ describe('Les données structurées rendues côté serveur', () => {
       context: new Map([['seo', métadonnées('/test')]]),
     });
     expect(lisScripts(head)).toEqual(données.map((donnée) => ({ '@context': 'https://schema.org', ...donnée })));
+  });
+
+  const item: DonnéesItemCyber = {
+    id: '/services/mon-service',
+    type: 'ItemCyber' as const,
+    nom: 'Service',
+    typologie: Typologie.SERVICE,
+    besoins: [BesoinCyber.SECURISER],
+    description: 'Service cyber',
+    droitsAcces: [DroitAcces.ACCES_LIBRE],
+    titreHtml: 'Service',
+    modifiéLe: '2026-01-01',
+    illustration: 'service.svg',
+    sources: ['ANSSI'],
+    lienInterne: '/services/mon-service',
+    lienExterne: 'https://example.org',
+  };
+
+  it('déclare la fiche cyber et son service', () => {
+    const { head } = render(ItemCyber, { props: { item }, context: contexte(item.id) });
+    const [page, filAriane, service] = lisScripts(head);
+    expect(page).toMatchObject({
+      '@type': 'ItemPage',
+      mainEntity: { '@id': 'https://example.test/services/mon-service#mainentity' },
+    });
+    expect(filAriane['@type']).toBe('BreadcrumbList');
+    expect(service).toMatchObject({
+      '@type': 'GovernmentService',
+      availableChannel: { serviceUrl: new URL(item.lienExterne!).href },
+    });
+  });
+
+  it.each([
+    ['/ressources/cyber-enjeux', Typologie.CONTENU, ['CreativeWork', 'LearningResource']],
+    ['/ressources/reflexes-cyber', Typologie.CONTENU, ['CreativeWork', 'LearningResource']],
+    ['/ressources/secnumedu', Typologie.OUTIL, 'GovernmentService'],
+    ['/services/mooc-ebios-rm', Typologie.SERVICE, 'Course'],
+    ['/services/pix', Typologie.SERVICE, 'Service'],
+  ] as const)('décrit la nature de %s', (route, typologie, type) => {
+    const service = { ...item, id: route, typologie, sources: route === '/services/pix' ? [] : ['ANSSI'] };
+    const données = lisScripts(render(ItemCyber, { props: { item: service }, context: contexte(route) }).head);
+    expect(données[2]['@type']).toEqual(type);
+    if (route === '/services/pix') expect(données[2].provider).toBeUndefined();
+  });
+
+  it('ignore une fiche servie pour une autre route canonique', () => {
+    expect(
+      lisScripts(render(ItemCyber, { props: { item }, context: contexte('/ressources/mon-service') }).head)
+    ).toEqual([]);
   });
 });

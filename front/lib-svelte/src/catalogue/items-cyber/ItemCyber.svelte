@@ -1,20 +1,85 @@
 <script lang="ts">
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import type { EntitéPrincipale, Référence } from '@seo/donneesLieesJson.schema';
+  import { référence, texte, urlAbsolue } from '@seo/donneesStructurees';
+  import type { PropriétésFilAriane } from '@ui/filAriane';
   import Lien from '@ui/Lien.svelte';
 
-  import type { ItemCyber } from '../Catalogue.types';
+  import type { ItemCyber as DonnéesItemCyber } from '../Catalogue.types';
   import HerosItemCyber from './HerosItemCyber.svelte';
   import PresentationItemCyber from './PresentationItemCyber.svelte';
   import PublicCibleItemCyber from './PublicCibleItemCyber.svelte';
   import SommaireItemCyber from './SommaireItemCyber.svelte';
 
-  type Props = { item: ItemCyber };
+  type Props = { item: DonnéesItemCyber };
 
   const { item }: Props = $props();
 
   const image = $derived('/assets/images/illustrations-services/' + item.illustration);
+  const ressourcesPédagogiques = [
+    '/ressources/cyber-enjeux',
+    '/ressources/cyber-enjeux-pro',
+    '/ressources/reflexes-cyber',
+  ];
+
+  const entitéPrincipale = (item: DonnéesItemCyber, url: URL): EntitéPrincipale => {
+    const name = texte(item.nom);
+    const description = texte(item.description);
+    const image = new URL('/assets/images/illustrations-services/' + item.illustration, url).href;
+    const lienExterne = urlAbsolue(item.lienExterne, url);
+    const anssi: Référence<'organization'> | undefined = item.sources?.includes('ANSSI')
+      ? référence(url, 'organization', '/')
+      : undefined;
+
+    if (item.id === '/services/mooc-ebios-rm') {
+      return { '@type': 'Course', name, description, image, inLanguage: 'fr', provider: anssi };
+    }
+    if (item.typologie === 'service' || item.id === '/ressources/secnumedu') {
+      return {
+        '@type': anssi ? 'GovernmentService' : 'Service',
+        name,
+        description,
+        image,
+        serviceType: 'Cybersécurité',
+        provider: anssi,
+        ...(lienExterne ? { availableChannel: { '@type': 'ServiceChannel', serviceUrl: lienExterne } } : {}),
+      };
+    }
+    if (ressourcesPédagogiques.includes(item.id) || item.typologie === 'contenu') {
+      return {
+        '@type': ressourcesPédagogiques.includes(item.id) ? ['CreativeWork', 'LearningResource'] : 'CreativeWork',
+        name,
+        description,
+        image,
+        inLanguage: 'fr',
+        publisher: anssi,
+        ...(lienExterne?.endsWith('.zip')
+          ? { encoding: { '@type': 'MediaObject', contentUrl: lienExterne, encodingFormat: 'application/zip' } }
+          : {}),
+      };
+    }
+    return { '@type': 'Thing', name, description };
+  };
+
+  const propriétésFilAriane: PropriétésFilAriane = $derived({
+    parents: [{ nom: 'Guides et ressources', lien: '/catalogue' }],
+    feuille: item.nom,
+  });
 </script>
 
-<HerosItemCyber {item} {image} />
+<DonneesStructurees
+  définit={({ url }) => {
+    if (!item || url.pathname !== item.id) return;
+    return {
+      type: 'ItemPage',
+      collection: '/catalogue',
+      filAriane: propriétésFilAriane,
+      entitéPrincipale: entitéPrincipale(item, url),
+    };
+  }}
+/>
+
+<HerosItemCyber {item} {image} {propriétésFilAriane} />
 
 <SommaireItemCyber replié />
 

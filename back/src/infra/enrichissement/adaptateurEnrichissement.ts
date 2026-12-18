@@ -20,7 +20,6 @@ import {
   DescriptionDItemCyber,
 } from './adaptateurDom/adaptateurDescription.js';
 import { AdaptateurDom } from './adaptateurDom/adaptateurDom.js';
-import { AdaptateurDonnéesLiéesJson, DonnéesLiéesJsonItemCyber } from './adaptateurDom/adaptateurDonneesLieesJson.js';
 import {
   AdaptateurLienCanonique,
   LienCanoniqueItmesCyber,
@@ -172,7 +171,6 @@ export const fabriqueAdaptateurEnrichissement = async (
       new DescriptionDeContactsRegion(résolveurDePage),
       new DescriptionDArticle(résolveurDePage),
     ]),
-    new AdaptateurDonnéesLiéesJson([new DonnéesLiéesJsonItemCyber(résolveurDePage)]),
   ];
 
   return new AdaptateurEnrichissementSvelte(

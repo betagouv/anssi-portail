@@ -3,21 +3,26 @@
   import type { ComponentProps } from 'svelte';
 
   import { decodeEntiteHtml } from '@plateforme/aseptisationDuHtml';
+  import type { PropriétésFilAriane } from '@ui/filAriane';
   import Lien from '@ui/Lien.svelte';
 
   import type { ItemCyber } from '../Catalogue.types';
 
-  type Props = { item: ItemCyber; image: string };
+  type Props = { item: ItemCyber; image: string; propriétésFilAriane: PropriétésFilAriane };
 
-  const { item, image }: Props = $props();
+  const { item, image, propriétésFilAriane }: Props = $props();
 
   const propriétés: ComponentProps<typeof BandeauPage> = $derived({
     avecFilAriane: true,
     description: decodeEntiteHtml(item.description),
     liensFilAriane: [
       { id: 'noeud-accueil', label: 'Accueil', href: '/' },
-      { id: 'noeud-catalogue', label: 'Guides et ressources', href: '/catalogue' },
-      { id: item.nom, label: item.nom, href: '' },
+      ...(propriétésFilAriane.parents ?? []).map(({ nom, lien }) => ({
+        id: 'noeud-catalogue',
+        label: nom,
+        href: lien,
+      })),
+      { id: item.nom, label: propriétésFilAriane.feuille, href: '' },
     ],
     titre: item.nom,
     theme: 'clair',
