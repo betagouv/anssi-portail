@@ -184,6 +184,22 @@ describe('Les données structurées rendues côté serveur', () => {
     expect(données.map((donnée) => donnée['@type'])).toEqual(['ContactPage', 'BreadcrumbList']);
   });
 
+  it('déclare les contacts régionaux', () => {
+    const contactsInitiaux = {
+      regionaux: { 'FR-BRE': { designation: 'région', COT: { nom: 'Contact', email: 'contact@example.org' } } },
+      sectoriels: {},
+      nationaux: [],
+    };
+    const région = render(Contacts, {
+      props: { contactsInitiaux: contactsInitiaux as never, regionInitiale: 'FR-BRE' },
+      context: contexte('/contacts/fr-bre'),
+    });
+    expect(lisScripts(région.head)[2]).toMatchObject({
+      '@type': 'ItemList',
+      itemListElement: [{ item: { '@type': 'ContactPoint' } }],
+    });
+  });
+
   it.each([
     ['/ressources/cyber-enjeux', Typologie.CONTENU, ['CreativeWork', 'LearningResource']],
     ['/ressources/reflexes-cyber', Typologie.CONTENU, ['CreativeWork', 'LearningResource']],
