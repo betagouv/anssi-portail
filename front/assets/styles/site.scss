@@ -367,3 +367,23 @@ main > #simulateur-nis2 {
   white-space: nowrap;
   border: 0;
 }
+
+a.lien-contenu {
+  color: var(--text-action-high-blue-france);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &.fr-link--neutral {
+    color: inherit;
+  }
+
+  &[target='_blank']::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+    vertical-align: middle;
+    background: url('/assets/images/icone-lien-externe.svg') no-repeat;
+  }
+}
