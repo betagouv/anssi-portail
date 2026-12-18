@@ -11,6 +11,8 @@ import {
   Typologie,
   type ItemCyber as DonnéesItemCyber,
 } from '../../src/catalogue/Catalogue.types';
+import { Langue } from '../../src/catalogue/Guide.types';
+import Guide from '../../src/catalogue/guides/Guide.svelte';
 import ItemCyber from '../../src/catalogue/items-cyber/ItemCyber.svelte';
 
 const métadonnées = (route: string): MétadonnéesSeo => ({
@@ -79,6 +81,37 @@ describe('Les données structurées rendues côté serveur', () => {
     const [page, , liste] = lisScripts(head);
     expect(page['@type']).toBe('CollectionPage');
     expect(liste).toMatchObject({ '@type': 'ItemList', numberOfItems: 1, itemListElement: [{ name: item.nom }] });
+  });
+
+  const guide = {
+    type: 'Guide' as const,
+    id: 'devsecops',
+    nom: 'DevSecOps',
+    description: '<p>Guide</p>',
+    langue: Langue.FR,
+    collections: [],
+    image: { petite: '/image.avif', grande: '/image.avif' },
+    documents: [{ libelle: 'PDF', url: '/guide.pdf' }],
+    dateMiseAJour: '2026-01-01T00:00:00Z',
+    illustration: { petite: '/image.avif', grande: '/image.avif' },
+    thematique: '',
+    besoins: [],
+    dateMiseAJourFormatee: '',
+    lienInterne: '/guides/devsecops',
+  };
+
+  it('rattache le guide à son document', () => {
+    const route = '/guides/devsecops';
+    const { head } = render(Guide, { props: { guideInitial: guide }, context: contexte(route) });
+    const [page, , document] = lisScripts(head);
+    expect(page).toMatchObject({
+      '@type': 'ItemPage',
+      mainEntity: { '@id': 'https://example.test' + route + '#mainentity' },
+    });
+    expect(document).toMatchObject({
+      '@type': 'DigitalDocument',
+      hasPart: [{ url: 'https://example.test/guide.pdf' }],
+    });
   });
 
   it.each([

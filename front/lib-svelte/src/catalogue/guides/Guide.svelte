@@ -2,8 +2,10 @@
   import { onMount, untrack } from 'svelte';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import BoutonFavori from '@favoris/BoutonFavori.svelte';
+  import { référence, texte, texteSansHtml, urlAbsolue } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -117,6 +119,34 @@
     '/guides/securisation-des-systemes-de-controle-dacces-physique-et-videoprotection',
   ]);
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => {
+    const guide = guideInitial;
+    if (!guide) return;
+    const documents = guide.documents.flatMap((document) => {
+      const lienDocument = urlAbsolue(document.url, url);
+      return lienDocument
+        ? [{ '@type': 'DigitalDocument' as const, name: texte(document.libelle), url: lienDocument }]
+        : [];
+    });
+    return {
+      type: 'ItemPage',
+      collection: '/catalogue',
+      filAriane: propriétésFilAriane,
+      entitéPrincipale: {
+        '@type': 'DigitalDocument',
+        name: texte(guide.nom),
+        description: texteSansHtml(guide.description),
+        inLanguage: guide.langue.toLowerCase(),
+        dateModified: guide.dateMiseAJour,
+        publisher: référence(url, 'organization', '/'),
+        image: urlAbsolue(guide.image?.grande, url),
+        ...(documents.length ? { hasPart: documents } : {}),
+      },
+    };
+  }}
+/>
 
 {#if guide}
   <Heros
