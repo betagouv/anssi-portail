@@ -69,6 +69,7 @@ export default defineConfig(({ command, mode }) => {
         input: {
           'a-propos': 'src/main-a-propos.ts',
           accessibilite: 'src/main-accessibilite.ts',
+          securite: 'src/main-securite.ts',
           cgu: 'src/main-cgu.ts',
           confidentialite: 'src/main-confidentialite.ts',
           'mentions-legales': 'src/main-mentions-legales.ts',
