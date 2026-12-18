@@ -1,7 +1,2 @@
-<script type="application/json" id="donneesAvisUtilisateur">
-  {
-    "delaiAffichageAvisUtilisateur": {% if site.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR != '' and site.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR != undefined %}{{ site.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR }}{% else %}20{% endif %}
-  }
-</script>
-
-{% include composant-svelte.html id="avis-utilisateur" %}
+{% include composant-svelte.html id="avis-utilisateur" genere-div=false %}
+<div id="avis-utilisateur" data-delai="{{ site.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR | escape }}"></div>
