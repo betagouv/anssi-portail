@@ -154,104 +154,175 @@
   }}
 />
 
-<Heros
-  description="Trouvez les services et les ressources adaptés à vos besoins."
-  format="banniere"
-  {propriétésFilAriane}
-  theme="clair"
-  titre="Les services et ressources cyber"
-/>
+<div class="catalogue">
+  <Heros
+    description="Trouvez les services et les ressources adaptés à vos besoins."
+    format="banniere"
+    {propriétésFilAriane}
+    theme="clair"
+    titre="Les services et ressources cyber"
+  />
 
-<div class="barre-filtre-besoin">
-  <div class="contenu-section">
-    <FiltreBesoin />
-  </div>
-</div>
-
-<FiltresMobile filtreActif={$recherches.filtreActif}>
-  <FiltreBesoin />
-  {#if idÉlémentSélectionné === 'guides'}
-    <FiltreLangue />
-    <FiltreCollection />
-  {:else}
-    <FiltreAccessibilite />
-    <FiltreTypologie />
-    <FiltreSource />
-  {/if}
-
-  <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
-</FiltresMobile>
-
-<dsfr-container class="barre-recherche-mobile">
-  <ChampRecherche bind:recherche={$rechercheTextuelle} />
-</dsfr-container>
-
-<div class="conteneur-controle-segmente">
-  <ControleSegmente
-    elements={[
-      { id: 'guides', titre: 'Guides de l’ANSSI', icone: 'book-2-line', ancre: 'guides' },
-      {
-        id: 'ressources-et-services',
-        titre: 'Services et outils',
-        icone: 'list-check',
-        ancre: 'ressourcesEtServices',
-      },
-    ]}
-    bind:idÉlémentSélectionné
-    {fragmentDeNavigation}
-  ></ControleSegmente>
-</div>
-
-<dsfr-container class="contenu-catalogue">
-  <EncartParcoursAllégé />
-
-  {#if !$profilStore && idÉlémentSélectionné === 'guides'}
-    <div class="entete">
-      <InciteASAbonner />
+  <div class="barre-filtre-besoin">
+    <div class="contenu-section">
+      <FiltreBesoin />
     </div>
-  {/if}
+  </div>
 
-  <p class="sr-only" role="status">{annonceNombreDeRésultats}</p>
-
-  <div class="grille">
-    <FiltresBureau filtreActif={$recherches.filtreActif}>
-      {#snippet avantEntete()}
-        <ChampRecherche bind:recherche={$rechercheTextuelle} />
-      {/snippet}
-      {#if idÉlémentSélectionné === 'guides'}
-        <FiltreLangue />
-        <FiltreCollection />
-      {:else}
-        <FiltreAccessibilite />
-        <FiltreTypologie />
-        <FiltreSource />
-      {/if}
-      <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
-    </FiltresBureau>
-
-    {#if élémentsDuCatalogue.length > 0}
-      <div class="cartes-catalogue">
-        {#each élémentsDuCatalogue as élément (élément.id)}
-          <CarteItem item={élément} avecBoutonFavori baliseTitre="h2" />
-        {/each}
-      </div>
+  {#snippet filtres(avecFiltreBesoin = false)}
+    {#if avecFiltreBesoin}
+      <FiltreBesoin vertical />
+    {/if}
+    {#if idÉlémentSélectionné === 'guides'}
+      <FiltreLangue />
+      <FiltreCollection />
     {:else}
-      <div class="aucun-resultat">
-        <div class="illustration">
-          <IllustrationPasDeResultatDeRecherche />
-        </div>
-        {#if chargement}
-          <p class="fr-h3">Chargement...</p>
-        {:else}
-          <p class="fr-h3">Désolé, aucun résultat trouvé</p>
-          <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} />
-        {/if}
+      <FiltreAccessibilite />
+      <FiltreTypologie />
+      <FiltreSource />
+    {/if}
+
+    <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
+  {/snippet}
+
+  <FiltresMobile filtreActif={$recherches.filtreActif}>
+    {@render filtres(true)}
+  </FiltresMobile>
+
+  <dsfr-container class="barre-recherche-mobile">
+    <ChampRecherche bind:recherche={$rechercheTextuelle} />
+  </dsfr-container>
+
+  <div class="conteneur-controle-segmente">
+    <ControleSegmente
+      elements={[
+        { id: 'guides', titre: 'Guides de l’ANSSI', icone: 'book-2-line', ancre: 'guides' },
+        {
+          id: 'ressources-et-services',
+          titre: 'Services et outils',
+          icone: 'list-check',
+          ancre: 'ressourcesEtServices',
+        },
+      ]}
+      bind:idÉlémentSélectionné
+      {fragmentDeNavigation}
+    ></ControleSegmente>
+  </div>
+
+  <dsfr-container class="contenu-catalogue">
+    <EncartParcoursAllégé />
+
+    {#if !$profilStore && idÉlémentSélectionné === 'guides'}
+      <div class="entete">
+        <InciteASAbonner />
       </div>
     {/if}
-  </div>
-</dsfr-container>
+
+    <p class="sr-only" role="status">{annonceNombreDeRésultats}</p>
+
+    <div class="grille">
+      <FiltresBureau filtreActif={$recherches.filtreActif}>
+        {#snippet avantEntete()}
+          <ChampRecherche bind:recherche={$rechercheTextuelle} />
+        {/snippet}
+        {@render filtres()}
+      </FiltresBureau>
+
+      {#if élémentsDuCatalogue.length > 0}
+        <div class="cartes-catalogue">
+          {#each élémentsDuCatalogue as élément (élément.id)}
+            <CarteItem item={élément} avecBoutonFavori baliseTitre="h2" />
+          {/each}
+        </div>
+      {:else}
+        <div class="aucun-resultat">
+          <div class="illustration">
+            <IllustrationPasDeResultatDeRecherche />
+          </div>
+          {#if chargement}
+            <p class="fr-h3">Chargement...</p>
+          {:else}
+            <p class="fr-h3">Désolé, aucun résultat trouvé</p>
+            <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} />
+          {/if}
+        </div>
+      {/if}
+    </div>
+  </dsfr-container>
+</div>
 
 <style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
+
+  .catalogue {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .barre-filtre-besoin {
+    display: none;
+    position: relative;
+    margin-left: 24px;
+    margin-right: 24px;
+
+    @include a-partir-de(lg) {
+      display: block;
+    }
+
+    @include a-partir-de(xl) {
+      margin-left: var(--gouttiere);
+      margin-right: var(--gouttiere);
+    }
+  }
+
+  .contenu-catalogue {
+    padding: 32px 0 80px;
+  }
+
+  .barre-recherche-mobile {
+    padding: 32px 0 0;
+    box-sizing: border-box;
+    @include a-partir-de(lg) {
+      display: none;
+    }
+  }
+
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(282px, 1fr));
+    width: 100%;
+    box-sizing: border-box;
+    column-gap: 24px;
+    align-content: flex-start;
+
+    .cartes-catalogue {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-content: start;
+      row-gap: 24px;
+
+      @include a-partir-de(lg) {
+        grid-column-start: 2;
+      }
+    }
+
+    .aucun-resultat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      grid-column: 1 / -1;
+      text-align: center;
+
+      @include a-partir-de(lg) {
+        padding-top: 40px;
+        grid-column-start: 2;
+      }
+    }
+  }
+
   .contenu-section {
     flex-direction: column;
   }
