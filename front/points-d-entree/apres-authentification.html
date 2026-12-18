@@ -1,11 +1,17 @@
 ---
-layout: vide
+layout: null
 permalink: /apres-authentification/
 noindex: true
 ---
 
-{% include composant-svelte.html id="apres-authentification" %}
-
-<section>
-  <div style="height: 700px"></div>
-</section>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  </head>
+  <body>
+    {% include sentry.html %}
+    {% include composant-svelte.html id="apres-authentification" %}
+  </body>
+</html>
