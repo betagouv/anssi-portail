@@ -117,3 +117,11 @@
     lieu à une nouvelle version qui est acceptée par les parties.
   </p>
 </PageStatique>
+
+<style lang="scss">
+  h3 {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    margin: 0 0 8px;
+  }
+</style>
