@@ -5,6 +5,8 @@
 
   import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { creeLeFragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
+  import type { PointDeContact } from '@seo/donneesLieesJson.schema';
+  import { texte, urlAbsolue } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import FiltresBureau from '@ui/FiltresBureau.svelte';
@@ -60,9 +62,48 @@
 </script>
 
 <DonneesStructurees
-  définit={() => {
-    if (regionInitiale) return;
-    return { type: 'ContactPage', filAriane: propriétésFilAriane };
+  définit={({ url }) => {
+    const région = estCodeRegion(regionInitiale) && contactsInitiaux?.regionaux[regionInitiale];
+    if (!région) {
+      return { type: 'ContactPage', filAriane: propriétésFilAriane };
+    }
+
+    const contacts: PointDeContact[] = [];
+    if (région.COT) {
+      contacts.push({ '@type': 'ContactPoint', name: texte(région.COT.nom), email: région.COT.email });
+    }
+    if (région.CSIRT) {
+      contacts.push({
+        '@type': 'ContactPoint',
+        name: texte(région.CSIRT.nom),
+        email: région.CSIRT.email,
+        telephone: région.CSIRT.telephone,
+        url: urlAbsolue(région.CSIRT.siteWeb, url),
+      });
+    }
+    if (région.campus) {
+      contacts.push({
+        '@type': 'ContactPoint',
+        name: texte(région.campus.nom),
+        email: région.campus.email,
+        url: urlAbsolue(région.campus.siteWeb, url),
+      });
+    }
+    contacts.push(
+      ...(contactsInitiaux?.nationaux ?? []).map((contact): PointDeContact => ({
+        '@type': 'ContactPoint',
+        name: texte(contact.nom),
+        description: texte(contact.description),
+        email: contact.email,
+        telephone: contact.téléphone,
+        url: urlAbsolue(contact.lienPrincipal.href, url),
+      }))
+    );
+    return {
+      type: 'ContactPage',
+      filAriane: propriétésFilAriane,
+      liste: contacts.map((contact) => ({ name: contact.name, url: contact.url, item: contact })),
+    };
   }}
 />
 
