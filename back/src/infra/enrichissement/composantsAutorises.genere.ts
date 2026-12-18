@@ -4,6 +4,7 @@ export const composantsAutorisés: string[] = [
   'a-propos',
   'accessibilite',
   'securite',
+  'prestataires-labellises',
   'cgu',
   'confidentialite',
   'mentions-legales',
