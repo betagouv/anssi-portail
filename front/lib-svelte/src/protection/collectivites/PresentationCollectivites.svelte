@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { estServeur } from '@plateforme/environnement';
   import { réécritFragmentDepuis } from '@navigation/fragmentDeNavigation.svelte';
   import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
@@ -32,6 +33,13 @@
 
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Protéger ma collectivité' };
 </script>
+
+<DonneesStructurees
+  définit={() => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+  })}
+/>
 
 <HerosRiche
   description="Toutes les collectivités sont exposées au risque de cyber&shy;attaques. En 2025, elles ont notamment représenté 11&nbsp;% des victimes de rançongiciels ou ransomware."
