@@ -26,7 +26,9 @@ export class ChargeurRessourcesCyber implements ChargeurDeProps {
 
     const estCatalogue = Boolean(document.getElementById('catalogue'));
     const guides = estCatalogue ? await this.entrepotGuide.tous() : [];
-    const guidesAvecImages = guides.map(guidePresentation(this.adaptateurEnvironnement));
+    const guidesAvecImages = guides
+      .filter((guide) => guide.estPublie())
+      .map(guidePresentation(this.adaptateurEnvironnement));
 
     const props = { itemsCyber: await this.entrepôtItemsCyber.tous(), guides: guidesAvecImages };
     const propsSérialisées = JSON.stringify(props).replaceAll('<', '\\u003c');

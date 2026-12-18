@@ -1,8 +1,10 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import ControleSegmente from '@navigation/ControleSegmente.svelte';
   import { creeLeFragmentDeNavigation, type FragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
+  import { entréeDePage, texte } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import ChampRecherche from '@ui/ChampRecherche.svelte';
@@ -134,6 +136,23 @@
   });
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Guides et ressources' };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => {
+    return {
+      type: 'CollectionPage',
+      filAriane: propriétésFilAriane,
+      liste: [
+        ...(guides ?? []).map((guide) => entréeDePage(url, guide.nom, '/guides/' + guide.id)),
+        ...(itemsCyber ?? []).map((item) =>
+          item.lienInterne
+            ? entréeDePage(url, item.nom, item.lienInterne)
+            : { name: texte(item.nom), url: item.lienExterne }
+        ),
+      ],
+    };
+  }}
+/>
 
 <Heros
   description="Trouvez les services et les ressources adaptés à vos besoins."
