@@ -7,6 +7,69 @@ styles:
 modifiéLe: 2026-09-10
 ---
 
+{% assign siteUrl = site.env.URL_BASE_MSC | default: "https://messervices.cyber.gouv.fr" %}
+{% assign descriptionPage = site.data.meta-description[page.url] %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "{{ siteUrl }}/prestataires-labellises#webpage",
+  "url": "{{ siteUrl }}/prestataires-labellises",
+  "name": "Prestataires qualifiés et labellisés",
+  {% if descriptionPage and descriptionPage != "" %}"description": {{ descriptionPage | jsonify | replace: "<", "\u003c" }},{% endif %}
+  "inLanguage": "fr",
+  "isPartOf": {
+    "@id": "{{ siteUrl }}/#website"
+  },
+  "publisher": {
+    "@id": "{{ siteUrl }}/#organization"
+  },
+  "breadcrumb": {
+    "@id": "{{ siteUrl }}/prestataires-labellises#breadcrumb"
+  },
+  "mainEntity": {
+    "@id": "{{ siteUrl }}/prestataires-labellises#itemlist"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "{{ siteUrl }}/prestataires-labellises#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "{{ siteUrl }}/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Prestataires qualifiés et labellisés",
+      "item": "{{ siteUrl }}/prestataires-labellises"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "{{ siteUrl }}/prestataires-labellises#itemlist",
+  "name": "Prestataires qualifiés et labellisés",
+  "numberOfItems": {{ site.data.prestataires.size }},
+  "mainEntityOfPage": {
+    "@id": "{{ siteUrl }}/prestataires-labellises#webpage"
+  },
+  "itemListElement": {{ site.data.prestataires | map: "item" | jsonify | replace: "<", "\u003c" }}
+}
+</script>
+
 {% capture segments_json %}
 [
   {
@@ -46,101 +109,19 @@ modifiéLe: 2026-09-10
 
 <dsfr-container class="prestataires-labellises">
   <div class="contenu-section">
+    {% for prestataire in site.data.prestataires %}
     <dsfr-card
       actionMarkup="a"
       blank
-      description="Les prestataires d’assistance et de conseil en sécurité des systèmes d’information (PACS) accompagnent un commanditaire dans la démarche de sécurisation de son système d’information et de son maintien en condition de sécurité."
-      detail-end="cyber.gouv.fr"
+      description="{{ prestataire.description | escape_once }}"
+      detail-end="{{ prestataire.domaine | escape }}"
       enlarge="true"
       has-description="true"
       has-detail-end
-      href="https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/pacs/"
+      href="{{ prestataire.item.url | escape }}"
       markup="h2"
-      title="Assistance et conseil en sécurité des systèmes d’information (PACS)"
+      title="{{ prestataire.item.name | escape }}"
     ></dsfr-card>
-    <dsfr-card
-      actionMarkup="a"
-      blank
-      description="Les prestataires de réponse aux incidents de sécurité (PRIS) interviennent, lorsqu'un incident de sécurité d'origine cyber est suspecté ou avéré, pour qualifier l'incident, et le cas échéant identifier le mode opératoire de l'attaquant et ses objectifs, déterminer le périmètre de la compromission, aider le commanditaire à évaluer les risques et les impacts associés et enfin préconiser des mesures de remédiation."
-      detail-end="cyber.gouv.fr"
-      enlarge="true"
-      has-description="true"
-      has-detail-end
-      href="https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/pris/"
-      markup="h2"
-      title="Réponse aux incidents de sécurité (PRIS)"
-    ></dsfr-card>
-    <dsfr-card
-      actionMarkup="a"
-      blank
-      description="Les prestataires de détection des incidents de sécurité (PDIS) supervisent en temps réel les activités au sein d'un système d'information pour détecter toute activité anormale ou potentiellement malveillante."
-      detail-end="cyber.gouv.fr"
-      enlarge="true"
-      has-description="true"
-      has-detail-end
-      href="https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/pdis/"
-      markup="h2"
-      title="Détection des incidents de sécurité (PDIS)"
-    ></dsfr-card>
-    <dsfr-card
-      actionMarkup="a"
-      blank
-      description="Le label ExpertCyber permet de reconnaître l’expertise des prestataires en cyber&shy;sécurité assurant des prestations de sécurisation, de maintenance et d’assistance en cas d’incident."
-      detail-end="cybermalveillance.gouv.fr"
-      enlarge="true"
-      has-description="true"
-      has-detail-end
-      href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/label-expertcyber/decouvrir-le-label-expertcyber"
-      markup="h2"
-      title="Expert cyber"
-    ></dsfr-card>
-    <dsfr-card
-      actionMarkup="a"
-      blank
-      description="Les services d’informatique en nuage («&nbsp;cloud computing&nbsp;») permettent l’accès via un réseau à des ressources informatiques pouvant être partagées et attribuées à la demande."
-      detail-end="cyber.gouv.fr"
-      enlarge="true"
-      has-description="true"
-      has-detail-end
-      href="https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/"
-      markup="h2"
-      title="Prestataires de services d’informatique en nuage (SecNumCloud)"
-    ></dsfr-card>
-    <dsfr-card
-      actionMarkup="a"
-      blank
-      description="Les prestataires d'audit de la sécurité des systèmes d'information (PASSI) évaluent de manière impartiale et objective qu'un système d'information satisfait aux critères d'audit sélectionnés par le commanditaire."
-      detail-end="cyber.gouv.fr"
-      enlarge="true"
-      has-description="true"
-      has-detail-end
-      href="https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/decouvrir-les-solutions-certifiees-qualifiees/"
-      markup="h2"
-      title="Audit de la sécurité des systèmes d'information (PASSI)"
-    ></dsfr-card>
-    <dsfr-card
-      actionMarkup="a"
-      blank
-      description="Les prestataires de confiance numérique qualifiés par l’ANSSI offrent des services certifiés en cyber&shy;sécurité et confiance numérique, conformes aux exigences nationales. Leur qualification atteste d’un haut niveau d’expertise, de fiabilité et de conformité, garantissant aux organisations des prestations sécurisées et reconnues par l’État"
-      detail-end="cyber.gouv.fr"
-      enlarge="true"
-      has-description="true"
-      has-detail-end
-      href="https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/decouvrir-les-solutions-certifiees-qualifiees/"
-      markup="h2"
-      title="Prestataires de services de confiance numériques"
-    ></dsfr-card>
-    <dsfr-card
-      actionMarkup="a"
-      blank
-      description="Les produits et services qualifiés par l’ANSSI (solutions de sécurité, cloud, équipements, etc.) répondent à des critères stricts de robustesse et de confiance. Cette qualification garantit aux organisations qu’ils sont évalués, fiables et adaptés aux besoins de sécurité nationale et des secteurs sensibles."
-      detail-end="cyber.gouv.fr"
-      enlarge="true"
-      has-description="true"
-      has-detail-end
-      href="https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/"
-      markup="h2"
-      title="Produits qualifiés"
-    ></dsfr-card>
+    {% endfor %}
   </div>
 </dsfr-container>
