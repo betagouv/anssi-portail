@@ -1,8 +1,10 @@
 <script lang="ts">
   import { onMount, type Component } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { afficheBadgeCyberdépart } from '@plateforme/environnement';
   import { récupèreStatistiquesMSC } from '@passerelles/statistiquesMSC';
+  import { référence } from '@seo/donneesStructurees';
   import BlocContenuLanding from '@ui/BlocContenuLanding.svelte';
   import BlocDiagnostic from '@ui/BlocDiagnostic.svelte';
   import HeroLandingPage from '@ui/HeroLandingPage.svelte';
@@ -57,12 +59,26 @@
     const { démarchesDeSécurisationArrondies } = await récupèreStatistiquesMSC();
     organisationsAccompagnées = démarchesDeSécurisationArrondies;
   });
+  const propriétésFilAriane = { feuille: 'Protéger mon organisation' };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: {
+      '@type': 'GovernmentService',
+      name: 'Parcours Cyberdépart',
+      serviceType: 'Accompagnement à la cybersécurité',
+      provider: référence(url, 'organization', '/'),
+    },
+  })}
+/>
 
 <div>
   <HeroLandingPage
     description="12 mesures pensées pour les non-spécialistes, applicables en quelques minutes pour commencer à renforcer votre cyber&shy;sécurité et prendre votre Cyberdépart&#8239;!"
-    propriétésFilAriane={{ feuille: 'Protéger mon organisation' }}
+    {propriétésFilAriane}
     tag={`+${organisationsAccompagnées} organisations déjà accompagnées 🚀`}
     class="hero-landing-page"
   >

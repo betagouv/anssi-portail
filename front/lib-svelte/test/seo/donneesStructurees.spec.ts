@@ -22,6 +22,7 @@ import Contacts from '../../src/contacts/Contacts.svelte';
 import Financements from '../../src/financements/Financements.svelte';
 import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
+import LandingCyberdepart from '../../src/parcours-securisation/LandingParcoursCyberdepart.svelte';
 import LandingParcours from '../../src/parcours-securisation/LandingParcoursSecurisation.svelte';
 import PresentationAssociations from '../../src/protection/associations/PresentationAssociations.svelte';
 import PresentationCollectivites from '../../src/protection/collectivites/PresentationCollectivites.svelte';
@@ -230,7 +231,10 @@ describe('Les données structurées rendues côté serveur', () => {
     });
   });
 
-  const sujets = [['/parcours-securisation', LandingParcours, 'GovernmentService']] as const;
+  const sujets = [
+    ['/parcours-securisation', LandingParcours, 'GovernmentService'],
+    ['/parcours-cyberdepart', LandingCyberdepart, 'GovernmentService'],
+  ] as const;
 
   it.each(sujets)('déclare le sujet de %s', (route, composant, type) => {
     expect(
