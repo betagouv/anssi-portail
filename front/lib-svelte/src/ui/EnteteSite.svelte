@@ -30,6 +30,7 @@
   brandTagline="Innovation ANSSI"
   hasToolLinks
   menuId="menu-burger-mobile"
+  menuModalId="menu-principal-mobile"
   hasNavigation={!sansNavigation}
   navigationId="menu-principal"
 >
