@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { construitPage, type MétadonnéesSeo } from '@seo/donneesStructurees';
 import DonneesStructurees from '@seo/DonneesStructurees.svelte';
 
+import Catalogue from '../../src/catalogue/Catalogue.svelte';
 import {
   BesoinCyber,
   DroitAcces,
@@ -71,6 +72,13 @@ describe('Les données structurées rendues côté serveur', () => {
       '@type': 'GovernmentService',
       availableChannel: { serviceUrl: new URL(item.lienExterne!).href },
     });
+  });
+
+  it('déclare les entrées préchargées du catalogue', () => {
+    const { head } = render(Catalogue, { props: { itemsCyber: [item], guides: [] }, context: contexte('/catalogue') });
+    const [page, , liste] = lisScripts(head);
+    expect(page['@type']).toBe('CollectionPage');
+    expect(liste).toMatchObject({ '@type': 'ItemList', numberOfItems: 1, itemListElement: [{ name: item.nom }] });
   });
 
   it.each([
