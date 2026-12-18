@@ -1,7 +1,9 @@
 <script lang="ts">
   import { onMount, type Component } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { récupèreStatistiquesMSC } from '@passerelles/statistiquesMSC';
+  import { référence } from '@seo/donneesStructurees';
   import BlocContenuLanding from '@ui/BlocContenuLanding.svelte';
   import HeroLandingPage from '@ui/HeroLandingPage.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
@@ -56,12 +58,26 @@
     const { démarchesDeSécurisationArrondies } = await récupèreStatistiquesMSC();
     organisationsAccompagnées = démarchesDeSécurisationArrondies;
   });
+  const propriétésFilAriane = { feuille: 'Protéger mon organisation' };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: {
+      '@type': 'GovernmentService',
+      name: 'Parcours de sécurisation complet',
+      serviceType: 'Accompagnement à la cybersécurité',
+      provider: référence(url, 'organization', '/'),
+    },
+  })}
+/>
 
 <div>
   <HeroLandingPage
     description="Accédez à 6 modules élaborés pour protéger votre organisation contre les risques cyber les plus courants et pour vous accompagner dans la mise en œuvre des mesures du ReCyF."
-    propriétésFilAriane={{ feuille: 'Protéger mon organisation' }}
+    {propriétésFilAriane}
     tag={`+${organisationsAccompagnées} organisations déjà accompagnées 🚀`}
     class="hero-landing-page"
   >
