@@ -78,10 +78,6 @@
     charge();
   });
 
-  const traceTelechargement = (url: string) => {
-    window._paq?.push(['trackLink', `https://${window.location.host}${url}`, 'download']);
-  };
-
   const libelleFichierTelechargement = $derived(
     langueSelectionnee === 'FR' ? 'Télécharger ReCyf' : 'Télécharger ReCyf (en)'
   );
@@ -103,17 +99,12 @@
           libelle={libelleFichierTelechargement}
           telechargement=""
           telechargementDetails="PDF - 965,8 ko"
-          surClic={() => traceTelechargement(lienFichierTelechargement)}
         />
         <Lien
           href="/documents-ressources/20260317_NIS_V2_Suivi des modifications ReCyF v2.4 vers v2.5-vfinale.pdf"
           libelle="Télécharger le suivi des modifications"
           telechargement=""
           telechargementDetails="PDF - 1 383,4 ko"
-          surClic={() =>
-            traceTelechargement(
-              '/documents-ressources/20260317_NIS_V2_Suivi des modifications ReCyF v2.4 vers v2.5-vfinale.pdf'
-            )}
         />
         <Lien href="/guides/fiches-pratiques-recyf" libelle="Consulter les fiches pratiques ReCyF" blank />
       </div>
