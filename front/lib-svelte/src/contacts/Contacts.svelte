@@ -20,6 +20,7 @@
   import CarteContactSectoriel from './CarteContactSectoriel.svelte';
   import { estCodeRegion, type ContactsInitiaux } from './contacts.type';
   import FiltresContacts from './FiltresContacts.svelte';
+  import { libellesRegionsContacts } from './libellesRegions';
   import NoteInformation from './NoteInformation.svelte';
 
   type Props = {
@@ -28,6 +29,7 @@
   };
 
   const { contactsInitiaux, regionInitiale = '' }: Props = $props();
+  const libelléRégion = $derived(estCodeRegion(regionInitiale) ? libellesRegionsContacts[regionInitiale] : undefined);
 
   let regionSelectionnee: string = $state(untrack(() => regionInitiale));
   let secteurSelectionne: string = $state('');
@@ -62,6 +64,10 @@
 </script>
 
 <Seo
+  titre={libelléRégion ? `Contacts ${libelléRégion}` : undefined}
+  description={libelléRégion
+    ? `Des contacts cyber de proximité ${libelléRégion} pour vous orienter et répondre à vos questions.`
+    : undefined}
   donnéesStructurées={({ url }) => {
     const région = estCodeRegion(regionInitiale) && contactsInitiaux?.regionaux[regionInitiale];
     if (!région) {

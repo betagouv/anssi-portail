@@ -165,14 +165,13 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     });
   });
 
-  describe('sait modifier le lien canonique et le titre des contacts régionaux', () => {
+  describe('sait modifier le lien canonique des contacts régionaux', () => {
     it('lorsqu’on sert la page des contacts de Bretagne', async () => {
       const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/contacts');
 
       const rendu = await adaptateurEnrichissement.enrichisAvecComposants(htmlFactice, '/contacts/fr-bre');
 
       expect(rendu).toMatch(/<link rel="canonical" href="http:\/\/localhost:3000\/contacts\/fr-bre">/);
-      expect(rendu).toMatch(/<title>Contacts de Bretagne \| MesServicesCyber<\/title>/);
     });
 
     it('laisse la page /contacts inchangée', async () => {
@@ -230,22 +229,20 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     ]);
   });
 
-  describe('sait modifier la description', () => {
-    it('conserve les métadonnées si la route utilise la mauvaise collection', async () => {
-      vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
-        'data:text/javascript,export default function Composant() {}'
-      );
-      const dom = new JSDOM(fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'));
-      dom.window.document.body.insertAdjacentHTML('beforeend', '<div id="fiche-item-cyber"></div>');
+  it('conserve les métadonnées si la route utilise la mauvaise collection', async () => {
+    vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+      'data:text/javascript,export default function Composant() {}'
+    );
+    const dom = new JSDOM(fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'));
+    dom.window.document.body.insertAdjacentHTML('beforeend', '<div id="fiche-item-cyber"></div>');
 
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
-        dom.serialize(),
-        '/ressources/mon-service-securise'
-      );
-      const document = new JSDOM(rendu).window.document;
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
+      dom.serialize(),
+      '/ressources/mon-service-securise'
+    );
+    const document = new JSDOM(rendu).window.document;
 
-      expect(document.head.innerHTML).toBe(dom.window.document.head.innerHTML);
-      expect(rapporteur.erreur).not.toHaveBeenCalled();
-    });
+    expect(document.head.innerHTML).toBe(dom.window.document.head.innerHTML);
+    expect(rapporteur.erreur).not.toHaveBeenCalled();
   });
 });
