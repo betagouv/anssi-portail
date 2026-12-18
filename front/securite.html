@@ -1,70 +1,9 @@
 ---
-layout: page-statique
+layout: defaut
+styles: /assets/styles/page-statique.css
 permalink: /securite/
 titreHtml: 'Sécurité | MesServicesCyber'
-titrePageStatique: 'Sécurité'
 modifiéLe: 2026-04-15
 ---
 
-{% assign siteUrl = site.env.URL_BASE_MSC | default: "https://messervices.cyber.gouv.fr" %}
-{% assign descriptionPage = site.data.meta-description[page.url] %}
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "{{ siteUrl }}/securite#webpage",
-  "url": "{{ siteUrl }}/securite",
-  "name": "Sécurité",
-  {% if descriptionPage and descriptionPage != "" %}"description": {{ descriptionPage | jsonify | replace: "<", "\u003c" }},{% endif %}
-  "inLanguage": "fr",
-  "isPartOf": {
-    "@id": "{{ siteUrl }}/#website"
-  },
-  "publisher": {
-    "@id": "{{ siteUrl }}/#organization"
-  },
-  "breadcrumb": {
-    "@id": "{{ siteUrl }}/securite#breadcrumb"
-  }
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "@id": "{{ siteUrl }}/securite#breadcrumb",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Accueil",
-      "item": "{{ siteUrl }}/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Sécurité",
-      "item": "{{ siteUrl }}/securite"
-    }
-  ]
-}
-</script>
-
-<!-- Le contenu de l'encart est restitué en texte pour les lecteurs d'écran : l'image est décorative -->
-<div class="sr-only">
-  <p>Homologation&nbsp;: MesServicesCyber</p>
-  <ul>
-    <li>Organisation responsable&nbsp;: AGENCE NATIONALE DE LA SECURITE DES SYSTEMES D'INFORMATION (ANSSI)</li>
-    <li>Date d'homologation&nbsp;: 12/03/2026</li>
-    <li>Durée et échéance de l'homologation&nbsp;: 1 an | 12/03/2027</li>
-  </ul>
-</div>
-<picture>
-  <source media="(min-width: 992px)" srcset="/assets/images/encart-homologation/encartHomologation.desktop.avif" />
-  <source media="(min-width: 576px)" srcset="/assets/images/encart-homologation/encartHomologation.tablette.avif" />
-  <img class="encart-homologation" src="/assets/images/encart-homologation/encartHomologation.mobile.avif" alt="" />
-</picture>
-
-<lab-anssi-resume-pssi nomService="MesServicesCyber"></lab-anssi-resume-pssi>
+{% include composant-svelte.html id="securite" %}
