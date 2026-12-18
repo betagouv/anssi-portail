@@ -1,4 +1,5 @@
 import { JSDOM } from 'jsdom';
+import { compile } from 'svelte/compiler';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
@@ -221,6 +222,34 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       expect(rendu).toMatch(/<meta property="og:title" content="Le titre de l'article 1 | MesServicesCyber">/);
       expect(rendu).toMatch(/<meta name="twitter:title" content="Le titre de l'article 1 | MesServicesCyber">/);
     });
+  });
+
+  it('injecte les données structurées déclarées dans le head SSR après résolution des métadonnées', async () => {
+    const item = (await entrepôtItemsCyber.parNom('mon-service-securise'))!;
+    const composant = `
+      <script>
+        import { getContext } from 'svelte';
+        const { url, titre } = getContext('seo');
+      </script>
+      <svelte:head>
+        {@html '<script type="application/ld+json">' + JSON.stringify({ url: url.href, name: titre }) + '<' + '/script>'}
+      </svelte:head>`;
+    const module = compile(composant, { generate: 'server' }).js.code.replace(
+      /from '(svelte[^']*)'/g,
+      (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom))
+    );
+    vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+      'data:text/javascript,' + encodeURIComponent(module)
+    );
+    const html = fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber')
+      .replace('</body>', '<div id="fiche-item-cyber"></div></body>')
+      .replace('</head>', '<script type="application/ld+json">{"@type":"GovernmentOrganization"}</script></head>');
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, item.id);
+    const scripts = [...new JSDOM(rendu).window.document.head.querySelectorAll('script[type="application/ld+json"]')];
+    expect(scripts.map((script) => JSON.parse(script.textContent!))).toEqual([
+      { '@type': 'GovernmentOrganization' },
+      { url: 'http://localhost:3000' + item.id, name: item.titreHtml + ' | MesServicesCyber' },
+    ]);
   });
 
   it.each([true, false])('enrichit le JSON-LD d’une fiche avec un fil d’Ariane complet = %s', async (filComplet) => {

@@ -64,15 +64,31 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
   async enrichisAvecComposants(contenuPage: string, routeDemandée: string) {
     try {
       const dom = new JSDOM(contenuPage);
-      const props = await this.chargeProps(dom, routeDemandée);
-
-      for (const nomComposant of this.composantsAutorisés) {
-        await this.injecteComposant(dom, routeDemandée, nomComposant, props);
-      }
+      const chemin = routeDemandée.split('?', 1)[0].replace(/\/$/, '') || '/';
+      const props = await this.chargeProps(dom, chemin);
 
       for (const adaptateur of this.adaptateursDom) {
-        await adaptateur.adapte(dom, routeDemandée);
+        await adaptateur.adapte(dom, chemin);
       }
+
+      const document = dom.window.document;
+      const url = URL.parse(document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '');
+      const seo =
+        url && ['http:', 'https:'].includes(url.protocol)
+          ? {
+              url,
+              titre: document.title,
+              description: document.querySelector('meta[name="description"]')?.getAttribute('content') ?? undefined,
+              langue: document.documentElement.lang || 'fr',
+            }
+          : undefined;
+
+      const contexte = new Map<string, unknown>([['seo', seo]]);
+      for (const nomComposant of this.composantsAutorisés) {
+        await this.injecteComposant(dom, routeDemandée, nomComposant, props, contexte);
+      }
+
+      new AdaptateurLiensSeo().adapte(dom);
 
       return dom.serialize();
     } catch (e) {
@@ -94,7 +110,8 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
     dom: JSDOM,
     routeDemandée: string,
     nomComposant: string,
-    props: Record<string, unknown>
+    props: Record<string, unknown>,
+    contexte: Map<string, unknown>
   ) {
     const divDInjection = dom.window.document.getElementById(nomComposant);
     if (!divDInjection) return;
@@ -102,7 +119,10 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
     const composantSvelte = await import(cheminDuComposant);
     const { head, body } = render(composantSvelte.default, {
       props,
-      context: new Map([['location', new URL(`${this.adaptateurEnvironnement.urlBaseMSC()}${routeDemandée}`)]]),
+      context: new Map<string, unknown>([
+        ['location', new URL(`${this.adaptateurEnvironnement.urlBaseMSC()}${routeDemandée}`)],
+        ...contexte,
+      ]),
     });
     const [headDom] = dom.window.document.getElementsByTagName('head');
     if (headDom) {
@@ -137,7 +157,6 @@ export const fabriqueAdaptateurEnrichissement = async (
   ];
 
   const adaptateursDom: AdaptateurDom[] = [
-    new AdaptateurLiensSeo(),
     new AdaptateurLienCanonique([new LienCanoniqueItmesCyber(résolveurDePage), new LienCanoniquePagesStatiques()]),
     new AdaptateurTitre([
       new TitreDItemCyber(résolveurDePage),
