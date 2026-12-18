@@ -6,6 +6,27 @@ styles: /assets/styles/connexion.css
 modifiéLe: 2026-08-13
 ---
 
+{% assign siteUrl = site.env.URL_BASE_MSC | default: "https://messervices.cyber.gouv.fr" %}
+{% assign descriptionPage = site.data.meta-description[page.url] %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "{{ siteUrl }}/inscription#webpage",
+  "url": "{{ siteUrl }}/inscription",
+  "name": "Créez votre compte",
+  {% if descriptionPage and descriptionPage != "" %}"description": {{ descriptionPage | jsonify | replace: "<", "\u003c" }},{% endif %}
+  "inLanguage": "fr",
+  "isPartOf": {
+    "@id": "{{ siteUrl }}/#website"
+  },
+  "publisher": {
+    "@id": "{{ siteUrl }}/#organization"
+  }
+}
+</script>
+
 <dsfr-container class="connexion">
   <div class="contenu-section">
     <div class="contenu-principal">
