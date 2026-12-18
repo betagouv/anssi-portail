@@ -20,6 +20,9 @@
   };
 
   const { financementInitial, idFinancement }: Props = $props();
+  const titreSeo = $derived(
+    financementInitial ? `${financementInitial.nom} (${financementInitial.périmètresGéographiques})` : undefined
+  );
 
   let financement: Financement | undefined = $state(untrack(() => financementInitial));
   let entreesMenuFinancement: Record<string, string> | undefined = $state();
@@ -134,6 +137,8 @@
 </script>
 
 <Seo
+  titre={titreSeo}
+  description={titreSeo}
   donnéesStructurées={() => {
     const financement = financementInitial;
     if (!financement || !propriétésFilAriane) return;

@@ -205,6 +205,9 @@ describe('Les données structurées rendues côté serveur', () => {
       props: { financementInitial: financement },
       context: contexte('/financements/1'),
     });
+    expect(head).toContain('<title>Cyber PME (France) | MesServicesCyber</title>');
+    expect(head).toContain('name="description" content="Cyber PME (France)"');
+    expect(lisScripts(head)[0]).toMatchObject({ name: 'Cyber PME (France)', description: 'Cyber PME (France)' });
     expect(lisScripts(head)[2]).toMatchObject({
       '@type': 'FundingScheme',
       funder: { name: 'BPI France' },

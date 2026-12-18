@@ -9,15 +9,6 @@ export interface FournisseurDeDescription {
   description(routeDemandée: string): Promise<string | undefined>;
 }
 
-export class DescriptionDeFinancement implements FournisseurDeDescription {
-  constructor(private readonly résolveurDePage: RésolveurDePage) {}
-
-  async description(route: string) {
-    const financement = await this.résolveurDePage.financement(route);
-    return financement ? `${financement.nom} (${financement.périmètresGéographiques})` : undefined;
-  }
-}
-
 export class DescriptionDeContactsRegion implements FournisseurDeDescription {
   constructor(private readonly résolveurDePage: RésolveurDePage) {}
 
