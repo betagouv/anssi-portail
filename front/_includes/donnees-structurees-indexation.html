@@ -45,21 +45,7 @@
 }
 </script>
 
-{% if page.layout == 'parcours' %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": {{ nomPage | jsonify }},
-    {% if descriptionPage %}"description": {{ descriptionPage | jsonify }},{% endif %}
-    "url": "{{ urlComplete }}",
-    "isPartOf": {
-      "@id": "{{ siteUrl }}/#website"
-    },
-    "inLanguage": "fr"
-  }
-  </script>
-{% elsif page.url != '/' %}
+{% if page.url != '/' %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
