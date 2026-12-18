@@ -119,6 +119,67 @@ describe('La ressource Profil', () => {
       expect(reponse.body.codeActivite).toBe('84.11Z');
     });
 
+    describe("concernant l'organisation de l'utilisateur", () => {
+      const serveurAvecOrganisation = (nom: string, codeSecteur: string | undefined) => {
+        const adaptateurRechercheEntreprise: AdaptateurRechercheEntreprise = {
+          ...fauxAdaptateurRechercheEntreprise,
+          rechercheOrganisation: async (siret: string) => ({
+            siret,
+            nom,
+            departement: '86',
+            codeSecteur,
+            codeRegion: 'FR-971',
+            codeTrancheEffectif: '11',
+            estAssociation: false,
+            estCollectivite: false,
+            codeActivite: '84.11Z',
+          }),
+        };
+        const utilisateur = new Utilisateur(
+          {
+            email: 'jean.martin@user.com',
+            prenom: 'Jean',
+            nom: 'Martin',
+            telephone: '0123456789',
+            domainesSpecialite: ['RSSI'],
+            siretEntite: '13000766900018',
+            cguAcceptees: true,
+            infolettreAcceptee: true,
+            pixelDeSuiviAccepté: true,
+          },
+          adaptateurRechercheEntreprise,
+          fauxAdaptateurHachage
+        );
+        const entrepot = new EntrepotUtilisateurMemoire();
+        entrepot.ajoute(utilisateur);
+        return creeServeur({ ...configurationDeTestDuServeur, entrepotUtilisateur: entrepot });
+      };
+      const cookie = encodeSession({ email: 'jean.martin@user.com', token: 'valide' });
+
+      it("renvoie le nom et le code secteur de l'organisation", async () => {
+        const reponse = await request(serveurAvecOrganisation('Mairie de Lyon', 'O'))
+          .get('/api/profil')
+          .set('Cookie', [cookie]);
+
+        expect(reponse.body.nomOrganisation).toBe('Mairie de Lyon');
+        expect(reponse.body.codeSecteur).toBe('O');
+      });
+
+      it('ne renvoie ni nom vide ni code secteur inconnu', async () => {
+        const reponse = await request(serveurAvecOrganisation('', 'ZZ')).get('/api/profil').set('Cookie', [cookie]);
+
+        expect(reponse.body.nomOrganisation).toBeUndefined();
+        expect(reponse.body.codeSecteur).toBeUndefined();
+      });
+
+      it('ne renvoie rien pour un utilisateur anonyme', async () => {
+        const reponse = await request(serveur).get('/api/profil');
+
+        expect(reponse.body.nomOrganisation).toBeUndefined();
+        expect(reponse.body.codeSecteur).toBeUndefined();
+      });
+    });
+
     describe("concernant la capacité de l'utilisateur à éditer les guides", () => {
       it('est vraie si il a le MFA et le rôle correspondant', async () => {
         const cookie = encodeSession({

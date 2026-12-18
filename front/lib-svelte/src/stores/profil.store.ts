@@ -13,6 +13,8 @@ export type Profil = {
   codeDepartement: string | undefined;
   codeRegion: string | undefined;
   codeActivite: string | undefined;
+  nomOrganisation?: string;
+  codeSecteur?: string;
   peutGererLesGuides: boolean;
   parcoursSecurisation: {
     parcoursActuel: 'complet' | 'allégé' | null;
