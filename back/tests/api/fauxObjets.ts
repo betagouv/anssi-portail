@@ -158,7 +158,6 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
     composantSvelteCompilé: (_nom: string) => ressourceFactice(),
 
     assets: () => ressourceFactice(),
-    scripts: () => ressourceFactice(),
     libSvelte: () => ressourceFactice(),
     favicon: () => ressourceFactice(),
   },
