@@ -17,6 +17,7 @@ import { Langue } from '../../src/catalogue/Guide.types';
 import Guide from '../../src/catalogue/guides/Guide.svelte';
 import ItemCyber from '../../src/catalogue/items-cyber/ItemCyber.svelte';
 import ConseilsCyber from '../../src/conseils-cyber/ConseilsCyber.svelte';
+import Contacts from '../../src/contacts/Contacts.svelte';
 import Financements from '../../src/financements/Financements.svelte';
 
 const métadonnées = (route: string): MétadonnéesSeo => ({
@@ -176,6 +177,11 @@ describe('Les données structurées rendues côté serveur', () => {
       context: contexte('/kit-relais'),
     });
     expect(lisScripts(kit.head)[2]).toMatchObject({ '@type': 'Article', headline: 'Article' });
+  });
+
+  it('déclare la page des contacts', () => {
+    const données = lisScripts(render(Contacts, { context: contexte('/contacts') }).head);
+    expect(données.map((donnée) => donnée['@type'])).toEqual(['ContactPage', 'BreadcrumbList']);
   });
 
   it.each([

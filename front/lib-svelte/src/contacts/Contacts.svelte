@@ -3,6 +3,7 @@
 
   import { estCodeSecteurContact } from '@anssi-portail/contacts-sectoriels';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { creeLeFragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
   import { profilStore } from '@stores/profil.store';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -57,6 +58,13 @@
 
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Contacts cyber' };
 </script>
+
+<DonneesStructurees
+  définit={() => {
+    if (regionInitiale) return;
+    return { type: 'ContactPage', filAriane: propriétésFilAriane };
+  }}
+/>
 
 <Heros
   description="Des contacts cyber de proximité pour vous orienter et répondre à vos questions."
