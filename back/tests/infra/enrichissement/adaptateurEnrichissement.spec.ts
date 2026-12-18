@@ -271,43 +271,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   });
 
   describe('sait modifier la description', () => {
-    it('renseigne les métadonnées SEO d’une fiche item cyber', async () => {
-      vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
-        'data:text/javascript,export default function Composant() {}'
-      );
-      const item = (await entrepôtItemsCyber.parNom('mon-service-securise'))!;
-      const description = item.metaDescription;
-      const titre = `${item.titreHtml} | MesServicesCyber`;
-      const dom = new JSDOM(fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'));
-      dom.window.document.body.innerHTML += '<div id="fiche-item-cyber"></div>';
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
-        dom.serialize(),
-        '/Services/%6Don-service-securise/?utm_source=catalogue'
-      );
-      const document = new JSDOM(rendu).window.document;
-      const urlCanonique = `http://localhost:3000${item.id}`;
-      expect(description).toBeTruthy();
-      expect(document.title).toBe(titre);
-      expect(rendu).toContain(`<meta property="og:title" content="${titre}">`);
-      expect(rendu).toContain(`<meta name="twitter:title" content="${titre}">`);
-      expect(rendu).toContain(`<link rel="canonical" href="${urlCanonique}">`);
-      expect(rendu).toContain(`<meta property="og:url" content="${urlCanonique}">`);
-      expect(rendu).toContain(`<meta name="description" content="${description}">`);
-      expect(rendu).toContain(`<meta property="og:description" content="${description}">`);
-      expect(rendu).toContain(`<meta name="twitter:description" content="${description}">`);
-    });
-
-    it('enrichit le titre d’une fiche à partir de la route seule', async () => {
-      const item = (await entrepôtItemsCyber.parNom('mon-service-securise'))!;
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
-        fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'),
-        item.id
-      );
-
-      expect(new JSDOM(rendu).window.document.title).toBe(`${item.titreHtml} | MesServicesCyber`);
-    });
-
     it('conserve les métadonnées si la route utilise la mauvaise collection', async () => {
       vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
         'data:text/javascript,export default function Composant() {}'

@@ -68,6 +68,8 @@
 </script>
 
 <Seo
+  titre={item?.titreHtml}
+  description={item?.metaDescription}
   donnéesStructurées={({ url }) => {
     if (!item || url.pathname !== item.id) return;
     return {

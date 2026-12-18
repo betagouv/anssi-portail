@@ -96,6 +96,7 @@ describe('Les données structurées rendues côté serveur', () => {
     description: 'Service cyber',
     droitsAcces: [DroitAcces.ACCES_LIBRE],
     titreHtml: 'Service',
+    metaDescription: 'Description du service',
     modifiéLe: '2026-01-01',
     illustration: 'service.svg',
     sources: ['ANSSI'],
@@ -106,6 +107,9 @@ describe('Les données structurées rendues côté serveur', () => {
   it('déclare la fiche cyber et son service', () => {
     const { head } = render(ItemCyber, { props: { item }, context: contexte(item.id) });
     const [page, filAriane, service] = lisScripts(head);
+    expect(head).toContain('<title>Service | MesServicesCyber</title>');
+    expect(head).toContain('name="description" content="Description du service"');
+    expect(page).toMatchObject({ name: 'Service', description: 'Description du service' });
     expect(page).toMatchObject({
       '@type': 'ItemPage',
       mainEntity: { '@id': 'https://example.test/services/mon-service#mainentity' },
