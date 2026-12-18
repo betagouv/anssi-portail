@@ -2,6 +2,7 @@
   import { DsfrContainer } from '@lab-anssi/ui-kit';
   import { tick } from 'svelte';
 
+  import { profilChargé, profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import Etapier from '@ui/Etapier.svelte';
   import Heros from '@ui/Heros.svelte';
@@ -21,6 +22,7 @@
   import EtapePerimetre from './etapes/EtapePerimetre.svelte';
   import { EtatPssi } from './etat/etatPssi.svelte';
   import type { NuméroÉtape } from './etat/etatPssi.types';
+  import { préremplisDepuisProfil } from './preremplissage/preremplisDepuisProfil';
   import { nombreÉtapes, titresÉtapes } from './referentiels/etapes';
 
   const état = new EtatPssi();
@@ -35,6 +37,21 @@
   let changementDEtapeParApercu = false;
   /** Étape vers laquelle l'aperçu défile : elle ne suit pas les changements d'étape provoqués par l'aperçu lui-même. */
   let étapeApercu: NuméroÉtape = $state(1);
+
+  let profilAppliqué = false;
+
+  // Une fois le profil chargé, on préremplit le nom et le secteur de l'organisation, sans écraser de saisie.
+  $effect(() => {
+    if (profilAppliqué || !$profilChargé) return;
+    profilAppliqué = true;
+    const champs = préremplisDepuisProfil(état.données, $profilStore);
+    if (champs.length > 0) {
+      toasterStore.info(
+        'Informations préremplies',
+        'Le nom et le secteur de votre organisation viennent de votre profil. Vous pouvez les modifier.'
+      );
+    }
+  });
 
   const titreÉtapeSuivante = $derived(
     état.estDernièreÉtape ? '' : titresÉtapes[(état.étape + 1) as keyof typeof titresÉtapes]
