@@ -3,7 +3,7 @@
 
   import { estCodeSecteurContact } from '@anssi-portail/contacts-sectoriels';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { creeLeFragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
   import type { PointDeContact } from '@seo/donneesLieesJson.schema';
   import { texte, urlAbsolue } from '@seo/donneesStructurees';
@@ -61,8 +61,8 @@
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Contacts cyber' };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => {
+<Seo
+  donnéesStructurées={({ url }) => {
     const région = estCodeRegion(regionInitiale) && contactsInitiaux?.regionaux[regionInitiale];
     if (!région) {
       return { type: 'ContactPage', filAriane: propriétésFilAriane };

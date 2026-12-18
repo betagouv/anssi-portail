@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { référence } from '@seo/donneesStructurees';
   import Alerte from '@ui/Alerte.svelte';
   import CanonAConfetti from '@ui/CanonAConfetti.svelte';
@@ -30,8 +30,8 @@
   };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => ({
+<Seo
+  donnéesStructurées={({ url }) => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
     entitéPrincipale: référence(url, 'mainentity', '/hameconnage'),

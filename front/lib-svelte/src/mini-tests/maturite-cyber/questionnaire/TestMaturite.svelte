@@ -3,7 +3,7 @@
   import { onMount } from 'svelte';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { calculeIdNiveau } from '@niveaux-maturite/calculeIdNiveau';
   import { référence } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
@@ -149,8 +149,8 @@
   );
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => ({
+<Seo
+  donnéesStructurées={({ url }) => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
     entitéPrincipale: {

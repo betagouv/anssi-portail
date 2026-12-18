@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import HerosRiche from '@ui/HerosRiche.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
@@ -10,8 +10,8 @@
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Protéger mon entreprise contre les cyberattaques' };
 </script>
 
-<DonneesStructurees
-  définit={() => ({
+<Seo
+  donnéesStructurées={() => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
   })}

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { récupèreRésumésDArticle, type RésuméArticleAPI } from '@passerelles/blog/articles';
   import { entréeDePage } from '@seo/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -21,8 +21,8 @@
   });
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => {
+<Seo
+  donnéesStructurées={({ url }) => {
     if (!résumésPréchargés) return;
     return {
       type: 'CollectionPage',

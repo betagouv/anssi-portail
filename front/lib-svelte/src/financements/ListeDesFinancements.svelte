@@ -2,7 +2,7 @@
   import axios from 'axios';
   import { onMount, untrack } from 'svelte';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { entréeDePage } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
@@ -56,8 +56,8 @@
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Financements cyber' };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => {
+<Seo
+  donnéesStructurées={({ url }) => {
     if (!financementsInitiaux) return;
     return {
       type: 'CollectionPage',

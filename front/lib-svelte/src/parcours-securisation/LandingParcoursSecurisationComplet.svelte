@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, type Component } from 'svelte';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { récupèreStatistiquesMSC } from '@passerelles/statistiquesMSC';
   import { référence } from '@seo/donneesStructurees';
   import BlocContenuLanding from '@ui/BlocContenuLanding.svelte';
@@ -61,8 +61,8 @@
   const propriétésFilAriane = { feuille: 'Protéger mon organisation' };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => ({
+<Seo
+  donnéesStructurées={({ url }) => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
     entitéPrincipale: {

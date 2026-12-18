@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { estServeur } from '@plateforme/environnement';
+  import { Seo } from '@plateforme/seo';
   import { réécritFragmentDepuis } from '@navigation/fragmentDeNavigation.svelte';
   import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -34,8 +34,8 @@
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Protéger ma collectivité' };
 </script>
 
-<DonneesStructurees
-  définit={() => ({
+<Seo
+  donnéesStructurées={() => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
   })}

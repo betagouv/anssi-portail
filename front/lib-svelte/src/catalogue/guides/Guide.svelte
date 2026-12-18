@@ -2,7 +2,7 @@
   import { onMount, untrack } from 'svelte';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import BoutonFavori from '@favoris/BoutonFavori.svelte';
   import { référence, texte, texteSansHtml, urlAbsolue } from '@seo/donneesStructurees';
@@ -120,8 +120,8 @@
   ]);
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => {
+<Seo
+  donnéesStructurées={({ url }) => {
     const guide = guideInitial;
     if (!guide) return;
     const documents = guide.documents.flatMap((document) => {

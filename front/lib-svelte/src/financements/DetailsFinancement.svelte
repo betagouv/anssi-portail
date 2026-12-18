@@ -2,7 +2,7 @@
   import axios from 'axios';
   import { onMount, tick, untrack } from 'svelte';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { texte, texteSansHtml } from '@seo/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
@@ -133,8 +133,8 @@
   );
 </script>
 
-<DonneesStructurees
-  définit={() => {
+<Seo
+  donnéesStructurées={() => {
     const financement = financementInitial;
     if (!financement || !propriétésFilAriane) return;
     const financeur = texte(financement.financeur);

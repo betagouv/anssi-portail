@@ -17,7 +17,7 @@
   import { onMount } from 'svelte';
   import { v7 as uuidv7 } from 'uuid';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { publieRéponseQuestionnaireVraiFaux } from '@passerelles/mini-tests/publicationReponses';
   import { référence } from '@seo/donneesStructurees';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
@@ -79,8 +79,8 @@
   };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => ({
+<Seo
+  donnéesStructurées={({ url }) => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
     entitéPrincipale: référence(url, 'mainentity', '/vrai-faux'),
