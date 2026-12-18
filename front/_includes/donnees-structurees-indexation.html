@@ -45,21 +45,7 @@
 }
 </script>
 
-{% if page.url == '/a-propos/' %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": {{ nomPage | jsonify }},
-    {% if descriptionPage %}"description": {{ descriptionPage | jsonify }},{% endif %}
-    "url": "{{ urlComplete }}",
-    "isPartOf": {
-      "@id": "{{ siteUrl }}/#website"
-    },
-    "inLanguage": "fr"
-  }
-  </script>
-{% elsif page.url == '/contacts/' %}
+{% if page.url == '/contacts/' %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
