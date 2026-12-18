@@ -67,6 +67,7 @@ export default defineConfig(({ command, mode }) => {
       outDir: 'dist/client',
       rolldownOptions: {
         input: {
+          'a-propos': 'src/main-a-propos.ts',
           '404': 'src/main-404.ts',
           'abonnement-infolettre': 'src/main-abonnement-infolettre.ts',
           'apres-authentification': 'src/main-apres-authentification.ts',
