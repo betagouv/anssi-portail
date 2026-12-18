@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { référence } from '@seo/donneesStructurees';
   import Bouton from '@ui/Bouton.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -18,6 +20,19 @@
         }
   );
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: {
+      '@type': 'Quiz',
+      name: 'Hameçonnage : saurez-vous distinguer le mail légitime du faux ?',
+      inLanguage: 'fr',
+      publisher: référence(url, 'organization', '/'),
+    },
+  })}
+/>
 
 {#snippet herosRiche()}
   <HerosRiche
