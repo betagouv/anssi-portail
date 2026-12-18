@@ -8,6 +8,7 @@ export const enregistreLesRedirections = (app: Express) => {
     ['/ressources/malette-cyber.html', '/ressources/mallette-cyber'],
     ['/aPropos', '/a-propos'],
     ['/directive-nis2', '/nis2'],
+    ['/test-maturite/reflexes-cyber-en-ligne', '/reflexes-cyber-en-ligne'],
     ['/guides', '/catalogue'],
     ['/mentionsLegales', '/mentions-legales'],
     ['/guides/la-defense-en-profondeur-appliquee-aux-systemes-dinformation', '/guides/essentiels-defense-profondeur'],
@@ -58,9 +59,9 @@ export const enregistreLesRedirections = (app: Express) => {
     ['/cyberdepart', '/parcours-cyberdepart'],
   ].forEach(([precedent, nouveau]: string[]) => {
     app.use(precedent, (requete: Request, reponse: Response, suite: NextFunction) => {
-      const chemin = new URL(requete.originalUrl, 'http://localhost').pathname;
-      if (chemin === precedent || chemin === `${precedent}/`) {
-        return reponse.redirect(HttpStatusCode.MovedPermanently, nouveau);
+      const url = new URL(requete.originalUrl, 'http://localhost');
+      if (url.pathname === precedent || url.pathname === `${precedent}/`) {
+        return reponse.redirect(HttpStatusCode.MovedPermanently, `${nouveau}${url.search}`);
       }
       suite();
     });

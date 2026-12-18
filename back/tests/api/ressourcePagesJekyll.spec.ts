@@ -154,6 +154,14 @@ describe('La ressource pages jekyll', () => {
     });
   });
 
+  it.each(['', '/'])('redirige l’ancien lien vers Réflexes Cyber (suffixe %s)', async (suffixe) => {
+    const réponse = await request(serveur).get(
+      `/test-maturite/reflexes-cyber-en-ligne${suffixe}?mtm_campaign=Kit-Reflexes`
+    );
+    expect(réponse.status).toBe(HttpStatusCode.MovedPermanently);
+    expect(réponse.headers.location).toBe('/reflexes-cyber-en-ligne?mtm_campaign=Kit-Reflexes');
+  });
+
   describe("sur demande de la page de l'observatoire", () => {
     it('sert le fichier HTML de Jekyll', async () => {
       let nomPageDemande: string;
