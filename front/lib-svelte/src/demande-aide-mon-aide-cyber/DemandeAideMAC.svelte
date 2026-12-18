@@ -2,6 +2,8 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { référence } from '@seo/donneesStructurees';
   import HerosRiche from '@ui/HerosRiche.svelte';
   import Lien from '@ui/Lien.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
@@ -79,7 +81,16 @@
       enCoursEnvoi = false;
     }
   };
+  const propriétésFilAriane = { feuille: 'Diagnostic cyberdépart' };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: référence(url, 'mainentity', '/services/mon-aide-cyber'),
+  })}
+/>
 
 <DialogueSortieDiagnostic bind:this={dialogueSortie} />
 
@@ -89,7 +100,7 @@
     { label: 'Dans vos locaux ou en visio', accent: 'purple-glycine' },
   ]}
   description="Prenez votre cyberdépart&#8239;! Profitez d’un premier diagnostic cyber gratuit accompagné par un Aidant cyber et recevez 6 recommandations prioritaires à mettre en place pour améliorer la cyber&shy;sécurité de votre organisation."
-  propriétésFilAriane={{ feuille: 'Diagnostic cyberdépart' }}
+  {propriétésFilAriane}
   variante="cafe-creme"
 >
   {#snippet titreHtml()}
