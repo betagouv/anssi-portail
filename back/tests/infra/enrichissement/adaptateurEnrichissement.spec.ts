@@ -108,15 +108,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   };
 
   describe('sait modifier le lien canonique', () => {
-    it("lorsqu'on sert une page financement", async () => {
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/financements');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(htmlFactice, '/financements/1');
-
-      expect(rendu).toMatch(/<link rel="canonical" href="http:\/\/localhost:3000\/financements\/1">/);
-      expect(rendu).toMatch(/<meta property="og:url" content="http:\/\/localhost:3000\/financements\/1">/);
-    });
-
     it("lorsqu'on sert un article", async () => {
       const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/conseils-cyber');
 

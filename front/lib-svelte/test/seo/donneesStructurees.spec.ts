@@ -216,11 +216,15 @@ describe('Les données structurées rendues côté serveur', () => {
   });
 
   it('déclare le financement et sa collection', () => {
+    const contexteFinancement = contexte('/financements/1');
+    contexteFinancement.set('seo', métadonnées('/financements'));
     const { head } = render(Financements, {
       props: { financementInitial: financement },
-      context: contexte('/financements/1'),
+      context: contexteFinancement,
     });
     expect(head).toContain('<title>Cyber PME (France) | MesServicesCyber</title>');
+    expect(head).toContain('rel="canonical" href="https://example.test/financements/1"');
+    expect(head).toContain('property="og:url" content="https://example.test/financements/1"');
     expect(head).toContain('name="description" content="Cyber PME (France)"');
     expect(lisScripts(head)[0]).toMatchObject({ name: 'Cyber PME (France)', description: 'Cyber PME (France)' });
     expect(lisScripts(head)[2]).toMatchObject({
