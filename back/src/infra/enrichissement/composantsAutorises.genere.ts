@@ -1,6 +1,7 @@
 // Fichier généré automatiquement au build Svelte (emetComposantsAutorisés). Ne pas modifier à la main.
 export const composantsAutorisés: string[] = [
   '404',
+  'a-propos',
   'entreprises',
   'associations',
   'collectivites',
