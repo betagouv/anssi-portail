@@ -21,6 +21,7 @@ import ConseilsCyber from '../../src/conseils-cyber/ConseilsCyber.svelte';
 import Contacts from '../../src/contacts/Contacts.svelte';
 import Financements from '../../src/financements/Financements.svelte';
 import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
+import TestMaturite from '../../src/mini-tests/maturite-cyber/questionnaire/TestMaturite.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
 import PageNis2 from '../../src/nis2/PageNis2.svelte';
 import LandingCyberdepart from '../../src/parcours-securisation/LandingParcoursCyberdepart.svelte';
@@ -277,6 +278,15 @@ describe('Les données structurées rendues côté serveur', () => {
       itemListElement: [{ url: 'https://example.test/conseils-cyber/article' }],
     });
   });
+
+  it.each([['/test-maturite', TestMaturite, 'WebApplication']] as const)(
+    'déclare le sujet de %s',
+    (route, composant, type) => {
+      expect(
+        lisScripts(render(composant, { context: contexte(route) }).head).find((donnée) => donnée['@type'] === type)
+      ).toBeDefined();
+    }
+  );
 
   it.each([
     ['/entreprises', PresentationEntreprises],

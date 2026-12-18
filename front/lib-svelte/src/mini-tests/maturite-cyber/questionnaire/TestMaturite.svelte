@@ -3,12 +3,15 @@
   import { onMount } from 'svelte';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { calculeIdNiveau } from '@niveaux-maturite/calculeIdNiveau';
+  import { référence } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
   import Etapier from '@ui/Etapier.svelte';
+  import type { PropriétésFilAriane } from '@ui/filAriane';
   import SelectRegion from '@ui/formulaire/SelectRegion.svelte';
   import SelectSecteurActivite from '@ui/formulaire/SelectSecteurActivite.svelte';
   import SelectTailleOrganisation from '@ui/formulaire/SelectTailleOrganisation.svelte';
@@ -136,7 +139,29 @@
       $questionnaireStore.toutesLesReponses.length
   );
   const idNiveau = $derived(calculeIdNiveau(moyenne));
+  const propriétésFilAriane: PropriétésFilAriane | undefined = $derived(
+    mode === 'autonome'
+      ? undefined
+      : {
+          parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
+          feuille: 'Test de maturité cyber',
+        }
+  );
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: {
+      '@type': 'WebApplication',
+      name: 'Test de maturité cyber',
+      applicationCategory: 'Cybersécurité',
+      inLanguage: 'fr',
+      publisher: référence(url, 'organization', '/'),
+    },
+  })}
+/>
 
 {#if afficheResultats}
   <ResultatsTestMaturite {idNiveau} {mode} {urlBase} />
@@ -249,7 +274,7 @@
     </div>
   </dsfr-container>
 {:else}
-  <IntroductionTestMaturite bind:introFaite {mode} {urlBase} />
+  <IntroductionTestMaturite bind:introFaite {mode} {urlBase} {propriétésFilAriane} />
 {/if}
 
 <style lang="scss">
