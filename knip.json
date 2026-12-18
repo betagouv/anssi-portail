@@ -16,8 +16,7 @@
         "lib-svelte/src/parcours-securisation/mesures/boite-a-outils/personnalisee/**",
         "lib-svelte/src/parcours-securisation/mesures/boite-a-outils/NoteProcedure.svelte",
         "lib-svelte/src/plateforme/**",
-        "lib-svelte/src/ui/Alternatives.svelte",
-        "scripts/**"
+        "lib-svelte/src/ui/Alternatives.svelte"
       ]
     },
     "front/lib-svelte": { "entry": ["vite.config.webc.ts"] },
