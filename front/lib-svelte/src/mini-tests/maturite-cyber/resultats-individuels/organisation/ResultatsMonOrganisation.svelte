@@ -52,7 +52,8 @@
     flex-direction: column;
     gap: 1.5rem;
 
-    h2 {
+    h2,
+    p {
       margin: 0;
     }
   }
