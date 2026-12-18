@@ -2,6 +2,8 @@
   import axios from 'axios';
   import { onMount, tick, untrack } from 'svelte';
 
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { texte, texteSansHtml } from '@seo/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
   import Lien from '@ui/Lien.svelte';
@@ -130,6 +132,27 @@
       : undefined
   );
 </script>
+
+<DonneesStructurees
+  définit={() => {
+    const financement = financementInitial;
+    if (!financement || !propriétésFilAriane) return;
+    const financeur = texte(financement.financeur);
+    return {
+      type: 'ItemPage',
+      collection: '/financements',
+      filAriane: propriétésFilAriane,
+      entitéPrincipale: {
+        '@type': 'FundingScheme',
+        name: texte(financement.nom),
+        description: texteSansHtml(financement.objectifs),
+        areaServed: financement.périmètresGéographiques.map(texte),
+        keywords: financement.typesDeFinancement.map(texte),
+        ...(financeur && !/[,/]|\s-\s/.test(financeur) ? { funder: { '@type': 'Organization', name: financeur } } : {}),
+      },
+    };
+  }}
+/>
 
 <Heros
   format="heros"
