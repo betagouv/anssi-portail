@@ -23,7 +23,8 @@ export const aseptiseHtml = (html: string) =>
       'msc-lien',
     ],
     ADD_ATTR: (nomAttribut: string, nomElement: string) =>
-      nomElement === 'msc-lien' && ['blank', 'libelle', 'neutre'].includes(nomAttribut),
+      (nomElement === 'msc-lien' && ['blank', 'libelle', 'neutre'].includes(nomAttribut)) ||
+      (nomElement === 'a' && ['target', 'rel'].includes(nomAttribut)),
   });
 
 export function decodeEntiteHtml(entrée: string) {

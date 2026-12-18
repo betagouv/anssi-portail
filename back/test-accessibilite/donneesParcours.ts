@@ -171,7 +171,7 @@ const moduleCyberdépart = ajouteLesMesures(
           description:
             "⚠️ Cette mesure s'applique à tous les mots de passe et secrets : utilisateurs, administrateurs, comptes de service, accès partagés, etc.",
           étapes: [
-            '<strong>Construire un mot de passe robuste</strong><br>Privilégiez la longueur à la complexité.<br><msc-lien href="https://www.cnil.fr/fr/generer-un-mot-de-passe-solide" libelle="Générer un mot de passe solide (CNIL)" neutre></msc-lien>',
+            '<strong>Construire un mot de passe robuste</strong><br>Privilégiez la longueur à la complexité.<br><a class="fr-link lien-contenu fr-link--neutral" href="https://www.cnil.fr/fr/generer-un-mot-de-passe-solide">Générer un mot de passe solide (CNIL)</a>',
             '<strong>Utiliser un gestionnaire de mots de passe</strong><br>Un gestionnaire génère, stocke et remplit automatiquement vos identifiants.',
           ],
           lienPourAllerPlusLoin: {
