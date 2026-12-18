@@ -2,22 +2,8 @@
 <html lang="{{ page.lang | default: site.lang | default: 'fr' }}">
   {% include head.html %}
   <body id="top" data-themeable="true">
-    {% if site.env.MATOMO_ID != '' and site.env.MATOMO_ID != undefined %}
-    <script
-      type="module"
-      src="/scripts/matomo.js"
-      data-id-site-matomo="{{ site.env.MATOMO_ID }}"
-      id="script-matomo"
-    ></script>
-    {% endif %} {% if site.env.MATOMO_URL_TAG_MANAGER != '' and
-    site.env.MATOMO_URL_TAG_MANAGER != undefined %}
-    <script
-      type="module"
-      src="/scripts/matomoTagManager.js"
-      data-url-tag-manager-matomo="{{ site.env.MATOMO_URL_TAG_MANAGER }}"
-      id="script-matomo-tag-manager"
-    ></script>
-    {% endif %} {% if site.env.SENTRY_DSN != '' and site.env.SENTRY_DSN !=
+    {% include matomo.html %}
+    {% if site.env.SENTRY_DSN != '' and site.env.SENTRY_DSN !=
     undefined %}
     <script
       type="module"
