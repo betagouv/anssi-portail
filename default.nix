@@ -29,7 +29,7 @@ let
       version
       ;
     src = sources."playwright-cli";
-    npmDepsHash = "sha256-MWBo2GleWToU5Z7c6njOIWaWzcmokY5wf6FRxHqw4H4=";
+    npmDepsHash = "sha256-534jscCnU71BM4rsi2A2rfrL10HJPu8Chf6QjgxFjpU=";
     dontNpmBuild = true;
   };
 in
