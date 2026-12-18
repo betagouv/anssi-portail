@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import { fly } from 'svelte/transition';
 
+  import { délaiAffichageAvisUtilisateur } from '@plateforme/environnement';
   import { clic } from '@directives/actions.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import ChampTexte from '@ui/ChampTexte.svelte';
@@ -11,7 +12,7 @@
   import ZoneTexte from '@ui/ZoneTexte.svelte';
   import { stockageDeSession } from '@utils/stockageDeSession';
 
-  import { entrepotNavigateurAvisUtilisateur } from './ControleAvisUtilisateur';
+  import { ControleAvisUtilisateur, entrepotNavigateurAvisUtilisateur } from './ControleAvisUtilisateur';
 
   const ROUTES_À_EXCLURE: RegExp[] = [
     /^\/cyberdepart\/diagnostic-gratuit/,
@@ -49,7 +50,7 @@
   let commentaire = $state('');
   let erreurCommentaire = $state(false);
   let emailDeContact: string | undefined = $state();
-  const pageSource = stockageDeSession.getItem('pageSource');
+  let pageSource: string | null = null;
 
   $effect(() => {
     if (satisfaction) erreurSatisfaction = false;
@@ -95,7 +96,19 @@
   };
 
   onMount(() => {
-    encartOuvert = !ROUTES_À_EXCLURE.some((route) => route.exec(window.location.pathname));
+    const controleAvisUtilisateur = new ControleAvisUtilisateur({
+      dureeMinimumEnSecondes: délaiAffichageAvisUtilisateur,
+      entrepotAvisUtilisateur: entrepotNavigateurAvisUtilisateur,
+    });
+    if (!controleAvisUtilisateur.proposeAvisUtilisteur()) return;
+
+    const delaiEnSecondes = controleAvisUtilisateur.calculeDelaiRestantAvisUtilisateur();
+    const minuterie = setTimeout(() => {
+      pageSource = stockageDeSession.getItem('pageSource');
+      encartOuvert = !ROUTES_À_EXCLURE.some((route) => route.exec(window.location.pathname));
+    }, delaiEnSecondes * 1000);
+
+    return () => clearTimeout(minuterie);
   });
 </script>
 

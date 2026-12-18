@@ -47,6 +47,9 @@ export default defineConfig(({ command, mode }) => {
       'import.meta.env.FEATURE_FLAG_BADGE_CYBERDEPART': JSON.stringify(
         env.FEATURE_FLAG_BADGE_CYBERDEPART ?? process.env.FEATURE_FLAG_BADGE_CYBERDEPART ?? 'false'
       ),
+      'import.meta.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR': JSON.stringify(
+        env.DELAI_AFFICHAGE_AVIS_UTILISATEUR ?? process.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR ?? ''
+      ),
 
       'import.meta.env.APP_ENV': JSON.stringify(appEnvDepuisValeur(env.APP_ENV)),
     },
