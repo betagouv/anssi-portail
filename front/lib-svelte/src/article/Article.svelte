@@ -44,13 +44,13 @@
 <DonneesStructurees
   définit={({ url }) => {
     const article = articlePréchargé;
-    if (!article || !parentFilAriane) return;
+    if (!article) return;
     return {
       type: 'ItemPage',
       ...(parentFilAriane ? { collection: '/conseils-cyber' as const } : {}),
       filAriane: propriétésFilAriane,
       entitéPrincipale: {
-        '@type': 'BlogPosting',
+        '@type': parentFilAriane ? 'BlogPosting' : 'Article',
         name: texte(article.titre),
         headline: texte(article.titre),
         description: texteSansHtml(article.description),
