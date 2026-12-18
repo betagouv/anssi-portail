@@ -12,12 +12,11 @@ front/
 ├── _plugins/        Jekyll plugins
 ├── _services/       Business logic, helper modules
 ├── _ressources/     Reference docs and static assets
-├── gestion-guides/  Guide management
 ├── lib-svelte/      Reusable Svelte components (see lib-svelte/AGENTS.md)
 ├── assets/          Static assets (CSS, JS, images)
 ├── Gemfile          Ruby dependencies
 ├── _config.yml      Jekyll configuration
-└── *.html           Page templates
+└── points-d-entree/ Jekyll page templates
 ```
 
 ## Commands
