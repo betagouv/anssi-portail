@@ -73,6 +73,7 @@ export default defineConfig(({ command, mode }) => {
           'mentions-legales': 'src/main-mentions-legales.ts',
           accueil: 'src/main-accueil.ts',
           'pied-de-page': 'src/main-pied-de-page.ts',
+          connexion: 'src/main-connexion.ts',
           '404': 'src/main-404.ts',
           'abonnement-infolettre': 'src/main-abonnement-infolettre.ts',
           'apres-authentification': 'src/main-apres-authentification.ts',
