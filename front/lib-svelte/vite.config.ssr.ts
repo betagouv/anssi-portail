@@ -21,6 +21,7 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     inscription: 'src/connexion/Inscription.svelte',
     '403': 'src/ui/403.svelte',
     '404': 'src/ui/404.svelte',
+    maintenance: 'src/maintenance/Maintenance.svelte',
     entreprises: 'src/protection/entreprises/PresentationEntreprises.svelte',
     associations: 'src/protection/associations/PresentationAssociations.svelte',
     collectivites: 'src/protection/collectivites/PresentationCollectivites.svelte',
