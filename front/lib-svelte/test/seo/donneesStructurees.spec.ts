@@ -22,6 +22,7 @@ import Contacts from '../../src/contacts/Contacts.svelte';
 import Financements from '../../src/financements/Financements.svelte';
 import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
+import PageNis2 from '../../src/nis2/PageNis2.svelte';
 import LandingCyberdepart from '../../src/parcours-securisation/LandingParcoursCyberdepart.svelte';
 import LandingParcours from '../../src/parcours-securisation/LandingParcoursSecurisation.svelte';
 import LandingComplet from '../../src/parcours-securisation/LandingParcoursSecurisationComplet.svelte';
@@ -290,5 +291,13 @@ describe('Les données structurées rendues côté serveur', () => {
       context: contexte('/collectivites'),
     });
     expect(lisScripts(head)[0]['@type']).toBe('WebPage');
+  });
+
+  it('déclare la législation NIS2', () => {
+    const { head } = render(PageNis2, {
+      props: { itemsCyber: [], exigences: [], guides: [] },
+      context: contexte('/nis2'),
+    });
+    expect(lisScripts(head)[2]).toMatchObject({ '@type': 'Legislation', legislationIdentifier: '2022/2555' });
   });
 });
