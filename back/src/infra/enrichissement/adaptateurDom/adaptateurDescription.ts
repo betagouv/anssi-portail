@@ -20,15 +20,6 @@ export class DescriptionDeContactsRegion implements FournisseurDeDescription {
   }
 }
 
-export class DescriptionDArticle implements FournisseurDeDescription {
-  constructor(private readonly résolveurDePage: RésolveurDePage) {}
-
-  async description(route: string) {
-    const article = await this.résolveurDePage.article(route);
-    return article?.description;
-  }
-}
-
 export class AdaptateurDescription implements AdaptateurDom {
   constructor(private readonly fournisseurs: FournisseurDeDescription[]) {}
 

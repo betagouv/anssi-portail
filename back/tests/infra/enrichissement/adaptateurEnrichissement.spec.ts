@@ -11,9 +11,8 @@ import { ChargeurRessourcesCyber } from '@infra/enrichissement/chargementProprie
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
 import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
 
-import { ConstructeurDArticleAvecToutesLesMétadonnées } from '../../api/blog/constructeurDeResumeDArticle.js';
 import { fauxAdaptateurEnvironnement, fauxFournisseurDeChemin } from '../../api/fauxObjets.js';
-import { guideDevsecops, kitRelais } from '../../api/objetsPretsALEmploi.js';
+import { guideDevsecops } from '../../api/objetsPretsALEmploi.js';
 import { EntrepôtArticleMémoire } from '../../persistance/entrepotArticleMemoire.js';
 import { EntrepotExigenceMemoire } from '../../persistance/entrepotExigenceMemoire.js';
 import { EntrepotFinancementMemoire } from '../../persistance/entrepotFinancementMemoire.js';
@@ -185,23 +184,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     });
   });
 
-  describe('sait modifier le titre', () => {
-    it("lorsqu'on sert un article", async () => {
-      const article = new ConstructeurDArticleAvecToutesLesMétadonnées().avecLeSlug('slug-article-1').construis();
-      await entrepôtArticle.ajoute(article);
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/conseils-cyber');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
-        htmlFactice,
-        '/conseils-cyber/slug-article-1'
-      );
-
-      expect(rendu).toMatch(/<title>Le titre de l'article 1 | MesServicesCyber<\/title>/);
-      expect(rendu).toMatch(/<meta property="og:title" content="Le titre de l'article 1 | MesServicesCyber">/);
-      expect(rendu).toMatch(/<meta name="twitter:title" content="Le titre de l'article 1 | MesServicesCyber">/);
-    });
-  });
-
   it('fusionne les métadonnées déclarées dans le head SSR avec celles de Jekyll', async () => {
     const composant = `
       <script>
@@ -264,38 +246,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
 
       expect(document.head.innerHTML).toBe(dom.window.document.head.innerHTML);
       expect(rapporteur.erreur).not.toHaveBeenCalled();
-    });
-
-    it("lorsqu'on sert un article de blog", async () => {
-      const article = new ConstructeurDArticleAvecToutesLesMétadonnées()
-        .avecLeSlug('slug-article-1')
-        .avecLaDescription("La description de l'article 1")
-        .construis();
-      await entrepôtArticle.ajoute(article);
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/conseils-cyber');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
-        htmlFactice,
-        '/conseils-cyber/slug-article-1'
-      );
-
-      expect(rendu).toMatch(/<meta name="description" content="La description de l'article 1">/);
-      expect(rendu).toMatch(/<meta property="og:description" content="La description de l'article 1">/);
-      expect(rendu).toMatch(/<meta name="twitter:description" content="La description de l'article 1">/);
-    });
-
-    it("lorsqu'on sert l'article kit relais", async () => {
-      vi.spyOn(entrepôtArticle, 'kitRelais').mockResolvedValue({
-        ...kitRelais,
-        description: 'La description du kit relais !',
-      });
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/kit-relais');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(htmlFactice, '/kit-relais');
-
-      expect(rendu).toMatch(/<meta name="description" content="La description du kit relais !">/);
-      expect(rendu).toMatch(/<meta property="og:description" content="La description du kit relais !">/);
-      expect(rendu).toMatch(/<meta name="twitter:description" content="La description du kit relais !">/);
     });
   });
 });

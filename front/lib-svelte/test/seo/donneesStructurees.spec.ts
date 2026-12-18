@@ -225,6 +225,9 @@ describe('Les données structurées rendues côté serveur', () => {
       props: { articlePréchargé: article },
       context: contexte('/conseils-cyber/article'),
     });
+    expect(conseil.head).toContain('<title>Article | MesServicesCyber</title>');
+    expect(conseil.head).toContain('name="description" content="Description"');
+    expect(lisScripts(conseil.head)[0]).toMatchObject({ name: 'Article', description: 'Description' });
     expect(lisScripts(conseil.head)).toHaveLength(3);
     expect(lisScripts(conseil.head)[2]).toMatchObject({ '@type': 'BlogPosting', headline: 'Article' });
   });
@@ -234,6 +237,9 @@ describe('Les données structurées rendues côté serveur', () => {
       props: { articlePréchargé: new ModèleArticle(article) },
       context: contexte('/kit-relais'),
     });
+    expect(kit.head).toContain('<title>Article | MesServicesCyber</title>');
+    expect(kit.head).toContain('name="description" content="Description"');
+    expect(lisScripts(kit.head)[0]).toMatchObject({ name: 'Article', description: 'Description' });
     expect(lisScripts(kit.head)[2]).toMatchObject({ '@type': 'Article', headline: 'Article' });
   });
 
