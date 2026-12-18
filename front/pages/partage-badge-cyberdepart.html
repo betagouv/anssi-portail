@@ -1,10 +1,25 @@
 ---
-layout: partage-linkedin
+layout: null
 permalink: /partage-cyberdepart/
 titreHtml: 'Mon organisation a pris son Cyberdépart !'
 urlRedirection: /parcours-securisation-complet
 og_image: /assets/images/banniere-cyberdepart-generique.png
 ---
 
-Vous allez être redirigé automatiquement. Si ce n’est pas le cas, cliquez <a href="
-{{page.urlRedirection}}">sur ce lien</a>.
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="refresh" content="1; url={{ page.urlRedirection }}">
+    <title>{{ page.titreHtml }}</title>
+    {% include balises-meta-seo.html %}
+  </head>
+  <body>
+    <main id="contenu">
+      Vous allez être redirigé automatiquement. Si ce n’est pas le cas, cliquez
+      <a href="{{ page.urlRedirection }}">sur ce lien</a>.
+    </main>
+  </body>
+</html>

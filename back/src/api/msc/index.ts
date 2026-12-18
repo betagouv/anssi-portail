@@ -64,7 +64,7 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
 
   enregistreRoute('/guides/:slug', ressourcePagesJekyll(configurationServeur, 'guides'));
 
-  enregistreRoute(`/partage-cyberdepart`, ressourcePagesJekyll(configurationServeur, 'partage-badge-cyberdepart'));
+  enregistreRoute('/partage-cyberdepart', ressourcePagesJekyll(configurationServeur, 'partage-cyberdepart'));
 
   enregistreRoute('/conseils-cyber/:slug', ressourcePagesJekyll(configurationServeur, 'conseils-cyber'));
 
@@ -96,7 +96,6 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
     '/parcours-complet',
     ressourcePagesJekyllConnectees(configurationServeur, 'parcours-complet', [attributionParcours('complet')])
   );
-  enregistreRoute(`/partage-cyberdepart`, ressourcePagesJekyll(configurationServeur, 'partage-badge-cyberdepart'));
   enregistreRoute(
     '/mesures/:id',
     ressourcePagesJekyllConnectees(configurationServeur, 'mesures', [publieMesureConsultée, attributionParcoursMesure])
