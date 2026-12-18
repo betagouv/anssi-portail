@@ -29,3 +29,5 @@ export const aseptiseHtml = (html: string) =>
 export function decodeEntiteHtml(entrée: string) {
   return entities.decodeHTML(entrée);
 }
+
+export const texteSansHtml = (html: string) => DOMPurify.sanitize(html, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] });

@@ -49,6 +49,7 @@
       "@plateforme/*": ["./src/plateforme/*.client", "./src/plateforme/*.serveur"],
       "@protection/*": ["./src/protection/*"],
       "@sante/*": ["./src/sante/*"],
+      "@seo/*": ["./src/seo/*"],
       "@statistiques/*": ["./src/statistiques/*"],
       "@stores/*": ["./src/stores/*"],
       "@tableau-de-bord/*": ["./src/tableau-de-bord/*"],

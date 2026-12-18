@@ -30,3 +30,5 @@ export function decodeEntiteHtml(inputStr: string) {
   textarea.innerHTML = inputStr;
   return textarea.value;
 }
+
+export const texteSansHtml = (html: string) => DOMPurify.sanitize(html, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] });
