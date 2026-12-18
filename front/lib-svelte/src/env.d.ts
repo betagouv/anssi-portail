@@ -7,5 +7,7 @@ declare global {
     readonly APP_ENV: AppEnv;
     readonly FEATURE_FLAG_BADGE_CYBERDEPART: string;
     readonly DELAI_AFFICHAGE_AVIS_UTILISATEUR: string;
+    readonly MATOMO_ID: string;
+    readonly MATOMO_URL_TAG_MANAGER: string;
   }
 }
