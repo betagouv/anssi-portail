@@ -19,6 +19,7 @@ import ItemCyber from '../../src/catalogue/items-cyber/ItemCyber.svelte';
 import ConseilsCyber from '../../src/conseils-cyber/ConseilsCyber.svelte';
 import Contacts from '../../src/contacts/Contacts.svelte';
 import Financements from '../../src/financements/Financements.svelte';
+import IntegrationWebc from '../../src/integration-webc/IntegrerWebC.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
 
 const métadonnées = (route: string): MétadonnéesSeo => ({
@@ -207,6 +208,20 @@ describe('Les données structurées rendues côté serveur', () => {
     expect(lisScripts(région.head)[2]).toMatchObject({
       '@type': 'ItemList',
       itemListElement: [{ item: { '@type': 'ContactPoint' } }],
+    });
+  });
+
+  it('déclare les dispositifs intégrables', () => {
+    const { head, body } = render(IntegrationWebc, { context: contexte('/integrer-webc') });
+    const titres = [...body.matchAll(/<button[^>]*class="[^"]*fr-accordion__btn[^"]*"[^>]*>([^<]*)<\/button>/g)].map(
+      ([, titre]) => titre
+    );
+    expect(titres).toHaveLength(6);
+    expect(titres.every((titre) => !titre.includes('&amp;'))).toBe(true);
+    expect(titres[1]).toBe('Test • Cyber\u200battaques\u00a0: saurez-vous démêler le vrai du faux\u202f?');
+    expect(lisScripts(head)[2]).toMatchObject({
+      '@type': 'ItemList',
+      numberOfItems: 6,
     });
   });
 
