@@ -2,6 +2,8 @@
   import { estServeur } from '@plateforme/environnement';
   import { clic } from '@directives/actions.svelte';
 
+  import { variantesBouton, type TypeBouton } from './variantesBouton';
+
   export type Props = {
     apparence?: 'lien' | 'bouton';
     blank?: boolean;
@@ -17,8 +19,7 @@
     telechargement?: string;
     telechargementDetails?: string;
     titre?: string;
-    type?:
-      'primaire' | 'primaire-inverse' | 'secondaire' | 'secondaire-inverse' | 'tertiaire' | 'tertiaire-sans-bordure';
+    type?: TypeBouton;
     source?: string;
     cible?: string;
     classe?: string;
@@ -39,7 +40,7 @@
     telechargement,
     telechargementDetails,
     titre,
-    type,
+    type = 'primaire',
     source,
     cible,
     classe,
@@ -50,18 +51,6 @@
   const iconPlace = $derived(iconeADroite ? 'right' : 'left');
   const titreDuLien = $derived(titre ?? (blank ? `${libelle} - nouvelle fenêtre` : undefined));
 
-  const kind = $derived(
-    type
-      ? {
-          primaire: 'primary',
-          'primaire-inverse': 'inverted-primary',
-          secondaire: 'secondary',
-          'secondaire-inverse': 'inverted-secondary',
-          tertiaire: 'tertiary',
-          'tertiaire-sans-bordure': 'tertiary-no-outline',
-        }[type]
-      : 'primary'
-  );
   const traceClicVersMatomo = () => {
     const cible = href.startsWith('/') ? `${window.location.protocol}//${window.location.host}${href}` : href;
     window._paq?.push([
@@ -112,7 +101,7 @@
     markup="a"
     {href}
     target={blank ? '_blank' : '_self'}
-    {kind}
+    kind={variantesBouton[type]}
     use:clic={auClic}
     centered={etire}
     data-source={source}
