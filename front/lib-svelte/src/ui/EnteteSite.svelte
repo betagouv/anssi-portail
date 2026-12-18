@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrHeader as DsfrHeaderUiKit } from '@lab-anssi/ui-kit';
+  import { DsfrHeader as DsfrHeaderUiKit, DsfrSkipLink } from '@lab-anssi/ui-kit';
   import type { Component, ComponentProps, Snippet } from 'svelte';
 
   import BadgeAgentAnssi from '@badge-agent-anssi/BadgeAgentAnssi.svelte';
@@ -30,6 +30,12 @@
   const { sansMenu = false, sansNavigation = false }: { sansMenu?: boolean; sansNavigation?: boolean } = $props();
 </script>
 
+<DsfrSkipLink
+  items={[
+    { label: 'Contenu', href: '#contenu' },
+    { label: 'Pied de page', href: '#pied' },
+  ]}
+/>
 {#if sansMenu}
   <DsfrHeaderUiKit {...marque} />
 {:else}
