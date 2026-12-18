@@ -6,16 +6,27 @@
     estPremièreÉtape: boolean;
     surPrécédente: () => void;
     surSuivante: () => void;
+    surTéléchargement: () => void;
+    téléchargementEnCours?: boolean;
   };
 
-  const { estDernièreÉtape, estPremièreÉtape, surPrécédente, surSuivante }: Props = $props();
+  const {
+    estDernièreÉtape,
+    estPremièreÉtape,
+    surPrécédente,
+    surSuivante,
+    surTéléchargement,
+    téléchargementEnCours = false,
+  }: Props = $props();
 </script>
 
 <nav class="navigation-etapes" aria-label="Navigation entre les étapes">
   {#if !estPremièreÉtape}
     <Bouton type="secondaire" libelle="Étape précédente" surClic={surPrécédente} />
   {/if}
-  {#if !estDernièreÉtape}
+  {#if estDernièreÉtape}
+    <Bouton desactive={téléchargementEnCours} icone="download-line" libelle="Télécharger" surClic={surTéléchargement} />
+  {:else}
     <Bouton libelle="Étape suivante" surClic={surSuivante} />
   {/if}
 </nav>
