@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CompteurFiltre from '@catalogue/CompteurFiltre.svelte';
+  import GroupeFiltres from '@catalogue/GroupeFiltres.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
 
   import { Source } from './Catalogue.types';
@@ -41,8 +43,7 @@
   let cocheToutesLesSources = $derived($rechercheParSource.includes(Source.ANSSI_TOUTES));
 </script>
 
-<fieldset>
-  <legend>Source</legend>
+<GroupeFiltres légende="Source">
   <div class="choix">
     <CaseACocher
       id="toutes-les-sources"
@@ -51,13 +52,12 @@
       bind:indéterminé={anssiPartielles}
       surChangement={gereCocheANSSI}
     />
-    <span class="compte">{$nombreResultats.parSource[Source.ANSSI_TOUTES]}</span>
+    <CompteurFiltre nombre={$nombreResultats.parSource[Source.ANSSI_TOUTES]} />
   </div>
-  <fieldset>
-    <legend class="sr-only">Sources ANSSI</legend>
+  <GroupeFiltres légende="Sources ANSSI" imbriqué>
     <ChoixFiltreSource valeur={Source.CERTFR} libelle="CERT-FR" />
     <ChoixFiltreSource valeur={Source.INNOVATION_ANSSI} libelle="Innovation ANSSI" />
     <ChoixFiltreSource valeur={Source.ANSSI} libelle="ANSSI" />
-  </fieldset>
+  </GroupeFiltres>
   <ChoixFiltreSource valeur={Source.PARTENAIRES} libelle="Partenaires" />
-</fieldset>
+</GroupeFiltres>

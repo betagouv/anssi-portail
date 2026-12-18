@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CompteurFiltre from '@catalogue/CompteurFiltre.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
 
   import { Typologie } from './Catalogue.types';
@@ -25,5 +26,5 @@
   >
     <img src={`/assets/images/${icone}.svg`} width="24" height="24" alt="" />{libelle}
   </CaseACocher>
-  <span class="compte">{$nombreResultats.parTypologie[valeur]}</span>
+  <CompteurFiltre nombre={$nombreResultats.parTypologie[valeur]} />
 </div>

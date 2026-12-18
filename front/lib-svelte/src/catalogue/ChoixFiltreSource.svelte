@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CompteurFiltre from '@catalogue/CompteurFiltre.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
 
   import { Source } from './Catalogue.types';
@@ -22,5 +23,5 @@
       }
     }}
   />
-  <span class="compte">{$nombreResultats.parSource[valeur]}</span>
+  <CompteurFiltre nombre={$nombreResultats.parSource[valeur]} />
 </div>

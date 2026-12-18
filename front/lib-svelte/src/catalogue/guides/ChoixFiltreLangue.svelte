@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CompteurFiltre from '@catalogue/CompteurFiltre.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
 
   import { Langue } from '../Guide.types';
@@ -22,5 +23,5 @@
       }
     }}
   />
-  <span class="compte">{$nombreGuides.parLangue[valeur]}</span>
+  <CompteurFiltre nombre={$nombreGuides.parLangue[valeur]} />
 </div>

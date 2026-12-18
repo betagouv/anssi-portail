@@ -19,30 +19,28 @@
   <div class="sommaire sommaire-deplie">
     <div class="barre-filtres">
       {@render avantEntete?.()}
-      <EnteteFiltres {filtreActif} />
+      <EnteteFiltres variante="bureau" {filtreActif} />
       {@render children?.()}
     </div>
   </div>
 {/if}
 
 <style lang="scss">
-  .sommaire {
-    .barre-filtres {
+  @use '../../../assets/styles/responsive' as *;
+
+  .sommaire-deplie {
+    min-width: 282px;
+    display: none;
+    @include a-partir-de(lg) {
       display: flex;
       flex-direction: column;
-      width: 100%;
     }
+  }
 
-    .barre-filtres {
-      gap: 1rem;
-    }
-
-    &.sommaire-deplie {
-      min-width: 282px;
-
-      :global(.chevron) {
-        display: none;
-      }
-    }
+  .barre-filtres {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
   }
 </style>
