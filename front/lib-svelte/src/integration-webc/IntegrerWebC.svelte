@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { texte } from '@seo/donneesStructurees';
   import Accordeon from '@ui/Accordeon.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
@@ -19,7 +21,25 @@
     ].join('\n');
 
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Intégrer nos dispositifs' };
+  const libellésDispositifs = [
+    'Test • Quelle est la maturité cyber de votre organisation\u202f?',
+    'Test • Cyber\u200battaques\u00a0: saurez-vous démêler le vrai du faux\u202f?',
+    'Test • Quels types de cyber\u200battaques peuvent cibler mon organisation\u202f?',
+    'Test • Hameçonnage\u00a0: saurez-vous distinguer le mail légitime du faux\u202f?',
+    'Test • Réflexes Cyber\u00a0: comment réagirez-vous en cas de cyber\u00ADattaque\u202f?',
+    'Demande de diagnostic cyber',
+  ];
 </script>
+
+<DonneesStructurees
+  définit={() => {
+    return {
+      type: 'CollectionPage',
+      filAriane: propriétésFilAriane,
+      liste: libellésDispositifs.map((libellé) => ({ name: texte(libellé) })),
+    };
+  }}
+/>
 
 <Heros
   description="Enrichissez votre site avec des outils et services cyber gratuits, simples à intégrer et accessibles à tous."
@@ -31,7 +51,7 @@
 
 <dsfr-container>
   <div class="accordeons">
-    <Accordeon niveauTitre={2} libelle="Test • Quelle est la maturité cyber de votre organisation&#8239;?">
+    <Accordeon niveauTitre={2} libelle={libellésDispositifs[0]}>
       <SectionWebCAccordeon
         fichierPhp="mini-test-maturite.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-maturite.php"
@@ -40,10 +60,7 @@
         codeHead={codeHead('mini-test-maturite')}
       />
     </Accordeon>
-    <Accordeon
-      niveauTitre={2}
-      libelle="Test • Cyber&ZeroWidthSpace;attaques&nbsp;: saurez-vous démêler le vrai du faux&#8239;?"
-    >
+    <Accordeon niveauTitre={2} libelle={libellésDispositifs[1]}>
       <SectionWebCAccordeon
         fichierPhp="mini-test-vrai-faux.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-vrai-faux.php"
@@ -52,10 +69,7 @@
         codeHead={codeHead('mini-test-vrai-faux')}
       />
     </Accordeon>
-    <Accordeon
-      niveauTitre={2}
-      libelle="Test • Quels types de cyber&ZeroWidthSpace;attaques peuvent cibler mon organisation&#8239;?"
-    >
+    <Accordeon niveauTitre={2} libelle={libellésDispositifs[2]}>
       <SectionWebCAccordeon
         fichierPhp="mini-test-expostion.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-exposition.php"
@@ -64,10 +78,7 @@
         codeHead={codeHead('mini-test-exposition')}
       />
     </Accordeon>
-    <Accordeon
-      niveauTitre={2}
-      libelle="Test • Hameçonnage&nbsp;: saurez-vous distinguer le mail légitime du faux&#8239;?"
-    >
+    <Accordeon niveauTitre={2} libelle={libellésDispositifs[3]}>
       <SectionWebCAccordeon
         fichierPhp="mini-test-hameconnage.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-hameconnage.php"
@@ -76,10 +87,7 @@
         codeHead={codeHead('mini-test-hameconnage')}
       />
     </Accordeon>
-    <Accordeon
-      niveauTitre={2}
-      libelle="Test • Réflexes Cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&#8239;?"
-    >
+    <Accordeon niveauTitre={2} libelle={libellésDispositifs[4]}>
       <SectionWebCAccordeon
         fichierPhp="mini-test-reflexes-cyber.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.0.1/demo/mini-test-reflexes-cyber.php"
@@ -88,7 +96,7 @@
         codeHead={codeHead('mini-test-reflexes-cyber')}
       />
     </Accordeon>
-    <Accordeon niveauTitre={2} libelle="Demande de diagnostic cyber">
+    <Accordeon niveauTitre={2} libelle={libellésDispositifs[5]}>
       <SectionWebCAccordeon
         fichierPhp="demande-diag.php"
         lienDémo="https://messervicescyber-web-components.cellar-c2.services.clever-cloud.com/1.1.3/demo/demande-diag.php"
