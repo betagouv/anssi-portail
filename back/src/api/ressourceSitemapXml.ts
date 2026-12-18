@@ -97,7 +97,7 @@ const construitRoutesDynamiques = async ({
   entrepôtArticle,
 }: ConfigurationServeur): Promise<LienSitemap[]> => {
   const liensFinancement = (await entrepotFinancement.tous()).map((financement) => ({
-    url: `/financement/${financement.id}`,
+    url: `/financements/${financement.id}`,
   }));
 
   const liensGuides = (await entrepotGuide.tous()).map((guide): LienSitemap => ({
