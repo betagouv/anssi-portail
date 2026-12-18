@@ -9,7 +9,7 @@ export interface FournisseurLienCanonique {
 export class LienCanoniquePagesStatiques implements FournisseurLienCanonique {
   async lienCanonique(routeDemandée: string, href: string | null | undefined) {
     if (href === undefined) return;
-    return (href ?? '').replace(/\/(financements|guides|conseils-cyber|contacts)$/, routeDemandée);
+    return (href ?? '').replace(/\/(financements|conseils-cyber|contacts)$/, routeDemandée);
   }
 }
 

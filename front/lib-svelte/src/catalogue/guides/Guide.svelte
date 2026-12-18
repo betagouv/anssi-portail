@@ -5,6 +5,7 @@
   import { Seo } from '@plateforme/seo';
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import BoutonFavori from '@favoris/BoutonFavori.svelte';
+  import { cheminDePage } from '@seo/cheminDePage';
   import { référence, texte, texteSansHtml, urlAbsolue } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
@@ -118,9 +119,11 @@
     '/guides/cartographie-du-systeme-dinformation',
     '/guides/securisation-des-systemes-de-controle-dacces-physique-et-videoprotection',
   ]);
+  const cheminCanonique = cheminDePage();
 </script>
 
 <Seo
+  {cheminCanonique}
   titre={guideInitial ? (guideInitial.langue === 'EN' ? `${guideInitial.nom} (EN)` : guideInitial.nom) : undefined}
   description={guideInitial ? texteSansHtml(guideInitial.description) : undefined}
   donnéesStructurées={({ url }) => {

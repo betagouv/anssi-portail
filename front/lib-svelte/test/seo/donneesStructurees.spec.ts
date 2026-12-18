@@ -196,7 +196,11 @@ describe('Les données structurées rendues côté serveur', () => {
 
   it('rattache le guide à son document', () => {
     const route = '/guides/devsecops';
-    const { head } = render(Guide, { props: { guideInitial: guide }, context: contexte(route) });
+    const contexteGuide = contexte(route + '/?utm_source=test');
+    contexteGuide.set('seo', métadonnées('/guides'));
+    const { head } = render(Guide, { props: { guideInitial: guide }, context: contexteGuide });
+    expect(head).toContain('rel="canonical" href="https://example.test' + route + '"');
+    expect(head).toContain('property="og:url" content="https://example.test' + route + '"');
     const [page, , document] = lisScripts(head);
     expect(head).toContain('<title>DevSecOps | MesServicesCyber</title>');
     expect(head).toContain('name="description" content="Guide"');
