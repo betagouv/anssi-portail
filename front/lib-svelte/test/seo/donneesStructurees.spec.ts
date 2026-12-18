@@ -132,7 +132,16 @@ describe('Les données structurées rendues côté serveur', () => {
     });
   });
 
-  it('déclare la liste des financements', () => {
+  it('déclare le financement et sa collection', () => {
+    const { head } = render(Financements, {
+      props: { financementInitial: financement },
+      context: contexte('/financements/1'),
+    });
+    expect(lisScripts(head)[2]).toMatchObject({
+      '@type': 'FundingScheme',
+      funder: { name: 'BPI France' },
+      areaServed: ['France'],
+    });
     const liste = render(Financements, {
       props: { financementsInitiaux: [financement] },
       context: contexte('/financements'),
