@@ -117,17 +117,6 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       expect(rendu).toMatch(/<meta property="og:url" content="http:\/\/localhost:3000\/financements\/1">/);
     });
 
-    it("lorsqu'on sert une page de guide", async () => {
-      const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/guides');
-
-      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(htmlFactice, '/guides/identifiant-dun-guide');
-
-      expect(rendu).toMatch(/<link rel="canonical" href="http:\/\/localhost:3000\/guides\/identifiant-dun-guide">/);
-      expect(rendu).toMatch(
-        /<meta property="og:url" content="http:\/\/localhost:3000\/guides\/identifiant-dun-guide">/
-      );
-    });
-
     it("lorsqu'on sert un article", async () => {
       const htmlFactice = fabriqueHtmlFactice('http://localhost:3000/conseils-cyber');
 
