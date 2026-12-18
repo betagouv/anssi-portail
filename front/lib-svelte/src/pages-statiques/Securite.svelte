@@ -20,3 +20,15 @@
 
   <lab-anssi-resume-pssi nomService="MesServicesCyber"></lab-anssi-resume-pssi>
 </PageStatique>
+
+<style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
+
+  img.encart-homologation {
+    width: 100%;
+
+    @include a-partir-de(sm) {
+      display: block;
+    }
+  }
+</style>
