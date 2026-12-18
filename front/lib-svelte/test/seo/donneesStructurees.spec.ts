@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { construitPage, type MétadonnéesSeo } from '@seo/donneesStructurees';
 import DonneesStructurees from '@seo/DonneesStructurees.svelte';
 
+import Article from '../../src/article/Article.svelte';
+import { Article as ModèleArticle } from '../../src/article/article.type';
 import Catalogue from '../../src/catalogue/Catalogue.svelte';
 import {
   BesoinCyber,
@@ -166,6 +168,14 @@ describe('Les données structurées rendues côté serveur', () => {
     });
     expect(lisScripts(conseil.head)).toHaveLength(3);
     expect(lisScripts(conseil.head)[2]).toMatchObject({ '@type': 'BlogPosting', headline: 'Article' });
+  });
+
+  it('déclare le Kit Relais', () => {
+    const kit = render(Article, {
+      props: { articlePréchargé: new ModèleArticle(article) },
+      context: contexte('/kit-relais'),
+    });
+    expect(lisScripts(kit.head)[2]).toMatchObject({ '@type': 'Article', headline: 'Article' });
   });
 
   it.each([
