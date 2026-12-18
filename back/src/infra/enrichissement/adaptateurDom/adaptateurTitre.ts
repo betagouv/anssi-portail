@@ -18,15 +18,6 @@ export class TitreDeContactsRegion implements FournisseurDeTitre {
   }
 }
 
-export class TitreDArticle implements FournisseurDeTitre {
-  constructor(private readonly résolveurDePage: RésolveurDePage) {}
-
-  async titre(route: string) {
-    const article = await this.résolveurDePage.article(route);
-    return article?.titre;
-  }
-}
-
 export class AdaptateurTitre implements AdaptateurDom {
   constructor(private readonly fournisseurs: FournisseurDeTitre[]) {}
 

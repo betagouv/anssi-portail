@@ -42,6 +42,8 @@
 </script>
 
 <Seo
+  titre={articlePréchargé?.titre}
+  description={articlePréchargé?.description}
   donnéesStructurées={({ url }) => {
     const article = articlePréchargé;
     if (!article) return;
