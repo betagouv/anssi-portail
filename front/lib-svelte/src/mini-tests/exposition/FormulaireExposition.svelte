@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { DsfrRadiosGroup } from '@lab-anssi/ui-kit';
+
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import { publieRéponseQuestionnaireExposition } from '@passerelles/mini-tests/publicationReponses';
   import Bouton from '@ui/Bouton.svelte';
@@ -26,7 +28,12 @@
   let secteur: Secteur | undefined = $state();
   let facteurs: FacteurAggravant[] = $state([]);
 
-  const radiosType = TYPES_ORGANISATION.map(({ value, label }) => ({ id: `type-${value}`, label, value }));
+  const radiosType = TYPES_ORGANISATION.map(({ value, label }) => ({
+    id: `type-${value}`,
+    name: 'type-organisation',
+    label,
+    value,
+  }));
   const optionsSecteur = SECTEURS.map(({ value, label }) => ({ value, label }));
 
   const secteurDisponible = $derived(secteurDisponiblePour(typeOrganisation));
@@ -40,8 +47,8 @@
     if (!secteurDisponible) secteur = undefined;
   });
 
-  const choisisType = (evenement: CustomEvent<string>) => {
-    typeOrganisation = evenement.detail as TypeOrganisation;
+  const choisisType = (valeur: string) => {
+    typeOrganisation = valeur as TypeOrganisation;
   };
 
   const choisisSecteur = (evenement: CustomEvent<string>) => {
@@ -67,14 +74,14 @@
         <h2 class="texte-chapo-xl">Profil de votre organisation</h2>
       </div>
 
-      <dsfr-radios-group
+      <DsfrRadiosGroup
         id="type-organisation"
         name="type-organisation"
         legend="Type d'organisation"
         rich
-        radios={enPropriétéWebC(radiosType)}
+        radios={radiosType}
         onvaluechanged={choisisType}
-      ></dsfr-radios-group>
+      />
 
       <dsfr-select
         id="secteur-activite"
@@ -153,6 +160,11 @@
 
     &--facteurs {
       background-color: var(--background-alt-blue-france);
+    }
+
+    :global(.fr-fieldset),
+    :global(.fr-fieldset__element:nth-last-child(1 of .fr-fieldset__element)) {
+      margin-bottom: 0;
     }
   }
 
