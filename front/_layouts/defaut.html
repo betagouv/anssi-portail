@@ -3,7 +3,7 @@
   {% include head.html %}
   <body id="top" data-themeable="true">
 
-    {% include matomo.html %}
+    {% include composant-svelte.html id="matomo" genere-div=false %}
     {% if site.env.SENTRY_DSN != '' and site.env.SENTRY_DSN !=
     undefined %}
     <script

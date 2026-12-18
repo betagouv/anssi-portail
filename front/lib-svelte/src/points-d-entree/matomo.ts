@@ -1,3 +1,5 @@
+import { configurationMatomo } from '@plateforme/environnement';
+
 const suiviAutorisé = () => {
   try {
     return localStorage.getItem('optOutMatomo') !== 'true';
@@ -13,9 +15,8 @@ const chargeScript = (url: string) => {
   document.head.append(script);
 };
 
-const configuration = document.getElementById('script-matomo')?.dataset;
-if (configuration && suiviAutorisé()) {
-  const { idSiteMatomo, urlTagManagerMatomo } = configuration;
+if (suiviAutorisé()) {
+  const { idSiteMatomo, urlTagManagerMatomo } = configurationMatomo;
   if (idSiteMatomo) {
     const url = 'https://stats.beta.gouv.fr/';
     window._paq ??= [];

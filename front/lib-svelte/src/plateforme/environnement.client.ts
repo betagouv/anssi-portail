@@ -8,3 +8,8 @@ export const estEnvProduction = appEnv === 'production';
 export const afficheBadgeCyberdépart = import.meta.env.FEATURE_FLAG_BADGE_CYBERDEPART === 'true';
 
 export const délaiAffichageAvisUtilisateur = import.meta.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR;
+
+export const configurationMatomo = {
+  idSiteMatomo: import.meta.env.MATOMO_ID,
+  urlTagManagerMatomo: import.meta.env.MATOMO_URL_TAG_MANAGER,
+};

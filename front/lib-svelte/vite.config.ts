@@ -50,6 +50,10 @@ export default defineConfig(({ command, mode }) => {
       'import.meta.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR': JSON.stringify(
         env.DELAI_AFFICHAGE_AVIS_UTILISATEUR ?? process.env.DELAI_AFFICHAGE_AVIS_UTILISATEUR ?? ''
       ),
+      'import.meta.env.MATOMO_ID': JSON.stringify(env.MATOMO_ID ?? process.env.MATOMO_ID ?? ''),
+      'import.meta.env.MATOMO_URL_TAG_MANAGER': JSON.stringify(
+        env.MATOMO_URL_TAG_MANAGER ?? process.env.MATOMO_URL_TAG_MANAGER ?? ''
+      ),
 
       'import.meta.env.APP_ENV': JSON.stringify(appEnvDepuisValeur(env.APP_ENV)),
     },
