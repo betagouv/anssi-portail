@@ -1,20 +1,10 @@
 {% if site.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD == 'true' %}
-<script
-  type="module"
-  crossorigin
-  src="http://localhost:{{ site.env.SVELTE_DEV_PORT | default: '3001' }}/src/main-{{include.id}}.ts"
-  nonce="%%NONCE%%"
-></script>
+  {% capture source %}http://localhost:{{ site.env.SVELTE_DEV_PORT | default: '3001' }}/src/main-{{ include.id }}.ts{% endcapture %}
 {% else %}
-<script
-  type="module"
-  crossorigin
-  src="/lib-svelte/dist/client/assets/{{include.id}}.js?version=%%VERSION%%"
-  nonce="%%NONCE%%"
-></script>
+  {% capture source %}/lib-svelte/dist/client/assets/{{ include.id }}.js?version=%%VERSION%%{% endcapture %}
 {% endif %}
-
+<script type="module" crossorigin src="{{ source }}" nonce="%%NONCE%%"></script>
 
 {% if include.genere-div != false %}
-<div id="{{include.id}}"></div>
+<div id="{{ include.id }}"></div>
 {% endif %}
