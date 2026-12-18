@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { référence } from '@seo/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import HerosRiche from '@ui/HerosRiche.svelte';
   import Lien from '@ui/Lien.svelte';
@@ -10,6 +12,19 @@
     parents: [{ nom: 'Faire le test !', lien: '/faire-le-test' }],
   };
 </script>
+
+<DonneesStructurees
+  définit={({ url }) => ({
+    type: 'WebPage',
+    filAriane: propriétésFilAriane,
+    entitéPrincipale: {
+      '@type': 'Quiz',
+      name: 'Réflexe cyber : comment réagirez-vous en cas de cyberattaque ?',
+      inLanguage: 'fr',
+      publisher: référence(url, 'organization', '/'),
+    },
+  })}
+/>
 
 <HerosRiche
   {propriétésFilAriane}

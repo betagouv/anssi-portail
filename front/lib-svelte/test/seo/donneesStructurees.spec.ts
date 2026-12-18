@@ -25,6 +25,7 @@ import Exposition from '../../src/mini-tests/exposition/ExpositionCyberattaques.
 import LandingHameconnage from '../../src/mini-tests/hameconnage/LandingHameconnage.svelte';
 import TestMaturite from '../../src/mini-tests/maturite-cyber/questionnaire/TestMaturite.svelte';
 import MiniTests from '../../src/mini-tests/MiniTests.svelte';
+import LandingReflexeCyber from '../../src/mini-tests/reflexe-cyber/LandingReflexeCyber.svelte';
 import LandingVraiFaux from '../../src/mini-tests/vrai-faux/LandingVraiFaux.svelte';
 import PageNis2 from '../../src/nis2/PageNis2.svelte';
 import LandingCyberdepart from '../../src/parcours-securisation/LandingParcoursCyberdepart.svelte';
@@ -244,6 +245,7 @@ describe('Les données structurées rendues côté serveur', () => {
 
   const sujets = [
     ['/hameconnage', LandingHameconnage, 'Quiz'],
+    ['/reflexes-cyber-en-ligne', LandingReflexeCyber, 'Quiz'],
     ['/parcours-securisation', LandingParcours, 'GovernmentService'],
     ['/parcours-cyberdepart', LandingCyberdepart, 'GovernmentService'],
     ['/parcours-securisation-complet', LandingComplet, 'GovernmentService'],
