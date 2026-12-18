@@ -3,6 +3,7 @@
   import { onMount, tick, untrack } from 'svelte';
 
   import { Seo } from '@plateforme/seo';
+  import { cheminDePage } from '@seo/cheminDePage';
   import { texte, texteSansHtml } from '@seo/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
@@ -134,9 +135,11 @@
         }
       : undefined
   );
+  const cheminCanonique = cheminDePage();
 </script>
 
 <Seo
+  {cheminCanonique}
   titre={titreSeo}
   description={titreSeo}
   donnéesStructurées={() => {

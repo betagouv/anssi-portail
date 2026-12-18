@@ -3,6 +3,7 @@
   import { onMount, untrack } from 'svelte';
 
   import { Seo } from '@plateforme/seo';
+  import { cheminDePage } from '@seo/cheminDePage';
   import { entréeDePage } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
@@ -54,9 +55,11 @@
     }
   });
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Financements cyber' };
+  const cheminCanonique = cheminDePage();
 </script>
 
 <Seo
+  {cheminCanonique}
   donnéesStructurées={({ url }) => {
     if (!financementsInitiaux) return;
     return {
