@@ -10,6 +10,7 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
   input: {
     'a-propos': 'src/pages-statiques/APropos.svelte',
     accessibilite: 'src/pages-statiques/Accessibilite.svelte',
+    confidentialite: 'src/pages-statiques/Confidentialite.svelte',
     '404': 'src/ui/404.svelte',
     entreprises: 'src/protection/entreprises/PresentationEntreprises.svelte',
     associations: 'src/protection/associations/PresentationAssociations.svelte',
