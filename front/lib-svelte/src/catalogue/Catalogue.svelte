@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import ControleSegmente from '@navigation/ControleSegmente.svelte';
   import { creeLeFragmentDeNavigation, type FragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
   import { entréeDePage, texte } from '@seo/donneesStructurees';
@@ -137,8 +137,8 @@
   const propriétésFilAriane: PropriétésFilAriane = { feuille: 'Guides et ressources' };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => {
+<Seo
+  donnéesStructurées={({ url }) => {
     return {
       type: 'CollectionPage',
       filAriane: propriétésFilAriane,

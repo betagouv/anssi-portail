@@ -2,7 +2,7 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { entréeDePage } from '@seo/donneesStructurees';
   import { profilStore } from '@stores/profil.store';
   import BoutonsPartagePage from '@ui/BoutonsPartagePage.svelte';
@@ -78,8 +78,8 @@
   };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => {
+<Seo
+  donnéesStructurées={({ url }) => {
     return {
       type: 'CollectionPage',
       filAriane: propriétésFilAriane,

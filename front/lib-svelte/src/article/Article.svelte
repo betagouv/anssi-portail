@@ -2,8 +2,8 @@
   import { PageCrisp } from '@lab-anssi/ui-kit';
   import { onMount, untrack } from 'svelte';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { estServeur } from '@plateforme/environnement';
+  import { Seo } from '@plateforme/seo';
   import { récupèreArticle } from '@passerelles/blog/articles';
   import { référence, texte, texteSansHtml } from '@seo/donneesStructurees';
   import BoutonsPartagePage from '@ui/BoutonsPartagePage.svelte';
@@ -41,8 +41,8 @@
   );
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => {
+<Seo
+  donnéesStructurées={({ url }) => {
     const article = articlePréchargé;
     if (!article) return;
     return {

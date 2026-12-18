@@ -27,7 +27,11 @@ export type DéfinitionDePage = {
   | { liste?: never; entitéPrincipale?: EntitéPrincipale | Référence<'website' | 'organization' | 'mainentity'> }
 );
 
-export type DéfinitionSeo = (métadonnées: MétadonnéesSeo) => DéfinitionDePage | undefined;
+export type PropriétésSeo = {
+  titre?: string;
+  description?: string;
+  donnéesStructurées: (métadonnées: MétadonnéesSeo) => DéfinitionDePage | undefined;
+};
 
 export const texte = (valeur: string) => decodeHTML(valeur).replace(/\s+/g, ' ').trim();
 

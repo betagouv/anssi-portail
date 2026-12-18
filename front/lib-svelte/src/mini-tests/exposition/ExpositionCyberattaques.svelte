@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { référence } from '@seo/donneesStructurees';
   import Bouton from '@ui/Bouton.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
@@ -34,8 +34,8 @@
   };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => ({
+<Seo
+  donnéesStructurées={({ url }) => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
     entitéPrincipale: {

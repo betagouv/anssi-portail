@@ -1,7 +1,7 @@
 <script lang="ts">
   import axios from 'axios';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { référence } from '@seo/donneesStructurees';
   import Bouton from '@ui/Bouton.svelte';
   import ChampTexte from '@ui/ChampTexte.svelte';
@@ -58,8 +58,8 @@
   };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => ({
+<Seo
+  donnéesStructurées={({ url }) => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
     entitéPrincipale: référence(url, 'mainentity', '/test-maturite'),

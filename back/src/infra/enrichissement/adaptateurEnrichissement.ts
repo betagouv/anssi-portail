@@ -87,6 +87,18 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
         await this.injecteComposant(dom, routeDemandée, nomComposant, props, contexte);
       }
 
+      for (const sélecteur of [
+        'title',
+        'meta[name="description"]',
+        'meta[property="og:title"]',
+        'meta[property="og:description"]',
+        'meta[name="twitter:title"]',
+        'meta[name="twitter:description"]',
+      ]) {
+        const balises = [...document.head.querySelectorAll(sélecteur)];
+        balises.slice(0, -1).forEach((balise) => balise.remove());
+      }
+
       new AdaptateurLiensSeo().adapte(dom);
 
       return dom.serialize();

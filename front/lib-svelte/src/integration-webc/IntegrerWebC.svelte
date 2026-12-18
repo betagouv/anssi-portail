@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { texte } from '@seo/donneesStructurees';
   import Accordeon from '@ui/Accordeon.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -31,8 +31,8 @@
   ];
 </script>
 
-<DonneesStructurees
-  définit={() => {
+<Seo
+  donnéesStructurées={() => {
     return {
       type: 'CollectionPage',
       filAriane: propriétésFilAriane,

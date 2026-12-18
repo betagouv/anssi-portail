@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { référence } from '@seo/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import HerosRiche from '@ui/HerosRiche.svelte';
@@ -13,8 +13,8 @@
   };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => ({
+<Seo
+  donnéesStructurées={({ url }) => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
     entitéPrincipale: {

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
   import { estServeur } from '@plateforme/environnement';
+  import { Seo } from '@plateforme/seo';
   import PopoverLienVersParcoursComplet from '@catalogue/guides/PopoverLienVersParcoursComplet.svelte';
   import { réécritFragmentDepuis } from '@navigation/fragmentDeNavigation.svelte';
   import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
@@ -39,8 +39,8 @@
   });
 </script>
 
-<DonneesStructurees
-  définit={() => ({
+<Seo
+  donnéesStructurées={() => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
     entitéPrincipale: {

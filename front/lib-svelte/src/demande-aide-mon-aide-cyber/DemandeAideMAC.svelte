@@ -2,7 +2,7 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import { référence } from '@seo/donneesStructurees';
   import HerosRiche from '@ui/HerosRiche.svelte';
   import Lien from '@ui/Lien.svelte';
@@ -84,8 +84,8 @@
   const propriétésFilAriane = { feuille: 'Diagnostic cyberdépart' };
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => ({
+<Seo
+  donnéesStructurées={({ url }) => ({
     type: 'WebPage',
     filAriane: propriétésFilAriane,
     entitéPrincipale: référence(url, 'mainentity', '/services/mon-aide-cyber'),

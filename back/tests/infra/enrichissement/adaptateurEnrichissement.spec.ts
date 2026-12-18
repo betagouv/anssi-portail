@@ -224,14 +224,19 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     });
   });
 
-  it('injecte les données structurées déclarées dans le head SSR après résolution des métadonnées', async () => {
-    const item = (await entrepôtItemsCyber.parNom('mon-service-securise'))!;
+  it('fusionne les métadonnées déclarées dans le head SSR avec celles de Jekyll', async () => {
     const composant = `
       <script>
         import { getContext } from 'svelte';
         const { url, titre } = getContext('seo');
       </script>
       <svelte:head>
+        <title>Titre SSR</title>
+        <meta property="og:title" content="Titre SSR" />
+        <meta name="twitter:title" content="Titre SSR" />
+        <meta name="description" content="Description SSR" />
+        <meta property="og:description" content="Description SSR" />
+        <meta name="twitter:description" content="Description SSR" />
         {@html '<script type="application/ld+json">' + JSON.stringify({ url: url.href, name: titre }) + '<' + '/script>'}
       </svelte:head>`;
     const module = compile(composant, { generate: 'server' }).js.code.replace(
@@ -241,14 +246,27 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
       'data:text/javascript,' + encodeURIComponent(module)
     );
-    const html = fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber')
-      .replace('</body>', '<div id="fiche-item-cyber"></div></body>')
+    const html = fabriqueHtmlFactice('http://localhost:3000/catalogue')
+      .replace('</body>', '<div id="catalogue"></div></body>')
       .replace('</head>', '<script type="application/ld+json">{"@type":"GovernmentOrganization"}</script></head>');
-    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, item.id);
-    const scripts = [...new JSDOM(rendu).window.document.head.querySelectorAll('script[type="application/ld+json"]')];
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, '/catalogue');
+    const { document } = new JSDOM(rendu).window;
+    expect([...document.head.querySelectorAll('title')].map((balise) => balise.textContent)).toEqual(['Titre SSR']);
+    for (const [sélecteur, valeur] of [
+      ['meta[property="og:title"]', 'Titre SSR'],
+      ['meta[name="twitter:title"]', 'Titre SSR'],
+      ['meta[name="description"]', 'Description SSR'],
+      ['meta[property="og:description"]', 'Description SSR'],
+      ['meta[name="twitter:description"]', 'Description SSR'],
+    ]) {
+      expect([...document.head.querySelectorAll(sélecteur)].map((balise) => balise.getAttribute('content'))).toEqual([
+        valeur,
+      ]);
+    }
+    const scripts = [...document.head.querySelectorAll('script[type="application/ld+json"]')];
     expect(scripts.map((script) => JSON.parse(script.textContent!))).toEqual([
       { '@type': 'GovernmentOrganization' },
-      { url: 'http://localhost:3000' + item.id, name: item.titreHtml + ' | MesServicesCyber' },
+      { url: 'http://localhost:3000/catalogue', name: 'titre' },
     ]);
   });
 

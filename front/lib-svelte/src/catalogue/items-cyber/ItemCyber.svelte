@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DonneesStructurees } from '@plateforme/donneesStructurees';
+  import { Seo } from '@plateforme/seo';
   import type { EntitéPrincipale, Référence } from '@seo/donneesLieesJson.schema';
   import { référence, texte, urlAbsolue } from '@seo/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
@@ -67,8 +67,8 @@
   });
 </script>
 
-<DonneesStructurees
-  définit={({ url }) => {
+<Seo
+  donnéesStructurées={({ url }) => {
     if (!item || url.pathname !== item.id) return;
     return {
       type: 'ItemPage',

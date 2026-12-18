@@ -3,7 +3,7 @@ import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 
 import { construitPage, type MétadonnéesSeo } from '@seo/donneesStructurees';
-import DonneesStructurees from '@seo/DonneesStructurees.svelte';
+import Seo from '@seo/Seo.svelte';
 
 import Article from '../../src/article/Article.svelte';
 import { Article as ModèleArticle } from '../../src/article/article.type';
@@ -64,11 +64,27 @@ describe('Les données structurées rendues côté serveur', () => {
       filAriane: { feuille: 'Test' },
     } as const;
     const données = construitPage(métadonnées('/test'), définition);
-    const { head } = render(DonneesStructurees, {
-      props: { définit: () => définition },
+    const { head } = render(Seo, {
+      props: { donnéesStructurées: () => définition },
       context: new Map([['seo', métadonnées('/test')]]),
     });
     expect(lisScripts(head)).toEqual(données.map((donnée) => ({ '@context': 'https://schema.org', ...donnée })));
+    expect(head).not.toContain('<title>');
+    expect(head).not.toContain('name="description"');
+  });
+
+  it('utilise les métadonnées spécifiques de la page pour le head et le JSON-LD', () => {
+    const { head } = render(Seo, {
+      props: {
+        titre: 'Titre spécifique',
+        description: 'Description spécifique',
+        donnéesStructurées: () => ({ type: 'WebPage' as const }),
+      },
+      context: contexte('/test'),
+    });
+    expect(head).toContain('<title>Titre spécifique | MesServicesCyber</title>');
+    expect(head).toContain('name="description" content="Description spécifique"');
+    expect(lisScripts(head)[0]).toMatchObject({ name: 'Titre spécifique', description: 'Description spécifique' });
   });
 
   const item: DonnéesItemCyber = {
