@@ -2,14 +2,9 @@ import { hydrate } from 'svelte';
 
 import EnteteSite from '@ui/EnteteSite.svelte';
 
-const donnees = document.getElementById('donnees-entete-site')!.textContent;
-if (!donnees) throw new Error('Impossible de trouver les données de l’entête');
-
-const { sansNavigation } = JSON.parse(donnees) as {
-  sansNavigation: boolean;
-};
+const cible = document.getElementById('entete-site')!;
 
 hydrate(EnteteSite, {
-  target: document.getElementById('entete-site')!,
-  props: { sansNavigation },
+  target: cible,
+  props: { sansNavigation: cible.hasAttribute('data-sans-navigation') },
 });

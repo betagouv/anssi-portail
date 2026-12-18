@@ -7,10 +7,6 @@
 {% if include.sansMenu %}
 <div id="entete-sans-menu"></div>
 {% else %}
-<script type="application/json" id="donnees-entete-site">
-  {
-    "sansNavigation": {% if page.sansNavigation %}true{% else %}false{% endif %}
-  }
-</script>
-{% include composant-svelte.html id="entete-site" %}
+{% include composant-svelte.html id="entete-site" genere-div=false %}
+<div id="entete-site"{% if page.sansNavigation %} data-sans-navigation{% endif %}></div>
 {% endif %}

@@ -2,6 +2,7 @@
   import { DsfrNavigation } from '@lab-anssi/ui-kit';
 
   import { creeLienContactsUtiles } from '@contacts/contacts';
+  import { cheminDePage } from '@seo/cheminDePage';
   import { profilStore } from '@stores/profil.store';
   import { détecteRendu } from '@utils/rendu.svelte';
 
@@ -9,7 +10,7 @@
 
   const rendu = détecteRendu();
 
-  const cheminRelatif: string = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const cheminRelatif = cheminDePage() ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
 
   const itemDeMenu = (label: string, href: string, active: boolean) => ({
     label,

@@ -9,25 +9,12 @@
 
   import { marque } from './marque';
 
-  // Les types de l'ui kit déclarent des slots, que le build client passe tels quels et que le build serveur
-  // (plugin `retireCustomElementUiKit`) convertit en snippets. Le slot `toolLinks` porte le même nom qu'une prop
-  // (la liste de liens) : côté client on passe donc `toolLinks`, côté serveur `toolLinksSlot`.
-  type PropsUiKit = ComponentProps<typeof DsfrHeaderUiKit>;
-  type SnippetsEntete = Partial<
-    Record<
-      | 'beforenavbarbuttons'
-      | 'headerbadge'
-      | 'beforetoolslinks'
-      | 'toolLinksSlot'
-      | 'translate'
-      | 'searchbar'
-      | 'modalToolLinks'
-      | 'aftermodaltoollinks'
-      | 'navigation',
-      Snippet
-    >
-  > & { toolLinks?: PropsUiKit['toolLinks'] | Snippet };
-  const DsfrHeader = DsfrHeaderUiKit as unknown as Component<Omit<PropsUiKit, 'toolLinks'> & SnippetsEntete>;
+  // Le plugin Vite convertit les slots du UI Kit en snippets dans les deux builds.
+  type SnippetsEntete = Record<
+    'beforenavbarbuttons' | 'headerbadge' | 'beforetoolslinks' | 'toolLinksSlot' | 'modalToolLinks' | 'navigation',
+    Snippet
+  >;
+  const DsfrHeader = DsfrHeaderUiKit as unknown as Component<ComponentProps<typeof DsfrHeaderUiKit> & SnippetsEntete>;
 
   const { sansNavigation = false }: { sansNavigation?: boolean } = $props();
 </script>
@@ -36,14 +23,12 @@
   {...marque}
   hasToolLinks
   menuId="menu-burger-mobile"
+  menuModalId="menu-principal-mobile"
   hasNavigation={!sansNavigation}
   navigationId="menu-principal"
 >
   {#snippet headerbadge()}
     <BadgeAgentAnssi />
-  {/snippet}
-  {#snippet toolLinks()}
-    <ZoneIdentification />
   {/snippet}
   {#snippet toolLinksSlot()}
     <ZoneIdentification />
