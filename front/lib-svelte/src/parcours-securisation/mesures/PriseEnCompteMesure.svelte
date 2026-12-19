@@ -82,7 +82,7 @@
 <style lang="scss">
   @use '../../../../assets/styles/responsive' as *;
 
-  :global(dsfr-footer) {
+  :global(#pied) {
     margin-bottom: 192px;
     @include a-partir-de(md) {
       margin-bottom: 0;

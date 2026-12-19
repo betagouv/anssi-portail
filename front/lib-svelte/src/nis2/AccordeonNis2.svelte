@@ -190,7 +190,7 @@
     }
   }
 
-  :global(dsfr-button.action-declaration-incident) {
+  :global(.action-declaration-incident) {
     margin-bottom: 2rem;
 
     + p {

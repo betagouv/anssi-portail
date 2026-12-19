@@ -67,7 +67,7 @@ button {
   color: var(--noir);
 }
 
-a {
+a:where(:not(.fr-link, .fr-btn, .fr-footer a)) {
   color: var(--noir);
   gap: 2px;
   align-items: center;
@@ -84,17 +84,6 @@ a {
     min-width: 16px;
     height: 16px;
     background: url('/assets/images/icone-lien-externe.svg') no-repeat;
-  }
-
-  &.lien {
-    // AFAC une fois que tout les liens sont des dsfr-link
-    text-decoration: underline solid var(--noir) 1px;
-    -webkit-text-decoration: underline;
-    text-underline-offset: 4px;
-
-    &:hover {
-      text-decoration-thickness: 2px;
-    }
   }
 
   &:active {
@@ -117,15 +106,6 @@ a {
   margin: 0 auto;
   width: 100%;
   max-width: var(--largeur-max-contenu);
-}
-
-dsfr-footer {
-  p {
-    margin: 0;
-  }
-  p + p {
-    margin-top: 1rem;
-  }
 }
 
 .labels {
@@ -318,11 +298,6 @@ img[src$='.svg'] {
 
 // On règle les CLS (Content Layout Shift) liés à l'utilisation des composants du DSFR.
 
-dsfr-footer {
-  display: block;
-  min-height: 338px;
-}
-
 // TODO: NOUVELLE DA À supprimer quand on supprimera l'ancien thème
 dsfr-card {
   min-height: 380px;
@@ -340,18 +315,6 @@ dsfr-button {
   }
 
   &[size='lg'] {
-    min-height: 48px;
-  }
-}
-
-msc-lien[apparence='bouton'] {
-  min-height: 40px;
-
-  &[taille='sm'] {
-    min-height: 32px;
-  }
-
-  &[taille='lg'] {
     min-height: 48px;
   }
 }
@@ -391,4 +354,24 @@ main > #simulateur-nis2 {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+a.lien-contenu {
+  color: var(--text-action-high-blue-france);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+
+  &.fr-link--neutral {
+    color: inherit;
+  }
+
+  &[target='_blank']::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+    vertical-align: middle;
+    background: url('/assets/images/icone-lien-externe.svg') no-repeat;
+  }
 }

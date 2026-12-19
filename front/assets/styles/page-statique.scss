@@ -15,7 +15,7 @@
       margin-top: 0;
     }
 
-    a {
+    a:where(:not(.fr-link, .fr-btn)) {
       display: inline-flex;
       color: #000091;
       border: none;
