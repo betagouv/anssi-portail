@@ -28,9 +28,10 @@
 
   type Props = {
     guideInitial?: Guide;
+    cheminTraduction?: string;
   };
 
-  const { guideInitial }: Props = $props();
+  const { guideInitial, cheminTraduction }: Props = $props();
   let itemMenuActif = $state('#presentation');
 
   let guide = $state<Guide | undefined>(
@@ -120,10 +121,18 @@
     '/guides/securisation-des-systemes-de-controle-dacces-physique-et-videoprotection',
   ]);
   const cheminCanonique = cheminDePage();
+  const variantesLinguistiques = $derived.by(() => {
+    if (!guideInitial || !cheminCanonique || !cheminTraduction) return;
+    return {
+      fr: guideInitial.langue === 'FR' ? cheminCanonique : cheminTraduction,
+      en: guideInitial.langue === 'EN' ? cheminCanonique : cheminTraduction,
+    };
+  });
 </script>
 
 <Seo
   {cheminCanonique}
+  {variantesLinguistiques}
   titre={guideInitial ? (guideInitial.langue === 'EN' ? `${guideInitial.nom} (EN)` : guideInitial.nom) : undefined}
   description={guideInitial ? texteSansHtml(guideInitial.description) : undefined}
   donnéesStructurées={({ url }) => {
@@ -135,6 +144,7 @@
         ? [{ '@type': 'DigitalDocument' as const, name: texte(document.libelle), url: lienDocument }]
         : [];
     });
+    const traduction = cheminTraduction ? référence(url, 'mainentity', cheminTraduction) : undefined;
     return {
       type: 'ItemPage',
       collection: '/catalogue',
@@ -147,6 +157,8 @@
         dateModified: guide.dateMiseAJour,
         publisher: référence(url, 'organization', '/'),
         image: urlAbsolue(guide.image?.grande, url),
+        workTranslation: guide.langue === 'FR' ? traduction : undefined,
+        translationOfWork: guide.langue === 'EN' ? traduction : undefined,
         ...(documents.length ? { hasPart: documents } : {}),
       },
     };
