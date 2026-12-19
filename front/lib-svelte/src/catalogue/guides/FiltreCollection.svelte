@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CompteurFiltre from '@catalogue/CompteurFiltre.svelte';
+  import GroupeFiltres from '@catalogue/GroupeFiltres.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
 
   import { CollectionGuide } from '../Guide.types';
@@ -51,8 +53,7 @@
   };
 </script>
 
-<fieldset>
-  <legend>Collection</legend>
+<GroupeFiltres légende="Collection">
   <div class="choix">
     <CaseACocher
       id="expertise-technique"
@@ -61,26 +62,25 @@
       indéterminé={unePartieSeulementDesExpertisesTechniques}
       surChangement={gereCocheExpertiseTechnique}
     />
-    <span class="compte">
-      {($nombreGuides.parCollection[CollectionGuide.LES_ESSENTIELS] ?? 0) +
+    <CompteurFiltre
+      nombre={($nombreGuides.parCollection[CollectionGuide.LES_ESSENTIELS] ?? 0) +
         ($nombreGuides.parCollection[CollectionGuide.LES_FONDAMENTAUX] ?? 0) +
         ($nombreGuides.parCollection[CollectionGuide.SYSTEMES_INDUSTRIELS] ?? 0) +
         ($nombreGuides.parCollection[CollectionGuide.IA] ?? 0) +
         ($nombreGuides.parCollection[CollectionGuide.CRYPTOGRAPHIE] ?? 0) +
         ($nombreGuides.parCollection[CollectionGuide.AUTRE] ?? 0)}
-    </span>
+    />
   </div>
-  <fieldset>
-    <legend class="sr-only">Expertise technique</legend>
+  <GroupeFiltres légende="Expertise technique" imbriqué>
     <ChoixFiltreCollection valeur={CollectionGuide.LES_ESSENTIELS} />
     <ChoixFiltreCollection valeur={CollectionGuide.LES_FONDAMENTAUX} />
     <ChoixFiltreCollection valeur={CollectionGuide.CRYPTOGRAPHIE} />
     <ChoixFiltreCollection valeur={CollectionGuide.IA} />
     <ChoixFiltreCollection valeur={CollectionGuide.SYSTEMES_INDUSTRIELS} />
     <ChoixFiltreCollection valeur={CollectionGuide.AUTRE} />
-  </fieldset>
+  </GroupeFiltres>
   <ChoixFiltreCollection valeur={CollectionGuide.CRISE_CYBER} />
   <ChoixFiltreCollection valeur={CollectionGuide.GESTION_DES_RISQUES_CYBER} />
   <ChoixFiltreCollection valeur={CollectionGuide.SUPERVISION_DE_SECURITE} />
   <ChoixFiltreCollection valeur={CollectionGuide.REMEDIATION} />
-</fieldset>
+</GroupeFiltres>

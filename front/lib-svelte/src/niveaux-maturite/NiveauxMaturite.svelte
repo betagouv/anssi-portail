@@ -33,16 +33,20 @@
   <div class="contenu-section">
     <div class="selecteurs">
       {#each { length: COLONNES } as _, i (i)}
-        <SelectNiveauMaturite
-          libelle={`Niveau de maturité ${i + 1}`}
-          libelleMasque
-          bind:idNiveauSelectionne={idNiveauxSelectionnes[i]}
-        />
+        <div class="colonne">
+          <SelectNiveauMaturite
+            libelle={`Niveau de maturité ${i + 1}`}
+            libelleMasque
+            bind:idNiveauSelectionne={idNiveauxSelectionnes[i]}
+          />
+        </div>
       {/each}
     </div>
     <div class="grille-haute">
       {#each { length: COLONNES } as _, i (i)}
-        <IllustrationNiveauMaturite niveauSelectionne={niveauxSelectionnes[i]} />
+        <div class="colonne">
+          <IllustrationNiveauMaturite niveauSelectionne={niveauxSelectionnes[i]} />
+        </div>
       {/each}
 
       {#each { length: COLONNES } as _, i (i)}
@@ -104,3 +108,96 @@
     </div>
   </div>
 </dsfr-container>
+
+<style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
+
+  .niveaux {
+    padding: 0 0 48px;
+  }
+
+  .contenu-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h2 {
+    padding: 0;
+    margin: 24px 0;
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+
+  h3 {
+    grid-column: 1 / -1;
+    padding: 0;
+    margin: 24px 0 0;
+  }
+
+  h3,
+  .description {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+
+  p {
+    padding: 16px 0 32px;
+    margin: 0;
+  }
+
+  .detail p {
+    border-bottom: 1px solid var(--border-default-grey);
+  }
+
+  .selecteurs {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 32px 0 24px;
+    z-index: 10;
+  }
+
+  .grille-haute {
+    grid-template-rows: 220px 1fr;
+  }
+
+  .selecteurs,
+  .grille-haute,
+  .detail {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+
+    @include a-partir-de(xs2) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include a-partir-de(sm) {
+      grid-template-columns: repeat(5, minmax(50px, 1fr));
+    }
+  }
+
+  .colonne {
+    --affichage-colonne: contents;
+    display: contents;
+  }
+
+  .colonne,
+  p {
+    &:nth-of-type(2) {
+      display: none;
+
+      @include a-partir-de(xs2) {
+        display: var(--affichage-colonne, block);
+      }
+    }
+
+    &:nth-of-type(n + 3) {
+      display: none;
+
+      @include a-partir-de(sm) {
+        display: var(--affichage-colonne, block);
+      }
+    }
+  }
+</style>

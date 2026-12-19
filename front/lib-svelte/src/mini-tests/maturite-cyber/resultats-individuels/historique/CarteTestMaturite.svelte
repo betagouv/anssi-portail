@@ -126,7 +126,7 @@
     font-size: 1.125rem;
     font-weight: bold;
     line-height: 1.5rem;
-    margin-bottom: 4px;
+    margin: 0 0 4px;
   }
 
   .description {
@@ -138,6 +138,7 @@
 
   .lien {
     grid-area: lien;
+    margin: 0;
     justify-self: flex-end;
     @include a-partir-de(md) {
       margin-bottom: 12px;

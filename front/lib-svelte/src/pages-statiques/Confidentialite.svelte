@@ -335,3 +335,97 @@
     autres).
   </p>
 </PageStatique>
+
+<style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
+
+  table {
+    @include a-partir-de(sm) {
+      border-collapse: collapse;
+    }
+
+    thead {
+      border: none;
+      clip: rect(0 0 0 0);
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      padding: 0;
+      position: absolute;
+      width: 1px;
+
+      @include a-partir-de(sm) {
+        width: unset;
+        height: unset;
+        clip: unset;
+        position: unset;
+        background-color: #f6f6f6;
+        overflow: unset;
+      }
+    }
+
+    tr {
+      display: block;
+      border: 1px solid #929292;
+      border-bottom: none;
+      margin-bottom: 16px;
+      position: relative;
+
+      @include a-partir-de(sm) {
+        display: table-row;
+        border: 1px solid #929292;
+      }
+
+      &:after {
+        content: '';
+        position: absolute;
+        background-color: #3a3a3a;
+        top: 0;
+        left: 50%;
+        height: 100%;
+        width: 1px;
+
+        @include a-partir-de(sm) {
+          display: none;
+        }
+      }
+    }
+
+    td {
+      display: grid;
+      overflow-wrap: anywhere;
+      grid-template-columns: 1fr 1fr;
+      padding: 8px 16px;
+      column-gap: 32px;
+      border-bottom: 1px solid #929292;
+      font-size: 0.875rem;
+      line-height: 1.5rem;
+
+      @include a-partir-de(sm) {
+        display: table-cell;
+      }
+
+      @include a-partir-de(lg) {
+        overflow-wrap: normal;
+      }
+
+      &:before {
+        content: attr(data-label);
+        font-weight: bold;
+        align-self: center;
+        @include a-partir-de(sm) {
+          display: none;
+        }
+      }
+    }
+
+    @include a-partir-de(sm) {
+      td,
+      th {
+        border: 1px solid #929292;
+        padding: 12px 24px;
+        text-align: left;
+      }
+    }
+  }
+</style>
