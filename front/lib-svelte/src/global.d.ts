@@ -4,6 +4,7 @@ type CustomData = { [key in `dimension${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10}`
 
 declare global {
   interface Window {
-    _paq: { push: (tab: Array<string | CustomData>) => void };
+    _paq?: Array<Array<string | CustomData>>;
+    _mtm?: Array<{ 'mtm.startTime': number; event: string }>;
   }
 }

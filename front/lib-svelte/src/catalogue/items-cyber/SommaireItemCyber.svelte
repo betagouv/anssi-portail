@@ -1,31 +1,41 @@
 <script lang="ts">
   import type { ItemCyber } from '../Catalogue.types';
 
-  type Props = { replié?: boolean; sources?: ItemCyber['sources'] };
+  type Props = { ancreActive: string; replié?: boolean; sources?: ItemCyber['sources'] };
 
-  const { replié = false, sources = [] }: Props = $props();
+  const { ancreActive, replié = false, sources = [] }: Props = $props();
+  let ouvert = $state(false);
 
   const sections = [
     { ancre: '#explication', titre: "De quoi s'agit-il\u202f?" },
     { ancre: '#cible', titre: 'Qui peut utiliser ce service\u202f?' },
   ];
+  const sectionActive = $derived(sections.find((section) => section.ancre === ancreActive) ?? sections[0]);
 </script>
 
 {#snippet liens()}
   <ul>
-    {#each sections as section, index (section.ancre)}
-      <li class:actif={index === 0}><a href={section.ancre}>{section.titre}</a></li>
+    {#each sections as section (section.ancre)}
+      <li class:actif={section === sectionActive}>
+        <a
+          href={section.ancre}
+          aria-current={section === sectionActive ? 'location' : undefined}
+          onclick={() => (ouvert = false)}
+        >
+          {section.titre}
+        </a>
+      </li>
     {/each}
   </ul>
 {/snippet}
 
 {#if replié}
   <div class="sommaire sommaire-replie">
-    <details>
+    <details bind:open={ouvert}>
       <summary>
         <div class="entete-filtres">
           <img class="menu" src="/assets/images/icone-menu-lateral.svg" width="16" height="16" alt="" />
-          <span id="section-active" class="titre-menu">{sections[0].titre}</span>
+          <span class="titre-menu">{sectionActive.titre}</span>
           <img class="chevron" src="/assets/images/icone-chevron-bas.svg" width="16" height="16" alt="" />
         </div>
       </summary>

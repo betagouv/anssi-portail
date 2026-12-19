@@ -1,9 +1,12 @@
 <script lang="ts">
+  import { DsfrModal } from '@lab-anssi/ui-kit';
+
   import type { ItemCyber } from '../Catalogue.types';
 
   type Props = { item: ItemCyber };
 
   const { item }: Props = $props();
+  let vidéo = $state<string>();
 </script>
 
 <section class="cible" id="cible">
@@ -23,7 +26,7 @@
       {/snippet}
       <div class="carte lien" class:video={lien.video}>
         {#if lien.video}
-          <button type="button" class="ouverture-modale" data-lien-video={lien.lien}>
+          <button type="button" onclick={() => (vidéo = lien.lien)}>
             {@render contenuCarte()}
           </button>
         {:else}
@@ -34,9 +37,13 @@
       </div>
     {/each}
   </div>
-  <dsfr-modal id="modale-video" title="Présentation vidéo" size="lg">
-    <video id="video-presentation" controls></video>
-  </dsfr-modal>
+  {#if vidéo}
+    <DsfrModal id="modale-video" title="Présentation vidéo" size="lg" opened onclose={() => (vidéo = undefined)}>
+      <video controls autoplay>
+        <source src={vidéo} />
+      </video>
+    </DsfrModal>
+  {/if}
 </section>
 
 <style lang="scss">
@@ -130,10 +137,8 @@
     }
   }
 
-  #modale-video {
-    video {
-      display: block;
-      width: 100%;
-    }
+  video {
+    display: block;
+    width: 100%;
   }
 </style>

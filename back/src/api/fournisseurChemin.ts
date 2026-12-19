@@ -47,7 +47,6 @@ export interface FournisseurChemin {
     composantSvelteCompilé: (nom: string) => string;
 
     assets: () => string;
-    scripts: () => string;
     libSvelte: () => string;
     favicon: () => string;
   };
@@ -131,7 +130,6 @@ export const fournisseurChemin: FournisseurChemin = {
       construisCheminVersArtefactJekyll('lib-svelte', 'dist', 'serveur', 'assets', `${nom}.js`),
 
     assets: () => construisCheminVersArtefactJekyll('assets'),
-    scripts: () => construisCheminVersArtefactJekyll('scripts'),
     libSvelte: () => construisCheminVersArtefactJekyll('lib-svelte'),
     favicon: () => construisCheminVersArtefactJekyll('favicon.ico'),
   },
