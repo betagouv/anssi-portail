@@ -14,7 +14,7 @@ interface LienSitemap {
 
 const récupèreLiens = (pages: string[], { fournisseurChemin }: ConfigurationServeur): LienSitemap[] => {
   const pagesRenommées = {
-    '/front.html': '/front/accueil.html',
+    '/cyberdepart/diagnostic-gratuit.html': '/diagnostic-gratuit.html',
     '/prestataires-labellises.html': '/prestataires.html',
     '/faire-le-test.html': '/mini-tests.html',
     '/vrai-faux.html': '/mini-test-vrai-faux.html',
@@ -27,8 +27,9 @@ const récupèreLiens = (pages: string[], { fournisseurChemin }: ConfigurationSe
 
   return pages.map((page): LienSitemap => {
     const cheminFichier = fournisseurChemin.jekyll.page(page);
-    let cheminOriginel = cheminFichier.replace('/_site/', '/');
-    cheminOriginel = cheminOriginel.replace('/index.', '.');
+    let cheminOriginel = cheminFichier
+      .replace('/_site/', '/points-d-entree/')
+      .replace('/index.html', page ? '.html' : '/accueil.html');
     for (const [pageRenomméParJekyll, nomFichierOriginel] of Object.entries(pagesRenommées)) {
       if (cheminOriginel.endsWith(pageRenomméParJekyll)) {
         cheminOriginel = cheminOriginel.replace(pageRenomméParJekyll, nomFichierOriginel);

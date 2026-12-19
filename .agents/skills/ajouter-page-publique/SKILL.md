@@ -50,11 +50,11 @@ Demander précision seulement si choix change architecture ou comportement.
 
 Lire fichiers analogues et configuration actuelle. Références utiles :
 
-- page SSR hydratée avec données : `front/collectivites.html`,
+- page SSR hydratée avec données : `front/points-d-entree/collectivites.html`,
   `front/lib-svelte/src/main-collectivites.ts`,
   `front/lib-svelte/src/protection/collectivites/PresentationCollectivites.svelte` ;
-- page SSR hydratée sans données : `front/entreprises.html` et fichiers associés ;
-- page avec composant client monté : `front/creation-compte.html` et
+- page SSR hydratée sans données : `front/points-d-entree/entreprises.html` et fichiers associés ;
+- page avec composant client monté : `front/points-d-entree/creation-compte.html` et
   `front/lib-svelte/src/main-creation-compte.ts` ;
 - routes : `back/src/api/msc.ts` ;
 - client : `front/lib-svelte/vite.config.ts` ;
