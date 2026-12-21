@@ -1,7 +1,7 @@
-import { mount } from 'svelte';
+import { hydrate } from 'svelte';
 
 import AbonnementInfolettre from '@abonnement-infolettre/AbonnementInfolettre.svelte';
 
-mount(AbonnementInfolettre, {
+hydrate(AbonnementInfolettre, {
   target: document.getElementById('abonnement-infolettre')!,
 });
