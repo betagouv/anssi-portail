@@ -6,13 +6,12 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 import { ConfigurationServeur } from '../configurationServeur.js';
 import { ressourceDocumentGuide } from '../guides/ressourceDocumentGuide.js';
 import { ressourceDocumentRessource } from '../ressourceDocumentRessource.js';
-import { ressourceLlmsTxt } from '../ressourceLlmsTxt.js';
+import { ressourceFichierTexte } from '../ressourceFichierTexte.js';
 import { ressourcePageAccueil } from '../ressourcePageAccueil.js';
 import { ressourcePageContact } from '../ressourcePageContact.js';
 import { ressourcePageItemCyber } from '../ressourcePageItemCyber.js';
 import { ressourcePagesJekyll } from '../ressourcePagesJekyll.js';
 import { ressourcePagesJekyllConnectees } from '../ressourcePagesJekyllConnectees.js';
-import { ressourceRobotsTxt } from '../ressourceRobotsTxt.js';
 import { ressourceSitemapXml } from '../ressourceSitemapXml.js';
 import { routesPagesConnectéesStatiques } from '../routesPagesConnectees.js';
 import { enregistreRouteDansExpress } from './enregistreRoutes.js';
@@ -97,8 +96,8 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
     ressourcePagesJekyllConnectees(configurationServeur, 'mesures', [publieMesureConsultée, attributionParcoursMesure])
   );
 
-  enregistreRoute('/robots.txt', ressourceRobotsTxt(configurationServeur));
-  enregistreRoute('/llms.txt', ressourceLlmsTxt(configurationServeur));
+  enregistreRoute('/robots.txt', ressourceFichierTexte(fournisseurChemin.front.robotsTxt()));
+  enregistreRoute('/llms.txt', ressourceFichierTexte(fournisseurChemin.front.llmsTxt()));
   enregistreRoute('/sitemap.xml', ressourceSitemapXml(pagesIndexables, configurationServeur));
 
   // À laisser à la fin de la fonction
