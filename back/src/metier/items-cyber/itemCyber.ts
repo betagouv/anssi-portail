@@ -3,7 +3,6 @@ export type ItemCyber = {
   type: 'ItemCyber';
   nom: string;
   typologie: 'service' | 'outil' | 'contenu';
-  besoins: ('ETRE_SENSIBILISE' | 'SE_FORMER' | 'SECURISER' | 'REAGIR')[];
   titreHtml: string;
   description: string;
   illustration: string;

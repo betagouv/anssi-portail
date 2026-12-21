@@ -1,7 +1,4 @@
 nom: CyberDico
-besoins:
-  - ETRE_SENSIBILISE
-  - SE_FORMER
 titreHtml: CyberDico
 description: Consulter le dictionnaire de la cyber
 illustration: cyber-dico/cyber-dico.avif

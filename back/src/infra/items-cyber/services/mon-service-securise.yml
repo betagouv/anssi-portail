@@ -1,6 +1,4 @@
 nom: Mon​Service​Sécurisé
-besoins:
-  - SECURISER
 titreHtml: MonServiceSécurisé
 description: Sécuriser et homologuer en équipe
 illustration: mss/mss.avif

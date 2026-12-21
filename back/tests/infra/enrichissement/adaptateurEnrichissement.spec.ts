@@ -85,6 +85,17 @@ describe("L'adaptateur qui enrichie le html servi", () => {
 
     expect(props?.itemsCyber).toHaveLength(43);
     expect(props?.guides).toHaveLength(1);
+    expect(props?.ordreParBesoin).toEqual(await entrepôtItemsCyber.ordreParBesoin());
+    expect(props?.itemsCyber.slice(0, 3).map(({ id }) => id)).toEqual([
+      '/ressources/reflexes-cyber',
+      '/ressources/risques-cyber',
+      '/services/mon-aide-cyber',
+    ]);
+    expect(props?.ordreParBesoin?.SECURISER.slice(0, 3)).toEqual([
+      '/ressources/reflexes-cyber',
+      '/services/mon-aide-cyber',
+      '/services/mon-aide-cyber-aidants',
+    ]);
     expect(JSON.parse(document.getElementById('catalogue')!.getAttribute('data-props')!)).toEqual(
       JSON.parse(JSON.stringify(props))
     );
@@ -101,6 +112,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     expect(JSON.parse(cible.getAttribute('data-props')!)).toEqual({
       itemsCyber: await entrepôtItemsCyber.tous(),
       guides: [],
+      ordreParBesoin: await entrepôtItemsCyber.ordreParBesoin(),
     });
   });
 

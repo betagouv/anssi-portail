@@ -1,6 +1,4 @@
 nom: Avis, alertes, bulletins...
-besoins:
-  - REAGIR
 titreHtml: Avis, alertes, bulletins...
 description: Accéder aux publications du CERT-FR
 illustration: avis-bulletin/avis-bulletin.avif

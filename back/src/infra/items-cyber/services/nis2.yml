@@ -1,6 +1,4 @@
 nom: NIS2
-besoins:
-  - SECURISER
 titreHtml: NIS2
 description: Se pré-enregistrer auprès de l'ANSSI
 illustration: nis2/nis2.avif

@@ -1,6 +1,4 @@
 nom: Signalement
-besoins:
-  - REAGIR
 titreHtml: Signalement
 description: Signaler une vulnérabilité produit au CERT-FR
 illustration: transmission-signalements/transmission-signalements.avif

@@ -1,6 +1,4 @@
 nom: Protection des données
-besoins:
-  - ETRE_SENSIBILISE
 titreHtml: Protection des données
 description: Les recommandations de la CNIL
 illustration: cnil-reco/cnil-reco.avif

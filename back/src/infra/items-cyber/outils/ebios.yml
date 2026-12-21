@@ -1,6 +1,4 @@
 nom: EBIOS Risk Manager
-besoins:
-  - SECURISER
 titreHtml: EBIOS Risk Manager
 description: Réaliser une analyse de risque
 illustration: ebios/ebios.avif

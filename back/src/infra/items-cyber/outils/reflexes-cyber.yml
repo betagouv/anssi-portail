@@ -1,8 +1,4 @@
 nom: Réflexes Cyber
-besoins:
-  - ETRE_SENSIBILISE
-  - SECURISER
-  - REAGIR
 titreHtml: Réflexes Cyber
 description: Simuler une crise cyber
 illustration: reflexes-cyber/RC-home.png

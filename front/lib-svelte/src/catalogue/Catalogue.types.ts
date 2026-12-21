@@ -11,7 +11,6 @@ export interface Item {
 export interface ItemCyber extends Item {
   type: 'ItemCyber';
   typologie: Typologie;
-  besoins: Exclude<BesoinCyber, BesoinCyber.TOUS>[];
   description: string;
   droitsAcces: DroitAcces[];
   lienExterne?: string;
@@ -37,6 +36,8 @@ export enum BesoinCyber {
   SECURISER = 'SECURISER',
   TOUS = 'TOUS',
 }
+
+export type OrdreParBesoin = Record<Exclude<BesoinCyber, BesoinCyber.TOUS>, IdItem[]>;
 
 export enum DroitAcces {
   ACCES_LIBRE = 'ACCES_LIBRE',

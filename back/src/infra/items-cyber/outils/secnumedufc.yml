@@ -1,6 +1,4 @@
 nom: SecNumEdu FC
-besoins:
-  - SE_FORMER
 titreHtml: SecNumEdu FC
 description: Trouver une formation continue
 illustration: secnumedufc/secnumedufc.avif

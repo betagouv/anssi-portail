@@ -4,7 +4,6 @@ import { ItemCyber } from '@metier/items-cyber/itemCyber.js';
 
 export const schémaDonnéesItemCyber = z.strictObject({
   nom: z.string(),
-  besoins: z.array(z.enum(['ETRE_SENSIBILISE', 'SE_FORMER', 'SECURISER', 'REAGIR'])),
   titreHtml: z.string(),
   description: z.string(),
   illustration: z.string(),

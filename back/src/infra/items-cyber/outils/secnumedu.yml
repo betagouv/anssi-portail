@@ -1,6 +1,4 @@
 nom: SecNumEdu
-besoins:
-  - SE_FORMER
 titreHtml: SecNumEdu
 description: Trouver une formation initiale
 illustration: secnumedu/secnumedu.avif

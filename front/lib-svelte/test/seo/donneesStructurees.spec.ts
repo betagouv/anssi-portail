@@ -11,12 +11,7 @@ import SeoSite from '@seo/SeoSite.svelte';
 import Article from '../../src/article/Article.svelte';
 import { Article as ModèleArticle } from '../../src/article/article.type';
 import Catalogue from '../../src/catalogue/Catalogue.svelte';
-import {
-  BesoinCyber,
-  DroitAcces,
-  Typologie,
-  type ItemCyber as DonnéesItemCyber,
-} from '../../src/catalogue/Catalogue.types';
+import { DroitAcces, Typologie, type ItemCyber as DonnéesItemCyber } from '../../src/catalogue/Catalogue.types';
 import { Langue } from '../../src/catalogue/Guide.types';
 import Guide from '../../src/catalogue/guides/Guide.svelte';
 import ItemCyber from '../../src/catalogue/items-cyber/ItemCyber.svelte';
@@ -157,7 +152,6 @@ describe('Les données structurées rendues côté serveur', () => {
     type: 'ItemCyber' as const,
     nom: 'Service',
     typologie: Typologie.SERVICE,
-    besoins: [BesoinCyber.SECURISER],
     description: 'Service cyber',
     droitsAcces: [DroitAcces.ACCES_LIBRE],
     titreHtml: 'Service',
@@ -189,10 +183,42 @@ describe('Les données structurées rendues côté serveur', () => {
   });
 
   it('déclare les entrées préchargées du catalogue', () => {
-    const { head } = render(Catalogue, { props: { itemsCyber: [item], guides: [] }, context: contexte('/catalogue') });
+    const { head } = render(Catalogue, {
+      props: {
+        itemsCyber: [item],
+        guides: [],
+        ordreParBesoin: { SECURISER: [item.id], ETRE_SENSIBILISE: [], SE_FORMER: [], REAGIR: [] },
+      },
+      context: contexte('/catalogue'),
+    });
     const [page, , liste] = lisScripts(head);
     expect(page['@type']).toBe('CollectionPage');
     expect(liste).toMatchObject({ '@type': 'ItemList', numberOfItems: 1, itemListElement: [{ name: item.nom }] });
+  });
+
+  it('respecte l’ordre éditorial dans le HTML SSR et les données structurées du catalogue', () => {
+    const autre = { ...item, id: '/services/autre', nom: 'Autre service' };
+    const { head, body } = render(Catalogue, {
+      props: {
+        itemsCyber: [autre, item],
+        guides: [],
+        ordreParBesoin: {
+          SECURISER: [item.id, autre.id],
+          ETRE_SENSIBILISE: [],
+          REAGIR: [],
+          SE_FORMER: [],
+        },
+      },
+      context: contexte('/catalogue'),
+    });
+    expect([...body.matchAll(/<dsfr-card\b[^>]*\bdata-cible="([^"]*)"/g)].map(([, nom]) => nom)).toEqual([
+      autre.nom,
+      item.nom,
+    ]);
+    expect(lisScripts(head)[2].itemListElement.map(({ name }: { name: string }) => name)).toEqual([
+      autre.nom,
+      item.nom,
+    ]);
   });
 
   it('déclare les cinq mini-tests', () => {

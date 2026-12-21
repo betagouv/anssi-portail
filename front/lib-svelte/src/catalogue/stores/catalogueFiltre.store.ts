@@ -1,5 +1,6 @@
 import { derived } from 'svelte/store';
 
+import { BesoinCyber } from '../Catalogue.types';
 import { catalogueStore } from './catalogue.store';
 import { rechercheParBesoin } from './rechercheParBesoin.store';
 import { rechercheParDroitAcces } from './rechercheParDroitAcces.store';
@@ -16,9 +17,14 @@ export const catalogueFiltre = derived(
     rechercheParSource,
     rechercheTextuelle,
   ],
-  ([$catalogueStore]) => {
-    const resultats = $catalogueStore.items
-      .filter(rechercheParBesoin.ok)
+  ([$catalogueStore, $rechercheParBesoin]) => {
+    const items =
+      $rechercheParBesoin === BesoinCyber.TOUS
+        ? $catalogueStore.items
+        : ($catalogueStore.ordreParBesoin?.[$rechercheParBesoin] ?? [])
+            .map((id) => $catalogueStore.items.find((item) => item.id === id))
+            .filter((item) => item !== undefined);
+    const resultats = items
       .filter(rechercheParDroitAcces.ok)
       .filter(rechercheParTypologie.ok)
       .filter(rechercheParSource.ok)

@@ -18,7 +18,14 @@ describe('Les items cyber', () => {
     await request(serveur).get('/api/items-cyber/').expect(308).expect('Location', '/api/items-cyber');
     expect(liste.body).toHaveLength(43);
     const typologies = liste.body.map(({ typologie }: { typologie: string }) => typologie);
-    expect(typologies.slice(0, 18)).toEqual(Array(18).fill('service'));
+    expect(typologies.filter((typologie: string) => typologie === 'service')).toHaveLength(18);
+    expect(liste.body.slice(0, 5).map(({ id }: { id: string }) => id)).toEqual([
+      '/ressources/reflexes-cyber',
+      '/ressources/risques-cyber',
+      '/services/mon-aide-cyber',
+      '/services/nis2',
+      '/services/mon-service-securise',
+    ]);
     expect(typologies.filter((typologie: string) => typologie === 'outil')).toHaveLength(14);
     expect(typologies.filter((typologie: string) => typologie === 'contenu')).toHaveLength(11);
     expect(new Set(liste.body.map(({ id }: { id: string }) => id)).size).toBe(43);
@@ -35,7 +42,6 @@ describe('Les items cyber', () => {
       typologie: 'outil',
       contenuHtml: expect.stringContaining('<table>'),
       cibleHtml: expect.stringContaining('organisations'),
-      besoins: expect.arrayContaining(['ETRE_SENSIBILISE', 'SECURISER', 'REAGIR']),
       modifiéLe: '2025-03-26',
     });
     expect(reflexes.liens).toHaveLength(3);

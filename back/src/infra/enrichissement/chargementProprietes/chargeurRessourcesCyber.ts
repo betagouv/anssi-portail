@@ -30,7 +30,11 @@ export class ChargeurRessourcesCyber implements ChargeurDeProps {
       .filter((guide) => guide.estPublie())
       .map(guidePresentation(this.adaptateurEnvironnement));
 
-    const props = { itemsCyber: await this.entrepôtItemsCyber.tous(), guides: guidesAvecImages };
+    const props = {
+      itemsCyber: await this.entrepôtItemsCyber.tous(),
+      guides: guidesAvecImages,
+      ordreParBesoin: await this.entrepôtItemsCyber.ordreParBesoin(),
+    };
     const propsSérialisées = JSON.stringify(props).replaceAll('<', '\\u003c');
     for (const composant of composants) composant.setAttribute('data-props', propsSérialisées);
     return props;

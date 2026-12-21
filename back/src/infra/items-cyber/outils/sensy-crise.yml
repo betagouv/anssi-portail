@@ -1,7 +1,4 @@
 nom: SensCy-Crise
-besoins:
-  - REAGIR
-  - SE_FORMER
 titreHtml: SensCy-Crise
 description: S’initier à la gestion de crise cyber
 illustration: sensy-crise/sensy-crise.avif
