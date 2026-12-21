@@ -15,19 +15,17 @@ const cheminsPagesConnecteesStatiques = new Set([
 ]);
 const cheminsPagesConnectéesAvecParamètres = ['/modules/', '/mesures/'];
 
-export const estUrlRedirectionApresConnexionAutorisee = (valeur: string): boolean => {
-  try {
-    const url = new URL(valeur, origineDeReferencePourValidation);
-    const cheminSansSlashFinal = url.pathname.endsWith('/') ? url.pathname.slice(0, -1) : url.pathname;
+export const destinationAprèsConnexion = (valeur: unknown): string | undefined => {
+  if (typeof valeur !== 'string' || !valeur.startsWith('/')) return undefined;
+  const url = URL.parse(valeur, origineDeReferencePourValidation);
+  if (!url || url.origin !== origineDeReferencePourValidation) return undefined;
 
-    const aLaMêmeOrigine = url.origin === origineDeReferencePourValidation;
-    const aUnCheminStatiqueValide = cheminsPagesConnecteesStatiques.has(cheminSansSlashFinal);
-    const aUnCheminAvecParamètresValide = cheminsPagesConnectéesAvecParamètres.some((motif) =>
-      cheminSansSlashFinal.startsWith(motif)
-    );
-
-    return aLaMêmeOrigine && (aUnCheminStatiqueValide || aUnCheminAvecParamètresValide);
-  } catch {
-    return false;
+  const chemin = url.pathname.replace(/\/$/, '');
+  if (
+    cheminsPagesConnecteesStatiques.has(chemin) ||
+    cheminsPagesConnectéesAvecParamètres.some((préfixe) => chemin.startsWith(préfixe))
+  ) {
+    return url.pathname + url.search + url.hash;
   }
+  return undefined;
 };
