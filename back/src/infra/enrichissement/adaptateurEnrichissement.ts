@@ -13,7 +13,6 @@ import { FournisseurChemin } from '@api/fournisseurChemin.js';
 import { AdaptateurEnvironnement } from '../adaptateurEnvironnement.js';
 import { ChargeurArticle } from './chargementProprietes/chargeurArticle.js';
 import { ChargeurContacts } from './chargementProprietes/chargeurContacts.js';
-import { ChargeurDeProps } from './chargementProprietes/chargeurDeProps.js';
 import { ChargeurExigences } from './chargementProprietes/chargeurExigences.js';
 import { ChargeurFilAriane } from './chargementProprietes/chargeurFilAriane.js';
 import { ChargeurFinancements } from './chargementProprietes/chargeurFinancements.js';
@@ -36,14 +35,23 @@ export interface AdaptateurEnrichissement {
   ) => Promise<string>;
 }
 
+type Chargeurs = {
+  itemsCyber: ChargeurItemsCyber;
+  guidesCatalogue: ChargeurGuidesCatalogue;
+  guide: ChargeurGuide;
+  exigences: ChargeurExigences;
+  financements: ChargeurFinancements;
+  contacts: ChargeurContacts;
+  article: ChargeurArticle;
+  itemCyber: ChargeurItemCyber;
+};
+
 class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
   constructor(
     private readonly adaptateurEnvironnement: AdaptateurEnvironnement,
     private readonly composantsAutorisés: string[],
     private readonly fournisseurDeChemin: FournisseurChemin,
-    private readonly chargeurItemsCyber: ChargeurItemsCyber,
-    private readonly chargeurGuidesCatalogue: ChargeurGuidesCatalogue,
-    private readonly chargeursDeProps: ChargeurDeProps[],
+    private readonly chargeurs: Chargeurs,
     private readonly rapporteur: Rapporteur
   ) {}
 
@@ -132,25 +140,30 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
     const ciblesRessources = document.querySelectorAll(
       '#catalogue, #collectivites, #page-directive-nis2, #favoris, #favoris-partages, #tableau-de-bord'
     );
-    const guides = document.getElementById('catalogue') ? await this.chargeurGuidesCatalogue.charge() : { guides: [] };
+    const filAriane = await new ChargeurFilAriane().charge(dom);
+    const entête = document.getElementById('entete-site');
+    const guides = document.getElementById('catalogue')
+      ? await this.chargeurs.guidesCatalogue.charge()
+      : { guides: [] };
     const ressourcesCyber = ciblesRessources.length
-      ? { ...guides, ...(await this.chargeurItemsCyber.charge()) }
+      ? { ...guides, ...(await this.chargeurs.itemsCyber.charge()) }
       : undefined;
     if (ressourcesCyber) {
       const données = JSON.stringify(ressourcesCyber).replaceAll('<', '\\u003c');
       for (const cible of ciblesRessources) cible.setAttribute('data-props', données);
     }
 
-    const entête = document.getElementById('entete-site');
-    let props: Record<string, unknown> = {
-      ...ressourcesCyber,
+    return {
+      ...filAriane,
       ...(entête && { sansMenu: entête.hasAttribute('data-sans-menu') }),
+      ...ressourcesCyber,
+      ...(await this.chargeurs.guide.charge(routeDemandée)),
+      ...(document.getElementById('page-directive-nis2') && (await this.chargeurs.exigences.charge())),
+      ...(await this.chargeurs.financements.charge(routeDemandée)),
+      ...(await this.chargeurs.contacts.charge(routeDemandée)),
+      ...(await this.chargeurs.article.charge(routeDemandée)),
+      ...(await this.chargeurs.itemCyber.charge(routeDemandée)),
     };
-    for (const chargeur of this.chargeursDeProps) {
-      const partiel = await chargeur.charge(dom, routeDemandée);
-      if (partiel) props = { ...props, ...partiel };
-    }
-    return props;
   }
 
   private async injecteComposant(
@@ -199,23 +212,22 @@ export const fabriqueAdaptateurEnrichissement = async (
 ): Promise<AdaptateurEnrichissement> => {
   const résolveurDePage = new RésolveurDePage(entrepotGuide, entrepôtFinancement, entrepôtArticle, entrepôtItemsCyber);
 
-  const chargeursDeProps: ChargeurDeProps[] = [
-    new ChargeurGuide(résolveurDePage, adaptateurEnvironnement),
-    new ChargeurExigences(entrepôtExigence),
-    new ChargeurFinancements(résolveurDePage, entrepôtFinancement),
-    new ChargeurContacts(résolveurDePage, entrepôtContact),
-    new ChargeurArticle(résolveurDePage, entrepôtArticle),
-    new ChargeurItemCyber(résolveurDePage),
-    new ChargeurFilAriane(),
-  ];
+  const chargeurs: Chargeurs = {
+    itemsCyber: new ChargeurItemsCyber(entrepôtItemsCyber),
+    guidesCatalogue: new ChargeurGuidesCatalogue(entrepotGuide, adaptateurEnvironnement),
+    guide: new ChargeurGuide(résolveurDePage, adaptateurEnvironnement),
+    exigences: new ChargeurExigences(entrepôtExigence),
+    financements: new ChargeurFinancements(résolveurDePage, entrepôtFinancement),
+    contacts: new ChargeurContacts(résolveurDePage, entrepôtContact),
+    article: new ChargeurArticle(résolveurDePage, entrepôtArticle),
+    itemCyber: new ChargeurItemCyber(résolveurDePage),
+  };
 
   return new AdaptateurEnrichissementSvelte(
     adaptateurEnvironnement,
     composantsAutorisés,
     fournisseurDeChemin,
-    new ChargeurItemsCyber(entrepôtItemsCyber),
-    new ChargeurGuidesCatalogue(entrepotGuide, adaptateurEnvironnement),
-    chargeursDeProps,
+    chargeurs,
     rapporteur
   );
 };

@@ -1,4 +1,3 @@
-import { JSDOM } from 'jsdom';
 import { describe, expect, it } from 'vitest';
 
 import { ChargeurContacts } from '@infra/enrichissement/chargementProprietes/chargeurContacts.js';
@@ -21,10 +20,9 @@ describe('Le chargeur de props des contacts', () => {
     ),
     entrepôtContact
   );
-  const dom = new JSDOM('');
 
   it('fournit tous les contacts sur /contacts', async () => {
-    const props = await chargeur.charge(dom, '/contacts');
+    const props = await chargeur.charge('/contacts');
 
     expect(props).toStrictEqual({
       contactsInitiaux: {
@@ -36,12 +34,12 @@ describe('Le chargeur de props des contacts', () => {
   });
 
   it('fournit aussi la région demandée sur /contacts/fr-bre', async () => {
-    const props = await chargeur.charge(dom, '/contacts/fr-bre');
+    const props = await chargeur.charge('/contacts/fr-bre');
 
     expect(props).toMatchObject({ regionInitiale: 'FR-BRE' });
   });
 
   it('ne fournit rien pour une autre page', async () => {
-    expect(await chargeur.charge(dom, '/financements')).toBeUndefined();
+    expect(await chargeur.charge('/financements')).toBeUndefined();
   });
 });

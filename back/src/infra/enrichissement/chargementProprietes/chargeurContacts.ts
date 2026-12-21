@@ -1,5 +1,3 @@
-import { JSDOM } from 'jsdom';
-
 import { EntrepôtContact } from '@metier/contacts/entrepotContact.js';
 
 import { RésolveurDePage } from '../resolveurDePage.js';
@@ -11,7 +9,7 @@ export class ChargeurContacts implements ChargeurDeProps {
     private readonly entrepôtContact: EntrepôtContact
   ) {}
 
-  async charge(_dom: JSDOM, routeDemandée: string) {
+  async charge(routeDemandée: string) {
     if (!routeDemandée.match(/\/contacts(\/[^/]*)?\/?$/)) {
       return;
     }
