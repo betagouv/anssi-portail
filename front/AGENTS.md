@@ -8,7 +8,6 @@ Jekyll static site generator with Svelte components. Builds at deployment time.
 front/
 ├── _includes/       Jekyll includes (partials, components)
 ├── _layouts/        Page layout templates
-├── _data/           Data files (YAML, JSON)
 ├── _plugins/        Jekyll plugins
 ├── _services/       Business logic, helper modules
 ├── _ressources/     Reference docs and static assets
@@ -73,8 +72,6 @@ layout: default
 title: Page Title
 ---
 ```
-
-**Data files:** `_data/` (`.yml`, `.json`) for shared data across pages
 
 **Includes:** Reusable HTML snippets in `_includes/`
 
