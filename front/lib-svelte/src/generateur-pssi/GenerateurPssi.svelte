@@ -21,11 +21,15 @@
   import EtapeObjectifs from './etapes/EtapeObjectifs.svelte';
   import EtapePerimetre from './etapes/EtapePerimetre.svelte';
   import { EtatPssi } from './etat/etatPssi.svelte';
-  import type { NuméroÉtape } from './etat/etatPssi.types';
+  import type { DonnéesPssi, NuméroÉtape } from './etat/etatPssi.types';
+  import { enregistreBrouillon, litBrouillon } from './persistance/stockageBrouillon';
   import { préremplisDepuisProfil } from './preremplissage/preremplisDepuisProfil';
   import { nombreÉtapes, titresÉtapes } from './referentiels/etapes';
 
   const état = new EtatPssi();
+  // La page est montée côté client uniquement : le brouillon peut être lu avant le premier affichage.
+  const brouillonRestauré = litBrouillon();
+  if (brouillonRestauré) état.restaure(brouillonRestauré);
   const rendu = détecteRendu();
 
   const documentPssi = $derived(créeModèleDocument(état.données));
@@ -36,9 +40,10 @@
   let premièreÉtapeAffichée = true;
   let changementDEtapeParApercu = false;
   /** Étape vers laquelle l'aperçu défile : elle ne suit pas les changements d'étape provoqués par l'aperçu lui-même. */
-  let étapeApercu: NuméroÉtape = $state(1);
+  let étapeApercu: NuméroÉtape = $state(état.étape);
 
-  let profilAppliqué = false;
+  // Un brouillon restauré a la priorité : le profil ne sert qu'à démarrer un formulaire neuf.
+  let profilAppliqué = brouillonRestauré !== undefined;
 
   // Une fois le profil chargé, on préremplit le nom et le secteur de l'organisation, sans écraser de saisie.
   $effect(() => {
@@ -52,6 +57,38 @@
       );
     }
   });
+
+  let minuteurSauvegarde: ReturnType<typeof setTimeout> | undefined;
+  let échecEnregistrementSignalé = false;
+  let premierPassageSauvegarde = true;
+
+  const enregistreLaProgression = (données: DonnéesPssi, étape: NuméroÉtape) => {
+    if (enregistreBrouillon(données, étape) || échecEnregistrementSignalé) return;
+    échecEnregistrementSignalé = true;
+    toasterStore.erreur(
+      'Enregistrement impossible',
+      'Vos réponses ne seront pas conservées si vous fermez la page. Téléchargez le document pour ne pas les perdre.'
+    );
+  };
+
+  // La progression est enregistrée peu après la dernière modification, sans rien envoyer au serveur.
+  $effect(() => {
+    const données = $state.snapshot(état.données);
+    const étape = état.étape;
+    if (premierPassageSauvegarde) {
+      premierPassageSauvegarde = false;
+      return;
+    }
+    minuteurSauvegarde = setTimeout(() => enregistreLaProgression(données, étape), 300);
+    return () => clearTimeout(minuteurSauvegarde);
+  });
+
+  /** Évite de perdre les dernières saisies quand la page est fermée avant la fin du délai d'enregistrement. */
+  const enregistreAvantDeQuitter = () => {
+    if (premierPassageSauvegarde || minuteurSauvegarde === undefined) return;
+    clearTimeout(minuteurSauvegarde);
+    enregistreLaProgression($state.snapshot(état.données), état.étape);
+  };
 
   const titreÉtapeSuivante = $derived(
     état.estDernièreÉtape ? '' : titresÉtapes[(état.étape + 1) as keyof typeof titresÉtapes]
@@ -253,6 +290,11 @@
     {téléchargementEnCours}
   />
 {/if}
+
+<svelte:window
+  onpagehide={enregistreAvantDeQuitter}
+  onvisibilitychange={() => document.hidden && enregistreAvantDeQuitter()}
+/>
 
 <Toaster />
 
