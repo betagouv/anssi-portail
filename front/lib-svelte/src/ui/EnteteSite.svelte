@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { DsfrHeader as DsfrHeaderUiKit, DsfrSkipLink } from '@lab-anssi/ui-kit';
+  import DsfrHeaderUiKit from '@lab-anssi/ui-kit/dsfr/DsfrHeader.svelte';
+  import DsfrSkipLink from '@lab-anssi/ui-kit/dsfr/DsfrSkipLink.svelte';
   import type { Component, ComponentProps, Snippet } from 'svelte';
 
   import BadgeAgentAnssi from '@badge-agent-anssi/BadgeAgentAnssi.svelte';

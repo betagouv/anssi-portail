@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrModal } from '@lab-anssi/ui-kit';
+  import DsfrModal from '@lab-anssi/ui-kit/dsfr/DsfrModal.svelte';
 
   import type { ItemCyber } from '../Catalogue.types';
 

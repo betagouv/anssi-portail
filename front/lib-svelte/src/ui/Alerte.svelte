@@ -25,7 +25,7 @@
 </script>
 
 <script lang="ts">
-  import { DsfrAlert } from '@lab-anssi/ui-kit';
+  import DsfrAlert from '@lab-anssi/ui-kit/dsfr/DsfrAlert.svelte';
 
   let { type = 'neutre', estRejetable = false, baliseTitre = 'h3', titre, taille, children }: Props = $props();
 

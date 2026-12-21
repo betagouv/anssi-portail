@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { BandeauPage } from '@lab-anssi/ui-kit';
+  import BandeauPage from '@lab-anssi/ui-kit/composants/BandeauPage.svelte';
   import type { Snippet } from 'svelte';
 
   import { Seo } from '@plateforme/seo';

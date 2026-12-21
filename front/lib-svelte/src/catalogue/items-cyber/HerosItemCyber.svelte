@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { BandeauPage, DsfrBadge } from '@lab-anssi/ui-kit';
+  import BandeauPage from '@lab-anssi/ui-kit/composants/BandeauPage.svelte';
+  import DsfrBadge from '@lab-anssi/ui-kit/dsfr/DsfrBadge.svelte';
   import type { ComponentProps } from 'svelte';
 
   import { decodeEntiteHtml } from '@plateforme/aseptisationDuHtml';

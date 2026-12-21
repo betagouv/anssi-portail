@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrCheckboxesGroup } from '@lab-anssi/ui-kit';
+  import DsfrCheckboxesGroup from '@lab-anssi/ui-kit/dsfr/DsfrCheckboxesGroup.svelte';
 
   type CaseÀCocher = {
     id: string;

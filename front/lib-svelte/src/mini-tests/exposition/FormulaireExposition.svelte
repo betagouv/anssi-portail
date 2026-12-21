@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrRadiosGroup } from '@lab-anssi/ui-kit';
+  import DsfrRadiosGroup from '@lab-anssi/ui-kit/dsfr/DsfrRadiosGroup.svelte';
 
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import { publieRéponseQuestionnaireExposition } from '@passerelles/mini-tests/publicationReponses';

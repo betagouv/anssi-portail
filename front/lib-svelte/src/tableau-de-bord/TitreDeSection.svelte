@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Icone } from '@lab-anssi/ui-kit';
+  import Icone from '@lab-anssi/ui-kit/composants/Icone.svelte';
 
   type Props = {
     libellé: string;

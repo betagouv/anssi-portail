@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrCheckbox } from '@lab-anssi/ui-kit';
+  import DsfrCheckbox from '@lab-anssi/ui-kit/dsfr/DsfrCheckbox.svelte';
   import type { Snippet } from 'svelte';
 
   type Props = {
