@@ -3,7 +3,7 @@
 
   import { chargeGuidesDansLeStore } from '@catalogue/stores/guides/guides.store';
   import { itemsCatalogueEnFavori } from '@catalogue/stores/itemsCatalogueEnFavori';
-  import { profilStore } from '@stores/profil.store';
+  import { profilStore } from '@identification/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import Heros from '@ui/Heros.svelte';
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';

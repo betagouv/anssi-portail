@@ -51,7 +51,6 @@
       "@sante/*": ["./src/sante/*"],
       "@seo/*": ["./src/seo/*"],
       "@statistiques/*": ["./src/statistiques/*"],
-      "@stores/*": ["./src/stores/*"],
       "@tableau-de-bord/*": ["./src/tableau-de-bord/*"],
       "@ui/*": ["./src/ui/*"],
       "@utils/*": ["./src/utils/*"]

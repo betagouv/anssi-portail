@@ -2,7 +2,7 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
-  import { profilStore } from '@stores/profil.store';
+  import { profilStore } from '@identification/profil.store';
   import BadgeBêta from '@ui/BadgeBeta.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Héros from '@ui/Heros.svelte';

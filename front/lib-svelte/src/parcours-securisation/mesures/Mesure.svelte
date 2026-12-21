@@ -3,8 +3,8 @@
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import { profilStore, type Profil } from '@identification/profil.store';
   import CelluleExigenceNis2 from '@nis2/tableaux/CelluleExigenceNis2.svelte';
-  import { profilStore, type Profil } from '@stores/profil.store';
   import Page404 from '@ui/404.svelte';
   import Accordeon from '@ui/Accordeon.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';

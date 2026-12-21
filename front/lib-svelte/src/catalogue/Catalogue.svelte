@@ -2,10 +2,10 @@
   import { onMount, untrack } from 'svelte';
 
   import { Seo } from '@plateforme/seo';
+  import { profilStore } from '@identification/profil.store';
   import ControleSegmente from '@navigation/ControleSegmente.svelte';
   import { creeLeFragmentDeNavigation, type FragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
   import { entréeDePage, texte } from '@seo/donneesStructurees';
-  import { profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import ChampRecherche from '@ui/ChampRecherche.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';

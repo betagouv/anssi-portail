@@ -17,7 +17,7 @@
     type ContactsInitiaux,
     type ContactsRegionaux,
   } from '@contacts/contacts.type';
-  import { profilStore } from '@stores/profil.store';
+  import { profilStore } from '@identification/profil.store';
 
   import TitreDeSection from '../TitreDeSection.svelte';
   import CarteContactTableauDeBord from './CarteContactTableauDeBord.svelte';

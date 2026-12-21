@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { profilStore } from '@stores/profil.store';
+  import { profilStore } from '@identification/profil.store';
   import Lien from '@ui/Lien.svelte';
 </script>
 

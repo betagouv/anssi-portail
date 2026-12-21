@@ -2,7 +2,7 @@
   import DsfrContainer from '@lab-anssi/ui-kit/dsfr/DsfrContainer.svelte';
   import { tick } from 'svelte';
 
-  import { profilChargé, profilStore } from '@stores/profil.store';
+  import { profilChargé, profilStore } from '@identification/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import Etapier from '@ui/Etapier.svelte';
   import Heros from '@ui/Heros.svelte';

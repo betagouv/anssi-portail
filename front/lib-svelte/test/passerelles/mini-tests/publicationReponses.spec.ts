@@ -1,16 +1,16 @@
 import axios from 'axios';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { profilStore } from '@identification/profil.store';
 import {
   publieRéponseQuestionnaireExposition,
   publieRéponseQuestionnaireVraiFaux,
   publieRéponseSimulationRéflexesCyber,
   publieRéponseTestHameçonnage,
 } from '@passerelles/mini-tests/publicationReponses';
-import { profilStore } from '@stores/profil.store';
 
 vi.mock('axios');
-vi.mock('@stores/profil.store', () => ({ profilStore: { utilisateurEstConnecte: vi.fn() } }));
+vi.mock('@identification/profil.store', () => ({ profilStore: { utilisateurEstConnecte: vi.fn() } }));
 
 type Publication = () => Promise<void>;
 

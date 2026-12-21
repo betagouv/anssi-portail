@@ -1,7 +1,7 @@
 <script lang="ts">
   import DsfrContainer from '@lab-anssi/ui-kit/dsfr/DsfrContainer.svelte';
 
-  import { profilStore } from '@stores/profil.store';
+  import { profilStore } from '@identification/profil.store';
   import LienHautDePage from '@ui/LienHautDePage.svelte';
 
   import AutresRessources from './AutresRessources.svelte';

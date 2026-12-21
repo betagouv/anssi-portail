@@ -1,6 +1,6 @@
 <script lang="ts">
   import BadgeOrganisationsAccompagnées from '@demande-aide-mon-aide-cyber/BadgeOrganisationsAccompagnees.svelte';
-  import { profilChargé, profilStore } from '@stores/profil.store';
+  import { profilChargé, profilStore } from '@identification/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import Lien from '@ui/Lien.svelte';
 

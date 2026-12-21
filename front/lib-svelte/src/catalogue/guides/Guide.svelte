@@ -5,9 +5,9 @@
   import { Seo } from '@plateforme/seo';
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import BoutonFavori from '@favoris/BoutonFavori.svelte';
+  import { profilStore } from '@identification/profil.store';
   import { cheminDePage } from '@seo/cheminDePage';
   import { référence, texte, texteSansHtml, urlAbsolue } from '@seo/donneesStructurees';
-  import { profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
