@@ -5,7 +5,7 @@
   import { Seo } from '@plateforme/seo';
   import { fabriqueFilAriane } from '@ui/filAriane';
 
-  import prestataires from '../../../_data/prestataires.json';
+  import { prestataires } from './prestataires';
 
   const titre = 'Prestataires qualifiés et labellisés';
   const propriétésFilAriane = { feuille: titre };
@@ -15,7 +15,7 @@
   donnéesStructurées={() => ({
     type: 'CollectionPage',
     filAriane: propriétésFilAriane,
-    liste: prestataires.map(({ item }) => item),
+    liste: prestataires,
   })}
 />
 
@@ -30,7 +30,7 @@
 
 <dsfr-container class="prestataires-labellises">
   <div class="contenu-section">
-    {#each prestataires as { item, description, domaine } (item.name)}
+    {#each prestataires as { name, url, description, domaine } (name)}
       <DsfrCard
         actionMarkup="a"
         blank
@@ -39,16 +39,16 @@
         enlarge
         hasDescription
         hasDetailEnd
-        href={item.url}
+        href={url}
         markup="h2"
-        title={item.name}
+        title={name}
       />
     {/each}
   </div>
 </dsfr-container>
 
 <style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
+  @use '../../../../assets/styles/responsive' as *;
 
   .prestataires-labellises {
     padding: 48px 0 72px;
