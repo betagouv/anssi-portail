@@ -4,7 +4,9 @@ import { describe, expect, it } from 'vitest';
 
 import { construitPage, type MétadonnéesSeo } from '@seo/donneesStructurees';
 import Seo from '@seo/Seo.svelte';
+import SeoCommun from '@seo/SeoCommun.svelte';
 import SeoPage from '@seo/SeoPage.svelte';
+import SeoSite from '@seo/SeoSite.svelte';
 
 import Article from '../../src/article/Article.svelte';
 import { Article as ModèleArticle } from '../../src/article/article.type';
@@ -58,6 +60,15 @@ const contexte = (route: string) =>
   ]);
 
 describe('Les données structurées rendues côté serveur', () => {
+  it.each([true, false])(
+    'rend le SEO commun avec les données du site selon le type de page (%s)',
+    (avecDonnéesSite) => {
+      const { head } = render(SeoCommun, { props: { avecDonnéesSite }, context: contexte('/partage-cyberdepart') });
+      expect(head).toContain('rel="canonical" href="https://example.test/partage-cyberdepart"');
+      expect(lisScripts(head)).toHaveLength(avecDonnéesSite ? 2 : 0);
+    }
+  );
+
   it.each([
     { environnement: 'production', noindex: false, robots: false },
     { environnement: 'production', noindex: true, robots: true },
@@ -84,6 +95,22 @@ describe('Les données structurées rendues côté serveur', () => {
     expect(head).toContain('name="twitter:image" content="https://example.test/assets/images/banniere.png"');
     expect(head).toContain('name="google-site-verification" content="verification"');
     expect(head.includes('name="robots" content="noindex, nofollow"')).toBe(cas.robots);
+  });
+
+  it('déclare le site et son éditeur avec des identifiants communs à toutes les pages', () => {
+    const données = lisScripts(render(SeoSite, { context: contexte('/guides/guide') }).head);
+    expect(données).toHaveLength(2);
+    expect(données[0]).toMatchObject({
+      '@type': 'GovernmentOrganization',
+      '@id': 'https://example.test/#organization',
+      logo: { url: 'https://example.test/assets/images/logo-anssi.svg' },
+    });
+    expect(données[1]).toMatchObject({
+      '@type': 'WebSite',
+      '@id': 'https://example.test/#website',
+      url: 'https://example.test/',
+      publisher: { '@id': 'https://example.test/#organization' },
+    });
   });
 
   it('sérialise des scripts JSON-LD sans injection de balise', () => {
