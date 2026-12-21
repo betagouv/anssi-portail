@@ -232,26 +232,17 @@ describe('La ressource utilisateur', () => {
       expect(evenement!.suivi?.campagne).toBe('aout_2026');
     });
 
-    it('publie un événement de création de compte avec le parcours complet en destination', async () => {
-      await request(serveur)
-        .post('/api/utilisateurs')
-        .query({ redirectUrl: 'http://mondomaine/parcours-complet' })
-        .send(donneesUtilisateur);
+    it.each([
+      ['http://mondomaine/parcours-complet', 'complet'],
+      ['/parcours-complet?pageSource=accueil#suite', 'complet'],
+      ['http://mondomaine/modules/1', 'allégé'],
+      ['/modules/1?campagne=test', 'allégé'],
+    ])('déduit de %s le parcours %s à la création du compte', async (redirectUrl, parcours) => {
+      await request(serveur).post('/api/utilisateurs').query({ redirectUrl }).send(donneesUtilisateur);
 
       const evenement = busEvenements.recupereEvenement(CompteCree);
 
-      expect(evenement!.suivi?.parcoursDestination).toBe('complet');
-    });
-
-    it('publie un événement de création de compte avec le parcours basique en destination', async () => {
-      await request(serveur)
-        .post('/api/utilisateurs')
-        .query({ redirectUrl: 'http://mondomaine/modules/1' })
-        .send(donneesUtilisateur);
-
-      const evenement = busEvenements.recupereEvenement(CompteCree);
-
-      expect(evenement!.suivi?.parcoursDestination).toBe('allégé');
+      expect(evenement!.suivi?.parcoursDestination).toBe(parcours);
     });
 
     it('publie un événement de création de compte avec la source', async () => {
