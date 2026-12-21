@@ -23,6 +23,16 @@ export class EtatPssi {
     return this.étape === nombreÉtapes;
   }
 
+  restaure(brouillon: { données: DonnéesPssi; étape: NuméroÉtape }) {
+    this.données = brouillon.données;
+    this.étape = brouillon.étape;
+  }
+
+  réinitialise() {
+    this.données = créeDonnéesInitiales();
+    this.étape = 1;
+  }
+
   vaÀLÉtape(étape: number) {
     this.étape = Math.min(nombreÉtapes, Math.max(1, étape)) as NuméroÉtape;
   }
