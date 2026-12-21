@@ -1,5 +1,6 @@
 <script lang="ts">
   import { DsfrNavigation } from '@lab-anssi/ui-kit';
+  import type { ComponentProps } from 'svelte';
 
   import { creeLienContactsUtiles } from '@contacts/contacts';
   import { cheminDePage } from '@seo/cheminDePage';
@@ -27,7 +28,7 @@
         : '/parcours-complet'
   );
   const lienParcoursSécurisation = $derived(estConnecte() ? lienParcoursUtilisateur : '/parcours-securisation');
-  const menu = $derived([
+  const menu = $derived<ComponentProps<typeof DsfrNavigation>['items']>([
     ...(rendu.estPlusPetitQueBureau ? [itemDeMenu('Accueil', '/', cheminRelatif === '/')] : []),
 
     itemDeMenu(
