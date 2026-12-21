@@ -1,32 +1,32 @@
 import { describe, expect, it } from 'vitest';
 
-import { estUrlRedirectionApresConnexionAutorisee } from '@api/routesPagesConnectees.js';
+import { destinationAprèsConnexion } from '@api/routesPagesConnectees.js';
 
 describe("L'URL de redirection après connexion", () => {
   it('autorise les pages connectées fixes', () => {
-    expect(estUrlRedirectionApresConnexionAutorisee('/ma-maturite')).toBe(true);
-    expect(estUrlRedirectionApresConnexionAutorisee('/parcours-complet')).toBe(true);
-    expect(estUrlRedirectionApresConnexionAutorisee('/favoris')).toBe(true);
-    expect(estUrlRedirectionApresConnexionAutorisee('/generateur-pssi')).toBe(true);
+    expect(destinationAprèsConnexion('/ma-maturite')).toBe('/ma-maturite');
+    expect(destinationAprèsConnexion('/parcours-complet')).toBe('/parcours-complet');
+    expect(destinationAprèsConnexion('/favoris')).toBe('/favoris');
+    expect(destinationAprèsConnexion('/generateur-pssi')).toBe('/generateur-pssi');
   });
 
   it('autorise les pages connectées fixes avec paramètres et fragment', () => {
-    expect(estUrlRedirectionApresConnexionAutorisee('/favoris?tri=recent#liste')).toBe(true);
+    expect(destinationAprèsConnexion('/favoris?tri=recent#liste')).toBe('/favoris?tri=recent#liste');
   });
 
   it('autorise les pages connectées dynamiques', () => {
-    expect(estUrlRedirectionApresConnexionAutorisee('/modules/42')).toBe(true);
-    expect(estUrlRedirectionApresConnexionAutorisee('/mesures/une-mesure/')).toBe(true);
+    expect(destinationAprèsConnexion('/modules/42')).toBe('/modules/42');
+    expect(destinationAprèsConnexion('/mesures/une-mesure/')).toBe('/mesures/une-mesure/');
   });
 
   it('interdit une page publique', () => {
-    expect(estUrlRedirectionApresConnexionAutorisee('/catalogue')).toBe(false);
-    expect(estUrlRedirectionApresConnexionAutorisee('/?')).toBe(false);
+    expect(destinationAprèsConnexion('/catalogue')).toBeUndefined();
+    expect(destinationAprèsConnexion('/?')).toBeUndefined();
   });
 
   it('interdit les URL externes', () => {
-    expect(estUrlRedirectionApresConnexionAutorisee('https://example.com/favoris')).toBe(false);
-    expect(estUrlRedirectionApresConnexionAutorisee('//example.com/favoris')).toBe(false);
-    expect(estUrlRedirectionApresConnexionAutorisee('javascript:alert(1)')).toBe(false);
+    expect(destinationAprèsConnexion('https://example.com/favoris')).toBeUndefined();
+    expect(destinationAprèsConnexion('//example.com/favoris')).toBeUndefined();
+    expect(destinationAprèsConnexion('javascript:alert(1)')).toBeUndefined();
   });
 });
