@@ -75,6 +75,7 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
     police: (nomDePolice: string) => join(process.cwd(), '..', 'front', 'assets', 'fonts', nomDePolice),
     assets: () => ressourceFactice(),
     client: () => ressourceFactice(),
+    composantSvelteCompilé: (_nom: string) => ressourceFactice(),
     robotsTxt: () => ressourceFactice(),
     llmsTxt: () => ressourceFactice(),
     favicon: () => ressourceFactice(),
@@ -158,7 +159,6 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
     page404: () => ressourceFactice(),
     pageMaintenance: () => ressourceFactice(),
     page: (_nom: string) => ressourceFactice(),
-    composantSvelteCompilé: (_nom: string) => ressourceFactice(),
   },
 };
 
