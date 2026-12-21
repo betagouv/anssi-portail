@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { derived, writable } from 'svelte/store';
 
-import { profilStore } from './profil.store';
+import { profilStore } from '@stores/profil.store';
 
 export type ListeFavoris = string[];
 
