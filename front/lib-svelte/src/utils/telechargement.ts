@@ -1,7 +1,6 @@
 const délaiAvantLibérationEnMs = 10_000;
 
-/** Propose un fichier généré dans le navigateur au téléchargement. */
-export const téléchargeFichier = (octets: Uint8Array, nom: string, type: string) => {
+export const téléchargeFichierDansNavigateur = (octets: Uint8Array, nom: string, type: string) => {
   const adresse = URL.createObjectURL(new Blob([new Uint8Array(octets)], { type }));
   const lien = document.createElement('a');
   lien.href = adresse;

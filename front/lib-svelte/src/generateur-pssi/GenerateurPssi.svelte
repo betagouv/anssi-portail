@@ -77,8 +77,12 @@
     téléchargementEnCours = true;
     try {
       const { créeDocx, nomFichierDocx, typeMimeDocx } = await import('./docx/genereDocx');
-      const { téléchargeFichier } = await import('./docx/telechargement');
-      téléchargeFichier(créeDocx(état.données), nomFichierDocx(état.données.organisation.nom), typeMimeDocx);
+      const { téléchargeFichierDansNavigateur } = await import('../utils/telechargement');
+      téléchargeFichierDansNavigateur(
+        créeDocx(état.données),
+        nomFichierDocx(état.données.organisation.nom),
+        typeMimeDocx
+      );
       toasterStore.succes(
         'PSSI téléchargée',
         'Le document Word reste modifiable. Les éléments non renseignés apparaissent en orange.'
