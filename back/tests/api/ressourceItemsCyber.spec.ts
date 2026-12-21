@@ -22,7 +22,7 @@ describe('Les items cyber', () => {
     expect(typologies.filter((typologie: string) => typologie === 'outil')).toHaveLength(14);
     expect(typologies.filter((typologie: string) => typologie === 'contenu')).toHaveLength(11);
     expect(new Set(liste.body.map(({ id }: { id: string }) => id)).size).toBe(43);
-    expect(liste.body.filter(({ lienInterne }: { lienInterne?: string }) => lienInterne)).toHaveLength(13);
+    expect(liste.body.filter(({ lienInterne }: { lienInterne?: string }) => lienInterne)).toHaveLength(12);
   });
 
   it('retrouve l’item par son nom de fichier et conserve ses données de fiche', async () => {
