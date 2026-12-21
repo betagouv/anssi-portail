@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { construitPage, type MétadonnéesSeo } from '@seo/donneesStructurees';
 import Seo from '@seo/Seo.svelte';
+import SeoPage from '@seo/SeoPage.svelte';
 
 import Article from '../../src/article/Article.svelte';
 import { Article as ModèleArticle } from '../../src/article/article.type';
@@ -57,6 +58,34 @@ const contexte = (route: string) =>
   ]);
 
 describe('Les données structurées rendues côté serveur', () => {
+  it.each([
+    { environnement: 'production', noindex: false, robots: false },
+    { environnement: 'production', noindex: true, robots: true },
+    { environnement: 'demo', noindex: false, robots: true },
+  ])('rend les métadonnées communes et respecte les règles d’indexation ($environnement, $noindex)', (cas) => {
+    const { head } = render(SeoPage, {
+      context: new Map([
+        [
+          'seo',
+          {
+            ...métadonnées('/partage-cyberdepart'),
+            titre: 'Titre & partage',
+            image: '/assets/images/banniere.png',
+            verificationGoogle: 'verification',
+            environnement: cas.environnement,
+            noindex: cas.noindex,
+          },
+        ],
+      ]),
+    });
+    expect(head).toContain('<title>Titre &amp; partage</title>');
+    expect(head).toContain('rel="canonical" href="https://example.test/partage-cyberdepart"');
+    expect(head).toContain('property="og:image" content="https://example.test/assets/images/banniere.png"');
+    expect(head).toContain('name="twitter:image" content="https://example.test/assets/images/banniere.png"');
+    expect(head).toContain('name="google-site-verification" content="verification"');
+    expect(head.includes('name="robots" content="noindex, nofollow"')).toBe(cas.robots);
+  });
+
   it('sérialise des scripts JSON-LD sans injection de balise', () => {
     const définition = {
       type: 'WebPage',

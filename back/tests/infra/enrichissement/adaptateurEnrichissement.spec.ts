@@ -54,6 +54,25 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     expect(rapporteur.erreur).toHaveBeenCalledExactlyOnceWith(erreur, "Erreur lors de l'injection svelte");
   });
 
+  it('conserve le head rendu côté serveur si le chargement des données de page échoue', async () => {
+    const composant = compile('<svelte:head><meta name="test-seo" content="site" /></svelte:head>', {
+      generate: 'server',
+    }).js.code.replace(/from '(svelte[^']*)'/g, (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom)));
+    vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+      'data:text/javascript,' + encodeURIComponent(composant)
+    );
+    vi.spyOn(entrepôtGuide, 'tous').mockRejectedValue(new Error('lecture impossible'));
+    const contenu = '<html><head><template id="seo-commun"></template></head><body>Contenu original</body></html>';
+
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(contenu, '/guides/test');
+    const { document } = new JSDOM(rendu).window;
+
+    expect(document.head.querySelector('meta[name="test-seo"]')?.getAttribute('content')).toBe('site');
+    expect(document.getElementById('seo-commun')).toBeNull();
+    expect(document.body.textContent).toBe('Contenu original');
+    expect(rapporteur.erreur).toHaveBeenCalledOnce();
+  });
+
   it('transmet au navigateur les mêmes props que celles du rendu serveur', async () => {
     await entrepôtGuide.ajoute(guideDevsecops());
     const chargeur = new ChargeurRessourcesCyber(entrepôtItemsCyber, entrepôtGuide, fauxAdaptateurEnvironnement);
@@ -115,6 +134,39 @@ describe("L'adaptateur qui enrichie le html servi", () => {
 
       expect(rendu).toMatch(/<title>titre<\/title>/);
     });
+  });
+
+  it('construit le contexte SEO à partir des données de page sans lire les balises de métadonnées', async () => {
+    const composant = `
+      <script>
+        import { getContext } from 'svelte';
+        const { url, titre, description, noindex } = getContext('seo');
+      </script>
+      <svelte:head>
+        <title>{titre}</title>
+        <link rel="canonical" href={url.href} />
+        <meta name="description" content={description} />
+        {#if noindex}<meta name="robots" content="noindex, nofollow" />{/if}
+      </svelte:head>`;
+    const module = compile(composant, { generate: 'server' }).js.code.replace(
+      /from '(svelte[^']*)'/g,
+      (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom))
+    );
+    vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+      'data:text/javascript,' + encodeURIComponent(module)
+    );
+    const html = `<html><head><template id="seo-commun" data-chemin="/guides/" data-url-base="https://example.test" data-titre="Guides &amp; ressources" data-description="Description" data-noindex="true"></template></head><body></body></html>`;
+
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, '/guides/test?utm_source=exemple');
+    const { document } = new JSDOM(rendu).window;
+
+    expect(document.title).toBe('Guides & ressources');
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://example.test/guides'
+    );
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('Description');
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
+    expect(document.getElementById('seo-commun')).toBeNull();
   });
 
   it.each([true, false])(

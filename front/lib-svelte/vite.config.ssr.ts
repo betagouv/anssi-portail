@@ -8,6 +8,7 @@ import { retireCustomElementUiKit } from './src/utils/retireCustomElementUiKit.p
 
 const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
   input: {
+    'seo-commun': 'src/seo/SeoPage.svelte',
     'a-propos': 'src/pages-statiques/APropos.svelte',
     accessibilite: 'src/pages-statiques/Accessibilite.svelte',
     securite: 'src/pages-statiques/Securite.svelte',
