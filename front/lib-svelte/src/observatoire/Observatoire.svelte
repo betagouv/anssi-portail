@@ -1,10 +1,8 @@
 <script lang="ts">
+  import axios from 'axios';
   import { onMount } from 'svelte';
 
-  import '@graphiques/dsfrChart';
-
-  import axios from 'axios';
-
+  import { Seo } from '@plateforme/seo';
   import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
   import {
     récupèreDonnéesObservatoire,
@@ -61,6 +59,8 @@
     chargeLesRéférentiels().catch(() => {});
   });
 </script>
+
+<Seo donnéesStructurées={() => ({ type: 'WebPage' })} />
 
 <header class="bandeau">
   <dsfr-container>
