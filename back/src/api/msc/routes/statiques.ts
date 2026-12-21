@@ -41,7 +41,6 @@ const routesStatiquesIndexables = [
 ];
 
 const routesStatiquesHorsSitemap = [
-  'apres-authentification',
   'creation-compte',
   'resultats-session-groupe',
   'sante',

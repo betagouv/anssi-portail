@@ -7,6 +7,7 @@ import { UtilisateurConnecte } from '@bus/evenements/utilisateurConnecte.js';
 import { ConfigurationServeur } from '../configurationServeur.js';
 import { erreurAuthentificationTropFaible } from '../erreurs.js';
 import { filetRouteAsynchrone } from '../middlewares/middleware.js';
+import { destinationAprèsConnexion } from '../routesPagesConnectees.js';
 import { corpsVide, valideCorpsRequete } from '../zod.js';
 import { garantitUnMFA } from './acr.js';
 
@@ -39,16 +40,24 @@ const ressourceApresAuthentificationOIDC = ({
 
         const emailHache = adaptateurHachage.hache(email);
         const utilisateurExiste = await entrepotUtilisateur.existe(emailHache);
+        const destination = destinationAprèsConnexion(requete.cookies.AgentConnectInfo.urlRedirection);
         if (!utilisateurExiste) {
           const token = adaptateurJWT.genereToken(informationsUtilisateur);
-          reponse.redirect(`/creation-compte?token=${token}`);
+          const paramètres = new URLSearchParams({ token });
+          if (destination) paramètres.set('urlRedirection', destination);
+          reponse.redirect('/creation-compte?' + paramètres);
           return;
         }
 
         requete.session = { ...requete.session, ...informationsUtilisateur, connexionAvecMFA };
         requete.session.token = adaptateurJWT.genereToken({ email });
         requete.session.AgentConnectIdToken = idToken;
-        await reponse.envoieFichierEnrichi(fournisseurChemin.jekyll.page('apres-authentification'));
+        // Après le retour de ProConnect, une 302 ne transmettrait pas le cookie de session SameSite=Strict.
+        reponse
+          .type('html')
+          .set('X-Robots-Tag', 'noindex, nofollow')
+          .set('Refresh', '0; url=' + (destination ?? '/tableau-de-bord'))
+          .send('');
 
         await busEvenements.publie(new UtilisateurConnecte(emailHache, connexionAvecMFA));
       } catch {

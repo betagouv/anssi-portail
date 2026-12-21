@@ -1,21 +1,30 @@
 <script lang="ts">
   import DsfrConnect from '@lab-anssi/ui-kit/dsfr/DsfrConnect.svelte';
-  import type { Snippet } from 'svelte';
+  import { getContext, onMount, type Snippet } from 'svelte';
 
   import IllustrationConnexionInscription from './IllustrationConnexionInscription.svelte';
+  import { destinationAvecSuivi, lienConnexionOIDC, paramètresRedirection } from './redirectionConnexion';
 
-  const { children, alternative }: { children: Snippet; alternative: Snippet } = $props();
+  const { children, alternative }: { children: Snippet; alternative: Snippet<[string]> } = $props();
+
+  const destination = getContext<URL>('location').searchParams.get('urlRedirection');
+  const paramètres = paramètresRedirection(destination);
+  let lienConnexion = $state(lienConnexionOIDC(destination));
+
+  onMount(() => {
+    if (destination) lienConnexion = lienConnexionOIDC(destinationAvecSuivi(destination, window.location.origin));
+  });
 </script>
 
 <div class="dsfr-container connexion">
   <div class="contenu-section">
     <div class="contenu-principal">
       {@render children()}
-      <DsfrConnect href="/oidc/connexion" />
-      <div class="alternative">{@render alternative()}</div>
+      <DsfrConnect href={lienConnexion} />
+      <div class="alternative">{@render alternative(paramètres)}</div>
     </div>
     <div class="contenu-secondaire">
-      <IllustrationConnexionInscription />
+      <IllustrationConnexionInscription {destination} />
     </div>
   </div>
 </div>

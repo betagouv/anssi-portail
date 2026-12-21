@@ -1,9 +1,10 @@
 <script lang="ts">
   import { BandeauPage } from '@lab-anssi/ui-kit';
   import axios from 'axios';
-  import { onMount } from 'svelte';
+  import { getContext, onMount } from 'svelte';
 
   import { Seo } from '@plateforme/seo';
+  import { lienConnexionOIDC } from '@connexion/redirectionConnexion';
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
@@ -33,13 +34,13 @@
   let domaineDeSpécialitéEnErreur = $state<boolean>(false);
   let cguEnErreur = $state<boolean>(false);
 
-  let token: string | undefined = $state();
-  const redirectUrl = stockageDeSession.getItem('pagePostConnexion');
+  const { searchParams } = getContext<URL>('location');
+  const token = searchParams.get('token') ?? undefined;
+  const redirectUrl = searchParams.get('urlRedirection');
   const pageSource = stockageDeSession.getItem('pageSource');
   const campagne = stockageDeSession.getItem('campagne');
 
   onMount(async () => {
-    token = new URLSearchParams(window.location.search).get('token') ?? undefined;
     try {
       informationsProfessionnelles = (
         await axios.get<InformationsProfessionnelles>(`/api/informations-creation-compte?token=${token}`)
@@ -97,7 +98,7 @@
           },
           { params: { redirectUrl, pageSource, campagne } }
         );
-        window.location.href = '/oidc/connexion';
+        window.location.href = lienConnexionOIDC(redirectUrl);
       } catch {
         estEnErreur = true;
         enCoursEnvoi = false;
