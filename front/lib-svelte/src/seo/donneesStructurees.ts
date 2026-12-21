@@ -38,6 +38,14 @@ export const texte = (valeur: string) => decodeHTML(valeur).replace(/\s+/g, ' ')
 
 export const texteSansHtml = (valeur: string) => texte(sansHtml(valeur));
 
+export const sérialiseScriptsJsonLd = (données: Record<string, unknown>[]) =>
+  données
+    .map((donnée) => {
+      const json = JSON.stringify({ '@context': 'https://schema.org', ...donnée }).replaceAll('<', '\\u003c');
+      return '<script type="application/ld+json">' + json + '</script>';
+    })
+    .join('\n');
+
 export const urlAbsolue = (href: string | undefined, url?: URL) => {
   if (!href) return;
   const destination = URL.parse(href, url);
