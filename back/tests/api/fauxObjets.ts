@@ -73,6 +73,9 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
   front: {
     sitemapXml: () => '',
     police: (nomDePolice: string) => join(process.cwd(), '..', 'front', 'assets', 'fonts', nomDePolice),
+    robotsTxt: () => ressourceFactice(),
+    llmsTxt: () => ressourceFactice(),
+    favicon: () => ressourceFactice(),
   },
   back: {
     csvNis2Simulateur: () =>
@@ -152,14 +155,11 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
     page403: () => ressourceFactice(),
     page404: () => ressourceFactice(),
     pageMaintenance: () => ressourceFactice(),
-    robotsTxt: () => ressourceFactice(),
-    llmsTxt: () => ressourceFactice(),
     page: (_nom: string) => ressourceFactice(),
     composantSvelteCompilé: (_nom: string) => ressourceFactice(),
 
     assets: () => ressourceFactice(),
     libSvelte: () => ressourceFactice(),
-    favicon: () => ressourceFactice(),
   },
 };
 

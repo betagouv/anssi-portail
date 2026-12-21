@@ -14,6 +14,9 @@ export interface FournisseurChemin {
   front: {
     sitemapXml: () => string;
     police: (nomDePolice: string) => string;
+    robotsTxt: () => string;
+    llmsTxt: () => string;
+    favicon: () => string;
   };
   back: {
     csvNis2Simulateur: () => string;
@@ -40,15 +43,12 @@ export interface FournisseurChemin {
     page403: () => string;
     page404: () => string;
     pageMaintenance: () => string;
-    robotsTxt: () => string;
-    llmsTxt: () => string;
 
     page: (nom: string) => string;
     composantSvelteCompilé: (nom: string) => string;
 
     assets: () => string;
     libSvelte: () => string;
-    favicon: () => string;
   };
 }
 
@@ -77,6 +77,7 @@ const construisCheminVersArtefactJekyll = (...morceauxChemin: string[]): string 
   return chemin;
 };
 
+const cheminFront = (...paths: string[]) => join(process.cwd(), 'front', ...paths);
 const cheminBackDepuisSrc = (...paths: string[]) => join(process.cwd(), 'back', 'src', ...paths);
 const cheminBackDepuisApi = (...paths: string[]) => cheminBackDepuisSrc('api', ...paths);
 const cheminBackDepuisMesures = (...paths: string[]) => cheminBackDepuisApi('mesures', ...paths);
@@ -84,8 +85,11 @@ const cheminBackDepuisOutils = (...paths: string[]) => cheminBackDepuisApi('outi
 
 export const fournisseurChemin: FournisseurChemin = {
   front: {
-    sitemapXml: () => join(process.cwd(), 'front', 'assets', 'sitemap.xml'),
-    police: (nomDePolice: string) => join(process.cwd(), 'front', 'assets', 'fonts', nomDePolice),
+    sitemapXml: () => cheminFront('assets', 'sitemap.xml'),
+    police: (nomDePolice: string) => cheminFront('assets', 'fonts', nomDePolice),
+    robotsTxt: () => cheminFront('robots.txt'),
+    llmsTxt: () => cheminFront('llms.txt'),
+    favicon: () => cheminFront('favicon.ico'),
   },
   back: {
     csvNis2Simulateur: () =>
@@ -122,8 +126,6 @@ export const fournisseurChemin: FournisseurChemin = {
     page403: () => construisCheminVersArtefactJekyll('403.html'),
     page404: () => construisCheminVersArtefactJekyll('404.html'),
     pageMaintenance: () => construisCheminVersArtefactJekyll('maintenance.html'),
-    robotsTxt: () => construisCheminVersArtefactJekyll('robots.txt'),
-    llmsTxt: () => construisCheminVersArtefactJekyll('llms.txt'),
 
     page: (nom: string) => construisCheminVersArtefactJekyll(nom, 'index.html'),
     composantSvelteCompilé: (nom: string) =>
@@ -131,7 +133,6 @@ export const fournisseurChemin: FournisseurChemin = {
 
     assets: () => construisCheminVersArtefactJekyll('assets'),
     libSvelte: () => construisCheminVersArtefactJekyll('lib-svelte'),
-    favicon: () => construisCheminVersArtefactJekyll('favicon.ico'),
   },
 };
 

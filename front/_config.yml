@@ -5,6 +5,9 @@ plugins:
 include:
   - '_commonjsHelpers-*.js'
 exclude:
+  - robots.txt
+  - llms.txt
+  - favicon.ico
   - README.md
   - lib-svelte/.vscode/
   - lib-svelte/node_modules/
