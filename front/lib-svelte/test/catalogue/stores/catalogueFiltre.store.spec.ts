@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { BesoinCyber, DroitAcces, Source, Typologie } from '@catalogue/Catalogue.types';
 import { catalogueStore } from '@catalogue/stores/catalogue.store';
 import { catalogueFiltre } from '@catalogue/stores/catalogueFiltre.store';
-import { limitationRecherche } from '@catalogue/stores/limitationRecherche';
 import { rechercheParBesoin } from '@catalogue/stores/rechercheParBesoin.store';
 import { rechercheParDroitAcces } from '@catalogue/stores/rechercheParDroitAcces.store';
 import { rechercheParSource } from '@catalogue/stores/rechercheParSource.store';
@@ -19,7 +18,6 @@ describe('Le store du catalogue filtré', () => {
     rechercheParDroitAcces.set([]);
     rechercheParTypologie.set([]);
     rechercheParSource.set([]);
-    limitationRecherche.set(0);
   });
 
   describe("sur application d'un filtre de besoin", () => {
@@ -104,17 +102,6 @@ describe('Le store du catalogue filtré', () => {
       const { resultats } = get(catalogueFiltre);
 
       expect(resultats.length).toBe(2);
-    });
-  });
-
-  describe('sur limitation du nombre de résultats', () => {
-    it('ne conserve que les x premiers éléments', () => {
-      catalogueStore.initialise([mss(), demainSpecialisteCyber()]);
-      limitationRecherche.set(1);
-
-      const { resultats } = get(catalogueFiltre);
-
-      expect(resultats.length).toBe(1);
     });
   });
 
