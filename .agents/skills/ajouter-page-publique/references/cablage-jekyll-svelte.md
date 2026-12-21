@@ -8,7 +8,7 @@ Créer `front/pages/<nom>.html` :
 ---
 layout: defaut
 permalink: /ma-nouvelle-page/
-titreHtml: 'Titre de la page | MesServicesCyber'
+titre: 'Titre de la page'
 ---
 
 {% include composant-svelte.html id="ma-nouvelle-page" %}

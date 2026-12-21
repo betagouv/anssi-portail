@@ -5,6 +5,7 @@
     construitPage,
     sérialiseScriptsJsonLd,
     texte,
+    titreAvecNomDuSite,
     urlAbsolue,
     type MétadonnéesSeo,
     type PropriétésSeo,
@@ -14,14 +15,14 @@
   const contexte = getContext<MétadonnéesSeo | undefined>('seo');
   const location = getContext<URL | undefined>('location');
   const urlCanonique = $derived(cheminCanonique ? urlAbsolue(cheminCanonique, contexte?.url ?? location) : undefined);
-  const titreComplet = $derived(titre ? texte(titre) + ' | MesServicesCyber' : undefined);
+  const titreComplet = $derived(titre ? titreAvecNomDuSite(texte(titre)) : undefined);
   const descriptionSeo = $derived(description ? texte(description) : undefined);
   const métadonnées = $derived(
     contexte
       ? {
           ...contexte,
           url: urlCanonique ? new URL(urlCanonique) : contexte.url,
-          titre: titreComplet ?? contexte.titre,
+          titre: titre ? texte(titre) : contexte.titre,
           description: descriptionSeo ?? contexte.description,
         }
       : undefined

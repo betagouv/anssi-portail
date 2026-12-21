@@ -48,6 +48,8 @@ export const texte = (valeur: string) => decodeHTML(valeur).replace(/\s+/g, ' ')
 
 export const texteSansHtml = (valeur: string) => texte(sansHtml(valeur));
 
+export const titreAvecNomDuSite = (titre: string) => (titre ? `${titre} | MesServicesCyber` : '');
+
 export const sérialiseScriptsJsonLd = (données: Record<string, unknown>[]) =>
   données
     .map((donnée) => {
@@ -98,7 +100,7 @@ const construitFilAriane = (url: URL, filAriane: PropriétésFilAriane): Donnée
 
 export const construitPage = (contexte: MétadonnéesSeo, options: DéfinitionDePage): DonnéesLiéesJson[] => {
   const { url, titre, description, langue } = contexte;
-  const name = texte(titre.replace(/\s*\| MesServicesCyber$/, ''));
+  const name = texte(titre);
   const site = référence(url, 'website', '/');
   const filAriane = options.filAriane ? construitFilAriane(url, options.filAriane) : undefined;
   const page: DonnéesLiéesJsonPage = {
