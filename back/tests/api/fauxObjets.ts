@@ -73,6 +73,8 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
   front: {
     sitemapXml: () => '',
     police: (nomDePolice: string) => join(process.cwd(), '..', 'front', 'assets', 'fonts', nomDePolice),
+    assets: () => ressourceFactice(),
+    client: () => ressourceFactice(),
     robotsTxt: () => ressourceFactice(),
     llmsTxt: () => ressourceFactice(),
     favicon: () => ressourceFactice(),
@@ -157,9 +159,6 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
     pageMaintenance: () => ressourceFactice(),
     page: (_nom: string) => ressourceFactice(),
     composantSvelteCompilé: (_nom: string) => ressourceFactice(),
-
-    assets: () => ressourceFactice(),
-    libSvelte: () => ressourceFactice(),
   },
 };
 
