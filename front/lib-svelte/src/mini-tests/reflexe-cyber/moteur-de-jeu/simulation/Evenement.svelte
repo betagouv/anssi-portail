@@ -54,12 +54,6 @@
     choixEnCours = !actionsMasquées && statutRéflexe === 'en attente';
   });
 
-  const passeÉvènementSuivant = () => {
-    statutRéflexe = 'en attente';
-    actionsMasquées = true;
-    surÉvènementSuivant();
-  };
-
   const aLaisséPasserLeTemps = () => {
     statutRéflexe = 'temps écoulé';
     surTempsÉcoulé();
@@ -155,7 +149,7 @@
 <div class="contexte">
   <div class="titre">
     <dsfr-tag label={évènement.heure} type="default" size="md" has-icon icon="time-fill"></dsfr-tag>
-    <h2 class="fr-h3" id="titre-evenement">{évènement.titre}</h2>
+    <h2 class="fr-h3">{évènement.titre}</h2>
   </div>
   {#key évènement}
     <div
@@ -230,7 +224,7 @@
     <Bouton
       libelle={dernierÉvènement ? 'Obtenir mon résultat' : 'Événement suivant'}
       taille="md"
-      surClic={passeÉvènementSuivant}
+      surClic={surÉvènementSuivant}
     />
   {/if}
 {/if}
