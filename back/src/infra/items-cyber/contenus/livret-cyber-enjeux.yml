@@ -1,6 +1,4 @@
 nom: Fiches formation
-besoins:
-  - SE_FORMER
 titreHtml: Fiches formation
 description: Découvrir les enjeux de la cybersécurité
 illustration: livret-cyber-enjeux/livret-cyber-enjeux.avif

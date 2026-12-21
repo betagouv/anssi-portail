@@ -1,6 +1,4 @@
 nom: Rapports sur la menace
-besoins:
-  - REAGIR
 titreHtml: Rapports sur la menace
 description: Connaître l'état de la menace
 illustration: rapport-menace/rapport-menace.avif

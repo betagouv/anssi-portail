@@ -15,17 +15,18 @@
   import IllustrationPasDeResultatDeRecherche from '@ui/IllustrationPasDeResultatDeRecherche.svelte';
 
   import CarteItem from './CarteItem.svelte';
-  import { BesoinCyber, DroitAcces, Source, Typologie, type ItemCyber } from './Catalogue.types';
+  import { BesoinCyber, DroitAcces, Source, Typologie } from './Catalogue.types';
   import EncartParcoursAllégé from './EncartParcoursAllege.svelte';
   import FiltreAccessibilite from './FiltreAccessibilite.svelte';
   import FiltreBesoin from './FiltreBesoin.svelte';
   import FiltreSource from './FiltreSource.svelte';
   import FiltreTypologie from './FiltreTypologie.svelte';
-  import { CollectionGuide, Langue, type Guide } from './Guide.types';
+  import { CollectionGuide, Langue } from './Guide.types';
   import FiltreCollection from './guides/FiltreCollection.svelte';
   import FiltreLangue from './guides/FiltreLangue.svelte';
   import { guidePourCarteItem } from './guides/guide';
   import InciteASAbonner from './guides/InciteASAbonner.svelte';
+  import type { PropsRessourcesCyber } from './lisPropsRessourcesCyber';
   import { catalogueStore } from './stores/catalogue.store';
   import { catalogueFiltre } from './stores/catalogueFiltre.store';
   import { chargeGuidesDansLeStore, guidesStore } from './stores/guides/guides.store';
@@ -39,21 +40,11 @@
   import { recherches } from './stores/recherches.store';
   import { rechercheTextuelle } from './stores/rechercheTextuelle.store';
 
-  type Props = {
-    itemsCyber?: ItemCyber[];
-    guides?: Guide[];
-  };
-
-  let { itemsCyber, guides }: Props = $props();
-  const itemsCyberInitiaux = untrack(() => itemsCyber);
-  const guidesInitiaux = untrack(() => guides);
-
-  if (itemsCyberInitiaux) {
-    catalogueStore.initialise(itemsCyberInitiaux);
-  }
-  if (guidesInitiaux) {
-    guidesStore.initialise(guidesInitiaux.map(guidePourCarteItem));
-  }
+  let { itemsCyber, guides, ordreParBesoin }: PropsRessourcesCyber = $props();
+  untrack(() => {
+    catalogueStore.initialise(itemsCyber, ordreParBesoin);
+    guidesStore.initialise(guides.map(guidePourCarteItem));
+  });
 
   const idsCollectionsGuide: Record<CollectionGuide, string> = {
     [CollectionGuide.LES_ESSENTIELS]: 'essentiels',
@@ -143,8 +134,8 @@
       type: 'CollectionPage',
       filAriane: propriétésFilAriane,
       liste: [
-        ...(guides ?? []).map((guide) => entréeDePage(url, guide.nom, '/guides/' + guide.id)),
-        ...(itemsCyber ?? []).map((item) =>
+        ...guides.map((guide) => entréeDePage(url, guide.nom, '/guides/' + guide.id)),
+        ...itemsCyber.map((item) =>
           item.contenuHtml !== undefined
             ? entréeDePage(url, item.nom, item.id)
             : { name: texte(item.nom), url: item.lienExterne }

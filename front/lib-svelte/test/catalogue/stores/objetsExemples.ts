@@ -3,7 +3,6 @@ import { CollectionGuide, type Guide } from '@catalogue/Guide.types';
 
 export const mss = (): ItemCyber => ({
   type: 'ItemCyber',
-  besoins: [BesoinCyber.SECURISER],
   titreHtml: 'Fiche cyber',
   modifiéLe: '2025-01-01',
   id: '/services/mss',
@@ -19,7 +18,6 @@ export const mss = (): ItemCyber => ({
 
 export const demainSpecialisteCyber = (): ItemCyber => ({
   type: 'ItemCyber',
-  besoins: [BesoinCyber.SE_FORMER],
   titreHtml: 'Fiche cyber',
   modifiéLe: '2025-01-01',
   id: '/services/demainspecialistecyber',
@@ -35,7 +33,6 @@ export const demainSpecialisteCyber = (): ItemCyber => ({
 
 export const monEspaceNIS2 = (): ItemCyber => ({
   type: 'ItemCyber',
-  besoins: [BesoinCyber.SECURISER],
   titreHtml: 'Fiche cyber',
   modifiéLe: '2025-01-01',
   id: '/services/mon-espace-nis2',
@@ -51,7 +48,6 @@ export const monEspaceNIS2 = (): ItemCyber => ({
 
 export const livretEnJeux = (): ItemCyber => ({
   type: 'ItemCyber',
-  besoins: [BesoinCyber.SE_FORMER],
   titreHtml: 'Fiche cyber',
   modifiéLe: '2025-01-01',
   id: '/ressources/livret-cyber-enjeux',
@@ -67,7 +63,6 @@ export const livretEnJeux = (): ItemCyber => ({
 
 export const guidesTechniques = (): ItemCyber => ({
   type: 'ItemCyber',
-  besoins: [BesoinCyber.SECURISER],
   titreHtml: 'Fiche cyber',
   modifiéLe: '2025-01-01',
   id: '/ressources/guides-techniques',
@@ -83,7 +78,6 @@ export const guidesTechniques = (): ItemCyber => ({
 
 export const kitCyber = (): ItemCyber => ({
   type: 'ItemCyber',
-  besoins: [BesoinCyber.ETRE_SENSIBILISE],
   titreHtml: 'Fiche cyber',
   modifiéLe: '2025-01-01',
   id: '/ressources/kit-cyber',

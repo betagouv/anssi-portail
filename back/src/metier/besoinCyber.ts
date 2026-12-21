@@ -1,1 +1,2 @@
-export type BesoinCyber = 'REAGIR' | 'ETRE_SENSIBILISE' | 'SE_FORMER' | 'SECURISER';
+export const besoinsCyber = ['ETRE_SENSIBILISE', 'SECURISER', 'REAGIR', 'SE_FORMER'] as const;
+export type BesoinCyber = (typeof besoinsCyber)[number];

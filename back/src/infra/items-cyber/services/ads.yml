@@ -1,6 +1,4 @@
 nom: ADS (Active Directory Security)
-besoins:
-  - SECURISER
 titreHtml: ADS
 description: Auditer vos annuaires Active Directory
 illustration: ads/active-directory-security.avif

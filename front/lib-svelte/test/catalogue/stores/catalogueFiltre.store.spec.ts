@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { BesoinCyber, DroitAcces, Source, Typologie } from '@catalogue/Catalogue.types';
 import { catalogueStore } from '@catalogue/stores/catalogue.store';
 import { catalogueFiltre } from '@catalogue/stores/catalogueFiltre.store';
+import { listeItemsFavoris } from '@catalogue/stores/itemsCatalogueEnFavori';
 import { rechercheParBesoin } from '@catalogue/stores/rechercheParBesoin.store';
 import { rechercheParDroitAcces } from '@catalogue/stores/rechercheParDroitAcces.store';
 import { rechercheParSource } from '@catalogue/stores/rechercheParSource.store';
@@ -18,11 +19,39 @@ describe('Le store du catalogue filtré', () => {
     rechercheParDroitAcces.set([]);
     rechercheParTypologie.set([]);
     rechercheParSource.set([]);
+    rechercheTextuelle.reinitialise();
   });
 
   describe("sur application d'un filtre de besoin", () => {
+    it('applique un ordre éditorial différent pour chaque besoin, y compris Tous', () => {
+      const service = mss();
+      const autre = demainSpecialisteCyber();
+      const sansBesoin = livretEnJeux();
+      catalogueStore.initialise([autre, service, sansBesoin], {
+        SECURISER: [service.id, autre.id],
+        ETRE_SENSIBILISE: [],
+        SE_FORMER: [],
+        REAGIR: [],
+      });
+
+      expect(get(catalogueFiltre).resultats).toEqual([autre, service, sansBesoin]);
+      rechercheParBesoin.set(BesoinCyber.SECURISER);
+      expect(get(catalogueFiltre).resultats).toEqual([service, autre]);
+      rechercheParDroitAcces.set([DroitAcces.ACCES_LIBRE]);
+      expect(get(catalogueFiltre).resultats).toEqual([autre]);
+      rechercheParDroitAcces.set([]);
+      rechercheParBesoin.reinitialise();
+      expect(get(catalogueFiltre).resultats).toEqual([autre, service, sansBesoin]);
+      expect(listeItemsFavoris([service.id, autre.id], get(catalogueStore).items, [])).toEqual([autre, service]);
+    });
+
     it('conserve uniquement les items correspondants', () => {
-      catalogueStore.initialise([mss(), demainSpecialisteCyber()]);
+      catalogueStore.initialise([mss(), demainSpecialisteCyber()], {
+        SECURISER: [mss().id],
+        SE_FORMER: [demainSpecialisteCyber().id],
+        ETRE_SENSIBILISE: [],
+        REAGIR: [],
+      });
       rechercheParBesoin.set(BesoinCyber.SECURISER);
 
       const { resultats } = get(catalogueFiltre);
@@ -32,7 +61,7 @@ describe('Le store du catalogue filtré', () => {
     });
 
     it('conserve tous les items dans leur ordre initial sans besoin sélectionné', () => {
-      const tous = [mss(), { ...demainSpecialisteCyber(), besoins: [] }];
+      const tous = [mss(), demainSpecialisteCyber()];
       catalogueStore.initialise(tous);
 
       const { resultats } = get(catalogueFiltre);
