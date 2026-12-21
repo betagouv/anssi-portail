@@ -75,6 +75,15 @@
       libelle="Pré-enregistrer mon entité"
       type="primaire"
     />
+    <Lien
+      apparence="bouton"
+      etire
+      href="/parcours-securisation-complet"
+      icone="arrow-right-circle-line"
+      iconeADroite
+      libelle="Je commence à sécuriser"
+      type="primaire"
+    />
   {/snippet}
 </HerosRiche>
 
