@@ -1,5 +1,3 @@
-import { JSDOM } from 'jsdom';
-
 import { EntrepôtArticle } from '@metier/blog/entrepotArticle.js';
 
 import { RésolveurDePage } from '../resolveurDePage.js';
@@ -11,7 +9,7 @@ export class ChargeurArticle implements ChargeurDeProps {
     private readonly entrepôtArticle: EntrepôtArticle
   ) {}
 
-  async charge(_dom: JSDOM, routeDemandée: string) {
+  async charge(routeDemandée: string) {
     if (routeDemandée === '/conseils-cyber') {
       const résumésPréchargés = await this.entrepôtArticle.tousLesArticlesDeBlog();
       return { résumésPréchargés };

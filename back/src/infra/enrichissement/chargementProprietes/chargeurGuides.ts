@@ -1,5 +1,3 @@
-import { JSDOM } from 'jsdom';
-
 import { guidePresentation } from '../../../presentation/guides/guidePresentation.js';
 import { AdaptateurEnvironnement } from '../../adaptateurEnvironnement.js';
 import { RésolveurDePage } from '../resolveurDePage.js';
@@ -11,7 +9,7 @@ export class ChargeurGuide implements ChargeurDeProps {
     private readonly adaptateurEnvironnement: AdaptateurEnvironnement
   ) {}
 
-  async charge(_dom: JSDOM, routeDemandée: string) {
+  async charge(routeDemandée: string) {
     const guideTrouvé = await this.résolveurDePage.guide(routeDemandée);
     if (!guideTrouvé) {
       return;

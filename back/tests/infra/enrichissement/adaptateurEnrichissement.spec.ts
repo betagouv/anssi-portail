@@ -22,6 +22,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   let rapporteur: { erreur: (erreur: unknown, message?: string) => void };
   let adaptateurEnrichissement: AdaptateurEnrichissement;
   let entrepôtGuide: EntrepotGuideMemoire;
+  let entrepôtExigence: EntrepotExigenceMemoire;
   let entrepôtFinancement: EntrepotFinancementMemoire;
   let entrepôtArticle: EntrepôtArticleMémoire;
   let entrepôtItemsCyber: EntrepôtItemsCyber;
@@ -29,6 +30,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   beforeEach(async () => {
     rapporteur = { erreur: vi.fn() };
     entrepôtGuide = new EntrepotGuideMemoire();
+    entrepôtExigence = new EntrepotExigenceMemoire();
     entrepôtFinancement = new EntrepotFinancementMemoire();
     entrepôtArticle = new EntrepôtArticleMémoire();
     entrepôtItemsCyber = new EntrepôtItemsCyberStatique();
@@ -36,7 +38,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       fauxAdaptateurEnvironnement,
       fauxFournisseurDeChemin,
       entrepôtGuide,
-      new EntrepotExigenceMemoire(),
+      entrepôtExigence,
       entrepôtFinancement,
       entrepôtArticle,
       new EntrepôtContactStatique(),
@@ -141,6 +143,26 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       expect(document.body.hasAttribute('data-utilisateur-connecte')).toBe(utilisateurConnecté);
     }
   );
+
+  it('transmet les ressources à chaque composant et charge les exigences NIS2 même si le catalogue apparaît en premier', async () => {
+    await entrepôtGuide.ajoute(guideDevsecops());
+    const composant = compile('<div></div>', { generate: 'server' }).js.code.replace(
+      /from '(svelte[^']*)'/g,
+      (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom))
+    );
+    vi.spyOn(fauxFournisseurDeChemin.front, 'composantSvelteCompilé').mockReturnValue(
+      'data:text/javascript,' + encodeURIComponent(composant)
+    );
+    const exigences = vi.spyOn(entrepôtExigence, 'parReferentiel');
+    const html = '<div id="catalogue"></div><div id="page-directive-nis2"></div>';
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, '/');
+    const document = new JSDOM(rendu).window.document;
+
+    expect(exigences).toHaveBeenCalledWith('NIS2');
+    const catalogue = document.getElementById('catalogue')!.getAttribute('data-props')!;
+    expect(JSON.parse(catalogue).guides).toHaveLength(1);
+    expect(document.getElementById('page-directive-nis2')!.getAttribute('data-props')).toBe(catalogue);
+  });
 
   it('transmet les items au tableau de bord sans charger les guides', async () => {
     const tousLesGuides = vi.spyOn(entrepôtGuide, 'tous');
