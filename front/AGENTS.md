@@ -1,113 +1,27 @@
-# AGENTS.md - Frontend (`front/`)
+# Portail Svelte
 
-Jekyll static site generator with Svelte components. Builds at deployment time.
+Le package @anssi-portail/svelte regroupe les pages, les composants partagés et les styles du portail.
 
-## Structure
+- Déclarer chaque page dans son domaine avec un fichier *.page.ts conforme à src/page.ts. Vite découvre ces fichiers via src/pages.ts.
+- src/serveur.ts rend le document et les métadonnées. src/client.ts hydrate src/Racine.svelte avec les mêmes données publiques.
+- Conserver les contrôles d’accès et la résolution métier dans Express. Ne transmettre au navigateur que les champs publics.
+- Les composants réservés au navigateur se chargent après montage. Préserver le HTML initial pour les autres pages.
+- Les Web Components externes consomment les sources de ce package et vite.config.webc.ts.
+- Vérifier les changements avec pnpm --filter @anssi-portail/svelte test et pnpm --filter @anssi-portail/svelte build.
 
-```
-front/
-├── _includes/       Jekyll includes (partials, components)
-├── _layouts/        Page layout templates
-├── _plugins/        Jekyll plugins
-├── _services/       Business logic, helper modules
-├── _ressources/     Reference docs and static assets
-├── lib-svelte/      Reusable Svelte components (see lib-svelte/AGENTS.md)
-├── assets/          Static assets (CSS, JS, images)
-├── Gemfile          Ruby dependencies
-├── _config.yml      Jekyll configuration
-└── pages/ Jekyll page templates
-```
+## Media queries (SSR)
 
-## Commands
+Ne pas appeler `new MediaQuery(...)` (`svelte/reactivity`) ni `window.matchMedia` dans un composant. Passer par `src/utils/rendu.svelte.ts` :
 
-```bash
-# Development (from root)
-pnpm dev              # Runs Jekyll in watch mode (+ backend, DB, Svelte)
+- `détecteRendu()` pour mobile / tablette / bureau ;
+- `détecteMédia(requête, valeurServeur)` pour une autre requête (constantes `requêteMédia…` du même fichier).
 
-# From front/ directory
-pnpm watch            # Svelte watch (lib-svelte build)
-pnpm build            # Svelte production build
-pnpm test             # Lint Jekyll templates
-
-# Manual Jekyll commands (requires bundler)
-bundler install       # Install gems
-bundler exec jekyll build   # Build static site
-bundler exec jekyll serve   # Local preview
-```
-
-## Jekyll Development
-
-**Prerequisites:**
-- Ruby (3.3+)
-- bundler: `gem install bundler` (in `~/gems/`)
-- Gems: `cd front && bundler install`
-
-**Configuration:** `_config.yml` - build settings, environment variables, plugins
-
-**Building:** Jekyll processes templates and data, outputs static HTML/CSS/JS to `_site/`
-
-**Environment variables:** Passed via `.env` and plugin [jekyll-dotenv](https://rubydoc.info/gems/jekyll-dotenv). Available in templates as `site.data.env.*`
-
-## Svelte Integration
-
-Svelte components (`lib-svelte/`) build to `lib-svelte/dist/` and are included in Jekyll via `<script>` tags.
-
-- Components should be self-contained, hydrating client-side
-- Build: `pnpm --filter @anssi-portail/svelte build`
-- Output: JavaScript bundles in `lib-svelte/dist/`
-
-See [lib-svelte/AGENTS.md](lib-svelte/AGENTS.md) for component details.
-
-## Testing
-
-Run `pnpm --filter @anssi-portail/front test` to lint Jekyll templates.
-Run `pnpm --filter @anssi-portail/svelte test` for component and utility tests in `lib-svelte/test/`.
-
-## Content & Data
-
-**YAML frontmatter:** Pages use Jekyll front matter for metadata:
-```
----
-layout: default
-title: Page Title
----
-```
-
-**Includes:** Reusable HTML snippets in `_includes/`
-
-**Layouts:** Page templates in `_layouts/`
-
-## Build & Deployment
-
-In `Dockerfile`:
-1. Svelte compiles to bundles
-2. Jekyll builds static site with build-arg environment variables
-3. Output (`_site/`) copied to runtime container
-4. Served by Express backend
-
-**Build variables (from CI/CD):**
-- `GOOGLE_SEARCH_CONSOLE_VERIFICATION`
-- `MATOMO_ID`, `MATOMO_URL_TAG_MANAGER`
-- `SENTRY_DSN`, `SENTRY_ENVIRONNEMENT`
-
-These are injected into `.env` and available in Jekyll.
-
-## Ruby Gems
-
-See `Gemfile` for installed gems. Key ones:
-- `jekyll` - Static site generator
-- `jekyll-dotenv` - Load `.env` into Jekyll
-- Any custom plugins or dependencies
-
-## Assets
-
-Static assets (CSS, images, fonts) in `assets/`. Reference them in HTML/Jekyll layouts.
-
-**CSS:** Check if Sass processing is configured (often via Jekyll plugins or bundled build step).
+Tant que le composant n'est pas monté (SSR et hydratation), la valeur est `valeurServeur`, pour que l'hydratation corresponde au HTML serveur. Si le même effet est faisable en CSS (`@media`), préférer le CSS.
 
 ## Code Style
 
-- HTML: Valid semantic HTML
-- Ruby: Follow Jekyll conventions
-- JavaScript/Svelte: See lib-svelte/AGENTS.md
-- Prettier applies to all `.js` and `.ts` files
+- Svelte conventions (reactive statements, event handling, slot usage)
+- TypeScript strict mode
+- Prettier formatting (120-char lines, single quotes, trailing commas)
+- Component names: PascalCase
+- Reactive variables: camelCase

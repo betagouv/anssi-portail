@@ -184,7 +184,6 @@ language_servers:
 - json
 - yaml
 - nix
-- ruby
 - bash
 - toml
 - markdown

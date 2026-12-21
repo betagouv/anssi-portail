@@ -2,7 +2,7 @@
 
 ## Architecture
 
-Ce site est construit avec Jekyll.
+Express rend les pages Svelte sur le serveur. Vite compile la racine cliente, le rendu serveur et les styles. Chaque domaine déclare ses pages dans des fichiers `*.page.ts` sous `front/src/`.
 
 ## Développement
 

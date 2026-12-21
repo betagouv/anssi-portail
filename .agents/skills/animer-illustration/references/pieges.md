@@ -116,5 +116,4 @@ illustrations invisibles sur Chrome en environnement déployé.
 mégaoctets de base64. Le supprimer après traitement, et vérifier qu'il n'est pas
 resté indexé : `git status --porcelain` ne doit montrer aucun `.svg` source.
 
-**Fichiers tronqués.** Jekyll en mode watch copie les fichiers pendant leur
-écriture. Les AVIF sont écrits de façon atomique par la moulinette.
+**Fichiers tronqués.** Les AVIF sont écrits de façon atomique par la moulinette.

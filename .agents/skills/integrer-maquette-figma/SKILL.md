@@ -23,7 +23,7 @@ Avant modification, identifier cible :
 - nouvelle page publique.
 
 Pour nouvelle page ou route, utiliser `ajouter-page-publique` pour câblage
-Jekyll/Svelte/Express. Ne pas dupliquer ce câblage ici.
+Svelte/Express. Ne pas dupliquer ce câblage ici.
 
 Inspecter code cible, composants voisins et styles existants avant extraction
 Figma. Éviter composant nouveau si variante existante couvre besoin.

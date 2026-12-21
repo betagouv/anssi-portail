@@ -1,99 +1,16 @@
 ---
 name: ajouter-page-publique
-description: >-
-  Ajoute ou expose une page publique dans anssi-portail et câble les couches
-  nécessaires : page Jekyll, route Express et, selon le besoin, composant Svelte,
-  entry point Vite client et rendu SSR. Utiliser pour toute création de page,
-  nouvelle URL publique, nouvelle route statique ou transformation d'un écran
-  existant en page navigable, avec ou sans maquette.
+description: Ajouter une page publique, exposer une URL ou rendre un écran navigable avec Express, Svelte et Vite.
 ---
 
 # Ajouter une page publique
 
-Créer seulement les couches nécessaires. Une page publique n'implique pas
-automatiquement un composant Svelte ni un rendu SSR.
+Si la demande part d’une maquette, utiliser aussi le skill integrer-maquette-figma.
 
-Si demande part d'une maquette Figma, utiliser aussi `integrer-maquette-figma` :
-ce skill câble page, autre skill traduit design.
-
-## Choisir architecture
-
-Inspecter pages analogues avant décision.
-
-- **Jekyll seule** : contenu statique sans état ni interaction Svelte.
-- **Jekyll + Svelte client** : composant interactif absent du HTML initial.
-  Utiliser `mount()` et une entrée Vite client.
-- **Jekyll + Svelte hydraté** : contenu Svelte rendu par serveur puis repris par
-  client. Utiliser `hydrate()` et enregistrer composant dans builds client et SSR.
-- **Route spéciale ou dynamique** : enregistrer gestionnaire Express dédié au
-  lieu d'ajouter aveuglément page à `routesStatiques`.
-
-Ne pas confondre entrée client et entrée SSR. `vite.config.ssr.ts` contient
-seulement composants rendus par `adaptateurEnrichissement`.
-
-## Workflow
-
-### 1. Cadrer page
-
-Déterminer :
-
-- URL et permalink ;
-- titre HTML et layout ;
-- contenu statique ou interactif ;
-- besoin SEO/rendu serveur ;
-- données nécessaires et leur source ;
-- route publique statique, connectée ou dynamique.
-
-Demander précision seulement si choix change architecture ou comportement.
-
-### 2. Inspecter références vivantes
-
-Lire fichiers analogues et configuration actuelle. Références utiles :
-
-- page SSR hydratée avec données : `front/pages/collectivites.html`,
-  `front/lib-svelte/src/points-d-entree/collectivites.ts`,
-  `front/lib-svelte/src/protection/collectivites/PresentationCollectivites.svelte` ;
-- page SSR hydratée sans données : `front/pages/entreprises.html` et fichiers associés ;
-- page avec composant client monté : `front/pages/creation-compte.html` et
-  `front/lib-svelte/src/points-d-entree/creation-compte.ts` ;
-- routes : `back/src/api/msc.ts` ;
-- client : `front/lib-svelte/vite.config.ts` ;
-- SSR : `front/lib-svelte/vite.config.ssr.ts`.
-
-Ne pas recopier ancien pattern si code courant montre convention différente.
-
-### 3. Implémenter câblage minimal
-
-Lire [references/cablage-jekyll-svelte.md](references/cablage-jekyll-svelte.md)
-quand page utilise Svelte ou nécessite nouvelle route.
-
-Respecter conventions :
-
-- URL, fichier Jekyll et entry point en kebab-case français ;
-- composant Svelte en PascalCase français ;
-- TypeScript et CSS en français selon conventions dépôt ;
-- composant dans dossier métier existant, ou nouveau dossier métier justifié ;
-- composant partagé entre plusieurs pages dans `src/ui/`.
-
-### 4. Vérifier
-
-Exécuter validations proportionnées aux fichiers touchés. Minimum pour page
-Svelte :
-
-```bash
-pnpm --filter @anssi-portail/svelte typecheck
-pnpm --filter @anssi-portail/svelte lint
-pnpm --filter @anssi-portail/svelte build
-git diff --check
-```
-
-Ajouter tests ciblés quand logique ou comportement change. Vérifier aussi :
-
-- route répond avec et sans slash final selon normalisation Express ;
-- bundle client attendu existe ;
-- entrée SSR existe uniquement si `hydrate()` est utilisé ;
-- HTML serveur contient contenu attendu pour page hydratée ;
-- console navigateur ne contient aucune erreur de montage/hydratation ;
-- page reste utilisable aux largeurs mobile et desktop.
-
-Ne pas déléguer validations à utilisateur si environnement permet de les lancer.
+1. Identifier le domaine et vérifier les routes et redirections existantes dans Express.
+2. Placer le composant Svelte et sa déclaration `*.page.ts` ensemble dans `front/src`. Suivre `catalogue/catalogue.page.ts` pour une page avec données ou la déclaration de la page entreprises pour une page simple.
+3. Définir le `slug` avec un slash initial et sans slash final, sauf pour l’accueil (`/`), le titre et la description. Déclarer l’import dynamique `composant`. Renseigner `modifiéLe` uniquement pour une page du sitemap. Omettre `layout` pour la présentation par défaut ou choisir `'sans-menu'` ou `'sans-navigation'`. Préciser `id` uniquement si un sélecteur cible le conteneur de la page. Conserver les noms de fichiers en français sans accents et les composants en PascalCase.
+4. Déclarer `route` sur chaque page. Choisir `'publique'` ou `'connectée'` pour une route automatique, ou `{ type: 'personnalisée' }` si Express gère le rendu séparément. Les pages publiques figurent automatiquement dans le sitemap. Pour y inclure une route personnalisée, utiliser `route: { type: 'personnalisée', inclureDansSitemap: true }`. Les pages avec `noindex: true` restent exclues.
+5. Pour les données publiques, déclarer les chargeurs et les intégrer à l’adaptateur de rendu. Transmettre les paramètres validés depuis Express. Toutes les pages sont rendues côté serveur. Réutiliser les données initiales à l’hydratation. Réserver les accès aux API du navigateur à `onMount` ou aux gestionnaires d’évènements.
+6. Vite découvre les déclarations automatiquement. Utiliser le layout partagé et les composants de `front/src/ui`.
+7. Lancer `pnpm --filter @anssi-portail/svelte test` et `pnpm --filter @anssi-portail/svelte build`. Vérifier les routes Express concernées, le HTML sans JavaScript, les métadonnées, les interactions, le rendu mobile et l’absence d’erreur d’hydratation.

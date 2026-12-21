@@ -6,7 +6,7 @@ puis écriture du composant Svelte.
 
     python3 preparer_illustration.py export.svg \
       --composant SectionModules \
-      --sortie front/lib-svelte/src/parcours-securisation/animation \
+      --sortie front/src/parcours-securisation/animation \
       --images front/assets/images/parcours-securisation/animation
 """
 
@@ -227,7 +227,7 @@ def externalise_images(racine, dossier_images, prefixe, chemin_public, densite, 
         provisoire = dossier_images / f'.partiel-{nom}'
         subprocess.run(['convert', str(source), '-resize', f'{cible_l}x{cible_h}!',
                         '-quality', str(qualite), str(provisoire)], check=True)
-        # Écriture atomique : Jekyll en watch copie sinon un fichier tronqué.
+        # Écriture atomique : évite une lecture partielle.
         format_obtenu = subprocess.run(['identify', '-format', '%m', str(provisoire)],
                                        capture_output=True, text=True).stdout.strip()
         if format_obtenu.upper() != 'AVIF':
