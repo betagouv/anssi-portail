@@ -15,20 +15,18 @@
   import ContenuFavoris from './ContenuFavoris.svelte';
 
   let prenom = $state('');
-  let itemsCyberPartages: (ItemCyber | Guide)[] = $state([]);
+  let itemsCyberPartages = $state<(ItemCyber | Guide)[]>();
 
   type FavorisPartagesAPI = {
     prenom: string;
     favorisPartages: string[];
   };
 
-  const urlDemandee = new URL(window.location.href).pathname;
-
   let estConnecte = $derived(!!$profilStore);
 
   onMount(async () => {
     try {
-      const reponse = await axios.get<FavorisPartagesAPI>(`/api${urlDemandee}`);
+      const reponse = await axios.get<FavorisPartagesAPI>(`/api${window.location.pathname}`);
       prenom = reponse.data.prenom;
       await chargeGuidesDansLeStore();
       itemsCyberPartages = listeItemsFavoris(reponse.data.favorisPartages, $catalogueStore.items, $guidesStore);
@@ -41,7 +39,7 @@
 </script>
 
 <Heros
-  description={`Cette liste de services et ressources est partagée par ${prenom}`}
+  description={prenom ? `Cette liste de services et ressources est partagée par ${prenom}` : ''}
   format="banniere"
   {propriétésFilAriane}
   theme="clair"
@@ -51,7 +49,9 @@
 <div class="dsfr-container">
   <div class="contenu-section">
     <div class="favoris">
-      {#if itemsCyberPartages.length === 0}
+      {#if !itemsCyberPartages}
+        <p>Chargement…</p>
+      {:else if itemsCyberPartages.length === 0}
         <div class="contenu-sans-favoris">
           <IllustrationDragonPasDeResultat />
           <h2>La liste de services et ressources est vide.</h2>
