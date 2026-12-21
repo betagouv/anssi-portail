@@ -31,7 +31,6 @@ export const guidePourCarteItem = (guide: Guide): Guide => ({
     petite: guide.image?.petite ?? '/assets/images/image-generique.avif',
     grande: guide.image?.grande ?? '/assets/images/image-generique.avif',
   },
-  lienInterne: '/guides/' + guide.id,
   sources: ['ANSSI'],
   dateMiseAJourFormatee: new Intl.DateTimeFormat('fr-FR', {
     dateStyle: 'long',

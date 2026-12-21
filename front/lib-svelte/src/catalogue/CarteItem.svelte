@@ -20,8 +20,9 @@
   const estGuide = $derived(item.type === 'Guide');
 
   // Calcul du lien
-  const lien = $derived(estGuide ? item.id : (item.lienInterne ?? (item as ItemCyber).lienExterne));
-  const nouvelOnglet = $derived(!estGuide && !item.lienInterne);
+  const aUnLienInterne = $derived(item.type === 'Guide' || item.contenuHtml !== undefined);
+  const lien = $derived(aUnLienInterne ? item.id : (item as ItemCyber).lienExterne);
+  const nouvelOnglet = $derived(!aUnLienInterne);
   const sansLien = $derived(!lien);
 
   // Contenu de la carte

@@ -53,7 +53,7 @@ const génèreSitemapXml = async (
   try {
     const items = await configurationServeur.entrepôtItemsCyber.tous();
     const liensItems = items.flatMap((item) =>
-      item.lienInterne ? [{ url: item.lienInterne, modifiéLe: new Date(item.modifiéLe).toISOString() }] : []
+      item.contenuHtml !== undefined ? [{ url: item.id, modifiéLe: new Date(item.modifiéLe).toISOString() }] : []
     );
     const liens = [
       ...récupèreLiens(pagesStatiques, configurationServeur),

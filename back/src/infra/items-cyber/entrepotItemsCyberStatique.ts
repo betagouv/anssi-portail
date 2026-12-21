@@ -49,10 +49,15 @@ export class EntrepôtItemsCyberStatique implements EntrepôtItemsCyber {
       const id = `/${typologie === 'service' ? 'services' : 'ressources'}/${nom}`;
 
       const données = schémaDonnéesItemCyber.parse(parse(readFileSync(chemin, 'utf8')));
-      if (items.has(nom) || (données.lienInterne && données.lienInterne !== id)) {
-        throw new Error(`Identifiant d’item cyber incohérent ou dupliqué : ${fichier}`);
+      if (items.has(nom)) {
+        throw new Error(`Identifiant d’item cyber dupliqué : ${fichier}`);
       }
-      items.set(nom, { id, ...données, typologie, type: 'ItemCyber' });
+      items.set(nom, {
+        id,
+        ...données,
+        typologie,
+        type: 'ItemCyber',
+      });
     }
     return items;
   };

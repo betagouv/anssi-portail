@@ -22,7 +22,10 @@ describe('Les items cyber', () => {
     expect(typologies.filter((typologie: string) => typologie === 'outil')).toHaveLength(14);
     expect(typologies.filter((typologie: string) => typologie === 'contenu')).toHaveLength(11);
     expect(new Set(liste.body.map(({ id }: { id: string }) => id)).size).toBe(43);
-    expect(liste.body.filter(({ lienInterne }: { lienInterne?: string }) => lienInterne)).toHaveLength(12);
+    expect(liste.body.filter(({ contenuHtml }: { contenuHtml?: string }) => contenuHtml !== undefined)).toHaveLength(
+      12
+    );
+    expect(liste.body.every((item: object) => !('lienInterne' in item))).toBe(true);
   });
 
   it('retrouve l’item par son nom de fichier et conserve ses données de fiche', async () => {
@@ -40,7 +43,7 @@ describe('Les items cyber', () => {
     const { body: cnil } = await request(serveur).get('/api/items-cyber/cnil-reco').expect(200);
     expect(cnil.nom).toBe('Protection des données');
     expect(cnil.typologie).toBe('contenu');
-    expect(cnil).not.toHaveProperty('lienInterne');
+    expect(cnil).not.toHaveProperty('contenuHtml');
 
     const { body: presse } = await request(serveur).get('/api/items-cyber/revue-presse').expect(200);
     expect(presse).not.toHaveProperty('lienExterne');

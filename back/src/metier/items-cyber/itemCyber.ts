@@ -11,7 +11,6 @@ export type ItemCyber = {
   tagsSpecifiques?: string[];
   droitsAcces: ('ACCES_LIBRE' | 'ENTITES_PUBLIQUES' | 'REGULES_NIS2')[];
   modifiéLe: string;
-  lienInterne?: string;
   lienExterne?: string;
   metaDescription?: string;
   contenuHtml?: string;

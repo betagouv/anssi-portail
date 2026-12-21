@@ -10,7 +10,6 @@ droitsAcces:
   - ENTITES_PUBLIQUES
   - REGULES_NIS2
 modifiéLe: '2025-04-04'
-lienInterne: '/services/conseil-technique'
 metaDescription: Posez vos questions techniques sur les guides de l'ANSSI et obtenez
   des conseils d'experts pour mettre en œuvre les bonnes pratiques de cybersécurité.
 contenuHtml: |

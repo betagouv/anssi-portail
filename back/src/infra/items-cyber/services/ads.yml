@@ -11,7 +11,6 @@ droitsAcces:
   - ENTITES_PUBLIQUES
   - REGULES_NIS2
 modifiéLe: '2025-09-15'
-lienInterne: '/services/ads'
 lienExterne: https://club.ssi.gouv.fr/beta/#/login
 contenuHtml: |
   <p>Développé par l’ANSSI, le service ADS (Active Directory Security) met à disposition de la sphère publique et des entités régulées une capacité d’audit des annuaires Active Directory (AD) visant à leur donner de la visibilité sur le niveau de sécurité de leur annuaire et à les accompagner dans son durcissement par l’application progressive de mesures adéquates, avec un suivi dans le temps.</p>

@@ -12,7 +12,6 @@ export const schémaDonnéesItemCyber = z.strictObject({
   tagsSpecifiques: z.array(z.string()).optional(),
   droitsAcces: z.array(z.enum(['ACCES_LIBRE', 'ENTITES_PUBLIQUES', 'REGULES_NIS2'])),
   modifiéLe: z.iso.date(),
-  lienInterne: z.string().optional(),
   lienExterne: z.string().optional(),
   metaDescription: z.string().optional(),
   contenuHtml: z.string().optional(),

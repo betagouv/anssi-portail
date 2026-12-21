@@ -9,7 +9,6 @@ sources:
 droitsAcces:
   - ACCES_LIBRE
 modifiéLe: '2025-08-27'
-lienInterne: '/services/secnum-academie'
 lienExterne: https://secnumacademie.gouv.fr/
 metaDescription: "Formez-vous à la cybersécurité gratuitement avec SecNumAcadémie,
   le MOOC de l'ANSSI : SSI, authentification, sécurité du poste de travail et internet."

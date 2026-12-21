@@ -145,8 +145,8 @@
       liste: [
         ...(guides ?? []).map((guide) => entréeDePage(url, guide.nom, '/guides/' + guide.id)),
         ...(itemsCyber ?? []).map((item) =>
-          item.lienInterne
-            ? entréeDePage(url, item.nom, item.lienInterne)
+          item.contenuHtml !== undefined
+            ? entréeDePage(url, item.nom, item.id)
             : { name: texte(item.nom), url: item.lienExterne }
         ),
       ],
