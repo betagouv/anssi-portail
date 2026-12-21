@@ -41,25 +41,18 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
     try {
       const dom = new JSDOM(contenuPage);
       const chemin = routeDemandée.split('?', 1)[0].replace(/\/$/, '') || '/';
-      const props = await this.chargeProps(dom, chemin);
-
       const document = dom.window.document;
-      const canonique = URL.parse(document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '');
-      const url =
-        canonique && ['http:', 'https:'].includes(canonique.protocol)
-          ? canonique
-          : URL.parse(chemin, this.adaptateurEnvironnement.urlBaseMSC());
-      const seo =
-        url && ['http:', 'https:'].includes(url.protocol)
-          ? {
-              url,
-              titre: document.title,
-              description: document.querySelector('meta[name="description"]')?.getAttribute('content') ?? undefined,
-              langue: document.documentElement.lang || 'fr',
-            }
-          : undefined;
-
+      const cibleSeo = document.getElementById('seo-commun');
+      const donnéesPage = cibleSeo?.dataset;
+      const seo = this.construitMétadonnéesSeo(document, chemin, donnéesPage);
       const contexte = new Map<string, unknown>([['seo', seo]]);
+      if (cibleSeo) {
+        await this.injecteComposant(dom, routeDemandée, 'seo-commun', {}, contexte);
+        cibleSeo.remove();
+        contenuPage = dom.serialize();
+      }
+
+      const props = await this.chargeProps(dom, chemin);
       for (const nomComposant of this.composantsAutorisés) {
         await this.injecteComposant(dom, routeDemandée, nomComposant, props, contexte);
       }
@@ -83,6 +76,34 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
       this.rapporteur.erreur(e, "Erreur lors de l'injection svelte");
       return contenuPage;
     }
+  }
+
+  private construitMétadonnéesSeo(document: Document, chemin: string, donnéesPage?: DOMStringMap) {
+    const canonique = donnéesPage
+      ? URL.parse(
+          donnéesPage.chemin?.replace(/\/$/, '') || '/',
+          donnéesPage.urlBase || this.adaptateurEnvironnement.urlBaseMSC()
+        )
+      : URL.parse(document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '');
+    const url =
+      canonique && ['http:', 'https:'].includes(canonique.protocol)
+        ? canonique
+        : URL.parse(chemin, this.adaptateurEnvironnement.urlBaseMSC());
+    if (!url || !['http:', 'https:'].includes(url.protocol)) return;
+
+    return {
+      url,
+      titre: donnéesPage?.titre ?? document.title,
+      description:
+        donnéesPage?.description ??
+        document.querySelector('meta[name="description"]')?.getAttribute('content') ??
+        undefined,
+      langue: document.documentElement.lang || 'fr',
+      image: donnéesPage?.image,
+      noindex: donnéesPage?.noindex === 'true',
+      environnement: donnéesPage?.environnement,
+      verificationGoogle: donnéesPage?.verificationGoogle,
+    };
   }
 
   private async chargeProps(dom: JSDOM, routeDemandée: string) {

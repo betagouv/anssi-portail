@@ -15,7 +15,16 @@ import type {
 
 type Collection = '/catalogue' | '/financements' | '/conseils-cyber';
 
-export type MétadonnéesSeo = { url: URL; titre: string; description?: string; langue: string };
+export type MétadonnéesSeo = {
+  url: URL;
+  titre: string;
+  description?: string;
+  langue: string;
+  image?: string;
+  noindex?: boolean;
+  environnement?: string;
+  verificationGoogle?: string;
+};
 
 type Entrée = { name: string; url?: string; item?: PointDeContact | Référence<'webpage'> };
 export type DéfinitionDePage = {

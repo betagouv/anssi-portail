@@ -2,6 +2,7 @@
 export const composantsAutorisés: string[] = [
   '403',
   '404',
+  'seo-commun',
   'a-propos',
   'accessibilite',
   'securite',
