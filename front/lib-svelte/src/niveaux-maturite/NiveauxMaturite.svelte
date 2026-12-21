@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Seo } from '@plateforme/seo';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
 
@@ -19,6 +20,8 @@
   );
   const propriétésFilAriane: PropriétésFilAriane = { feuille: '5 niveaux de maturité cyber' };
 </script>
+
+<Seo donnéesStructurées={() => ({ type: 'WebPage', filAriane: propriétésFilAriane })} />
 
 <Heros
   description="Découvrez les différents niveaux de maturité cyber, de l’organisation en phase de découverte à celle atteignant une posture optimale."
