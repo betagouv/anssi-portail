@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { Seo } from '@plateforme/seo';
+  import { référence } from '@seo/donneesStructurees';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Héros from '@ui/Heros.svelte';
 
@@ -35,6 +37,19 @@
     parents: [{ nom: 'Directive NIS 2', lien: '/nis2' }],
   };
 </script>
+
+<Seo
+  donnéesStructurées={({ langue, url }) => ({
+    type: 'WebPage',
+    entitéPrincipale: {
+      '@type': 'WebApplication',
+      name: 'Simulateur NIS2',
+      applicationCategory: 'Cybersécurité',
+      inLanguage: langue,
+      publisher: référence(url, 'organization', '/'),
+    },
+  })}
+/>
 
 <Héros
   description="Déterminez si votre entité est régulée par la directive NIS&nbsp;2."
