@@ -1,7 +1,7 @@
-import { mount } from 'svelte';
+import { hydrate } from 'svelte';
 
 import NiveauxMaturite from '@niveaux-maturite/NiveauxMaturite.svelte';
 
-mount(NiveauxMaturite, {
+hydrate(NiveauxMaturite, {
   target: document.getElementById('niveaux-maturite')!,
 });
