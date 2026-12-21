@@ -15,8 +15,8 @@
     Créez un compte pour rejoindre notre programme d'accompagnement gratuit et protéger votre organisation contre les
     risques cyber les plus courants.
   </p>
-  {#snippet alternative()}
+  {#snippet alternative(paramètres)}
     <p>Vous avez déjà un compte&#8239;?</p>
-    <Lien href="/connexion" libelle="Se connecter" />
+    <Lien href={'/connexion' + paramètres} libelle="Se connecter" />
   {/snippet}
 </PageAuthentification>
