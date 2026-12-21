@@ -55,14 +55,16 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   });
 
   it('conserve le head rendu côté serveur si le chargement des données de page échoue', async () => {
-    const composant = compile('<svelte:head><meta name="test-seo" content="site" /></svelte:head>', {
-      generate: 'server',
-    }).js.code.replace(/from '(svelte[^']*)'/g, (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom)));
+    const composant = compile(
+      '<script>let { avecDonnéesSite } = $props();</script><svelte:head>{#if avecDonnéesSite}<meta name="test-seo" content="site" />{/if}</svelte:head>',
+      { generate: 'server' }
+    ).js.code.replace(/from '(svelte[^']*)'/g, (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom)));
     vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
       'data:text/javascript,' + encodeURIComponent(composant)
     );
     vi.spyOn(entrepôtGuide, 'tous').mockRejectedValue(new Error('lecture impossible'));
-    const contenu = '<html><head><template id="seo-commun"></template></head><body>Contenu original</body></html>';
+    const contenu =
+      '<html><head><template id="seo-commun" data-avec-site="true"></template></head><body>Contenu original</body></html>';
 
     const rendu = await adaptateurEnrichissement.enrichisAvecComposants(contenu, '/guides/test');
     const { document } = new JSDOM(rendu).window;

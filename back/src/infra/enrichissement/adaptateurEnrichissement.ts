@@ -47,7 +47,13 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
       const seo = this.construitMétadonnéesSeo(document, chemin, donnéesPage);
       const contexte = new Map<string, unknown>([['seo', seo]]);
       if (cibleSeo) {
-        await this.injecteComposant(dom, routeDemandée, 'seo-commun', {}, contexte);
+        await this.injecteComposant(
+          dom,
+          routeDemandée,
+          'seo-commun',
+          { avecDonnéesSite: donnéesPage?.avecSite === 'true' },
+          contexte
+        );
         cibleSeo.remove();
         contenuPage = dom.serialize();
       }
