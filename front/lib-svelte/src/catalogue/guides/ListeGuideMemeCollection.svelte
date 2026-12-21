@@ -3,13 +3,14 @@
   import { onMount, untrack } from 'svelte';
 
   import CarteItem from '../CarteItem.svelte';
+  import type { GuideInitial } from '../donneesCatalogue';
   import type { Guide } from '../Guide.types';
   import { guidePourCarteItem } from './guide';
   import SqueletteCarteGuide from './SqueletteCarteGuide.svelte';
 
   interface Props {
     guide: Guide;
-    guidesInitiaux?: Guide[];
+    guidesInitiaux?: GuideInitial[];
   }
 
   let { guide, guidesInitiaux }: Props = $props();
@@ -20,7 +21,7 @@
     if (guidesInitiaux) return;
     try {
       chargement = true;
-      const reponse = await axios.get<Guide[]>(`/api${guide.id}/memes-collections`);
+      const reponse = await axios.get<GuideInitial[]>(`/api${guide.id}/memes-collections`);
       guideDeMemesCollections = reponse.data.map(guidePourCarteItem);
     } finally {
       chargement = false;

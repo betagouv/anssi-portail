@@ -1,13 +1,14 @@
 import type { CouleurDeBadge } from '@ui/badge.type';
 
+import type { GuideInitial } from '../donneesCatalogue';
 import type { CollectionGuide, Guide } from '../Guide.types';
 
 export const decodeEntitesHtml = (chaine: string) => {
   return chaine.replaceAll('&#039;', "'");
 };
 
-export const laCouleurDuBadgeSelonLaCollection = (collection: CollectionGuide): CouleurDeBadge => {
-  const couleursTypes: Record<CollectionGuide, CouleurDeBadge> = {
+export const laCouleurDuBadgeSelonLaCollection = (collection: string): CouleurDeBadge => {
+  const couleursTypes: Record<string, CouleurDeBadge> = {
     'Crise cyber': 'yellow-tournesol',
     'Gestion des risques cyber': 'pink-tuile',
     'Les essentiels': 'blue-cumulus',
@@ -18,12 +19,12 @@ export const laCouleurDuBadgeSelonLaCollection = (collection: CollectionGuide): 
     'Systèmes industriels': 'green-bourgeon',
     Cryptographie: 'green-emeraude',
     Autre: 'brown-opera',
-  };
+  } satisfies Record<CollectionGuide, CouleurDeBadge>;
 
-  return (collection && couleursTypes[collection]) ?? 'purple-glycine';
+  return Object.hasOwn(couleursTypes, collection) ? couleursTypes[collection] : 'purple-glycine';
 };
 
-export const guidePourCarteItem = (guide: Guide): Guide => ({
+export const guidePourCarteItem = (guide: GuideInitial): Guide => ({
   ...guide,
   id: '/guides/' + guide.id,
   type: 'Guide' as const,

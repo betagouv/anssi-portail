@@ -1,32 +1,10 @@
 import type { Badge } from '@ui/badge.type';
 
-export type CategorieEntite = 'EntiteEssentielle' | 'EntiteImportante';
+import type { CategorieEntite, Correspondance, ExigenceBase, ExigenceComparee, ExigenceNis2 } from './donneesExigences';
 
+export type { CategorieEntite, Correspondance, ExigenceNis2, ExigenceComparee } from './donneesExigences';
 export type Referentiel = 'NIS2' | 'ISO' | 'AE' | 'CyFun23';
 export type ReferentielSelectionne = Exclude<Referentiel, 'NIS2'>;
-
-export type ExigenceComparee = {
-  reference: string;
-  contenu: string;
-};
-
-export type Correspondance = {
-  niveau: 'NA' | 'faible' | 'moyen' | 'élevé';
-  exigences: ExigenceComparee[];
-  observations: string;
-};
-
-export type ExigenceBase = {
-  reference: string;
-  contenu: string;
-};
-
-export interface ExigenceNis2 extends ExigenceBase {
-  objectifSecurite: string;
-  thematique: string;
-  entitesCible: CategorieEntite[];
-  correspondance?: Correspondance;
-}
 
 export interface ExigenceISO extends ExigenceBase {
   norme: string;
