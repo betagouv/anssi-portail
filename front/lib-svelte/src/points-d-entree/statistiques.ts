@@ -1,7 +1,7 @@
-import { mount } from 'svelte';
+import { hydrate } from 'svelte';
 
 import Statistiques from '@statistiques/Statistiques.svelte';
 
-mount(Statistiques, {
+hydrate(Statistiques, {
   target: document.getElementById('statistiques')!,
 });

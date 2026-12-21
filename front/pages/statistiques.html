@@ -5,25 +5,4 @@ titreHtml: 'Statistiques | MesServicesCyber'
 modifiéLe: 2026-09-04
 ---
 
-{% assign siteUrl = site.env.URL_BASE_MSC | default: "https://messervices.cyber.gouv.fr" %}
-{% assign descriptionPage = site.data.meta-description[page.url] %}
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "{{ siteUrl }}/statistiques#webpage",
-  "url": "{{ siteUrl }}/statistiques",
-  "name": "Statistiques",
-  {% if descriptionPage and descriptionPage != "" %}"description": {{ descriptionPage | jsonify | replace: "<", "\u003c" }},{% endif %}
-  "inLanguage": "fr",
-  "isPartOf": {
-    "@id": "{{ siteUrl }}/#website"
-  },
-  "publisher": {
-    "@id": "{{ siteUrl }}/#organization"
-  }
-}
-</script>
-
 {% include composant-svelte.html id="statistiques" %}
