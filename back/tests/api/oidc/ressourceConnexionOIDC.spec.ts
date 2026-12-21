@@ -32,6 +32,21 @@ describe('La ressource connexion OIDC', () => {
       expect(reponse.headers.location).toBe('une-adresse-proconnect');
     });
 
+    it('conserve la destination interne dans le cookie OIDC', async () => {
+      const urlRedirection = '/modules/1?pageSource=%2Fcatalogue';
+      const reponse = await request(serveur).get('/oidc/connexion').query({ urlRedirection });
+      expect(enObjet(reponse.headers['set-cookie'][0]).AgentConnectInfo).toMatchObject({ urlRedirection });
+    });
+
+    it('préserve le cookie OIDC si la destination dépasse sa capacité', async () => {
+      const urlRedirection = '/favoris?filtre=' + 'é'.repeat(1000);
+      const reponse = await request(serveur).get('/oidc/connexion').query({ urlRedirection });
+      expect(enObjet(reponse.headers['set-cookie'][0]).AgentConnectInfo).toEqual({
+        state: 'un faux state',
+        nonce: 'un faux nonce',
+      });
+    });
+
     it('ecrit un cookie avec le state et le nonce', async () => {
       const reponse = await request(serveur).get('/oidc/connexion');
 
