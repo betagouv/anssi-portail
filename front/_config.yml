@@ -2,25 +2,13 @@ url: https://messervices.cyber.gouv.fr
 plugins:
   - jekyll-dotenv
   - jekyll-environment-variables
-include:
-  - '_commonjsHelpers-*.js'
 exclude:
   - assets/
   - robots.txt
   - llms.txt
   - favicon.ico
   - README.md
-  - lib-svelte/.vscode/
-  - lib-svelte/node_modules/
-  - lib-svelte/src/
-  - lib-svelte/public/
-  - lib-svelte/index.html
-  - lib-svelte/*.json
-  - lib-svelte/README.md
-  - lib-svelte/svelte.config.js
-  - lib-svelte/vite.config.ts
-  - lib-svelte/test/
-  - lib-svelte/*.mjs
+  - lib-svelte/
   - node_modules/
   - package.json
   - pnpm-lock.yaml

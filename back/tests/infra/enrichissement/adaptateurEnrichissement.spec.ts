@@ -70,7 +70,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       '<script>let { avecDonnéesSite } = $props();</script><svelte:head>{#if avecDonnéesSite}<meta name="test-seo" content="site" />{/if}</svelte:head>',
       { generate: 'server' }
     ).js.code.replace(/from '(svelte[^']*)'/g, (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom)));
-    vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+    vi.spyOn(fauxFournisseurDeChemin.front, 'composantSvelteCompilé').mockReturnValue(
       'data:text/javascript,' + encodeURIComponent(composant)
     );
     vi.spyOn(entrepôtGuide, 'tous').mockRejectedValue(new Error('lecture impossible'));
@@ -177,7 +177,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       /from '(svelte[^']*)'/g,
       (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom))
     );
-    vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+    vi.spyOn(fauxFournisseurDeChemin.front, 'composantSvelteCompilé').mockReturnValue(
       'data:text/javascript,' + encodeURIComponent(module)
     );
     const html = `<html><head><template id="seo-commun" data-chemin="/guides/" data-url-base="https://example.test" data-titre="Guides &amp; ressources" data-description="Description" data-noindex="true"></template></head><body></body></html>`;
@@ -218,7 +218,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
         /from '(svelte[^']*)'/g,
         (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom))
       );
-      vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+      vi.spyOn(fauxFournisseurDeChemin.front, 'composantSvelteCompilé').mockReturnValue(
         'data:text/javascript,' + encodeURIComponent(module)
       );
       const html = fabriqueHtmlFactice('http://localhost:3000/catalogue')
@@ -258,7 +258,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   );
 
   it('conserve les métadonnées si la route utilise la mauvaise collection', async () => {
-    vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+    vi.spyOn(fauxFournisseurDeChemin.front, 'composantSvelteCompilé').mockReturnValue(
       'data:text/javascript,export default function Composant() {}'
     );
     const dom = new JSDOM(fabriqueHtmlFactice('http://localhost:3000/fiche-item-cyber'));

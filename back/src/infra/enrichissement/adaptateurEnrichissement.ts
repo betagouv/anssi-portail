@@ -139,7 +139,7 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
         JSON.stringify({ guideInitial, cheminTraduction, guidesDeMemesCollections })
       );
     }
-    const cheminDuComposant = this.fournisseurDeChemin.jekyll.composantSvelteCompilé(nomComposant);
+    const cheminDuComposant = this.fournisseurDeChemin.front.composantSvelteCompilé(nomComposant);
     const composantSvelte = await import(cheminDuComposant);
     const { head, body } = render(composantSvelte.default, {
       props,
