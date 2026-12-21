@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { BandeauPage, DsfrCard } from '@lab-anssi/ui-kit';
+  import BandeauPage from '@lab-anssi/ui-kit/composants/BandeauPage.svelte';
+  import DsfrCard from '@lab-anssi/ui-kit/dsfr/DsfrCard.svelte';
   import { decodeHTML } from 'entities';
 
   import { Seo } from '@plateforme/seo';

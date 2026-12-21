@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrFooter } from '@lab-anssi/ui-kit';
+  import DsfrFooter from '@lab-anssi/ui-kit/dsfr/DsfrFooter.svelte';
 
   import Lien from '@ui/Lien.svelte';
 

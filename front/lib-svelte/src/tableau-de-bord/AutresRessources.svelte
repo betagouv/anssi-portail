@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrCard } from '@lab-anssi/ui-kit';
+  import DsfrCard from '@lab-anssi/ui-kit/dsfr/DsfrCard.svelte';
 
   import { détecteRendu } from '@utils/rendu.svelte';
 

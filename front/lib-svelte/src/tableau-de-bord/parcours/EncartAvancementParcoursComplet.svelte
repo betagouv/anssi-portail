@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrBadge } from '@lab-anssi/ui-kit';
+  import DsfrBadge from '@lab-anssi/ui-kit/dsfr/DsfrBadge.svelte';
   import axios from 'axios';
   import { onMount } from 'svelte';
 

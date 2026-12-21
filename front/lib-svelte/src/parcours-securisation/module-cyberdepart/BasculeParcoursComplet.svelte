@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrCallout } from '@lab-anssi/ui-kit';
+  import DsfrCallout from '@lab-anssi/ui-kit/dsfr/DsfrCallout.svelte';
   import { onMount } from 'svelte';
 
   import Lien from '@ui/Lien.svelte';

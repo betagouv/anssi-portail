@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { FiltresCatalogue } from '@lab-anssi/ui-kit';
+  import FiltresCatalogue from '@lab-anssi/ui-kit/composants/FiltresCatalogue.svelte';
 
   import { BesoinCyber } from './Catalogue.types';
   import { rechercheParBesoin } from './stores/rechercheParBesoin.store';

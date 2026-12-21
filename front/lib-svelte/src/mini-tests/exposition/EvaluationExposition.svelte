@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrTag } from '@lab-anssi/ui-kit';
+  import DsfrTag from '@lab-anssi/ui-kit/dsfr/DsfrTag.svelte';
 
   import RésultatMiniTest from '@mini-tests/resultat-mini-test/ResultatMiniTest.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';

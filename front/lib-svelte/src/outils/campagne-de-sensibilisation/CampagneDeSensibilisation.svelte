@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrUpload } from '@lab-anssi/ui-kit';
+  import DsfrUpload from '@lab-anssi/ui-kit/dsfr/DsfrUpload.svelte';
   import axios from 'axios';
 
   import Bouton from '@ui/Bouton.svelte';

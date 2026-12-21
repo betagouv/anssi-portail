@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrButton } from '@lab-anssi/ui-kit';
+  import DsfrButton from '@lab-anssi/ui-kit/dsfr/DsfrButton.svelte';
 
   import { variantesBouton, type TypeBouton } from './variantesBouton';
 

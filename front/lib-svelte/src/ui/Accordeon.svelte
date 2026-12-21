@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrAccordion } from '@lab-anssi/ui-kit';
+  import DsfrAccordion from '@lab-anssi/ui-kit/dsfr/DsfrAccordion.svelte';
   import type { Snippet } from 'svelte';
 
   import { clic } from '@directives/actions.svelte';

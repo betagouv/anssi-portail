@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrRadiosGroup } from '@lab-anssi/ui-kit';
+  import DsfrRadiosGroup from '@lab-anssi/ui-kit/dsfr/DsfrRadiosGroup.svelte';
   import axios from 'axios';
   import { tick } from 'svelte';
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrBadge } from '@lab-anssi/ui-kit';
+  import DsfrBadge from '@lab-anssi/ui-kit/dsfr/DsfrBadge.svelte';
   import { onMount } from 'svelte';
   import { cubicOut } from 'svelte/easing';
   import { Tween } from 'svelte/motion';

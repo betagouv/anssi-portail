@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { PageCrisp } from '@lab-anssi/ui-kit';
+  import PageCrisp from '@lab-anssi/ui-kit/composants/blog/PageCrisp.svelte';
   import { onMount, untrack } from 'svelte';
 
   import { estServeur } from '@plateforme/environnement';

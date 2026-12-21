@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Icone } from '@lab-anssi/ui-kit';
+  import Icone from '@lab-anssi/ui-kit/composants/Icone.svelte';
   import axios from 'axios';
   import { onMount } from 'svelte';
 

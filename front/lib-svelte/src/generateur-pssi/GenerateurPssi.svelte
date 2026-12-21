@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrContainer } from '@lab-anssi/ui-kit';
+  import DsfrContainer from '@lab-anssi/ui-kit/dsfr/DsfrContainer.svelte';
   import { tick } from 'svelte';
 
   import Bouton from '@ui/Bouton.svelte';

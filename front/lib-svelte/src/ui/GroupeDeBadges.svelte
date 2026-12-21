@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrBadgesGroup } from '@lab-anssi/ui-kit';
+  import DsfrBadgesGroup from '@lab-anssi/ui-kit/dsfr/DsfrBadgesGroup.svelte';
 
   import type { Badge } from './badge.type';
 

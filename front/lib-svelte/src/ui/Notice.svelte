@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrNotice } from '@lab-anssi/ui-kit';
+  import DsfrNotice from '@lab-anssi/ui-kit/dsfr/DsfrNotice.svelte';
 
   type Props = {
     description?: string;

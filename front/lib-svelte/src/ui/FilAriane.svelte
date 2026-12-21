@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import { DsfrBreadcrumb } from '@lab-anssi/ui-kit';
+  import DsfrBreadcrumb from '@lab-anssi/ui-kit/dsfr/DsfrBreadcrumb.svelte';
 
   import type { Segment } from './filAriane';
 

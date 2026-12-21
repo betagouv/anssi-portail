@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Reactions } from '@lab-anssi/ui-kit';
+  import Reactions from '@lab-anssi/ui-kit/composants/Reactions.svelte';
   import axios from 'axios';
 
   type Props = {

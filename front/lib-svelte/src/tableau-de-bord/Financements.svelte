@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrTag } from '@lab-anssi/ui-kit';
+  import DsfrTag from '@lab-anssi/ui-kit/dsfr/DsfrTag.svelte';
   import axios from 'axios';
   import { onMount } from 'svelte';
 

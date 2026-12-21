@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { DsfrTabs } from '@lab-anssi/ui-kit';
+  import DsfrTabs from '@lab-anssi/ui-kit/dsfr/DsfrTabs.svelte';
   import axios from 'axios';
   import { onMount, type ComponentProps } from 'svelte';
 
