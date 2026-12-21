@@ -180,16 +180,14 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     vi.spyOn(fauxFournisseurDeChemin.front, 'composantSvelteCompilé').mockReturnValue(
       'data:text/javascript,' + encodeURIComponent(module)
     );
-    const html = `<html><head><template id="seo-commun" data-chemin="/guides/" data-url-base="https://example.test" data-titre="Guides &amp; ressources" data-description="Description" data-noindex="true"></template></head><body></body></html>`;
+    const html = `<html><head><template id="seo-commun" data-chemin="/guides/" data-titre="Guides &amp; ressources" data-description="Description" data-noindex="true"></template></head><body></body></html>`;
 
     await entrepôtGuide.ajoute(guideDevsecops());
     const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, '/guides/devsecops?utm_source=exemple');
     const { document } = new JSDOM(rendu).window;
 
     expect(document.title).toBe('Guides & ressources');
-    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      'https://example.test/guides'
-    );
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('http://localhost/guides');
     expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('Description');
     expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow');
     expect(document.getElementById('seo-commun')).toBeNull();
