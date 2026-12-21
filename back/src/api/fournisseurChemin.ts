@@ -87,10 +87,10 @@ export const fournisseurChemin: FournisseurChemin = {
     sitemapXml: () => cheminFront('assets', 'sitemap.xml'),
     police: (nomDePolice: string) => cheminFront('assets', 'fonts', nomDePolice),
     assets: () => cheminFront('assets'),
-    client: () => cheminFront('lib-svelte', 'dist', 'client'),
+    client: () => cheminFront('dist', 'client'),
     composantSvelteCompilé: (nom: string) => {
       valideChemin(nom);
-      return cheminFront('lib-svelte', 'dist', 'serveur', 'assets', `${nom}.js`);
+      return cheminFront('dist', 'serveur', 'assets', `${nom}.js`);
     },
     robotsTxt: () => cheminFront('robots.txt'),
     llmsTxt: () => cheminFront('llms.txt'),

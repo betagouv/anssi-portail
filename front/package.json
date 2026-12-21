@@ -1,26 +1,63 @@
 {
-  "name": "@anssi-portail/front",
+  "name": "@anssi-portail/svelte",
+  "private": true,
   "version": "1.0.0",
-  "description": "",
+  "description": "Portail MesServicesCyber",
   "type": "module",
   "engines": {
     "node": ">=26.0.0"
   },
   "scripts": {
+    "build": "npm-run-all --parallel build:client build:serveur",
+    "build:client": "vite build",
+    "build:serveur": "vite build --ssr --config vite.config.ssr.ts",
+    "build:dev": "vite build --watch --mode=development",
+    "dev": "vite dev",
     "prelint": "[ -d ../regles-eslint/dist ] || pnpm -F regles-eslint build",
-    "lint": "eslint '**/*.{html,md}'",
+    "lint": "eslint . --concurrency 4",
     "lint:fix": "pnpm lint --fix",
-    "test": "pnpm lint"
+    "format": "prettier --write .",
+    "pretest": "npm-run-all --parallel typecheck lint",
+    "test": "vitest run",
+    "typecheck": "svelte-check --config svelte.config.js --tsconfig tsconfig.json --fail-on-warnings",
+    "watch": "npm-run-all --parallel dev build:dev watch:serveur",
+    "watch:serveur": "vite build --ssr --config vite.config.ssr.ts --watch"
   },
-  "private": true,
+  "devDependencies": {
+    "@sentry/vite-plugin": "^11.0.0",
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "@tsconfig/svelte": "^5.0.8",
+    "@types/qrcode": "^1.5.6",
+    "eslint-plugin-svelte": "^3.15.2",
+    "globals": "^17.0.0",
+    "npm-run-all2": "^9.0.0",
+    "prettier": "catalog:",
+    "prettier-plugin-svelte": "^4.0.0",
+    "regles-eslint": "workspace:^",
+    "sass": "^2.0.0",
+    "svelte-check": "^4.4.5",
+    "vite": "^8.2.1",
+    "vitest": "catalog:",
+    "vitest-localstorage-mock": "^0.1.2"
+  },
   "dependencies": {
     "axios": "catalog:",
     "entities": "catalog:",
     "isomorphic-dompurify": "catalog:",
     "svelte": "catalog:",
-    "uuid": "catalog:"
+    "uuid": "catalog:",
+    "@anssi-portail/contacts-sectoriels": "workspace:^",
+    "@gouvfr/dsfr-chart": "^2.1.1",
+    "@lab-anssi/ui-kit": "catalog:",
+    "@pdfme/pdf-lib": "^6.2.8",
+    "@sentry/browser": "^11.0.0",
+    "dompurify": "^3.5.2",
+    "fflate": "^0.8.3",
+    "pdfjs-dist": "catalog:",
+    "qrcode": "^1.5.4"
   },
-  "devDependencies": {
-    "regles-eslint": "workspace:^"
+  "main": "svelte.config.js",
+  "directories": {
+    "test": "test"
   }
 }

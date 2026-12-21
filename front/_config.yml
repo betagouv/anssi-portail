@@ -14,3 +14,10 @@ exclude:
   - pnpm-lock.yaml
   - '*.config.js'
   - src/
+  - test/
+  - dist/
+  - dist-dev/
+  - index.html
+  - tsconfig.json
+  - '*.ts'
+  - '*.mjs'
