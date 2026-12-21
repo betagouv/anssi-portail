@@ -11,7 +11,10 @@
   {#if métadonnées}
     {@const titre = titreAvecNomDuSite(métadonnées.titre)}
     <title>{titre}</title>
-    <link rel="canonical" href={métadonnées.url.href} />
+    {#if !métadonnées.pageIntrouvable}
+      <link rel="canonical" href={métadonnées.url.href} />
+      <meta property="og:url" content={métadonnées.url.href} />
+    {/if}
     <meta name="description" content={métadonnées.description ?? ''} />
     {#if métadonnées.noindex || métadonnées.environnement !== 'production'}
       <meta name="robots" content="noindex, nofollow" />
@@ -24,7 +27,6 @@
     <meta property="og:site_name" content="MesServicesCyber" />
     <meta property="og:title" content={titre} />
     <meta property="og:description" content={métadonnées.description ?? ''} />
-    <meta property="og:url" content={métadonnées.url.href} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={titre} />

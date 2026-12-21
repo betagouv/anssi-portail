@@ -93,6 +93,15 @@ describe('Les données structurées rendues côté serveur', () => {
     expect(head.includes('name="robots" content="noindex, nofollow"')).toBe(cas.robots);
   });
 
+  it('conserve le noindex sans URL canonique ni URL de partage sur la page 404', () => {
+    const seo = { ...métadonnées('/404.html'), environnement: 'production', noindex: true, pageIntrouvable: true };
+    const { head } = render(SeoPage, { context: new Map([['seo', seo]]) });
+
+    expect(head).toContain('name="robots" content="noindex, nofollow"');
+    expect(head).not.toContain('rel="canonical"');
+    expect(head).not.toContain('property="og:url"');
+  });
+
   it('déclare le site et son éditeur avec des identifiants communs à toutes les pages', () => {
     const données = lisScripts(render(SeoSite, { context: contexte('/guides/guide') }).head);
     expect(données).toHaveLength(2);

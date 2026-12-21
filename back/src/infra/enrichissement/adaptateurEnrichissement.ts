@@ -106,6 +106,7 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
         undefined,
       langue: document.documentElement.lang || 'fr',
       image: donnéesPage?.image,
+      pageIntrouvable: document.getElementById('404') !== null,
       noindex: donnéesPage?.noindex === 'true',
       environnement: donnéesPage?.environnement,
       verificationGoogle: donnéesPage?.verificationGoogle,
