@@ -1,4 +1,4 @@
-const aliasSvelte = Object.keys(require('./front/lib-svelte/tsconfig.json').compilerOptions.paths)
+const aliasSvelte = Object.keys(require('./front/tsconfig.json').compilerOptions.paths)
   .filter((alias) => alias !== '@plateforme/*')
   .map((alias) => alias.slice(1, -2))
   .join('|');
