@@ -40,7 +40,7 @@ import PresentationEntreprises from '../../src/protection/entreprises/Presentati
 
 const métadonnées = (route: string): MétadonnéesSeo => ({
   url: new URL('https://example.test' + route),
-  titre: 'Titre | MesServicesCyber',
+  titre: 'Titre',
   description: 'Description',
   langue: 'fr',
 });
@@ -59,6 +59,7 @@ describe('Les données structurées rendues côté serveur', () => {
     'rend le SEO commun avec les données du site selon le type de page (%s)',
     (avecDonnéesSite) => {
       const { head } = render(SeoCommun, { props: { avecDonnéesSite }, context: contexte('/partage-cyberdepart') });
+      expect(head).toContain('<title>Titre | MesServicesCyber</title>');
       expect(head).toContain('rel="canonical" href="https://example.test/partage-cyberdepart"');
       expect(lisScripts(head)).toHaveLength(avecDonnéesSite ? 2 : 0);
     }
@@ -84,7 +85,7 @@ describe('Les données structurées rendues côté serveur', () => {
         ],
       ]),
     });
-    expect(head).toContain('<title>Titre &amp; partage</title>');
+    expect(head).toContain('<title>Titre &amp; partage | MesServicesCyber</title>');
     expect(head).toContain('rel="canonical" href="https://example.test/partage-cyberdepart"');
     expect(head).toContain('property="og:image" content="https://example.test/assets/images/banniere.png"');
     expect(head).toContain('name="twitter:image" content="https://example.test/assets/images/banniere.png"');
