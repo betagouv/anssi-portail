@@ -1,9 +1,3 @@
-<script module lang="ts">
-  // @ts-expect-error pas de types pour le worker pdf.js, import pour effet de bord
-  await import('pdfjs-dist/build/pdf.worker.mjs');
-  const { getDocument } = await import('pdfjs-dist');
-</script>
-
 <script lang="ts">
   import Bouton from '@ui/Bouton.svelte';
   import Modale from '@ui/Modale.svelte';
@@ -18,6 +12,9 @@
   let indexPrévisualisation: number = $state(0);
 
   const récupèrePromesseDeConversion = async (pdf: Uint8Array<ArrayBuffer>) => {
+    // @ts-expect-error pas de types pour le worker pdf.js, import pour effet de bord
+    await import('pdfjs-dist/build/pdf.worker.mjs');
+    const { getDocument } = await import('pdfjs-dist');
     const chargementPDF = getDocument({ data: pdf.slice() });
     const documentPDF = await chargementPDF.promise;
 
