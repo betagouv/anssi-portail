@@ -9,7 +9,6 @@ sources:
 droitsAcces:
   - ACCES_LIBRE
 modifiéLe: '2025-11-27'
-lienInterne: '/ressources/cyber-enjeux'
 lienExterne: https://messervicescyber-ressources.cellar-c2.services.clever-cloud.com/CyberEnJeux.zip
 metaDescription: 'Enseignez la cybersécurité de façon ludique avec CyberEnJeux : un
   outil pédagogique innovant pour collégiens et lycéens basé sur la création de jeux

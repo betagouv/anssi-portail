@@ -165,7 +165,7 @@ describe('Les données structurées rendues côté serveur', () => {
     modifiéLe: '2026-01-01',
     illustration: 'service.svg',
     sources: ['ANSSI'],
-    lienInterne: '/services/mon-service',
+    contenuHtml: '',
     lienExterne: 'https://example.org',
   };
 
@@ -223,7 +223,6 @@ describe('Les données structurées rendues côté serveur', () => {
     thematique: '',
     besoins: [],
     dateMiseAJourFormatee: '',
-    lienInterne: '/guides/devsecops',
   };
   const financement = {
     id: 1,

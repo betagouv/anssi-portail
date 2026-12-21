@@ -10,7 +10,6 @@ sources:
 droitsAcces:
   - ENTITES_PUBLIQUES
 modifiéLe: '2025-03-13'
-lienInterne: '/services/mon-service-securise'
 lienExterne: https://monservicesecurise.cyber.gouv.fr/
 metaDescription: "Sécurisez et homologuez vos services numériques publics avec MonServiceSécurisé
   : identifiez vos besoins, construisez un plan d'action et gérez la conformité."

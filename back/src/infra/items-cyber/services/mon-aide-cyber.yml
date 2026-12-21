@@ -10,7 +10,6 @@ sources:
 droitsAcces:
   - ACCES_LIBRE
 modifiéLe: '2025-06-17'
-lienInterne: '/services/mon-aide-cyber'
 lienExterne: https://messervices.cyber.gouv.fr/cyberdepart/diagnostic-gratuit
 metaDescription: Bénéficiez d'un diagnostic cyber gratuit et personnalisé de 1h30
   avec MonAideCyber. Des aidants formés par l'ANSSI vous accompagnent sans engagement.

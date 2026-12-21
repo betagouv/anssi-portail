@@ -10,7 +10,6 @@ sources:
 droitsAcces:
   - ACCES_LIBRE
 modifiéLe: '2025-10-09'
-lienInterne: '/services/mooc-ebios-rm'
 lienExterne: https://lms.club-ebios.org/formations/ebiosrm
 contenuHtml: |
   <p>Le MooC (Massive Open Online Course) “Introduction à la méthode EBIOS Risk Manager” a été conçu conjointement par l’ANSSI et le Club EBIOS.

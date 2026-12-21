@@ -5,7 +5,6 @@ export interface Item {
   id: IdItem;
   nom: string;
   sources?: string[];
-  lienInterne?: string;
   tagsSpecifiques?: string[];
 }
 
