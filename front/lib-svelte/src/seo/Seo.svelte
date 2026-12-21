@@ -1,7 +1,14 @@
 <script lang="ts">
   import { getContext } from 'svelte';
 
-  import { construitPage, texte, urlAbsolue, type MétadonnéesSeo, type PropriétésSeo } from './donneesStructurees';
+  import {
+    construitPage,
+    sérialiseScriptsJsonLd,
+    texte,
+    urlAbsolue,
+    type MétadonnéesSeo,
+    type PropriétésSeo,
+  } from './donneesStructurees';
 
   const { titre, description, cheminCanonique, donnéesStructurées }: PropriétésSeo = $props();
   const contexte = getContext<MétadonnéesSeo | undefined>('seo');
@@ -21,14 +28,7 @@
   );
   const définition = $derived(métadonnées ? donnéesStructurées(métadonnées) : undefined);
   const données = $derived(métadonnées && définition ? construitPage(métadonnées, définition) : []);
-  const scriptsJsonLd = $derived(
-    données
-      .map((donnée) => {
-        const json = JSON.stringify({ '@context': 'https://schema.org', ...donnée }).replaceAll('<', '\\u003c');
-        return '<script type="application/ld+json">' + json + '<\/script>';
-      })
-      .join('\n')
-  );
+  const scriptsJsonLd = $derived(sérialiseScriptsJsonLd(données));
 </script>
 
 <svelte:head>
