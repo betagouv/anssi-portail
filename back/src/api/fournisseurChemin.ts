@@ -14,6 +14,8 @@ export interface FournisseurChemin {
   front: {
     sitemapXml: () => string;
     police: (nomDePolice: string) => string;
+    assets: () => string;
+    client: () => string;
     robotsTxt: () => string;
     llmsTxt: () => string;
     favicon: () => string;
@@ -46,9 +48,6 @@ export interface FournisseurChemin {
 
     page: (nom: string) => string;
     composantSvelteCompilé: (nom: string) => string;
-
-    assets: () => string;
-    libSvelte: () => string;
   };
 }
 
@@ -87,6 +86,8 @@ export const fournisseurChemin: FournisseurChemin = {
   front: {
     sitemapXml: () => cheminFront('assets', 'sitemap.xml'),
     police: (nomDePolice: string) => cheminFront('assets', 'fonts', nomDePolice),
+    assets: () => cheminFront('assets'),
+    client: () => cheminFront('lib-svelte', 'dist', 'client'),
     robotsTxt: () => cheminFront('robots.txt'),
     llmsTxt: () => cheminFront('llms.txt'),
     favicon: () => cheminFront('favicon.ico'),
@@ -130,9 +131,6 @@ export const fournisseurChemin: FournisseurChemin = {
     page: (nom: string) => construisCheminVersArtefactJekyll(nom, 'index.html'),
     composantSvelteCompilé: (nom: string) =>
       construisCheminVersArtefactJekyll('lib-svelte', 'dist', 'serveur', 'assets', `${nom}.js`),
-
-    assets: () => construisCheminVersArtefactJekyll('assets'),
-    libSvelte: () => construisCheminVersArtefactJekyll('lib-svelte'),
   },
 };
 

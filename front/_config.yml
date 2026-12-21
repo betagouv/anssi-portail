@@ -5,6 +5,7 @@ plugins:
 include:
   - '_commonjsHelpers-*.js'
 exclude:
+  - assets/
   - robots.txt
   - llms.txt
   - favicon.ico

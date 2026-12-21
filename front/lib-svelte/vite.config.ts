@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { compile } from 'sass';
 import { createLogger, defineConfig, loadEnv } from 'vite';
 
 import { aliasSvelte } from './alias.plugin.ts';
@@ -66,6 +67,17 @@ export default defineConfig(({ command, mode }) => {
     },
     plugins: [
       retireCustomElementUiKit(/DsfrHeader\.svelte$/),
+      {
+        name: 'styles-portail',
+        apply: 'build',
+        buildStart() {
+          for (const nom of ['dsfr', 'site', 'fonts']) {
+            const résultat = compile(path.join(racineDuDepot, 'front/assets/styles', nom + '.scss'));
+            for (const fichier of résultat.loadedUrls) this.addWatchFile(fileURLToPath(fichier));
+            this.emitFile({ type: 'asset', fileName: 'styles/' + nom + '.css', source: résultat.css });
+          }
+        },
+      },
       svelte({ emitCss: false }),
       sentryVitePlugin({
         disable: !process.env.SENTRY_AUTH_TOKEN || process.env.NODE_ENV !== 'production',
