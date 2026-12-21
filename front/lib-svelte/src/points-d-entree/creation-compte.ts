@@ -1,7 +1,7 @@
-import { mount } from 'svelte';
+import { hydrate } from 'svelte';
 
 import CreationCompte from '@creation-compte/CreationCompte.svelte';
 
-mount(CreationCompte, {
+hydrate(CreationCompte, {
   target: document.getElementById('creation-compte')!,
 });

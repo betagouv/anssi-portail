@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { BandeauPage } from '@lab-anssi/ui-kit';
   import axios from 'axios';
   import { onMount } from 'svelte';
 
+  import { Seo } from '@plateforme/seo';
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
@@ -133,161 +135,171 @@
   };
 </script>
 
-<div class="creation-compte">
-  <div class="contenu-inscription">
-    <Etapier {etapeCourante} nombreEtapes={3} titreEtapeCourante={titreEtape} cacheTitreEtapeSuivante />
-    <div class="info-champ-obligatoire requis">Champ obligatoire</div>
+<Seo donnéesStructurées={() => ({ type: 'WebPage' })} />
 
-    {#if etapeCourante === 1}
-      <Formulaire classe="formulaire-inscription" bind:this={formulaireEtape1}>
-        <div class="contenu-etape">
-          <div class="bloc">
-            <h1>Votre identité</h1>
-            <div>
-              <span class="info-label">Nom&nbsp;:</span>
-              <span class="info-valeur">{informationsProfessionnelles.nom}</span>
-            </div>
-            <div>
-              <span class="info-label">Prénom&nbsp;:</span>
-              <span class="info-valeur">{informationsProfessionnelles.prenom}</span>
-            </div>
-            <div>
-              <span class="info-label">Mail professionnel&nbsp;:</span>
-              <span class="info-valeur">{informationsProfessionnelles.email}</span>
-            </div>
-          </div>
-          {#if informationsProfessionnelles.organisation}
+<BandeauPage
+  description="Accédez aux services et ressources cyber proposés par l’ANSSI et ses partenaires."
+  type="simple"
+  titre="Créez votre compte MesServices&ZeroWidthSpace;Cyber"
+  theme="clair"
+/>
+<dsfr-container>
+  <div class="creation-compte">
+    <div class="contenu-inscription">
+      <Etapier {etapeCourante} nombreEtapes={3} titreEtapeCourante={titreEtape} cacheTitreEtapeSuivante />
+      <div class="info-champ-obligatoire requis">Champ obligatoire</div>
+
+      {#if etapeCourante === 1}
+        <Formulaire classe="formulaire-inscription" bind:this={formulaireEtape1}>
+          <div class="contenu-etape">
             <div class="bloc">
-              <h1>Votre organisation</h1>
+              <h1>Votre identité</h1>
               <div>
-                <span class="info-label">Dénomination légale&nbsp;:</span>
-                <span class="info-valeur">{informationsProfessionnelles.organisation.nom}</span>
+                <span class="info-label">Nom&nbsp;:</span>
+                <span class="info-valeur">{informationsProfessionnelles.nom}</span>
               </div>
               <div>
-                <span class="info-label">SIRET&nbsp;:</span>
-                <span class="info-valeur">{informationsProfessionnelles.organisation.siret}</span>
+                <span class="info-label">Prénom&nbsp;:</span>
+                <span class="info-valeur">{informationsProfessionnelles.prenom}</span>
               </div>
               <div>
-                <span class="info-label">Département de votre organisation&nbsp;:</span>
-                <span class="info-valeur">{informationsProfessionnelles.organisation.departement}</span>
+                <span class="info-label">Mail professionnel&nbsp;:</span>
+                <span class="info-valeur">{informationsProfessionnelles.email}</span>
               </div>
             </div>
-          {/if}
-        </div>
-      </Formulaire>
-    {/if}
+            {#if informationsProfessionnelles.organisation}
+              <div class="bloc">
+                <h1>Votre organisation</h1>
+                <div>
+                  <span class="info-label">Dénomination légale&nbsp;:</span>
+                  <span class="info-valeur">{informationsProfessionnelles.organisation.nom}</span>
+                </div>
+                <div>
+                  <span class="info-label">SIRET&nbsp;:</span>
+                  <span class="info-valeur">{informationsProfessionnelles.organisation.siret}</span>
+                </div>
+                <div>
+                  <span class="info-label">Département de votre organisation&nbsp;:</span>
+                  <span class="info-valeur">{informationsProfessionnelles.organisation.departement}</span>
+                </div>
+              </div>
+            {/if}
+          </div>
+        </Formulaire>
+      {/if}
 
-    {#if etapeCourante === 2}
-      <Formulaire classe="formulaire-inscription" bind:this={formulaireEtape2}>
-        <div class="contenu-etape">
-          {#if !informationsProfessionnelles.organisation}
+      {#if etapeCourante === 2}
+        <Formulaire classe="formulaire-inscription" bind:this={formulaireEtape2}>
+          <div class="contenu-etape">
+            {#if !informationsProfessionnelles.organisation}
+              <div class="bloc bloc-avec-separateur champs-saisie">
+                <h1>Votre organisation</h1>
+                <ControleFormulaire requis={true} libelle="Département de votre organisation">
+                  <SelectionDepartement
+                    libelle="Département de votre organisation"
+                    bind:valeur={departement}
+                    {departements}
+                    bind:this={elementSelectionDepartement}
+                  />
+                </ControleFormulaire>
+                <ControleFormulaire requis={true} libelle="Nom ou SIRET de votre organisation">
+                  <SelectionOrganisation
+                    libelle="Nom ou SIRET de votre organisation"
+                    bind:valeur={organisation}
+                    filtreDepartement={departement}
+                    surOrganisationChoisie={modifieDepartementApresChoixOrganisation}
+                  />
+                </ControleFormulaire>
+              </div>
+            {/if}
+
             <div class="bloc bloc-avec-separateur champs-saisie">
-              <h1>Votre organisation</h1>
-              <ControleFormulaire requis={true} libelle="Département de votre organisation">
-                <SelectionDepartement
-                  libelle="Département de votre organisation"
-                  bind:valeur={departement}
-                  {departements}
-                  bind:this={elementSelectionDepartement}
+              <h1>Votre identité</h1>
+              <div class="telephone">
+                <ChampTexte
+                  aideSaisie="Ex&nbsp;: 0XXXXXXXXX"
+                  id="telephone"
+                  libelle="Téléphone"
+                  messageErreur="Le numéro de téléphone doit respecter le format 0000000000."
+                  modele={modeleTelephone}
+                  nom="telephone"
+                  sousTitre="Pour bénéficier d'un accompagnement personnalisé"
+                  bind:valeur={formulaireInscription.telephone}
+                />
+              </div>
+              <ControleFormulaire requis={true} libelle="Domaine de spécialité" groupe>
+                <SelectionDomaineSpecialite
+                  id="domaine-specialite"
+                  requis
+                  bind:valeurs={domainesSpecialite}
+                  enErreur={domaineDeSpécialitéEnErreur}
                 />
               </ControleFormulaire>
-              <ControleFormulaire requis={true} libelle="Nom ou SIRET de votre organisation">
-                <SelectionOrganisation
-                  libelle="Nom ou SIRET de votre organisation"
-                  bind:valeur={organisation}
-                  filtreDepartement={departement}
-                  surOrganisationChoisie={modifieDepartementApresChoixOrganisation}
-                />
-              </ControleFormulaire>
-            </div>
-          {/if}
-
-          <div class="bloc bloc-avec-separateur champs-saisie">
-            <h1>Votre identité</h1>
-            <div class="telephone">
-              <ChampTexte
-                aideSaisie="Ex&nbsp;: 0XXXXXXXXX"
-                id="telephone"
-                libelle="Téléphone"
-                messageErreur="Le numéro de téléphone doit respecter le format 0000000000."
-                modele={modeleTelephone}
-                nom="telephone"
-                sousTitre="Pour bénéficier d'un accompagnement personnalisé"
-                bind:valeur={formulaireInscription.telephone}
-              />
-            </div>
-            <ControleFormulaire requis={true} libelle="Domaine de spécialité" groupe>
-              <SelectionDomaineSpecialite
-                id="domaine-specialite"
-                requis
-                bind:valeurs={domainesSpecialite}
-                enErreur={domaineDeSpécialitéEnErreur}
-              />
-            </ControleFormulaire>
-          </div>
-        </div>
-      </Formulaire>
-    {/if}
-
-    {#if etapeCourante === 3}
-      <Formulaire classe="formulaire-inscription" bind:this={formulaireEtape3}>
-        <div class="contenu-etape">
-          <div class="bloc">
-            <div class="case-a-cocher">
-              <CaseACocher
-                id="infolettreAcceptee"
-                nom="infolettreAcceptee"
-                libellé="J'accepte de recevoir la lettre d'information MesServicesCyber."
-                bind:coché={formulaireInscription.infolettreAcceptee}
-              ></CaseACocher>
-            </div>
-            <div class="case-a-cocher">
-              <CaseACocher
-                id="cguAcceptees"
-                nom="cguAcceptees"
-                bind:coché={cguAcceptees}
-                enErreur={cguEnErreur && !cguAcceptees}
-                messageErreur="Vous devez accepter les conditions générales d'utilisation pour continuer."
-                requis
-              >
-                <span class="requis">
-                  J'accepte les&nbsp;<Lien href="/cgu" libelle=" conditions générales d'utilisation" neutre></Lien>
-                  de MesServicesCyber
-                </span>
-              </CaseACocher>
-            </div>
-            <div class="case-a-cocher">
-              <CaseACocher
-                id="pixelDeSuiviAccepte"
-                nom="pixelDeSuiviAccepte"
-                libellé="J'accepte que l'ouverture des emails qui me sont adressés puisse être mesurée afin d'en améliorer la pertinence."
-                bind:coché={formulaireInscription.pixelDeSuiviAccepté}
-              ></CaseACocher>
             </div>
           </div>
-        </div>
-      </Formulaire>
-    {/if}
+        </Formulaire>
+      {/if}
 
-    <div class="actions">
-      <Bouton type="secondaire" libelle="Précédent" surClic={etapePrecedente} desactive={etapeCourante <= 1} />
       {#if etapeCourante === 3}
-        <Bouton type="primaire" libelle="Valider" surClic={valide} desactive={enCoursEnvoi} />
-      {:else}
-        <Bouton type="primaire" libelle="Suivant" surClic={etapeSuivante} />
+        <Formulaire classe="formulaire-inscription" bind:this={formulaireEtape3}>
+          <div class="contenu-etape">
+            <div class="bloc">
+              <div class="case-a-cocher">
+                <CaseACocher
+                  id="infolettreAcceptee"
+                  nom="infolettreAcceptee"
+                  libellé="J'accepte de recevoir la lettre d'information MesServicesCyber."
+                  bind:coché={formulaireInscription.infolettreAcceptee}
+                ></CaseACocher>
+              </div>
+              <div class="case-a-cocher">
+                <CaseACocher
+                  id="cguAcceptees"
+                  nom="cguAcceptees"
+                  bind:coché={cguAcceptees}
+                  enErreur={cguEnErreur && !cguAcceptees}
+                  messageErreur="Vous devez accepter les conditions générales d'utilisation pour continuer."
+                  requis
+                >
+                  <span class="requis">
+                    J'accepte les&nbsp;<Lien href="/cgu" libelle=" conditions générales d'utilisation" neutre></Lien>
+                    de MesServicesCyber
+                  </span>
+                </CaseACocher>
+              </div>
+              <div class="case-a-cocher">
+                <CaseACocher
+                  id="pixelDeSuiviAccepte"
+                  nom="pixelDeSuiviAccepte"
+                  libellé="J'accepte que l'ouverture des emails qui me sont adressés puisse être mesurée afin d'en améliorer la pertinence."
+                  bind:coché={formulaireInscription.pixelDeSuiviAccepté}
+                ></CaseACocher>
+              </div>
+            </div>
+          </div>
+        </Formulaire>
+      {/if}
+
+      <div class="actions">
+        <Bouton type="secondaire" libelle="Précédent" surClic={etapePrecedente} desactive={etapeCourante <= 1} />
+        {#if etapeCourante === 3}
+          <Bouton type="primaire" libelle="Valider" surClic={valide} desactive={enCoursEnvoi} />
+        {:else}
+          <Bouton type="primaire" libelle="Suivant" surClic={etapeSuivante} />
+        {/if}
+      </div>
+
+      {#if estEnErreur}
+        <div class="alerte-erreur">
+          <Alerte type="erreur" taille="md" titre="Impossible de finaliser votre inscription">
+            Nous n’avons pas pu finaliser votre inscription. Veuillez réessayer ultérieurement. Si le problème persiste,
+            <Lien href="https://aide.messervices.cyber.gouv.fr/fr/?chat=ouvert" libelle="contactez le support" />.
+          </Alerte>
+        </div>
       {/if}
     </div>
-
-    {#if estEnErreur}
-      <div class="alerte-erreur">
-        <Alerte type="erreur" taille="md" titre="Impossible de finaliser votre inscription">
-          Nous n’avons pas pu finaliser votre inscription. Veuillez réessayer ultérieurement. Si le problème persiste,
-          <Lien href="https://aide.messervices.cyber.gouv.fr/fr/?chat=ouvert" libelle="contactez le support" />.
-        </Alerte>
-      </div>
-    {/if}
   </div>
-</div>
+</dsfr-container>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive.scss' as *;
