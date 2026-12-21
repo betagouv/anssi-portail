@@ -37,10 +37,10 @@ mount(Page, {
 Enregistrer seulement entry point dans `front/lib-svelte/vite.config.ts` :
 
 ```typescript
-'ma-nouvelle-page': 'src/main-ma-nouvelle-page.ts',
+'ma-nouvelle-page': 'src/points-d-entree/ma-nouvelle-page.ts',
 ```
 
-Référence vivante : `main-creation-compte.ts`.
+Référence vivante : `points-d-entree/creation-compte.ts`.
 
 ## Rendu serveur hydraté
 
@@ -59,7 +59,7 @@ hydrate(Page, {
 Enregistrer même nom logique dans client :
 
 ```typescript
-'ma-nouvelle-page': 'src/main-ma-nouvelle-page.ts',
+'ma-nouvelle-page': 'src/points-d-entree/ma-nouvelle-page.ts',
 ```
 
 Et composant racine dans `front/lib-svelte/vite.config.ssr.ts` :
@@ -119,7 +119,7 @@ Suivre route analogue dans ces cas.
 
 - permalink : `/ma-nouvelle-page/` ;
 - page Jekyll : `ma-nouvelle-page.html` ;
-- entry point : `main-ma-nouvelle-page.ts` ;
+- entry point : `points-d-entree/ma-nouvelle-page.ts` ;
 - composant racine : `MaNouvellePage.svelte` ;
 - id et clé Vite : `ma-nouvelle-page` ;
 - classes CSS : kebab-case français ;
