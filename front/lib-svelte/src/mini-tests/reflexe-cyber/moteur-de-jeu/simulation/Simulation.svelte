@@ -1,7 +1,7 @@
 <script lang="ts">
   import { cubicInOut, cubicOut } from 'svelte/easing';
   import { prefersReducedMotion, Tween } from 'svelte/motion';
-  import { fly } from 'svelte/transition';
+  import { slide } from 'svelte/transition';
   import { v7 as uuidv7 } from 'uuid';
 
   import { publieRéponseSimulationRéflexesCyber } from '@passerelles/mini-tests/publicationReponses';
@@ -45,13 +45,10 @@
 
   let choixEnCours = $state(false);
   let sonsDésactivés = $state(false);
-  let contenuÉvènement = $state<HTMLElement>();
-  let distanceDéfilement = $state(0);
   let nombreActualisationsBlocage = $state(0);
 
   const passeÉvènementSuivant = () => {
     if (numéroÉvènementCourant < nombreÉvènementsTotaux) {
-      distanceDéfilement = contenuÉvènement?.offsetHeight ?? 0;
       valeurBlocage.target = scénario.métrique.bloquage[numéroÉvènementCourant];
       numéroÉvènementCourant++;
     } else {
@@ -160,20 +157,8 @@
       {#key évènementCourant}
         <section
           class="evenement"
-          bind:this={contenuÉvènement}
-          aria-labelledby="titre-evenement"
-          in:fly={{
-            y: distanceDéfilement,
-            opacity: 1,
-            duration: prefersReducedMotion.current ? 0 : 750,
-            easing: cubicInOut,
-          }}
-          out:fly={{
-            y: -distanceDéfilement,
-            opacity: 1,
-            duration: prefersReducedMotion.current ? 0 : 750,
-            easing: cubicInOut,
-          }}
+          aria-label={évènementCourant.titre}
+          out:slide={{ duration: prefersReducedMotion.current ? 0 : 750, easing: cubicInOut }}
         >
           <div class="media" aria-hidden="true">
             <img
@@ -252,6 +237,7 @@
     .grille-simulation {
       display: grid;
       gap: 1.5rem;
+      min-height: 100dvh;
       padding-top: 1.5rem;
       scroll-margin-top: 24px;
 
@@ -266,17 +252,12 @@
       }
 
       .défilement-évènements {
-        display: grid;
         min-width: 0;
-        // Masque les évènements pendant leur défilement vertical. La marge intérieure, compensée par la marge
-        // extérieure, laisse la place au contour de focus (2px + 2px de décalage) des boutons placés en bas.
-        overflow: hidden;
-        padding-bottom: 4px;
-        margin-bottom: -4px;
 
         .evenement {
           display: grid;
-          grid-area: 1 / 1;
+          // Le contenu remonte pendant la réduction de la hauteur de l'étape.
+          align-content: end;
           min-width: 0;
 
           @include a-partir-de(xl) {
