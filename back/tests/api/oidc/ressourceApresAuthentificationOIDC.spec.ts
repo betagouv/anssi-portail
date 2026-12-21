@@ -19,16 +19,13 @@ import {
   fauxAdaptateurEnvironnement,
   fauxAdaptateurJWT,
   fauxAdaptateurOIDC,
-  fauxFournisseurDeChemin,
   fauxRapporteur,
-  ressourceFactice,
 } from '../fauxObjets.js';
 import { utilisateurDeTest } from '../mesures/constructeurDUtilisateur.js';
 
 describe('La ressource apres authentification OIDC', () => {
   describe('quand on fait un GET sur /oidc/apres-authentification', () => {
     let serveur: Express;
-    const fournisseurChemin = fauxFournisseurDeChemin;
     let adaptateurEnvironnement: AdaptateurEnvironnement;
     let adaptateurOIDC: AdaptateurOIDC;
     let adaptateurJWT: AdaptateurJWT;
@@ -44,7 +41,6 @@ describe('La ressource apres authentification OIDC', () => {
       const configurationServeur: ConfigurationServeur = {
         ...configurationDeTestDuServeur,
         adaptateurEnvironnement,
-        fournisseurChemin,
         adaptateurOIDC,
         adaptateurJWT,
         entrepotUtilisateur,
@@ -52,6 +48,9 @@ describe('La ressource apres authentification OIDC', () => {
       };
       serveur = creeServeur(configurationServeur);
     });
+
+    const cookieAvecDestination = (urlRedirection: string) =>
+      'AgentConnectInfo=' + encodeURIComponent('j:' + JSON.stringify({ urlRedirection }));
 
     const requeteGet = () =>
       request(serveur).get('/oidc/apres-authentification').set('Cookie', ['AgentConnectInfo={}']);
@@ -94,16 +93,22 @@ describe('La ressource apres authentification OIDC', () => {
         expect(reponse.status).toBe(HttpStatusCode.Ok);
       });
 
-      it('sert la page apres-authentification', async () => {
-        let nomPageDemande;
-        fournisseurChemin.jekyll.page = (nomPage) => {
-          nomPageDemande = nomPage;
-          return ressourceFactice();
-        };
+      it('dirige la navigation vers le tableau de bord par défaut', async () => {
+        const reponse = await requeteGet();
 
-        await requeteGet();
+        expect(reponse.headers.refresh).toBe('0; url=/tableau-de-bord');
+        expect(reponse.text).toBe('');
+      });
 
-        expect(nomPageDemande).toBe('apres-authentification');
+      it('reprend la destination de la demande OIDC avec ses paramètres et son fragment', async () => {
+        const urlRedirection = '/favoris?tri=recent&pageSource=%2Fcatalogue&campagne=test#liste';
+        const reponse = await requeteGet().set('Cookie', [cookieAvecDestination(urlRedirection)]);
+        expect(reponse.headers.refresh).toBe('0; url=' + urlRedirection);
+      });
+
+      it('ignore une destination externe fournie par le cookie', async () => {
+        const reponse = await requeteGet().set('Cookie', [cookieAvecDestination('//example.com/favoris')]);
+        expect(reponse.headers.refresh).toBe('0; url=/tableau-de-bord');
       });
 
       it("ajoute les informations de l'utilisateur à la session", async () => {
@@ -199,6 +204,12 @@ describe('La ressource apres authentification OIDC', () => {
     });
 
     describe("si l'utilisateur est inconnu", () => {
+      it('conserve la destination pendant la création du compte', async () => {
+        récupèreUnJetonValide();
+        const reponse = await requeteGet().set('Cookie', [cookieAvecDestination('/modules/1')]);
+        expect(reponse.headers.location).toBe('/creation-compte?token=tokenJWT-&urlRedirection=%2Fmodules%2F1');
+      });
+
       it('ajoute un token contenant les informations du nouvel utilisateur et redirige vers la page de création de compte', async () => {
         récupèreUnJetonValide();
 

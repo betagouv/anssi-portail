@@ -112,7 +112,6 @@ export default defineConfig(({ command, mode }) => {
           '404': 'src/points-d-entree/404.ts',
           maintenance: 'src/points-d-entree/maintenance.ts',
           'abonnement-infolettre': 'src/points-d-entree/abonnement-infolettre.ts',
-          'apres-authentification': 'src/points-d-entree/apres-authentification.ts',
           article: 'src/points-d-entree/article.ts',
           'avis-utilisateur': 'src/points-d-entree/avis-utilisateur.ts',
           'bandeau-maintenance': 'src/points-d-entree/bandeau-maintenance.ts',
