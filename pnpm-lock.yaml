@@ -375,7 +375,7 @@ importers:
         version: 8.1.1
       papaparse:
         specifier: ^5.5.3
-        version: 5.7.1
+        version: 5.7.2
       pdfjs-dist:
         specifier: 'catalog:'
         version: 6.5.438
@@ -4435,8 +4435,8 @@ packages:
   pako@3.0.3:
     resolution: {integrity: sha512-tmrebBBYI5FOw8QICGwJNqE8fotC8R+gwcxOvoFNv+GKehOI6Lc6YBolNcQNnC4v96l1wt7rh102ifD4kVeZAQ==}
 
-  papaparse@5.7.1:
-    resolution: {integrity: sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g==}
+  papaparse@5.7.2:
+    resolution: {integrity: sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA==}
 
   parse-srcset@1.0.2:
     resolution: {integrity: sha512-/2qh0lav6CmI15FzA3i/2Bzk2zCgQhGMkvhOhKNcBVQ1ldgpbfiNTVslmooUmWJcADi1f1kIeynbDRVzNlfR6Q==}
@@ -8756,7 +8756,7 @@ snapshots:
 
   pako@3.0.3: {}
 
-  papaparse@5.7.1: {}
+  papaparse@5.7.2: {}
 
   parse-srcset@1.0.2: {}
 
