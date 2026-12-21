@@ -12,6 +12,7 @@
 
   import ApercuDocument from './apercu/ApercuDocument.svelte';
   import ModaleApercu from './apercu/ModaleApercu.svelte';
+  import ModaleReinitialisation from './composants/ModaleReinitialisation.svelte';
   import NavigationEtapes from './composants/NavigationEtapes.svelte';
   import { résousCible, type CibleChamp } from './document/ciblesChamps';
   import { créeModèleDocument } from './document/modeleDocument';
@@ -22,7 +23,7 @@
   import EtapePerimetre from './etapes/EtapePerimetre.svelte';
   import { EtatPssi } from './etat/etatPssi.svelte';
   import type { DonnéesPssi, NuméroÉtape } from './etat/etatPssi.types';
-  import { enregistreBrouillon, litBrouillon } from './persistance/stockageBrouillon';
+  import { effaceBrouillon, enregistreBrouillon, litBrouillon } from './persistance/stockageBrouillon';
   import { préremplisDepuisProfil } from './preremplissage/preremplisDepuisProfil';
   import { nombreÉtapes, titresÉtapes } from './referentiels/etapes';
 
@@ -36,6 +37,7 @@
 
   let enTêteFormulaire: HTMLDivElement | undefined = $state();
   let modaleApercuOuverte = $state(false);
+  let modaleReinitialisationOuverte = $state(false);
   let téléchargementEnCours = $state(false);
   let premièreÉtapeAffichée = true;
   let changementDEtapeParApercu = false;
@@ -88,6 +90,22 @@
     if (premierPassageSauvegarde || minuteurSauvegarde === undefined) return;
     clearTimeout(minuteurSauvegarde);
     enregistreLaProgression($state.snapshot(état.données), état.étape);
+  };
+
+  const réinitialiseLeFormulaire = () => {
+    clearTimeout(minuteurSauvegarde);
+    effaceBrouillon();
+    // Le formulaire remis à zéro n'est pas réécrit dans le stockage : il le sera à la prochaine saisie.
+    premierPassageSauvegarde = true;
+    état.réinitialise();
+    étapeApercu = 1;
+    préremplisDepuisProfil(état.données, $profilStore);
+    modaleReinitialisationOuverte = false;
+    toasterStore.succes('Réponses effacées', 'Le formulaire est revenu à son état initial.');
+    tick().then(() => {
+      enTêteFormulaire?.scrollIntoView({ block: 'start' });
+      enTêteFormulaire?.focus({ preventScroll: true });
+    });
   };
 
   const titreÉtapeSuivante = $derived(
@@ -257,6 +275,15 @@
           surTéléchargement={téléchargeLeDocument}
           {téléchargementEnCours}
         />
+        <div class="reinitialisation">
+          <Bouton
+            type="secondaire"
+            taille="sm"
+            icone="delete-line"
+            libelle="Réinitialiser"
+            surClic={() => (modaleReinitialisationOuverte = true)}
+          />
+        </div>
       </div>
 
       {#if rendu.estBureau}
@@ -279,6 +306,8 @@
     </div>
   </DsfrContainer>
 </div>
+
+<ModaleReinitialisation bind:estOuverte={modaleReinitialisationOuverte} surConfirmation={réinitialiseLeFormulaire} />
 
 {#if !rendu.estBureau}
   <ModaleApercu
@@ -344,6 +373,10 @@
 
   .aide-apercu {
     margin: 0;
+  }
+
+  .reinitialisation {
+    padding-top: 1rem;
   }
 
   .mention-legale {
