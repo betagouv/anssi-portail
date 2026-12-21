@@ -4,7 +4,7 @@
   data-chemin="{{ page.url | escape }}"
   data-url-base="{{ site.env.URL_BASE_MSC | escape }}"
   data-titre="{{ page.titreHtml | escape }}"
-  data-description="{{ site.data.meta-description[page.url] | escape }}"
+  data-description="{{ page.description | escape }}"
   data-image="{{ page.og_image | escape }}"
   data-noindex="{{ page.noindex | escape }}"
   data-environnement="{{ site.env.APP_ENV | escape }}"
