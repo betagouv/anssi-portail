@@ -2,6 +2,7 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
+  import { Seo } from '@plateforme/seo';
   import GraphiqueAnneau from '@graphiques/GraphiqueAnneau.svelte';
   import LegendeAnneau from '@graphiques/LegendeAnneau.svelte';
   import type { Serie } from '@graphiques/Serie';
@@ -84,6 +85,8 @@
     }
   });
 </script>
+
+<Seo donnéesStructurées={() => ({ type: 'WebPage' })} />
 
 <Heros
   description="L'impact de MesServicesCyber en quelques chiffres"
