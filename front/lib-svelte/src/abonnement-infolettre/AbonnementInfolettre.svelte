@@ -1,6 +1,8 @@
 <script lang="ts">
   import axios from 'axios';
+  import { onMount } from 'svelte';
 
+  import { Seo } from '@plateforme/seo';
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
@@ -28,15 +30,17 @@
     }
   };
 
-  const adresseRetour = new URLSearchParams(window.location.search).get('adresseRetour');
-
   let adresseRetourNettoyee: string = $state('#');
-  if (adresseRetour) {
-    let adresseParsee = URL.parse(adresseRetour) || URL.parse(adresseRetour, window.location.origin);
-
-    adresseRetourNettoyee = adresseParsee ? adresseParsee.pathname + adresseParsee.search + adresseParsee.hash : '#';
-  }
+  onMount(() => {
+    const adresseRetour = new URLSearchParams(window.location.search).get('adresseRetour');
+    if (adresseRetour) {
+      const adresseParsee = URL.parse(adresseRetour) || URL.parse(adresseRetour, window.location.origin);
+      adresseRetourNettoyee = adresseParsee ? adresseParsee.pathname + adresseParsee.search + adresseParsee.hash : '#';
+    }
+  });
 </script>
+
+<Seo donnéesStructurées={() => ({ type: 'WebPage', filAriane: { feuille: "Abonnement à l'infolettre" } })} />
 
 <dsfr-container>
   <FilAriane segments={fabriqueFilAriane({ feuille: 'Newsletter MesServicesCyber' })} />
