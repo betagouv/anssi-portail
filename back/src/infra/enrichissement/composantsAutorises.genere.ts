@@ -43,6 +43,7 @@ export const composantsAutorisés: string[] = [
   'conseils-cyber',
   'integrer-webc',
   'entete-site',
+  'observatoire',
   'statistiques',
   'niveaux-maturite',
 ];
