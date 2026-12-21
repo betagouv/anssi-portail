@@ -5,7 +5,7 @@
   id="script-matomo"
   type="module"
   {% if site.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD == 'true' %}
-  src="http://localhost:{{ site.env.SVELTE_DEV_PORT | default: '3001' }}/src/suivi/matomo.ts"
+  src="http://localhost:{{ site.env.SVELTE_DEV_PORT | default: '3001' }}/src/points-d-entree/matomo.ts"
   {% else %}
   src="/lib-svelte/dist/client/assets/matomo.js?version=%%VERSION%%"
   {% endif %}

@@ -7,6 +7,7 @@ Reusable Svelte component library built with Vite. Components are compiled to Ja
 ```
 lib-svelte/
 ├── src/           Component source files (.svelte)
+│   └── points-d-entree/ Client entry points (.ts)
 ├── dist/          Compiled output (built by Vite)
 ├── vite.config.js Build configuration
 ├── tsconfig.json  TypeScript configuration
