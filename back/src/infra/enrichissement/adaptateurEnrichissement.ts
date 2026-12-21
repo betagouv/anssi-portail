@@ -87,10 +87,7 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
 
   private construitMétadonnéesSeo(document: Document, chemin: string, donnéesPage?: DOMStringMap) {
     const canonique = donnéesPage
-      ? URL.parse(
-          donnéesPage.chemin?.replace(/\/$/, '') || '/',
-          donnéesPage.urlBase || this.adaptateurEnvironnement.urlBaseMSC()
-        )
+      ? URL.parse(donnéesPage.chemin?.replace(/\/$/, '') || '/', this.adaptateurEnvironnement.urlBaseMSC())
       : URL.parse(document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? '');
     const url =
       canonique && ['http:', 'https:'].includes(canonique.protocol)
@@ -109,8 +106,8 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
       image: donnéesPage?.image,
       pageIntrouvable: document.getElementById('404') !== null,
       noindex: donnéesPage?.noindex === 'true',
-      environnement: donnéesPage?.environnement,
-      verificationGoogle: donnéesPage?.verificationGoogle,
+      environnement: process.env.APP_ENV,
+      verificationGoogle: donnéesPage?.avecSite === 'true' ? process.env.GOOGLE_SEARCH_CONSOLE_VERIFICATION : undefined,
     };
   }
 
