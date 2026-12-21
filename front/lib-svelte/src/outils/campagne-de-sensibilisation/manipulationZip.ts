@@ -78,12 +78,3 @@ async function prépareAjoutLogoAuPdf(
     return await pdfDoc.save();
   };
 }
-
-export function téléchargeFichierDansNavigateur(data: Uint8Array<ArrayBuffer>, filename: string) {
-  const url = URL.createObjectURL(new Blob([data], { type: 'application/zip' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
-}

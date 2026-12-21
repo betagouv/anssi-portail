@@ -6,10 +6,10 @@
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import HerosRiche from '@ui/HerosRiche.svelte';
   import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';
+  import { téléchargeFichierDansNavigateur } from '@utils/telechargement.ts';
 
   import IllustrationHerosKitSensibilisation from './animation/IllustrationHerosCampagneSensibilisation.svelte';
   import { archiveCampagne } from './archiveCampagne.svelte';
-  import { téléchargeFichierDansNavigateur } from './manipulationZip';
   import ModaleAperçu from './ModaleApercu.svelte';
   import Thématique from './Thematique.svelte';
   import { thématiques } from './thematiques';
@@ -25,7 +25,7 @@
     try {
       téléchargementEnCours = true;
       const { archive } = await archiveCampagne.génère();
-      téléchargeFichierDansNavigateur(archive, 'ANSSI-Campagne-de-sensibilisation.zip');
+      téléchargeFichierDansNavigateur(archive, 'ANSSI-Campagne-de-sensibilisation.zip', 'application/zip');
     } finally {
       téléchargementEnCours = false;
       const avecLogo = archiveCampagne.logo !== null;
