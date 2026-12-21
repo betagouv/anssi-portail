@@ -12,7 +12,7 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     'a-propos': 'src/pages-statiques/APropos.svelte',
     accessibilite: 'src/pages-statiques/Accessibilite.svelte',
     securite: 'src/pages-statiques/Securite.svelte',
-    'prestataires-labellises': 'src/pages-statiques/PrestatairesLabellises.svelte',
+    'prestataires-labellises': 'src/pages-statiques/prestataires-labellises/PrestatairesLabellises.svelte',
     cgu: 'src/pages-statiques/Cgu.svelte',
     confidentialite: 'src/pages-statiques/Confidentialite.svelte',
     'mentions-legales': 'src/pages-statiques/MentionsLegales.svelte',
