@@ -4,13 +4,13 @@
   import { onMount } from 'svelte';
 
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import { profilStore } from '@identification/profil.store';
   import AnneauProgression from '@parcours-securisation/AnneauProgression.svelte';
   import CarteMesure from '@parcours-securisation/CarteMesure.svelte';
   import BadgeCyberdepart from '@parcours-securisation/module-cyberdepart/BadgeCyberdepart.svelte';
   import BoutonPartageBadgeCyberdepart from '@parcours-securisation/module-cyberdepart/BoutonPartageBadgeCyberdepart.svelte';
   import BoutonTelechargementVisuels from '@parcours-securisation/module-cyberdepart/BoutonTelechargementVisuels.svelte';
   import type { ModuleRéponseApi } from '@parcours-securisation/moduleReponseApi';
-  import { profilStore } from '@stores/profil.store';
   import Lien from '@ui/Lien.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
   import { détecteMédia, requêteMédiaÀPartirDeSm } from '@utils/rendu.svelte';

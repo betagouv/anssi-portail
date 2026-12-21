@@ -2,8 +2,8 @@
   import DsfrNavigation, { type DsfrNavigationProps } from '@lab-anssi/ui-kit/dsfr/DsfrNavigation.svelte';
 
   import { creeLienContactsUtiles } from '@contacts/contacts';
+  import { profilStore } from '@identification/profil.store';
   import { cheminDePage } from '@seo/cheminDePage';
-  import { profilStore } from '@stores/profil.store';
   import { détecteRendu } from '@utils/rendu.svelte';
 
   let estConnecte = () => !!$profilStore;

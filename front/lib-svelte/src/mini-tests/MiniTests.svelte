@@ -3,8 +3,8 @@
   import { onMount } from 'svelte';
 
   import { Seo } from '@plateforme/seo';
+  import { profilStore } from '@identification/profil.store';
   import { entréeDePage } from '@seo/donneesStructurees';
-  import { profilStore } from '@stores/profil.store';
   import BoutonsPartagePage from '@ui/BoutonsPartagePage.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import HerosRiche from '@ui/HerosRiche.svelte';

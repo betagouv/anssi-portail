@@ -1,10 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
+  import { profilStore } from '@identification/profil.store';
   import { extraisSegmentsDuFragment } from '@navigation/fragmentDeNavigation.svelte';
   import NavigationTertiaire from '@navigation/NavigationTertiaire.svelte';
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
-  import { profilStore } from '@stores/profil.store';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';

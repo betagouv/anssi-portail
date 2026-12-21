@@ -1,4 +1,4 @@
-import type { Profil } from '@stores/profil.store';
+import type { Profil } from '@identification/profil.store';
 
 import type { DonnéesPssi } from '../etat/etatPssi.types';
 import { secteurNis2ParCodeSecteur } from './correspondanceSecteurs';

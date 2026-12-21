@@ -4,9 +4,9 @@
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import { Seo } from '@plateforme/seo';
+  import { profilStore } from '@identification/profil.store';
   import { calculeIdNiveau } from '@niveaux-maturite/calculeIdNiveau';
   import { référence } from '@seo/donneesStructurees';
-  import { profilStore } from '@stores/profil.store';
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';

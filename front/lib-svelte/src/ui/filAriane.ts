@@ -1,7 +1,7 @@
 import { decodeHTML } from 'entities';
 import { fromStore } from 'svelte/store';
 
-import { profilStore } from '@stores/profil.store';
+import { profilStore } from '@identification/profil.store';
 
 const profil = fromStore(profilStore);
 

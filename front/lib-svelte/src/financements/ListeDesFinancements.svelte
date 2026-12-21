@@ -3,9 +3,9 @@
   import { onMount, untrack } from 'svelte';
 
   import { Seo } from '@plateforme/seo';
+  import { profilStore } from '@identification/profil.store';
   import { cheminDePage } from '@seo/cheminDePage';
   import { entréeDePage } from '@seo/donneesStructurees';
-  import { profilStore } from '@stores/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import FiltresBureau from '@ui/FiltresBureau.svelte';

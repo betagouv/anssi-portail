@@ -7,7 +7,7 @@
   import { catalogueStore } from '@catalogue/stores/catalogue.store';
   import { chargeGuidesDansLeStore, guidesStore } from '@catalogue/stores/guides/guides.store';
   import { listeItemsFavoris } from '@catalogue/stores/itemsCatalogueEnFavori';
-  import { profilStore } from '@stores/profil.store';
+  import { profilStore } from '@identification/profil.store';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';

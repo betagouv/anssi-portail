@@ -2,7 +2,7 @@
   import axios from 'axios';
   import { untrack } from 'svelte';
 
-  import { profilStore } from '@stores/profil.store';
+  import { profilStore } from '@identification/profil.store';
   import Bouton from '@ui/Bouton.svelte';
 
   import { évènementsDuParcours } from '../evenementsDuParcours';

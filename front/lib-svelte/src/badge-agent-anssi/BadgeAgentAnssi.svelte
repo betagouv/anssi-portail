@@ -1,7 +1,7 @@
 <script lang="ts">
   import { get } from 'svelte/store';
 
-  import { profilStore } from '@stores/profil.store';
+  import { profilStore } from '@identification/profil.store';
 
   import Badge from '../ui/Badge.svelte';
 </script>

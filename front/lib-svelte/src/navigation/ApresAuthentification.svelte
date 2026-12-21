@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { profilStore } from '@stores/profil.store';
+  import { profilStore } from '@identification/profil.store';
   import { stockageDeSession } from '@utils/stockageDeSession';
 
   let redirectionParDéfaut = $state(false);

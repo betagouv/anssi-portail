@@ -3,10 +3,10 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
+  import { profilStore } from '@identification/profil.store';
   import CarteMesure from '@parcours-securisation/CarteMesure.svelte';
   import type { Mesure, Module } from '@parcours-securisation/mesures/mesure';
   import Progression from '@parcours-securisation/Progression.svelte';
-  import { profilStore } from '@stores/profil.store';
   import Lien from '@ui/Lien.svelte';
   import { détecteMédia, requêteMédiaÀPartirDeSm } from '@utils/rendu.svelte';
 

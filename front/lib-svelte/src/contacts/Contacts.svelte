@@ -4,11 +4,11 @@
   import { estCodeSecteurContact } from '@anssi-portail/contacts-sectoriels';
 
   import { Seo } from '@plateforme/seo';
+  import { profilStore } from '@identification/profil.store';
   import { creeLeFragmentDeNavigation } from '@navigation/fragmentDeNavigation.svelte';
   import { cheminDePage } from '@seo/cheminDePage';
   import type { PointDeContact } from '@seo/donneesLieesJson.schema';
   import { texte, urlAbsolue } from '@seo/donneesStructurees';
-  import { profilStore } from '@stores/profil.store';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import FiltresBureau from '@ui/FiltresBureau.svelte';
   import FiltresMobile from '@ui/FiltresMobile.svelte';

@@ -1,7 +1,7 @@
 import { mount } from 'svelte';
 
 import BoutonFavori from '@favoris/BoutonFavori.svelte';
-import { profilStore } from '@stores/profil.store';
+import { profilStore } from '@identification/profil.store';
 
 const donnees = document.getElementById('donneesBoutonFavoris')!.textContent;
 if (!donnees) throw new Error('Impossible de trouver les données');
