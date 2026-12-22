@@ -1,6 +1,7 @@
 <script lang="ts">
   import axios from 'axios';
 
+  import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import ChampTexte from '@ui/ChampTexte.svelte';
   import Formulaire from '@ui/Formulaire.svelte';
@@ -69,8 +70,7 @@
       <div class="contenu">
         <h5>🤔 Pourquoi n’avez-vous pas finalisé votre demande&#8239;?</h5>
         {#if erreurRaison}
-          <lab-anssi-alerte type="erreur" description="Veuillez sélectionner une réponse." fermable={false}
-          ></lab-anssi-alerte>
+          <Alerte type="erreur" taille="sm">Veuillez sélectionner une réponse.</Alerte>
         {/if}
         <div class="propositions">
           <label>
