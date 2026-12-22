@@ -10,6 +10,7 @@
     variant?: 'tertiaire' | 'tertiaire-sans-bordure';
   };
   let { clé, cible, urlDeBase, réactions, variant = 'tertiaire' }: Props = $props();
+  const idTooltip = $props.id();
 
   let reactions = $derived(
     ['❤️', '🔥', '👍'].map((typeReaction) => ({
@@ -59,7 +60,7 @@
 <div class="reactions">
   <Reactions
     tooltipTexte="Ajouter une réaction"
-    tooltipId="tooltip-reaction"
+    tooltipId={idTooltip}
     {variant}
     {reactions}
     onajouteReaction={ajouteReaction}
