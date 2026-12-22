@@ -1,6 +1,6 @@
 <script lang="ts">
   import axios from 'axios';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
 
   import CarteItem from '../CarteItem.svelte';
   import type { Guide } from '../Guide.types';
@@ -9,13 +9,15 @@
 
   interface Props {
     guide: Guide;
+    guidesInitiaux?: Guide[];
   }
 
-  let { guide }: Props = $props();
+  let { guide, guidesInitiaux }: Props = $props();
 
   let chargement = $state(false);
-  let guideDeMemesCollections: Guide[] = $state([]);
+  let guideDeMemesCollections: Guide[] = $state(untrack(() => guidesInitiaux?.map(guidePourCarteItem) ?? []));
   onMount(async () => {
+    if (guidesInitiaux) return;
     try {
       chargement = true;
       const reponse = await axios.get<Guide[]>(`/api${guide.id}/memes-collections`);
