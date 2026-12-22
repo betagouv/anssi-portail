@@ -54,7 +54,8 @@ export type DonneesEvenement =
   | DonnéesRetourArticle
   | DonneesOutilTéléchargé
   | DonnéesRetourOutil
-  | DonnéesCampagneDeSensibilisationTéléchargée;
+  | DonnéesCampagneDeSensibilisationTéléchargée
+  | DonnéesPssiTéléchargée;
 
 type Evenement<Type extends string, Donnees extends object> = {
   donnees: Donnees;
@@ -240,3 +241,5 @@ type DonnéesCampagneDeSensibilisationTéléchargée = Evenement<
   'CAMPAGNE_DE_SENSIBILISATION_TÉLÉCHARGÉE',
   { avecLogo: boolean; idUtilisateur: string; parcours?: Parcours }
 >;
+
+type DonnéesPssiTéléchargée = Evenement<'PSSI_TÉLÉCHARGÉE', { idUtilisateur: string; parcours?: Parcours }>;
