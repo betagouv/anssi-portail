@@ -26,7 +26,7 @@
   let elementsSelectionnes = $state(valeurs);
 
   const afficheAutre = $derived(elementsSelectionnes.includes('autre'));
-  let statut = $derived(enErreur ? 'error' : 'default');
+  let statut = $derived(enErreur ? 'error' : undefined);
   let messageErreur = $derived(enErreur ? 'Veuillez saisir un domaine de spécialité.' : undefined);
 
   $effect(() => {
