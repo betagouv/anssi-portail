@@ -20,7 +20,7 @@
 
 <Popover>
   <BadgeOrganisationsAccompagnées />
-  <h3>12 mesures simples pour protéger votre organisation contre les cyber&shy;attaques</h3>
+  <h2 class="fr-h3">12 mesures simples pour protéger votre organisation contre les cyber&shy;attaques</h2>
 
   <ul>
     <li><strong>Rapide</strong> à mettre en place</li>
@@ -45,7 +45,7 @@
 </Popover>
 
 <style lang="scss">
-  h3 {
+  h2 {
     margin: 0.5rem 0 1rem;
   }
 
