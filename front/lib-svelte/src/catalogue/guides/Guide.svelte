@@ -1,9 +1,9 @@
 <script lang="ts">
+  import DsfrSideMenu, { type DsfrSideMenuProps } from '@lab-anssi/ui-kit/dsfr/DsfrSideMenu.svelte';
   import { onMount, untrack } from 'svelte';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import { Seo } from '@plateforme/seo';
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import BoutonFavori from '@favoris/BoutonFavori.svelte';
   import { profilStore } from '@identification/profil.store';
   import { cheminDePage } from '@seo/cheminDePage';
@@ -76,16 +76,15 @@
     parents: [{ nom: 'Guides et ressources', lien: '/catalogue#guides' }],
   });
 
-  let itemsMenu = $derived([
-    { id: 'presentation', label: 'Présentation', href: '#presentation', isCollapsible: 'false', type: 'link' },
+  let itemsMenu: DsfrSideMenuProps['items'] = $derived([
+    { id: 'presentation', label: 'Présentation', href: '#presentation', type: 'link' },
     ...(aDesCollections
       ? [
           {
             id: 'collection',
             label: 'Dans la même collection',
             href: '#collection',
-            isCollapsible: 'false',
-            type: 'link',
+            type: 'link' as const,
           },
         ]
       : []),
@@ -197,23 +196,25 @@
   {/if}
 
   <div class="sommaire sommaire-replie">
-    <dsfr-side-menu
-      active-item={itemMenuActif}
-      items={enPropriétéWebC(itemsMenu)}
-      button-label={itemsMenu.find((item) => `#${item.id}` === itemMenuActif)?.label ?? ''}
-      button-id="sommaire-mobile"
-    ></dsfr-side-menu>
+    <DsfrSideMenu
+      title=""
+      activeItem={itemMenuActif}
+      items={itemsMenu}
+      buttonLabel={itemsMenu.find((item) => `#${item.id}` === itemMenuActif)?.label ?? ''}
+      buttonId="sommaire-mobile"
+    />
   </div>
 
   <dsfr-container class="article" lang={langueRfc5646}>
     <div class="contenu-section">
       <div class="sommaire sommaire-deplie">
-        <dsfr-side-menu
-          active-item={itemMenuActif}
-          items={enPropriétéWebC(itemsMenu)}
-          button-label={itemsMenu.find((item) => `#${item.id}` === itemMenuActif)?.label ?? ''}
-          button-id="sommaire"
-        ></dsfr-side-menu>
+        <DsfrSideMenu
+          title=""
+          activeItem={itemMenuActif}
+          items={itemsMenu}
+          buttonLabel={itemsMenu.find((item) => `#${item.id}` === itemMenuActif)?.label ?? ''}
+          buttonId="sommaire"
+        />
         <div class="tags">
           <div class="contenu-tags">
             <span>TAGS</span>
