@@ -22,6 +22,7 @@ import { consigneParcoursChangé } from './consigneParcoursChange.js';
 import { consigneParcoursCompletTerminé } from './consigneParcoursCompletTermine.js';
 import { consigneParcoursRejoint } from './consigneParcoursRejoint.js';
 import { consigneProprieteTestRevendiquee } from './consigneProprieteTestRevendiquee.js';
+import { consignePssiTéléchargée } from './consignePssiTelechargee.js';
 import { consigneQuestionnaireVraiFauxReponseSoumise } from './consigneQuestionnaireVraiFauxReponseSoumise.js';
 import { consigneQuestionnaireVraiFauxTermine } from './consigneQuestionnaireVraiFauxTermine.js';
 import { consigneRéflexesCyberReponseSoumise } from './consigneReflexesCyberReponseSoumise.js';
@@ -53,6 +54,7 @@ import { ParcoursChangé } from './evenements/parcoursChange.js';
 import { ParcoursCompletTerminé } from './evenements/parcoursCompletTermine.js';
 import { ParcoursRejoint } from './evenements/parcoursRejoint.js';
 import { ProprieteTestRevendiquee } from './evenements/proprieteTestRevendiquee.js';
+import { PssiTéléchargée } from './evenements/pssiTelechargee.js';
 import { QuestionnaireVraiFauxRéponseSoumise } from './evenements/questionnaireVraiFauxReponseSoumise.js';
 import { QuestionnaireVraiFauxTerminé } from './evenements/questionnaireVraiFauxTermine.js';
 import { RetourArticleDonné } from './evenements/retourArticleDonne.js';
@@ -299,5 +301,10 @@ export const cableTousLesAbonnes = ({
   busEvenements.abonne(
     CampagneDeSensibilisationTéléchargée,
     consigneCampagneDeSensibilisationTéléchargée({ adaptateurJournal, adaptateurHorloge, adaptateurHachage })
+  );
+
+  busEvenements.abonne(
+    PssiTéléchargée,
+    consignePssiTéléchargée({ adaptateurJournal, adaptateurHorloge, adaptateurHachage })
   );
 };
