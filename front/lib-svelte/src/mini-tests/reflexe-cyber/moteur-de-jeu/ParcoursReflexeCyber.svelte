@@ -96,7 +96,8 @@
       <FilAriane segments={fabriqueFilAriane(propriétésFilAriane)} />
       <!-- L'écran de score final porte son propre titre de niveau 1. -->
       {#if étape !== 'score-final'}
-        <h1 class="titre-masque">Réflexe cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&#8239;?</h1>
+        <!-- Titre de la page pour les lecteurs d'écran : chaque étape affiche déjà son propre titre. -->
+        <h1 class="sr-only">Réflexe cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&#8239;?</h1>
       {/if}
     </dsfr-container>
   {:else if étape === 'scénario'}
@@ -146,19 +147,6 @@
 
     .entete-autonome {
       padding-top: 2rem;
-    }
-
-    // Titre de la page pour les lecteurs d'écran : chaque étape affiche déjà son propre titre.
-    .titre-masque {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
     }
 
     &.simulation,
