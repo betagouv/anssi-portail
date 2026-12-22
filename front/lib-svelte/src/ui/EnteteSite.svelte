@@ -1,4 +1,5 @@
 <script lang="ts">
+  import SuiteCyber from '@lab-anssi/ui-kit/composants/suite-cyber/SuiteCyber.svelte';
   import DsfrHeaderUiKit from '@lab-anssi/ui-kit/dsfr/DsfrHeader.svelte';
   import DsfrSkipLink from '@lab-anssi/ui-kit/dsfr/DsfrSkipLink.svelte';
   import type { Component, ComponentProps, Snippet } from 'svelte';
@@ -61,12 +62,12 @@
     {#snippet beforetoolslinks()}
       <div class="acces-rapides">
         <LienObservatoire />
-        <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
+        <SuiteCyber sourceUtm="MesServicesCyber" />
       </div>
     {/snippet}
     {#snippet beforenavbarbuttons()}
       <div>
-        <lab-anssi-bouton-suite-cyber-navigation sourceutm="MesServicesCyber"></lab-anssi-bouton-suite-cyber-navigation>
+        <SuiteCyber sourceUtm="MesServicesCyber" />
       </div>
     {/snippet}
     {#snippet navigation()}
