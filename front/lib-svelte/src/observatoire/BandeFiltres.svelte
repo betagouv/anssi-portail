@@ -2,8 +2,8 @@
   import DsfrBadge from '@lab-anssi/ui-kit/dsfr/DsfrBadge.svelte';
 
   import { enPropriétéWebC } from '@plateforme/webComponent';
-  import { clic } from '@directives/actions.svelte';
   import type { FiltresObservatoire, TypeOrganisation } from '@passerelles/observatoire';
+  import Bouton from '@ui/Bouton.svelte';
 
   import {
     aucunFiltre,
@@ -160,16 +160,14 @@
       </div>
     </div>
 
-    <dsfr-button
-      label="Réinitialiser les filtres"
-      kind="tertiary"
-      size="sm"
-      has-icon
-      icon="refresh-line"
-      icon-place="left"
-      disabled={nombreDeFiltres(filtres) === 0}
-      use:clic={réinitialise}
-    ></dsfr-button>
+    <Bouton
+      libelle="Réinitialiser les filtres"
+      type="tertiaire"
+      taille="sm"
+      icone="refresh-line"
+      desactive={nombreDeFiltres(filtres) === 0}
+      surClic={réinitialise}
+    />
   </div>
 </section>
 
