@@ -296,8 +296,8 @@ importers:
         specifier: ^3.1112.0
         version: 3.1189.0
       '@lab-anssi/lib':
-        specifier: ^3.3.1
-        version: 3.3.1(@axe-core/playwright@4.14.1(playwright-core@1.66.0))(@playwright/test@1.66.0)(debug@4.4.3(supports-color@11.0.0))(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)
+        specifier: ^3.3.2
+        version: 3.3.2(@axe-core/playwright@4.14.1(playwright-core@1.66.0))(@playwright/test@1.66.0)(debug@4.4.3(supports-color@11.0.0))(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)
       '@myriaddreamin/typst-ts-node-compiler':
         specifier: ^0.7.0
         version: 0.7.0
@@ -1567,8 +1567,8 @@ packages:
   '@kwsites/promise-deferred@1.1.1':
     resolution: {integrity: sha512-GaHYm+c0O9MjZRu0ongGBRbinu8gVAMd2UZjji6jVmqKtZluZnptXGWhz1E8j8D2HJ3f/yMxKAUC0b+57wncIw==}
 
-  '@lab-anssi/lib@3.3.1':
-    resolution: {integrity: sha512-As86TqeXBIy+gCWCqGqWXQQKdJvAEXFA8M1/VTZidfCwD/uQv+mul7Agw5Aj24w9aCzhNxdFzIq9NzF5rnykZg==}
+  '@lab-anssi/lib@3.3.2':
+    resolution: {integrity: sha512-ryUyIZMBAkBCqHoaiGB5PZEAKXbvOb+ha9LA65a7jxViF5Qjy2XGHAtEExct2xWGPhuDnzUIrrlbTNdRX2skgQ==}
     peerDependencies:
       '@axe-core/playwright': '>=4.10.0'
       '@playwright/test': '>=1.50.0'
@@ -6110,7 +6110,7 @@ snapshots:
 
   '@kwsites/promise-deferred@1.1.1': {}
 
-  '@lab-anssi/lib@3.3.1(@axe-core/playwright@4.14.1(playwright-core@1.66.0))(@playwright/test@1.66.0)(debug@4.4.3(supports-color@11.0.0))(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)':
+  '@lab-anssi/lib@3.3.2(@axe-core/playwright@4.14.1(playwright-core@1.66.0))(@playwright/test@1.66.0)(debug@4.4.3(supports-color@11.0.0))(express@5.3.0(supports-color@11.0.0))(supports-color@11.0.0)':
     dependencies:
       axios: 1.21.1(debug@4.4.3(supports-color@11.0.0))(supports-color@11.0.0)
       express: 5.3.0(supports-color@11.0.0)
@@ -9076,7 +9076,7 @@ snapshots:
       is-plain-object: 5.1.0
       launder: 1.7.2
       parse-srcset: 1.0.2
-      postcss: 8.5.33
+      postcss: 8.5.35
 
   sass@1.109.0:
     dependencies:
