@@ -56,6 +56,11 @@ body {
   margin: 0;
 
   &:has(lab-anssi-bouton-suite-cyber-navigation[data-open]) {
+    #entete-site {
+      position: relative;
+      z-index: var(--suite-cyber-z-index, 1000);
+    }
+
     @media (max-width: 992px) {
       overflow: hidden;
     }

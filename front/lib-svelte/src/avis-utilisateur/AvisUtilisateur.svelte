@@ -207,7 +207,7 @@
     right: 0;
     top: 208px;
     width: 124px;
-    z-index: calc(var(--ground) + 760);
+    z-index: calc(var(--centre-aide-z-index) + 2);
 
     .fermer {
       cursor: pointer;
