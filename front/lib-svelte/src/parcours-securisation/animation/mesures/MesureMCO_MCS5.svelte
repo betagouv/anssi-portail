@@ -3,6 +3,7 @@
   import { suitLaVisibilité } from '@utils/visibilite.svelte';
 
   const { survol }: { survol?: boolean } = $props();
+  const id = $props.id();
 
   const rendu = détecteRendu();
   let conteneur = $state<SVGSVGElement>();
@@ -20,11 +21,11 @@
   viewBox="0 0 282 159"
   fill="none"
   role="img"
-  aria-labelledby="picto-title picto-desc"
+  aria-labelledby={`${id}-picto-title ${id}-picto-desc`}
   class:animée
 >
-  <title id="picto-title">Mise à jour</title>
-  <desc id="picto-desc">
+  <title id={`${id}-picto-title`}>Mise à jour</title>
+  <desc id={`${id}-picto-desc`}>
     Au survol, les flèches et l'engrenage pivotent en sens opposés tandis que le tracé inférieur revient de droite à
     gauche et les traits décoratifs se redessinent en 828 ms.
   </desc>
