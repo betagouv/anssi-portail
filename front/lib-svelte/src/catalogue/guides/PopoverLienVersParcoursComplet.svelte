@@ -15,7 +15,7 @@
 
 <Popover>
   <BadgeOrganisationsAccompagnées />
-  <h3>Renforcez gratuitement la cyber&shy;sécurité de votre organisation</h3>
+  <h2 class="fr-h3">Renforcez gratuitement la cyber&shy;sécurité de votre organisation</h2>
 
   <ul>
     <li>58 mesures pour vous protéger des 5 risques cyber les plus courants.</li>
@@ -45,7 +45,7 @@
 </Popover>
 
 <style lang="scss">
-  h3 {
+  h2 {
     margin: 0.5rem 0 1rem;
   }
 
