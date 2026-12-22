@@ -1,6 +1,10 @@
 <script lang="ts">
+  import DsfrUser from '@lab-anssi/ui-kit/dsfr/DsfrUser.svelte';
+
   import Lien from '../ui/Lien.svelte';
   import { profilStore } from './profil.store';
+
+  const id = $props.id();
 </script>
 
 <div class="conteneur-zone-indentification">
@@ -15,19 +19,15 @@
       icone="user-line"
     />
   {:else}
-    <dsfr-user
-      kind="tertiary-no-outline"
-      expandable
-      has-icon
-      icon="account-circle-line"
+    <DsfrUser
+      buttonKind="tertiary-no-outline"
       buttonLabel="{$profilStore.prenom} {$profilStore.nom}"
-      id="utilisateur"
-      button-id="utilisateur-btn"
-      collapse-id="nav-utilisateur"
+      id={`utilisateur-${id}`}
+      buttonId={`utilisateur-btn-${id}`}
+      collapseId={`nav-utilisateur-${id}`}
       hasLogout
       onlogout={() => (window.location.href = '/oidc/deconnexion')}
-    >
-    </dsfr-user>
+    />
   {/if}
 </div>
 
