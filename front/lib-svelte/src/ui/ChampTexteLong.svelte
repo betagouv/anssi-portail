@@ -1,4 +1,6 @@
 <script lang="ts">
+  import DsfrTextarea from '@lab-anssi/ui-kit/dsfr/DsfrTextarea.svelte';
+
   type Props = {
     aideSaisie?: string;
     id: string;
@@ -7,6 +9,7 @@
     lignes?: number;
     nom?: string;
     sousTitre?: string;
+    tailleMaximale?: number;
     valeur?: string;
   };
 
@@ -18,18 +21,19 @@
     lignes = 3,
     nom,
     sousTitre,
+    tailleMaximale,
     valeur = $bindable(''),
   }: Props = $props();
 </script>
 
-<dsfr-textarea
+<DsfrTextarea
   {id}
   hideLabel={libelleMasque}
   hint={sousTitre}
   label={libelle}
+  maxlength={tailleMaximale}
   name={nom ?? id}
-  onvaluechanged={(e: CustomEvent<string>) => (valeur = e.detail)}
   placeholder={aideSaisie}
   rows={lignes}
-  value={valeur}
-></dsfr-textarea>
+  bind:value={valeur}
+/>
