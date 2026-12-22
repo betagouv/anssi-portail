@@ -4,6 +4,7 @@
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import ChampTexte from '@ui/ChampTexte.svelte';
 
   type Props = {
     identifiantGuide: string;
@@ -91,13 +92,13 @@
     aria-label="Document à ajouter"
     oninput={surAjoutDocument}
   />
-  <dsfr-input
+  <ChampTexte
     id="libelleDuLien"
-    label="Nom du lien de téléchargement"
-    onvaluechanged={(e: CustomEvent) => (libelleDuLien = e.detail)}
-    value={libelleDuLien}
-    hint="Intitulé du bouton servant à télécharger le document sur la page d'un guide"
-  ></dsfr-input>
+    nom="libelleDuLien"
+    libelle="Nom du lien de téléchargement"
+    bind:valeur={libelleDuLien}
+    sousTitre="Intitulé du bouton servant à télécharger le document sur la page d'un guide"
+  />
   <CaseACocher
     id="genereVisuel"
     libellé="Générer un visuel à partir du PDF (uniquement si le document est un PDF)"

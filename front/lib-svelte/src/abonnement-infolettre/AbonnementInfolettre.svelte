@@ -6,12 +6,13 @@
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import ChampTexte from '@ui/ChampTexte.svelte';
   import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
   import Formulaire from '@ui/Formulaire.svelte';
   import Lien from '@ui/Lien.svelte';
 
-  let mail: string | null = $state(null);
+  let mail = $state('');
   let infolettreAcceptee = $state(false);
   let erreurValidation = $state(false);
   let formulaireEnvoye = $state(false);
@@ -74,16 +75,16 @@
           </div>
         </div>
       {:else}
-        <dsfr-input
+        <ChampTexte
           id="email-infolettre"
-          label="Adresse email"
-          errorMessage="Cette information est obligatoire."
-          hint="Exemple&nbsp;: nom@exemple.fr"
-          value={mail}
-          onvaluechanged={(e: CustomEvent) => (mail = e.detail)}
-          status={mail || !erreurValidation ? 'default' : 'error'}
-          required
-        ></dsfr-input>
+          nom="email"
+          libelle="Adresse email"
+          messageErreur="Cette information est obligatoire."
+          sousTitre="Exemple&nbsp;: nom@exemple.fr"
+          bind:valeur={mail}
+          statut={mail || !erreurValidation ? 'default' : 'error'}
+          requis
+        />
         <CaseACocher bind:coché={infolettreAcceptee} id="acceptation-infolettre" nom="acceptation-infolettre" requis>
           <span>J'accepte de recevoir la newsletter de MesServicesCyber.</span>
           {#snippet astuce()}
