@@ -154,12 +154,13 @@ const extraisInfosÉtablissement = (
   };
 };
 
+// TOFIX : Supprimer et récupérer directement la valeur "activite_principale" à partir du 1er janvier 2027
 // L'API supprime activite_principale_naf25 à compter du 1er janvier 2027 : activite_principale porte alors le code NAF 2025.
-// Les codes NAF 2025 se terminent par une lettre de G à L ou par Y, ceux de la NAF rév. 2 par une lettre de A à F ou par Z.
+// Les codes NAF 2025 se terminent par G, H, J, K, L ou Y (source : https://www.insee.fr/fr/information/9002028), ceux de la NAF rév. 2 par une lettre de A à F ou par Z.
 const extraisCodeNaf2025 = (resultat: RésultatSirene): string | undefined => {
   if (resultat.activite_principale_naf25) return resultat.activite_principale_naf25;
   const code = resultat.activite_principale;
-  return code && /[G-LY]$/.test(code) ? code : undefined;
+  return code && /[GHJKLY]$/.test(code) ? code : undefined;
 };
 
 // https://recherche-entreprises.api.gouv.fr/docs/
@@ -190,7 +191,8 @@ type RésultatSirene = {
     est_administration?: boolean | null;
   };
   activite_principale?: string | null;
-  activite_principale_naf25?: string | null; // champ temporaire, supprimé à compter du 1er janvier 2027
+  // champ temporaire, supprimé à compter du 1er janvier 2027 (source : https://www.data.gouv.fr/dataservices/api-recherche-dentreprises)
+  activite_principale_naf25?: string | null;
   nature_juridique?: string | null;
   categorie_entreprise?: 'PME' | 'ETI' | 'GE' | null;
   finances?: Record<string, { ca: number | null; resultat_net: number | null }> | null;
