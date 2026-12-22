@@ -4,7 +4,6 @@
 
   import type { ItemCyber } from '@catalogue/Catalogue.types';
   import type { Guide } from '@catalogue/Guide.types';
-  import { catalogueStore } from '@catalogue/stores/catalogue.store';
   import { chargeGuidesDansLeStore, guidesStore } from '@catalogue/stores/guides/guides.store';
   import { listeItemsFavoris } from '@catalogue/stores/itemsCatalogueEnFavori';
   import { profilStore } from '@identification/profil.store';
@@ -13,6 +12,8 @@
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';
 
   import ContenuFavoris from './ContenuFavoris.svelte';
+
+  const { itemsCyber }: { itemsCyber: ItemCyber[] } = $props();
 
   let prenom = $state('');
   let itemsCyberPartages = $state<(ItemCyber | Guide)[]>();
@@ -29,7 +30,7 @@
       const reponse = await axios.get<FavorisPartagesAPI>(`/api${window.location.pathname}`);
       prenom = reponse.data.prenom;
       await chargeGuidesDansLeStore();
-      itemsCyberPartages = listeItemsFavoris(reponse.data.favorisPartages, $catalogueStore.items, $guidesStore);
+      itemsCyberPartages = listeItemsFavoris(reponse.data.favorisPartages, itemsCyber, $guidesStore);
     } catch {
       prenom = '?';
       itemsCyberPartages = [];

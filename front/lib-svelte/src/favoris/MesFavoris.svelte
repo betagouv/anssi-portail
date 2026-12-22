@@ -1,8 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { chargeGuidesDansLeStore } from '@catalogue/stores/guides/guides.store';
-  import { itemsCatalogueEnFavori } from '@catalogue/stores/itemsCatalogueEnFavori';
+  import type { ItemCyber } from '@catalogue/Catalogue.types';
+  import { chargeGuidesDansLeStore, guidesStore } from '@catalogue/stores/guides/guides.store';
+  import { listeItemsFavoris } from '@catalogue/stores/itemsCatalogueEnFavori';
   import { profilStore } from '@identification/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import Heros from '@ui/Heros.svelte';
@@ -11,6 +12,10 @@
   import { copieDansLePressePapier } from '@ui/presse-papier';
 
   import ContenuFavoris from './ContenuFavoris.svelte';
+  import { favorisStore } from './favoris.store';
+
+  const { itemsCyber }: { itemsCyber: ItemCyber[] } = $props();
+  const itemsEnFavori = $derived(listeItemsFavoris($favorisStore, itemsCyber, $guidesStore));
 
   const partageLien = async () => {
     const hote = new URL(window.location.href).origin;
@@ -31,7 +36,7 @@
 
 <div class="dsfr-container">
   <div class="favoris">
-    {#if $itemsCatalogueEnFavori.length === 0}
+    {#if itemsEnFavori.length === 0}
       <div class="contenu-sans-favoris">
         <IllustrationDragonPasDeResultat />
         <h2>Ajoutez vos services et ressources favoris et partagez-les facilement au sein de votre organisation.</h2>
@@ -45,7 +50,7 @@
         </p>
         <Bouton type="primaire" libelle="Partager mes favoris" icone="share-line" surClic={partageLien} />
       </div>
-      <ContenuFavoris avecBoutonFavori itemsEnFavori={$itemsCatalogueEnFavori} />
+      <ContenuFavoris avecBoutonFavori {itemsEnFavori} />
     {/if}
   </div>
 </div>
