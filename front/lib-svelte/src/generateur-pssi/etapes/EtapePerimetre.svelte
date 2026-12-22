@@ -1,6 +1,7 @@
 <script lang="ts">
   import ChampTexte from '@ui/ChampTexte.svelte';
   import Lien from '@ui/Lien.svelte';
+  import SelectionMultiple from '@ui/SelectionMultiple.svelte';
 
   import ChampTexteLong from '../../ui/ChampTexteLong.svelte';
   import CarteFormulaire from '../composants/CarteFormulaire.svelte';
@@ -16,20 +17,20 @@
 
   const optionsSecteurs = libellésSecteursActivitéNis2.map((secteur, index) => ({
     id: `secteur-${index}`,
-    value: secteur,
-    label: secteur,
+    valeur: secteur,
+    libelle: secteur,
   }));
 
   const optionsRéglementations = [
-    { id: 'reglementation-rgpd', value: 'rgpd', label: 'RGPD (données personnelles)' },
-    { id: 'reglementation-nis2-importante', value: 'nis2-importante', label: 'Entité importante (NIS 2)' },
-    { id: 'reglementation-nis2-essentielle', value: 'nis2-essentielle', label: 'Entité essentielle (NIS 2)' },
-    { id: 'reglementation-dora', value: 'dora', label: 'Règlement DORA' },
-    { id: 'reglementation-hds', value: 'hds', label: 'Hébergement de données de santé (HDS)' },
+    { id: 'reglementation-rgpd', valeur: 'rgpd', libelle: 'RGPD (données personnelles)' },
+    { id: 'reglementation-nis2-importante', valeur: 'nis2-importante', libelle: 'Entité importante (NIS 2)' },
+    { id: 'reglementation-nis2-essentielle', valeur: 'nis2-essentielle', libelle: 'Entité essentielle (NIS 2)' },
+    { id: 'reglementation-dora', valeur: 'dora', libelle: 'Règlement DORA' },
+    { id: 'reglementation-hds', valeur: 'hds', libelle: 'Hébergement de données de santé (HDS)' },
     {
       id: 'reglementation-referentiels-etat',
-      value: 'referentiels-etat',
-      label: 'Référentiels de l’État : RGS, SecNumCloud, PGSSI-S selon le cas',
+      valeur: 'referentiels-etat',
+      libelle: 'Référentiels de l’État : RGS, SecNumCloud, PGSSI-S selon le cas',
     },
   ];
 
@@ -75,24 +76,24 @@
     bind:valeur={données.organisation.nom}
   />
 
-  <lab-anssi-multi-select
+  <SelectionMultiple
     id="secteurs-activite"
-    label="Secteurs d’activité"
-    placeholder="Sélectionner une ou plusieurs options"
+    libelle="Secteurs d’activité"
+    aideSaisie="Sélectionner une ou plusieurs options"
     options={optionsSecteurs}
-    values={données.organisation.secteurs}
-    onvalueschanged={(e: CustomEvent<string[]>) => (données.organisation.secteurs = e.detail)}
-  ></lab-anssi-multi-select>
+    valeurs={données.organisation.secteurs}
+    surChangement={(valeurs) => (données.organisation.secteurs = valeurs)}
+  />
 
   {#key versionSélecteurRéglementations}
-    <lab-anssi-multi-select
+    <SelectionMultiple
       id="reglementations"
-      label="Sélectionnez les réglementations applicables à votre organisation"
-      placeholder="Sélectionner une ou plusieurs options"
+      libelle="Sélectionnez les réglementations applicables à votre organisation"
+      aideSaisie="Sélectionner une ou plusieurs options"
       options={optionsRéglementations}
-      values={valeursRéglementations}
-      onvalueschanged={(e: CustomEvent<string[]>) => changeRéglementations(e.detail)}
-    ></lab-anssi-multi-select>
+      valeurs={valeursRéglementations}
+      surChangement={changeRéglementations}
+    />
   {/key}
 
   <ChampAffichable

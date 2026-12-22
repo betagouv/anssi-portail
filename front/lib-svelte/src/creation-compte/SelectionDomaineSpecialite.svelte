@@ -1,5 +1,6 @@
 <script lang="ts">
   import ChampTexte from '@ui/ChampTexte.svelte';
+  import SelectionMultiple from '@ui/SelectionMultiple.svelte';
 
   const domaines = [
     { id: 'RSSI', libelle: 'Cybersécurité / SSI' },
@@ -19,14 +20,13 @@
     enErreur?: boolean;
   };
 
-  const elementsSelectionnables = domaines.map((d) => ({ ...d, value: d.id, label: d.libelle }));
+  const elementsSelectionnables = domaines.map((d) => ({ ...d, valeur: d.id }));
 
   let { id, valeurs = $bindable(), requis = false, enErreur }: Props = $props();
   let autreDomaine = $state<string>('');
   let elementsSelectionnes = $state(valeurs);
 
   const afficheAutre = $derived(elementsSelectionnes.includes('autre'));
-  let statut = $derived(enErreur ? 'error' : undefined);
   let messageErreur = $derived(enErreur ? 'Veuillez saisir un domaine de spécialité.' : undefined);
 
   $effect(() => {
@@ -35,18 +35,16 @@
 </script>
 
 <div class="conteneur-selection-domaine-specialite">
-  <lab-anssi-multi-select
+  <SelectionMultiple
     {id}
-    label=""
-    placeholder="Sélectionner un domaine de spécialité"
+    libelle=""
+    aideSaisie="Sélectionner un domaine de spécialité"
     options={elementsSelectionnables}
-    values={elementsSelectionnes}
-    onvalueschanged={(e: CustomEvent<string[]>) => {
-      elementsSelectionnes = e.detail;
-    }}
-    errorMessage={messageErreur}
-    status={statut}
-  ></lab-anssi-multi-select>
+    valeurs={elementsSelectionnes}
+    surChangement={(valeurs) => (elementsSelectionnes = valeurs)}
+    {messageErreur}
+    statut={enErreur ? 'error' : undefined}
+  />
   {#if afficheAutre}
     <ChampTexte
       id="autreDomaine"
