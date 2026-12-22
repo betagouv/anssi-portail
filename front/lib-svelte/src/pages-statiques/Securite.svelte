@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ResumePssi from '@lab-anssi/ui-kit/composants/ResumePssi.svelte';
+
   import PageStatique from '@ui/PageStatique.svelte';
 </script>
 
@@ -18,7 +20,7 @@
     <img class="encart-homologation" src="/assets/images/encart-homologation/encartHomologation.mobile.avif" alt="" />
   </picture>
 
-  <lab-anssi-resume-pssi nomService="MesServicesCyber"></lab-anssi-resume-pssi>
+  <ResumePssi nomService="MesServicesCyber" />
 </PageStatique>
 
 <style lang="scss">
