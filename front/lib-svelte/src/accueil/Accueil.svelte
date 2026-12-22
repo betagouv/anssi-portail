@@ -85,15 +85,17 @@
           et voir où vous vous situez par rapport aux autres organisations ayant déjà réalisé le test de maturité cyber.
         </p>
       </hgroup>
-      <Lien
-        apparence="bouton"
-        libelle="Débuter le test"
-        taille="lg"
-        icone="arrow-right-circle-fill"
-        iconeADroite
-        href="/test-maturite"
-      />
-      <Lien id="lien-session-groupe" href="/session-groupe" libelle="Disponible aussi pour les sessions en groupe" />
+      <div class="actions">
+        <Lien
+          apparence="bouton"
+          libelle="Débuter le test"
+          taille="lg"
+          icone="arrow-right-circle-fill"
+          iconeADroite
+          href="/test-maturite"
+        />
+        <Lien id="lien-session-groupe" href="/session-groupe" libelle="Disponible aussi pour les sessions en groupe" />
+      </div>
       <p class="texte-mention-xs">
         La maturité cyber n’est pas une évaluation du niveau de sécurité des systèmes d’information d’une organisation
         mais de sa posture à l’égard des enjeux cyber.
@@ -380,9 +382,12 @@
           width: 50%;
         }
 
-        > :global(a) {
-          margin-bottom: 24px;
-          align-self: start;
+        .actions {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
         }
       }
 
