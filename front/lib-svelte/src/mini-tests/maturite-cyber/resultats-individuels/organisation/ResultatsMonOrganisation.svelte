@@ -26,7 +26,12 @@
   const parcoursPromu = $derived(niveauFaible ? 'allégé' : 'complet');
 </script>
 
-<ResultatMiniTest promotionParcours={parcoursPromu} {mode} {urlBase}>
+<ResultatMiniTest
+  titrePage={mode === 'autonome' ? 'Maturité cyber de votre organisation' : undefined}
+  promotionParcours={parcoursPromu}
+  {mode}
+  {urlBase}
+>
   <div class="conteneur-resultat">
     <div>
       {#if dateFormatée}

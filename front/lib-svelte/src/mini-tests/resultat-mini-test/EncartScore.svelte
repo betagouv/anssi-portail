@@ -27,7 +27,7 @@
       <img {src} {alt} />
     {/each}
   </div>
-  <h6>{résumé}</h6>
+  <p class="fr-h6">{résumé}</p>
 </div>
 
 <style lang="scss">
@@ -75,10 +75,6 @@
         width: 1.5rem;
         height: 1.5rem;
       }
-    }
-
-    h6 {
-      margin: 0;
     }
   }
 </style>

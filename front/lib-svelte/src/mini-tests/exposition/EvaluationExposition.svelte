@@ -25,7 +25,12 @@
 {/if}
 
 {#snippet conteneur()}
-  <RésultatMiniTest promotionParcours="allégé" {mode} {urlBase}>
+  <RésultatMiniTest
+    titrePage="Résultat du test d’exposition aux cyber&shy;attaques"
+    promotionParcours="allégé"
+    {mode}
+    {urlBase}
+  >
     <div class="conteneur-score">
       <img src={`${urlBase}/assets/images/attention.svg`} alt="" />
       <h2 class="fr-h6">Votre organisation présente des facteurs d'exposition aux cyber&shy;attaques</h2>

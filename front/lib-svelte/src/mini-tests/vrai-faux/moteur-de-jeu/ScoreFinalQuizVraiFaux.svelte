@@ -37,7 +37,7 @@
   </dsfr-container>
 {/if}
 
-<RésultatMiniTest promotionParcours="allégé" {mode} {urlBase}>
+<RésultatMiniTest titrePage="Résultat du test Vrai / faux" promotionParcours="allégé" {mode} {urlBase}>
   <EncartScore {nombreDeQuestions} {nombreDeBonnesRéponses} {réponses} {résumé} {urlBase} />
 </RésultatMiniTest>
 
