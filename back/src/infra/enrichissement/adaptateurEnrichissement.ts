@@ -22,7 +22,7 @@ import { ChargeurGuide } from './chargementProprietes/chargeurGuides.js';
 import { ChargeurItemCyber } from './chargementProprietes/chargeurItemCyber.js';
 import { ChargeurRessourcesCyber } from './chargementProprietes/chargeurRessourcesCyber.js';
 import { composantsAutorisés } from './composantsAutorises.genere.js';
-import { RésolveurDePage } from './resolveurDePage.js';
+import { PageIntrouvable, RésolveurDePage } from './resolveurDePage.js';
 
 export interface AdaptateurEnrichissement {
   enrichisAvecComposants: (contenuPage: string, routeDemandée: string) => Promise<string>;
@@ -79,6 +79,7 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
 
       return dom.serialize();
     } catch (e) {
+      if (e instanceof PageIntrouvable) throw e;
       this.rapporteur.erreur(e, "Erreur lors de l'injection svelte");
       return contenuPage;
     }

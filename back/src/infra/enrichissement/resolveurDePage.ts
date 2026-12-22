@@ -7,6 +7,8 @@ import type { ItemCyber } from '@metier/items-cyber/itemCyber.js';
 import { CodeRégion, estCodeRegion } from '@metier/referentielRegions.js';
 import { traductionDuGuide } from '@metier/traductionsGuides.js';
 
+export class PageIntrouvable extends Error {}
+
 export class RésolveurDePage {
   constructor(
     private readonly entrepotGuide: EntrepotGuide,
@@ -22,7 +24,7 @@ export class RésolveurDePage {
     }
     const guides = await this.entrepotGuide.tous();
     const guide = guides.find((g) => g.id === idGuide);
-    if (!guide) return;
+    if (!guide) throw new PageIntrouvable(routeDemandée);
     return { guide, traduction: traductionDuGuide(guide, guides) };
   }
 

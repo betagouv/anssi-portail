@@ -8,6 +8,7 @@ import {
   fabriqueAdaptateurEnrichissement,
 } from '@infra/enrichissement/adaptateurEnrichissement.js';
 import { ChargeurRessourcesCyber } from '@infra/enrichissement/chargementProprietes/chargeurRessourcesCyber.js';
+import { PageIntrouvable } from '@infra/enrichissement/resolveurDePage.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
 import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
 
@@ -43,6 +44,13 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       entrepôtItemsCyber,
       rapporteur
     );
+  });
+
+  it.each(['/guides/inconnu'])('signale une page introuvable pour %s', async (route) => {
+    await expect(adaptateurEnrichissement.enrichisAvecComposants('<html></html>', route)).rejects.toThrow(
+      PageIntrouvable
+    );
+    expect(rapporteur.erreur).not.toHaveBeenCalled();
   });
 
   it('signale une erreur SSR et conserve le contenu original', async () => {
@@ -171,7 +179,8 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     );
     const html = `<html><head><template id="seo-commun" data-chemin="/guides/" data-url-base="https://example.test" data-titre="Guides &amp; ressources" data-description="Description" data-noindex="true"></template></head><body></body></html>`;
 
-    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, '/guides/test?utm_source=exemple');
+    await entrepôtGuide.ajoute(guideDevsecops());
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, '/guides/devsecops?utm_source=exemple');
     const { document } = new JSDOM(rendu).window;
 
     expect(document.title).toBe('Guides & ressources');
