@@ -4,6 +4,15 @@ export type EntréeTableDesMatières = {
   profondeur: number;
 };
 
+export type DonnéesArticle = {
+  contenu: string;
+  description: string;
+  dateDeMiseÀJour?: Date | string;
+  dateDePublication?: Date | string;
+  titre: string;
+  tableDesMatières: EntréeTableDesMatières[];
+};
+
 export class Article {
   readonly contenu: string;
   readonly description: string;
@@ -11,21 +20,7 @@ export class Article {
   readonly dateDePublication: Date | undefined;
   readonly titre: string;
   readonly tableDesMatières: EntréeTableDesMatières[];
-  constructor({
-    contenu,
-    description,
-    dateDeMiseÀJour,
-    dateDePublication,
-    titre,
-    tableDesMatières,
-  }: {
-    contenu: string;
-    description: string;
-    dateDeMiseÀJour: Date | undefined;
-    dateDePublication: Date | undefined;
-    titre: string;
-    tableDesMatières: EntréeTableDesMatières[];
-  }) {
+  constructor({ contenu, description, dateDeMiseÀJour, dateDePublication, titre, tableDesMatières }: DonnéesArticle) {
     this.contenu = contenu;
     this.description = description;
     this.titre = titre;
