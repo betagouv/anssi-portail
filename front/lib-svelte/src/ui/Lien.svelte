@@ -81,14 +81,16 @@
 </script>
 
 {#if apparence === 'lien'}
-  <DsfrLink
-    {...propriétésCommunes}
-    {blank}
-    detail={telechargementDetails}
-    download={telechargement}
-    {iconPlace}
-    neutral={neutre}
-  />
+  <span>
+    <DsfrLink
+      {...propriétésCommunes}
+      {blank}
+      detail={telechargementDetails}
+      download={telechargement}
+      {iconPlace}
+      neutral={neutre}
+    />
+  </span>
 {:else}
   <DsfrButton
     {...propriétésCommunes}
