@@ -1,7 +1,6 @@
 <script lang="ts">
+  import DsfrTabnav from '@lab-anssi/ui-kit/dsfr/DsfrTabnav.svelte';
   import { onMount } from 'svelte';
-
-  import { enPropriétéWebC } from '@plateforme/webComponent';
 
   import { extraisSegmentsDuFragment } from './fragmentDeNavigation.svelte';
 
@@ -30,11 +29,8 @@
   });
 </script>
 
-<dsfr-tabnav
+<DsfrTabnav
   centered={centré}
-  links={enPropriétéWebC(
-    liens.map((lien) => ({ label: `${lien.emoji ? lien.emoji + ' ' : ''}${lien.label}`, href: lien.fragment }))
-  )}
+  links={liens.map((lien) => ({ label: `${lien.emoji ? lien.emoji + ' ' : ''}${lien.label}`, href: lien.fragment }))}
   activeIndex={liens.findIndex((lien) => lien.fragment === lienActif)}
->
-</dsfr-tabnav>
+/>
