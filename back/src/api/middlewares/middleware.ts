@@ -103,7 +103,8 @@ export const fabriqueMiddleware = ({
     reponse.envoieFichierEnrichi = async (chemin: string) => {
       try {
         const fichier = fs.readFileSync(chemin, 'utf-8');
-        const contenuPage = await adaptateurEnrichissement.enrichisAvecComposants(fichier, requête.originalUrl);
+        const routeDemandée = reponse.statusCode >= 400 ? '/' : requête.originalUrl;
+        const contenuPage = await adaptateurEnrichissement.enrichisAvecComposants(fichier, routeDemandée);
         const avecNonce = contenuPage.replaceAll('%%NONCE%%', nonceAleatoire);
         const avecNonceEtVersion = avecNonce.replaceAll('%%VERSION%%', adaptateurEnvironnement.versionDeConstruction());
         const portSvelte = process.env.SVELTE_DEV_PORT ?? '3001';
@@ -114,6 +115,10 @@ export const fabriqueMiddleware = ({
 
         reponse.send(avecHoteSvelte);
       } catch {
+        if (reponse.statusCode >= 400) {
+          reponse.type('html').send('<!doctype html><title>Erreur</title>Page indisponible');
+          return;
+        }
         await reponse
           .status(HttpStatusCode.NotFound)
           .set('Content-Type', 'text/html')
