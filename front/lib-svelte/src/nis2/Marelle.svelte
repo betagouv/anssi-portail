@@ -1,4 +1,7 @@
 <script lang="ts">
+  import Etape from '@lab-anssi/ui-kit/composants/marelle/Etape.svelte';
+  import Marelle from '@lab-anssi/ui-kit/composants/marelle/Marelle.svelte';
+
   import Lien from '@ui/Lien.svelte';
 
   const etapesMarelle = [
@@ -47,42 +50,33 @@
   };
 </script>
 
-<lab-anssi-marelle titre="NIS&nbsp;2&nbsp;: Comment se lancer&#8239;?" balise-titre="h2">
+<Marelle titre="NIS&nbsp;2&nbsp;: Comment se lancer&#8239;?" baliseTitre="h2">
   {#each etapesMarelle as etape, index (index)}
-    <lab-anssi-marelle-etape {index}>
+    <Etape {index}>
       <img slot="etape-illustration" src={etape.illustration.lien} alt={etape.illustration.alt} />
       <h3 slot="etape-titre" class="fr-h4"><span class="sr-only">Étape {index + 1}&nbsp;: </span>{etape.titre}</h3>
-      {#if index === 2}
-        <p slot="etape-description">
+      <p slot="etape-description">
+        {#if index === 2}
           Mettez en œuvre <Lien
             libelle="les exigences de sécurité"
             href="/nis2#exigences"
             surClic={retourEnHautDePage}
           /> issues de la directive pour réduire vos risques cyber et signalez à l’ANSSI vos incidents de sécurité.
-        </p>
-      {:else}
-        <p slot="etape-description">{etape.description}</p>
-      {/if}
+        {:else}
+          {etape.description}
+        {/if}
+      </p>
       <div slot="etape-lien">
         <Lien libelle={etape.lien.texte} href={etape.lien.href} blank={etape.lien.target === '_blank'} />
       </div>
-    </lab-anssi-marelle-etape>
+    </Etape>
   {/each}
-</lab-anssi-marelle>
+</Marelle>
 
-<style lang="scss">
-  @use '../../../assets/styles/responsive' as *;
-  @use '../../../assets/styles/grille' as *;
-
-  lab-anssi-marelle {
-    &,
-    img {
-      margin-inline: auto;
-      display: block;
-    }
-
-    img {
-      max-width: 100%;
-    }
+<style>
+  img {
+    margin-inline: auto;
+    display: block;
+    max-width: 100%;
   }
 </style>
