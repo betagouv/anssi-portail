@@ -28,6 +28,11 @@
   has-header-badge
   has-badge
 >
+  <div slot="seo">
+    <svelte:element this={baliseTitre}>
+      <a href={`/financements/${financement.id}`}>{financement.nom}</a>
+    </svelte:element>
+  </div>
   <div slot="badgesgroup">
     <GroupeDeBadges {badges} taille="sm" />
   </div>
