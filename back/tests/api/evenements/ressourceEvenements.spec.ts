@@ -102,7 +102,7 @@ describe('la ressource Évènements', () => {
         .avecLeParcours('allégé')
         .avecLEmail('allégé@servicepublic.fr')
         .construis();
-      entrepôtUtilisateur.ajoute(utilisateurParcoursAllégé);
+      await entrepôtUtilisateur.ajoute(utilisateurParcoursAllégé);
       const cookieUtilisateurParcoursAllégé = encodeSession({
         email: utilisateurParcoursAllégé.email,
         token: 'valide',
