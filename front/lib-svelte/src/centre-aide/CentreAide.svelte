@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
+  import CentreAide from '@lab-anssi/ui-kit/composants/CentreAide.svelte';
 
-  const liens = enPropriétéWebC([
+  const liens = [
     {
       texte: '💬 Nous contacter par chat',
       href: 'https://aide.messervices.cyber.gouv.fr/fr/?chat=ouvert',
@@ -10,7 +10,7 @@
       texte: '🙌 Consulter la F.A.Q.',
       href: 'https://aide.messervices.cyber.gouv.fr/fr/',
     },
-  ]);
+  ];
 </script>
 
-<lab-anssi-centre-aide nomService="MesServicesCyber" {liens}></lab-anssi-centre-aide>
+<CentreAide nomService="MesServicesCyber" {liens} />
