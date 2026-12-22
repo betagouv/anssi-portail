@@ -43,7 +43,9 @@ export class RésolveurDePage {
   async article(routeDemandée: string): Promise<Article | undefined> {
     const slugArticle = routeDemandée.match(/\/conseils-cyber\/(.*)/)?.[1];
     if (slugArticle) {
-      return this.entrepôtArticle.articleDeBlogParSlug(slugArticle);
+      const article = await this.entrepôtArticle.articleDeBlogParSlug(slugArticle);
+      if (!article) throw new PageIntrouvable(routeDemandée);
+      return article;
     }
 
     if (routeDemandée.match(/\/kit-relais/)) {

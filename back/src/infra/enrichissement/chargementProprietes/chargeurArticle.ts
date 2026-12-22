@@ -12,7 +12,7 @@ export class ChargeurArticle implements ChargeurDeProps {
   ) {}
 
   async charge(_dom: JSDOM, routeDemandée: string) {
-    if (routeDemandée.match(/conseils-cyber$/)) {
+    if (routeDemandée === '/conseils-cyber') {
       const résumésPréchargés = await this.entrepôtArticle.tousLesArticlesDeBlog();
       return { résumésPréchargés };
     }
