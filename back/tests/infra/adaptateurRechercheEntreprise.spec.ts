@@ -49,6 +49,18 @@ describe('La recherche entreprise', () => {
       expect(resultats[0].codeActivite).toBeUndefined();
     });
 
+    it("lit le code NAF 2025 dans activite_principale quand l'API a supprimé le champ temporaire", async () => {
+      const { activite_principale_naf25: _champSupprimé, ...resultat } = resultatSirene();
+      vi.spyOn(axios, 'get').mockResolvedValue({
+        data: { results: [{ ...resultat, activite_principale: '84.13Y' }] },
+      });
+      const adaptateur = new AdaptateurRechercheEntrepriseGouv(fauxAdaptateurEnvironnement, fauxRapporteur);
+
+      const resultats = await adaptateur.rechercheOrganisations('Organisation', '92');
+
+      expect(resultats[0].codeActivite).toBe('84.13Y');
+    });
+
     it('ne rappelle pas la recherche entreprise deux fois', async () => {
       const get = vi.spyOn(axios, 'get').mockResolvedValue({ data: { results: [resultatSirene()] } });
       const adaptateur = new AdaptateurRechercheEntrepriseGouv(fauxAdaptateurEnvironnement, fauxRapporteur);
