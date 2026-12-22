@@ -1,4 +1,5 @@
 <script lang="ts">
+  import DsfrConnect from '@lab-anssi/ui-kit/dsfr/DsfrConnect.svelte';
   import type { Snippet } from 'svelte';
 
   import IllustrationConnexionInscription from './IllustrationConnexionInscription.svelte';
@@ -10,7 +11,7 @@
   <div class="contenu-section">
     <div class="contenu-principal">
       {@render children()}
-      <dsfr-connect data-themeable="false" href="/oidc/connexion"></dsfr-connect>
+      <DsfrConnect href="/oidc/connexion" />
       <div class="alternative">{@render alternative()}</div>
     </div>
     <div class="contenu-secondaire">
@@ -55,7 +56,8 @@
       white-space: nowrap;
     }
 
-    :global(p) {
+    > :global(p),
+    .alternative > :global(p) {
       margin: 0;
       font-size: 1.125rem;
       font-weight: 400;
