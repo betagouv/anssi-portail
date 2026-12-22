@@ -5,6 +5,7 @@
 
   import { délaiAffichageAvisUtilisateur } from '@plateforme/environnement';
   import { clic } from '@directives/actions.svelte';
+  import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import ChampTexte from '@ui/ChampTexte.svelte';
   import Formulaire from '@ui/Formulaire.svelte';
@@ -131,11 +132,7 @@
       <Formulaire id="formulaire-avis-utilisateur" surFormulaireValide={soumetsLeFormulaire}>
         <div class="contenu">
           {#if erreurSatisfaction || erreurCommentaire}
-            <lab-anssi-alerte
-              type="erreur"
-              description="Merci de compléter les champs avant d’envoyer votre avis."
-              fermable={false}
-            ></lab-anssi-alerte>
+            <Alerte type="erreur" taille="sm">Merci de compléter les champs avant d’envoyer votre avis.</Alerte>
           {/if}
           <div class="question">
             <p class:erreur={erreurSatisfaction}>Le service MesServicesCyber répond-il à vos attentes&#8239;?</p>
