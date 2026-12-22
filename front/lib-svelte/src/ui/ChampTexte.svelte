@@ -1,4 +1,6 @@
 <script lang="ts">
+  import DsfrInput from '@lab-anssi/ui-kit/dsfr/DsfrInput.svelte';
+
   type Props = {
     aideSaisie?: string;
     desactive?: boolean;
@@ -36,15 +38,13 @@
     oninput,
   }: Props = $props();
 
-  const onvaluechanged = (e: CustomEvent) => {
-    valeur = e.detail;
-    if (oninput) {
-      oninput();
-    }
+  const onvaluechanged = (saisie: string) => {
+    valeur = saisie;
+    oninput?.();
   };
 </script>
 
-<dsfr-input
+<DsfrInput
   {id}
   disabled={desactive}
   errorMessage={messageErreur}
@@ -61,18 +61,4 @@
   value={valeur}
   status={statut}
   {autocomplete}
->
-  <label slot="seo">
-    {libelle}
-    <input
-      disabled={desactive}
-      maxlength={tailleMaximale}
-      name={nom}
-      pattern={modele}
-      placeholder={aideSaisie}
-      required={false}
-      {type}
-      value={valeur}
-    />
-  </label>
-</dsfr-input>
+/>
