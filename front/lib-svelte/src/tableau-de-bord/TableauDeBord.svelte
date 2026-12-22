@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { ItemCyber } from '@catalogue/Catalogue.types';
   import { profilStore } from '@identification/profil.store';
   import LienHautDePage from '@ui/LienHautDePage.svelte';
 
@@ -8,6 +9,8 @@
   import Financements from './Financements.svelte';
   import Parcours from './parcours/Parcours.svelte';
   import TestsCyber from './tests-cyber/TestsCyber.svelte';
+
+  const { itemsCyber }: { itemsCyber: ItemCyber[] } = $props();
 </script>
 
 <div class="conteneur-externe">
@@ -23,7 +26,7 @@
 
       <TestsCyber />
 
-      <Favoris />
+      <Favoris {itemsCyber} />
 
       <AutresRessources />
 
