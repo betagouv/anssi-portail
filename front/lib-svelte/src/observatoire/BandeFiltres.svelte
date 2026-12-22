@@ -1,4 +1,6 @@
 <script lang="ts">
+  import DsfrBadge from '@lab-anssi/ui-kit/dsfr/DsfrBadge.svelte';
+
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import { clic } from '@directives/actions.svelte';
   import type { FiltresObservatoire, TypeOrganisation } from '@passerelles/observatoire';
@@ -73,7 +75,7 @@
 
 {#snippet compteur(nombre: number)}
   {#if nombre > 0}
-    <dsfr-badge type="status" status="info" size="sm" has-no-icon label={String(nombre)}></dsfr-badge>
+    <DsfrBadge type="status" status="info" size="sm" hasNoIcon label={String(nombre)} />
   {/if}
 {/snippet}
 
@@ -86,7 +88,7 @@
 
   <div class="rangee rangee-haute">
     <div class="groupe" role="group" aria-labelledby="titre-territoire">
-      <p class="entete" id="titre-territoire">Territoire {@render compteur(nombreDeFiltresTerritoire(filtres))}</p>
+      <div class="entete" id="titre-territoire">Territoire {@render compteur(nombreDeFiltresTerritoire(filtres))}</div>
       <div class="controles">
         <dsfr-segmented
           size="sm"
@@ -123,7 +125,7 @@
     <div class="separateur" aria-hidden="true"></div>
 
     <div class="groupe" role="group" aria-labelledby="titre-activite">
-      <p class="entete" id="titre-activite">Activité {@render compteur(nombreDeFiltresActivité(filtres))}</p>
+      <div class="entete" id="titre-activite">Activité {@render compteur(nombreDeFiltresActivité(filtres))}</div>
       <div class="controles">
         <dsfr-select
           class="liste liste-large"
@@ -140,9 +142,9 @@
 
   <div class="rangee rangee-basse">
     <div class="groupe" role="group" aria-labelledby="titre-types-organisation">
-      <p class="entete" id="titre-types-organisation">
+      <div class="entete" id="titre-types-organisation">
         Type d’organisation {@render compteur(filtres.typesOrganisation.length)}
-      </p>
+      </div>
       <p class="indication">{résuméDesTypes(filtres.typesOrganisation)}</p>
       <div class="tags">
         {#each typesOrganisation as { valeur, libellé } (valeur)}
