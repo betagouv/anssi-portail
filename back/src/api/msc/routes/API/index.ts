@@ -4,6 +4,7 @@ import { ressourceArticle } from '../../../blog/ressourceArticle.js';
 import { ressourceArticles } from '../../../blog/ressourceArticles.js';
 import { ressourceAvisArticle } from '../../../blog/ressourceAvisArticle.js';
 import { ConfigurationServeur } from '../../../configurationServeur.js';
+import { ressourceÉvènements } from '../../../evenements/ressourceEvenements.js';
 import { ressourceFavori } from '../../../favoris/ressourceFavori.js';
 import { ressourceFavoris } from '../../../favoris/ressourceFavoris.js';
 import { ressourceFavorisPartages } from '../../../favoris/ressourceFavorisPartages.js';
@@ -59,6 +60,8 @@ export const enregistreLesRoutesAPI = (app: Express, configurationServeur: Confi
   enregistreLesMiniTests(app, configurationServeur);
 
   enregistreRoute('/items-cyber', ressourceItemsCyber(configurationServeur));
+
+  enregistreRoute('/evenements', ressourceÉvènements(configurationServeur));
 
   enregistreRoute('/profil', ressourceProfil(configurationServeur));
 
