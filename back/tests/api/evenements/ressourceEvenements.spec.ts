@@ -15,7 +15,7 @@ import { ConstructeurDUtilisateur } from '../mesures/constructeurDUtilisateur.js
 import { jeanneDupont } from '../objetsPretsALEmploi.js';
 
 describe('la ressource Évènements', () => {
-  const URLDeBase = '/evenements';
+  const URLDeBase = '/api/evenements';
 
   let serveur: Express;
   let entrepôtUtilisateur: EntrepotUtilisateurMemoire;

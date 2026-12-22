@@ -29,7 +29,7 @@
     } finally {
       téléchargementEnCours = false;
       const avecLogo = archiveCampagne.logo !== null;
-      await axios.post('/evenements/campagne-de-sensibilisation-telechargee', { avecLogo });
+      await axios.post('/api/evenements/campagne-de-sensibilisation-telechargee', { avecLogo });
     }
   };
 
