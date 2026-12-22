@@ -151,6 +151,7 @@ export default defineConfig(({ command, mode }) => {
           financements: 'src/points-d-entree/financements.ts',
           'generateur-pssi': 'src/points-d-entree/generateur-pssi.ts',
           guide: 'src/points-d-entree/guide.ts',
+          'collection-guides': 'src/points-d-entree/collection-guides.ts',
           matomo: 'src/points-d-entree/matomo.ts',
           mesure: 'src/points-d-entree/mesure.ts',
           module: 'src/points-d-entree/module.ts',

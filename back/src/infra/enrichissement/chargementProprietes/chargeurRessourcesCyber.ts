@@ -1,5 +1,6 @@
 import { JSDOM } from 'jsdom';
 
+import { collectionsGuidesDisponibles } from '@metier/collectionsGuides.js';
 import { EntrepotGuide } from '@metier/entrepotGuide.js';
 import type { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
 
@@ -33,6 +34,7 @@ export class ChargeurRessourcesCyber implements ChargeurDeProps {
     const props = {
       itemsCyber: await this.entrepôtItemsCyber.tous(),
       guides: guidesAvecImages,
+      ...(estCatalogue ? { collectionsGuides: collectionsGuidesDisponibles(guides) } : {}),
       ordreParBesoin: await this.entrepôtItemsCyber.ordreParBesoin(),
     };
     const propsSérialisées = JSON.stringify(props).replaceAll('<', '\\u003c');

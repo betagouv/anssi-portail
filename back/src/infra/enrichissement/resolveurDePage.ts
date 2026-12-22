@@ -1,5 +1,6 @@
 import { Article } from '@metier/blog/article.js';
 import { EntrepôtArticle } from '@metier/blog/entrepotArticle.js';
+import { collectionsGuidesDisponibles } from '@metier/collectionsGuides.js';
 import { EntrepotFinancement } from '@metier/entrepotFinancement.js';
 import { EntrepotGuide } from '@metier/entrepotGuide.js';
 import type { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
@@ -18,7 +19,7 @@ export class RésolveurDePage {
   ) {}
 
   async guide(routeDemandée: string) {
-    const idGuide = routeDemandée.match(/\/guides\/(.*)/)?.[1];
+    const idGuide = routeDemandée.match(/^\/guides\/([^/]+)$/)?.[1];
     if (!idGuide) {
       return;
     }
@@ -29,6 +30,18 @@ export class RésolveurDePage {
       guide,
       traduction: traductionDuGuide(guide, guides),
       guidesDeMemesCollections: await guide.deMemesCollections(this.entrepotGuide),
+      collectionsGuides: collectionsGuidesDisponibles(guides).filter(({ nom }) => guide.collections.includes(nom)),
+    };
+  }
+
+  async collectionGuides(routeDemandée: string) {
+    if (!routeDemandée.startsWith('/guides/collections/')) return;
+    const guides = await this.entrepotGuide.tous();
+    const collection = collectionsGuidesDisponibles(guides).find(({ chemin }) => chemin === routeDemandée);
+    if (!collection) throw new PageIntrouvable(routeDemandée);
+    return {
+      collection,
+      guides: guides.filter((guide) => guide.estPublie() && guide.collections.includes(collection.nom)),
     };
   }
 

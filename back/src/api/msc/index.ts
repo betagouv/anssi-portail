@@ -60,6 +60,7 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
 
   enregistreRoute('/favoris-partages/:id', ressourcePagesJekyll(configurationServeur, 'favoris-partages'));
 
+  enregistreRoute('/guides/collections/:slug', ressourcePagesJekyll(configurationServeur, 'collection-guides'));
   enregistreRoute('/guides/:slug', ressourcePagesJekyll(configurationServeur, 'guides'));
 
   enregistreRoute('/partage-cyberdepart', ressourcePagesJekyll(configurationServeur, 'partage-cyberdepart'));

@@ -13,6 +13,7 @@
   import FiltresMobile from '@ui/FiltresMobile.svelte';
   import Heros from '@ui/Heros.svelte';
   import IllustrationPasDeResultatDeRecherche from '@ui/IllustrationPasDeResultatDeRecherche.svelte';
+  import Lien from '@ui/Lien.svelte';
 
   import CarteItem from './CarteItem.svelte';
   import { BesoinCyber, DroitAcces, Source, Typologie } from './Catalogue.types';
@@ -40,7 +41,7 @@
   import { recherches } from './stores/recherches.store';
   import { rechercheTextuelle } from './stores/rechercheTextuelle.store';
 
-  let { itemsCyber, guides, ordreParBesoin }: PropsRessourcesCyber = $props();
+  let { itemsCyber, guides, ordreParBesoin, collectionsGuides = [] }: PropsRessourcesCyber = $props();
   untrack(() => {
     catalogueStore.initialise(itemsCyber, ordreParBesoin);
     guidesStore.initialise(guides.map(guidePourCarteItem));
@@ -153,6 +154,19 @@
     theme="clair"
     titre="Les services et ressources cyber"
   />
+
+  {#if collectionsGuides.length}
+    <dsfr-container>
+      <nav class="collections-guides" aria-label="Collections de guides de l’ANSSI">
+        <h2 class="fr-h5">Les collections de guides de l’ANSSI</h2>
+        <ul>
+          {#each collectionsGuides as collection (collection.chemin)}
+            <li><Lien href={collection.chemin} libelle={collection.libellé} /></li>
+          {/each}
+        </ul>
+      </nav>
+    </dsfr-container>
+  {/if}
 
   <div class="barre-filtre-besoin">
     <div class="contenu-section">
@@ -269,6 +283,18 @@
 
   .contenu-catalogue {
     padding: 32px 0 80px;
+  }
+
+  .collections-guides {
+    padding: 1.5rem 0;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin: 0;
+      padding-left: 1.25rem;
+    }
   }
 
   .barre-recherche-mobile {

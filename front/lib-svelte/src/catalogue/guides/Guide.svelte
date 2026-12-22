@@ -12,11 +12,12 @@
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';
+  import Lien from '@ui/Lien.svelte';
   import LienHautDePage from '@ui/LienHautDePage.svelte';
   import { copieDansLePressePapier } from '@ui/presse-papier';
   import Separateur from '@ui/Separateur.svelte';
 
-  import { CollectionGuide, type Guide } from '../Guide.types';
+  import { CollectionGuide, type CollectionGuideLien, type Guide } from '../Guide.types';
   import { chargeGuidesDansLeStore, guidesStore } from '../stores/guides/guides.store';
   import BadgesDeCollections from './BadgesDeCollections.svelte';
   import BoutonsDocumentsGuide from './BoutonsDocumentsGuide.svelte';
@@ -30,9 +31,10 @@
     guideInitial?: Guide;
     cheminTraduction?: string;
     guidesDeMemesCollections?: Guide[];
+    collectionsGuides?: CollectionGuideLien[];
   };
 
-  const { guideInitial, cheminTraduction, guidesDeMemesCollections }: Props = $props();
+  const { guideInitial, cheminTraduction, guidesDeMemesCollections, collectionsGuides = [] }: Props = $props();
   let itemMenuActif = $state('#presentation');
 
   let guide = $state<Guide | undefined>(
@@ -255,6 +257,17 @@
 
           <BoutonsDocumentsGuide {guide} autoriseMultiple />
         </section>
+
+        {#if collectionsGuides.length}
+          <nav aria-label="Collections de ce guide">
+            <h2 class="fr-h5">Consulter les guides de la collection</h2>
+            <ul>
+              {#each collectionsGuides as collection (collection.chemin)}
+                <li><Lien href={collection.chemin} libelle={collection.libellé} /></li>
+              {/each}
+            </ul>
+          </nav>
+        {/if}
 
         {#if aDesCollections}
           <section class="collections" id="collection">

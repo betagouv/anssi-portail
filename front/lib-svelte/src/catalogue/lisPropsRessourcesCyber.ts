@@ -1,7 +1,12 @@
 import type { ItemCyber, OrdreParBesoin } from './Catalogue.types';
-import type { Guide } from './Guide.types';
+import type { CollectionGuideLien, Guide } from './Guide.types';
 
-export type PropsRessourcesCyber = { itemsCyber: ItemCyber[]; guides: Guide[]; ordreParBesoin: OrdreParBesoin };
+export type PropsRessourcesCyber = {
+  itemsCyber: ItemCyber[];
+  guides: Guide[];
+  ordreParBesoin: OrdreParBesoin;
+  collectionsGuides?: CollectionGuideLien[];
+};
 
 export const lisPropsRessourcesCyber = (id: string) => {
   const cible = document.getElementById(id);
@@ -13,5 +18,11 @@ export const lisPropsRessourcesCyber = (id: string) => {
     throw new Error(`Props des ressources cyber invalides pour #${id}`);
   }
 
-  return { cible, itemsCyber: props.itemsCyber, guides: props.guides, ordreParBesoin: props.ordreParBesoin };
+  return {
+    cible,
+    itemsCyber: props.itemsCyber,
+    guides: props.guides,
+    ordreParBesoin: props.ordreParBesoin,
+    collectionsGuides: props.collectionsGuides,
+  };
 };

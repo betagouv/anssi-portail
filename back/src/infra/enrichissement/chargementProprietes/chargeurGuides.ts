@@ -11,18 +11,28 @@ export class ChargeurGuide implements ChargeurDeProps {
     private readonly adaptateurEnvironnement: AdaptateurEnvironnement
   ) {}
 
-  async charge(_dom: JSDOM, routeDemandée: string) {
+  async charge(dom: JSDOM, routeDemandée: string) {
+    const collectionTrouvée = await this.résolveurDePage.collectionGuides(routeDemandée);
+    if (collectionTrouvée) {
+      const props = {
+        collectionGuide: collectionTrouvée.collection,
+        guidesCollection: collectionTrouvée.guides.map(({ id, nom, langue }) => ({ id, nom, langue })),
+      };
+      dom.window.document.getElementById('collection-guides')?.setAttribute('data-props', JSON.stringify(props));
+      return props;
+    }
     const guideTrouvé = await this.résolveurDePage.guide(routeDemandée);
     if (!guideTrouvé) {
       return;
     }
 
-    const { guide, traduction, guidesDeMemesCollections } = guideTrouvé;
+    const { guide, traduction, guidesDeMemesCollections, collectionsGuides } = guideTrouvé;
     const guideInitial = guidePresentation(this.adaptateurEnvironnement)(guide);
     return {
       guideInitial,
       cheminTraduction: traduction ? `/guides/${traduction.id}` : undefined,
       guidesDeMemesCollections: guidesDeMemesCollections.map(guidePresentation(this.adaptateurEnvironnement)),
+      collectionsGuides,
     };
   }
 }

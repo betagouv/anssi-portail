@@ -4,6 +4,8 @@ import matter from '@11ty/gray-matter';
 import { Request, Response, Router } from 'express';
 import { SitemapStream, streamToPromise } from 'sitemap';
 
+import { collectionsGuidesDisponibles } from '@metier/collectionsGuides.js';
+
 import { ConfigurationServeur } from './configurationServeur.js';
 import { corpsVide, valideCorpsRequete } from './zod.js';
 
@@ -100,10 +102,12 @@ const construitRoutesDynamiques = async ({
     url: `/financements/${financement.id}`,
   }));
 
-  const liensGuides = (await entrepotGuide.tous()).map((guide): LienSitemap => ({
+  const guides = await entrepotGuide.tous();
+  const liensGuides = guides.map((guide): LienSitemap => ({
     url: `/guides/${guide.id}`,
     modifiéLe: guide.dateMiseAJour.toString({ fractionalSecondDigits: 3 }),
   }));
+  const liensCollectionsGuides = collectionsGuidesDisponibles(guides).map(({ chemin }) => ({ url: chemin }));
 
   const liensArticlesBlog = (await entrepôtArticle.tousLesArticlesDeBlog()).map((résuméDArticle) => ({
     url: `/conseils-cyber/${résuméDArticle.slug}`,
@@ -113,5 +117,11 @@ const construitRoutesDynamiques = async ({
     url: `/contacts/${codeRegion.toLowerCase()}`,
   }));
 
-  return [...liensFinancement, ...liensGuides, ...liensArticlesBlog, ...liensContactsRégionaux];
+  return [
+    ...liensFinancement,
+    ...liensGuides,
+    ...liensCollectionsGuides,
+    ...liensArticlesBlog,
+    ...liensContactsRégionaux,
+  ];
 };

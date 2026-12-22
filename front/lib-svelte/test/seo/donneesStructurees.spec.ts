@@ -13,6 +13,7 @@ import { Article as ModèleArticle } from '../../src/article/article.type';
 import Catalogue from '../../src/catalogue/Catalogue.svelte';
 import { DroitAcces, Typologie, type ItemCyber as DonnéesItemCyber } from '../../src/catalogue/Catalogue.types';
 import { Langue } from '../../src/catalogue/Guide.types';
+import CollectionGuides from '../../src/catalogue/guides/CollectionGuides.svelte';
 import Guide from '../../src/catalogue/guides/Guide.svelte';
 import ItemCyber from '../../src/catalogue/items-cyber/ItemCyber.svelte';
 import ConseilsCyber from '../../src/conseils-cyber/ConseilsCyber.svelte';
@@ -304,6 +305,24 @@ describe('Les données structurées rendues côté serveur', () => {
     expect(document).toMatchObject({
       '@type': 'DigitalDocument',
       hasPart: [{ url: 'https://example.test/guide.pdf' }],
+    });
+  });
+
+  it('rend les liens et les données structurées d’une collection de guides côté serveur', () => {
+    const chemin = '/guides/collections/essentiels';
+    const collectionGuide = { nom: 'Les essentiels', libellé: 'Les essentiels', chemin };
+    const { head, body } = render(CollectionGuides, {
+      props: { collectionGuide, guidesCollection: [guide] },
+      context: contexte(chemin),
+    });
+    expect(head).toContain(`rel="canonical" href="https://example.test${chemin}"`);
+    expect(body).toContain('href="/guides/devsecops"');
+    expect(lisScripts(head).find((donnée) => donnée['@type'] === 'CollectionPage')).toMatchObject({
+      mainEntity: { '@id': `https://example.test${chemin}#itemlist` },
+    });
+    expect(lisScripts(head).find((donnée) => donnée['@type'] === 'ItemList')).toMatchObject({
+      numberOfItems: 1,
+      itemListElement: [{ url: 'https://example.test/guides/devsecops' }],
     });
   });
 

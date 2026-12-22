@@ -21,6 +21,7 @@ export const composantsAutorisés: string[] = [
   'catalogue',
   'page-directive-nis2',
   'guide',
+  'collection-guides',
   'financements',
   'contacts',
   'article',

@@ -16,6 +16,8 @@ export enum Langue {
   FR = 'FR',
   EN = 'EN',
 }
+export type CollectionGuideLien = { nom: string; libellé: string; chemin: string };
+
 export interface Guide extends Item {
   type: 'Guide';
   description: string;

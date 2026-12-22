@@ -29,6 +29,7 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     catalogue: 'src/catalogue/Catalogue.svelte',
     'page-directive-nis2': '/src/nis2/PageNis2.svelte',
     guide: 'src/catalogue/guides/Guide.svelte',
+    'collection-guides': 'src/catalogue/guides/CollectionGuides.svelte',
     financements: 'src/financements/Financements.svelte',
     contacts: 'src/contacts/Contacts.svelte',
     article: 'src/article/Article.svelte',

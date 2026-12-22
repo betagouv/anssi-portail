@@ -133,10 +133,10 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
     const divDInjection = dom.window.document.getElementById(nomComposant);
     if (!divDInjection) return;
     if (nomComposant === 'guide') {
-      const { guideInitial, cheminTraduction, guidesDeMemesCollections } = props;
+      const { guideInitial, cheminTraduction, guidesDeMemesCollections, collectionsGuides } = props;
       divDInjection.setAttribute(
         'data-props',
-        JSON.stringify({ guideInitial, cheminTraduction, guidesDeMemesCollections })
+        JSON.stringify({ guideInitial, cheminTraduction, guidesDeMemesCollections, collectionsGuides })
       );
     }
     const cheminDuComposant = this.fournisseurDeChemin.jekyll.composantSvelteCompilé(nomComposant);

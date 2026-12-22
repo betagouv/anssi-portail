@@ -46,15 +46,50 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     );
   });
 
-  it.each(['/guides/inconnu', '/conseils-cyber/inconnu', '/financements/987', '/financements/invalide'])(
-    'signale une page introuvable pour %s',
-    async (route) => {
-      await expect(adaptateurEnrichissement.enrichisAvecComposants('<html></html>', route)).rejects.toThrow(
-        PageIntrouvable
-      );
-      expect(rapporteur.erreur).not.toHaveBeenCalled();
-    }
-  );
+  it.each([
+    '/guides/inconnu',
+    '/guides/collections/inconnue',
+    '/conseils-cyber/inconnu',
+    '/financements/987',
+    '/financements/invalide',
+  ])('signale une page introuvable pour %s', async (route) => {
+    await expect(adaptateurEnrichissement.enrichisAvecComposants('<html></html>', route)).rejects.toThrow(
+      PageIntrouvable
+    );
+    expect(rapporteur.erreur).not.toHaveBeenCalled();
+  });
+
+  it('transmet uniquement les guides publiés de la collection demandée', async () => {
+    await entrepôtGuide.ajoute(guideDevsecops());
+    const guideAutreCollection = guideDevsecops();
+    guideAutreCollection.id = 'autre';
+    guideAutreCollection.collections = ['Cryptographie'];
+    await entrepôtGuide.ajoute(guideAutreCollection);
+    const guideNonPublié = guideDevsecops();
+    guideNonPublié.id = 'non-publie';
+    guideNonPublié.dateMiseAJour = Temporal.Now.instant().add({ hours: 24 });
+    await entrepôtGuide.ajoute(guideNonPublié);
+
+    const composant = compile('<p>Collection</p>', { generate: 'server' }).js.code.replace(
+      /from '(svelte[^']*)'/g,
+      (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom))
+    );
+    vi.spyOn(fauxFournisseurDeChemin.jekyll, 'composantSvelteCompilé').mockReturnValue(
+      'data:text/javascript,' + encodeURIComponent(composant)
+    );
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(
+      '<div id="collection-guides"></div>',
+      '/guides/collections/essentiels'
+    );
+    const cible = new JSDOM(rendu).window.document.getElementById('collection-guides')!;
+    const props = JSON.parse(cible.dataset.props!);
+    expect(props.collectionGuide).toEqual({
+      nom: 'Les essentiels',
+      libellé: 'Les essentiels',
+      chemin: '/guides/collections/essentiels',
+    });
+    expect(props.guidesCollection.map(({ id }: { id: string }) => id)).toEqual(['devsecops']);
+  });
 
   it('signale une erreur SSR et conserve le contenu original', async () => {
     const erreur = new Error('lecture impossible');
