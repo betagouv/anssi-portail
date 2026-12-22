@@ -29,9 +29,10 @@
   type Props = {
     guideInitial?: Guide;
     cheminTraduction?: string;
+    guidesDeMemesCollections?: Guide[];
   };
 
-  const { guideInitial, cheminTraduction }: Props = $props();
+  const { guideInitial, cheminTraduction, guidesDeMemesCollections }: Props = $props();
   let itemMenuActif = $state('#presentation');
 
   let guide = $state<Guide | undefined>(
@@ -258,7 +259,7 @@
         {#if aDesCollections}
           <section class="collections" id="collection">
             <h2>Dans la même collection</h2>
-            <ListeGuideMemeCollection {guide} />
+            <ListeGuideMemeCollection {guide} guidesInitiaux={guidesDeMemesCollections} />
           </section>
         {/if}
 

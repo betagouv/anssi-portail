@@ -25,7 +25,11 @@ export class RésolveurDePage {
     const guides = await this.entrepotGuide.tous();
     const guide = guides.find((g) => g.id === idGuide);
     if (!guide) throw new PageIntrouvable(routeDemandée);
-    return { guide, traduction: traductionDuGuide(guide, guides) };
+    return {
+      guide,
+      traduction: traductionDuGuide(guide, guides),
+      guidesDeMemesCollections: await guide.deMemesCollections(this.entrepotGuide),
+    };
   }
 
   async financement(routeDemandée: string) {

@@ -17,8 +17,12 @@ export class ChargeurGuide implements ChargeurDeProps {
       return;
     }
 
-    const { guide, traduction } = guideTrouvé;
+    const { guide, traduction, guidesDeMemesCollections } = guideTrouvé;
     const guideInitial = guidePresentation(this.adaptateurEnvironnement)(guide);
-    return { guideInitial, cheminTraduction: traduction ? `/guides/${traduction.id}` : undefined };
+    return {
+      guideInitial,
+      cheminTraduction: traduction ? `/guides/${traduction.id}` : undefined,
+      guidesDeMemesCollections: guidesDeMemesCollections.map(guidePresentation(this.adaptateurEnvironnement)),
+    };
   }
 }
