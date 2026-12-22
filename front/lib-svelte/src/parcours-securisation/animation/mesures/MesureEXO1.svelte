@@ -3,6 +3,7 @@
   import { suitLaVisibilité } from '@utils/visibilite.svelte';
 
   const { survol }: { survol?: boolean } = $props();
+  const id = $props.id();
 
   const rendu = détecteRendu();
   let conteneur = $state<SVGSVGElement>();
@@ -20,11 +21,11 @@
   viewBox="0 0 282 159"
   fill="none"
   role="img"
-  aria-labelledby="picto-title picto-desc"
+  aria-labelledby={`${id}-picto-title ${id}-picto-desc`}
   class:animée
 >
-  <title id="picto-title">Crise</title>
-  <desc id="picto-desc">
+  <title id={`${id}-picto-title`}>Crise</title>
+  <desc id={`${id}-picto-desc`}>
     Au survol, l'alerte se contracte puis s'agrandit nettement, tandis que la tête se soulève légèrement avant de
     revenir à sa position initiale et les traits décoratifs se redessinent en 828 ms.
   </desc>
