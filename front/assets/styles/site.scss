@@ -55,7 +55,7 @@ body {
   color: var(--noir);
   margin: 0;
 
-  &:has(lab-anssi-bouton-suite-cyber-navigation[data-open]) {
+  &:has(.suite-cyber > .navigation button[aria-expanded='true']) {
     #entete-site {
       position: relative;
       z-index: var(--suite-cyber-z-index, 1000);
@@ -72,7 +72,7 @@ button {
   color: var(--noir);
 }
 
-a:where(:not(.fr-link, .fr-btn, .fr-connect, .fr-tabnav__link, .fr-footer a)) {
+a:where(:not(.fr-link, .fr-btn, .fr-connect, .fr-tabnav__link, .fr-footer a, .suite-cyber a)) {
   color: var(--noir);
   gap: 2px;
   align-items: center;
@@ -100,6 +100,10 @@ a:where(:not(.fr-link, .fr-btn, .fr-connect, .fr-tabnav__link, .fr-footer a)) {
     outline-offset: 2px;
     border-style: none;
   }
+}
+
+.suite-cyber .fr-link {
+  --underline-img: linear-gradient(0deg, currentColor, currentColor);
 }
 
 .marianne {
