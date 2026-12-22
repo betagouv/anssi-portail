@@ -12,7 +12,7 @@ export class ChargeurFinancements implements ChargeurDeProps {
   ) {}
 
   async charge(_dom: JSDOM, routeDemandée: string) {
-    if (routeDemandée.match(/financements$/)) {
+    if (routeDemandée === '/financements') {
       const financementsInitiaux = await this.entrepôtFinancement.tous();
       return { financementsInitiaux };
     }
