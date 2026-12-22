@@ -340,7 +340,7 @@
         }
 
         .presentation {
-          :global(a) {
+          :global(a:not(.fr-btn)) {
             display: inline;
             text-decoration: underline;
             -webkit-text-decoration: underline;
