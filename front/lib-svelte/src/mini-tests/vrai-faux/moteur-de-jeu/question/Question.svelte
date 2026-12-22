@@ -187,9 +187,9 @@
 
   .conteneur-de-choix {
     display: grid;
+    flex: 1;
     grid-template-rows: 1fr auto;
     row-gap: 4.5rem;
-    min-height: calc(100dvh - 168px - 65px - 80px);
     --icon-size: 1.5rem;
     position: relative;
 
@@ -251,11 +251,13 @@
       box-sizing: border-box;
       background-color: var(--background-default-grey);
       box-shadow: 0 4px 12px 0 rgba(0, 0, 18, 0.16);
+      bottom: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1rem;
       padding: 1rem;
       margin-inline: -1rem;
+      position: sticky;
       z-index: calc(var(--centre-aide-z-index) + 1);
     }
 
@@ -266,7 +268,6 @@
       grid-template-areas: 'vide1 question vide2';
       grid-template-columns: 3fr 6fr 3fr;
       margin-bottom: 4.5rem;
-      min-height: initial;
 
       .question,
       &::after {
@@ -287,6 +288,7 @@
         grid-row: 1;
         grid-template-areas: 'faux vide vrai';
         grid-template-columns: 3fr 6fr 3fr;
+        position: static;
         z-index: initial;
 
         :global(:last-child) {
