@@ -30,9 +30,10 @@ export class RésolveurDePage {
 
   async financement(routeDemandée: string) {
     const idFinancement = routeDemandée.match(/\/financements\/(.*)/)?.[1];
-    if (idFinancement) {
-      return this.entrepôtFinancement.parId(Number(idFinancement));
-    }
+    if (!idFinancement) return;
+    const financement = await this.entrepôtFinancement.parId(Number(idFinancement));
+    if (!financement) throw new PageIntrouvable(routeDemandée);
+    return financement;
   }
 
   codeRegionContact(routeDemandée: string): CodeRégion | undefined {

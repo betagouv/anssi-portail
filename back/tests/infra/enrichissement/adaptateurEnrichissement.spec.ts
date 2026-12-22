@@ -46,12 +46,15 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     );
   });
 
-  it.each(['/guides/inconnu', '/conseils-cyber/inconnu'])('signale une page introuvable pour %s', async (route) => {
-    await expect(adaptateurEnrichissement.enrichisAvecComposants('<html></html>', route)).rejects.toThrow(
-      PageIntrouvable
-    );
-    expect(rapporteur.erreur).not.toHaveBeenCalled();
-  });
+  it.each(['/guides/inconnu', '/conseils-cyber/inconnu', '/financements/987', '/financements/invalide'])(
+    'signale une page introuvable pour %s',
+    async (route) => {
+      await expect(adaptateurEnrichissement.enrichisAvecComposants('<html></html>', route)).rejects.toThrow(
+        PageIntrouvable
+      );
+      expect(rapporteur.erreur).not.toHaveBeenCalled();
+    }
+  );
 
   it('signale une erreur SSR et conserve le contenu original', async () => {
     const erreur = new Error('lecture impossible');
