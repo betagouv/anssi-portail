@@ -48,19 +48,19 @@
       </p>
       <ul class="enumeration">
         <li>
-          Formalisant le dispositif de gestion de crises cyber (gouvernance, rôles, outils, procédures, etc.)&#8239;;
+          formalisant le dispositif de gestion de crises cyber (gouvernance, rôles, outils, procédures, etc.)&#8239;;
         </li>
         <li>
-          Établissant un plan de continuité d’activité (PCA) robuste aux cyber&shy;attaques et un plan de reprise
+          établissant un plan de continuité d’activité (PCA) robuste aux cyber&shy;attaques et un plan de reprise
           d’activité (PRA)&#8239;;
         </li>
         <li>
-          S’assurant de disposer des capacités de réponse à incident, notamment en cas de perte des moyens informatiques
+          s’assurant de disposer des capacités de réponse à incident, notamment en cas de perte des moyens informatiques
           et de communication&#8239;;
         </li>
-        <li>Se dotant d’une stratégie de communication en cas de crise cyber&#8239;;</li>
+        <li>se dotant d’une stratégie de communication en cas de crise cyber&#8239;;</li>
         <li>
-          Si possible, en contractualisant, avec un prestataire de réponse à incident et en souscrivant à une assurance
+          si possible, en contractualisant avec un prestataire de réponse à incident et en souscrivant à une assurance
           cyber.
         </li>
       </ul>

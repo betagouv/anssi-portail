@@ -21,12 +21,12 @@
     <ÉtapeProcédure titre="Renseignez le plan d’action">
       <p class="texte-standard-md">Pour chaque écart, complétez une ligne&nbsp;:</p>
       <ul>
-        <li><strong>Écart</strong>&nbsp;: l’écart constaté&#8239;;</li>
-        <li><strong>Action</strong>&nbsp;: l’action corrective à mener&#8239;;</li>
-        <li><strong>Responsable</strong>&nbsp;: la personne nommée&#8239;;</li>
-        <li><strong>Échéance</strong>&nbsp;: la date cible&#8239;;</li>
-        <li><strong>Statut</strong>&nbsp;: À faire, En cours ou Fait&#8239;;</li>
-        <li><strong>Preuve</strong>&nbsp;: la preuve de réalisation.</li>
+        <li><strong>écart</strong>&nbsp;: l’écart constaté&#8239;;</li>
+        <li><strong>action</strong>&nbsp;: l’action corrective à mener&#8239;;</li>
+        <li><strong>responsable</strong>&nbsp;: la personne nommée&#8239;;</li>
+        <li><strong>échéance</strong>&nbsp;: la date cible&#8239;;</li>
+        <li><strong>statut</strong>&nbsp;: À faire, En cours ou Fait&#8239;;</li>
+        <li><strong>preuve</strong>&nbsp;: la preuve de réalisation.</li>
       </ul>
     </ÉtapeProcédure>
 

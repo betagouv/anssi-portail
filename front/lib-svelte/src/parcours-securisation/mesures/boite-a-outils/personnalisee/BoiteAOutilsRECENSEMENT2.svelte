@@ -37,15 +37,15 @@
       </p>
       <ul>
         <li>
-          <b>D (Disponibilité)&nbsp;:</b> Si ce système ne fonctionne plus, mon activité est-elle perturbée ou interrompue&#8239;?
+          <b>D (Disponibilité)&nbsp;:</b> si ce système ne fonctionne plus, mon activité est-elle perturbée ou interrompue&#8239;?
           (Oui ou non)
         </li>
         <li>
-          <b>I (Intégrité)&nbsp;:</b> Si ses informations sont modifiées à mon insu, cela peut-il avoir des conséquences sur
+          <b>I (Intégrité)&nbsp;:</b> si ses informations sont modifiées à mon insu, cela peut-il avoir des conséquences sur
           mon activité&#8239;? (Oui ou non)
         </li>
         <li>
-          <b>C (Confidentialité)&nbsp;:</b> Si ses informations sont divulguées, cela peut-il poser un problème (données personnelles,
+          <b>C (Confidentialité)&nbsp;:</b> si ses informations sont divulguées, cela peut-il poser un problème (données personnelles,
           secret commercial, etc.)&#8239;? (Oui ou non)
         </li>
       </ul>

@@ -27,9 +27,9 @@
     <ÉtapeProcédure titre="Choisissez un modèle simple en trois vues">
       <p class="texte-standard-md">Trois vues suffisent pour démarrer&nbsp;:</p>
       <ul>
-        <li><strong>Vue métier&nbsp;:</strong> vos activités et les applications qui les supportent&#8239;;</li>
-        <li><strong>Vue applicative&nbsp;:</strong> vos applications et les flux de données entre elles&#8239;;</li>
-        <li><strong>Vue infrastructure&nbsp;:</strong> vos équipements, vos réseaux et leur hébergement.</li>
+        <li><strong>vue métier&nbsp;:</strong> vos activités et les applications qui les supportent&#8239;;</li>
+        <li><strong>vue applicative&nbsp;:</strong> vos applications et les flux de données entre elles&#8239;;</li>
+        <li><strong>vue infrastructure&nbsp;:</strong> vos équipements, vos réseaux et leur hébergement.</li>
       </ul>
     </ÉtapeProcédure>
 

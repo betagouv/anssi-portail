@@ -21,10 +21,10 @@
     <ÉtapeProcédure titre="Remplissez le fichier d’analyse de conformité">
       <p class="texte-standard-md">Pour chaque système d’information identifié, complétez le tableau&nbsp;:</p>
       <ul>
-        <li><strong>Exigence&nbsp;:</strong> son libellé&#8239;;</li>
-        <li><strong>Statut&nbsp;:</strong> Appliqué, Partiel ou Non appliqué&#8239;;</li>
-        <li><strong>Preuve&nbsp;:</strong> la preuve ou la référence à la mesure interne&#8239;;</li>
-        <li><strong>Justification&nbsp;:</strong> l’explication en cas d’écart ou de mesure alternative.</li>
+        <li><strong>exigence&nbsp;:</strong> son libellé&#8239;;</li>
+        <li><strong>statut&nbsp;:</strong> Appliqué, Partiel ou Non appliqué&#8239;;</li>
+        <li><strong>preuve&nbsp;:</strong> la preuve ou la référence à la mesure interne&#8239;;</li>
+        <li><strong>justification&nbsp;:</strong> l’explication en cas d’écart ou de mesure alternative.</li>
       </ul>
     </ÉtapeProcédure>
 
