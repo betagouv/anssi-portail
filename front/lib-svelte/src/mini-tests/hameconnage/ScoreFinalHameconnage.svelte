@@ -35,7 +35,7 @@
   </dsfr-container>
 {/if}
 
-<RésultatMiniTest promotionParcours="allégé" {mode} {urlBase}>
+<RésultatMiniTest titrePage="Résultat du test de hameçonnage" promotionParcours="allégé" {mode} {urlBase}>
   <EncartScore
     nombreDeQuestions={$nombreDeQuestions}
     nombreDeBonnesRéponses={$nombreDeBonnesRéponses}

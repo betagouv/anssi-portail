@@ -6,12 +6,13 @@
 
   type Props = {
     children: Snippet;
+    titrePage?: string;
     promotionParcours: 'allégé' | 'complet';
     urlBase: string;
     mode?: 'autonome';
   };
 
-  const { children, promotionParcours, mode, urlBase }: Props = $props();
+  const { children, titrePage, promotionParcours, mode, urlBase }: Props = $props();
   let conteneurRésultat: HTMLElement;
 
   let pageSource: string = $state('');
@@ -61,6 +62,9 @@
 {/snippet}
 
 <dsfr-container bind:this={conteneurRésultat}>
+  {#if titrePage}
+    <h1 class="seo-only">{titrePage}</h1>
+  {/if}
   <div class="conteneur">
     <div class="encart-resultat">
       {@render children()}
