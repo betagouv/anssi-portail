@@ -10,6 +10,7 @@ const outils = [
   'modele-revue-droits-d-acces.xlsx',
   'rappel-revue-droits-d-acces.ics',
   'campagne-de-sensibilisation',
+  'generateur-pssi',
   'modele-liste-prestataires-et-fournisseurs.xlsx',
   'modele-liste-interconnexions.xlsx',
   'modele-inventaire-composants-obsoletes.xlsx',
