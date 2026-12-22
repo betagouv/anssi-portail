@@ -312,17 +312,25 @@ describe('Les données structurées rendues côté serveur', () => {
     const chemin = '/guides/collections/essentiels';
     const collectionGuide = { nom: 'Les essentiels', libellé: 'Les essentiels', chemin };
     const { head, body } = render(CollectionGuides, {
-      props: { collectionGuide, guidesCollection: [guide] },
+      props: {
+        collectionGuide,
+        guidesCollection: [{ guide, traductionAnglaise: { ...guide, id: 'en-devsecops', langue: Langue.EN } }],
+      },
       context: contexte(chemin),
     });
     expect(head).toContain(`rel="canonical" href="https://example.test${chemin}"`);
     expect(body).toContain('href="/guides/devsecops"');
+    expect(body).toContain('(EN:');
+    expect(body).toContain('href="/guides/en-devsecops"');
     expect(lisScripts(head).find((donnée) => donnée['@type'] === 'CollectionPage')).toMatchObject({
       mainEntity: { '@id': `https://example.test${chemin}#itemlist` },
     });
     expect(lisScripts(head).find((donnée) => donnée['@type'] === 'ItemList')).toMatchObject({
-      numberOfItems: 1,
-      itemListElement: [{ url: 'https://example.test/guides/devsecops' }],
+      numberOfItems: 2,
+      itemListElement: [
+        { url: 'https://example.test/guides/devsecops' },
+        { url: 'https://example.test/guides/en-devsecops' },
+      ],
     });
   });
 

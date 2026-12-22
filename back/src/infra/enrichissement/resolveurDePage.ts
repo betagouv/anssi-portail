@@ -6,7 +6,7 @@ import { EntrepotGuide } from '@metier/entrepotGuide.js';
 import type { EntrepôtItemsCyber } from '@metier/items-cyber/entrepotItemsCyber.js';
 import type { ItemCyber } from '@metier/items-cyber/itemCyber.js';
 import { CodeRégion, estCodeRegion } from '@metier/referentielRegions.js';
-import { traductionDuGuide } from '@metier/traductionsGuides.js';
+import { regroupeGuidesEtTraductions, traductionDuGuide } from '@metier/traductionsGuides.js';
 
 export class PageIntrouvable extends Error {}
 
@@ -39,9 +39,13 @@ export class RésolveurDePage {
     const guides = await this.entrepotGuide.tous();
     const collection = collectionsGuidesDisponibles(guides).find(({ chemin }) => chemin === routeDemandée);
     if (!collection) throw new PageIntrouvable(routeDemandée);
+    const guidesPubliés = guides.filter((guide) => guide.estPublie());
     return {
       collection,
-      guides: guides.filter((guide) => guide.estPublie() && guide.collections.includes(collection.nom)),
+      guides: regroupeGuidesEtTraductions(
+        guidesPubliés.filter((guide) => guide.collections.includes(collection.nom)),
+        guidesPubliés
+      ),
     };
   }
 

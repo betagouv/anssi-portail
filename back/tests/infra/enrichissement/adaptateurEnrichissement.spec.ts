@@ -88,7 +88,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       libellé: 'Les essentiels',
       chemin: '/guides/collections/essentiels',
     });
-    expect(props.guidesCollection.map(({ id }: { id: string }) => id)).toEqual(['devsecops']);
+    expect(props.guidesCollection.map(({ guide }: { guide: { id: string } }) => guide.id)).toEqual(['devsecops']);
   });
 
   it('signale une erreur SSR et conserve le contenu original', async () => {

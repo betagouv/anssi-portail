@@ -16,7 +16,12 @@ export class ChargeurGuide implements ChargeurDeProps {
     if (collectionTrouvée) {
       const props = {
         collectionGuide: collectionTrouvée.collection,
-        guidesCollection: collectionTrouvée.guides.map(({ id, nom, langue }) => ({ id, nom, langue })),
+        guidesCollection: collectionTrouvée.guides.map(({ guide, traductionAnglaise }) => ({
+          guide: { id: guide.id, nom: guide.nom, langue: guide.langue },
+          traductionAnglaise: traductionAnglaise
+            ? { id: traductionAnglaise.id, nom: traductionAnglaise.nom, langue: traductionAnglaise.langue }
+            : undefined,
+        })),
       };
       dom.window.document.getElementById('collection-guides')?.setAttribute('data-props', JSON.stringify(props));
       return props;

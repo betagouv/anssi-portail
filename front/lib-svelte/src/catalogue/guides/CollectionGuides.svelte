@@ -9,8 +9,12 @@
   import type { CollectionGuideLien, Guide } from '../Guide.types';
 
   type EntréeGuide = Pick<Guide, 'id' | 'nom' | 'langue'>;
-  let { collectionGuide, guidesCollection }: { collectionGuide: CollectionGuideLien; guidesCollection: EntréeGuide[] } =
-    $props();
+  type GuideEtTraduction = { guide: EntréeGuide; traductionAnglaise?: EntréeGuide };
+
+  let {
+    collectionGuide,
+    guidesCollection,
+  }: { collectionGuide: CollectionGuideLien; guidesCollection: GuideEtTraduction[] } = $props();
 
   const titre = $derived(`Guides de l’ANSSI – ${collectionGuide.libellé}`);
   const description = $derived(
@@ -31,7 +35,12 @@
     type: 'CollectionPage',
     collection: '/catalogue',
     filAriane: propriétésFilAriane,
-    liste: guidesCollection.map((guide) => entréeDePage(url, libelléGuide(guide), `/guides/${guide.id}`)),
+    liste: guidesCollection.flatMap(({ guide, traductionAnglaise }) => [
+      entréeDePage(url, libelléGuide(guide), `/guides/${guide.id}`),
+      ...(traductionAnglaise
+        ? [entréeDePage(url, libelléGuide(traductionAnglaise), `/guides/${traductionAnglaise.id}`)]
+        : []),
+    ]),
   })}
 />
 
@@ -41,9 +50,14 @@
   <section class="guides">
     <h2>Les guides de la collection</h2>
     <ul>
-      {#each guidesCollection as guide (guide.id)}
+      {#each guidesCollection as { guide, traductionAnglaise } (guide.id)}
         <li>
           <Lien href={`/guides/${guide.id}`} libelle={libelléGuide(guide)} />
+          {#if traductionAnglaise}
+            (EN: <span lang="en">
+              <Lien href={`/guides/${traductionAnglaise.id}`} libelle={texte(traductionAnglaise.nom)} />
+            </span>)
+          {/if}
         </li>
       {/each}
     </ul>

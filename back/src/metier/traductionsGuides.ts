@@ -98,3 +98,14 @@ export const traductionDuGuide = (guide: Guide, guides: Guide[]): Guide | undefi
   const paire = traductions.find((traduction) => traduction[indice] === guide.id);
   return paire && guides.find((autre) => autre.id === paire[autreIndice] && autre.langue !== guide.langue);
 };
+
+export const regroupeGuidesEtTraductions = (guides: Guide[], guidesDisponibles: Guide[]) => {
+  const groupes = new Map<string, { guide: Guide; traductionAnglaise?: Guide }>();
+  for (const guide of guides) {
+    const traduction = traductionDuGuide(guide, guidesDisponibles);
+    const principal = guide.langue === 'EN' && traduction ? traduction : guide;
+    const traductionAnglaise = guide.langue === 'FR' ? traduction : traduction ? guide : undefined;
+    groupes.set(principal.id, { guide: principal, traductionAnglaise });
+  }
+  return [...groupes.values()];
+};
