@@ -31,7 +31,7 @@
 </script>
 
 <dsfr-container>
-  <h1 class="titre-masque">Gestion des guides</h1>
+  <h1 class="seo-only">Gestion des guides</h1>
   {#if peutGererLesGuides}
     <div class="guide">
       <h2>Rechercher un guide</h2>
@@ -58,17 +58,5 @@
 
   h2 {
     margin: 0;
-  }
-
-  .titre-masque {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
   }
 </style>
