@@ -96,36 +96,38 @@
 {#if mode === 'score-final'}
   <ScoreFinalQuizVraiFaux {réponses} {urlBase} mode={modeWebc} />
 {:else}
-  <dsfr-container class={[mode, 'conteneur-extensible']}>
-    {#if modeWebc === 'autonome'}
-      <EnteteAutonome {urlBase} />
-    {/if}
-    <h1 class="fr-h6">Cyber&shy;attaques&nbsp;: saurez-vous démêler le vrai du faux&#8239;?</h1>
-
-    {#if idéeReçueCourante}
-      {#if mode === 'question'}
-        <Question
-          question={idéeReçueCourante.idéeReçue.texte}
-          {indexIdéeReçue}
-          nombreIdéesReçues={idéesReçues.length}
-          emoji={idéeReçueCourante.idéeReçue.emoji}
-          surVoteVrai={() => afficheRéponse(true)}
-          surVoteFaux={() => afficheRéponse(false)}
-          mode={modeWebc}
-          focusSurFaux={indexIdéeReçue > 0}
-        />
-      {:else}
-        <ReponseVraiFaux
-          {mode}
-          {indexIdéeReçue}
-          idéeReçue={idéeReçueCourante}
-          nombreIdéesReçues={idéesReçues.length}
-          suivant={afficheIdéeReçueSuivante}
-          {obtenirScore}
-          {voteAuClavier}
-        />
+  <dsfr-container class={mode}>
+    <div class="conteneur-extensible">
+      {#if modeWebc === 'autonome'}
+        <EnteteAutonome {urlBase} />
       {/if}
-    {/if}
+      <h1 class="fr-h6">Cyber&shy;attaques&nbsp;: saurez-vous démêler le vrai du faux&#8239;?</h1>
+
+      {#if idéeReçueCourante}
+        {#if mode === 'question'}
+          <Question
+            question={idéeReçueCourante.idéeReçue.texte}
+            {indexIdéeReçue}
+            nombreIdéesReçues={idéesReçues.length}
+            emoji={idéeReçueCourante.idéeReçue.emoji}
+            surVoteVrai={() => afficheRéponse(true)}
+            surVoteFaux={() => afficheRéponse(false)}
+            mode={modeWebc}
+            focusSurFaux={indexIdéeReçue > 0}
+          />
+        {:else}
+          <ReponseVraiFaux
+            {mode}
+            {indexIdéeReçue}
+            idéeReçue={idéeReçueCourante}
+            nombreIdéesReçues={idéesReçues.length}
+            suivant={afficheIdéeReçueSuivante}
+            {obtenirScore}
+            {voteAuClavier}
+          />
+        {/if}
+      {/if}
+    </div>
   </dsfr-container>
 {/if}
 
@@ -153,12 +155,15 @@
     &.score-final {
       background-color: var(--background-default-grey);
     }
+  }
 
-    &.conteneur-extensible {
-      min-height: calc(100dvh - 165px - 68px); // 165px correspond au header, 68px correspond au fil d'Ariane
-      @include a-partir-de(md) {
-        min-height: initial;
-      }
+  .conteneur-extensible {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 165px - 68px); // 165px correspond au header, 68px correspond au fil d'Ariane
+
+    @include a-partir-de(md) {
+      min-height: initial;
     }
   }
 </style>
