@@ -46,7 +46,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     );
   });
 
-  it.each(['/guides/inconnu'])('signale une page introuvable pour %s', async (route) => {
+  it.each(['/guides/inconnu', '/conseils-cyber/inconnu'])('signale une page introuvable pour %s', async (route) => {
     await expect(adaptateurEnrichissement.enrichisAvecComposants('<html></html>', route)).rejects.toThrow(
       PageIntrouvable
     );
