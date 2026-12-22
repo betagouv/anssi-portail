@@ -23,6 +23,7 @@
   import EtapePerimetre from './etapes/EtapePerimetre.svelte';
   import { EtatPssi } from './etat/etatPssi.svelte';
   import type { DonnéesPssi, NuméroÉtape } from './etat/etatPssi.types';
+  import { signaleLeTéléchargementDeLaPssi } from './evenements/signaleLeTelechargement';
   import { effaceBrouillon, enregistreBrouillon, litBrouillon } from './persistance/stockageBrouillon';
   import { préremplisDepuisProfil } from './preremplissage/preremplisDepuisProfil';
   import { nombreÉtapes, titresÉtapes } from './referentiels/etapes';
@@ -155,6 +156,7 @@
         nomFichierDocx(état.données.organisation.nom),
         typeMimeDocx
       );
+      void signaleLeTéléchargementDeLaPssi();
       toasterStore.succes(
         'PSSI téléchargée',
         'Le document Word reste modifiable. Les éléments non renseignés apparaissent en orange.'
