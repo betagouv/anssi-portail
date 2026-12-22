@@ -13,6 +13,7 @@
 
   import Alerte from './Alerte.svelte';
   import Bouton from './Bouton.svelte';
+  import ChampTexteLong from './ChampTexteLong.svelte';
 
   type Props = {
     children?: Snippet;
@@ -66,6 +67,7 @@
   type Etat = 'Soumis' | 'AfficheCommentaire' | undefined;
   let etat = $state<Etat>(undefined);
   let commentaire: string = $state('');
+  const idCommentaire = $props.id();
 
   const soumetsAvisPositif = async () => {
     const retourUtilisateur = récupèreRetour(clé);
@@ -107,6 +109,7 @@
     } else {
       étatBoutons = false;
       ajouteRetour(clé, { positif: false });
+      commentaire = '';
       etat = 'AfficheCommentaire';
     }
   };
@@ -142,17 +145,15 @@
   </div>
   {#if etat === 'AfficheCommentaire'}
     <div class="encart-commentaire-avis">
-      <dsfr-textarea
-        label="Aidez-nous à améliorer le contenu de cette page"
-        placeholder="Indiquez ce qu'il vous a manqué, ce qui n'était pas clair ou ce qui pourrait être amélioré."
-        type="text"
+      <ChampTexteLong
+        id={idCommentaire}
+        libelle="Aidez-nous à améliorer le contenu de cette page"
+        aideSaisie="Indiquez ce qu'il vous a manqué, ce qui n'était pas clair ou ce qui pourrait être amélioré."
         nom="avis"
-        rows="1"
-        maxlength="1000"
-        onvaluechanged={(e: CustomEvent<string>) => {
-          commentaire = e.detail;
-        }}
-      ></dsfr-textarea>
+        lignes={1}
+        tailleMaximale={1000}
+        bind:valeur={commentaire}
+      />
       <div class="conteneur-bouton">
         <Bouton type="primaire" libelle="Envoyer vos commentaires" surClic={() => soumetsAvisNegatif(commentaire)}
         ></Bouton>
