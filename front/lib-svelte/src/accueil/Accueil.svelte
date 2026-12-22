@@ -1,4 +1,6 @@
 <script lang="ts">
+  import PresentationANSSI from '@lab-anssi/ui-kit/composants/vitrines-produits/briques/PresentationANSSI.svelte';
+
   import { Seo } from '@plateforme/seo';
   import CarrouselDesInterlocuteurs from '@interlocuteurs/CarrouselDesInterlocuteurs.svelte';
   import EquipeBizDev from '@interlocuteurs/EquipeBizDev.svelte';
@@ -241,7 +243,7 @@
 </dsfr-container>
 
 <dsfr-container class="section-accueil anssi fond-cafe-creme">
-  <lab-anssi-presentation-anssi></lab-anssi-presentation-anssi>
+  <PresentationANSSI />
 </dsfr-container>
 
 <style lang="scss">
@@ -250,6 +252,11 @@
 
   .section-accueil {
     padding: var(--padding-section, 6rem 0);
+  }
+
+  .anssi {
+    --padding-section: 0;
+    padding: 6rem 0;
   }
 
   .section-deux-colonnes {
@@ -493,12 +500,6 @@
         justify-content: space-around;
         column-gap: 3.25rem;
       }
-    }
-  }
-
-  .anssi {
-    lab-anssi-presentation-anssi {
-      --padding-section: 0;
     }
   }
 </style>

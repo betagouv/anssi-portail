@@ -5,6 +5,7 @@ import { aliasSvelte } from './alias.plugin.ts';
 import { emetComposantsAutorisés } from './src/utils/composantsAutorises.plugin.ts';
 import { injecteNonce } from './src/utils/injecteNonce.plugin.ts';
 import { retireCustomElementUiKit } from './src/utils/retireCustomElementUiKit.plugin.ts';
+import { variablesUiKit } from './vite.config.commun.ts';
 
 const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
   input: {
@@ -73,6 +74,7 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
 
 // https://vite.dev/config/
 export const configSsr: UserConfig = {
+  define: variablesUiKit,
   plugins: [
     retireCustomElementUiKit(),
     svelte({
