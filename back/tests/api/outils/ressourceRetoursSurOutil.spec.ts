@@ -59,6 +59,15 @@ describe("La ressource qui gère les retours d'un outil", () => {
       expect(status).toBe(HttpStatusCode.Created);
     });
 
+    it('réponds 201 pour le générateur de PSSI', async () => {
+      const { status } = await request(serveur)
+        .post(`/api/outils/retours/generateur-pssi`)
+        .set('Cookie', [cookieJeanneDupont])
+        .send(retourPositif);
+
+      expect(status).toBe(HttpStatusCode.Created);
+    });
+
     it('doit répondre 400 si le corps de la requête est vide', async () => {
       const { body, status } = await request(serveur)
         .post('/api/outils/retours/modele-annuaire-de-crise.xlsx')
