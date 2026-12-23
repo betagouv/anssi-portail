@@ -218,9 +218,7 @@
         <div class="tags">
           <div class="contenu-tags">
             <span>TAGS</span>
-            <div class="labels">
-              <dsfr-tag label="ANSSI"></dsfr-tag>
-            </div>
+            <dsfr-tag label="ANSSI"></dsfr-tag>
           </div>
         </div>
       </div>
@@ -400,6 +398,10 @@
       font-size: 0.85rem;
       line-height: 1.5rem;
     }
+  }
+
+  dsfr-tag {
+    align-self: flex-start;
   }
 
   .presentation {
