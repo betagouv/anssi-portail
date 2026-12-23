@@ -97,6 +97,17 @@ export const fabriqueMiddleware = ({
     }
   };
 
+  const sessionEstConnectee = (requête: Request): boolean => {
+    const token = requête.session?.token;
+    if (!token) return false;
+    try {
+      adaptateurJWT.decode(token);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   const ajouteMethodeEnrichissement = async (requête: Request, reponse: Response, suite: NextFunction) => {
     const nonceAleatoire = randomBytes(16).toString('base64');
     reponse.locals.nonce = nonceAleatoire;
@@ -104,7 +115,9 @@ export const fabriqueMiddleware = ({
       try {
         const fichier = fs.readFileSync(chemin, 'utf-8');
         const routeDemandée = reponse.statusCode >= 400 ? '/' : requête.originalUrl;
-        const contenuPage = await adaptateurEnrichissement.enrichisAvecComposants(fichier, routeDemandée);
+        const contenuPage = await adaptateurEnrichissement.enrichisAvecComposants(fichier, routeDemandée, {
+          utilisateurConnecté: sessionEstConnectee(requête),
+        });
         const avecNonce = contenuPage.replaceAll('%%NONCE%%', nonceAleatoire);
         const avecNonceEtVersion = avecNonce.replaceAll('%%VERSION%%', adaptateurEnvironnement.versionDeConstruction());
         const portSvelte = process.env.SVELTE_DEV_PORT ?? '3001';

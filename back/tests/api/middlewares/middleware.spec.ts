@@ -202,6 +202,33 @@ describe('Le middleware', () => {
       expect(contenuEnvoye).toMatch(/<script src="\/un-script\.js\?version=12345"><\/script>/);
     });
 
+    it.each([
+      { token: 'token-valide', attendu: true },
+      { token: 'token-invalide', attendu: false },
+      { token: undefined, attendu: false },
+    ])("indique à l'enrichissement si la session est connectée (token : $token)", async ({ token, attendu }) => {
+      const enrichisAvecComposants = vi.fn().mockResolvedValue('<html></html>');
+      middleware = fabriqueMiddleware({
+        adaptateurJWT,
+        fournisseurChemin,
+        adaptateurEnvironnement,
+        adaptateurEnrichissement: { enrichisAvecComposants },
+      });
+      adaptateurJWT.decode = (jeton: string) => {
+        if (jeton !== 'token-valide') throw new JsonWebTokenError('erreur de token');
+        return { email: 'jeanne@example.com' };
+      };
+      requete.session = { token } as unknown as Request['session'];
+
+      await middleware.ajouteMethodeEnrichissement(requete, reponse, () => {
+        reponse.envoieFichierEnrichi(ressourceFactice());
+      });
+
+      expect(enrichisAvecComposants).toHaveBeenCalledWith(expect.any(String), expect.any(String), {
+        utilisateurConnecté: attendu,
+      });
+    });
+
     it("renvoi un 404 si la fichier n'existe pas", async () => {
       const page404 = vi.spyOn(fournisseurChemin.jekyll, 'page404').mockReturnValue(ressourceFactice());
 
