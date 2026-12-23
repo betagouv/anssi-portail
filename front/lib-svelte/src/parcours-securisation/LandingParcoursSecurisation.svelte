@@ -12,6 +12,7 @@
   import Lien from '@ui/Lien.svelte';
   import LienHautDePage from '@ui/LienHautDePage.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
+  import Tuile from '@ui/Tuile.svelte';
 
   import EncartPromotionParcoursBasique from './EncartPromotionParcoursBasique.svelte';
   import EncartPromotionParcoursComplet from './EncartPromotionParcoursComplet.svelte';
@@ -137,10 +138,9 @@
   <div class="section-tuiles">
     <dsfr-container class="conteneur-tuiles">
       <lab-anssi-carrousel-tuiles>
-        <dsfr-tile title="Gratuit" action-markup="false" no-link size="sm" markup-level="2"></dsfr-tile>
-        <dsfr-tile title="Conçu par l'agence cyber de l'État" action-markup="false" no-link size="sm" markup-level="2"
-        ></dsfr-tile>
-        <dsfr-tile title="100% en ligne" action-markup="false" no-link size="sm" markup-level="2"></dsfr-tile>
+        <Tuile titre="Gratuit" taille="sm" niveauTitre={2} sansLien />
+        <Tuile titre="Conçu par l'agence cyber de l'État" taille="sm" niveauTitre={2} sansLien />
+        <Tuile titre="100% en ligne" taille="sm" niveauTitre={2} sansLien />
       </lab-anssi-carrousel-tuiles>
     </dsfr-container>
   </div>

@@ -81,7 +81,7 @@
       }
     }
 
-    :global(dsfr-tile) {
+    :global(.tuile) {
       flex: 1 0 254px;
       scroll-snap-align: center;
 
