@@ -92,13 +92,15 @@
     />
   </span>
 {:else}
-  <DsfrButton
-    {...propriétésCommunes}
-    iconPlace={iconeSeule ? 'only' : iconPlace}
-    markup="a"
-    rel={blank ? 'noopener external' : undefined}
-    target={blank ? '_blank' : '_self'}
-    kind={variantesBouton[type]}
-    centered={etire}
-  />
+  <span>
+    <DsfrButton
+      {...propriétésCommunes}
+      iconPlace={iconeSeule ? 'only' : iconPlace}
+      markup="a"
+      rel={blank ? 'noopener external' : undefined}
+      target={blank ? '_blank' : '_self'}
+      kind={variantesBouton[type]}
+      centered={etire}
+    />
+  </span>
 {/if}

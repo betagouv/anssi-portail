@@ -42,19 +42,21 @@
   const iconPlace = $derived(iconeSeule ? 'only' : iconeADroite ? 'right' : 'left');
 </script>
 
-<DsfrButton
-  centered={etire}
-  label={libelle}
-  title={titre}
-  kind={variantesBouton[type]}
-  size={taille}
-  type={boutonType}
-  disabled={desactive || undefined}
-  {hasIcon}
-  icon={icone}
-  {iconPlace}
-  form={idFormulaire}
-  aria-describedby={idsDescription}
-  onclick={surClic}
-  {preset}
-></DsfrButton>
+<span>
+  <DsfrButton
+    centered={etire}
+    label={libelle}
+    title={titre}
+    kind={variantesBouton[type]}
+    size={taille}
+    type={boutonType}
+    disabled={desactive || undefined}
+    {hasIcon}
+    icon={icone}
+    {iconPlace}
+    form={idFormulaire}
+    aria-describedby={idsDescription}
+    onclick={surClic}
+    {preset}
+  ></DsfrButton>
+</span>
