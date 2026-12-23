@@ -57,7 +57,7 @@
   };
 </script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="formulaire-exposition">
     <div class="section section--profil">
       <div class="entete">
@@ -108,14 +108,13 @@
       une organisation particulière, celle-ci dépendant de plusieurs facteurs, dont son niveau de maturité cyber.
     </p>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../../assets/styles/responsive' as *;
   @use '../../../../assets/styles/grille' as *;
 
-  dsfr-container {
-    display: block;
+  .dsfr-container {
     padding-bottom: 4rem;
     padding-top: 3.5rem;
   }
