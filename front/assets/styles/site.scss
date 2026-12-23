@@ -110,23 +110,12 @@ img[src$='.svg'] {
   align-self: center;
 }
 
-main > #maturite-utilisateur,
-main > #catalogue,
-main > #page-directive-nis2,
-main > #prestataires-labellises,
-main > #financements,
-main > #article,
-main > #demande-aide-mon-aide-cyber,
-main > #simulateur-nis2 {
+main > #maturite-utilisateur {
   min-height: 1080px;
 }
 
 #favoris {
   min-height: 820px;
-}
-
-#contacts {
-  min-height: 770px;
 }
 
 a.lien-contenu {
