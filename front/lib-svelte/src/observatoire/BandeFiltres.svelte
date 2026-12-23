@@ -1,10 +1,10 @@
 <script lang="ts">
   import DsfrBadge from '@lab-anssi/ui-kit/dsfr/DsfrBadge.svelte';
 
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import type { FiltresObservatoire, TypeOrganisation } from '@passerelles/observatoire';
   import Bouton from '@ui/Bouton.svelte';
   import ControleSegmente from '@ui/ControleSegmente.svelte';
+  import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
 
   import {
     aucunFiltre,
@@ -34,13 +34,13 @@
     { libelle: 'Départ.', valeur: 'departemental' },
   ];
 
-  const optionsRégions = $derived(référentiels.régions.map(({ codeIso, nom }) => ({ label: nom, value: codeIso })));
+  const optionsRégions = $derived(référentiels.régions.map(({ codeIso, nom }) => ({ libelle: nom, valeur: codeIso })));
   const optionsDépartements = $derived(
     référentiels.départements
       .filter(({ codeRegion }) => !filtres.region || codeRegion === filtres.region)
-      .map((département) => ({ label: libelléDépartement(département), value: département.code }))
+      .map((département) => ({ libelle: libelléDépartement(département), valeur: département.code }))
   );
-  const optionsSecteurs = $derived(référentiels.secteurs.map(({ code, libelle }) => ({ label: libelle, value: code })));
+  const optionsSecteurs = $derived(référentiels.secteurs.map(({ code, libelle }) => ({ libelle, valeur: code })));
 
   const valeurOuIndéfini = (valeur: string) => valeur || undefined;
 
@@ -98,26 +98,28 @@
           bind:valeur={() => échelle, changeÉchelle}
         />
         {#if échelle !== 'national'}
-          <dsfr-select
-            class="liste"
-            id="filtre-region"
-            label="Région"
-            placeholder="Toutes les régions"
-            options={enPropriétéWebC(optionsRégions)}
-            value={filtres.region ?? ''}
-            onvaluechanged={(e: CustomEvent<string>) => changeRégion(e.detail)}
-          ></dsfr-select>
+          <div class="liste">
+            <SelecteurSimple
+              id="filtre-region"
+              libelle="Région"
+              optionDefautIntitule="Toutes les régions"
+              options={optionsRégions}
+              optionDefautSelectionnable
+              bind:valeurSelectionnee={() => filtres.region ?? '', changeRégion}
+            />
+          </div>
         {/if}
         {#if échelle === 'departemental'}
-          <dsfr-select
-            class="liste"
-            id="filtre-departement"
-            label="Département"
-            placeholder="Tous les départements"
-            options={enPropriétéWebC(optionsDépartements)}
-            value={filtres.departement ?? ''}
-            onvaluechanged={(e: CustomEvent<string>) => changeDépartement(e.detail)}
-          ></dsfr-select>
+          <div class="liste">
+            <SelecteurSimple
+              id="filtre-departement"
+              libelle="Département"
+              optionDefautIntitule="Tous les départements"
+              options={optionsDépartements}
+              optionDefautSelectionnable
+              bind:valeurSelectionnee={() => filtres.departement ?? '', changeDépartement}
+            />
+          </div>
         {/if}
       </div>
     </div>
@@ -127,15 +129,16 @@
     <div class="groupe" role="group" aria-labelledby="titre-activite">
       <div class="entete" id="titre-activite">Activité {@render compteur(nombreDeFiltresActivité(filtres))}</div>
       <div class="controles">
-        <dsfr-select
-          class="liste liste-large"
-          id="filtre-secteur-activite"
-          label="Secteur d’activité"
-          placeholder="Tous les secteurs"
-          options={enPropriétéWebC(optionsSecteurs)}
-          value={filtres.secteurActivite ?? ''}
-          onvaluechanged={(e: CustomEvent<string>) => changeSecteur(e.detail)}
-        ></dsfr-select>
+        <div class="liste liste-large">
+          <SelecteurSimple
+            id="filtre-secteur-activite"
+            libelle="Secteur d’activité"
+            optionDefautIntitule="Tous les secteurs"
+            options={optionsSecteurs}
+            optionDefautSelectionnable
+            bind:valeurSelectionnee={() => filtres.secteurActivite ?? '', changeSecteur}
+          />
+        </div>
       </div>
     </div>
   </div>

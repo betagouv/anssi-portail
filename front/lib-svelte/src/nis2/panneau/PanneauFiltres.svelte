@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
+  import type { Option } from '@ui/formulaire/SelecteurSimple';
+  import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
 
   import type {
     Correspondance,
@@ -26,91 +27,99 @@
   const { source, cible, estBureau }: Props = $props();
 
   const optionsCorrespondances = [
-    { value: 'faible', label: 'Faible / Nulle' },
-    { value: 'moyen', label: 'Moyenne' },
-    { value: 'élevé', label: 'Élevée' },
-  ] satisfies { value: Correspondance['niveau']; label: string }[];
+    { valeur: 'faible', libelle: 'Faible / Nulle' },
+    { valeur: 'moyen', libelle: 'Moyenne' },
+    { valeur: 'élevé', libelle: 'Élevée' },
+  ] satisfies Option<Correspondance['niveau']>[];
 
   const optionsFonctionsCyFun23 = [
-    { value: 'Identifier', label: 'Identifier' },
-    { value: 'Protéger', label: 'Protéger' },
-    { value: 'Détecter', label: 'Détecter' },
-    { value: 'Répondre', label: 'Répondre' },
-    { value: 'Rétablir', label: 'Rétablir' },
-  ] satisfies { value: CyFun23Fonction; label: string }[];
+    { valeur: 'Identifier', libelle: 'Identifier' },
+    { valeur: 'Protéger', libelle: 'Protéger' },
+    { valeur: 'Détecter', libelle: 'Détecter' },
+    { valeur: 'Répondre', libelle: 'Répondre' },
+    { valeur: 'Rétablir', libelle: 'Rétablir' },
+  ] satisfies Option<CyFun23Fonction>[];
 
   const optionsNiveauxAssuranceCyFun23 = [
-    { value: 'Basique', label: 'Basique' },
-    { value: 'Important', label: 'Important' },
-    { value: 'Essentiel', label: 'Essentiel' },
-  ] satisfies { value: CyFun23NiveauAssurance; label: string }[];
+    { valeur: 'Basique', libelle: 'Basique' },
+    { valeur: 'Important', libelle: 'Important' },
+    { valeur: 'Essentiel', libelle: 'Essentiel' },
+  ] satisfies Option<CyFun23NiveauAssurance>[];
 </script>
 
 <div class="panneau-filtres" class:bureau={estBureau}>
   {#if source === 'NIS2'}
-    <dsfr-select
+    <SelecteurSimple
       id="filtre-entite-nis2"
-      label="Type d'entité"
-      placeholder="Sélectionner une option"
-      options={enPropriétéWebC([
-        { value: 'EntiteEssentielle', label: 'Entité essentielle' },
-        { value: 'EntiteImportante', label: 'Entité importante' },
-      ])}
-      value={$rechercheParEntiteNis2 ?? ''}
-      onvaluechanged={(e: CustomEvent) => ($rechercheParEntiteNis2 = e.detail)}
-    ></dsfr-select>
-    <dsfr-select
+      libelle="Type d'entité"
+      optionDefautSelectionnable
+      options={[
+        { valeur: 'EntiteEssentielle', libelle: 'Entité essentielle' },
+        { valeur: 'EntiteImportante', libelle: 'Entité importante' },
+      ] as const}
+      bind:valeurSelectionnee={
+        () => $rechercheParEntiteNis2 ?? '', (valeur) => ($rechercheParEntiteNis2 = valeur || undefined)
+      }
+    />
+    <SelecteurSimple
       id="filtre-objectif-nis2"
-      label="Objectif de sécurité"
-      placeholder="Sélectionner une option"
-      options={enPropriétéWebC($exigencesFiltrees.objectifs)}
-      value={$rechercheParObjectifNis2 ?? ''}
-      onvaluechanged={(e: CustomEvent) => ($rechercheParObjectifNis2 = e.detail)}
-    ></dsfr-select>
-    <dsfr-select
+      libelle="Objectif de sécurité"
+      optionDefautSelectionnable
+      options={$exigencesFiltrees.objectifs}
+      bind:valeurSelectionnee={
+        () => $rechercheParObjectifNis2 ?? '', (valeur) => ($rechercheParObjectifNis2 = valeur || undefined)
+      }
+    />
+    <SelecteurSimple
       id="filtre-thematique-nis2"
-      label="Thématique"
-      placeholder="Sélectionner une option"
-      options={enPropriétéWebC($exigencesFiltrees.thematiques)}
-      value={$rechercheParThematiqueNis2 ?? ''}
-      onvaluechanged={(e: CustomEvent) => ($rechercheParThematiqueNis2 = e.detail)}
-    ></dsfr-select>
+      libelle="Thématique"
+      optionDefautSelectionnable
+      options={$exigencesFiltrees.thematiques}
+      bind:valeurSelectionnee={
+        () => $rechercheParThematiqueNis2 ?? '', (valeur) => ($rechercheParThematiqueNis2 = valeur || undefined)
+      }
+    />
   {:else if source === 'ISO'}
-    <dsfr-select
+    <SelecteurSimple
       id="filtre-norme-iso"
-      label="Norme ISO"
-      placeholder="Sélectionner une option"
-      options={enPropriétéWebC($exigencesFiltrees.normesISO)}
-      value={$rechercheParNormeISO ?? ''}
-      onvaluechanged={(e: CustomEvent) => ($rechercheParNormeISO = e.detail)}
-    ></dsfr-select>
+      libelle="Norme ISO"
+      optionDefautSelectionnable
+      options={$exigencesFiltrees.normesISO}
+      bind:valeurSelectionnee={
+        () => $rechercheParNormeISO ?? '', (valeur) => ($rechercheParNormeISO = valeur || undefined)
+      }
+    />
   {:else if source === 'CyFun23'}
-    <dsfr-select
+    <SelecteurSimple
       id="filtre-fonction-cyfun23"
-      label="Fonction"
-      placeholder="Sélectionner une option"
-      options={enPropriétéWebC(optionsFonctionsCyFun23)}
-      value={$rechercheParFonctionCyFun23 ?? ''}
-      onvaluechanged={(e: CustomEvent) => ($rechercheParFonctionCyFun23 = e.detail)}
-    ></dsfr-select>
-    <dsfr-select
+      libelle="Fonction"
+      optionDefautSelectionnable
+      options={optionsFonctionsCyFun23}
+      bind:valeurSelectionnee={
+        () => $rechercheParFonctionCyFun23 ?? '', (valeur) => ($rechercheParFonctionCyFun23 = valeur || undefined)
+      }
+    />
+    <SelecteurSimple
       id="filtre-niveau-assurance-cyfun23"
-      label="Niveau d'assurance"
-      placeholder="Sélectionner une option"
-      options={enPropriétéWebC(optionsNiveauxAssuranceCyFun23)}
-      value={$rechercheParNiveauAssuranceCyFun23 ?? ''}
-      onvaluechanged={(e: CustomEvent) => ($rechercheParNiveauAssuranceCyFun23 = e.detail)}
-    ></dsfr-select>
+      libelle="Niveau d'assurance"
+      optionDefautSelectionnable
+      options={optionsNiveauxAssuranceCyFun23}
+      bind:valeurSelectionnee={
+        () => $rechercheParNiveauAssuranceCyFun23 ?? '',
+        (valeur) => ($rechercheParNiveauAssuranceCyFun23 = valeur || undefined)
+      }
+    />
   {/if}
   {#if cible}
-    <dsfr-select
+    <SelecteurSimple
       id="filtre-correspondance"
-      label="Correspondance"
-      placeholder="Sélectionner une option"
-      options={enPropriétéWebC(optionsCorrespondances)}
-      value={$rechercheParCorrespondance ?? ''}
-      onvaluechanged={(e: CustomEvent) => ($rechercheParCorrespondance = e.detail)}
-    ></dsfr-select>
+      libelle="Correspondance"
+      optionDefautSelectionnable
+      options={optionsCorrespondances}
+      bind:valeurSelectionnee={
+        () => $rechercheParCorrespondance ?? '', (valeur) => ($rechercheParCorrespondance = valeur || undefined)
+      }
+    />
   {/if}
 </div>
 

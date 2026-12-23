@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import { publieRéponseQuestionnaireExposition } from '@passerelles/mini-tests/publicationReponses';
   import Bouton from '@ui/Bouton.svelte';
+  import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
   import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
   import GroupeDeCasesACocher from '@ui/GroupeDeCasesACocher.svelte';
 
@@ -32,10 +32,10 @@
     libellé: label,
     valeur: value,
   }));
-  const optionsSecteur = SECTEURS.map(({ value, label }) => ({ value, label }));
+  const optionsSecteur = SECTEURS.map(({ value, label }) => ({ valeur: value, libelle: label }));
 
   const secteurDisponible = $derived(secteurDisponiblePour(typeOrganisation));
-  const indiceSecteur = $derived(
+  const texteAideSecteur = $derived(
     secteurDisponible
       ? "Facultatif, mais affine l'évaluation"
       : 'Disponible uniquement pour les TPE / PME / ETI et les grands groupes'
@@ -44,10 +44,6 @@
   $effect(() => {
     if (!secteurDisponible) secteur = undefined;
   });
-
-  const choisisSecteur = (evenement: CustomEvent<string>) => {
-    secteur = (evenement.detail || undefined) as Secteur | undefined;
-  };
 
   const choisisFacteurs = (evenements: string[]) => {
     facteurs = evenements as FacteurAggravant[];
@@ -77,16 +73,15 @@
         bind:valeur={typeOrganisation}
       />
 
-      <dsfr-select
+      <SelecteurSimple
         id="secteur-activite"
-        label="Secteur d'activité"
-        hint={indiceSecteur}
-        placeholder="Sélectionner une option"
-        disabled={!secteurDisponible}
-        value={secteur ?? ''}
-        options={enPropriétéWebC(optionsSecteur)}
-        onvaluechanged={choisisSecteur}
-      ></dsfr-select>
+        libelle="Secteur d'activité"
+        texteAide={texteAideSecteur}
+        optionDefautSelectionnable
+        desactive={!secteurDisponible}
+        options={optionsSecteur}
+        bind:valeurSelectionnee={() => secteur ?? '', (valeur) => (secteur = valeur || undefined)}
+      />
     </div>
 
     <div class="section section--facteurs">
