@@ -154,32 +154,6 @@ a:where(:not(.fr-link, .fr-btn, .fr-connect, .fr-tabnav__link, .fr-footer a, .su
   }
 }
 
-.barre-filtres {
-  fieldset {
-    margin: 0;
-    padding: 0 0 2rem;
-    border: 0;
-    border-bottom: 1px solid var(--border-default-grey);
-
-    legend {
-      text-transform: uppercase;
-      font-weight: bold;
-      font-size: 0.875rem;
-      line-height: 1.25rem;
-      margin-bottom: 1rem;
-      padding: 0;
-    }
-
-    ul {
-      display: grid;
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      gap: 1rem;
-    }
-  }
-}
-
 @include erreur-champ-saisie();
 
 code {

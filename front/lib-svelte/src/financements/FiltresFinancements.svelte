@@ -1,6 +1,7 @@
 <script lang="ts">
   import Bouton from '@ui/Bouton.svelte';
   import SelectRegion from '@ui/formulaire/SelectRegion.svelte';
+  import GroupeFiltres from '@ui/GroupeFiltres.svelte';
 
   import ChoixFiltreTypeFinancement from './ChoixFiltreTypeFinancement.svelte';
   import ChoixFiltreTypeOrganisation from './ChoixFiltreTypeOrganisation.svelte';
@@ -25,18 +26,16 @@
 </script>
 
 {#if !estConnecte}
-  <fieldset class="filtres regions">
-    <legend>Région et territoire</legend>
+  <GroupeFiltres légende="Région et territoire" espacé={false}>
     <SelectRegion
       libelle="Sélectionner une région / un territoire"
       bind:region={$rechercheParRegion}
       optionDefautSelectionnable
     />
-  </fieldset>
+  </GroupeFiltres>
 {/if}
 {#if !estConnecte}
-  <fieldset class="filtres organisations">
-    <legend>Type d'organisation</legend>
+  <GroupeFiltres légende="Type d'organisation" espacé={false}>
     <ul>
       {#if chargement}
         <SqueletteCheckbox />
@@ -51,10 +50,9 @@
         {/each}
       {/if}
     </ul>
-  </fieldset>
+  </GroupeFiltres>
 {/if}
-<fieldset class="filtres financements">
-  <legend>Type de financement</legend>
+<GroupeFiltres légende="Type de financement" espacé={false}>
   <ul>
     {#if chargement}
       <SqueletteCheckbox />
@@ -69,13 +67,16 @@
       {/each}
     {/if}
   </ul>
-</fieldset>
+</GroupeFiltres>
 
 <Bouton libelle="Réinitialiser les filtres" etire surClic={reinitialiseFiltres}></Bouton>
 
-<style lang="scss">
-  .filtres {
-    display: flex;
-    flex-direction: column;
+<style>
+  ul {
+    display: grid;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 1rem;
   }
 </style>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import Bouton from '@ui/Bouton.svelte';
   import SelectRegion from '@ui/formulaire/SelectRegion.svelte';
+  import GroupeFiltres from '@ui/GroupeFiltres.svelte';
 
   import SelectSecteurContacts from './SelectSecteurContacts.svelte';
 
@@ -17,23 +18,14 @@
   };
 </script>
 
-<fieldset class="filtres regions">
-  <legend>Région et territoire</legend>
+<GroupeFiltres légende="Région et territoire" espacé={false}>
   <SelectRegion
     libelle="Sélectionner une région / un territoire"
     bind:region={regionSelectionnee}
     optionDefautSelectionnable
   />
-</fieldset>
-<fieldset class="filtres secteurs">
-  <legend>Secteur d’activité</legend>
+</GroupeFiltres>
+<GroupeFiltres légende="Secteur d’activité" espacé={false}>
   <SelectSecteurContacts libelle="Sélectionner un secteur d’activité" bind:secteur={secteurSelectionne} />
-</fieldset>
+</GroupeFiltres>
 <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} etire />
-
-<style lang="scss">
-  .filtres {
-    display: flex;
-    flex-direction: column;
-  }
-</style>

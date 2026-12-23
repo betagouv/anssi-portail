@@ -1,8 +1,8 @@
 <script lang="ts">
   import CompteurFiltre from '@catalogue/CompteurFiltre.svelte';
-  import GroupeFiltres from '@catalogue/GroupeFiltres.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
   import ChoixFiltre from '@ui/ChoixFiltre.svelte';
+  import GroupeFiltres from '@ui/GroupeFiltres.svelte';
 
   import { CollectionGuide } from '../Guide.types';
   import { nombreGuides } from '../stores/guides/nombreGuides.store';

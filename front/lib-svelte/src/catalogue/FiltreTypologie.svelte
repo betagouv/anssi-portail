@@ -1,5 +1,5 @@
 <script lang="ts">
-  import GroupeFiltres from '@catalogue/GroupeFiltres.svelte';
+  import GroupeFiltres from '@ui/GroupeFiltres.svelte';
 
   import { Typologie } from './Catalogue.types';
   import ChoixFiltreTypologie from './ChoixFiltreTypologie.svelte';
