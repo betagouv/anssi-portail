@@ -47,9 +47,9 @@
   const segmentsFilAriane = $derived(fabriqueFilAriane(propriétésFilAriane));
 </script>
 
-<dsfr-container
+<div
   bind:this={conteneur}
-  class={['conteneur', variante, className]}
+  class={['dsfr-container', 'conteneur', variante, className]}
   class:avecMentionAdditionnelle={!!mentionAdditionnelle}
   class:avecFilAriane={!!segmentsFilAriane?.length}
 >
@@ -77,11 +77,11 @@
       {@render illustration()}
     </div>
   </div>
-</dsfr-container>
+</div>
 {#if mentionAdditionnelle}
-  <dsfr-container class="mention-additionnelle">
+  <div class="dsfr-container mention-additionnelle">
     {@render mentionAdditionnelle()}
-  </dsfr-container>
+  </div>
 {/if}
 
 <style lang="scss">
@@ -92,11 +92,11 @@
     color: #666666;
     font-size: 0.75rem;
     line-height: 1.25rem;
-    padding: 1rem 0;
+    padding-block: 1rem;
   }
 
   .conteneur {
-    display: flex;
+    display: flow-root;
     padding-bottom: 6rem;
 
     &.avecMentionAdditionnelle {
