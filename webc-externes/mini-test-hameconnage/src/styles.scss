@@ -1,9 +1,11 @@
+@use '../../../front/assets/styles/conteneur';
 @use '../../../front/assets/styles/accessibilite';
 @use '../../../front/assets/styles/utilitaires';
 @use '../../../front/assets/styles/polices';
 @use '../../../front/assets/styles/typographie';
 
 .lab-anssi-mini-test-hameconnage {
+  @include conteneur.conteneurs-dsfr();
   @include polices.polices-marianne('../../../front/assets/fonts/');
   @include polices.polices-roboto('../../../front/assets/fonts/');
   @include typographie.titres-dsfr();

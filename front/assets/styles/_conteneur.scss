@@ -1,0 +1,30 @@
+@mixin conteneurs-dsfr {
+  :where(.dsfr-container) {
+    display: block;
+    box-sizing: border-box;
+    padding-inline: 1rem;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: var(--text-default-grey);
+    --idle: transparent;
+    --hover: var(--background-default-grey-hover);
+    --active: var(--background-default-grey-active);
+
+    @media (min-width: 62em) {
+      padding-inline: 1.5rem;
+    }
+
+    @media (min-width: 78em) {
+      padding-inline: max(1.5rem, calc((100% - 75rem) / 2));
+    }
+  }
+
+  :where(.dsfr-container--fluid) {
+    padding-inline: 0;
+    overflow: hidden;
+  }
+}

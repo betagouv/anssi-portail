@@ -1,8 +1,10 @@
+@use '../../../front/assets/styles/conteneur';
 @use '../../../front/assets/styles/accessibilite';
 @use '../../../front/assets/styles/polices';
 @use '../../../front/assets/styles/typographie';
 
 .lab-anssi-mini-test-exposition {
+  @include conteneur.conteneurs-dsfr();
   @include polices.polices-marianne('../../../front/assets/fonts/');
   @include typographie.titres-dsfr();
   .texte-standard-md {
