@@ -2,6 +2,7 @@
   import { SvelteSet } from 'svelte/reactivity';
 
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import Etapier from '@ui/Etapier.svelte';
   import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import { libellesSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSecteursActivite';
@@ -28,8 +29,12 @@
 </script>
 
 <Etape>
-  <dsfr-stepper title={TitresEtapes['secteursActivite']} current-step="5" step-count="6" hide-details="true"
-  ></dsfr-stepper>
+  <Etapier
+    titreEtapeCourante={TitresEtapes['secteursActivite']}
+    etapeCourante={5}
+    nombreEtapes={6}
+    cacheTitreEtapeSuivante
+  />
 
   <p>Dans quels secteurs d'activités votre organisation produit-elle des biens et/ou des services&#8239;?</p>
 

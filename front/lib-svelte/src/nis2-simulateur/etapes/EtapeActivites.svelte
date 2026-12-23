@@ -3,6 +3,7 @@
 
   import { clic } from '@directives/actions.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import Etapier from '@ui/Etapier.svelte';
   import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import type { Activite } from '../../../../../back/src/metier/nis2-simulateur/Activite.definitions';
@@ -72,7 +73,7 @@
 </script>
 
 <Etape>
-  <dsfr-stepper title={TitresEtapes['activites']} current-step="6" step-count="6" hide-details="true"></dsfr-stepper>
+  <Etapier titreEtapeCourante={TitresEtapes['activites']} etapeCourante={6} nombreEtapes={6} cacheTitreEtapeSuivante />
 
   <p>Quelles sont les activités pratiquées dans les secteurs sélectionnés&#8239;?</p>
 

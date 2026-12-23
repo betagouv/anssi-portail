@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Etapier from '@ui/Etapier.svelte';
+
   import type {
     TrancheBilanFinancier,
     TrancheChiffreAffaire,
@@ -51,8 +53,12 @@
 </script>
 
 <Etape>
-  <dsfr-stepper title={TitresEtapes['tailleEntitePrivee']} current-step="4" step-count="6" hide-details="true"
-  ></dsfr-stepper>
+  <Etapier
+    titreEtapeCourante={TitresEtapes['tailleEntitePrivee']}
+    etapeCourante={4}
+    nombreEtapes={6}
+    cacheTitreEtapeSuivante
+  />
 
   <p>Quelles sont les caractéristiques clés de votre entité</p>
 

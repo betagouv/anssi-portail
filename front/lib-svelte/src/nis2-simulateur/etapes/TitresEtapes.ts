@@ -1,6 +1,6 @@
 import type { TypeEtape } from '../../../../../back/src/metier/nis2-simulateur/InformationsEtape';
 
-export const TitresEtapes: Partial<Record<TypeEtape, string>> = {
+export const TitresEtapes = {
   activites: 'Activités pratiquées',
   appartenanceUnionEuropeenne: "Localisation de l'activité",
   designationOperateurServicesEssentiels: 'Désignation éventuelle',
@@ -12,4 +12,4 @@ export const TitresEtapes: Partial<Record<TypeEtape, string>> = {
   resultat: 'Résultat',
   tailleEntitePrivee: "Taille de l'organisation",
   typeStructure: 'Type de structure',
-};
+} satisfies Partial<Record<TypeEtape, string>>;

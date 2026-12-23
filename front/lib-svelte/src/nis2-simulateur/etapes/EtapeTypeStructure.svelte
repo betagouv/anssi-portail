@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Etapier from '@ui/Etapier.svelte';
   import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import type { TypeStructure } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
@@ -40,8 +41,12 @@
 </script>
 
 <Etape>
-  <dsfr-stepper title={TitresEtapes['typeStructure']} current-step="3" step-count="6" hide-details="true"
-  ></dsfr-stepper>
+  <Etapier
+    titreEtapeCourante={TitresEtapes['typeStructure']}
+    etapeCourante={3}
+    nombreEtapes={6}
+    cacheTitreEtapeSuivante
+  />
 
   <dsfr-radios-group
     legend="Quel type de structure qualifie votre entité&#8239;?"
