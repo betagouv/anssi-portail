@@ -71,8 +71,10 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
       }
 
       const props = await this.chargeProps(dom, chemin);
+      document.body.toggleAttribute('data-utilisateur-connecte', utilisateurConnecté);
+      const propsAvecEtat = { ...props, utilisateurConnecté };
       for (const nomComposant of this.composantsAutorisés) {
-        await this.injecteComposant(dom, routeDemandée, nomComposant, props, contexte);
+        await this.injecteComposant(dom, routeDemandée, nomComposant, propsAvecEtat, contexte);
       }
 
       for (const sélecteur of [
