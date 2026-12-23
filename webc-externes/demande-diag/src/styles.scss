@@ -1,5 +1,6 @@
 @use '../../../front/assets/styles/commun' as commun;
 @use '../../../front/assets/styles/polices';
+@use '../../../front/assets/styles/typographie';
 
 .lab-anssi-demande-diagnostic-simplifiee {
   lab-anssi-bouton {
@@ -8,7 +9,7 @@
 
   @include polices.polices-marianne('../../../front/assets/fonts/');
   @include polices.polices-roboto('../../../front/assets/fonts/');
-  @include commun.titres-dsfr();
-  @include commun.textes-dsfr();
+  @include typographie.titres-dsfr();
+  @include typographie.textes-dsfr();
   @include commun.erreur-champ-saisie();
 }

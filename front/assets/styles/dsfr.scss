@@ -1,4 +1,4 @@
-@use './commun.scss' as commun;
+@use './typographie' as *;
 
-@include commun.titres-dsfr();
-@include commun.textes-dsfr();
+@include titres-dsfr();
+@include textes-dsfr();

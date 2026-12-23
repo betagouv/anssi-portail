@@ -1,4 +1,5 @@
 @use '../../../front/assets/styles/commun.scss' as commun;
+@use '../../../front/assets/styles/typographie';
 
 @each $graisse, $variante in (400: 'Regular', 700: 'Bold') {
   @font-face {
@@ -20,8 +21,8 @@ lab-anssi-mini-test-reflexes-cyber {
   font-weight: normal;
   line-height: 1.5;
 
-  @include commun.titres-dsfr();
-  @include commun.textes-dsfr();
+  @include typographie.titres-dsfr();
+  @include typographie.textes-dsfr();
 
   .fr-text--sm {
     font-size: 0.875rem;
