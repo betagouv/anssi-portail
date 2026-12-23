@@ -1,5 +1,6 @@
 <script lang="ts">
   import Etapier from '@ui/Etapier.svelte';
+  import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
 
   import type { DesignationOperateurServicesEssentiels } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
   import Etape from './Etape.svelte';
@@ -13,16 +14,12 @@
   let { onsuivant }: Props = $props();
 
   export const options = [
-    { label: 'Oui', name: 'radios', id: 'radio-oui', value: 'oui' },
-    { label: 'Non', name: 'radios', id: 'radio-non', value: 'non' },
-    { label: 'Ne sais pas', name: 'radios', id: 'radio-nsp', value: 'nsp' },
+    { libellé: 'Oui', id: 'radio-oui', valeur: 'oui' as const },
+    { libellé: 'Non', id: 'radio-non', valeur: 'non' as const },
+    { libellé: 'Ne sais pas', id: 'radio-nsp', valeur: 'nsp' as const },
   ];
 
   let reponse: DesignationOperateurServicesEssentiels | undefined = $state();
-
-  const choisis = (e: { detail: DesignationOperateurServicesEssentiels }) => {
-    reponse = e.detail;
-  };
 
   const valide = () => {
     onsuivant(reponse!);
@@ -37,12 +34,11 @@
     cacheTitreEtapeSuivante
   />
 
-  <dsfr-radios-group
-    legend="Avez-vous été désigné opérateur de services essentiels (OSE) au titre de NIS 1&#8239;?"
+  <GroupeDeBoutonsRadio
+    légende="Avez-vous été désigné opérateur de services essentiels (OSE) au titre de NIS 1&#8239;?"
     radios={options}
-    onvaluechanged={choisis}
-  >
-  </dsfr-radios-group>
+    bind:valeur={reponse}
+  />
 
   <PrecedentSuivant
     message="Sélectionnez une réponse"
