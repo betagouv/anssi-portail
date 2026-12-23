@@ -81,8 +81,7 @@
     libelle="Secteurs d’activité"
     aideSaisie="Sélectionner une ou plusieurs options"
     options={optionsSecteurs}
-    valeurs={données.organisation.secteurs}
-    surChangement={(valeurs) => (données.organisation.secteurs = valeurs)}
+    bind:valeurs={données.organisation.secteurs}
   />
 
   {#key versionSélecteurRéglementations}
@@ -91,8 +90,7 @@
       libelle="Sélectionnez les réglementations applicables à votre organisation"
       aideSaisie="Sélectionner une ou plusieurs options"
       options={optionsRéglementations}
-      valeurs={valeursRéglementations}
-      surChangement={changeRéglementations}
+      bind:valeurs={() => valeursRéglementations, changeRéglementations}
     />
   {/key}
 

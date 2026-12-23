@@ -9,10 +9,9 @@
     valeurs: string[];
     statut?: 'default' | 'valid' | 'error';
     messageErreur?: string;
-    surChangement: (valeurs: string[]) => void;
   };
 
-  const { id, libelle, aideSaisie, options, valeurs, statut, messageErreur, surChangement }: Props = $props();
+  let { id, libelle, aideSaisie, options, valeurs = $bindable(), statut, messageErreur }: Props = $props();
 </script>
 
 <MultiSelect
@@ -23,5 +22,5 @@
   values={valeurs}
   status={statut}
   errorMessage={messageErreur}
-  onvalueschanged={surChangement}
+  onvalueschanged={(nouvellesValeurs) => (valeurs = nouvellesValeurs)}
 />
