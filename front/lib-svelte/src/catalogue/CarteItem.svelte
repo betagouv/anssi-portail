@@ -1,7 +1,7 @@
 <script lang="ts">
   import { decodeEntiteHtml } from '@plateforme/aseptisationDuHtml';
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import BoutonFavori from '@favoris/BoutonFavori.svelte';
+  import GroupeDeTags from '@ui/GroupeDeTags.svelte';
 
   import type { ItemCyber } from './Catalogue.types';
   import type { Guide } from './Guide.types';
@@ -81,21 +81,14 @@
     {#if item.sources || item.tagsSpecifiques}
       <div slot="contentend">
         {#if item.tagsSpecifiques}
-          <dsfr-tags-group
-            tags={enPropriétéWebC(
-              item.tagsSpecifiques.map((tag) => ({ label: tag, id: tag, 'has-icon': true, icon: 'government-line' }))
-            )}
-            size="sm"
-            groupMarkup="span"
-            hasIcon
-          ></dsfr-tags-group>
+          <GroupeDeTags
+            tags={item.tagsSpecifiques.map((tag) => ({ label: tag, icon: 'government-line' }))}
+            taille="sm"
+            balise="div"
+          />
         {/if}
         {#if item.sources}
-          <dsfr-tags-group
-            tags={enPropriétéWebC(item.sources.map((source) => ({ label: source, id: source })))}
-            size="sm"
-            groupMarkup="span"
-          ></dsfr-tags-group>
+          <GroupeDeTags tags={item.sources.map((source) => ({ label: source }))} taille="sm" balise="div" />
         {/if}
       </div>
     {/if}

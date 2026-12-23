@@ -2,12 +2,12 @@
   import { onMount } from 'svelte';
 
   import { Seo } from '@plateforme/seo';
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import IllustrationProtegerOrganisation from '@accueil/animation/proteger-organisation/IllustrationProtegerOrganisation.svelte';
   import { récupèreStatistiquesMSC } from '@passerelles/statistiquesMSC';
   import { référence } from '@seo/donneesStructurees';
   import BlocDiagnostic from '@ui/BlocDiagnostic.svelte';
   import Bouton from '@ui/Bouton.svelte';
+  import GroupeDeTags from '@ui/GroupeDeTags.svelte';
   import HeroLandingPage from '@ui/HeroLandingPage.svelte';
   import Lien from '@ui/Lien.svelte';
   import LienHautDePage from '@ui/LienHautDePage.svelte';
@@ -21,42 +21,22 @@
 
   const tagsParcoursBasique = [
     {
-      id: 'TPE / PME',
       label: 'TPE / PME',
-      accent: 'défaut',
-      size: 'md',
-      icon: 'store-2-fill',
     },
     {
-      id: 'Collectivités',
       label: 'Collectivités',
-      accent: 'défaut',
-      size: 'md',
-      icon: 'bank-fill',
     },
     {
-      id: 'Associations',
       label: 'Associations',
-      accent: 'défaut',
-      size: 'md',
-      icon: 'user-heart-fill',
     },
   ];
 
   const tagsParcoursComplet = [
     {
-      id: 'PME / ETI',
       label: 'PME / ETI',
-      accent: 'défaut',
-      size: 'md',
-      icon: 'building-fill',
     },
     {
-      id: 'Organisations concernées NIS 2',
       label: 'Organisations concernées NIS 2',
-      accent: 'défaut',
-      size: 'md',
-      icon: 'checkbox-circle-fill',
     },
   ];
 
@@ -152,7 +132,7 @@
     description="Accédez à 12 mesures simples pour protéger dès maintenant votre organisation contre les cyber&shy;attaques et prendre votre Cyberdépart&#8239;! 🚀"
   >
     {#snippet tags()}
-      <dsfr-tags-group tags={enPropriétéWebC(tagsParcoursBasique)}></dsfr-tags-group>
+      <GroupeDeTags tags={tagsParcoursBasique} />
     {/snippet}
   </EncartPromotionParcoursBasique>
 </section>
@@ -184,7 +164,7 @@
     description="Accédez à 58 mesures pour vous protéger contre les 5 risques cyber les plus courants."
   >
     {#snippet tags()}
-      <dsfr-tags-group tags={enPropriétéWebC(tagsParcoursComplet)}></dsfr-tags-group>
+      <GroupeDeTags tags={tagsParcoursComplet} />
     {/snippet}
   </EncartPromotionParcoursComplet>
 </section>

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import type { Badge } from '@ui/badge.type';
   import GroupeDeBadges from '@ui/GroupeDeBadges.svelte';
+  import GroupeDeTags from '@ui/GroupeDeTags.svelte';
 
   import type { RésuméFinancement } from './financement';
 
@@ -12,7 +12,7 @@
 
   let { financement, baliseTitre = 'h3' }: Props = $props();
 
-  const tags = $derived(financement.entitésÉligibles.map((e) => ({ label: e, id: e })));
+  const tags = $derived(financement.entitésÉligibles.map((e) => ({ label: e })));
   const badges: Badge[] = $derived(
     financement.typesDeFinancement.map((t) => ({ label: t, accent: 'yellow-tournesol' }))
   );
@@ -37,7 +37,7 @@
     <GroupeDeBadges {badges} taille="sm" />
   </div>
   <div slot="contentend">
-    <dsfr-tags-group tags={enPropriétéWebC(tags)} size="sm" group-markup="span" has-icon></dsfr-tags-group>
+    <GroupeDeTags {tags} taille="sm" balise="div" />
   </div>
 </dsfr-card>
 

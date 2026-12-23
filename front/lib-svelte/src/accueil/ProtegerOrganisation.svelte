@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import { récupèreStatistiquesMSC } from '@passerelles/statistiquesMSC';
   import Bouton from '@ui/Bouton.svelte';
+  import GroupeDeTags from '@ui/GroupeDeTags.svelte';
   import Lien from '@ui/Lien.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
 
@@ -12,12 +12,7 @@
   let enPause = $state(false);
   let organisationsAccompagnées = $state(0);
 
-  const tags = [
-    { label: 'TPE', id: 'TPE' },
-    { label: 'PME', id: 'PME' },
-    { label: 'ETI', id: 'ETI' },
-    { label: 'Collectivités', id: 'Collectivités' },
-  ];
+  const tags = [{ label: 'TPE' }, { label: 'PME' }, { label: 'ETI' }, { label: 'Collectivités' }];
   const libelléPause = $derived(enPause ? 'Lancer les animations' : 'Mettre les animations en pause');
 
   const basculePause = () => {
@@ -47,7 +42,7 @@
     </div>
 
     <div class="tags">
-      <dsfr-tags-group tags={enPropriétéWebC(tags)}></dsfr-tags-group>
+      <GroupeDeTags {tags} />
     </div>
 
     <figure class="illustration">
