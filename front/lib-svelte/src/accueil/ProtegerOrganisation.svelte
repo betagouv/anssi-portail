@@ -25,7 +25,7 @@
   });
 </script>
 
-<dsfr-container class="proteger-organisation fond-macaron">
+<div class="dsfr-container proteger-organisation fond-macaron">
   <div class="conteneur">
     <div class="en-tete">
       <span class="badge-accompagnement">+{organisationsAccompagnées} organisations déjà accompagnées 🚀</span>
@@ -69,14 +69,14 @@
       iconeADroite
     />
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
   @use '../../../assets/styles/grille' as *;
 
   .proteger-organisation {
-    padding: var(--padding-section, 6rem 0);
+    padding-block: 6rem;
 
     background: {
       image: url('/assets/images/motif-fond-macaron.svg');
