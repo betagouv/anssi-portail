@@ -2,6 +2,7 @@
   import CompteurFiltre from '@catalogue/CompteurFiltre.svelte';
   import GroupeFiltres from '@catalogue/GroupeFiltres.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import ChoixFiltre from '@ui/ChoixFiltre.svelte';
 
   import { CollectionGuide } from '../Guide.types';
   import { nombreGuides } from '../stores/guides/nombreGuides.store';
@@ -54,7 +55,7 @@
 </script>
 
 <GroupeFiltres légende="Collection">
-  <div class="choix">
+  <ChoixFiltre>
     <CaseACocher
       id="expertise-technique"
       libellé="Expertise technique"
@@ -70,7 +71,7 @@
         ($nombreGuides.parCollection[CollectionGuide.CRYPTOGRAPHIE] ?? 0) +
         ($nombreGuides.parCollection[CollectionGuide.AUTRE] ?? 0)}
     />
-  </div>
+  </ChoixFiltre>
   <GroupeFiltres légende="Expertise technique" imbriqué>
     <ChoixFiltreCollection valeur={CollectionGuide.LES_ESSENTIELS} />
     <ChoixFiltreCollection valeur={CollectionGuide.LES_FONDAMENTAUX} />

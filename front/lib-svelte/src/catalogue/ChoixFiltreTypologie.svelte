@@ -1,6 +1,7 @@
 <script lang="ts">
   import CompteurFiltre from '@catalogue/CompteurFiltre.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import ChoixFiltre from '@ui/ChoixFiltre.svelte';
 
   import { Typologie } from './Catalogue.types';
   import { nombreResultats } from './stores/nombreResultats.store';
@@ -12,7 +13,7 @@
   let actif = $derived($rechercheParTypologie.includes(valeur));
 </script>
 
-<div class="choix">
+<ChoixFiltre>
   <CaseACocher
     {id}
     coché={actif}
@@ -27,4 +28,4 @@
     <img src={`/assets/images/${icone}.svg`} width="24" height="24" alt="" />{libelle}
   </CaseACocher>
   <CompteurFiltre nombre={$nombreResultats.parTypologie[valeur]} />
-</div>
+</ChoixFiltre>
