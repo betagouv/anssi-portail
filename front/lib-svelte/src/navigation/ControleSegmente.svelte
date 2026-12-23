@@ -46,6 +46,5 @@
     icone: e.icone,
     valeur: idx,
   }))}
-  valeur={indexÉlémentSélectionné}
-  surChangement={changeDeSection}
+  bind:valeur={() => indexÉlémentSélectionné, changeDeSection}
 />

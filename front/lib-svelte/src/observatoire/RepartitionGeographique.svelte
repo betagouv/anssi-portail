@@ -73,8 +73,7 @@
       libelle="Indicateur affiché sur la carte"
       libelleMasque
       elements={segments}
-      valeur={indexIndicateur}
-      surChangement={(valeur) => (indexIndicateur = valeur)}
+      bind:valeur={indexIndicateur}
     />
   {/snippet}
   {#if estSecretStatistique(indicateur)}

@@ -30,8 +30,7 @@
     taille="sm"
     libelle="Seuil de complétion du niveau complet"
     elements={segments}
-    valeur={seuil}
-    surChangement={(valeur) => (seuil = valeur)}
+    bind:valeur={seuil}
   />
 </div>
 

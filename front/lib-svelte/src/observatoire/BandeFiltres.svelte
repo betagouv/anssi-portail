@@ -95,8 +95,7 @@
           taille="sm"
           libelle="Échelle géographique"
           elements={segmentsÉchelle}
-          valeur={échelle}
-          surChangement={changeÉchelle}
+          bind:valeur={() => échelle, changeÉchelle}
         />
         {#if échelle !== 'national'}
           <dsfr-select
