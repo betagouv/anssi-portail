@@ -1,5 +1,6 @@
 <script lang="ts">
   import Etapier from '@ui/Etapier.svelte';
+  import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
   import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import type { AppartenancePaysUnionEuropeenne } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
@@ -15,10 +16,6 @@
 
   let reponse: AppartenancePaysUnionEuropeenne | undefined = $state();
 
-  const choisis = (e: { detail: AppartenancePaysUnionEuropeenne }) => {
-    reponse = e.detail;
-  };
-
   const valide = () => {
     onsuivant(reponse!);
   };
@@ -32,30 +29,28 @@
     cacheTitreEtapeSuivante
   />
 
-  <dsfr-radios-group
-    legend="Dans quel État membre de l’Union européenne êtes-vous établi&#8239;?"
-    hint="Pour votre entreprise filiale si celle-ci fait partie d’un groupe,
+  <GroupeDeBoutonsRadio
+    légende="Dans quel État membre de l’Union européenne êtes-vous établi&#8239;?"
+    astuce="Pour votre entreprise filiale si celle-ci fait partie d’un groupe,
             ou pour le groupe si celui-ci mène une activité économique.
             Ce sujet pourra être précisé par la Commission européenne."
     radios={[
-      { label: 'France', name: 'radios', id: 'radio-fr', value: 'france' },
+      { libellé: 'France', id: 'radio-fr', valeur: 'france' as const },
       {
-        label: "Autres États membres de l'Union européenne",
-        name: 'radios',
+        libellé: "Autres États membres de l'Union européenne",
         id: 'radio-autre',
-        value: 'autre',
-        disabled: true,
+        valeur: 'autre' as const,
+        désactivé: true,
       },
       {
-        label: 'Autres États hors Union européenne',
-        name: 'radios',
+        libellé: 'Autres États hors Union européenne',
         id: 'radio-horsue',
-        value: 'horsue',
-        disabled: true,
+        valeur: 'horsue' as const,
+        désactivé: true,
       },
     ]}
-    onvaluechanged={choisis}
-  ></dsfr-radios-group>
+    bind:valeur={reponse}
+  />
 
   <MiseEnExergue
     texte="Le test est dans un premier temps focalisé sur les entités établies en France, il sera par la suite disponible pour les entités établies dans les autres États de l'Union européenne et dans les États hors Union européenne."

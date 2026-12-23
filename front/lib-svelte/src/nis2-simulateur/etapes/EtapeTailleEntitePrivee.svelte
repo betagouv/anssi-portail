@@ -1,5 +1,6 @@
 <script lang="ts">
   import Etapier from '@ui/Etapier.svelte';
+  import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
 
   import type {
     TrancheBilanFinancier,
@@ -31,16 +32,13 @@
   let chiffreAffaire: TrancheChiffreAffaire | undefined = $state();
   let bilanFinancier: TrancheBilanFinancier | undefined = $state();
 
-  const choisisNombre = (e: { detail: TrancheNombreEmployes }) => {
-    nombre = e.detail;
+  const choisisNombre = (valeur: TrancheNombreEmployes | undefined) => {
+    nombre = valeur;
     bilanFinancier = undefined;
   };
-  const choisisChiffreAffaire = (e: { detail: TrancheChiffreAffaire }) => {
-    chiffreAffaire = e.detail;
+  const choisisChiffreAffaire = (valeur: TrancheChiffreAffaire | undefined) => {
+    chiffreAffaire = valeur;
     bilanFinancier = undefined;
-  };
-  const choisisBilanFinancier = (e: { detail: TrancheBilanFinancier }) => {
-    bilanFinancier = e.detail;
   };
 
   const valide = () => {
@@ -62,68 +60,60 @@
 
   <p>Quelles sont les caractéristiques clés de votre entité</p>
 
-  <dsfr-radios-group
-    legend="Nombre d’employés (équivalents temps plein)"
+  <GroupeDeBoutonsRadio
+    légende="Nombre d’employés (équivalents temps plein)"
     radios={[
-      { label: '1 à 49', name: 'radios-a', id: 'radio-a-1', value: 'petit' },
-      { label: '50 à 249', name: 'radios-a', id: 'radio-a-2', value: 'moyen' },
-      { label: '≥ 250', name: 'radios-a', id: 'radio-a-3', value: 'grand' },
+      { libellé: '1 à 49', id: 'radio-a-1', valeur: 'petit' as const },
+      { libellé: '50 à 249', id: 'radio-a-2', valeur: 'moyen' as const },
+      { libellé: '≥ 250', id: 'radio-a-3', valeur: 'grand' as const },
     ]}
-    onvaluechanged={choisisNombre}
-  >
-  </dsfr-radios-group>
+    bind:valeur={() => nombre, choisisNombre}
+  />
 
-  <dsfr-radios-group
-    legend="Chiffre d’affaires annuel de l'année passée"
+  <GroupeDeBoutonsRadio
+    légende="Chiffre d’affaires annuel de l'année passée"
     radios={[
       {
-        label: '< 10 millions €',
-        name: 'radios-b',
+        libellé: '< 10 millions €',
         id: 'radio-b-1',
-        value: 'petit',
+        valeur: 'petit' as const,
       },
       {
-        label: '10 à 50 millions €',
-        name: 'radios-b',
+        libellé: '10 à 50 millions €',
         id: 'radio-b-2',
-        value: 'moyen',
+        valeur: 'moyen' as const,
       },
       {
-        label: '≥ 50 millions €',
-        name: 'radios-b',
+        libellé: '≥ 50 millions €',
         id: 'radio-b-3',
-        value: 'grand',
+        valeur: 'grand' as const,
       },
     ]}
-    onvaluechanged={choisisChiffreAffaire}
-  ></dsfr-radios-group>
+    bind:valeur={() => chiffreAffaire, choisisChiffreAffaire}
+  />
 
   {#if nombre && chiffreAffaire && doitDemanderBilanFinancier(nombre, chiffreAffaire)}
-    <dsfr-radios-group
-      value={bilanFinancier}
-      legend="Bilan financier annuel de l'année passée"
+    <GroupeDeBoutonsRadio
+      légende="Bilan financier annuel de l'année passée"
       radios={[
         {
-          label: '< 10 millions €',
-          name: 'radios-c',
+          libellé: '< 10 millions €',
           id: 'radio-c-1',
-          value: 'petit',
+          valeur: 'petit' as const,
         },
         {
-          label: '10 à 43 millions €',
-          name: 'radios-c',
+          libellé: '10 à 43 millions €',
           id: 'radio-c-2',
-          value: 'moyen',
+          valeur: 'moyen' as const,
         },
         {
-          label: '≥ 43 millions €',
-          name: 'radios-c',
+          libellé: '≥ 43 millions €',
           id: 'radio-c-3',
-          value: 'grand',
+          valeur: 'grand' as const,
         },
       ]}
-      onvaluechanged={choisisBilanFinancier}
-    ></dsfr-radios-group>
+      bind:valeur={bilanFinancier}
+    />
   {/if}
 
   <PrecedentSuivant

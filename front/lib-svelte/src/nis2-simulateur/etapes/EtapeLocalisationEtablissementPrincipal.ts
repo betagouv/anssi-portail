@@ -2,23 +2,20 @@ import type { AppartenancePaysUnionEuropeenne } from '../../../../../back/src/me
 import { contientUnParmi } from '../../../../../back/src/metier/nis2-simulateur/commun.predicats';
 
 export const optionFrance = (contexte: string) => ({
-  label: 'France',
-  name: `radios-${contexte}`,
+  libellé: 'France',
   id: `radio-${contexte}-fr`,
-  value: 'france',
+  valeur: 'france' as const,
 });
 
 export const optionAutre = (contexte: string) => ({
-  label: "Autres États membres de l'Union européenne",
-  name: `radios-${contexte}`,
+  libellé: "Autres États membres de l'Union européenne",
   id: `radio-${contexte}-autre`,
-  value: 'autre',
+  valeur: 'autre' as const,
 });
 export const optionHorsUe = (contexte: string) => ({
-  label: 'Autres États hors Union européenne',
-  name: `radios-${contexte}`,
+  libellé: 'Autres États hors Union européenne',
   id: `radio-${contexte}-horsue`,
-  value: 'horsue',
+  valeur: 'horsue' as const,
 });
 
 export function reponseEstComplete(reponse: {

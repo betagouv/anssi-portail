@@ -1,5 +1,6 @@
 <script lang="ts">
   import Etapier from '@ui/Etapier.svelte';
+  import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
   import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import type { TypeStructure } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
@@ -17,23 +18,17 @@
 
   const options = [
     {
-      label: 'Entreprise privée ou publique',
-      name: 'radios',
+      libellé: 'Entreprise privée ou publique',
       id: 'radio-1',
-      value: 'privee',
+      valeur: 'privee' as const,
     },
     {
-      label: 'Administration publique',
-      name: 'radios',
+      libellé: 'Administration publique',
       id: 'radio-2',
-      value: 'publique',
-      disabled: true,
+      valeur: 'publique' as const,
+      désactivé: true,
     },
   ];
-
-  const choisis = (e: { detail: TypeStructure }) => {
-    reponse = e.detail;
-  };
 
   const valide = () => {
     onsuivant(reponse!);
@@ -48,11 +43,11 @@
     cacheTitreEtapeSuivante
   />
 
-  <dsfr-radios-group
-    legend="Quel type de structure qualifie votre entité&#8239;?"
+  <GroupeDeBoutonsRadio
+    légende="Quel type de structure qualifie votre entité&#8239;?"
     radios={options}
-    onvaluechanged={choisis}
-  ></dsfr-radios-group>
+    bind:valeur={reponse}
+  />
 
   <MiseEnExergue
     texte="Le test est dans un premier temps focalisé sur les entreprises

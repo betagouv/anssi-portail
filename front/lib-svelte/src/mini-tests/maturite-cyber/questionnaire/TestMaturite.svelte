@@ -15,6 +15,7 @@
   import SelectRegion from '@ui/formulaire/SelectRegion.svelte';
   import SelectSecteurActivite from '@ui/formulaire/SelectSecteurActivite.svelte';
   import SelectTailleOrganisation from '@ui/formulaire/SelectTailleOrganisation.svelte';
+  import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
   import Lien from '@ui/Lien.svelte';
 
   import ResultatsTestMaturite from '../resultats-individuels/ResultatsTestMaturite.svelte';
@@ -199,22 +200,19 @@
 
         {#if montreProposition}
           <div class="propositions">
-            <dsfr-radios-group
-              value={reponseCourante}
+            <GroupeDeBoutonsRadio
+              bind:valeur={reponseCourante}
               radios={etapesTestMaturite[$questionnaireStore.questionCourante].propositions.map(
                 (proposition, index) => {
                   const valeur = index + 1;
                   return {
-                    label: `${valeur}. ${proposition}`,
+                    libellé: `${valeur}. ${proposition}`,
                     id: `radio-${valeur}`,
-                    value: valeur,
+                    valeur,
                   };
                 }
               )}
-              onvaluechanged={(e: CustomEvent<number>) => {
-                reponseCourante = e.detail;
-              }}
-            ></dsfr-radios-group>
+            />
           </div>
 
           <div class="commandes">

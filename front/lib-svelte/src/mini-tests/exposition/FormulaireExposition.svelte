@@ -1,9 +1,8 @@
 <script lang="ts">
-  import DsfrRadiosGroup from '@lab-anssi/ui-kit/dsfr/DsfrRadiosGroup.svelte';
-
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import { publieRéponseQuestionnaireExposition } from '@passerelles/mini-tests/publicationReponses';
   import Bouton from '@ui/Bouton.svelte';
+  import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
   import GroupeDeCasesACocher from '@ui/GroupeDeCasesACocher.svelte';
 
   import {
@@ -30,9 +29,8 @@
 
   const radiosType = TYPES_ORGANISATION.map(({ value, label }) => ({
     id: `type-${value}`,
-    name: 'type-organisation',
-    label,
-    value,
+    libellé: label,
+    valeur: value,
   }));
   const optionsSecteur = SECTEURS.map(({ value, label }) => ({ value, label }));
 
@@ -46,10 +44,6 @@
   $effect(() => {
     if (!secteurDisponible) secteur = undefined;
   });
-
-  const choisisType = (valeur: string) => {
-    typeOrganisation = valeur as TypeOrganisation;
-  };
 
   const choisisSecteur = (evenement: CustomEvent<string>) => {
     secteur = (evenement.detail || undefined) as Secteur | undefined;
@@ -74,13 +68,13 @@
         <h2 class="texte-chapo-xl">Profil de votre organisation</h2>
       </div>
 
-      <DsfrRadiosGroup
+      <GroupeDeBoutonsRadio
         id="type-organisation"
-        name="type-organisation"
-        legend="Type d'organisation"
-        rich
+        nom="type-organisation"
+        légende="Type d'organisation"
+        riche
         radios={radiosType}
-        onvaluechanged={choisisType}
+        bind:valeur={typeOrganisation}
       />
 
       <dsfr-select

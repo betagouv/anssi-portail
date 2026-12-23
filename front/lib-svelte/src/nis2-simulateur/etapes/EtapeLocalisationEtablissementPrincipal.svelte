@@ -1,5 +1,6 @@
 <script lang="ts">
   import Etapier from '@ui/Etapier.svelte';
+  import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
 
   import type { AppartenancePaysUnionEuropeenne } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
   import Etape from './Etape.svelte';
@@ -29,17 +30,14 @@
   const paysDecisionEstHorsUE = $derived(paysDecision?.includes('horsue'));
   const paysOperationEstHorsUE = $derived(paysOperation?.includes('horsue'));
 
-  const choisisDecision = (e: { detail: AppartenancePaysUnionEuropeenne }) => {
-    paysDecision = e.detail;
+  const choisisDecision = (valeur: AppartenancePaysUnionEuropeenne | undefined) => {
+    paysDecision = valeur;
     paysOperation = undefined;
     paysSalaries = undefined;
   };
-  const choisisOperation = (e: { detail: AppartenancePaysUnionEuropeenne }) => {
-    paysOperation = e.detail;
+  const choisisOperation = (valeur: AppartenancePaysUnionEuropeenne | undefined) => {
+    paysOperation = valeur;
     paysSalaries = undefined;
-  };
-  const choisisSalaries = (e: { detail: AppartenancePaysUnionEuropeenne }) => {
-    paysSalaries = e.detail;
   };
 
   const valide = () => {
@@ -59,29 +57,26 @@
     cacheTitreEtapeSuivante
   />
 
-  <dsfr-radios-group
-    value={paysDecision}
-    legend="Dans quel pays sont principalement prises les décisions relatives aux mesures de gestion des risques en matière de cyber&shy;sécurité&#8239;?"
+  <GroupeDeBoutonsRadio
+    légende="Dans quel pays sont principalement prises les décisions relatives aux mesures de gestion des risques en matière de cyber&shy;sécurité&#8239;?"
     radios={[optionFrance('pays-decision'), optionAutre('pays-decision'), optionHorsUe('pays-decision')]}
-    onvaluechanged={choisisDecision}
-  ></dsfr-radios-group>
+    bind:valeur={() => paysDecision, choisisDecision}
+  />
 
   {#if paysDecisionEstHorsUE}
-    <dsfr-radios-group
-      value={paysOperation}
-      legend="Dans quel pays les opérations de cyber&shy;sécurité sont-elles effectuées&#8239;?"
+    <GroupeDeBoutonsRadio
+      légende="Dans quel pays les opérations de cyber&shy;sécurité sont-elles effectuées&#8239;?"
       radios={[optionFrance('pays-operation'), optionAutre('pays-operation'), optionHorsUe('pays-operation')]}
-      onvaluechanged={choisisOperation}
-    ></dsfr-radios-group>
+      bind:valeur={() => paysOperation, choisisOperation}
+    />
   {/if}
 
   {#if paysOperationEstHorsUE}
-    <dsfr-radios-group
-      value={paysSalaries}
-      legend="Dans quel pays votre entité possède-t-elle l’établissement comptant le plus grand nombre de salariés dans l’Union européenne&#8239;?"
+    <GroupeDeBoutonsRadio
+      légende="Dans quel pays votre entité possède-t-elle l’établissement comptant le plus grand nombre de salariés dans l’Union européenne&#8239;?"
       radios={[optionFrance('pays-autre'), optionAutre('pays-autre')]}
-      onvaluechanged={choisisSalaries}
-    ></dsfr-radios-group>
+      bind:valeur={paysSalaries}
+    />
   {/if}
 
   <PrecedentSuivant

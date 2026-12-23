@@ -1,5 +1,4 @@
 <script lang="ts">
-  import DsfrRadiosGroup from '@lab-anssi/ui-kit/dsfr/DsfrRadiosGroup.svelte';
   import axios from 'axios';
   import { tick } from 'svelte';
 
@@ -7,6 +6,7 @@
   import CaseACocher from '@ui/CaseACocher.svelte';
   import ChampTexte from '@ui/ChampTexte.svelte';
   import Formulaire from '@ui/Formulaire.svelte';
+  import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
   import Modale from '@ui/Modale.svelte';
 
   type Props = {
@@ -43,18 +43,17 @@
   ] as const;
 
   const recommandations = [
-    { id: 'recommandation-parcours-oui', name: 'recommandation-parcours', label: 'Oui', value: 'oui' as const },
+    { id: 'recommandation-parcours-oui', libellé: 'Oui', valeur: 'oui' as const },
     {
       id: 'recommandation-parcours-peut-etre',
-      name: 'recommandation-parcours',
-      label: 'Peut-être',
-      value: 'peut-être' as const,
+      libellé: 'Peut-être',
+      valeur: 'peut-être' as const,
     },
-    { id: 'recommandation-parcours-non', name: 'recommandation-parcours', label: 'Non', value: 'non' as const },
+    { id: 'recommandation-parcours-non', libellé: 'Non', valeur: 'non' as const },
   ];
 
   type NiveauDUtilité = (typeof niveauxDUtilité)[number]['valeur'];
-  type Recommandation = (typeof recommandations)[number]['value'];
+  type Recommandation = (typeof recommandations)[number]['valeur'];
   type ÉtatEnvoi = 'initial' | 'envoi' | 'erreur' | 'succès';
 
   let niveauDUtilité: NiveauDUtilité | undefined = $state();
@@ -149,16 +148,15 @@
 
         {#if avecRecommandation}
           <div class="recommandation">
-            <DsfrRadiosGroup
+            <GroupeDeBoutonsRadio
               id="recommandation-parcours"
-              name="recommandation-parcours"
-              legend="Recommanderiez-vous ce parcours à une autre organisation&#8239;?"
-              inline
+              nom="recommandation-parcours"
+              légende="Recommanderiez-vous ce parcours à une autre organisation&#8239;?"
+              enLigne
               radios={recommandations}
-              value={recommandationAutreOrganisation}
-              status={erreurRecommandation ? 'error' : 'default'}
-              errorMessage="Sélectionnez une réponse."
-              onvaluechanged={(valeur) => (recommandationAutreOrganisation = valeur as Recommandation)}
+              bind:valeur={recommandationAutreOrganisation}
+              enErreur={erreurRecommandation}
+              messageErreur="Sélectionnez une réponse."
             />
           </div>
         {/if}
