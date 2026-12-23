@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Etapier from '@ui/Etapier.svelte';
   import GroupeDeCasesACocher from '@ui/GroupeDeCasesACocher.svelte';
 
   import type { AppartenancePaysUnionEuropeenne } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
@@ -24,12 +25,12 @@
 </script>
 
 <Etape>
-  <dsfr-stepper
-    title={TitresEtapes['localisationFournitureServicesNumeriques']}
-    current-step="6"
-    step-count="6"
-    hide-details="true"
-  ></dsfr-stepper>
+  <Etapier
+    titreEtapeCourante={TitresEtapes['localisationFournitureServicesNumeriques']}
+    etapeCourante={6}
+    nombreEtapes={6}
+    cacheTitreEtapeSuivante
+  />
 
   <GroupeDeCasesACocher
     {id}

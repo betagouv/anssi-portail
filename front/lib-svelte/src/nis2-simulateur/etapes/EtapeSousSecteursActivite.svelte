@@ -2,6 +2,7 @@
   import { SvelteMap } from 'svelte/reactivity';
 
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import Etapier from '@ui/Etapier.svelte';
 
   import { libellesSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSecteursActivite';
   import { libellesSousSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSousSecteursActivite';
@@ -61,8 +62,12 @@
 </script>
 
 <Etape>
-  <dsfr-stepper title={TitresEtapes['sousSecteursActivite']} current-step="5" step-count="6" hide-details="true"
-  ></dsfr-stepper>
+  <Etapier
+    titreEtapeCourante={TitresEtapes['sousSecteursActivite']}
+    etapeCourante={5}
+    nombreEtapes={6}
+    cacheTitreEtapeSuivante
+  />
 
   <p>Précisez les sous-secteurs concernés&nbsp;:</p>
 

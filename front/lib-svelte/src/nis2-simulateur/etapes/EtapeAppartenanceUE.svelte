@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Etapier from '@ui/Etapier.svelte';
   import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import type { AppartenancePaysUnionEuropeenne } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
@@ -24,8 +25,12 @@
 </script>
 
 <Etape>
-  <dsfr-stepper title={TitresEtapes['appartenanceUnionEuropeenne']} current-step="2" step-count="6" hide-details="true"
-  ></dsfr-stepper>
+  <Etapier
+    titreEtapeCourante={TitresEtapes['appartenanceUnionEuropeenne']}
+    etapeCourante={2}
+    nombreEtapes={6}
+    cacheTitreEtapeSuivante
+  />
 
   <dsfr-radios-group
     legend="Dans quel État membre de l’Union européenne êtes-vous établi&#8239;?"

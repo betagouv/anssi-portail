@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Etapier from '@ui/Etapier.svelte';
+
   import type { DesignationOperateurServicesEssentiels } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
@@ -28,12 +30,12 @@
 </script>
 
 <Etape>
-  <dsfr-stepper
-    title={TitresEtapes['designationOperateurServicesEssentiels']}
-    current-step="1"
-    step-count="6"
-    hide-details="true"
-  ></dsfr-stepper>
+  <Etapier
+    titreEtapeCourante={TitresEtapes['designationOperateurServicesEssentiels']}
+    etapeCourante={1}
+    nombreEtapes={6}
+    cacheTitreEtapeSuivante
+  />
 
   <dsfr-radios-group
     legend="Avez-vous été désigné opérateur de services essentiels (OSE) au titre de NIS 1&#8239;?"
