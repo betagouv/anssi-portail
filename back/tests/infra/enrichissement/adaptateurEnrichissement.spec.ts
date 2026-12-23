@@ -112,6 +112,18 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     );
   });
 
+  it.each([{ utilisateurConnecté: true }, { utilisateurConnecté: false }])(
+    "transmet l'état connecté ($utilisateurConnecte) au body pour le rendu serveur",
+    async ({ utilisateurConnecté }) => {
+      const rendu = await adaptateurEnrichissement.enrichisAvecComposants(new JSDOM('').serialize(), '/', {
+        utilisateurConnecté,
+      });
+      const { document } = new JSDOM(rendu).window;
+
+      expect(document.body.hasAttribute('data-utilisateur-connecte')).toBe(utilisateurConnecté);
+    }
+  );
+
   it('transmet les items au tableau de bord sans charger les guides', async () => {
     const tousLesGuides = vi.spyOn(entrepôtGuide, 'tous');
     const dom = new JSDOM('<div id="tableau-de-bord"></div>');
