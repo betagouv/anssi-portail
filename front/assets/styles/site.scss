@@ -328,6 +328,11 @@ dsfr-button {
   }
 }
 
+// Reproduit la largeur automatique de l'hôte du Web Component pour les boutons centrés.
+:is(a, button).fr-btn.fr-btn--centered {
+  width: auto;
+}
+
 main > #maturite-utilisateur,
 main > #catalogue,
 main > #page-directive-nis2,
