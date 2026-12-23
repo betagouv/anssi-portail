@@ -2,6 +2,7 @@
   import { SvelteSet } from 'svelte/reactivity';
 
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import { libellesSecteursActivite } from '../../../../../back/src/metier/nis2-simulateur/LibellesSecteursActivite';
   import type { SecteurActivite } from '../../../../../back/src/metier/nis2-simulateur/SecteurActivite.definitions';
@@ -32,9 +33,9 @@
 
   <p>Dans quels secteurs d'activités votre organisation produit-elle des biens et/ou des services&#8239;?</p>
 
-  <dsfr-highlight
-    size="sm"
-    text="Il a été observé que certaines entités, lors de leur
+  <MiseEnExergue
+    taille="sm"
+    texte="Il a été observé que certaines entités, lors de leur
         utilisation du simulateur, sélectionnent le secteur
         d'activité d'entités dont elles sont les
         fournisseurs ou les sous-traitants au lieu du secteur de
@@ -50,7 +51,7 @@
         différentes rubriques avec le plus grand soin, avec un focus
         particulier sur le secteur Fabrication qui regroupe plus de
         500 activités distinctes."
-  ></dsfr-highlight>
+  />
 
   {#each Object.entries(libellesSecteursActivite) as [id, label] (id)}
     <div class="case">

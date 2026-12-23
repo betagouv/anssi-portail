@@ -1,4 +1,6 @@
 <script lang="ts">
+  import MiseEnExergue from '@ui/MiseEnExergue.svelte';
+
   import type { AppartenancePaysUnionEuropeenne } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
@@ -50,9 +52,9 @@
     onvaluechanged={choisis}
   ></dsfr-radios-group>
 
-  <dsfr-highlight
-    text="Le test est dans un premier temps focalisé sur les entités établies en France, il sera par la suite disponible pour les entités établies dans les autres États de l'Union européenne et dans les États hors Union européenne."
-  ></dsfr-highlight>
+  <MiseEnExergue
+    texte="Le test est dans un premier temps focalisé sur les entités établies en France, il sera par la suite disponible pour les entités établies dans les autres États de l'Union européenne et dans les États hors Union européenne."
+  />
 
   <PrecedentSuivant message="Sélectionnez une réponse" onsuivant={valide} suivantdisabled={reponse === undefined} />
 </Etape>

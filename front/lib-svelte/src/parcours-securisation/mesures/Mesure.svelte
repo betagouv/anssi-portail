@@ -10,6 +10,7 @@
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
   import Lien from '@ui/Lien.svelte';
+  import MiseEnExergue from '@ui/MiseEnExergue.svelte';
   import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';
 
   import InterlocuteursParcoursSecurisation from '../InterlocuteursParcoursSecurisation.svelte';
@@ -127,10 +128,12 @@
                   <p>{@html aseptiseHtml(mesure.actionPrioritaire)}</p>
                 </div>
                 {#if mesure.actionFacileAFaire}
-                  <dsfr-highlight size="md" text="slot">
-                    <h3 class="fr-h5" slot="title">Bonne nouvelle&#8239;!</h3>
-                    <p slot="text">{mesure.actionFacileAFaire}</p>
-                  </dsfr-highlight>
+                  <MiseEnExergue taille="md">
+                    {#snippet titre()}
+                      <h3 class="fr-h5">Bonne nouvelle&#8239;!</h3>
+                    {/snippet}
+                    <p>{mesure.actionFacileAFaire}</p>
+                  </MiseEnExergue>
                 {/if}
                 <CartesLiensProcédures {mesure} {surSélectionProcédure} />
               </div>

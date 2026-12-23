@@ -1,5 +1,6 @@
 <script lang="ts">
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
+  import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import type { Activite } from '../../../../../back/src/metier/nis2-simulateur/Activite.definitions';
   import { listeDescriptionsActivites } from '../../../../../back/src/metier/nis2-simulateur/ListeDescriptionsActivites';
@@ -13,14 +14,18 @@
   const descriptions = $derived(listeDescriptionsActivites[activite]);
 </script>
 
-{#each descriptions as { titre, description }, i (i)}
-  <dsfr-highlight text="abc" size="sm">
-    <b slot="title">{titre}</b>
-    <div class="description-msc" slot="text">
-      <!-- eslint-disable next-line svelte/no-at-html-tags -->
-      {@html aseptiseHtml(description)}
-    </div>
-  </dsfr-highlight>
+{#each descriptions as { titre: libellé, description }, i (i)}
+  <div class="description-activite">
+    <MiseEnExergue taille="sm">
+      {#snippet titre()}
+        <b>{libellé}</b>
+      {/snippet}
+      <div class="description-msc">
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+        {@html aseptiseHtml(description)}
+      </div>
+    </MiseEnExergue>
+  </div>
 {/each}
 
 <style lang="scss">
@@ -28,7 +33,7 @@
     margin-bottom: 12px;
   }
 
-  dsfr-highlight:last-child {
+  .description-activite:last-child {
     margin-bottom: 28px;
   }
 </style>

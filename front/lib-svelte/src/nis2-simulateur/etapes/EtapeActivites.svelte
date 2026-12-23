@@ -3,6 +3,7 @@
 
   import { clic } from '@directives/actions.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import type { Activite } from '../../../../../back/src/metier/nis2-simulateur/Activite.definitions';
   import { activitesParSecteurEtSousSecteur } from '../../../../../back/src/metier/nis2-simulateur/Activite.operations';
@@ -75,10 +76,10 @@
 
   <p>Quelles sont les activités pratiquées dans les secteurs sélectionnés&#8239;?</p>
 
-  <dsfr-highlight
-    size="sm"
-    text="Cliquez sur les info-bulles pour obtenir plus d’informations sur les définitions des activités."
-  ></dsfr-highlight>
+  <MiseEnExergue
+    taille="sm"
+    texte="Cliquez sur les info-bulles pour obtenir plus d’informations sur les définitions des activités."
+  />
 
   {#each secteursChoisis as s (s)}
     <div>

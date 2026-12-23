@@ -1,5 +1,6 @@
 <script lang="ts">
   import Bouton from '@ui/Bouton.svelte';
+  import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import Etape from './Etape.svelte';
 
@@ -29,14 +30,14 @@
       <img src="/assets/images/localisation-france.svg" width="160" height="160" alt="" />
     </div>
   </div>
-  <dsfr-highlight
-    text="Cet outil est un simulateur qui permet d'obtenir une estimation du
+  <MiseEnExergue
+    texte="Cet outil est un simulateur qui permet d'obtenir une estimation du
           statut d'une entité, conformément aux textes actuellement en vigueur. Ce service ne permet pas de s'acquitter de la future obligation d'enregistrement
           qui incombera aux entités concernées par la directive NIS&nbsp;2 en France."
-  ></dsfr-highlight>
+  />
 
-  <dsfr-highlight
-    text="Il est préférable d'associer des compétences juridiques à la démarche
+  <MiseEnExergue
+    texte="Il est préférable d'associer des compétences juridiques à la démarche
       d'auto-évaluation du statut de l'entité afin de déterminer si celle-ci
       entre dans le périmètre des entités régulées par la directive NIS&nbsp;2. En tout état de cause, recourir au simulateur, dont le résultat est
       dépendant de l'exactitude des données fournies en entrée, ne dispense pas
@@ -44,7 +45,7 @@
       chaque entité. Les résultats du test sont strictement indicatifs,
       dans l'attente de l'adoption définitive des textes législatifs et
       réglementaires de transposition de la directive NIS&nbsp;2."
-  ></dsfr-highlight>
+  />
 
   <div class="actions">
     <Bouton libelle="Débuter le test" surClic={onsuivant} />
