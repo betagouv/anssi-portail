@@ -11,8 +11,6 @@ import svelteConfig from './svelte.config.js';
 export default defineConfig(
   { ignores: ['dist-dev/**', '_site/**', 'lib-svelte/**', 'vendor/**', 'assets/**'] },
   createConfig(import.meta.dirname, { autoriseImportAxios: true }),
-  ...reglesEslint.configs.html,
-  ...reglesEslint.configs.markdown,
   ...svelte.configs.recommended,
   { extends: [reglesEslint.configs.svelte] },
   {

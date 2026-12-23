@@ -16,11 +16,12 @@ const ressourceApresAuthentificationOIDC = ({
   adaptateurOIDC,
   adaptateurJWT,
   entrepotUtilisateur,
-  fournisseurChemin,
   adaptateurHachage,
   busEvenements,
+  pages,
 }: ConfigurationServeur) => {
   const routeur = Router();
+  const destinationAutorisée = destinationAprèsConnexion(pages);
   routeur.get(
     '/',
     valideCorpsRequete(corpsVide),
@@ -33,14 +34,14 @@ const ressourceApresAuthentificationOIDC = ({
       try {
         const { accessToken, idToken, sujet, connexionAvecMFA, acr } = await adaptateurOIDC.recupereJeton(requete);
         if (!adaptateurEnvironnement.oidc.authentificationMultiFacteursDésactivée() && !garantitUnMFA(acr)) {
-          return erreurAuthentificationTropFaible(reponse, fournisseurChemin);
+          return erreurAuthentificationTropFaible(reponse);
         }
         const informationsUtilisateur = await adaptateurOIDC.recupereInformationsUtilisateur(accessToken, sujet);
         const { email } = informationsUtilisateur;
 
         const emailHache = adaptateurHachage.hache(email);
         const utilisateurExiste = await entrepotUtilisateur.existe(emailHache);
-        const destination = destinationAprèsConnexion(requete.cookies.AgentConnectInfo.urlRedirection);
+        const destination = destinationAutorisée(requete.cookies.AgentConnectInfo.urlRedirection);
         if (!utilisateurExiste) {
           const token = adaptateurJWT.genereToken(informationsUtilisateur);
           const paramètres = new URLSearchParams({ token });

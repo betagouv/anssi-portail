@@ -1,10 +1,10 @@
 /* eslint-disable no-console */
 // Serveur entièrement en mémoire pour les tests d'accessibilité : aucune base de données ni service externe
-// (Grist, Crisp, Brevo…). Seuls le site Jekyll construit, l'enrichissement Svelte et les middlewares sont réels,
+// (Grist, Crisp, Brevo…). Seuls le site Svelte construit, l'enrichissement Svelte et les middlewares sont réels,
 // pour analyser des pages au plus près de la production.
 //
 // À lancer depuis la racine du dépôt, comme le vrai serveur : le fournisseur de chemins réel résout le site
-// Jekyll depuis `process.cwd()`.
+// Svelte depuis `process.cwd()`.
 import { readFile } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import JSZip from 'jszip';
@@ -20,7 +20,7 @@ import { fournisseurChemin } from '@api/fournisseurChemin.js';
 import { fabriqueMiddleware } from '@api/middlewares/middleware.js';
 import { creeServeur } from '@api/msc/index.js';
 import { adaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
-import { fabriqueAdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
+import { fabriqueAdaptateurRenduPage } from '@infra/enrichissement/adaptateurRenduPage.js';
 import { EntrepôtQuestionVraieFausseStatique } from '@infra/entrepotQuestionVraieFausseStatique.js';
 import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
 import { rapporteurConsole } from '@infra/rapporteurConsole.js';
@@ -138,7 +138,7 @@ const adaptateurRechercheEntreprise: ConfigurationServeur['adaptateurRechercheEn
     (await rechercheEntrepriseDeTest.rechercheOrganisations(recherche, departement)).map(avecUnNom),
 };
 
-const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
+const adaptateurRenduPage = await fabriqueAdaptateurRenduPage({
   adaptateurEnvironnement,
   fournisseurChemin,
   entrepotGuide,
@@ -147,8 +147,7 @@ const adaptateurEnrichissement = await fabriqueAdaptateurEnrichissement(
   entrepôtArticle,
   entrepôtContact,
   entrepôtItemsCyber,
-  rapporteurConsole
-);
+});
 
 const jwt = adaptateurJWT(adaptateurEnvironnement);
 
@@ -159,11 +158,12 @@ const configuration: ConfigurationServeur = {
   adaptateurOIDC: adaptateurOIDCTestsAccessibilite,
   rapporteur: rapporteurConsole,
   fournisseurChemin,
+  pages: adaptateurRenduPage.pages,
   middleware: fabriqueMiddleware({
+    rapporteur: rapporteurConsole,
     adaptateurJWT: jwt,
-    fournisseurChemin,
     adaptateurEnvironnement,
-    adaptateurEnrichissement,
+    adaptateurRenduPage,
   }),
   entrepotGuide,
   entrepotGuideTravail,

@@ -10,7 +10,7 @@ import { enregistreRouteDansExpress } from './../enregistreRoutes.js';
 
 export const enregistreLAuthentification = (app: Express, configurationServeur: ConfigurationServeur) => {
   const enregistreRoute = enregistreRouteDansExpress(app);
-  enregistreRoute('/connexion', ressourcePageConnexion(configurationServeur));
+  enregistreRoute('/connexion', ressourcePageConnexion(configurationServeur.pages));
   enregistreRoute('/oidc/connexion', ressourceConnexionOIDC(configurationServeur));
   enregistreRoute('/oidc/apres-authentification', ressourceApresAuthentificationOIDC(configurationServeur));
   enregistreRoute('/oidc/deconnexion', ressourceDeconnexionOIDC(configurationServeur));

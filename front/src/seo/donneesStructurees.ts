@@ -22,7 +22,7 @@ export type MétadonnéesSeo = {
   langue: string;
   image?: string;
   noindex?: boolean;
-  pageIntrouvable?: boolean;
+  pageErreur?: boolean;
   environnement?: string;
   verificationGoogle?: string;
 };

@@ -1,6 +1,6 @@
 <script lang="ts">
   import PageCrisp from '@lab-anssi/ui-kit/composants/blog/PageCrisp.svelte';
-  import { onMount, untrack } from 'svelte';
+  import { onMount } from 'svelte';
 
   import { estServeur } from '@plateforme/environnement';
   import { Seo } from '@plateforme/seo';
@@ -12,50 +12,45 @@
   import Heros from '@ui/Heros.svelte';
   import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';
 
-  import { Article } from './article.type';
+  import { Article, type DonnéesArticle } from './article.type';
   import EncartParcoursSecurisationArticle from './EncartParcoursSecurisationArticle.svelte';
 
   type Props = {
-    articlePréchargé?: Article;
-    masqueTableDesMatières?: boolean;
-    parentFilAriane?: NonNullable<PropriétésFilAriane['parents']>[number];
-    slugArticle?: string;
+    articlePréchargé?: DonnéesArticle;
+    slug?: string;
   };
 
-  const { articlePréchargé, slugArticle, masqueTableDesMatières = false, parentFilAriane }: Props = $props();
+  const { articlePréchargé, slug }: Props = $props();
 
-  let article: Article | undefined = $state(untrack(() => articlePréchargé ?? undefined));
+  let article = $derived(articlePréchargé ? new Article(articlePréchargé) : undefined);
 
   const propriétésFilAriane: PropriétésFilAriane = $derived({
-    parents: parentFilAriane ? [parentFilAriane] : [],
-    feuille: article ? article.titre : '',
+    parents: slug ? [{ nom: 'Conseils cyber', lien: '/conseils-cyber' }] : [],
+    feuille: article?.titre ?? '',
   });
 
   onMount(async () => {
-    if (slugArticle) {
-      article = await récupèreArticle(slugArticle);
+    if (slug && !articlePréchargé) {
+      article = await récupèreArticle(slug);
     }
   });
 
-  let tableDesMatières = $derived(
-    articlePréchargé ? articlePréchargé.tableDesMatières.filter((e) => e.profondeur === 2) : []
-  );
+  const tableDesMatières = $derived(article?.tableDesMatières.filter((e) => e.profondeur === 2) ?? []);
   const cheminCanonique = cheminDePage();
 </script>
 
 <Seo
   {cheminCanonique}
-  titre={articlePréchargé?.titre}
-  description={articlePréchargé?.description}
+  titre={article?.titre}
+  description={article?.description}
   donnéesStructurées={({ url }) => {
-    const article = articlePréchargé;
     if (!article) return;
     return {
       type: 'ItemPage',
-      ...(parentFilAriane ? { collection: '/conseils-cyber' as const } : {}),
+      ...(slug ? { collection: '/conseils-cyber' as const } : {}),
       filAriane: propriétésFilAriane,
       entitéPrincipale: {
-        '@type': parentFilAriane ? 'BlogPosting' : 'Article',
+        '@type': slug ? 'BlogPosting' : 'Article',
         name: texte(article.titre),
         headline: texte(article.titre),
         description: texteSansHtml(article.description),
@@ -77,7 +72,7 @@
     titre={article.titre}
   />
 
-  {#if masqueTableDesMatières}
+  {#if slug}
     <div class="dsfr-container contenu">
       <p class="date-article texte-mention-xs">{article.publicationOuMiseÀJourFormattée()}</p>
 
@@ -87,18 +82,16 @@
       </article>
       <EncartParcoursSecurisationArticle />
     </div>
-    {#if slugArticle}
-      <div class="dsfr-container partage">
-        <div class="contenu-partage">
-          <div class="retour">
-            <RetourUtilisateurSurContenu identifiantCible={slugArticle} typeDeRetour="article">
-              <p class="texte-article-lg">Cet article vous a-t-il aidé&#8239;?</p>
-            </RetourUtilisateurSurContenu>
-          </div>
-          <BoutonsPartagePage cheminPartagé={`/conseils-cyber/${slugArticle}`} sujetMail={article.titre} />
+    <div class="dsfr-container partage">
+      <div class="contenu-partage">
+        <div class="retour">
+          <RetourUtilisateurSurContenu identifiantCible={slug} typeDeRetour="article">
+            <p class="texte-article-lg">Cet article vous a-t-il aidé&#8239;?</p>
+          </RetourUtilisateurSurContenu>
         </div>
+        <BoutonsPartagePage cheminPartagé={`/conseils-cyber/${slug}`} sujetMail={article.titre} />
       </div>
-    {/if}
+    </div>
   {:else}
     <div class="article-avec-sommaire">
       {#if estServeur}
@@ -173,7 +166,7 @@
 
   .partage {
     background-color: var(--background-alt-blue-france);
-    padding-block: 2rem;
+    padding: 2rem 0;
 
     .contenu-partage {
       display: flex;

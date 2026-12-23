@@ -1,24 +1,16 @@
-import { readdirSync } from 'node:fs';
 import { join } from 'path';
-
-import { Erreur } from '../erreur.js';
-import { ErreurTraverséeDeChemin } from './erreurs.js';
-
-export class FichierInconnu extends Erreur {
-  constructor(chemin: string) {
-    super(`Fichier inconnu ${chemin}`);
-  }
-}
 
 export interface FournisseurChemin {
   front: {
     sitemapXml: () => string;
     police: (nomDePolice: string) => string;
-    assets: () => string;
-    client: () => string;
-    composantSvelteCompilé: (nom: string) => string;
     robotsTxt: () => string;
     llmsTxt: () => string;
+
+    serveur: () => string;
+
+    assets: () => string;
+    client: () => string;
     favicon: () => string;
   };
   back: {
@@ -42,39 +34,7 @@ export interface FournisseurChemin {
     modèleSuiviDeChangementDeFonction: () => string;
     modèleSuiviDesDéparts: () => string;
   };
-  jekyll: {
-    page403: () => string;
-    page404: () => string;
-    pageMaintenance: () => string;
-
-    page: (nom: string) => string;
-  };
 }
-
-const valideChemin = (nomFichier: string): void => {
-  const decodedPath = decodeURIComponent(nomFichier);
-  if (decodedPath.includes('..') || decodedPath.startsWith('/') || decodedPath.startsWith('\\')) {
-    throw new ErreurTraverséeDeChemin(`Tentative de path traversal détectée: ${nomFichier}`);
-  }
-};
-
-export const construisListeFichiersDuSite = (racine: string) => {
-  const repertoireAbsolu = join(process.cwd(), racine);
-  return readdirSync(repertoireAbsolu, {
-    recursive: true,
-  }).map((fichier) => join(repertoireAbsolu, fichier as string));
-};
-
-const construisCheminVersArtefactJekyll = (...morceauxChemin: string[]): string => {
-  for (const morceau of morceauxChemin) {
-    valideChemin(morceau);
-  }
-  const chemin = join(process.cwd(), 'front', '_site', ...morceauxChemin);
-  if (!siteFront.fichiers().includes(chemin)) {
-    throw new FichierInconnu(chemin);
-  }
-  return chemin;
-};
 
 const cheminFront = (...paths: string[]) => join(process.cwd(), 'front', ...paths);
 const cheminBackDepuisSrc = (...paths: string[]) => join(process.cwd(), 'back', 'src', ...paths);
@@ -86,14 +46,13 @@ export const fournisseurChemin: FournisseurChemin = {
   front: {
     sitemapXml: () => cheminFront('assets', 'sitemap.xml'),
     police: (nomDePolice: string) => cheminFront('assets', 'fonts', nomDePolice),
-    assets: () => cheminFront('assets'),
-    client: () => cheminFront('dist', 'client'),
-    composantSvelteCompilé: (nom: string) => {
-      valideChemin(nom);
-      return cheminFront('dist', 'serveur', 'assets', `${nom}.js`);
-    },
     robotsTxt: () => cheminFront('robots.txt'),
     llmsTxt: () => cheminFront('llms.txt'),
+
+    serveur: () => cheminFront('dist', 'serveur', 'assets', 'serveur.js'),
+
+    assets: () => cheminFront('assets'),
+    client: () => cheminFront('dist', 'client'),
     favicon: () => cheminFront('favicon.ico'),
   },
   back: {
@@ -126,23 +85,5 @@ export const fournisseurChemin: FournisseurChemin = {
     modèleSuiviDeChangementDeFonction: () =>
       cheminBackDepuisOutils('modeleSuiviDeChangementDeFonction', 'modele-suivi-de-changement-de-fonction.docx'),
     modèleSuiviDesDéparts: () => cheminBackDepuisOutils('modeleSuiviDesDeparts', 'modele-suivi-des-departs.docx'),
-  },
-  jekyll: {
-    page403: () => construisCheminVersArtefactJekyll('403.html'),
-    page404: () => construisCheminVersArtefactJekyll('404.html'),
-    pageMaintenance: () => construisCheminVersArtefactJekyll('maintenance.html'),
-
-    page: (nom: string) => construisCheminVersArtefactJekyll(nom, 'index.html'),
-  },
-};
-
-const cacheFichiers: string[] = [];
-
-export const siteFront = {
-  fichiers: () => {
-    if (cacheFichiers.length === 0) {
-      cacheFichiers.push(...construisListeFichiersDuSite('front/_site'));
-    }
-    return cacheFichiers;
   },
 };

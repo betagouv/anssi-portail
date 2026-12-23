@@ -95,6 +95,7 @@ export type ConfigurationServeur = {
   fournisseurChemin: FournisseurChemin;
   generateurCodeSessionDeGroupe: GenerateurCodeSessionDeGroupe;
   messagerieInstantanee: MessagerieInstantanee;
+  pages: import('@infra/enrichissement/adaptateurRenduPage.js').AdaptateurRenduPage['pages'];
   middleware: Middleware;
   reseau: {
     trustProxy: number;

@@ -96,7 +96,10 @@ type AdaptateurEnvironnement = {
   };
   appEnv: () => AppEnv;
   nodeEnv: () => string | undefined;
-  versionDeConstruction: () => string;
+  vite: {
+    actif: () => boolean;
+    port: () => number;
+  };
   siret: {
     desactiveValidationStricte: () => boolean;
   };
@@ -309,7 +312,10 @@ const adaptateurEnvironnement: AdaptateurEnvironnement = {
     }
     throw new Error(`💥 Valeur APP_ENV : ${valeur} non supportée`);
   },
-  versionDeConstruction: () => (process.env.CC_COMMIT_ID || '1').substring(0, 8),
+  vite: {
+    actif: () => process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true',
+    port: () => Number(process.env.SVELTE_DEV_PORT) || 3001,
+  },
   siret: {
     desactiveValidationStricte: () => process.env.SIRET_DESACTIVE_VALIDATION_STRICTE === 'true',
   },

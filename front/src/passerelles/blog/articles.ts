@@ -11,7 +11,7 @@ export const récupèreRésumésDArticle = async () => {
 };
 
 export const récupèreArticle = async (slug: string): Promise<Article | undefined> => {
-  const { data } = await axios.get<DonnéesArticle>(`/api/articles/${slug}`);
+  const { data } = await axios.get<DonnéesArticle>(`/api/articles/${encodeURIComponent(slug)}`);
 
   return new Article(data);
 };

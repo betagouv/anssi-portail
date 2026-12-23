@@ -1,24 +1,18 @@
 import { Express } from 'express';
 import request from 'supertest';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
-import { FournisseurChemin } from '@api/fournisseurChemin.js';
 import { creeServeur } from '@api/msc/index.js';
 
-import { configurationDeTestDuServeur, fauxFournisseurDeChemin, ressourceFactice } from './fauxObjets.js';
+import { configurationDeTestDuServeur } from './fauxObjets.js';
 
 describe('La ressource page Service', () => {
   let serveur: Express;
-  let fournisseurChemin: FournisseurChemin;
 
   beforeEach(() => {
-    fournisseurChemin = fauxFournisseurDeChemin;
-    serveur = creeServeur({
-      ...configurationDeTestDuServeur,
-      fournisseurChemin,
-    });
+    serveur = creeServeur(configurationDeTestDuServeur);
   });
 
   describe("sur demande d'une page de service", () => {
@@ -35,16 +29,10 @@ describe('La ressource page Service', () => {
       expect(reponse.headers['content-type']).toMatch(/html/);
     });
 
-    it('sers le fichier html de jekyll', async () => {
-      let idDemandé: string;
-      vi.spyOn(fournisseurChemin.jekyll, 'page').mockImplementation((id: string) => {
-        idDemandé = id;
-        return ressourceFactice();
-      });
+    it('sert la page demandée', async () => {
+      const reponse = await request(serveur).get('/services/mon-service-securise');
 
-      await request(serveur).get('/services/mon-service-securise');
-
-      expect(idDemandé!).toBe('fiche-item-cyber');
+      expect(reponse.text).toBe('/fiche-item-cyber');
     });
   });
 
@@ -78,12 +66,10 @@ describe('La ressource page Service', () => {
   );
 
   it('retourne une erreur 404 si la page n’est pas trouvée', async () => {
-    const page404 = vi.spyOn(fournisseurChemin.jekyll, 'page404').mockReturnValue(ressourceFactice());
-
     const réponse = await request(serveur).get('/services/inconnu').accept('text/html');
 
     expect(réponse.status).toBe(HttpStatusCode.NotFound);
     expect(réponse.headers['content-type']).toBe('text/html; charset=utf-8');
-    expect(page404).toHaveBeenCalledOnce();
+    expect(réponse.text).toBe('/404');
   });
 });

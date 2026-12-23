@@ -1,5 +1,4 @@
 import { randomBytes } from 'node:crypto';
-import fs from 'node:fs';
 import { NextFunction, Request, RequestHandler, Response } from 'express';
 import helmet from 'helmet';
 import jsonwebtoken from 'jsonwebtoken';
@@ -8,13 +7,15 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { EntrepotUtilisateur } from '@metier/entrepotUtilisateur.js';
 import { Parcours } from '@metier/parcours.js';
+import type { Rapporteur } from '@metier/rapporteur.js';
 import { Utilisateur } from '@metier/utilisateur.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
+import { AdaptateurRenduPage } from '@infra/enrichissement/adaptateurRenduPage.js';
+import { PageIntrouvable } from '@infra/enrichissement/chargeurs.js';
 
 import { AdaptateurJWT } from '../adaptateurJWT.js';
-import { FournisseurChemin } from '../fournisseurChemin.js';
+import { erreurPageNonTrouvée, erreurRenduPage } from '../erreurs.js';
 import { detruisSession } from '../session.js';
 
 const { JsonWebTokenError, TokenExpiredError } = jsonwebtoken;
@@ -31,7 +32,7 @@ export type Middleware = {
   interdisLaMiseEnCache: FonctionMiddleware;
   verifieJWT: FonctionMiddleware;
   verifieJWTNavigation: FonctionMiddleware;
-  ajouteMethodeEnrichissement: FonctionMiddleware;
+  ajouteMethodeRendu: FonctionMiddleware;
   positionneLesCsp: () => FonctionMiddleware;
   ajouteUtilisateurARequete: (
     entrepotUtilisateur: EntrepotUtilisateur,
@@ -42,15 +43,17 @@ export type Middleware = {
 
 export const fabriqueMiddleware = ({
   adaptateurJWT,
-  fournisseurChemin,
   adaptateurEnvironnement,
-  adaptateurEnrichissement,
+  adaptateurRenduPage,
+  rapporteur,
 }: {
   adaptateurJWT: AdaptateurJWT;
-  fournisseurChemin: FournisseurChemin;
   adaptateurEnvironnement: AdaptateurEnvironnement;
-  adaptateurEnrichissement: AdaptateurEnrichissement;
+  adaptateurRenduPage: AdaptateurRenduPage;
+  rapporteur: Rapporteur;
 }): Middleware => {
+  const portVite = adaptateurEnvironnement.vite.actif() ? adaptateurEnvironnement.vite.port() : undefined;
+
   const interdisLaMiseEnCache = async (_requete: Request, reponse: Response, suite: NextFunction) => {
     reponse.set({
       'cache-control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
@@ -108,37 +111,32 @@ export const fabriqueMiddleware = ({
     }
   };
 
-  const ajouteMethodeEnrichissement = async (requête: Request, reponse: Response, suite: NextFunction) => {
+  const ajouteMethodeRendu = async (requête: Request, reponse: Response, suite: NextFunction) => {
     const nonceAleatoire = randomBytes(16).toString('base64');
     reponse.locals.nonce = nonceAleatoire;
-    reponse.envoieFichierEnrichi = async (chemin: string) => {
+    reponse.envoiePage = async (slug, paramètres) => {
       try {
-        const fichier = fs.readFileSync(chemin, 'utf-8');
-        const routeDemandée = reponse.statusCode >= 400 ? '/' : requête.originalUrl;
-        const contenuPage = await adaptateurEnrichissement.enrichisAvecComposants(fichier, routeDemandée, {
-          utilisateurConnecté: sessionEstConnectee(requête),
-        });
-        const avecNonce = contenuPage.replaceAll('%%NONCE%%', nonceAleatoire);
-        const avecNonceEtVersion = avecNonce.replaceAll('%%VERSION%%', adaptateurEnvironnement.versionDeConstruction());
-        const portSvelte = process.env.SVELTE_DEV_PORT ?? '3001';
-        const avecHoteSvelte = avecNonceEtVersion.replaceAll(
-          `http://localhost:${portSvelte}`,
-          `http://${requête.hostname}:${portSvelte}`
+        const contenuPage = await adaptateurRenduPage.rend(
+          slug,
+          {
+            location: new URL(adaptateurEnvironnement.urlBaseMSC() + requête.originalUrl),
+            nonce: nonceAleatoire,
+            origineVite: portVite ? `http://${requête.hostname}:${portVite}` : undefined,
+            utilisateurConnecté: sessionEstConnectee(requête),
+          },
+          paramètres
         );
-
-        reponse.send(avecHoteSvelte);
-      } catch {
-        if (reponse.statusCode >= 400) {
-          reponse.type('html').send('<!doctype html><title>Erreur</title>Page indisponible');
+        reponse.type('html').send(contenuPage);
+      } catch (erreur) {
+        if (erreur instanceof PageIntrouvable && reponse.statusCode < 400) {
+          await erreurPageNonTrouvée(reponse);
           return;
         }
-        await reponse
-          .status(HttpStatusCode.NotFound)
-          .set('Content-Type', 'text/html')
-          .envoieFichierEnrichi(fournisseurChemin.jekyll.page404());
+        rapporteur.erreur(erreur, 'Erreur lors du rendu Svelte');
+        await erreurRenduPage(reponse);
       }
     };
-    suite();
+    await suite();
   };
 
   const positionneLesCsp = () => async (requete: Request, reponse: Response, suite: NextFunction) =>
@@ -149,9 +147,7 @@ export const fabriqueMiddleware = ({
             "'self'",
             'https://stats.beta.gouv.fr',
             'https://sentry.incubateur.net',
-            ...(process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true'
-              ? [`ws://${requete.hostname}:${process.env.SVELTE_DEV_PORT ?? '3001'}`]
-              : []),
+            ...(portVite ? [`ws://${requete.hostname}:${portVite}`] : []),
           ],
           imgSrc: [
             "'self'",
@@ -169,18 +165,16 @@ export const fabriqueMiddleware = ({
           ],
           scriptSrc: [
             "'self'",
-            ...(process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true' ? [`'nonce-${reponse.locals.nonce}'`] : []),
+            ...(portVite ? [`'nonce-${reponse.locals.nonce}'`] : []),
             'https://stats.beta.gouv.fr',
             'https://browser.sentry-cdn.com',
           ],
           styleSrc: [
             "'self'",
-            ...(process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true'
-              ? [`'unsafe-inline'`]
-              : [`'nonce-${reponse.locals.nonce}'`]),
+            ...(portVite ? [`'unsafe-inline'`] : [`'nonce-${reponse.locals.nonce}'`]),
             'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com',
           ],
-          'upgrade-insecure-requests': process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true' ? null : [],
+          'upgrade-insecure-requests': portVite ? null : [],
         },
       },
     })(requete, reponse, suite);
@@ -218,10 +212,7 @@ export const fabriqueMiddleware = ({
 
   const verifieModeMaintenance = async (_requete: Request, reponse: Response, suite: NextFunction) => {
     if (adaptateurEnvironnement.maintenance.actif()) {
-      await reponse
-        .status(HttpStatusCode.ServiceUnavailable)
-        .set('Content-Type', 'text/html')
-        .envoieFichierEnrichi(fournisseurChemin.jekyll.pageMaintenance());
+      await reponse.status(HttpStatusCode.ServiceUnavailable).envoiePage('/maintenance');
     } else {
       suite();
     }
@@ -231,7 +222,7 @@ export const fabriqueMiddleware = ({
     verifieJWT,
     verifieJWTNavigation,
     interdisLaMiseEnCache,
-    ajouteMethodeEnrichissement,
+    ajouteMethodeRendu,
     positionneLesCsp,
     ajouteUtilisateurARequete,
     verifieModeMaintenance,

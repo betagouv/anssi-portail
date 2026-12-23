@@ -7,6 +7,9 @@ declare namespace Express {
   export type CorpsDeRequeteTypee<T> = import('express').Request<Record<string, unknown>, unknown, T>;
 
   export interface Response {
-    envoieFichierEnrichi: (chemin: string) => Promise<void>;
+    envoiePage: (
+      slug: import('@infra/enrichissement/adaptateurRenduPage.js').SlugPage,
+      paramètres?: import('@infra/enrichissement/chargeurs.js').ParamètresPage
+    ) => Promise<void>;
   }
 }

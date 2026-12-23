@@ -31,8 +31,7 @@
   onMount(() => {
     (async () => {
       try {
-        const reponse = await axios.get<Financement>(`/api/financements/${idFinancement}`);
-        financement = reponse.data;
+        financement = financementInitial ?? (await axios.get<Financement>(`/api/financements/${idFinancement}`)).data;
         const entrees: [string, string][] = [];
         if (financement.objectifs) entrees.push(['objectifs', 'Objectifs']);
         if (financement.opérationsÉligibles) entrees.push(['operations-eligibles', 'Opérations éligibles']);

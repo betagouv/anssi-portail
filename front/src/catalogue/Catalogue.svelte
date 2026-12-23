@@ -15,18 +15,17 @@
   import IllustrationPasDeResultatDeRecherche from '@ui/IllustrationPasDeResultatDeRecherche.svelte';
 
   import CarteItem from './CarteItem.svelte';
-  import { BesoinCyber, DroitAcces, Source, Typologie } from './Catalogue.types';
+  import { BesoinCyber, DroitAcces, Source, Typologie, type ItemCyber, type OrdreParBesoin } from './Catalogue.types';
   import EncartParcoursAllégé from './EncartParcoursAllege.svelte';
   import FiltreAccessibilite from './FiltreAccessibilite.svelte';
   import FiltreBesoin from './FiltreBesoin.svelte';
   import FiltreSource from './FiltreSource.svelte';
   import FiltreTypologie from './FiltreTypologie.svelte';
-  import { CollectionGuide, Langue } from './Guide.types';
+  import { CollectionGuide, Langue, type Guide } from './Guide.types';
   import FiltreCollection from './guides/FiltreCollection.svelte';
   import FiltreLangue from './guides/FiltreLangue.svelte';
   import { guidePourCarteItem } from './guides/guide';
   import InciteASAbonner from './guides/InciteASAbonner.svelte';
-  import type { PropsRessourcesCyber } from './lisPropsRessourcesCyber';
   import { catalogueStore } from './stores/catalogue.store';
   import { catalogueFiltre } from './stores/catalogueFiltre.store';
   import { guidesStore } from './stores/guides/guides.store';
@@ -40,7 +39,11 @@
   import { recherches } from './stores/recherches.store';
   import { rechercheTextuelle } from './stores/rechercheTextuelle.store';
 
-  let { itemsCyber, guides, ordreParBesoin }: PropsRessourcesCyber = $props();
+  let {
+    itemsCyber,
+    guides,
+    ordreParBesoin,
+  }: { itemsCyber: ItemCyber[]; guides: Guide[]; ordreParBesoin: OrdreParBesoin } = $props();
   untrack(() => {
     catalogueStore.initialise(itemsCyber, ordreParBesoin);
     guidesStore.initialise(guides.map(guidePourCarteItem));

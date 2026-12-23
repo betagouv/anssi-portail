@@ -11,7 +11,7 @@
   {#if métadonnées}
     {const titre = $derived(titreAvecNomDuSite(métadonnées.titre))}
     <title>{titre}</title>
-    {#if !métadonnées.pageIntrouvable}
+    {#if !métadonnées.pageErreur}
       <link rel="canonical" href={métadonnées.url.href} />
       <meta property="og:url" content={métadonnées.url.href} />
     {/if}

@@ -10,10 +10,9 @@ import { ressourceFichierTexte } from '../ressourceFichierTexte.js';
 import { ressourcePageAccueil } from '../ressourcePageAccueil.js';
 import { ressourcePageContact } from '../ressourcePageContact.js';
 import { ressourcePageItemCyber } from '../ressourcePageItemCyber.js';
-import { ressourcePagesJekyll } from '../ressourcePagesJekyll.js';
-import { ressourcePagesJekyllConnectees } from '../ressourcePagesJekyllConnectees.js';
+import { ressourcePages } from '../ressourcePages.js';
+import { ressourcePagesConnectees } from '../ressourcePagesConnectees.js';
 import { ressourceSitemapXml } from '../ressourceSitemapXml.js';
-import { routesPagesConnectéesStatiques } from '../routesPagesConnectees.js';
 import { enregistreRouteDansExpress } from './enregistreRoutes.js';
 import { configureLesCookies } from './middlewares/cookies.js';
 import { configureLaGestionDErreur } from './middlewares/gestionDErreurs.js';
@@ -22,8 +21,8 @@ import { enregistreLesRoutesAPI } from './routes/API/index.js';
 import { enregistreLAuthentification } from './routes/authentification.js';
 import { enregistreLesFichiersStatiques } from './routes/fichiersStatiques.js';
 import { enregistreLesFinancements } from './routes/financements.js';
+import { enregistreLesPages } from './routes/pages.js';
 import { enregistreLesRedirections } from './routes/redirections.js';
-import { enregistreLesRoutesStatiques, pagesIndexables } from './routes/statiques.js';
 import { enregistreLesVisas } from './routes/visas.js';
 
 const creeServeur = (configurationServeur: ConfigurationServeur) => {
@@ -37,7 +36,7 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   app.use(json());
 
   const { middleware } = configurationServeur;
-  app.use(middleware.ajouteMethodeEnrichissement);
+  app.use(middleware.ajouteMethodeRendu);
   app.use(middleware.positionneLesCsp());
   app.use(middleware.interdisLaMiseEnCache);
 
@@ -53,27 +52,21 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   const enregistreRoute = enregistreRouteDansExpress(app);
 
   enregistreRoute('/', ressourcePageAccueil(configurationServeur));
-  enregistreLesRoutesStatiques(app, configurationServeur);
+  enregistreLesPages(app, configurationServeur);
   enregistreLesVisas(app, configurationServeur);
-  enregistreLesFinancements(app, configurationServeur);
+  enregistreLesFinancements(app);
 
-  enregistreRoute('/favoris-partages/:id', ressourcePagesJekyll(configurationServeur, 'favoris-partages'));
+  enregistreRoute('/favoris-partages/:id', ressourcePages('/favoris-partages'));
 
-  enregistreRoute('/guides/:slug', ressourcePagesJekyll(configurationServeur, 'guides'));
+  enregistreRoute('/guides/:slug', ressourcePages('/guides'));
 
-  enregistreRoute('/partage-cyberdepart', ressourcePagesJekyll(configurationServeur, 'partage-cyberdepart'));
-
-  enregistreRoute('/conseils-cyber/:slug', ressourcePagesJekyll(configurationServeur, 'conseils-cyber'));
-
-  routesPagesConnectéesStatiques.forEach((page) =>
-    enregistreRoute(`/${page}`, ressourcePagesJekyllConnectees(configurationServeur, page))
-  );
+  enregistreRoute('/conseils-cyber/:slug', ressourcePages('/conseils-cyber'));
 
   enregistreRoute(`/services`, ressourcePageItemCyber(['service'], configurationServeur));
 
   enregistreRoute(`/ressources`, ressourcePageItemCyber(['outil', 'contenu'], configurationServeur));
 
-  enregistreRoute(`/contacts`, ressourcePageContact(configurationServeur));
+  enregistreRoute(`/contacts`, ressourcePageContact());
 
   enregistreRoute('/documents-guides', ressourceDocumentGuide(configurationServeur));
   enregistreRoute('/documents-ressources', ressourceDocumentRessource(configurationServeur));
@@ -81,24 +74,24 @@ const creeServeur = (configurationServeur: ConfigurationServeur) => {
   enregistreRoute('/module-cyberdepart', (_, reponse) => reponse.redirect(HttpStatusCode.SeeOther, '/modules/1'));
   enregistreRoute(
     '/modules/1',
-    ressourcePagesJekyllConnectees(configurationServeur, 'module-cyberdepart', [attributionParcours('allégé')])
+    ressourcePagesConnectees(configurationServeur, '/module-cyberdepart', [attributionParcours('allégé')])
   );
   enregistreRoute(
     '/modules/:id',
-    ressourcePagesJekyllConnectees(configurationServeur, 'modules', [attributionParcours('complet')])
+    ressourcePagesConnectees(configurationServeur, '/modules', [attributionParcours('complet')])
   );
   enregistreRoute(
     '/parcours-complet',
-    ressourcePagesJekyllConnectees(configurationServeur, 'parcours-complet', [attributionParcours('complet')])
+    ressourcePagesConnectees(configurationServeur, '/parcours-complet', [attributionParcours('complet')])
   );
   enregistreRoute(
     '/mesures/:id',
-    ressourcePagesJekyllConnectees(configurationServeur, 'mesures', [publieMesureConsultée, attributionParcoursMesure])
+    ressourcePagesConnectees(configurationServeur, '/mesures', [publieMesureConsultée, attributionParcoursMesure])
   );
 
   enregistreRoute('/robots.txt', ressourceFichierTexte(fournisseurChemin.front.robotsTxt()));
   enregistreRoute('/llms.txt', ressourceFichierTexte(fournisseurChemin.front.llmsTxt()));
-  enregistreRoute('/sitemap.xml', ressourceSitemapXml(pagesIndexables, configurationServeur));
+  enregistreRoute('/sitemap.xml', ressourceSitemapXml(configurationServeur));
 
   // À laisser à la fin de la fonction
   configureLaGestionDErreur(app, configurationServeur);

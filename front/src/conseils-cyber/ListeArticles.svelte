@@ -19,7 +19,7 @@
   let résumés: RésuméArticleAPI[] = $state(untrack(() => résumésPréchargés ?? []));
 
   onMount(async () => {
-    résumés = await récupèreRésumésDArticle();
+    if (!résumésPréchargés) résumés = await récupèreRésumésDArticle();
   });
   const cheminCanonique = cheminDePage();
 </script>

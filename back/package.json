@@ -49,10 +49,10 @@
     "supertest": "^7.2.2",
     "tsc-alias": "^1.9.10",
     "tsx": "catalog:",
+    "vite": "^8.2.1",
     "vitest": "catalog:"
   },
   "dependencies": {
-    "@11ty/gray-matter": "^3.0.0",
     "@anssi-portail/axios": "workspace:^",
     "@anssi-portail/contacts-sectoriels": "workspace:^",
     "@aws-sdk/client-s3": "^3.1112.0",
@@ -88,7 +88,6 @@
     "pg": "^8.20.0",
     "sharp": "^0.35.0",
     "sitemap": "^10.0.0",
-    "svelte": "catalog:",
     "uuid": "catalog:",
     "yaml": "^2.9.1",
     "zod": "^4.5.4"
