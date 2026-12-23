@@ -2,6 +2,7 @@
 @use './accessibilite';
 @use './utilitaires';
 @use './formulaires' as *;
+@use './adaptations-ui-kit';
 
 :root {
   --noir: #0d0c21;
@@ -227,22 +228,6 @@ code {
 
 img[src$='.svg'] {
   align-self: center;
-}
-
-// On règle les CLS (Content Layout Shift) liés à l'utilisation des composants du DSFR.
-
-// TODO: NOUVELLE DA À supprimer quand on supprimera l'ancien thème
-dsfr-card {
-  min-height: 380px;
-
-  .prestataires-labellises & {
-    min-height: 226px;
-  }
-}
-
-// Reproduit la largeur automatique de l'hôte du Web Component pour les boutons centrés.
-:is(a, button).fr-btn.fr-btn--centered {
-  width: auto;
 }
 
 main > #maturite-utilisateur,
