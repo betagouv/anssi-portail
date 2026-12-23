@@ -25,7 +25,18 @@
       }
     }}
   >
-    <img src={`/assets/images/${icone}.svg`} width="24" height="24" alt="" />{libelle}
+    <img src={`/assets/images/${icone}.svg`} width="16" height="16" alt="" />{libelle}
   </CaseACocher>
   <CompteurFiltre nombre={$nombreResultats.parTypologie[valeur]} />
 </ChoixFiltre>
+
+<style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
+
+  @include a-partir-de(lg) {
+    img {
+      width: 24px;
+      height: 24px;
+    }
+  }
+</style>

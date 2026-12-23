@@ -14,7 +14,7 @@
 </script>
 
 {#if rendu.estPlusPetitQueBureau}
-  <div class="sommaire sommaire-replie">
+  <div class="sommaire-replie">
     <details>
       <summary>
         <EnteteFiltres variante="mobile" {filtreActif} />
@@ -27,36 +27,42 @@
 {/if}
 
 <style lang="scss">
-  .sommaire {
+  @use '../../../assets/styles/sommaire-mobile' as *;
+
+  .sommaire-replie {
+    @include sommaire-mobile;
     max-height: 100dvh;
+    z-index: calc(var(--ground) + 751);
 
-    .barre-filtres {
-      display: flex;
-      flex-direction: column;
-      width: calc(100dvw - 32px);
-    }
+    &:has(details[open]) {
+      padding: 0;
+      z-index: calc(var(--ground) + 761);
 
-    .barre-filtres {
-      gap: 1rem;
-    }
+      summary {
+        background-color: var(--blue-france-925-125);
+        padding: 12px 16px;
+      }
 
-    &.sommaire-replie {
-      z-index: calc(var(--ground) + 751);
-
-      &:has(details[open]) {
-        padding: 0;
-        z-index: calc(var(--ground) + 761);
-
-        summary {
-          background-color: var(--blue-france-925-125);
-          padding: 12px 16px;
-        }
-
-        .barre-filtres {
-          box-sizing: border-box;
-          padding: 1rem;
-        }
+      .barre-filtres {
+        box-sizing: border-box;
+        padding: 1rem;
       }
     }
+  }
+
+  summary {
+    display: flex;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .barre-filtres {
+    display: flex;
+    flex-direction: column;
+    width: calc(100dvw - 32px);
+    gap: 1rem;
   }
 </style>
