@@ -78,7 +78,7 @@
   />
 
   {#if masqueTableDesMatières}
-    <dsfr-container class="contenu">
+    <div class="dsfr-container contenu">
       <p class="date-article texte-mention-xs">{article.publicationOuMiseÀJourFormattée()}</p>
 
       <article>
@@ -86,9 +86,9 @@
         {@html article.contenu}
       </article>
       <EncartParcoursSecurisationArticle />
-    </dsfr-container>
+    </div>
     {#if slugArticle}
-      <dsfr-container class="partage">
+      <div class="dsfr-container partage">
         <div class="contenu-partage">
           <div class="retour">
             <RetourUtilisateurSurContenu identifiantCible={slugArticle} typeDeRetour="article">
@@ -97,7 +97,7 @@
           </div>
           <BoutonsPartagePage cheminPartagé={`/conseils-cyber/${slugArticle}`} sujetMail={article.titre} />
         </div>
-      </dsfr-container>
+      </div>
     {/if}
   {:else}
     <div class="article-avec-sommaire">
@@ -173,7 +173,7 @@
 
   .partage {
     background-color: var(--background-alt-blue-france);
-    padding: 2rem 0;
+    padding-block: 2rem;
 
     .contenu-partage {
       display: flex;

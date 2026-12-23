@@ -32,7 +32,7 @@
   onMount(() => surMontage());
 </script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="mise-en-situation">
     <div class="entete">
       <h2 class="fr-h2">Mise en situation</h2>
@@ -78,10 +78,10 @@
       </ul>
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
-  dsfr-container {
+  .dsfr-container {
     padding-block: 1.5rem 6rem;
   }
 

@@ -84,7 +84,7 @@
   <FiltresFinancements {chargement} {estConnecte} />
 </FiltresMobile>
 
-<dsfr-container class="financements">
+<div class="dsfr-container financements">
   <div class="contenu-section">
     <div class="entete">
       <Lien href="https://aide.messervices.cyber.gouv.fr/fr/?chat=ouvert" blank libelle="Proposer un financement" />
@@ -116,13 +116,13 @@
       </div>
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
-  dsfr-container {
-    padding: 0 0 40px;
+  .dsfr-container {
+    padding-block: 0 40px;
     .contenu-section {
       padding-top: 2rem;
       padding-bottom: 3rem;

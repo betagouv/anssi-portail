@@ -8,17 +8,17 @@
   const autresMesures = $derived(mesures.filter((_, index) => index >= 4));
 </script>
 
-<dsfr-container class="actions-en-avant">
+<div class="dsfr-container actions-en-avant">
   <h2 class="fr-h4">🚀 Lancez-vous avec ces premières actions</h2>
   <GrilleCartesMesures mesures={mesuresMisesEnAvant}></GrilleCartesMesures>
-</dsfr-container>
+</div>
 
-<dsfr-container class="autres-actions">
+<div class="dsfr-container autres-actions">
   <GrilleCartesMesures mesures={autresMesures}></GrilleCartesMesures>
-</dsfr-container>
+</div>
 
 <style lang="scss">
-  dsfr-container.actions-en-avant {
+  .dsfr-container.actions-en-avant {
     background-color: var(--yellow-moutarde-925-125);
     padding-block: 3rem;
 

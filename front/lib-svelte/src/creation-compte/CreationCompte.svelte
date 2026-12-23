@@ -143,7 +143,7 @@
   titre="Créez votre compte MesServices&ZeroWidthSpace;Cyber"
   theme="clair"
 />
-<dsfr-container>
+<div class="dsfr-container">
   <div class="creation-compte">
     <div class="contenu-inscription">
       <Etapier {etapeCourante} nombreEtapes={3} titreEtapeCourante={titreEtape} cacheTitreEtapeSuivante />
@@ -299,7 +299,7 @@
       {/if}
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive.scss' as *;

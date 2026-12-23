@@ -61,7 +61,7 @@
   <li>Suivez votre progression et partagez vos résultats</li>
 {/snippet}
 
-<dsfr-container bind:this={conteneurRésultat}>
+<div class="dsfr-container" bind:this={conteneurRésultat}>
   {#if titrePage}
     <h1 class="seo-only">{titrePage}</h1>
   {/if}
@@ -106,12 +106,12 @@
       </div>
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../../assets/styles/responsive' as *;
 
-  dsfr-container {
+  .dsfr-container {
     .conteneur {
       margin-bottom: 0;
       display: flex;

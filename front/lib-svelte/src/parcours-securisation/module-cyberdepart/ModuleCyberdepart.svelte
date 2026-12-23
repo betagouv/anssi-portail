@@ -74,7 +74,7 @@
   <ÉvènementsViaModaleParcoursComplet peutOuvrir={!!module} />
 {/if}
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="progression">
     <LienRetourAuxModules />
     {#if parcoursTerminé && !parcoursComplet}
@@ -93,7 +93,7 @@
       <BadgeCyberdépart niveauTitre={2} />
     {/if}
   </div>
-</dsfr-container>
+</div>
 <RetourUtilisateurSurParcours />
 
 <MesuresDeModule mesures={module?.mesures ?? []} />

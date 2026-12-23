@@ -117,7 +117,7 @@
 
 <SommaireItemCyber replié {ancreActive} />
 
-<dsfr-container class="article">
+<div class="dsfr-container article">
   <div class="contenu-section">
     <SommaireItemCyber {ancreActive} sources={item.sources ?? []} />
 
@@ -130,7 +130,7 @@
       </div>
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../../assets/styles/responsive' as *;

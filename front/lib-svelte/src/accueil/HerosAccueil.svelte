@@ -33,7 +33,7 @@
   const lienParcoursSécurisation = $derived($profilStore ? lienParcoursUtilisateur : '/parcours-securisation');
 </script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="conteneur-heros">
     <div class="contenu">
       <div class="surtitre fr-h4">
@@ -69,13 +69,13 @@
       />
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
   @use '../../../assets/styles/grille' as *;
 
-  dsfr-container {
+  .dsfr-container {
     background-color: var(--background-flat-blue-france);
 
     background: {

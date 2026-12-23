@@ -102,7 +102,7 @@
   {/snippet}
 </HerosRiche>
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="contenu-section">
     <div class="cartes">
       <CarteTest
@@ -188,14 +188,14 @@
     </div>
     <BoutonsPartagePage cheminPartagé="/faire-le-test" sujetMail="Tests gratuits pour maîtriser les risques cyber" />
   </div>
-</dsfr-container>
+</div>
 <Separateur />
-<dsfr-container>
+<div class="dsfr-container">
   <div class="contactez-nous">
     <p>Vous souhaitez intégrer nos tests cyber directement sur votre site&#8239;?&nbsp;</p>
     <Lien href="/integrer-webc" libelle="Découvrez comment les intégrer" neutre />
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;

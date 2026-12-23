@@ -92,18 +92,18 @@
   class:score-final={étape === 'score-final'}
 >
   {#if mode !== 'autonome'}
-    <dsfr-container>
+    <div class="dsfr-container">
       <FilAriane segments={fabriqueFilAriane(propriétésFilAriane)} />
       <!-- L'écran de score final porte son propre titre de niveau 1. -->
       {#if étape !== 'score-final'}
         <!-- Titre de la page pour les lecteurs d'écran : chaque étape affiche déjà son propre titre. -->
         <h1 class="sr-only">Réflexe cyber&nbsp;: comment réagirez-vous en cas de cyber&shy;attaque&#8239;?</h1>
       {/if}
-    </dsfr-container>
+    </div>
   {:else if étape === 'scénario'}
-    <dsfr-container class="entete-autonome">
+    <div class="dsfr-container entete-autonome">
       <h1>Réflexes Cyber</h1>
-    </dsfr-container>
+    </div>
   {/if}
 
   {#if étape === 'scénario'}

@@ -144,7 +144,7 @@
   });
 </script>
 
-<dsfr-container class="simulation-contenu">
+<div class="dsfr-container simulation-contenu">
   <div class="alerte-mobile">
     <Alerte type="information" taille="sm" estRejetable>
       Expérimentez une simulation plus immersive sur ordinateur. Messages en direct, effets sonores...
@@ -219,12 +219,12 @@
       />
     </aside>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../../../../assets/styles/responsive' as *;
 
-  dsfr-container {
+  .dsfr-container {
     padding-bottom: 6rem;
 
     .alerte-mobile {

@@ -44,7 +44,7 @@
 
 <Seo donnéesStructurées={() => ({ type: 'WebPage', filAriane: { feuille: "Abonnement à l'infolettre" } })} />
 
-<dsfr-container>
+<div class="dsfr-container">
   <FilAriane segments={fabriqueFilAriane({ feuille: 'Newsletter MesServicesCyber' })} />
 
   <Formulaire>
@@ -109,7 +109,7 @@
       {/if}
     </div>
   </Formulaire>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
@@ -119,8 +119,8 @@
     align-self: center;
   }
 
-  dsfr-container {
-    padding: 1rem 0 3rem;
+  .dsfr-container {
+    padding-block: 1rem 3rem;
   }
 
   .formulaire {

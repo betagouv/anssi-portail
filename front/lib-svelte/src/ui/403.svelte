@@ -2,7 +2,7 @@
   import Lien from './Lien.svelte';
 </script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="contenu-section">
     <h1 class="fr-h2">Vous ne pouvez pas accéder à MesServicesCyber sans double authentification.</h1>
     <p class="texte-chapo-xl">
@@ -12,7 +12,7 @@
       <Lien apparence="bouton" href="/oidc/deconnexion" libelle="Se reconnecter" />
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style>
   .contenu-section {

@@ -10,7 +10,7 @@
   }: { cheminPartagé: string; sujetMail: string; typeDeRetour: MiniTest } = $props();
 </script>
 
-<dsfr-container class="partage-test">
+<div class="dsfr-container partage-test">
   <div class="contenu-section">
     <div class="retour">
       <RetourUtilisateurSurContenu {typeDeRetour}>
@@ -19,13 +19,13 @@
     </div>
     <BoutonsPartagePage {cheminPartagé} {sujetMail} />
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
   .partage-test {
-    padding: 2rem 0;
+    padding-block: 2rem;
 
     .contenu-section {
       display: flex;

@@ -57,9 +57,9 @@
 </script>
 
 {#if mode === 'autonome'}
-  <dsfr-container>
+  <div class="dsfr-container">
     <EnteteAutonome {urlBase} />
-  </dsfr-container>
+  </div>
 {:else}
   <Heros
     description="Votre résultat vous permet de situer votre niveau de maturité cyber actuel et de suivre son évolution au fil de vos actions."
@@ -71,14 +71,14 @@
 {/if}
 
 {#if mode !== 'autonome' && $profilStore}
-  <dsfr-container class="navigation-resultats">
+  <div class="dsfr-container navigation-resultats">
     <p>
       Vous avez mené un plan d'action cyber et souhaitez mesurer vos progrès&#8239;?
       <Lien href="/test-maturite" libelle="Refaire le test" />
     </p>
 
     <NavigationTertiaire {liens} bind:lienActif />
-  </dsfr-container>
+  </div>
 {/if}
 
 {#if mode === 'autonome' || lienActif === '#votre-organisation'}

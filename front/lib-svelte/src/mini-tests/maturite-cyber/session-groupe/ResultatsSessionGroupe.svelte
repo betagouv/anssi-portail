@@ -79,15 +79,15 @@
 />
 
 {#if resultatsSessionGroupe && resultatsSessionGroupe.nombreParticipants > 0}
-  <dsfr-container>
+  <div class="dsfr-container">
     <div class="contenu-section">
       <h2>Les 5 niveaux de maturité cyber</h2>
       <TuilesMaturiteSessionGroupe />
       <Lien href="/niveaux-maturite" blank libelle="Les niveaux de maturité cyber"></Lien>
     </div>
-  </dsfr-container>
+  </div>
 
-  <dsfr-container>
+  <div class="dsfr-container">
     <div class="contenu-section">
       <h2>Répartition des niveaux de maturité cyber de cette session</h2>
       <div class="repartition-niveaux-maturite">
@@ -99,9 +99,9 @@
         {/if}
       </div>
     </div>
-  </dsfr-container>
+  </div>
 
-  <dsfr-container>
+  <div class="dsfr-container">
     <div class="contenu-section repartition-reponses">
       <h2>Répartition des réponses</h2>
       <RadarMaturite series={seriesRadar} />
@@ -112,9 +112,9 @@
         à l’égard des enjeux cyber.
       </div>
     </div>
-  </dsfr-container>
+  </div>
 {:else}
-  <dsfr-container>
+  <div class="dsfr-container">
     <div class="contenu-section contenu-sans-resultat">
       <IllustrationDragonPasDeResultat />
       <h4>Encouragez vos participants à finaliser le test</h4>
@@ -122,14 +122,14 @@
         Les résultats seront disponibles dès que les participants auront complété le test.<br /> Invitez-les à le finaliser.
       </p>
     </div>
-  </dsfr-container>
+  </div>
 {/if}
 
 <style lang="scss">
   @use '../../../../../assets/styles/responsive' as *;
 
-  dsfr-container {
-    padding: 48px 0 0;
+  .dsfr-container {
+    padding-block: 48px 0;
 
     .contenu-section {
       display: flex;

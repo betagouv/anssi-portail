@@ -1,5 +1,4 @@
 <script lang="ts">
-  import DsfrContainer from '@lab-anssi/ui-kit/dsfr/DsfrContainer.svelte';
   import { tick } from 'svelte';
 
   import { profilChargé, profilStore } from '@identification/profil.store';
@@ -226,7 +225,7 @@
 />
 
 <div class="page">
-  <DsfrContainer>
+  <div class="dsfr-container">
     <div class="disposition">
       <div class="formulaire">
         {#if !rendu.estBureau}
@@ -306,7 +305,7 @@
         </aside>
       {/if}
     </div>
-  </DsfrContainer>
+  </div>
 </div>
 
 <ModaleReinitialisation bind:estOuverte={modaleReinitialisationOuverte} surConfirmation={réinitialiseLeFormulaire} />

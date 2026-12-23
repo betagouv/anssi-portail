@@ -50,9 +50,9 @@
 
 {#if étape === 'formulaire'}
   {#if mode === 'autonome'}
-    <dsfr-container>
+    <div class="dsfr-container">
       <EnteteAutonome {urlBase} />
-    </dsfr-container>
+    </div>
   {:else}
     <HerosRiche
       {propriétésFilAriane}
@@ -88,9 +88,9 @@
   <FormulaireExposition onévaluer={évalue} {urlBase} />
 {:else}
   {#if mode !== 'autonome'}
-    <dsfr-container>
+    <div class="dsfr-container">
       <FilAriane segments={fabriqueFilAriane(propriétésFilAriane)} />
-    </dsfr-container>
+    </div>
   {/if}
   <EvaluationExposition {menaces} {mode} {urlBase} />
 {/if}

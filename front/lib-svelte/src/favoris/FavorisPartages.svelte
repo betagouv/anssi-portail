@@ -48,7 +48,7 @@
   titre="Services et ressources partagés"
 />
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="contenu-section">
     <div class="favoris">
       {#if itemsCyberPartages.length === 0}
@@ -61,7 +61,7 @@
       {/if}
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   .favoris {
@@ -82,7 +82,7 @@
     text-align: center;
   }
 
-  dsfr-container {
-    padding: 72px 0;
+  .dsfr-container {
+    padding-block: 72px;
   }
 </style>

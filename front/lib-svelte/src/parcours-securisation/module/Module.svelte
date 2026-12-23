@@ -70,14 +70,14 @@
 
 <ModaleModuleTerminé bind:estOuverte={moduleTerminé} />
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="progression">
     <LienRetourAuxModules />
     {#if module}
       <Progression actuel={progressionActuelle} max={totalMesures} cible={module.cibleBadge} anime={animeProgression} />
     {/if}
   </div>
-</dsfr-container>
+</div>
 
 <MesuresDeModule mesures={module?.mesures ?? []} />
 <InterlocuteursParcoursSecurisation />

@@ -59,7 +59,7 @@
   titre="Mon entité est-elle concernée&#8239;?"
 />
 
-<dsfr-container>
+<div class="dsfr-container">
   {#if $questionnaireAvecUndo.etapeCourante === 'prealable'}
     <ÉtapePréalable onsuivant={() => questionnaireAvecUndo.répond(valideÉtapePréalable())} />
   {:else if $questionnaireAvecUndo.etapeCourante === 'designationOperateurServicesEssentiels'}
@@ -109,4 +109,4 @@
   {:else if $questionnaireAvecUndo.etapeCourante === 'resultat'}
     <ÉtapeRésultat reponses={$questionnaireStore} />
   {/if}
-</dsfr-container>
+</div>

@@ -65,7 +65,7 @@
     <BadgeBêta />
   {/snippet}
 </Héros>
-<dsfr-container>
+<div class="dsfr-container">
   <div class="progression-totale">
     <Progression actuel={totalMesuresPrisesEnCompte} max={totalMesures} />
   </div>
@@ -96,7 +96,7 @@
   {:else}
     <VueModule {modules} />
   {/if}
-</dsfr-container>
+</div>
 
 <ÉvènementsViaModaleParcoursComplet peutOuvrir={modules.length > 0} />
 <RetourUtilisateurSurParcours />

@@ -4,13 +4,13 @@
 </script>
 
 {#if $profilStore?.parcoursSecurisation.parcoursActuel === 'complet'}
-  <dsfr-container>
+  <div class="dsfr-container">
     <CarrouselDesInterlocuteurs mode="compact" />
-  </dsfr-container>
+  </div>
 {/if}
 
 <style lang="scss">
-  dsfr-container {
+  .dsfr-container {
     padding-top: 3rem;
     background-color: var(--background-alt-grey);
   }

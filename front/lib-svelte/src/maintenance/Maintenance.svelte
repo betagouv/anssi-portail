@@ -1,18 +1,18 @@
 <script lang="ts"></script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="contenu-section maintenance">
     <h1 class="fr-h2">MesServicesCyber est actuellement en maintenance.</h1>
     <p>Nous nous excusons pour la gêne occasionnée. Veuillez réessayer d’ici quelques minutes.</p>
     <img src="/assets/images/maintenance.svg" alt="" />
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
-  dsfr-container {
-    padding: 96px 0;
+  .dsfr-container {
+    padding-block: 96px;
   }
 
   .maintenance {

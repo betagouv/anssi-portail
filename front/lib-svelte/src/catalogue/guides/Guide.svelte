@@ -205,7 +205,7 @@
     />
   </div>
 
-  <dsfr-container class="article" lang={langueRfc5646}>
+  <div class="dsfr-container article" lang={langueRfc5646}>
     <div class="contenu-section">
       <div class="sommaire sommaire-deplie">
         <DsfrSideMenu
@@ -267,15 +267,15 @@
         </div>
       </div>
     </div>
-  </dsfr-container>
+  </div>
 {:else if !chargementEnCours}
-  <dsfr-container>
+  <div class="dsfr-container">
     <div class="non-trouve">
       <h1>Guide introuvable</h1>
       <p>Le guide demandé n’a pas pu être trouvé.</p>
       <IllustrationDragonPasDeResultat />
     </div>
-  </dsfr-container>
+  </div>
 {/if}
 
 <style lang="scss">
@@ -286,7 +286,7 @@
   }
 
   .article {
-    padding: 24px 0 0;
+    padding-block: 24px 0;
 
     @include a-partir-de(md) {
       padding-top: 32px;

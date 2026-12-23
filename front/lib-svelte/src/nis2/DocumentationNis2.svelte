@@ -2,7 +2,7 @@
   import Lien from '@ui/Lien.svelte';
 </script>
 
-<dsfr-container id="documentation">
+<div class="dsfr-container" id="documentation">
   <div class="contenu-section">
     <div class="presentation">
       <h2>Présentation de la directive NIS 2</h2>
@@ -41,13 +41,13 @@
       <img src="/assets/images/apercu-faq-nis2-dans-laptop.avif" width="1584" height="890" alt="" />
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/grille' as *;
   @use '../../../assets/styles/responsive' as *;
 
-  dsfr-container {
+  .dsfr-container {
     .contenu-section {
       display: flex;
       flex-direction: column;
