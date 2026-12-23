@@ -1,7 +1,8 @@
 @use '../../../front/assets/styles/commun.scss' as commun;
+@use '../../../front/assets/styles/polices';
 
 .lab-anssi-mini-test-exposition {
-  @include commun.polices-marianne('../../../front/assets/fonts/');
+  @include polices.polices-marianne('../../../front/assets/fonts/');
   @include commun.titres-dsfr();
   .texte-standard-md {
     margin: 0;
