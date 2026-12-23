@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
+  import Icone from '@ui/Icone.svelte';
+
   import FoireAuxQuestions from './FoireAuxQuestions.svelte';
   import FormulaireDemandeSimplifiee from './FormulaireDemandeSimplifiee.svelte';
 
@@ -53,7 +55,7 @@
   </div>
   <details>
     <summary>
-      <lab-anssi-icone nom="questionnaire-line"></lab-anssi-icone>
+      <Icone nom="questionnaire-line" />
       Questions fréquentes
     </summary>
     <div class="faq">

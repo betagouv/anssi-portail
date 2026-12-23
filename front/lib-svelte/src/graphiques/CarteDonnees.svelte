@@ -2,6 +2,7 @@
   import type { Snippet } from 'svelte';
 
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import Icone from '@ui/Icone.svelte';
 
   import Bouton from '../ui/Bouton.svelte';
 
@@ -92,7 +93,7 @@
           aria-pressed={vue === 'graphique'}
           onclick={() => (vue = 'graphique')}
         >
-          <lab-anssi-icone nom="pie-chart-2-fill" taille="sm"></lab-anssi-icone>
+          <Icone nom="pie-chart-2-fill" taille="sm" />
         </button>
         <button
           type="button"
@@ -101,7 +102,7 @@
           aria-pressed={vue === 'tableau'}
           onclick={() => (vue = 'tableau')}
         >
-          <lab-anssi-icone nom="table-line" taille="sm"></lab-anssi-icone>
+          <Icone nom="table-line" taille="sm" />
         </button>
       </div>
     {/if}

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Icone from '@ui/Icone.svelte';
+
   import { mailOuvert, tousLesMails } from './hameconnage.store';
   import PanneauActionsMail from './PanneauActionsMail.svelte';
 
@@ -10,7 +12,7 @@
 
 <aside>
   <div class="carte-score panneau">
-    <lab-anssi-icone nom="mail-open-line" taille="md"></lab-anssi-icone>
+    <Icone nom="mail-open-line" taille="md" />
     <p class="texte-article-lg">{`Emails traités\u00a0: ${nombreTotalMailRépondu} sur ${nombreTotalMails}`}</p>
   </div>
   {#if $mailOuvert}
@@ -43,14 +45,11 @@
     }
 
     .carte-score {
+      color: var(--artwork-major-blue-france);
       display: flex;
       gap: 0.75rem;
       p {
         color: var(--text-label-grey);
-      }
-
-      lab-anssi-icone {
-        color: var(--artwork-major-blue-france);
       }
     }
   }

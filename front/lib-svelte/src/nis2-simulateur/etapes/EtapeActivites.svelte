@@ -4,6 +4,7 @@
   import { clic } from '@directives/actions.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
   import Etapier from '@ui/Etapier.svelte';
+  import Icone from '@ui/Icone.svelte';
   import MiseEnExergue from '@ui/MiseEnExergue.svelte';
 
   import type { Activite } from '../../../../../back/src/metier/nis2-simulateur/Activite.definitions';
@@ -98,14 +99,15 @@
               surChangement={() => bascule(s, activite)}
             />
             {#if avecDescription}
-              <lab-anssi-icone
-                nom="information-line"
-                taille="sm"
+              <span
+                class="icone-activite"
                 use:clic={() => {
                   if (descriptionsVisibles.has(activite)) descriptionsVisibles.delete(activite);
                   else descriptionsVisibles.add(activite);
                 }}
-              ></lab-anssi-icone>
+              >
+                <Icone nom="information-line" taille="sm" />
+              </span>
             {/if}
           </div>
 
@@ -141,7 +143,7 @@
       justify-content: space-between;
       align-items: start;
 
-      lab-anssi-icone {
+      .icone-activite {
         cursor: pointer;
       }
     }
