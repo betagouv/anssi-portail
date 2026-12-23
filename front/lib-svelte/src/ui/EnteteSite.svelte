@@ -86,4 +86,27 @@
     align-items: center;
     gap: 0.5rem;
   }
+
+  :global {
+    body:has(.suite-cyber > .navigation button[aria-expanded='true']) {
+      #entete-site {
+        position: relative;
+        z-index: var(--suite-cyber-z-index, 1000);
+      }
+
+      @media (max-width: 992px) {
+        overflow: hidden;
+      }
+    }
+
+    #entete-site {
+      .suite-cyber .fr-link {
+        --underline-img: linear-gradient(0deg, currentColor, currentColor);
+      }
+
+      .fr-header__operator img {
+        height: 4rem;
+      }
+    }
+  }
 </style>

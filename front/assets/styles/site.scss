@@ -51,17 +51,6 @@ body {
   font-family: var(--fonts);
   color: var(--noir);
   margin: 0;
-
-  &:has(.suite-cyber > .navigation button[aria-expanded='true']) {
-    #entete-site {
-      position: relative;
-      z-index: var(--suite-cyber-z-index, 1000);
-    }
-
-    @media (max-width: 992px) {
-      overflow: hidden;
-    }
-  }
 }
 
 button {
@@ -97,14 +86,6 @@ a:where(:not(.fr-link, .fr-btn, .fr-connect, .fr-tabnav__link, .fr-footer a, .su
     outline-offset: 2px;
     border-style: none;
   }
-}
-
-.suite-cyber .fr-link {
-  --underline-img: linear-gradient(0deg, currentColor, currentColor);
-}
-
-#haut-de-page .fr-header__operator img {
-  height: 4rem;
 }
 
 .contenu-section {
