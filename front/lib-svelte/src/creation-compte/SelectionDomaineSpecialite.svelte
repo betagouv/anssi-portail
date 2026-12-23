@@ -40,8 +40,7 @@
     libelle=""
     aideSaisie="Sélectionner un domaine de spécialité"
     options={elementsSelectionnables}
-    valeurs={elementsSelectionnes}
-    surChangement={(valeurs) => (elementsSelectionnes = valeurs)}
+    bind:valeurs={elementsSelectionnes}
     {messageErreur}
     statut={enErreur ? 'error' : undefined}
   />
