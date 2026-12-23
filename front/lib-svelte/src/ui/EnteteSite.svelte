@@ -5,6 +5,7 @@
   import type { Component, ComponentProps, Snippet } from 'svelte';
 
   import BadgeAgentAnssi from '@badge-agent-anssi/BadgeAgentAnssi.svelte';
+  import { profilChargé, profilStore } from '@identification/profil.store.ts';
   import ZoneIdentification from '@identification/ZoneIdentification.svelte';
   import LienObservatoire from '@navigation/LienObservatoire.svelte';
   import Navigation from '@navigation/Navigation.svelte';
@@ -30,6 +31,8 @@
   const DsfrHeader = DsfrHeaderUiKit as unknown as Component<ComponentProps<typeof DsfrHeaderUiKit> & SnippetsEntete>;
 
   const { sansMenu = false, sansNavigation = false }: { sansMenu?: boolean; sansNavigation?: boolean } = $props();
+
+  const afficheNavigation = $derived(!sansNavigation && $profilChargé && !$profilStore);
 </script>
 
 <DsfrSkipLink
@@ -46,7 +49,7 @@
     hasToolLinks
     menuId="menu-burger-mobile"
     menuModalId="menu-principal-mobile"
-    hasNavigation={!sansNavigation}
+    hasNavigation={afficheNavigation}
     navigationId="menu-principal"
   >
     {#snippet headerbadge()}
@@ -71,7 +74,7 @@
       </div>
     {/snippet}
     {#snippet navigation()}
-      {#if !sansNavigation}
+      {#if afficheNavigation}
         <div id="navigation">
           <Navigation />
         </div>
