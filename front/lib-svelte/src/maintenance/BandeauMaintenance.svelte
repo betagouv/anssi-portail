@@ -10,7 +10,7 @@
 </script>
 
 {#if maintenanceEnPreparation}
-  <dsfr-container id="maintenance">
+  <div class="dsfr-container" id="maintenance">
     <div class="contenu-section">
       <p>
         <span class="prevision">
@@ -20,12 +20,12 @@
         <span>La plateforme sera inaccessible. Nous nous excusons pour la gêne occasionnée.</span>
       </p>
     </div>
-  </dsfr-container>
+  </div>
 {/if}
 
 <style lang="scss">
   #maintenance {
-    padding: 12px 0 !important;
+    padding-block: 12px;
     background-color: #ffe9e6;
     color: #b34000;
   }
