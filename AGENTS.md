@@ -60,7 +60,8 @@ Copy `.env.template` to `.env` and fill in:
 - Prek pre-commit hooks run `pnpm format`
 - **Always use `pnpm`, not `npm`** (enforced in preinstall script)
 - Use french diacritics in code (but not in filenames and URI)
-
+- Ne jamais ajouter de trailer `Co-Authored-By` ni de mention "Generated with X" dans les messages de commit ou de PR.
+ 
 ## Docker & Deployment
 
 Multi-stage build creates static site + compiled backend. See `Dockerfile` for:
