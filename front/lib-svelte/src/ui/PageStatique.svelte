@@ -21,13 +21,13 @@
   })}
 />
 <BandeauPage type="simple" theme="clair" {titre} {description} />
-<dsfr-container class="contenu-page-statique"><div class="contenu-section">{@render children()}</div></dsfr-container>
+<div class="dsfr-container contenu-page-statique"><div class="contenu-section">{@render children()}</div></div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
   .contenu-page-statique {
-    padding: 24px 0;
+    padding-block: 24px;
   }
 
   .contenu-section {

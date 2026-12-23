@@ -111,7 +111,7 @@
   {/snippet}
 </HerosRiche>
 
-<dsfr-container class="zone-formulaire cafe-creme">
+<div class="dsfr-container zone-formulaire cafe-creme">
   <div class="contenu-section">
     {#if !enSucces}
       <FormulaireDemandeAide
@@ -129,20 +129,20 @@
       Ce diagnostic proposé par l'État n'est pas adapté aux particuliers et aux entreprises mono-salariées.
     </p>
   </div>
-</dsfr-container>
-<dsfr-container class="zone-faq">
+</div>
+<div class="dsfr-container zone-faq">
   <div class="contenu-section">
     <h2 class="fr-h6">Questions les plus fréquentes</h2>
     <FoireAuxQuestions niveauTitre={3} />
   </div>
-</dsfr-container>
+</div>
 <Separateur />
-<dsfr-container>
+<div class="dsfr-container">
   <div class="contactez-nous">
     <p>Vous souhaitez intégrer notre demande de diagnostic cyber directement sur votre site&#8239;?&nbsp;</p>
     <Lien href="/integrer-webc" libelle="Découvrez comment l'intégrer" neutre />
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
@@ -156,7 +156,7 @@
   }
 
   .zone-formulaire {
-    padding: 0 0 48px 0;
+    padding-block: 0 48px;
     --fond: var(--controle-segmente-courant-fond);
     &.cafe-creme {
       --fond: var(--background-alt-brown-cafe-creme);
@@ -175,7 +175,7 @@
   }
 
   .zone-faq {
-    padding: 0 0 3rem 0;
+    padding-block: 0 3rem;
 
     .contenu-section {
       max-width: 792px;

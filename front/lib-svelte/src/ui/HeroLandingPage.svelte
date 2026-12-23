@@ -34,7 +34,7 @@
 </script>
 
 <div class={['section-hero', className]} class:avecFilAriane={!!segmentsFilAriane?.length}>
-  <dsfr-container>
+  <div class="dsfr-container">
     {#if segmentsFilAriane?.length}
       <FilAriane segments={segmentsFilAriane} />
     {/if}
@@ -80,7 +80,7 @@
         </div>
       {/if}
     </div>
-  </dsfr-container>
+  </div>
 </div>
 
 <style lang="scss">

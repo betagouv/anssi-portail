@@ -32,7 +32,7 @@
 />
 
 <!-- eslint-disable @typescript-eslint/no-unused-vars -->
-<dsfr-container class="niveaux">
+<div class="dsfr-container niveaux">
   <div class="contenu-section">
     <div class="selecteurs">
       {#each { length: COLONNES } as _, i (i)}
@@ -110,13 +110,13 @@
       </div>
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
   .niveaux {
-    padding: 0 0 48px;
+    padding-block: 0 48px;
   }
 
   .contenu-section {

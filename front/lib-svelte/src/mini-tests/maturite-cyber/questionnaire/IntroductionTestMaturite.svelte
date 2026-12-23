@@ -93,9 +93,9 @@
 
 {#if mode === 'autonome'}
   <div class="entete">
-    <dsfr-container>
+    <div class="dsfr-container">
       <EnteteAutonome {urlBase} />
-    </dsfr-container>
+    </div>
     {@render herosRiche()}
   </div>
 {:else}

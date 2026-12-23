@@ -15,7 +15,7 @@
   let { titre, explication, items, ancre, sourceIllustration, classeCss = '' }: Props = $props();
 </script>
 
-<dsfr-container id={ancre} class={`action ${classeCss}`}>
+<div id={ancre} class={`dsfr-container action ${classeCss}`}>
   <div class="contenu-action">
     <div class="description">
       <h2>{titre}</h2>
@@ -33,7 +33,7 @@
       </div>
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;

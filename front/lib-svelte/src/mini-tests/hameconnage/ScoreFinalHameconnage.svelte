@@ -30,9 +30,9 @@
 </script>
 
 {#if mode === 'autonome'}
-  <dsfr-container>
+  <div class="dsfr-container">
     <EnteteAutonome {urlBase} />
-  </dsfr-container>
+  </div>
 {/if}
 
 <RésultatMiniTest titrePage="Résultat du test de hameçonnage" promotionParcours="allégé" {mode} {urlBase}>
@@ -46,11 +46,11 @@
 </RésultatMiniTest>
 
 {#if mode !== 'autonome'}
-  <dsfr-container>
+  <div class="dsfr-container">
     <PartageTest
       cheminPartagé="/hameconnage/test"
       sujetMail="Hameçonnage&nbsp;: saurez-vous déjouer les mails piégés&#8239;?"
       typeDeRetour="hameconnage"
     />
-  </dsfr-container>
+  </div>
 {/if}

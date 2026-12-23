@@ -1,9 +1,9 @@
 <script lang="ts">
 </script>
 
-<dsfr-container class="separation">
+<div class="dsfr-container separation">
   <hr />
-</dsfr-container>
+</div>
 
 <style lang="scss">
   .separation {

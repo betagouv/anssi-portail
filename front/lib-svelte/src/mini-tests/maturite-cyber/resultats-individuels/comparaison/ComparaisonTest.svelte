@@ -95,7 +95,7 @@
 </script>
 
 {#if infosOrganisation}
-  <dsfr-container class="filtres">
+  <div class="dsfr-container filtres">
     <div class="contenu-section">
       <div class="description">
         <p>
@@ -139,10 +139,10 @@
         réalisés.
       </p>
     </div>
-  </dsfr-container>
+  </div>
 {/if}
 {#if serie.length > 0}
-  <dsfr-container class="repartition-organisations">
+  <div class="dsfr-container repartition-organisations">
     <div class="contenu-section">
       <h2>Répartition des organisations</h2>
       <div class="repartition-niveaux-maturite">
@@ -150,11 +150,11 @@
         <LegendeAnneau {serie} actif={libelleNiveauCourant} />
       </div>
     </div>
-  </dsfr-container>
-  <dsfr-container class="separator">
+  </div>
+  <div class="dsfr-container separator">
     <hr />
-  </dsfr-container>
-  <dsfr-container class="repartition-reponses">
+  </div>
+  <div class="dsfr-container repartition-reponses">
     <div class="contenu-section">
       <h2>Répartition des réponses</h2>
       <RadarMaturite series={seriesRadar} affichageReduit />
@@ -165,9 +165,9 @@
         à l’égard des enjeux cyber.
       </div>
     </div>
-  </dsfr-container>
+  </div>
 {:else}
-  <dsfr-container class="pas-assez-de-resultats">
+  <div class="dsfr-container pas-assez-de-resultats">
     <div class="contenu-section">
       <IllustrationDragonPasDeResultat petit />
       <h4>Pas de résultat 😔</h4>
@@ -176,7 +176,7 @@
       </p>
       <Bouton libelle="Réinitialiser les filtres" type="tertiaire" taille="md" surClic={reinitialiseLesFiltres} />
     </div>
-  </dsfr-container>
+  </div>
 {/if}
 
 <PartageTest cheminPartagé="/test-maturite" sujetMail="Test de maturité Cyber" typeDeRetour="test-maturité" />
@@ -215,7 +215,7 @@
   }
 
   .repartition-organisations {
-    padding: 32px 0 48px;
+    padding-block: 32px 48px;
 
     .contenu-section {
       display: flex;
@@ -236,7 +236,7 @@
   }
 
   .repartition-reponses {
-    padding: 48px 0;
+    padding-block: 48px;
 
     .contenu-section {
       display: flex;

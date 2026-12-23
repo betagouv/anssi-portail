@@ -180,9 +180,9 @@
     {@render filtres(true)}
   </FiltresMobile>
 
-  <dsfr-container class="barre-recherche-mobile">
+  <div class="dsfr-container barre-recherche-mobile">
     <ChampRecherche bind:recherche={$rechercheTextuelle} />
-  </dsfr-container>
+  </div>
 
   <div class="conteneur-controle-segmente">
     <ControleSegmente
@@ -200,7 +200,7 @@
     ></ControleSegmente>
   </div>
 
-  <dsfr-container class="contenu-catalogue">
+  <div class="dsfr-container contenu-catalogue">
     <EncartParcoursAllégé />
 
     {#if !$profilStore && idÉlémentSélectionné === 'guides'}
@@ -239,7 +239,7 @@
         </div>
       {/if}
     </div>
-  </dsfr-container>
+  </div>
 </div>
 
 <style lang="scss">
@@ -268,11 +268,11 @@
   }
 
   .contenu-catalogue {
-    padding: 32px 0 80px;
+    padding-block: 32px 80px;
   }
 
   .barre-recherche-mobile {
-    padding: 32px 0 0;
+    padding-block: 32px 0;
     box-sizing: border-box;
     @include a-partir-de(lg) {
       display: none;

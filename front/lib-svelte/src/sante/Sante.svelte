@@ -29,7 +29,7 @@
   });
 </script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <h1 class="fr-h2">Santé des guides</h1>
 
   <h2 class="fr-h3">Documents/images absents</h2>
@@ -37,10 +37,10 @@
 
   <h2 class="fr-h3">Ok</h2>
   <TableSanteGuides guides={guidesOk}></TableSanteGuides>
-</dsfr-container>
+</div>
 
 <style lang="scss">
-  dsfr-container {
+  .dsfr-container {
     padding-top: 48px;
     padding-bottom: 48px;
   }

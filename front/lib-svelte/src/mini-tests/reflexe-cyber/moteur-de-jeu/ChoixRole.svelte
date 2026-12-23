@@ -69,7 +69,7 @@
   };
 </script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="entete">
     <h2 class="fr-h2">Sélectionnez un rôle</h2>
     <p class="fr-text--lg">Les choix seront adaptés selon le rôle sélectionné.</p>
@@ -130,12 +130,12 @@
     <Bouton libelle="Précédent" type="secondaire" taille="lg" surClic={surÉtapePrécédente} />
     <Bouton libelle="Suivant" taille="lg" desactive={!rôleSélectionné} surClic={surÉtapeSuivante} />
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../../../assets/styles/responsive' as *;
 
-  dsfr-container {
+  .dsfr-container {
     padding-block: 1.5rem 4.5rem;
   }
 

@@ -32,9 +32,9 @@
 </script>
 
 {#if mode === 'autonome'}
-  <dsfr-container>
+  <div class="dsfr-container">
     <EnteteAutonome {urlBase} />
-  </dsfr-container>
+  </div>
 {/if}
 
 <RésultatMiniTest titrePage="Résultat du test Vrai / faux" promotionParcours="allégé" {mode} {urlBase}>
@@ -42,11 +42,11 @@
 </RésultatMiniTest>
 
 {#if mode !== 'autonome'}
-  <dsfr-container>
+  <div class="dsfr-container">
     <PartageTest
       cheminPartagé="/vrai-faux/quiz"
       sujetMail="Cyber­attaques&nbsp;: saurez-vous démêler le vrai du faux&#8239;?"
       typeDeRetour="vrai-faux"
     />
-  </dsfr-container>
+  </div>
 {/if}

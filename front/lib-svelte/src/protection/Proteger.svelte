@@ -16,21 +16,21 @@
     {/snippet}
   </EncartPromotionParcoursBasique>
 </div>
-<dsfr-container class="contenu-encart-cyberdepart">
+<div class="dsfr-container contenu-encart-cyberdepart">
   <p>
     <b>Vous préférez échanger avec un Aidant cyber&#8239;?</b> Le diagnostic cyberdépart vous permet de bénéficier d’un
     accompagnement gratuit d’1 heure avec un Aidant cyber bénévole, à distance ou dans vos locaux. Retrouvez votre plan
     d’action sur MesServicesCyber.
     <Lien libelle="Demander un accompagnement gratuit" neutre href="/cyberdepart/diagnostic-gratuit" />
   </p>
-</dsfr-container>
-<dsfr-container class="interlocuteurs-avec-parcours-securisation">
+</div>
+<div class="dsfr-container interlocuteurs-avec-parcours-securisation">
   <CarrouselDesInterlocuteurs />
-</dsfr-container>
+</div>
 
-<dsfr-container class="equipe-biz-dev">
+<div class="dsfr-container equipe-biz-dev">
   <EquipeBizDev />
-</dsfr-container>
+</div>
 
 <style lang="scss">
   .contenu-encart-parcours-basique {
@@ -38,12 +38,12 @@
   }
 
   .contenu-encart-cyberdepart {
-    padding: 48px 0;
+    padding-block: 48px;
     background-color: var(--background-default-grey);
   }
 
   .interlocuteurs-avec-parcours-securisation {
-    padding: 72px 0 24px;
+    padding-block: 72px 24px;
     background-color: var(--blue-france-850-200);
   }
 

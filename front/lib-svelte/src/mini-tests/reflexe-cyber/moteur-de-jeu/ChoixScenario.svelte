@@ -43,7 +43,7 @@
 </script>
 
 <section class="choix-scenario">
-  <dsfr-container>
+  <div class="dsfr-container">
     <div class="entete">
       <h2 class="fr-h2">Choisissez un scénario</h2>
       <p class="fr-text--lg">Chaque événement sera différent selon le scénario sélectionné.</p>
@@ -89,7 +89,7 @@
         ></Bouton>
       </div>
     </div>
-  </dsfr-container>
+  </div>
 </section>
 
 <style lang="scss">
@@ -98,7 +98,7 @@
   $espacement-cartes: 1.5rem;
   $largeur-minimale-sans-carrousel: $nombre-cartes * $largeur-carte + ($nombre-cartes - 1) * $espacement-cartes;
 
-  dsfr-container {
+  .dsfr-container {
     padding-block: 1.5rem 4.5rem;
   }
 

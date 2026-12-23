@@ -30,7 +30,7 @@
   };
 </script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <h1 class="seo-only">Gestion des guides</h1>
   {#if peutGererLesGuides}
     <div class="guide">
@@ -42,7 +42,7 @@
   {:else}
     <p>Vous n'avez pas les droits nécessaires à cette opération</p>
   {/if}
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/grille' as *;

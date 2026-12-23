@@ -7,7 +7,7 @@
   const { children, alternative }: { children: Snippet; alternative: Snippet } = $props();
 </script>
 
-<dsfr-container class="connexion">
+<div class="dsfr-container connexion">
   <div class="contenu-section">
     <div class="contenu-principal">
       {@render children()}
@@ -18,14 +18,14 @@
       <IllustrationConnexionInscription />
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
   .connexion {
     text-align: center;
-    padding: 2rem 0;
+    padding-block: 2rem;
   }
 
   .contenu-section {

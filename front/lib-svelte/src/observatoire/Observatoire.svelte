@@ -63,17 +63,17 @@
 <Seo donnéesStructurées={() => ({ type: 'WebPage' })} />
 
 <header class="bandeau">
-  <dsfr-container>
+  <div class="dsfr-container">
     <h1>Les données de la cyber&shy;sécurité des organisations</h1>
     <p class="chapo">La menace, la maturité et l’engagement des organisations françaises dans leur sécurisation.</p>
     <p class="mention">
       Les données sont issues des usages de MesServicesCyber, de MonServiceSécurisé et du Panorama de la menace 2025.
     </p>
-  </dsfr-container>
+  </div>
 </header>
 
 <div class="contenu">
-  <dsfr-container>
+  <div class="dsfr-container">
     <NavigationTertiaire liens={onglets} bind:lienActif={ongletActif} />
 
     {#if ongletActif === '#menace-cyber'}
@@ -89,7 +89,7 @@
     {:else if ongletActif === '#projets'}
       <OngletProjets données={données?.projets} {enErreur} />
     {/if}
-  </dsfr-container>
+  </div>
 </div>
 
 <style lang="scss">

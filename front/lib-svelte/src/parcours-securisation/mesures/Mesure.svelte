@@ -70,7 +70,7 @@
 </script>
 
 {#await chargeMesure()}
-  <dsfr-container>Chargement... </dsfr-container>
+  <div class="dsfr-container">Chargement...</div>
 {:then}
   {#if mesure}
     <Heros
@@ -83,7 +83,7 @@
       {propriétésFilAriane}
     />
 
-    <dsfr-container bind:this={divConteneur}>
+    <div class="dsfr-container" bind:this={divConteneur}>
       <div class="article">
         <div class="prise-en-compte">
           <PriseEnCompteMesure {mesure} />
@@ -175,7 +175,7 @@
           </div>
         </div>
       </div>
-    </dsfr-container>
+    </div>
     <InterlocuteursParcoursSecurisation />
     <RetourUtilisateurSurParcours />
   {/if}
@@ -191,7 +191,7 @@
     box-sizing: border-box;
   }
 
-  dsfr-container {
+  .dsfr-container {
     padding-block: 2rem 3.5rem;
 
     @include a-partir-de(md) {

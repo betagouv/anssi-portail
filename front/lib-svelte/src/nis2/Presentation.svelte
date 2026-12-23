@@ -11,7 +11,7 @@
   };
 </script>
 
-<dsfr-container id="presentation">
+<div class="dsfr-container" id="presentation">
   <div class="introduction">
     <h2>Qu’est-ce que NIS&nbsp;2&#8239;?</h2>
     <p>
@@ -35,11 +35,11 @@
       <Lien href="/nis2#exigences" libelle="Consulter les exigences applicables à NIS 2" surClic={retourEnHautDePage} />
     </div>
   </div>
-</dsfr-container>
+</div>
 
-<dsfr-container class="marelle">
+<div class="dsfr-container marelle">
   <Marelle />
-</dsfr-container>
+</div>
 
 <div class="contenu-encart-parcours-securisation">
   <EncartPromotionParcoursComplet

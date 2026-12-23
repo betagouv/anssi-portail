@@ -58,7 +58,7 @@
   });
 </script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <lab-anssi-fonctionnalites
     {titre}
     {description}
@@ -115,7 +115,7 @@
       />
     </div>
   </lab-anssi-fonctionnalites>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive.scss' as *;

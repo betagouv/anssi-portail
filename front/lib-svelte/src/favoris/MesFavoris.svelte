@@ -29,7 +29,7 @@
   propriétésFilAriane={{ feuille: 'Favoris' }}
 />
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="favoris">
     {#if $itemsCatalogueEnFavori.length === 0}
       <div class="contenu-sans-favoris">
@@ -48,13 +48,13 @@
       <ContenuFavoris avecBoutonFavori itemsEnFavori={$itemsCatalogueEnFavori} />
     {/if}
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
-  dsfr-container {
-    padding: 16px 0;
+  .dsfr-container {
+    padding-block: 16px;
   }
 
   .favoris {

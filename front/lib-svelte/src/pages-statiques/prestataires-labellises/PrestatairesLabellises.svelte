@@ -29,7 +29,7 @@
   description="Votre organisation a déjà mis en œuvre des premières actions pour renforcer sa cyber&shy;sécurité et souhaite approfondir la démarche engagée&#8239;? Découvrez des services et ressources sélectionnés par l’ANSSI pour vous aider."
 />
 
-<dsfr-container class="prestataires-labellises">
+<div class="dsfr-container prestataires-labellises">
   <div class="contenu-section">
     {#each prestataires as { name, url, description, domaine } (name)}
       <DsfrCard
@@ -46,13 +46,13 @@
       />
     {/each}
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../../assets/styles/responsive' as *;
 
   .prestataires-labellises {
-    padding: 48px 0 72px;
+    padding-block: 48px 72px;
   }
 
   .contenu-section {

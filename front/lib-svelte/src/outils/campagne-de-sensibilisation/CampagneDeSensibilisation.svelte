@@ -55,7 +55,7 @@
   {/snippet}
 </HerosRiche>
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="encart">
     <div class="section-gauche">
       <h2 class="fr-h5">6 affiches prêtes à imprimer et des courriels prêts à copier</h2>
@@ -111,12 +111,12 @@
   </RetourUtilisateurSurContenu>
 
   <ModaleAperçu bind:aperçuEnCours></ModaleAperçu>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../../assets/styles/responsive' as *;
 
-  dsfr-container {
+  .dsfr-container {
     padding-bottom: 3.5rem;
 
     .encart {

@@ -42,15 +42,15 @@
 </script>
 
 {#if résultatTestSelectionné}
-  <dsfr-container class="section-retour-historique">
+  <div class="dsfr-container section-retour-historique">
     <Lien href="/ma-maturite#historique" libelle="Retour" icone="arrow-go-back-line" />
-  </dsfr-container>
+  </div>
   <ResultatsMonOrganisation
     dateRealisation={new Date(résultatTestSelectionné.dateRealisation)}
     idNiveau={résultatTestSelectionné.niveau}
   />
 {:else}
-  <dsfr-container>
+  <div class="dsfr-container">
     <h2>Historique de votre maturité cyber</h2>
 
     {#each années as année (année)}
@@ -63,13 +63,13 @@
         </div>
       </div>
     {/each}
-  </dsfr-container>
+  </div>
 {/if}
 
 <style lang="scss">
   @use '../../../../../../assets/styles/responsive' as *;
 
-  dsfr-container {
+  .dsfr-container {
     margin-top: 2rem;
     padding-bottom: 72px;
   }

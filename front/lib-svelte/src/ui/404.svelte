@@ -2,7 +2,7 @@
   import Lien from './Lien.svelte';
 </script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="contenu-section">
     <h1 class="fr-h2">Oups&#8239;! Cette page est introuvable.</h1>
     <p class="texte-chapo-xl">Nous sommes désolés, la page que vous recherchez n'existe pas.</p>
@@ -13,12 +13,12 @@
       <img src="/assets/images/erreur-404.svg" alt="" />
     </picture>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
-  dsfr-container {
+  .dsfr-container {
     .contenu-section {
       margin: 6rem 0;
 
@@ -45,7 +45,7 @@
   }
 
   @include a-partir-de(lg) {
-    dsfr-container {
+    .dsfr-container {
       .contenu-section {
         display: grid;
         grid-template-columns: repeat(2, 1fr);

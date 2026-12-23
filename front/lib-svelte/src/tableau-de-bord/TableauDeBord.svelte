@@ -1,6 +1,4 @@
 <script lang="ts">
-  import DsfrContainer from '@lab-anssi/ui-kit/dsfr/DsfrContainer.svelte';
-
   import { profilStore } from '@identification/profil.store';
   import LienHautDePage from '@ui/LienHautDePage.svelte';
 
@@ -13,7 +11,7 @@
 </script>
 
 <div class="conteneur-externe">
-  <DsfrContainer>
+  <div class="dsfr-container">
     <div class="conteneur-interne">
       <h1>Bonjour {$profilStore?.prenom},</h1>
 
@@ -31,7 +29,7 @@
 
       <LienHautDePage />
     </div>
-  </DsfrContainer>
+  </div>
 </div>
 
 <style lang="scss">

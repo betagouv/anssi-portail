@@ -167,7 +167,7 @@
 {#if afficheResultats}
   <ResultatsTestMaturite {idNiveau} {mode} {urlBase} />
 {:else if introFaite}
-  <dsfr-container class="test-maturite">
+  <div class="dsfr-container test-maturite">
     {#if mode === 'autonome'}
       <EnteteAutonome {urlBase} />
     {:else}
@@ -270,7 +270,7 @@
         />
       </div>
     </div>
-  </dsfr-container>
+  </div>
 {:else}
   <IntroductionTestMaturite bind:introFaite {mode} {urlBase} {propriétésFilAriane} />
 {/if}
@@ -280,11 +280,11 @@
 
   .test-maturite {
     @include a-partir-de(lg) {
-      padding: 24px 0;
+      padding-block: 24px;
     }
 
     @include a-partir-de(xl) {
-      padding: 48px 0;
+      padding-block: 48px;
     }
 
     h2 {

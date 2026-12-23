@@ -206,7 +206,7 @@
       />
     {/if}
 
-    <dsfr-container class="corps">
+    <div class="dsfr-container corps">
       <div class="contenu-section">
         {#if entreesMenuFinancement}
           <MenuFinancement
@@ -252,15 +252,15 @@
           </p>
         </div>
       </div>
-    </dsfr-container>
+    </div>
   {/if}
 </div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
-  dsfr-container {
-    padding: 0 0 40px;
+  .dsfr-container {
+    padding-block: 0 40px;
   }
 
   .badges {
@@ -274,7 +274,7 @@
   }
 
   .corps {
-    padding: 3rem 0 4.5rem;
+    padding-block: 3rem 4.5rem;
 
     .contenu-section {
       display: flex;

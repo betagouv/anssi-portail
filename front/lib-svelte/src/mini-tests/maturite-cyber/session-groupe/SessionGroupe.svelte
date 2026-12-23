@@ -74,7 +74,7 @@
   {propriétésFilAriane}
 />
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="contenu-section">
     <div class="bloc-role organisateur">
       <div class="role">Organisateur</div>
@@ -122,7 +122,7 @@
       </Formulaire>
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../../../assets/styles/responsive' as *;

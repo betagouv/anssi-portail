@@ -8,7 +8,7 @@
   import Lien from '../ui/Lien.svelte';
 </script>
 
-<dsfr-container>
+<div class="dsfr-container">
   <FilAriane segments={fabriqueFilAriane({ feuille: 'Newsletter MesServicesCyber' })} />
 
   <div class="formulaire">
@@ -25,7 +25,7 @@
       <Lien libelle="Accéder à la page d’accueil" href="/" apparence="bouton" type="secondaire" />
     </div>
   </div>
-</dsfr-container>
+</div>
 
 <PopoverLienVersParcoursAllégé />
 
@@ -37,8 +37,8 @@
     align-self: center;
   }
 
-  dsfr-container {
-    padding: 1rem 0 3rem;
+  .dsfr-container {
+    padding-block: 1rem 3rem;
   }
 
   .formulaire {

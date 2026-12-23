@@ -42,7 +42,7 @@
   theme="clair"
   titre="Conseils cyber"
 />
-<dsfr-container>
+<div class="dsfr-container">
   <div class="grille">
     {#each résumés as résumé (résumé.slug)}
       <dsfr-card
@@ -61,7 +61,7 @@
       </dsfr-card>
     {/each}
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;

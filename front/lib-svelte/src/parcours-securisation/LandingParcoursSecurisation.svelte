@@ -116,13 +116,13 @@
   </HeroLandingPage>
 
   <div class="section-tuiles">
-    <dsfr-container class="conteneur-tuiles">
+    <div class="dsfr-container conteneur-tuiles">
       <lab-anssi-carrousel-tuiles>
         <Tuile titre="Gratuit" taille="sm" niveauTitre={2} sansLien />
         <Tuile titre="Conçu par l'agence cyber de l'État" taille="sm" niveauTitre={2} sansLien />
         <Tuile titre="100% en ligne" taille="sm" niveauTitre={2} sansLien />
       </lab-anssi-carrousel-tuiles>
-    </dsfr-container>
+    </div>
   </div>
 </div>
 
@@ -138,7 +138,7 @@
 </section>
 
 <section class="section-diagnostic">
-  <dsfr-container>
+  <div class="dsfr-container">
     <BlocDiagnostic
       titre="Vous préférez échanger avec un Aidant cyber&#8239;?"
       labelBouton="Demander un accompagnement gratuit"
@@ -155,7 +155,7 @@
         </ul>
       {/snippet}
     </BlocDiagnostic>
-  </dsfr-container>
+  </div>
 </section>
 
 <section class="section-parcours-complet">
@@ -170,7 +170,7 @@
 </section>
 
 <section class="section-pied-de-page">
-  <dsfr-container>
+  <div class="dsfr-container">
     <p class="lien-test-maturite">
       <img class="icone-fleche" src="/assets/images/icone-fleche-droite-cercle-plein.svg" alt="" />
       <span>
@@ -184,7 +184,7 @@
 
     <hr class="separateur" />
     <LienHautDePage />
-  </dsfr-container>
+  </div>
 </section>
 
 <style lang="scss">

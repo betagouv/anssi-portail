@@ -33,9 +33,9 @@
 </script>
 
 {#if mode === 'autonome'}
-  <dsfr-container>
+  <div class="dsfr-container">
     <EnteteAutonome {urlBase} />
-  </dsfr-container>
+  </div>
 {/if}
 
 <RésultatMiniTest titrePage="Résultat du test Réflexes cyber" promotionParcours="allégé" {mode} {urlBase}>
@@ -43,11 +43,11 @@
 </RésultatMiniTest>
 
 {#if mode !== 'autonome'}
-  <dsfr-container>
+  <div class="dsfr-container">
     <PartageTest
       cheminPartagé="/reflexes-cyber-en-ligne/parcours"
       sujetMail="Comment réagirez-vous en cas de cyberattaque&#8239;?"
       typeDeRetour="reflexes-cyber"
     />
-  </dsfr-container>
+  </div>
 {/if}

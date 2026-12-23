@@ -134,7 +134,7 @@
   </FiltresMobile>
 {/if}
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="contenu-section">
     {#if !$profilStore}
       <FiltresBureau filtreActif={false}>
@@ -181,7 +181,7 @@
       </div>
     {/if}
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
@@ -191,8 +191,8 @@
     box-sizing: border-box;
   }
 
-  dsfr-container {
-    padding: 48px 0 72px;
+  .dsfr-container {
+    padding-block: 48px 72px;
 
     .contenu-section {
       display: flex;
