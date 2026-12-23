@@ -49,7 +49,7 @@
   titre="Intégrer nos dispositifs"
 />
 
-<dsfr-container>
+<div class="dsfr-container">
   <div class="accordeons">
     <Accordeon niveauTitre={2} libelle={libellésDispositifs[0]}>
       <SectionWebCAccordeon
@@ -115,15 +115,13 @@
     <p>Vous rencontrez des difficultés&#8239;?&nbsp;</p>
     <Lien href="https://aide.messervices.cyber.gouv.fr/fr/?chat=ouvert" libelle="contactez-nous" />
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
   @use '../../../assets/styles/grille' as *;
-  dsfr-container {
-    display: flex;
-    flex-direction: column;
-    padding: 3rem 0;
+  .dsfr-container {
+    padding-block: 3rem;
 
     .accordeons {
       margin-inline: auto;
