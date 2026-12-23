@@ -30,9 +30,10 @@
   >;
   const DsfrHeader = DsfrHeaderUiKit as unknown as Component<ComponentProps<typeof DsfrHeaderUiKit> & SnippetsEntete>;
 
-  const { sansMenu = false }: { sansMenu?: boolean } = $props();
+  const { sansMenu = false, utilisateurConnecté = false }: { sansMenu?: boolean; utilisateurConnecté?: boolean } =
+    $props();
 
-  const afficheNavigation = $derived($profilChargé && !$profilStore);
+  const afficheNavigation = $derived($profilChargé ? !$profilStore : !utilisateurConnecté);
 </script>
 
 <DsfrSkipLink
