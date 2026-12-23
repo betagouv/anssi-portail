@@ -100,16 +100,18 @@
       </dsfr-container>
     {/if}
   {:else}
-    {#if estServeur}
-      <article class="contenu fr-container fr-py-6w">
-        <div class="contenu">
-          <!-- eslint-disable-next-line svelte/no-at-html-tags-->
-          {@html article.contenu}
-        </div>
-      </article>
-    {:else}
-      <PageCrisp tableDesMatieres={tableDesMatières} contenu={article.contenu} />
-    {/if}
+    <div class="article-avec-sommaire">
+      {#if estServeur}
+        <article class="contenu fr-container fr-py-6w">
+          <div class="contenu">
+            <!-- eslint-disable-next-line svelte/no-at-html-tags-->
+            {@html article.contenu}
+          </div>
+        </article>
+      {:else}
+        <PageCrisp tableDesMatieres={tableDesMatières} contenu={article.contenu} />
+      {/if}
+    </div>
   {/if}
 {/if}
 
@@ -191,5 +193,9 @@
         }
       }
     }
+  }
+
+  .article-avec-sommaire :global(.contenu a:not(.telechargement)) {
+    display: inline;
   }
 </style>
