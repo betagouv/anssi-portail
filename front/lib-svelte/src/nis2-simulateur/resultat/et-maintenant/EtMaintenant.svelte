@@ -10,7 +10,7 @@
   const { niveauDeRégulation }: Props = $props();
 </script>
 
-<dsfr-container class="fond-cafe-creme">
+<div class="dsfr-container fond-cafe-creme">
   <div class="et-maintenant" class:regule={niveauDeRégulation === 'Regule'}>
     <h2>Et <span class="point-interrogation">maintenant&#8239;?</span></h2>
     {#if niveauDeRégulation === 'Regule'}
@@ -19,17 +19,19 @@
       <ContenuNonRégulé />
     {/if}
   </div>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../../../assets/styles/responsive' as *;
   @use '../../../../../assets/styles/grille' as *;
 
-  dsfr-container {
-    display: block;
+  .dsfr-container {
     width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
+    margin-inline: calc(50% - 50vw);
+
+    @media (min-width: 78em) {
+      padding-inline: max(1.5rem, calc((100vw - 75rem) / 2));
+    }
   }
 
   .et-maintenant {
