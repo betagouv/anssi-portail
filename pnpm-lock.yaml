@@ -282,7 +282,7 @@ importers:
     dependencies:
       '@11ty/gray-matter':
         specifier: ^3.0.0
-        version: 3.0.0
+        version: 3.1.0
       '@anssi-portail/axios':
         specifier: workspace:^
         version: link:../axios
@@ -811,8 +811,8 @@ importers:
 
 packages:
 
-  '@11ty/gray-matter@3.0.0':
-    resolution: {integrity: sha512-mi6KB36DZCpCfCb9XP3NtDDNXe1N0jKtuFj9mTCZNy5H7vTabODyMgFmmOiGIGJKt+i8mJqEb/REtK+JTEzlpQ==}
+  '@11ty/gray-matter@3.1.0':
+    resolution: {integrity: sha512-bSXmN9squ0DwWviJkFCSb3uKFYD062OpK/zKqy8ud4VqW1GDvYyQtzoSt1QCs/YPPRHCjuBjLFUiKTGLtWUZkw==}
     engines: {node: '>=11'}
 
   '@aws-sdk/checksums@3.1002.10':
@@ -3744,8 +3744,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@5.5.0:
-    resolution: {integrity: sha512-paNr4LFIFPjeeSmwNYdrb8FafLLG/Cr2Af3GjbsHJ5CxIjH4r0c2emlmRdAtpPAieP1gRVzk6buBbVP5gBMGAg==}
+  js-yaml@5.6.0:
+    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
     hasBin: true
 
   jsdom@31.3.0:
@@ -5391,9 +5391,9 @@ packages:
 
 snapshots:
 
-  '@11ty/gray-matter@3.0.0':
+  '@11ty/gray-matter@3.1.0':
     dependencies:
-      js-yaml: 5.5.0
+      js-yaml: 5.6.0
       section-matter: 1.0.0
 
   '@aws-sdk/checksums@3.1002.10':
@@ -8110,7 +8110,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@5.5.0:
+  js-yaml@5.6.0:
     dependencies:
       argparse: 3.0.4
 
