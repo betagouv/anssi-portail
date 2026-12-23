@@ -73,7 +73,7 @@ export default defineConfig(({ command, mode }) => {
         name: 'styles-portail',
         apply: 'build',
         buildStart() {
-          for (const nom of ['dsfr', 'site', 'fonts']) {
+          for (const nom of ['site', 'fonts']) {
             const résultat = compile(path.join(racineDuDepot, 'front/assets/styles', nom + '.scss'));
             for (const fichier of résultat.loadedUrls) this.addWatchFile(fileURLToPath(fichier));
             this.emitFile({ type: 'asset', fileName: 'styles/' + nom + '.css', source: résultat.css });
