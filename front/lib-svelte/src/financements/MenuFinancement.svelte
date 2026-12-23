@@ -1,4 +1,6 @@
 <script lang="ts">
+  import SommaireMobile from '@ui/SommaireMobile.svelte';
+
   interface Props {
     dictionnaireAncreLibelle: Record<string, string>;
     mode: 'desktop' | 'mobile';
@@ -6,34 +8,19 @@
   }
 
   let { dictionnaireAncreLibelle, mode, tags = [] }: Props = $props();
-  let detailsElement: HTMLDetailsElement | undefined = $state();
-
-  const fermeSommaire = () => {
-    if (detailsElement) {
-      detailsElement.open = false;
-    }
-  };
+  let ouvert = $state(false);
 </script>
 
 {#if mode === 'mobile'}
-  <div class="sommaire sommaire-replie">
-    <details bind:this={detailsElement}>
-      <summary>
-        <div class="entete-filtres">
-          <img class="menu" src="/assets/images/icone-menu-lateral.svg" width="16" height="16" alt="" />
-          <span id="section-active" class="titre-menu">Objectifs</span>
-          <img class="chevron" src="/assets/images/icone-chevron-bas.svg" width="16" height="16" alt="" />
-        </div>
-      </summary>
-      <ul>
-        {#each Object.entries(dictionnaireAncreLibelle) as [ancre, libelle] (ancre)}
-          <li>
-            <a href={`#${ancre}`} onclick={fermeSommaire}>{libelle}</a>
-          </li>
-        {/each}
-      </ul>
-    </details>
-  </div>
+  <SommaireMobile titre="Objectifs" idTitre="section-active" accentué bind:ouvert>
+    <ul class="liens-mobile">
+      {#each Object.entries(dictionnaireAncreLibelle) as [ancre, libelle] (ancre)}
+        <li>
+          <a href={`#${ancre}`} onclick={() => (ouvert = false)}>{libelle}</a>
+        </li>
+      {/each}
+    </ul>
+  </SommaireMobile>
 {:else}
   <div class="sommaire sommaire-deplie">
     <ul>
@@ -57,93 +44,37 @@
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
 
-  .sommaire-replie {
+  ul {
+    list-style-type: none;
+    margin: 0;
     padding: 0;
-    border-top: 1px solid var(--border-default-grey);
-    border-bottom: 1px solid var(--border-default-grey);
-    background: white;
-    position: sticky;
-    top: 0;
-    z-index: calc(var(--ground) + 751);
-    box-sizing: border-box;
+  }
 
-    @include a-partir-de(lg) {
-      display: none;
+  a {
+    text-decoration: none;
+    display: inline-block;
+    border-bottom: none;
+    border-left: 2px solid transparent;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+  }
+
+  li:global(.actif) a {
+    color: var(--sommaire-actif-couleur);
+    border-left-color: var(--sommaire-actif-indicateur-couleur);
+  }
+
+  .liens-mobile {
+    padding: 16px;
+
+    li {
+      border-bottom: 1px solid var(--border-default-grey);
+      padding-block: 12px;
     }
 
-    &:has(details[open]) {
-      position: fixed;
-      top: 0;
-      height: 100vh;
-      width: 100%;
-      overflow: auto;
-    }
-
-    details {
-      .entete-filtres {
-        padding: 12px 16px;
-        background: white;
-        color: var(--sommaire-actif-couleur);
-        font-size: 1rem;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 1.5rem;
-      }
-
-      ul {
-        list-style-type: none;
-        margin: 0;
-        padding: 16px;
-
-        li {
-          border-bottom: 1px solid var(--border-default-grey);
-          padding-top: 12px;
-          padding-bottom: 12px;
-
-          a {
-            text-decoration: none;
-            padding-left: 14px;
-            display: inline-block;
-            border-bottom: none;
-            font-size: 1rem;
-            font-weight: 700;
-            line-height: 1.5rem;
-          }
-        }
-      }
-
-      &[open] {
-        summary {
-          .entete-filtres {
-            background: var(--sommaire-mobile-fond);
-
-            :global(.chevron) {
-              transform: rotate(180deg);
-            }
-          }
-        }
-      }
-
-      summary {
-        list-style: none;
-        &::marker {
-          content: '';
-        }
-
-        &::-webkit-details-marker {
-          display: none;
-        }
-
-        .entete-filtres {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-        }
-      }
-
-      .titre-menu {
-        flex-grow: 1;
-      }
+    a {
+      padding-left: 14px;
     }
   }
 
@@ -161,30 +92,19 @@
     }
 
     ul {
-      list-style-type: none;
-      padding: 0;
-      margin: 0 0 40px;
+      margin-bottom: 40px;
+    }
 
-      li {
-        a {
-          width: 100%;
-          border-bottom: none;
-          text-decoration: none;
-          padding: 12px 8px;
-          display: inline-block;
-          font-size: 1rem;
-          font-style: normal;
-          font-weight: 700;
-          line-height: 1.5rem;
+    a {
+      width: 100%;
+      padding: 12px 8px;
 
-          &:hover {
-            background: rgb(0, 0, 0, 4%);
-          }
+      &:hover {
+        background: rgb(0, 0, 0, 4%);
+      }
 
-          &:active {
-            background: rgb(0, 0, 0, 8%);
-          }
-        }
+      &:active {
+        background: rgb(0, 0, 0, 8%);
       }
     }
 
@@ -204,17 +124,6 @@
       align-self: stretch;
       flex-wrap: wrap;
       gap: 8px;
-    }
-  }
-
-  :global .sommaire ul li {
-    a {
-      border-left: 2px solid transparent;
-    }
-
-    &.actif a {
-      color: var(--sommaire-actif-couleur);
-      border-left-color: var(--sommaire-actif-indicateur-couleur);
     }
   }
 </style>
