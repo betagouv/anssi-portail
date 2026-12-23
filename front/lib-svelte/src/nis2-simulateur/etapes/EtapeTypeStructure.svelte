@@ -1,4 +1,6 @@
 <script lang="ts">
+  import MiseEnExergue from '@ui/MiseEnExergue.svelte';
+
   import type { TypeStructure } from '../../../../../back/src/metier/nis2-simulateur/ChampsSimulateur.definitions';
   import Etape from './Etape.svelte';
   import PrecedentSuivant from './PrecedentSuivant.svelte';
@@ -47,11 +49,11 @@
     onvaluechanged={choisis}
   ></dsfr-radios-group>
 
-  <dsfr-highlight
-    text="Le test est dans un premier temps focalisé sur les entreprises
+  <MiseEnExergue
+    texte="Le test est dans un premier temps focalisé sur les entreprises
             privées ou publiques. Il sera par la suite disponible pour les
             administrations publiques."
-  ></dsfr-highlight>
+  />
 
   <PrecedentSuivant message="Sélectionnez une réponse" onsuivant={valide} suivantdisabled={reponse === undefined} />
 </Etape>

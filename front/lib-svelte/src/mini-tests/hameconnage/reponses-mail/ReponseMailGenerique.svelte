@@ -1,6 +1,8 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
+  import MiseEnExergue from '@ui/MiseEnExergue.svelte';
+
   type Props = {
     estLégitime?: boolean;
     résumé?: string;
@@ -19,7 +21,7 @@
 </ul>
 
 {#if résumé}
-  <dsfr-highlight size="lg" text={résumé}></dsfr-highlight>
+  <MiseEnExergue taille="lg" texte={résumé} />
 {/if}
 
 <style lang="scss">
