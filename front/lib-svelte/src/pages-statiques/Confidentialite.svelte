@@ -428,4 +428,8 @@
       }
     }
   }
+
+  address {
+    font-style: normal;
+  }
 </style>
