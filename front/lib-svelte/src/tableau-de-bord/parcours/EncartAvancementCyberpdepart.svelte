@@ -3,7 +3,6 @@
   import axios from 'axios';
   import { onMount } from 'svelte';
 
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import { profilStore } from '@identification/profil.store';
   import AnneauProgression from '@parcours-securisation/AnneauProgression.svelte';
   import CarteMesure from '@parcours-securisation/CarteMesure.svelte';
@@ -11,6 +10,7 @@
   import BoutonPartageBadgeCyberdepart from '@parcours-securisation/module-cyberdepart/BoutonPartageBadgeCyberdepart.svelte';
   import BoutonTelechargementVisuels from '@parcours-securisation/module-cyberdepart/BoutonTelechargementVisuels.svelte';
   import type { ModuleRéponseApi } from '@parcours-securisation/moduleReponseApi';
+  import GroupeDeTags from '@ui/GroupeDeTags.svelte';
   import Lien from '@ui/Lien.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
   import { détecteMédia, requêteMédiaÀPartirDeSm } from '@utils/rendu.svelte';
@@ -44,11 +44,10 @@
   const nomLogo = $derived(cibleAtteinte ? 'logo-cyberdepart.svg' : 'logo-cyberdepart-transparent.svg');
 
   const tagsBascule = [
-    { label: '46 nouvelles mesures', id: '46-nouvelles-mesures' },
-    { label: '5 nouveaux modules', id: '5-nouveaux-modules' },
+    { label: '46 nouvelles mesures' },
+    { label: '5 nouveaux modules' },
     {
       label: 'Basé sur ReCyF',
-      id: 'base-sur-recyf',
     },
   ];
 
@@ -64,7 +63,7 @@
 {#if moduleTerminé}
   <div class="bascule">
     <div class="gauche">
-      <dsfr-tags-group tags={enPropriétéWebC(tagsBascule)} hasIcon></dsfr-tags-group>
+      <GroupeDeTags tags={tagsBascule} />
       <h2 class="fr-h1">
         Passez au niveau <MotEnExergue motif="vague" couleur="bourgeon">supérieur</MotEnExergue>&#8239;!
       </h2>

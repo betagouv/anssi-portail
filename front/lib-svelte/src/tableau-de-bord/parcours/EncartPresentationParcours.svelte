@@ -2,27 +2,23 @@
   import DsfrBadge from '@lab-anssi/ui-kit/dsfr/DsfrBadge.svelte';
   import DsfrCard from '@lab-anssi/ui-kit/dsfr/DsfrCard.svelte';
 
-  import { enPropriétéWebC } from '@plateforme/webComponent';
+  import GroupeDeTags from '@ui/GroupeDeTags.svelte';
   import Lien from '@ui/Lien.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
 
   const tagsParcoursAllégé = [
-    { label: '12 mesures', id: '12-mesures', icon: 'arrow-right-line', 'has-icon': true },
+    { label: '12 mesures', icon: 'arrow-right-line' },
     {
       label: 'Conçu pour les non-spécialistes',
-      id: 'conçu-pour-les-non-spécialistes',
       icon: 'check-line',
-      'has-icon': true,
     },
   ];
   const tagsParcoursComplet = [
-    { label: '58 mesures', id: '58-mesures', icon: 'arrow-right-line', 'has-icon': true },
-    { label: '6 modules', id: '6-modules', icon: 'layout-grid-line', 'has-icon': true },
+    { label: '58 mesures', icon: 'arrow-right-line' },
+    { label: '6 modules', icon: 'layout-grid-line' },
     {
       label: 'Basé sur ReCyF',
-      id: 'base-sur recyf',
       icon: 'check-line',
-      'has-icon': true,
     },
   ];
   const pageSource = 'espace-connecté-encart-présentation-parcours';
@@ -30,7 +26,7 @@
 
 <div class="presentation-parcours">
   <div class="encart-presentation-parcours allégé">
-    <dsfr-tags-group tags={enPropriétéWebC(tagsParcoursAllégé)} hasIcon></dsfr-tags-group>
+    <GroupeDeTags tags={tagsParcoursAllégé} />
     <h2>Votre cyber&shy;sécurité <MotEnExergue motif="cercle">décolle</MotEnExergue> en 12 mesures 🚀</h2>
     <p class="texte-standard-md">
       Commencez à renforcer votre cyber&shy;sécurité et à vous protéger des cyber&shy;attaques avec ces 12 mesures
@@ -70,7 +66,7 @@
   </div>
 
   <div class="encart-presentation-parcours complet">
-    <dsfr-tags-group tags={enPropriétéWebC(tagsParcoursComplet)} hasIcon></dsfr-tags-group>
+    <GroupeDeTags tags={tagsParcoursComplet} />
     <h2>
       Votre organisation <MotEnExergue motif="vague" couleur="bourgeon">agit&nbsp;déjà</MotEnExergue> pour sa cyber&shy;sécurité&#8239;?
       🛡️
