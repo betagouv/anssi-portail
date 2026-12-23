@@ -39,15 +39,15 @@
 />
 
 {#if modeWebc !== 'autonome'}
-  <dsfr-container class={$scoreFinalAffiché ? 'score-final' : classeAvecRéponseUtilisateur}>
+  <div class={['dsfr-container', $scoreFinalAffiché ? 'score-final' : classeAvecRéponseUtilisateur]}>
     <FilAriane segments={fabriqueFilAriane(propriétésFilAriane)} />
-  </dsfr-container>
+  </div>
 {/if}
 
 {#if $scoreFinalAffiché}
   <ScoreFinalHameconnage {urlBase} mode={modeWebc} />
 {:else}
-  <dsfr-container class={['zone-test', classeAvecRéponseUtilisateur, $mailOuvert ? 'mail-ouvert' : '']}>
+  <div class={['dsfr-container', 'zone-test', classeAvecRéponseUtilisateur, $mailOuvert ? 'mail-ouvert' : '']}>
     {#if modeWebc === 'autonome'}
       <EnteteAutonome {urlBase} />
     {/if}
@@ -78,7 +78,7 @@
         <BoiteMail {urlBase} />
       {/if}
     </div>
-  </dsfr-container>
+  </div>
   {#if réponseUtilisateur === 'bonne'}
     <CanonAConfetti lectureAutomatique={true} />
   {/if}
@@ -88,10 +88,9 @@
   @use '../../../../assets/styles/responsive' as *;
   @use '../../../../assets/styles/grille' as *;
 
-  dsfr-container {
+  .dsfr-container {
     background-color: var(--background-alt-blue-france);
-    display: flex;
-    flex-direction: column;
+    display: flow-root;
 
     &.zone-test {
       padding-bottom: 3rem;
