@@ -7,10 +7,9 @@
     libelle?: string;
     libelleMasque?: boolean;
     taille?: 'sm' | 'md';
-    surChangement: (valeur: Valeur) => void;
   };
 
-  const { elements, valeur, libelle, libelleMasque, taille, surChangement }: Props = $props();
+  let { elements, valeur = $bindable(), libelle, libelleMasque, taille }: Props = $props();
   const idUnique = $props.id();
   const nomGroupe = `controle-segmente-${idUnique}`;
 </script>
@@ -28,5 +27,5 @@
     value: element.valeur,
   }))}
   value={valeur}
-  onvaluechanged={(valeur) => surChangement(valeur as Valeur)}
+  onvaluechanged={(nouvelleValeur) => (valeur = nouvelleValeur as Valeur)}
 />
