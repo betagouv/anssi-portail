@@ -9,6 +9,7 @@
   import Accordeon from '@ui/Accordeon.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
+  import Icone from '@ui/Icone.svelte';
   import Lien from '@ui/Lien.svelte';
   import MiseEnExergue from '@ui/MiseEnExergue.svelte';
   import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';
@@ -122,7 +123,7 @@
               </div>
 
               <div class="contenu-section priorites">
-                <h2><lab-anssi-icone nom="arrow-right-line"></lab-anssi-icone>À faire en priorité</h2>
+                <h2><span class="icone"><Icone nom="arrow-right-line" /></span>À faire en priorité</h2>
                 <div>
                   <!-- eslint-disable-next-line svelte/no-at-html-tags -->
                   <p>{@html aseptiseHtml(mesure.actionPrioritaire)}</p>
@@ -234,7 +235,7 @@
       h2 {
         margin: 0;
 
-        lab-anssi-icone {
+        .icone {
           margin-right: 0.5rem;
         }
       }

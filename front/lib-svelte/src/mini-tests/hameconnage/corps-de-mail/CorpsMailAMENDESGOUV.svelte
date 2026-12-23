@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Icone from '@ui/Icone.svelte';
+
   let { urlBase = '' }: { urlBase?: string } = $props();
   const dossierImages = $derived(`${urlBase}/assets/images/mini-tests/hameconnage/logo`);
 </script>
@@ -22,7 +24,7 @@
       <img src="{dossierImages}/contravention.avif" alt="" />
       <button type="button" onclick={(e) => e.preventDefault()}>
         <span>Avis_contravention_AM-664821.doc</span>
-        <lab-anssi-icone nom="download-line" taille="xs"></lab-anssi-icone>
+        <Icone nom="download-line" taille="sm" />
       </button>
     </div>
   </div>
@@ -123,7 +125,7 @@
         display: flex;
         font-family: 'Source Sans Pro', sans-serif;
         font-size: 0.875rem;
-        gap: 0.5rem;
+        gap: 1.5rem;
         line-height: 1.5rem;
         padding: 0;
         text-align: left;
@@ -131,10 +133,6 @@
         span {
           overflow-wrap: anywhere;
           text-decoration: underline;
-        }
-
-        lab-anssi-icone {
-          padding-left: 1rem;
         }
       }
     }

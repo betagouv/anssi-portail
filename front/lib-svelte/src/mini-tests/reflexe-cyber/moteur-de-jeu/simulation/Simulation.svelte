@@ -7,6 +7,7 @@
   import { publieRéponseSimulationRéflexesCyber } from '@passerelles/mini-tests/publicationReponses';
   import Alerte from '@ui/Alerte.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import Icone from '@ui/Icone.svelte';
 
   import type { IdRôle, Rôle } from '../roles';
   import type { Scénario } from '../scenarios';
@@ -201,7 +202,7 @@
         <p class="texte-mention-xs">
           {scénario.métrique.label}
         </p>
-        <lab-anssi-icone nom="error-warning-line" taille="lg"></lab-anssi-icone>
+        <span class="icone"><Icone nom="error-warning-line" taille="lg" /></span>
         {#key nombreActualisationsBlocage}
           <strong
             class="fr-h4"
@@ -334,7 +335,7 @@
             }
           }
 
-          lab-anssi-icone {
+          .icone {
             grid-row: 1 / span 2;
             grid-column: 2;
           }

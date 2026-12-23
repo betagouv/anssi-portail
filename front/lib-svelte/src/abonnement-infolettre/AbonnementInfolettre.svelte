@@ -10,6 +10,7 @@
   import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
   import Formulaire from '@ui/Formulaire.svelte';
+  import Icone from '@ui/Icone.svelte';
   import Lien from '@ui/Lien.svelte';
 
   let mail = $state('');
@@ -50,7 +51,7 @@
     <div class="formulaire">
       <hgroup>
         <h1 class="fr-h2">
-          <lab-anssi-icone nom="mail-line" taille="lg"></lab-anssi-icone>Abonnement à la newsletter
+          <Icone nom="mail-line" taille="lg" />Abonnement à la newsletter
         </h1>
         <p class="texte-standard-md">
           Directive NIS 2, guides de l’ANSSI&nbsp;: recevez gratuitement toute l’actualité de MesServicesCyber.

@@ -1,6 +1,8 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
+  import Icone from '@ui/Icone.svelte';
+
   interface Props {
     titre: string;
     description: string;
@@ -15,7 +17,7 @@
 <p class="description">{description}</p>
 {#if donnéesNationales}
   <p class="mention">
-    <lab-anssi-icone nom="info-line" taille="sm"></lab-anssi-icone>
+    <Icone nom="info-line" taille="sm" />
     Données nationales&nbsp;: les filtres ne s’appliquent pas à cette section.
   </p>
 {/if}

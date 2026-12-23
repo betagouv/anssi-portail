@@ -4,6 +4,7 @@
   import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
   import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
   import GroupeDeCasesACocher from '@ui/GroupeDeCasesACocher.svelte';
+  import Icone from '@ui/Icone.svelte';
 
   import {
     FACTEURS_AGGRAVANTS,
@@ -60,7 +61,7 @@
   <div class="formulaire-exposition">
     <div class="section section--profil">
       <div class="entete">
-        <lab-anssi-icone nom="building-line" taille="lg"></lab-anssi-icone>
+        <Icone nom="building-line" taille="lg" />
         <h2 class="texte-chapo-xl">Profil de votre organisation</h2>
       </div>
 
@@ -86,7 +87,7 @@
 
     <div class="section section--facteurs">
       <div class="entete">
-        <lab-anssi-icone nom="crosshair-2-line" taille="lg"></lab-anssi-icone>
+        <Icone nom="crosshair-2-line" taille="lg" />
         <h2 class="texte-chapo-xl">Facteurs aggravants d’exposition</h2>
       </div>
 
@@ -159,12 +160,9 @@
 
   .entete {
     align-items: center;
+    color: var(--artwork-major-blue-france);
     display: flex;
     gap: 1rem;
-
-    lab-anssi-icone {
-      color: var(--artwork-major-blue-france);
-    }
 
     h2 {
       margin-bottom: 0;

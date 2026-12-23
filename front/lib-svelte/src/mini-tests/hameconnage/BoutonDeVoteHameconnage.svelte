@@ -1,5 +1,6 @@
 <script lang="ts">
   import { clic } from '@directives/actions.svelte';
+  import Icone from '@ui/Icone.svelte';
 
   export type Réponse = 'Légitime' | 'Hameçonnage';
 
@@ -19,7 +20,7 @@
   class:vote-hameconnage={réponse === 'Hameçonnage'}
   class:vote-legitime={réponse === 'Légitime'}
 >
-  <lab-anssi-icone nom={icône} taille="lg"></lab-anssi-icone>
+  <Icone nom={icône} taille="lg" />
   <p
     class="texte-standard-md"
     class:vote-hameconnage={réponse === 'Hameçonnage'}
@@ -43,10 +44,6 @@
     border: 0;
     flex: 1;
     min-width: 0;
-
-    lab-anssi-icone {
-      flex-shrink: 0;
-    }
 
     &:hover {
       cursor: pointer;

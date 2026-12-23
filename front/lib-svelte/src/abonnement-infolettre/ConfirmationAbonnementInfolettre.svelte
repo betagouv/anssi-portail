@@ -3,6 +3,7 @@
   import Alerte from '@ui/Alerte.svelte';
   import { fabriqueFilAriane } from '@ui/filAriane';
   import FilAriane from '@ui/FilAriane.svelte';
+  import Icone from '@ui/Icone.svelte';
 
   import Lien from '../ui/Lien.svelte';
 </script>
@@ -13,7 +14,7 @@
   <div class="formulaire">
     <hgroup>
       <h1 class="fr-h2">
-        <lab-anssi-icone nom="mail-line" taille="lg"></lab-anssi-icone>Abonnement à la newsletter
+        <Icone nom="mail-line" taille="lg" />Abonnement à la newsletter
       </h1>
     </hgroup>
     <Alerte baliseTitre="h2" type="succès" taille="sm" titre="Merci&#8239;!">

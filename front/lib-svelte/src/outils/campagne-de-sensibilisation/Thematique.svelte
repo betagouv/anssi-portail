@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Icone from '@ui/Icone.svelte';
+
   type Props = {
     titre: string;
     cheminAperçu: string;
@@ -15,7 +17,7 @@
     <img src={cheminAperçu} alt="" />
     <div class="email">
       <div class="entête">
-        <lab-anssi-icone nom="mail-fill" taille="sm"></lab-anssi-icone>
+        <Icone nom="mail-fill" taille="sm" />
       </div>
       <div class="corps">
         <p>{titreEmail}</p>

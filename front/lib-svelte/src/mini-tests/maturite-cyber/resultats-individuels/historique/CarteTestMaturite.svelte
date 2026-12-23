@@ -1,5 +1,6 @@
 <script module lang="ts">
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
+  import Icone from '@ui/Icone.svelte';
 
   import type { RéponsesResultatTest } from '../../resultats/ResultatsTest.type';
 
@@ -40,7 +41,7 @@
   <p class="description">{description}</p>
   <p class="lien">
     Accéder au détail
-    <lab-anssi-icone nom="arrow-right-line"></lab-anssi-icone>
+    <Icone nom="arrow-right-line" />
   </p>
 </a>
 

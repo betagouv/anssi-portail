@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Icone from '@ui/Icone.svelte';
+
   type Réponse = 'faux' | 'vrai';
 
   interface Props {
@@ -21,7 +23,7 @@
   class:vote-faux={réponse === 'faux'}
   class:vote-vrai={réponse === 'vrai'}
 >
-  <lab-anssi-icone nom={icône}></lab-anssi-icone>
+  <Icone nom={icône} />
   <p class="texte-standard-md" class:vote-faux={réponse === 'faux'} class:vote-vrai={réponse === 'vrai'}>
     {libellé}
   </p>

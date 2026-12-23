@@ -3,6 +3,7 @@
 
   import { afficheBadgeCyberdépart } from '@plateforme/environnement';
   import BadgeOrganisationsAccompagnées from '@demande-aide-mon-aide-cyber/BadgeOrganisationsAccompagnees.svelte';
+  import Icone from '@ui/Icone.svelte';
   import Lien from '@ui/Lien.svelte';
   import Popover from '@ui/Popover.svelte';
 
@@ -27,7 +28,7 @@
     <li><strong>{libelléParcours}</strong></li>
   </ul>
   <div class="appât">
-    <lab-anssi-icone nom="success-line" taille="sm" aria-hidden="true"></lab-anssi-icone>
+    <span class="icone"><Icone nom="success-line" taille="sm" /></span>
     <strong class="texte-detail-sm">
       Réflexes Cyber vous aide à prendre en compte l’une des 12 mesures de notre programme d’accompagnement gratuit.
     </strong>
@@ -98,7 +99,7 @@
     background-color: var(--background-contrast-yellow-moutarde);
     color: var(--text-label-grey);
 
-    lab-anssi-icone {
+    .icone {
       flex-shrink: 0;
       margin-top: 0.25rem;
       line-height: 1;

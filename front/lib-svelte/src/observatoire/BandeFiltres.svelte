@@ -5,6 +5,7 @@
   import Bouton from '@ui/Bouton.svelte';
   import ControleSegmente from '@ui/ControleSegmente.svelte';
   import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
+  import Icone from '@ui/Icone.svelte';
 
   import {
     aucunFiltre,
@@ -82,7 +83,7 @@
 
 <section class="bande-filtres" aria-labelledby="titre-filtres">
   <div class="titre">
-    <lab-anssi-icone nom="filter-line" taille="md"></lab-anssi-icone>
+    <Icone nom="filter-line" taille="md" />
     <h2 id="titre-filtres">Filtres</h2>
     {@render compteur(nombreDeFiltres(filtres))}
   </div>

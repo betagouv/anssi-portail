@@ -4,6 +4,7 @@
   import { estServeur } from '@plateforme/environnement';
   import Badge from '@ui/Badge.svelte';
   import type { CouleurDeBadge } from '@ui/badge.type';
+  import Icone from '@ui/Icone.svelte';
   import Reactions from '@ui/Reactions.svelte';
 
   type Props = {
@@ -62,7 +63,7 @@
       </h2>
     </div>
     <div slot="contentend" class="estimation texte-mention-xs">
-      <lab-anssi-icone nom="timer-line" taille="sm"></lab-anssi-icone>
+      <Icone nom="timer-line" taille="sm" />
       <p>{estimationEnMinutes} minutes</p>
     </div>
   </dsfr-card>

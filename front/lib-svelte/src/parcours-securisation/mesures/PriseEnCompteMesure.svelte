@@ -4,6 +4,7 @@
 
   import { profilStore } from '@identification/profil.store';
   import Bouton from '@ui/Bouton.svelte';
+  import Icone from '@ui/Icone.svelte';
 
   import { évènementsDuParcours } from '../evenementsDuParcours';
   import type { Mesure, PriseEnCompteRéponseApi } from './mesure';
@@ -53,7 +54,7 @@
 
 {#if mesurePriseEnCompte}
   <div class="conteneur-pris-en-compte">
-    <lab-anssi-icone nom="checkbox-circle-fill" taille="lg"></lab-anssi-icone>
+    <Icone nom="checkbox-circle-fill" taille="lg" />
     <p class="texte-article-lg">Mesure prise en compte</p>
   </div>
 {:else}
@@ -130,7 +131,7 @@
   .conteneur-pris-en-compte {
     align-items: center;
     background-color: var(--background-contrast-success);
-    color: var(--text-title-grey);
+    color: var(--text-default-success);
     display: flex;
     gap: 12px;
     margin-bottom: 32px;
@@ -146,12 +147,9 @@
     }
 
     p {
+      color: var(--text-title-grey);
       margin-bottom: 0;
       font-weight: bold;
-    }
-
-    lab-anssi-icone {
-      color: var(--text-default-success);
     }
   }
 </style>

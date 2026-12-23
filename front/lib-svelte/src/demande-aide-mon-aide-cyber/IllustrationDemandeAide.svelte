@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
 
   import { récupèreStatistiquesMSC, type Statistiques } from '@passerelles/statistiquesMSC';
+  import Icone from '@ui/Icone.svelte';
 
   type Props = {
     large?: boolean;
@@ -23,14 +24,14 @@
   </div>
   <div class="legende-illustree">
     <div class="illustration">
-      <lab-anssi-icone nom="thumb-up-fill" taille="sm"></lab-anssi-icone>
+      <Icone nom="thumb-up-fill" taille="sm" />
     </div>
     <div class="legende">
       <p class="texte-detail-sm">{statistiques?.satisfactionUtilisateur ?? 0}% sont satisfaites</p>
     </div>
   </div>
   <div class="bouclier">
-    <lab-anssi-icone nom="shield-fill" taille="lg"></lab-anssi-icone>
+    <Icone nom="shield-fill" taille="lg" />
   </div>
   <img class="fleur" src="/assets/images/decorations/fleur.svg" alt="" />
   <img class="boucle" src="/assets/images/decorations/boucle.svg" alt="" />

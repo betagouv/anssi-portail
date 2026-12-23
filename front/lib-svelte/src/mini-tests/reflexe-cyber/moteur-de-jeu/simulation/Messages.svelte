@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Icone from '@ui/Icone.svelte';
+
   import { type Rôle } from '../roles';
 
   let {
@@ -66,7 +68,7 @@
 
 <div class="messages">
   <div class="titre">
-    <lab-anssi-icone nom="message-2-line" taille="md"> </lab-anssi-icone>
+    <Icone nom="message-2-line" taille="md" />
     <h2 class="fr-h6">Messages</h2>
     <div class="nombre">{nombreMessagesAffichés}</div>
   </div>

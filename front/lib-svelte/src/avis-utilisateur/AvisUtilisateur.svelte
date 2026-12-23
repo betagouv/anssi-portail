@@ -9,6 +9,7 @@
   import Bouton from '@ui/Bouton.svelte';
   import ChampTexte from '@ui/ChampTexte.svelte';
   import Formulaire from '@ui/Formulaire.svelte';
+  import Icone from '@ui/Icone.svelte';
   import Modale from '@ui/Modale.svelte';
   import ZoneTexte from '@ui/ZoneTexte.svelte';
   import { stockageDeSession } from '@utils/stockageDeSession';
@@ -122,7 +123,7 @@
       <p class="texte">Votre avis<br /> nous intéresse&#8239;!</p>
     </button>
     <button use:clic={surFermetureCTA} tabindex={null} aria-label="Fermer" class="fermer">
-      <lab-anssi-icone nom="close-line" taille="sm"></lab-anssi-icone>
+      <Icone nom="close-line" taille="sm" />
     </button>
   </div>
 {/if}
