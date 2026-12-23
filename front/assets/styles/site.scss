@@ -1,5 +1,6 @@
 @use '../../assets/styles/responsive' as *;
-@use './commun' as *;
+@use './accessibilite';
+@use './utilitaires';
 @use './formulaires' as *;
 
 :root {
