@@ -88,15 +88,15 @@
 />
 
 {#if modeWebc !== 'autonome'}
-  <dsfr-container class={mode}>
+  <div class={['dsfr-container', mode]}>
     <FilAriane segments={fabriqueFilAriane(propriétésFilAriane)} />
-  </dsfr-container>
+  </div>
 {/if}
 
 {#if mode === 'score-final'}
   <ScoreFinalQuizVraiFaux {réponses} {urlBase} mode={modeWebc} />
 {:else}
-  <dsfr-container class={mode}>
+  <div class={['dsfr-container', mode]}>
     <div class="conteneur-extensible">
       {#if modeWebc === 'autonome'}
         <EnteteAutonome {urlBase} />
@@ -128,16 +128,15 @@
         {/if}
       {/if}
     </div>
-  </dsfr-container>
+  </div>
 {/if}
 
 <style lang="scss">
   @use '../../../../../assets/styles/responsive' as *;
 
-  dsfr-container {
-    display: flex;
+  .dsfr-container {
+    display: flow-root;
     background-color: var(--background-alt-blue-france);
-    flex-direction: column;
 
     h1 {
       text-align: center;
