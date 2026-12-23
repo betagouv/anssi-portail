@@ -26,7 +26,12 @@ type DonneesObservatoire<T> = T & {
 type ChiffreCléMenaceCyber = DonneesObservatoire<{ total: string }>;
 
 type IndicateurMenaceCyber =
-  'evenementsSecurite' | 'incidents' | 'rançongiciels' | 'fraudesVirement' | 'cyberharcèlements' | 'volsDonnées';
+  | 'evenementsSecurite'
+  | 'incidents'
+  | 'rançongiciels'
+  | 'fraudesVirement'
+  | 'cyberharcèlements'
+  | 'volsDonnées';
 
 type TotalParNiveauMaturité = { niveau: string; total: number };
 

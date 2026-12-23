@@ -134,4 +134,7 @@ type DonnéesLiéesJsonEntité = EntitéPrincipale & {
 };
 
 export type DonnéesLiéesJson =
-  DonnéesLiéesJsonPage | DonnéesLiéesJsonFilAriane | DonnéesLiéesJsonListe | DonnéesLiéesJsonEntité;
+  | DonnéesLiéesJsonPage
+  | DonnéesLiéesJsonFilAriane
+  | DonnéesLiéesJsonListe
+  | DonnéesLiéesJsonEntité;

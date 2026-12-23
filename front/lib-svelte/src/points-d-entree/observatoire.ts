@@ -1,5 +1,4 @@
 import '@graphiques/dsfrChart';
-
 import { hydrate } from 'svelte';
 
 import Observatoire from '@observatoire/Observatoire.svelte';
