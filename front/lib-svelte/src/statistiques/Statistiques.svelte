@@ -95,7 +95,7 @@
   titre="Nos statistiques"
 />
 
-<dsfr-container class="statistiques">
+<dsfr-container>
   {#if statistiques}
     <div class="tuiles">
       <Tuile
@@ -286,5 +286,9 @@
         margin: 0;
       }
     }
+  }
+
+  dsfr-container {
+    padding: 3rem 0 4.5rem;
   }
 </style>
