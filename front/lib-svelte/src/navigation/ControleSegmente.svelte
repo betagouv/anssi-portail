@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
+  import ControleSegmente from '@ui/ControleSegmente.svelte';
 
   import { creeLeFragmentDeNavigation, type FragmentDeNavigation } from './fragmentDeNavigation.svelte';
 
@@ -21,10 +21,6 @@
     lorsDuClic,
   }: Props = $props();
 
-  const idUnique = $props.id();
-  const nomGroupe = `controle-segmente-${idUnique}`;
-
-  const hasIcon = $derived(elements.some((e) => !!e.icone));
   const indexÉlémentSélectionné = $derived.by(() => {
     const idx = elements.findIndex((e) => e.id === idÉlémentSélectionné);
     return idx >= 0 ? idx : 0;
@@ -43,12 +39,13 @@
   };
 </script>
 
-<dsfr-segmented
-  noLegend
-  {hasIcon}
-  elements={enPropriétéWebC(
-    elements?.map((e, idx) => ({ id: e.id, name: nomGroupe, label: e.titre, icon: e.icone, value: idx }))
-  )}
-  value={indexÉlémentSélectionné}
-  onvaluechanged={(e: CustomEvent<number>) => changeDeSection(e.detail)}
-></dsfr-segmented>
+<ControleSegmente
+  libelleMasque
+  elements={elements.map((e, idx) => ({
+    libelle: e.titre,
+    icone: e.icone,
+    valeur: idx,
+  }))}
+  valeur={indexÉlémentSélectionné}
+  surChangement={changeDeSection}
+/>

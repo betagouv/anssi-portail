@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import CarteDepartements from '@graphiques/CarteDepartements.svelte';
   import CarteDonnees from '@graphiques/CarteDonnees.svelte';
   import { estSecretStatistique, type DonnéesObservatoire, type TotalDépartement } from '@passerelles/observatoire';
+  import ControleSegmente from '@ui/ControleSegmente.svelte';
 
   import { formateDate, formateNombre, libelléDuSeuil } from './formatage';
 
@@ -51,10 +51,8 @@
   );
   const segments = $derived(
     indicateurs.map(({ libellé }, index) => ({
-      id: `indicateur-carte-${index}`,
-      name: 'indicateur-carte',
-      label: libellé,
-      value: index,
+      libelle: libellé,
+      valeur: index,
     }))
   );
 </script>
@@ -70,14 +68,14 @@
   }}
 >
   {#snippet réglages()}
-    <dsfr-segmented
-      size="sm"
-      legend="Indicateur affiché sur la carte"
-      no-legend
-      elements={enPropriétéWebC(segments)}
-      value={indexIndicateur}
-      onvaluechanged={(e: CustomEvent<number>) => (indexIndicateur = e.detail)}
-    ></dsfr-segmented>
+    <ControleSegmente
+      taille="sm"
+      libelle="Indicateur affiché sur la carte"
+      libelleMasque
+      elements={segments}
+      valeur={indexIndicateur}
+      surChangement={(valeur) => (indexIndicateur = valeur)}
+    />
   {/snippet}
   {#if estSecretStatistique(indicateur)}
     <p class="message">Pas assez de données pour afficher un résultat avec ces filtres.</p>
