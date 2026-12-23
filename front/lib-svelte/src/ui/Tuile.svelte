@@ -1,14 +1,8 @@
 <script lang="ts">
+  import DsfrTile from '@lab-anssi/ui-kit/dsfr/DsfrTile.svelte';
   import { untrack, type Snippet } from 'svelte';
 
-  // ATTENTION: Le `slot` description n'a pas le style "fr-tile_desc" et donc ne s'affiche pas au
-  // "bon" endroit : il est au-dessus du titre au lieu d'être en-dessous.
-  // Ce comportement est voulu sur les tuiles de la page Statistiques mais pas dans
-  // CarrouselDesInterlocuteurs où la description est en-dessous.
-  //
-  // Utilisez le snippet `description` pour mettre la description au-dessus et l'attribut `descriptionTexte`
-  // pour le placer en-dessous !
-
+  // Une description enrichie apparaît au-dessus du titre, une description textuelle en dessous.
   type Props = {
     description?: Snippet | string;
     élargi?: boolean;
@@ -20,6 +14,7 @@
     pictogramme?: string;
     taille?: 'sm' | 'md';
     niveauTitre?: 2 | 3;
+    sansLien?: boolean;
   };
 
   let {
@@ -33,45 +28,49 @@
     pictogramme: pictogram,
     taille: size,
     niveauTitre = 3,
+    sansLien = false,
   }: Props = $props();
 
   const compact = untrack(() => compactInitial);
-  const description = untrack(() => typeof descriptionInitiale === 'string' && descriptionInitiale);
+  const description = untrack(() => (typeof descriptionInitiale === 'string' ? descriptionInitiale : undefined));
   const descriptionSnippet = untrack(() => typeof descriptionInitiale !== 'string' && descriptionInitiale);
 
   const hasDescription = $derived(Boolean(descriptionInitiale) && !compact);
-  const actionMarkup = $derived(href ? 'a' : false);
+  const actionMarkup: 'a' | 'false' = $derived(href ? 'a' : 'false');
 
   horizontal ??= compact;
   size ??= compact ? 'sm' : undefined; // garde la taille par défaut
+
+  const propriétés = $derived({
+    title,
+    description,
+    hasDescription,
+    enlarge,
+    pictogramName: pictogram,
+    horizontal,
+    size,
+    actionMarkup,
+    href,
+    markupLevel: niveauTitre,
+    noLink: sansLien,
+  });
 </script>
 
-<dsfr-tile
-  {title}
-  {description}
-  {hasDescription}
-  {enlarge}
-  {pictogram}
-  {horizontal}
-  {size}
-  {actionMarkup}
-  {href}
-  markupLevel={niveauTitre}
->
-  {#if illustration}
-    <span slot="pictogram">{@render illustration()}</span>
+<div class="tuile">
+  {#if illustration && descriptionSnippet}
+    <DsfrTile {...propriétés}>
+      <span slot="pictogram">{@render illustration()}</span>
+      <span slot="description">{@render descriptionSnippet()}</span>
+    </DsfrTile>
+  {:else if illustration}
+    <DsfrTile {...propriétés}>
+      <span slot="pictogram">{@render illustration()}</span>
+    </DsfrTile>
+  {:else if descriptionSnippet}
+    <DsfrTile {...propriétés}>
+      <span slot="description">{@render descriptionSnippet()}</span>
+    </DsfrTile>
+  {:else}
+    <DsfrTile {...propriétés} />
   {/if}
-  {#if descriptionSnippet}
-    <span slot="description">{@render descriptionSnippet()}</span>
-  {/if}
-  <hgroup slot="seo">
-    <svelte:element this={`h${niveauTitre}`}><a {href}>{title}</a></svelte:element>
-    {#if hasDescription}
-      {#if descriptionSnippet}
-        {@render descriptionSnippet()}
-      {:else}
-        <p>{description}</p>
-      {/if}
-    {/if}
-  </hgroup>
-</dsfr-tile>
+</div>

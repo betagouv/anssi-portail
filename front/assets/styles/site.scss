@@ -62,7 +62,7 @@ button {
   color: var(--noir);
 }
 
-a:where(:not(.fr-link, .fr-btn, .fr-connect, .fr-tabnav__link, .fr-footer a, .suite-cyber a)) {
+a:where(:not(.fr-link, .fr-btn, .fr-connect, .fr-tabnav__link, .fr-footer a, .suite-cyber a, .fr-tile__title a)) {
   color: var(--noir);
   gap: 2px;
   align-items: center;
