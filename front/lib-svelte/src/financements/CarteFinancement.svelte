@@ -40,3 +40,9 @@
     <dsfr-tags-group tags={enPropriétéWebC(tags)} size="sm" group-markup="span" has-icon></dsfr-tags-group>
   </div>
 </dsfr-card>
+
+<style lang="scss">
+  dsfr-card {
+    min-height: unset;
+  }
+</style>
