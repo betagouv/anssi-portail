@@ -8,6 +8,5 @@ hydrate(EnteteSite, {
   target: cible,
   props: {
     sansMenu: cible.hasAttribute('data-sans-menu'),
-    sansNavigation: cible.hasAttribute('data-sans-navigation'),
   },
 });

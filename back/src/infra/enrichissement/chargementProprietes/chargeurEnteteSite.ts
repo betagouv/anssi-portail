@@ -8,7 +8,6 @@ export class ChargeurEnteteSite implements ChargeurDeProps {
     if (!entête) return;
     return {
       sansMenu: entête.hasAttribute('data-sans-menu'),
-      sansNavigation: entête.hasAttribute('data-sans-navigation'),
     };
   }
 }
