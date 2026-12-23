@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import { estSecretStatistique, type DonnéesObservatoire, type SeuilComplétion } from '@passerelles/observatoire';
+  import ControleSegmente from '@ui/ControleSegmente.svelte';
 
   import ChiffreCle from './ChiffreCle.svelte';
   import DonneesInsuffisantes from './DonneesInsuffisantes.svelte';
@@ -19,22 +19,20 @@
   const complétion = $derived(complétions.parSeuil.find((parSeuil) => parSeuil.seuil === seuil));
   const segments = $derived(
     complétions.parSeuil.map((parSeuil) => ({
-      id: `seuil-completion-${parSeuil.seuil}`,
-      name: 'seuil-completion',
-      label: libelléDuSeuil(parSeuil.seuil),
-      value: parSeuil.seuil,
+      libelle: libelléDuSeuil(parSeuil.seuil),
+      valeur: parSeuil.seuil,
     }))
   );
 </script>
 
 <div class="choix-seuil">
-  <dsfr-segmented
-    size="sm"
-    legend="Seuil de complétion du niveau complet"
-    elements={enPropriétéWebC(segments)}
-    value={seuil}
-    onvaluechanged={(e: CustomEvent<SeuilComplétion>) => (seuil = e.detail)}
-  ></dsfr-segmented>
+  <ControleSegmente
+    taille="sm"
+    libelle="Seuil de complétion du niveau complet"
+    elements={segments}
+    valeur={seuil}
+    surChangement={(valeur) => (seuil = valeur)}
+  />
 </div>
 
 {#if complétion && estSecretStatistique(complétion)}

@@ -4,6 +4,7 @@
   import { enPropriétéWebC } from '@plateforme/webComponent';
   import type { FiltresObservatoire, TypeOrganisation } from '@passerelles/observatoire';
   import Bouton from '@ui/Bouton.svelte';
+  import ControleSegmente from '@ui/ControleSegmente.svelte';
 
   import {
     aucunFiltre,
@@ -27,10 +28,10 @@
 
   let échelle: ÉchelleGéographique = $state('national');
 
-  const segmentsÉchelle = [
-    { id: 'echelle-nationale', name: 'echelle-geographique', label: 'National', value: 'national' },
-    { id: 'echelle-regionale', name: 'echelle-geographique', label: 'Régional', value: 'regional' },
-    { id: 'echelle-departementale', name: 'echelle-geographique', label: 'Départ.', value: 'departemental' },
+  const segmentsÉchelle: { valeur: ÉchelleGéographique; libelle: string }[] = [
+    { libelle: 'National', valeur: 'national' },
+    { libelle: 'Régional', valeur: 'regional' },
+    { libelle: 'Départ.', valeur: 'departemental' },
   ];
 
   const optionsRégions = $derived(référentiels.régions.map(({ codeIso, nom }) => ({ label: nom, value: codeIso })));
@@ -90,13 +91,13 @@
     <div class="groupe" role="group" aria-labelledby="titre-territoire">
       <div class="entete" id="titre-territoire">Territoire {@render compteur(nombreDeFiltresTerritoire(filtres))}</div>
       <div class="controles">
-        <dsfr-segmented
-          size="sm"
-          legend="Échelle géographique"
-          elements={enPropriétéWebC(segmentsÉchelle)}
-          value={échelle}
-          onvaluechanged={(e: CustomEvent<ÉchelleGéographique>) => changeÉchelle(e.detail)}
-        ></dsfr-segmented>
+        <ControleSegmente
+          taille="sm"
+          libelle="Échelle géographique"
+          elements={segmentsÉchelle}
+          valeur={échelle}
+          surChangement={changeÉchelle}
+        />
         {#if échelle !== 'national'}
           <dsfr-select
             class="liste"
