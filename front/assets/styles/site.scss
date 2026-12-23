@@ -1,8 +1,12 @@
-@use '../../assets/styles/responsive' as *;
+@use './responsive' as *;
 @use './accessibilite';
 @use './utilitaires';
+@use './typographie' as *;
 @use './formulaires' as *;
 @use './adaptations-ui-kit';
+
+@include titres-dsfr();
+@include textes-dsfr();
 
 :root {
   --noir: #0d0c21;
