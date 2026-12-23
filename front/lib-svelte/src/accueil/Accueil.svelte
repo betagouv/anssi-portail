@@ -18,7 +18,7 @@
 
 <ProtegerOrganisation />
 
-<dsfr-container class="section-accueil nis2 section-deux-colonnes fond-cafe-creme">
+<div class="dsfr-container section-accueil nis2 section-deux-colonnes fond-cafe-creme">
   <div class="conteneur">
     <div class="contenu-principal">
       <h2 class="titre fr-h1">NIS 2 arrive. Anticipez dès maintenant.</h2>
@@ -44,9 +44,9 @@
       </figure>
     </div>
   </div>
-</dsfr-container>
+</div>
 
-<dsfr-container class="section-accueil guides-et-ressources section-deux-colonnes fond-bleu-france">
+<div class="dsfr-container section-accueil guides-et-ressources section-deux-colonnes fond-bleu-france">
   <div class="conteneur">
     <div class="contenu-principal">
       <h2 class="titre fr-h1">Les recommandations de l'ANSSI, à portée de main.</h2>
@@ -69,9 +69,9 @@
       </figure>
     </div>
   </div>
-</dsfr-container>
+</div>
 
-<dsfr-container class="section-accueil test-maturite">
+<div class="dsfr-container section-accueil test-maturite">
   <div class="contenu-section">
     <div class="recapitulatif">
       <hgroup>
@@ -113,21 +113,21 @@
       <BarometreSimplifie />
     </div>
   </div>
-</dsfr-container>
+</div>
 
-<dsfr-container class="section-accueil interlocuteurs fond-bleu-france-850">
+<div class="dsfr-container section-accueil interlocuteurs fond-bleu-france-850">
   <div class="contenu-interlocuteurs">
     <CarrouselDesInterlocuteurs />
   </div>
-</dsfr-container>
+</div>
 
-<dsfr-container class="section-accueil equipe-bizdev fond-cafe-creme">
+<div class="dsfr-container section-accueil equipe-bizdev fond-cafe-creme">
   <div class="contenu-section">
     <EquipeBizDev />
   </div>
-</dsfr-container>
+</div>
 
-<dsfr-container class="section-accueil communaute-msc fond-moutarde">
+<div class="dsfr-container section-accueil communaute-msc fond-moutarde">
   <div class="conteneur">
     <div class="conteneur-titre-description">
       <h2 class="fr-h1">Rejoignez la communauté&#8239;!</h2>
@@ -184,9 +184,9 @@
       blank
     />
   </div>
-</dsfr-container>
+</div>
 
-<dsfr-container class="section-accueil partenaires">
+<div class="dsfr-container section-accueil partenaires">
   <h2 class="fr-h1">Ils s'engagent pour Mes&ZeroWidthSpace;Services&ZeroWidthSpace;Cyber</h2>
   <div class="logos">
     <img
@@ -240,23 +240,22 @@
       width="150"
     />
   </div>
-</dsfr-container>
+</div>
 
-<dsfr-container class="section-accueil anssi fond-cafe-creme">
+<div class="dsfr-container section-accueil anssi fond-cafe-creme">
   <PresentationANSSI />
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
   @use '../../../assets/styles/grille' as *;
 
   .section-accueil {
-    padding: var(--padding-section, 6rem 0);
+    padding-block: 6rem;
   }
 
   .anssi {
     --padding-section: 0;
-    padding: 6rem 0;
   }
 
   .section-deux-colonnes {
@@ -362,12 +361,12 @@
   }
 
   .test-maturite {
-    --padding-section: 3.5rem 0;
+    padding-block: 3.5rem;
 
     background: #f6f6f6;
 
     @include a-partir-de(lg) {
-      --padding-section: 6rem 0;
+      padding-block: 6rem;
     }
 
     .contenu-section {
@@ -415,10 +414,10 @@
   }
 
   .interlocuteurs {
-    --padding-section: 3.5rem 0 0.5rem;
+    padding-block: 3.5rem 0.5rem;
 
     @include a-partir-de(lg) {
-      --padding-section: 6rem 0 3rem;
+      padding-block: 6rem 3rem;
     }
 
     .contenu-interlocuteurs {
