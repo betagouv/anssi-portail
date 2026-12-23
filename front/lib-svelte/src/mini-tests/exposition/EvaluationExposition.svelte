@@ -15,9 +15,9 @@
 
 {#if mode === 'autonome'}
   <div class="entete">
-    <dsfr-container>
+    <div class="dsfr-container">
       <EnteteAutonome {urlBase} />
-    </dsfr-container>
+    </div>
     {@render conteneur()}
   </div>
 {:else}
@@ -47,7 +47,7 @@
       </div>
     </div>
   </RésultatMiniTest>
-  <dsfr-container class="conteneur">
+  <div class="dsfr-container conteneur">
     <div class="résultats">
       <h2 class="fr-h4">Détail des risques</h2>
       <div class="grille-cartes">
@@ -56,7 +56,7 @@
         {/each}
       </div>
     </div>
-  </dsfr-container>
+  </div>
 {/snippet}
 
 {#if mode !== 'autonome'}
@@ -67,7 +67,7 @@
   />
 {/if}
 
-<dsfr-container class="note-source">
+<div class="dsfr-container note-source">
   <p class="texte-mention-xs">
     Sources&nbsp;: Panorama de la cyber&shy;menace 2025 — ANSSI (CERTFR-2026-CTI-002)&#8239;; Rapport d'activité 2025 —
     Cybermalveillance.gouv.fr (GIP ACYMA), fondé sur les signalements et demandes d'assistance de professionnels reçus
@@ -77,7 +77,7 @@
     — laquelle dépend aussi de votre niveau de maturité cyber (sécurisation, sauvegardes, sensibilisation des équipes, etc.),
     non mesuré ici.
   </p>
-</dsfr-container>
+</div>
 
 <style lang="scss">
   @use '../../../../assets/styles/responsive' as *;
@@ -116,12 +116,8 @@
     }
   }
 
-  dsfr-container {
-    &.conteneur {
-      display: block;
-      margin-top: 2rem;
-      margin-bottom: 2rem;
-    }
+  .conteneur {
+    margin-block: 2rem;
   }
 
   .résultats {
@@ -150,7 +146,7 @@
 
   .note-source {
     background-color: var(--background-alt-grey);
-    padding: 1.5rem 0;
+    padding-block: 1.5rem;
 
     p {
       margin: 0;
