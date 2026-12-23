@@ -24,8 +24,16 @@ import { ChargeurRessourcesCyber } from './chargementProprietes/chargeurRessourc
 import { composantsAutorisés } from './composantsAutorises.genere.js';
 import { PageIntrouvable, RésolveurDePage } from './resolveurDePage.js';
 
+type OptionsEnrichissement = {
+  utilisateurConnecté?: boolean;
+};
+
 export interface AdaptateurEnrichissement {
-  enrichisAvecComposants: (contenuPage: string, routeDemandée: string) => Promise<string>;
+  enrichisAvecComposants: (
+    contenuPage: string,
+    routeDemandée: string,
+    options?: OptionsEnrichissement
+  ) => Promise<string>;
 }
 
 class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
@@ -37,7 +45,11 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
     private readonly rapporteur: Rapporteur
   ) {}
 
-  async enrichisAvecComposants(contenuPage: string, routeDemandée: string) {
+  async enrichisAvecComposants(
+    contenuPage: string,
+    routeDemandée: string,
+    { utilisateurConnecté = false }: OptionsEnrichissement = {}
+  ) {
     try {
       const dom = new JSDOM(contenuPage);
       const chemin = routeDemandée.split('?', 1)[0].replace(/\/$/, '') || '/';
