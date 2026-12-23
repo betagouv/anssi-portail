@@ -1,5 +1,6 @@
 <script lang="ts">
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import ChoixFiltre from '@ui/ChoixFiltre.svelte';
 
   import { rechercheParTypeFinancement } from './stores/rechercheParTypeFinancement.store';
 
@@ -7,7 +8,7 @@
   let actif = $derived($rechercheParTypeFinancement.includes(valeur));
 </script>
 
-<div class="choix">
+<ChoixFiltre>
   <CaseACocher
     id={valeur}
     libellé={libelle}
@@ -20,4 +21,4 @@
       }
     }}
   />
-</div>
+</ChoixFiltre>

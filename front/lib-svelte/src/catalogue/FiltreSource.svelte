@@ -2,6 +2,7 @@
   import CompteurFiltre from '@catalogue/CompteurFiltre.svelte';
   import GroupeFiltres from '@catalogue/GroupeFiltres.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import ChoixFiltre from '@ui/ChoixFiltre.svelte';
 
   import { Source } from './Catalogue.types';
   import ChoixFiltreSource from './ChoixFiltreSource.svelte';
@@ -44,7 +45,7 @@
 </script>
 
 <GroupeFiltres légende="Source">
-  <div class="choix">
+  <ChoixFiltre>
     <CaseACocher
       id="toutes-les-sources"
       libellé="Toutes les sources ANSSI"
@@ -53,7 +54,7 @@
       surChangement={gereCocheANSSI}
     />
     <CompteurFiltre nombre={$nombreResultats.parSource[Source.ANSSI_TOUTES]} />
-  </div>
+  </ChoixFiltre>
   <GroupeFiltres légende="Sources ANSSI" imbriqué>
     <ChoixFiltreSource valeur={Source.CERTFR} libelle="CERT-FR" />
     <ChoixFiltreSource valeur={Source.INNOVATION_ANSSI} libelle="Innovation ANSSI" />

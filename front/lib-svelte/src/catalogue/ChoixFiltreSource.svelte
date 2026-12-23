@@ -1,6 +1,7 @@
 <script lang="ts">
   import CompteurFiltre from '@catalogue/CompteurFiltre.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
+  import ChoixFiltre from '@ui/ChoixFiltre.svelte';
 
   import { Source } from './Catalogue.types';
   import { nombreResultats } from './stores/nombreResultats.store';
@@ -10,7 +11,7 @@
   let actif = $derived($rechercheParSource.includes(valeur));
 </script>
 
-<div class="choix">
+<ChoixFiltre>
   <CaseACocher
     id={valeur}
     libellé={libelle}
@@ -24,4 +25,4 @@
     }}
   />
   <CompteurFiltre nombre={$nombreResultats.parSource[valeur]} />
-</div>
+</ChoixFiltre>
