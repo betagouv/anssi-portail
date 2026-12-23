@@ -5,12 +5,11 @@ import { ChargeurEnteteSite } from '@infra/enrichissement/chargementProprietes/c
 
 describe('Le chargeur des propriétés de l’en-tête', () => {
   it.each([
-    ['', false, false],
-    ['data-sans-navigation', false, true],
-    ['data-sans-menu', true, false],
-  ])('transmet la variante correspondant aux attributs %s', async (attributs, sansMenu, sansNavigation) => {
+    ['', false],
+    ['data-sans-menu', true],
+  ])('transmet la variante correspondant aux attributs %s', async (attributs, sansMenu) => {
     const dom = new JSDOM(`<div id="entete-site" ${attributs}></div>`);
 
-    expect(await new ChargeurEnteteSite().charge(dom)).toEqual({ sansMenu, sansNavigation });
+    expect(await new ChargeurEnteteSite().charge(dom)).toEqual({ sansMenu });
   });
 });
