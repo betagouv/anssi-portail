@@ -1,4 +1,6 @@
 <script lang="ts">
+  import SommaireMobile from '@ui/SommaireMobile.svelte';
+
   import type { ItemCyber } from '../Catalogue.types';
 
   type Props = { ancreActive: string; replié?: boolean; sources?: ItemCyber['sources'] };
@@ -14,7 +16,7 @@
 </script>
 
 {#snippet liens()}
-  <ul>
+  <ul class:mobile={replié}>
     {#each sections as section (section.ancre)}
       <li class:actif={section === sectionActive}>
         <a
@@ -30,19 +32,9 @@
 {/snippet}
 
 {#if replié}
-  <div class="sommaire sommaire-replie">
-    <details bind:open={ouvert}>
-      <summary>
-        <div class="entete-filtres">
-          <img class="menu" src="/assets/images/icone-menu-lateral.svg" width="16" height="16" alt="" />
-          <span class="titre-menu">{sectionActive.titre}</span>
-          <img class="chevron" src="/assets/images/icone-chevron-bas.svg" width="16" height="16" alt="" />
-        </div>
-      </summary>
-
-      {@render liens()}
-    </details>
-  </div>
+  <SommaireMobile titre={sectionActive.titre} bind:ouvert>
+    {@render liens()}
+  </SommaireMobile>
 {:else}
   <div class="sommaire sommaire-deplie">
     {@render liens()}
@@ -58,31 +50,27 @@
 <style lang="scss">
   @use '../../../../assets/styles/responsive' as *;
 
-  .sommaire {
-    ul {
-      list-style-type: none;
-      padding: 0;
-
-      li {
-        padding-block: 12px;
-      }
-
-      a {
-        display: inline-block;
-        color: var(--noir);
-        text-decoration: none;
-        border-bottom: none;
-      }
-
-      li.actif a {
-        border-left: 2px solid var(--sommaire-actif-indicateur-couleur);
-      }
-    }
+  ul {
+    list-style-type: none;
+    padding: 0;
   }
 
-  .sommaire-replie {
-    z-index: calc(var(--ground) + 751);
+  li {
+    padding-block: 12px;
+  }
 
+  a {
+    display: inline-block;
+    color: var(--noir);
+    text-decoration: none;
+    border-bottom: none;
+  }
+
+  .actif a {
+    border-left: 2px solid var(--sommaire-actif-indicateur-couleur);
+  }
+
+  .mobile {
     li {
       border-bottom: 1px solid var(--border-default-grey);
 
