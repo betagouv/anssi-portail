@@ -359,9 +359,10 @@
   }
 
   .sommaire-replie {
+    background: white;
+    position: sticky;
+    top: 0;
     z-index: calc(var(--ground) + 751);
-    padding: 0;
-    border: none;
 
     @include a-partir-de(md) {
       display: none;

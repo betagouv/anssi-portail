@@ -98,62 +98,6 @@ a:where(:not(.fr-link, .fr-btn, .fr-connect, .fr-tabnav__link, .fr-footer a, .su
   max-width: var(--largeur-max-contenu);
 }
 
-.sommaire-replie {
-  padding: 12px var(--gouttiere);
-  border: 1px solid var(--border-default-grey);
-  background: white;
-  position: sticky;
-  top: 0;
-  z-index: 2;
-
-  &:has(details[open]) {
-    position: fixed;
-    top: 0;
-    height: 100vh;
-    width: 100%;
-    box-sizing: border-box;
-    overflow: auto;
-  }
-
-  @include a-partir-de(lg) {
-    display: none;
-  }
-
-  details {
-    &[open] summary .entete-filtres .chevron {
-      transform: rotate(180deg);
-    }
-
-    summary {
-      display: flex;
-
-      &::marker {
-        content: '';
-      }
-
-      &::-webkit-details-marker {
-        display: none;
-      }
-
-      .entete-filtres {
-        display: flex;
-        width: 100%;
-        align-items: center;
-        gap: 8px;
-      }
-    }
-
-    img {
-      width: 16px;
-      height: 16px;
-    }
-
-    .titre-menu {
-      flex-grow: 1;
-    }
-  }
-}
-
 @include erreur-champ-saisie();
 
 code {

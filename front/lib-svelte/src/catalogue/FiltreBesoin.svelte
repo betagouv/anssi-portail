@@ -55,4 +55,9 @@
     gap: 16px;
     width: 100%;
   }
+
+  .vertical :global(img) {
+    width: 16px;
+    height: 16px;
+  }
 </style>
