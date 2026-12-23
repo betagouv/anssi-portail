@@ -135,4 +135,19 @@
       line-height: 1.5rem;
     }
   }
+
+  .labels {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: auto;
+
+    span {
+      border-radius: 12px;
+      background: #f4f4f4;
+      padding: 2px 8px;
+      font-weight: normal;
+    }
+  }
 </style>

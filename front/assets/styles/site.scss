@@ -113,27 +113,6 @@ a:where(:not(.fr-link, .fr-btn, .fr-connect, .fr-tabnav__link, .fr-footer a, .su
   max-width: var(--largeur-max-contenu);
 }
 
-.labels {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-  margin-top: auto;
-
-  span {
-    border-radius: 12px;
-    background: #f4f4f4;
-    padding: 2px 8px;
-    font-size: 0.85rem;
-    line-height: 1.5rem;
-    font-weight: normal;
-  }
-
-  img {
-    margin-left: auto;
-  }
-}
-
 .sommaire-replie {
   padding: 12px var(--gouttiere);
   border: 1px solid var(--border-default-grey);
