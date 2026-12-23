@@ -1,5 +1,7 @@
 import { derived } from 'svelte/store';
 
+import type { Option } from '@ui/formulaire/SelecteurSimple';
+
 import type { Exigence } from '../exigence.type';
 import { exigencesStore } from './exigences.store';
 import { rechercheParCorrespondance } from './rechercheParCorrespondance';
@@ -30,9 +32,9 @@ const extraisLesOptions = (exigences: Exigence[]) => {
       normesISO: new Set<string>(),
     }
   );
-  const creeUneOption = (valeur: string): { label: string; value: string } => ({
-    label: valeur,
-    value: valeur,
+  const creeUneOption = (valeur: string): Option => ({
+    libelle: valeur,
+    valeur,
   });
   return {
     objectifs: [...groupeDeFiltre.objectifs].map(creeUneOption),

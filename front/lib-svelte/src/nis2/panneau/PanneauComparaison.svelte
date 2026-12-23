@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import Bouton from '@ui/Bouton.svelte';
+  import type { Option } from '@ui/formulaire/SelecteurSimple';
+  import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
 
   import type { ReferentielSelectionne } from '../exigence.type';
   import BoutonReinitialisation from './BoutonReinitialisation.svelte';
@@ -23,20 +24,16 @@
     sensComparaison = sensComparaison === 'NIS2_VERS_CIBLE' ? 'SOURCE_VERS_NIS2' : 'NIS2_VERS_CIBLE';
   };
 
-  const optionsReferentiels = $derived([
-    { label: 'ISO 2700x', value: 'ISO' },
-    { label: 'Annexe au Règlement d’exécution 2024/2690', value: 'AE' },
-    { label: 'CyberFundamentals Framework 2023 (Belgique)', value: 'CyFun23' },
-  ]);
-
-  const optionsLangues = [
-    { label: 'FR - Français', value: 'FR' },
-    { label: 'EN - English', value: 'EN' },
+  const optionsReferentiels: Option<ReferentielSelectionne>[] = [
+    { libelle: 'ISO 2700x', valeur: 'ISO' },
+    { libelle: 'Annexe au Règlement d’exécution 2024/2690', valeur: 'AE' },
+    { libelle: 'CyberFundamentals Framework 2023 (Belgique)', valeur: 'CyFun23' },
   ];
 
-  const selectionneLeReferentiel = (referentiel: ReferentielSelectionne) => {
-    referentielSelectionne = referentiel;
-  };
+  const optionsLangues: Option<'FR' | 'EN'>[] = [
+    { libelle: 'FR - Français', valeur: 'FR' },
+    { libelle: 'EN - English', valeur: 'EN' },
+  ];
 
   const selectionneLaLangue = (langue: 'FR' | 'EN') => {
     if (langue === 'EN') {
@@ -57,15 +54,17 @@
         </p>
       </div>
       <div class="selecteurs" class:inverse={sensComparaison === 'SOURCE_VERS_NIS2'}>
-        <dsfr-select
-          id="referentielNIS2"
-          class="label-masque"
-          label="Référentiel de référence"
-          hide-label
-          options={enPropriétéWebC([{ label: 'ReCyF (NIS 2)', value: 'NIS2' }])}
-          value="NIS2"
-          disabled
-        ></dsfr-select>
+        <div class="label-masque">
+          <SelecteurSimple
+            id="referentielNIS2"
+            libelle="Référentiel de référence"
+            libelleMasque
+            options={[{ libelle: 'ReCyF (NIS 2)', valeur: 'NIS2' }]}
+            valeurSelectionnee="NIS2"
+            optionDefautIntitule=""
+            desactive
+          />
+        </div>
         <Bouton
           libelle=""
           iconeSeule
@@ -74,33 +73,29 @@
           surClic={inverseComparaison}
           titre="Inverse la comparaison"
         ></Bouton>
-        <dsfr-select
-          id="referentielAutre"
-          class="label-masque"
-          label="Référentiel à comparer"
-          hide-label
-          value={referentielSelectionne}
-          onvaluechanged={(e: CustomEvent) => {
-            selectionneLeReferentiel(e.detail);
-          }}
-          placeholder="Sélectionner"
-          placeholderDisabled={false}
-          options={enPropriétéWebC(optionsReferentiels)}
-        ></dsfr-select>
+        <div class="label-masque">
+          <SelecteurSimple
+            id="referentielAutre"
+            libelle="Référentiel à comparer"
+            libelleMasque
+            bind:valeurSelectionnee={referentielSelectionne}
+            optionDefautIntitule="Sélectionner"
+            optionDefautSelectionnable
+            options={optionsReferentiels}
+          />
+        </div>
       </div>
     </div>
-    <dsfr-select
-      id="langue"
-      class:label-masque={estBureau}
-      label="Sélectionner la langue"
-      hide-label={estBureau || undefined}
-      value={langueSelectionnee}
-      onvaluechanged={(e: CustomEvent) => {
-        selectionneLaLangue(e.detail);
-      }}
-      placeholderDisabled={false}
-      options={enPropriétéWebC(optionsLangues)}
-    ></dsfr-select>
+    <div class:label-masque={estBureau}>
+      <SelecteurSimple
+        id="langue"
+        libelle="Sélectionner la langue"
+        libelleMasque={estBureau}
+        bind:valeurSelectionnee={() => langueSelectionnee, selectionneLaLangue}
+        optionDefautIntitule=""
+        options={optionsLangues}
+      />
+    </div>
   </div>
 
   {#if estBureau}
