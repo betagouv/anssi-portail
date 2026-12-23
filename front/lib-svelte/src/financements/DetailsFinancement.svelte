@@ -241,7 +241,7 @@
             />
           {/if}
           <LienHautDePage />
-          <p class="note-information texte-mention-xs">
+          <p class="texte-mention-xs">
             Nous vous recommandons de vous adresser directement aux organismes gestionnaires mentionnés dans la fiche
             pour déterminer si votre projet est éligible à une aide. Enfin, si vous notez des omissions ou des erreurs
             dans cette fiche, merci de nous adresser vos remarques en nous contactant sur le <Lien
@@ -290,5 +290,9 @@
         gap: 2rem;
       }
     }
+  }
+
+  .texte-mention-xs {
+    margin: 0;
   }
 </style>

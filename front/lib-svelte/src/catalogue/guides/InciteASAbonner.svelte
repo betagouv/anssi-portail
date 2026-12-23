@@ -18,17 +18,8 @@
   });
 </script>
 
-<p class="note-information">
+<p class="texte-standard-md">
   <strong>Newsletter MesServicesCyber.</strong>
   Restez informé des nouveaux guides de l’ANSSI et autres actualités MesServicesCyber.
   <Lien href={cibleAbonnementInfolettre} libelle="S’abonner" />
 </p>
-
-<style lang="scss">
-  .note-information {
-    color: var(--gris-aide-saisie);
-    font-size: 1rem;
-    line-height: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-</style>
