@@ -1,0 +1,19 @@
+@mixin erreur-champ-saisie {
+  .erreur-champ-saisie {
+    font-size: 0.75rem;
+    line-height: 0.875rem;
+    margin-top: 16px;
+    color: var(--text-default-error);
+  }
+
+  .erreur-champ-saisie:before {
+    content: '';
+    display: flex;
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    background-image: url('/assets/images/erreur.svg');
+  }
+}
