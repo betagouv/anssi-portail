@@ -26,8 +26,8 @@
   let divConteneur: HTMLElement | undefined = $state();
 
   const chargeMesure = async () => {
-    const chemin = new URL(window.location.href).pathname;
-    const idMesureÀCharger = chemin.split('/').reverse()[0];
+    if (typeof window === 'undefined') return;
+    const idMesureÀCharger = window.location.pathname.split('/').pop();
     const réponse = await axios.get<Mesure>(`/api/mesures/${idMesureÀCharger}`);
     mesure = réponse.data;
   };
