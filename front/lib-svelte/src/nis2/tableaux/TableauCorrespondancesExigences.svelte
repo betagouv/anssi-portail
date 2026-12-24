@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Tableau from '@ui/Tableau.svelte';
+
   import {
     type Exigence,
     type ExigenceAE,
@@ -92,55 +94,35 @@
   <CelluleSimpleExigencesCibles {exigences} />
 {/snippet}
 
+{#snippet niveau(exigence: Exigence)}
+  <CelluleNiveauCorrespondance niveau={exigence.correspondance?.niveau ?? 'NA'} />
+{/snippet}
+
+{#snippet cible(exigence: Exigence)}
+  {@render configurationCourante.colonneCible(exigence.correspondance?.exigences ?? [])}
+{/snippet}
+
+{#snippet observations(exigence: Exigence)}
+  <p class="texte-detail-sm">{exigence.correspondance?.observations}</p>
+{/snippet}
+
 {#if exigences.length > 0 || chargement}
-  <dsfr-table
-    class:chargement
+  <Tableau
     id="table-comparaison-nis2"
-    caption="Comparaison NIS&nbsp;2"
-    noCaption
-    multiline
-    rich
-    columns={[
+    titre="Comparaison NIS&nbsp;2"
+    multiligne
+    colonnes={[
       {
-        key: 'source',
-        label: configurationCourante.titreColonneSource,
-        multiline: true,
+        clé: 'source',
+        libellé: configurationCourante.titreColonneSource,
+        contenu: configurationCourante.colonneSource,
       },
-      {
-        key: 'niveauCorrespondance',
-        label: 'Correspondance',
-        multiline: true,
-      },
-      {
-        key: 'cible',
-        label: configurationCourante.titreColonneCible,
-        multiline: true,
-      },
-      {
-        key: 'observations',
-        label: 'Observations',
-        multiline: true,
-      },
+      { clé: 'niveauCorrespondance', libellé: 'Correspondance', contenu: niveau },
+      { clé: 'cible', libellé: configurationCourante.titreColonneCible, contenu: cible },
+      { clé: 'observations', libellé: 'Observations', contenu: observations },
     ]}
-    rows={exigences}
-  >
-    {#each exigences as exigence, i (exigence.reference)}
-      <div slot={`cell:source:${i}`}>
-        {@render configurationCourante.colonneSource(exigence)}
-      </div>
-      <div slot={`cell:niveauCorrespondance:${i}`}>
-        <CelluleNiveauCorrespondance niveau={exigence.correspondance?.niveau ?? 'NA'} />
-      </div>
-      <div slot={`cell:cible:${i}`}>
-        {@render configurationCourante.colonneCible(exigence.correspondance?.exigences ?? [])}
-      </div>
-      <div slot={`cell:observations:${i}`}>
-        <p class="texte-detail-sm">
-          {exigence.correspondance?.observations}
-        </p>
-      </div>
-    {/each}
-  </dsfr-table>
+    lignes={exigences}
+  />
 {:else if $exigencesFiltrees.filtresActifs}
   <AucunResultat />
 {/if}

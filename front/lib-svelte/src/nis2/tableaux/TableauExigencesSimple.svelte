@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { enPropriétéWebC } from '@plateforme/webComponent';
+  import Tableau from '@ui/Tableau.svelte';
 
   import { type Exigence, type ExigenceNis2 } from '../exigence.type';
   import { exigencesFiltrees } from '../stores/exigencesFiltrees.store';
@@ -17,37 +17,28 @@
     !!(exigence as ExigenceNis2).entitesCible;
 </script>
 
+{#snippet cellule(exigence: Exigence)}
+  {#if estUneExigenceNis2(exigence)}
+    <CelluleExigenceNis2 {exigence} />
+  {/if}
+{/snippet}
+
 {#if exigences.length > 0 || chargement}
-  <dsfr-table
-    class:chargement
-    id="table-nis2"
-    caption="Exigences NIS&nbsp;2"
-    noCaption
-    multiline
-    rich
-    columns={enPropriétéWebC([
-      {
-        key: 'exigence',
-        label: 'Exigence applicable à NIS 2',
-        multiline: true,
-      },
-    ])}
-    rows={enPropriétéWebC(exigences)}
-  >
-    {#each exigences as exigence, i (exigence.reference)}
-      <div slot={`cell:exigence:${i}`}>
-        {#if estUneExigenceNis2(exigence)}
-          <CelluleExigenceNis2 {exigence} />
-        {/if}
-      </div>
-    {/each}
-  </dsfr-table>
+  <div class:chargement>
+    <Tableau
+      id="table-nis2"
+      titre="Exigences NIS&nbsp;2"
+      multiligne
+      colonnes={[{ clé: 'exigence', libellé: 'Exigence applicable à NIS 2', contenu: cellule }]}
+      lignes={exigences}
+    />
+  </div>
 {:else if $exigencesFiltrees.filtresActifs}
   <AucunResultat />
 {/if}
 
 <style lang="scss">
-  dsfr-table.chargement {
+  .chargement {
     opacity: 0.25;
   }
 </style>

@@ -1,10 +1,10 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import Bouton from '@ui/Bouton.svelte';
   import Icone from '@ui/Icone.svelte';
   import Infobulle from '@ui/Infobulle.svelte';
+  import Tableau from '@ui/Tableau.svelte';
 
   export interface TableauDeDonnees {
     colonnes: Array<string>;
@@ -39,7 +39,7 @@
 
   let vue: 'graphique' | 'tableau' = $state('graphique');
 
-  const colonnes = $derived((tableau?.colonnes ?? []).map((label, index) => ({ key: `colonne-${index}`, label })));
+  const colonnes = $derived((tableau?.colonnes ?? []).map((libellé, index) => ({ clé: `colonne-${index}`, libellé })));
   const lignes = $derived(
     (tableau?.lignes ?? []).map((ligne) =>
       Object.fromEntries(ligne.map((cellule, index) => [`colonne-${index}`, cellule]))
@@ -72,13 +72,7 @@
   {/if}
   <div class="contenu">
     {#if tableau && vue === 'tableau'}
-      <dsfr-table
-        id="tableau-{id}"
-        caption={titre}
-        no-caption
-        columns={enPropriétéWebC(colonnes)}
-        rows={enPropriétéWebC(lignes)}
-      ></dsfr-table>
+      <Tableau id="tableau-{id}" {colonnes} {lignes} {titre} />
     {:else}
       {@render children()}
     {/if}
