@@ -132,17 +132,6 @@
 
   const attendProchainAffichage = () => new Promise<void>((résout) => requestAnimationFrame(() => résout()));
 
-  /**
-   * Les composants web du design system gardent leur identifiant en propriété et le posent sur le champ interne :
-   * `getElementById` ne les voit pas, d'où la recherche sur la propriété `id` de tous les éléments.
-   */
-  const trouveChamp = (id: string): HTMLElement | undefined =>
-    document.getElementById(id) ??
-    [...document.querySelectorAll<HTMLElement>('*')].find((élément) => élément.id === id);
-
-  const contrôleFocalisable = (champ: HTMLElement): HTMLElement =>
-    (champ.shadowRoot ?? champ).querySelector<HTMLElement>('input, textarea, select, button') ?? champ;
-
   /** Le générateur de fichier n'est chargé qu'au premier téléchargement : il n'alourdit pas l'affichage de la page. */
   const téléchargeLeDocument = async () => {
     if (téléchargementEnCours) return;
@@ -188,7 +177,7 @@
     for (let essai = 0; essai < nombreMaximalDEssaisDeFocus; essai++) {
       await attendProchainAffichage();
       contrôle.focus({ preventScroll: true });
-      if ((contrôle.getRootNode() as Document | ShadowRoot).activeElement === contrôle) return;
+      if (document.activeElement === contrôle) return;
     }
   };
 
@@ -201,7 +190,7 @@
       état.vaÀLÉtape(étape);
     }
     await tick();
-    const champ = trouveChamp(id);
+    const champ = document.getElementById(id);
     if (!champ) return;
     const boutonAccordéon = champ
       .closest('.fr-accordion')
@@ -211,7 +200,7 @@
       await tick();
       await attendQueLaHauteurSeStabilise(champ.closest('.fr-collapse') ?? champ);
     }
-    await donneLeFocus(contrôleFocalisable(champ));
+    await donneLeFocus(champ.querySelector<HTMLElement>('input, textarea, select, button') ?? champ);
     champ.scrollIntoView({ block: 'center' });
   };
 </script>
