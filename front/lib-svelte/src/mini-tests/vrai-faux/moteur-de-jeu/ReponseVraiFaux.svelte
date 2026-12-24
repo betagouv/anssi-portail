@@ -4,6 +4,7 @@
   import Badge from '@ui/Badge.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import CanonAConfetti from '@ui/CanonAConfetti.svelte';
+  import Tag from '@ui/Tag.svelte';
 
   import type { IdéeReçue } from './QuizVraiFaux.svelte';
 
@@ -49,7 +50,7 @@
 
 <div class="réponse" bind:this={conteneur}>
   <Badge statut={badge.status} libellé={badge.label} taille="md" />
-  <dsfr-tag class="compte" size="md" label="{indexIdéeReçue + 1}/{nombreIdéesReçues}"></dsfr-tag>
+  <Tag libellé="{indexIdéeReçue + 1}/{nombreIdéesReçues}" />
   <span id={idRésultat} hidden>{badge.label}</span>
   <h2 class="fr-h6" id={idTitre}>{idéeReçue.réponse}</h2>
   {#each idéeReçue.explications as explication, index (index)}

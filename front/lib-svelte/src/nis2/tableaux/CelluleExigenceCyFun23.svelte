@@ -1,5 +1,6 @@
 <script lang="ts">
   import GroupeDeBadges from '@ui/GroupeDeBadges.svelte';
+  import Tag from '@ui/Tag.svelte';
 
   import { badgesExigence, type ExigenceCyFun23 } from '../exigence.type';
   import ContenuExigenceFormate from './ContenuExigenceFormate.svelte';
@@ -12,5 +13,5 @@
 </script>
 
 <GroupeDeBadges badges={badgesExigence(exigence)} />
-<dsfr-tag label={exigence.reference} size="sm"></dsfr-tag>
+<Tag libellé={exigence.reference} taille="sm" />
 <ContenuExigenceFormate {exigence} />

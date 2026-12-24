@@ -8,6 +8,7 @@
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import CanonAConfetti from '@ui/CanonAConfetti.svelte';
+  import Tag from '@ui/Tag.svelte';
 
   import Minuteur from '../Minuteur.svelte';
   import type { Rôle } from '../roles';
@@ -148,7 +149,7 @@
 
 <div class="contexte">
   <div class="titre">
-    <dsfr-tag label={évènement.heure} type="default" size="md" has-icon icon="time-fill"></dsfr-tag>
+    <Tag libellé={évènement.heure} icone="time-fill" />
     <h2 class="fr-h3">{évènement.titre}</h2>
   </div>
   {#key évènement}

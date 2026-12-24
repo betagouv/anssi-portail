@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Tag from '@ui/Tag.svelte';
+
   import { type ExigenceAE } from '../exigence.type';
   import ContenuExigenceFormate from './ContenuExigenceFormate.svelte';
 
@@ -9,5 +11,5 @@
   let { exigence }: Props = $props();
 </script>
 
-<dsfr-tag label={exigence.reference} size="sm"></dsfr-tag>
+<Tag libellé={exigence.reference} taille="sm" />
 <ContenuExigenceFormate {exigence} />

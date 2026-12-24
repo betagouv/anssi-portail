@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Tag from '@ui/Tag.svelte';
+
   import { formateContenuExigence, type ExigenceComparee } from '../exigence.type';
 
   interface Props {
@@ -11,7 +13,7 @@
 <div class="exigences">
   {#each exigences as exigenceCorrespondante (exigenceCorrespondante.reference)}
     <div class="exigence-nis2">
-      <dsfr-tag label={exigenceCorrespondante.reference} size="sm"></dsfr-tag>
+      <Tag libellé={exigenceCorrespondante.reference} taille="sm" />
       <div class="texte-detail-sm">
         <!-- eslint-disable-next-line svelte/no-at-html-tags -->
         {@html formateContenuExigence(exigenceCorrespondante)}

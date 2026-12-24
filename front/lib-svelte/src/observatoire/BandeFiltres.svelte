@@ -6,6 +6,7 @@
   import ControleSegmente from '@ui/ControleSegmente.svelte';
   import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
   import Icone from '@ui/Icone.svelte';
+  import Tag from '@ui/Tag.svelte';
 
   import {
     aucunFiltre,
@@ -152,14 +153,12 @@
       <p class="indication">{résuméDesTypes(filtres.typesOrganisation)}</p>
       <div class="tags">
         {#each typesOrganisation as { valeur, libellé } (valeur)}
-          <dsfr-tag
-            label={libellé}
-            type="pressable"
-            size="sm"
-            pressed={filtres.typesOrganisation.includes(valeur)}
-            onselected={() => basculeType(valeur, true)}
-            onunselected={() => basculeType(valeur, false)}
-          ></dsfr-tag>
+          <Tag
+            {libellé}
+            taille="sm"
+            sélectionné={filtres.typesOrganisation.includes(valeur)}
+            surSélection={(sélectionné) => basculeType(valeur, sélectionné)}
+          />
         {/each}
       </div>
     </div>
