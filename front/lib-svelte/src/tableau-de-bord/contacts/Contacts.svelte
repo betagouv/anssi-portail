@@ -1,7 +1,6 @@
 <script lang="ts">
-  import DsfrTabs from '@lab-anssi/ui-kit/dsfr/DsfrTabs.svelte';
   import axios from 'axios';
-  import { onMount, type ComponentProps } from 'svelte';
+  import { onMount } from 'svelte';
 
   import { calculeCodeSecteurContact } from '@anssi-portail/contacts-sectoriels';
 
@@ -18,16 +17,11 @@
     type ContactsRegionaux,
   } from '@contacts/contacts.type';
   import { profilStore } from '@identification/profil.store';
+  import Onglets from '@ui/Onglets.svelte';
 
   import TitreDeSection from '../TitreDeSection.svelte';
   import CarteContactTableauDeBord from './CarteContactTableauDeBord.svelte';
   import PanneauContacts from './PanneauContacts.svelte';
-
-  const tabs: ComponentProps<typeof DsfrTabs>['tabs'] = ['sectoriels', 'régionaux', 'nationaux'].map((id) => ({
-    id,
-    label: '',
-    content: '',
-  }));
 
   let contactsInitiaux = $state<ContactsInitiaux>();
 
@@ -58,71 +52,73 @@
 
   const contactsNationaux: ContactNational[] = $derived(contactsInitiaux?.nationaux ?? []);
 
-  let indexTabActivée = $derived(contactSectoriel ? 0 : nombreContactsRégionaux > 0 ? 1 : 2);
-
-  const surChangementDeTab = ({ detail }: { detail: { index: number } }) => {
-    indexTabActivée = detail.index;
-  };
+  let indexOngletActif = $derived(contactSectoriel ? 0 : nombreContactsRégionaux > 0 ? 1 : 2);
 </script>
 
 <div class="contacts">
   <TitreDeSection libellé="Les contacts cyber pour vous guider" icône="customer-service-line" />
 
-  <dsfr-tabs {tabs} active-tab-index={indexTabActivée} ontabchanged={surChangementDeTab}>
-    <div slot="tab-1">
-      Contacts sectoriels <span class="tab-tag" class:actif={indexTabActivée === 0}>
-        <span>{contactSectoriel ? 1 : 0}</span>
-      </span>
-    </div>
-    <div slot="tab-2">
-      Contacts régionaux <span class="tab-tag" class:actif={indexTabActivée === 1}>
-        <span>{nombreContactsRégionaux}</span>
-      </span>
-    </div>
-    <div slot="tab-3">
-      Contacts nationaux <span class="tab-tag" class:actif={indexTabActivée === 2}>
-        <span>{contactsNationaux.length}</span>
-      </span>
-    </div>
-    <div slot="panel-1">
-      <PanneauContacts aucunRésultat={!contactSectoriel} messageAucunRésultat="Aucun contact sectoriel disponible.">
-        {#if contactSectoriel}
-          <CarteContactSectoriel modèle={CarteContactTableauDeBord} contact={contactSectoriel} />
-        {/if}
-      </PanneauContacts>
-    </div>
-    <div slot="panel-2">
-      <PanneauContacts
-        aucunRésultat={nombreContactsRégionaux == 0}
-        messageAucunRésultat="Aucun contact régional disponible."
-      >
-        {#if contactsRégionaux && contactCOT}
-          <CarteContactCOT
-            modèle={CarteContactTableauDeBord}
-            contact={contactCOT}
-            désignation={contactsRégionaux.designation}
-          />
-        {/if}
-        {#if contactCSIRT}
-          <CarteContactCSIRT modèle={CarteContactTableauDeBord} contact={contactCSIRT} />
-        {/if}
-        {#if contactCampus}
-          <CarteContactCampus modèle={CarteContactTableauDeBord} contact={contactCampus} />
-        {/if}
-      </PanneauContacts>
-    </div>
-    <div slot="panel-3">
-      <PanneauContacts
-        aucunRésultat={contactsNationaux.length == 0}
-        messageAucunRésultat="Aucun contact national disponible."
-        colonnesMax={2}
-      >
-        {#each contactsNationaux as contactNational (contactNational.nom)}
-          <CarteContactNational modèle={CarteContactTableauDeBord} contact={contactNational} />
-        {/each}
-      </PanneauContacts>
-    </div>
-  </dsfr-tabs>
+  {#snippet libelléSectoriels()}
+    Contacts sectoriels <span class="tab-tag" class:actif={indexOngletActif === 0}>
+      <span>{contactSectoriel ? 1 : 0}</span>
+    </span>
+  {/snippet}
+  {#snippet libelléRégionaux()}
+    Contacts régionaux <span class="tab-tag" class:actif={indexOngletActif === 1}>
+      <span>{nombreContactsRégionaux}</span>
+    </span>
+  {/snippet}
+  {#snippet libelléNationaux()}
+    Contacts nationaux <span class="tab-tag" class:actif={indexOngletActif === 2}>
+      <span>{contactsNationaux.length}</span>
+    </span>
+  {/snippet}
+  {#snippet panneauSectoriels()}
+    <PanneauContacts aucunRésultat={!contactSectoriel} messageAucunRésultat="Aucun contact sectoriel disponible.">
+      {#if contactSectoriel}
+        <CarteContactSectoriel modèle={CarteContactTableauDeBord} contact={contactSectoriel} />
+      {/if}
+    </PanneauContacts>
+  {/snippet}
+  {#snippet panneauRégionaux()}
+    <PanneauContacts
+      aucunRésultat={nombreContactsRégionaux == 0}
+      messageAucunRésultat="Aucun contact régional disponible."
+    >
+      {#if contactsRégionaux && contactCOT}
+        <CarteContactCOT
+          modèle={CarteContactTableauDeBord}
+          contact={contactCOT}
+          désignation={contactsRégionaux.designation}
+        />
+      {/if}
+      {#if contactCSIRT}
+        <CarteContactCSIRT modèle={CarteContactTableauDeBord} contact={contactCSIRT} />
+      {/if}
+      {#if contactCampus}
+        <CarteContactCampus modèle={CarteContactTableauDeBord} contact={contactCampus} />
+      {/if}
+    </PanneauContacts>
+  {/snippet}
+  {#snippet panneauNationaux()}
+    <PanneauContacts
+      aucunRésultat={contactsNationaux.length == 0}
+      messageAucunRésultat="Aucun contact national disponible."
+      colonnesMax={2}
+    >
+      {#each contactsNationaux as contactNational (contactNational.nom)}
+        <CarteContactNational modèle={CarteContactTableauDeBord} contact={contactNational} />
+      {/each}
+    </PanneauContacts>
+  {/snippet}
+  <Onglets
+    bind:indexActif={indexOngletActif}
+    onglets={[
+      { id: 'sectoriels', libellé: libelléSectoriels, contenu: panneauSectoriels },
+      { id: 'régionaux', libellé: libelléRégionaux, contenu: panneauRégionaux },
+      { id: 'nationaux', libellé: libelléNationaux, contenu: panneauNationaux },
+    ]}
+  />
 </div>
 
 <style lang="scss">
@@ -132,6 +128,7 @@
     gap: 1.5rem;
 
     .tab-tag {
+      margin-inline-start: 0.25rem;
       display: inline-grid;
       width: 1.2rem;
       height: 1.2rem;
