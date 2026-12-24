@@ -1,6 +1,5 @@
 <script lang="ts">
-  import DsfrCard from '@lab-anssi/ui-kit/dsfr/DsfrCard.svelte';
-
+  import Carte from '@ui/Carte.svelte';
   import { détecteRendu } from '@utils/rendu.svelte';
 
   const rendu = détecteRendu();
@@ -10,30 +9,30 @@
 <div>
   <h2 class="fr-h6">Autres ressources</h2>
   <div class="cartes">
-    <DsfrCard
+    <Carte
       horizontal={estBureau}
-      title="Guides et ressources"
-      hasDescription
+      titre="Guides et ressources"
       description="Retrouvez l’ensemble des guides de l’ANSSI et les services et les ressources adaptés à vos besoins."
       href="/catalogue"
-      enlarge
     >
-      <div slot="image" class="image-carte guides-ressources">
-        <img src="/assets/images/guides-et-ressources.avif" alt="" />
-      </div>
-    </DsfrCard>
-    <DsfrCard
+      {#snippet illustration()}
+        <div class="image-carte guides-ressources">
+          <img src="/assets/images/guides-et-ressources.avif" alt="" />
+        </div>
+      {/snippet}
+    </Carte>
+    <Carte
       horizontal={estBureau}
-      title="NIS 2"
-      hasDescription
+      titre="NIS 2"
       description="Vérifiez si votre organisation est concernée par la directive NIS 2 et et renforcez dès à présent le niveau de cyber&shy;sécurité de votre organisation."
       href="/nis2"
-      enlarge
     >
-      <div slot="image" class="image-carte nis2">
-        <img src="/assets/images/nis2-verticale.svg" alt="" />
-      </div>
-    </DsfrCard>
+      {#snippet illustration()}
+        <div class="image-carte nis2">
+          <img src="/assets/images/nis2-verticale.svg" alt="" />
+        </div>
+      {/snippet}
+    </Carte>
   </div>
 </div>
 

@@ -1,8 +1,8 @@
 <script lang="ts">
   import DsfrBadge from '@lab-anssi/ui-kit/dsfr/DsfrBadge.svelte';
-  import DsfrCard from '@lab-anssi/ui-kit/dsfr/DsfrCard.svelte';
 
   import type { CouleurDeBadge } from '@ui/badge.type';
+  import Carte from '@ui/Carte.svelte';
 
   import IllustrationOutil from './IllustrationOutil.svelte';
 
@@ -20,24 +20,18 @@
 </script>
 
 <div class="outil">
-  <DsfrCard
-    blank
-    {description}
-    enlarge
-    hasDescription={Boolean(description)}
-    hasHeaderBadge
-    {href}
-    horizontal={!vertical}
-    size="sm"
-    title={titre}
-  >
-    <div slot="headerbadges" class="fr-badges-group">
-      <DsfrBadge label={labelBadge} type="accent" accent={couleurBadge} size="sm"></DsfrBadge>
-    </div>
-    <div slot="image" class="image-outil">
-      <IllustrationOutil illustration={src} />
-    </div>
-  </DsfrCard>
+  <Carte nouvelOnglet {description} {href} horizontal={!vertical} taille="sm" {titre}>
+    {#snippet badgesEnTête()}
+      <div class="fr-badges-group">
+        <DsfrBadge label={labelBadge} type="accent" accent={couleurBadge} size="sm"></DsfrBadge>
+      </div>
+    {/snippet}
+    {#snippet illustration()}
+      <div class="image-outil">
+        <IllustrationOutil illustration={src} />
+      </div>
+    {/snippet}
+  </Carte>
 </div>
 
 <style lang="scss">

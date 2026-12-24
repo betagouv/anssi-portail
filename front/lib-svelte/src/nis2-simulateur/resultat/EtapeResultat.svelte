@@ -1,5 +1,6 @@
 <script lang="ts">
   import { envoyerReponses } from '@nis2-simulateur/simulateurNis2.api';
+  import Carte from '@ui/Carte.svelte';
   import { quiScroll } from '@ui/quiScroll.attachment';
 
   import type { EtatQuestionnaire } from '../../../../../back/src/metier/nis2-simulateur/EtatQuestionnaire';
@@ -34,20 +35,16 @@
     <div class="ressources-utiles">
       <h2 class="fr-h5">Ressources utiles</h2>
       <div class="cartes">
-        <dsfr-card
-          title="Accéder à la liste d'exigences applicables à ReCyF (NIS&nbsp;2)"
+        <Carte
+          titre="Accéder à la liste d'exigences applicables à ReCyF (NIS&nbsp;2)"
           description="Découvrez la liste d'exigences applicables à ReCyF (NIS&nbsp;2) pour atteindre les objectifs de sécurité fixés par NIS&nbsp;2 ainsi que l'outil de comparaison de référentiels."
-          hasDescription
           href="/nis2#exigences"
-          enlarge="true"
-        ></dsfr-card>
-        <dsfr-card
-          title="S'abonner à la Newsletter MesServicesCyber"
+        />
+        <Carte
+          titre="S'abonner à la Newsletter MesServicesCyber"
           description="Restez informé des dernières actualités de la directive NIS&nbsp;2 et autres actualités."
-          hasDescription
           href="/abonnement-infolettre?adresseRetour=/nis2"
-          enlarge="true"
-        ></dsfr-card>
+        />
       </div>
     </div>
   {/if}
@@ -92,19 +89,14 @@
         flex-direction: column;
         gap: 1rem;
 
-        dsfr-card {
-          min-height: auto;
-        }
-
         @include a-partir-de(lg) {
           flex-direction: row;
           justify-content: center;
           gap: 1.5rem;
 
-          dsfr-card {
-            width: 100%;
-            max-width: 486px;
-          }
+          width: 100%;
+          max-width: calc(2 * 486px + 1.5rem);
+          margin-inline: auto;
         }
       }
     }

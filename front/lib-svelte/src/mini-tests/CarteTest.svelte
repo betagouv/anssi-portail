@@ -4,6 +4,7 @@
   import { estServeur } from '@plateforme/environnement';
   import Badge from '@ui/Badge.svelte';
   import type { CouleurDeBadge } from '@ui/badge.type';
+  import Carte from '@ui/Carte.svelte';
   import Icone from '@ui/Icone.svelte';
   import Reactions from '@ui/Reactions.svelte';
 
@@ -22,7 +23,6 @@
   const { libellé: libelléDuBadge, accent: accentDuBadge } = $derived(badge);
 
   let survol = $state(false);
-
   let carte: HTMLElement | undefined = $state();
   $effect(() => {
     if (carte) {
@@ -33,74 +33,71 @@
   });
 </script>
 
-<div class="carte">
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <dsfr-card
-    bind:this={carte}
-    actionMarkup="a"
-    data-cible={cible}
-    data-source="MiniTest"
-    enlarge
-    hasDescription={false}
-    {href}
-    markup="h2"
-    size="md"
-    title={titre}
-    onmouseenter={() => (survol = true)}
-    onmouseleave={() => (survol = false)}
-    has-header-badge={libelléDuBadge}
-    hasDetailEnd={estimationEnMinutes}
-  >
-    <div slot="headerbadges">
-      <Badge accent={accentDuBadge} libellé={`🔥 ${libelléDuBadge}`} taille="md" />
-    </div>
-    <div slot="image" class="image">
-      {@render image(survol)}
-    </div>
-    <div slot="seo">
-      <h2>
-        <a {href}>{titre}</a>
-      </h2>
-    </div>
-    <div slot="contentend" class="estimation texte-mention-xs">
+<div class="carte" bind:this={carte}>
+  {#snippet badgesEnTête()}
+    <Badge accent={accentDuBadge} libellé={`🔥 ${libelléDuBadge}`} taille="md" />
+  {/snippet}
+
+  {#snippet complément()}
+    <div class="estimation texte-mention-xs">
       <Icone nom="timer-line" taille="sm" />
       <p>{estimationEnMinutes} minutes</p>
     </div>
-  </dsfr-card>
+  {/snippet}
+
+  <Carte
+    complément={estimationEnMinutes ? complément : undefined}
+    badgesEnTête={libelléDuBadge ? badgesEnTête : undefined}
+    {cible}
+    source="MiniTest"
+    {href}
+    niveauTitre="h2"
+    {titre}
+    surEntrée={() => (survol = true)}
+    surSortie={() => (survol = false)}
+  >
+    {#snippet illustration()}
+      <div class="image">
+        {@render image(survol)}
+      </div>
+    {/snippet}
+  </Carte>
   {#if !estServeur}
-    <Reactions
-      {réactions}
-      clé="réaction:mini-test:{cible}"
-      {cible}
-      urlDeBase="/api/reactions-mini-tests"
-      variant="tertiaire-sans-bordure"
-    />
+    <div class="réactions">
+      <Reactions
+        {réactions}
+        clé="réaction:mini-test:{cible}"
+        {cible}
+        urlDeBase="/api/reactions-mini-tests"
+        variant="tertiaire-sans-bordure"
+      />
+    </div>
   {/if}
 </div>
 
 <style lang="scss">
   .carte {
-    border: 1px solid var(--border-default-grey);
     display: grid;
     grid-template-rows: 1fr auto;
 
-    dsfr-card {
-      margin: -1px;
+    .réactions {
+      border: 1px solid var(--border-default-grey);
+      border-top: 0;
+    }
 
-      .image {
-        display: grid;
-        place-items: center;
-        aspect-ratio: 16/9;
-      }
+    .image {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16/9;
+    }
 
-      .estimation {
-        display: flex;
-        gap: 0.5rem;
+    .estimation {
+      display: flex;
+      gap: 0.5rem;
+      margin: 0;
+
+      p {
         margin: 0;
-
-        p {
-          margin: 0;
-        }
       }
     }
   }

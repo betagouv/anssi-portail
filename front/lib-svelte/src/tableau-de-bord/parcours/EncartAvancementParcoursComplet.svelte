@@ -84,9 +84,7 @@
     {#if prochaineMesureÀFaire}
       <CarteMesure mesure={prochaineMesureÀFaire} horizontal={àPartirDeSm.correspond}>
         {#snippet badges()}
-          <div slot="badgesgroup">
-            <DsfrBadge accent="yellow-moutarde" label={libelléActionRecommandée} type="accent" size="sm" />
-          </div>
+          <DsfrBadge accent="yellow-moutarde" label={libelléActionRecommandée} type="accent" size="sm" />
         {/snippet}
       </CarteMesure>
     {:else if parcoursTerminé}
@@ -263,10 +261,6 @@
           align-self: center;
           justify-self: center;
         }
-      }
-
-      :global(dsfr-card) {
-        min-height: auto;
       }
     }
 

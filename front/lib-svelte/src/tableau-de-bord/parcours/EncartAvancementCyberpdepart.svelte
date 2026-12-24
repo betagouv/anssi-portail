@@ -95,9 +95,7 @@
       {#if prochaineMesureÀFaire}
         <CarteMesure mesure={prochaineMesureÀFaire} horizontal={àPartirDeSm.correspond}>
           {#snippet badges()}
-            <div slot="badgesgroup">
-              <DsfrBadge accent="yellow-moutarde" label={libelléActionRecommandée} type="accent" size="sm" />
-            </div>
+            <DsfrBadge accent="yellow-moutarde" label={libelléActionRecommandée} type="accent" size="sm" />
           {/snippet}
         </CarteMesure>
       {/if}
@@ -187,10 +185,6 @@
 
         @include a-partir-de(md) {
           flex-shrink: 1000;
-        }
-
-        :global(dsfr-card) {
-          min-height: auto;
         }
       }
 
