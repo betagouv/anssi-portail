@@ -4,10 +4,6 @@
 @use '../../../front/assets/styles/formulaires';
 
 .lab-anssi-demande-diagnostic-simplifiee {
-  lab-anssi-bouton {
-    outline: 0;
-  }
-
   @include polices.polices-marianne('../../../front/assets/fonts/');
   @include polices.polices-roboto('../../../front/assets/fonts/');
   @include typographie.titres-dsfr();
