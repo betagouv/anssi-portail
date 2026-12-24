@@ -1,5 +1,5 @@
 <script lang="ts">
-  const uid = crypto.randomUUID();
+  const uid = $props.id();
 
   const patternId = `pattern-${uid}`;
   const imageId = `image-${uid}`;

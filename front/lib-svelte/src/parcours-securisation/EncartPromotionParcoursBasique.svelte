@@ -2,7 +2,7 @@
   import { onMount, type Snippet } from 'svelte';
 
   import { afficheBadgeCyberdépart } from '@plateforme/environnement';
-  import { enPropriétéWebC } from '@plateforme/webComponent';
+  import BlocFonctionnalites from '@ui/BlocFonctionnalites.svelte';
   import Lien from '@ui/Lien.svelte';
 
   import IllustrationBadge from './animation/IllustrationBadge.svelte';
@@ -18,36 +18,30 @@
     mode?: 'autonome';
   }
 
-  const fonctionnalites = [
+  const fonctionnalités = [
     {
       titre: 'Rapides à mettre en place',
       description: '12 mesures accessibles, souvent réalisables en quelques minutes.',
-      id: 'mesures',
-      rich: true,
+      illustration: mesures,
     },
     {
       titre: 'Pédagogique',
       description: 'Pas de jargon, on vulgarise la cyber pour vous.',
-      id: 'pedagogique',
-      rich: true,
+      illustration: pedagogique,
     },
     {
       titre: 'Pratico-pratique',
       description: 'Des tutos et des outils pour vous aider à faire, concrètement.',
-      id: 'pratico-pratique',
-      rich: true,
+      illustration: pratique,
     },
     {
       titre: afficheBadgeCyberdépart ? 'Décrochez votre badge Cyberdépart' : 'Validez votre Cyberdépart',
       description: "Un premier marqueur d'engagement pour votre sécurité.",
       badge: {
-        label: 'à la clé',
-        accent: 'green-bourgeon',
-        size: 'sm',
-        type: 'accent',
+        libellé: 'à la clé',
+        accent: 'green-bourgeon' as const,
       },
-      id: 'decrochez',
-      rich: true,
+      illustration: decrochez,
     },
   ];
   let { titre, description, tags, urlBase = '', mode }: Props = $props();
@@ -58,54 +52,25 @@
   });
 </script>
 
+{#snippet mesures()}
+  <IllustrationMesure />
+{/snippet}
+
+{#snippet pedagogique()}
+  <IllustrationPedagogique {urlBase} />
+{/snippet}
+
+{#snippet pratique()}
+  <IllustrationTuto />
+{/snippet}
+
+{#snippet decrochez()}
+  <IllustrationBadge />
+{/snippet}
+
 <div class="dsfr-container">
-  <lab-anssi-fonctionnalites
-    {titre}
-    {description}
-    fonctionnalites={enPropriétéWebC(fonctionnalites)}
-    cliquable
-    avec-cta
-    active-defilement
-  >
-    <div slot="hautentete">
-      {@render tags()}
-    </div>
-
-    <div slot="media-mesures">
-      <IllustrationMesure />
-    </div>
-
-    <div slot="media-pedagogique">
-      <IllustrationPedagogique {urlBase} />
-    </div>
-
-    <div slot="media-pratico-pratique">
-      <IllustrationTuto />
-    </div>
-
-    <div slot="media-decrochez">
-      <IllustrationBadge />
-    </div>
-
-    <div slot="media">
-      <div class="image-animee media-mesures">
-        <IllustrationMesure />
-      </div>
-
-      <div class="image-animee media-pedagogique">
-        <IllustrationPedagogique {urlBase} />
-      </div>
-
-      <div class="image-animee media-pratico-pratique">
-        <IllustrationTuto />
-      </div>
-
-      <div class="image-animee media-decrochez">
-        <IllustrationBadge />
-      </div>
-    </div>
-
-    <div slot="cta">
+  <BlocFonctionnalites {titre} {description} {fonctionnalités} {tags}>
+    {#snippet cta()}
       <Lien
         apparence="bouton"
         href={`${urlBase}/modules/1?pageSource=${pageSource}`}
@@ -113,41 +78,6 @@
         taille="lg"
         type="primaire"
       />
-    </div>
-  </lab-anssi-fonctionnalites>
+    {/snippet}
+  </BlocFonctionnalites>
 </div>
-
-<style lang="scss">
-  @use '../../../assets/styles/responsive.scss' as *;
-
-  [slot='media'] {
-    display: none;
-    max-width: 486px;
-    width: 100%;
-
-    @include a-partir-de(md) {
-      display: block;
-    }
-  }
-
-  .image-animee,
-  lab-anssi-fonctionnalites:not(:defined) [slot^='media'] {
-    display: none;
-  }
-
-  :global([data-active-item='mesures']) .media-mesures {
-    display: block;
-  }
-
-  :global([data-active-item='pedagogique']) .media-pedagogique {
-    display: block;
-  }
-
-  :global([data-active-item='pratico-pratique']) .media-pratico-pratique {
-    display: block;
-  }
-
-  :global([data-active-item='decrochez']) .media-decrochez {
-    display: block;
-  }
-</style>

@@ -1,4 +1,6 @@
-<script lang="ts"></script>
+<script lang="ts">
+  const uid = $props.id();
+</script>
 
 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 486 324">
   <g>
@@ -67,14 +69,14 @@
       <g>
         <rect width="153" height="120" x="269" y="61" fill="#e3e3fd" rx="4" />
         <g>
-          <g filter="url(#filter0_d_19252_42079)">
+          <g filter="url(#filter0-{uid})">
             <path
               fill="#000091"
               d="M289.99 162.04a2.37 2.37 0 0 1-2.08-3.5l16-29.3c.4-.72.4-1.57 0-2.28l-16-29.31a2.37 2.37 0 0 1 2.08-3.5h85.39c.67 0 1.31.29 1.76.79l28.33 31.58c.8.9.8 2.26 0 3.16l-28.33 31.58c-.45.5-1.09.78-1.76.78z"
             />
           </g>
           <path
-            stroke="url(#paint0_linear_19252_42079)"
+            stroke="url(#paint0-{uid})"
             stroke-width=".95"
             d="M298.26 157.08a1.9 1.9 0 0 1-1.67-2.8l13.49-24.83c.46-.84.46-1.86 0-2.7l-13.49-24.83a1.9 1.9 0 0 1 1.67-2.8h73c.55 0 1.06.23 1.42.63l24.17 27.09c.63.72.63 1.8 0 2.52l-24.17 27.08c-.36.4-.87.64-1.41.64z"
           />
@@ -170,19 +172,12 @@
     />
   </g>
   <defs>
-    <linearGradient
-      id="paint0_linear_19252_42079"
-      x1="275.98"
-      x2="394.02"
-      y1="112.38"
-      y2="176.48"
-      gradientUnits="userSpaceOnUse"
-    >
+    <linearGradient id="paint0-{uid}" x1="275.98" x2="394.02" y1="112.38" y2="176.48" gradientUnits="userSpaceOnUse">
       <stop stop-color="#fff" />
       <stop offset="1" stop-color="#fff" stop-opacity="0" />
     </linearGradient>
     <filter
-      id="filter0_d_19252_42079"
+      id="filter0-{uid}"
       width="132.69"
       height="82.13"
       x="282.63"

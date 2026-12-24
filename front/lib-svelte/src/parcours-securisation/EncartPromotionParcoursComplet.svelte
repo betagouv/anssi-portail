@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, type Snippet } from 'svelte';
 
-  import { enPropriétéWebC } from '@plateforme/webComponent';
+  import BlocFonctionnalites from '@ui/BlocFonctionnalites.svelte';
   import Lien from '@ui/Lien.svelte';
 
   import IllustrationModules from './animation/IllustrationModules.svelte';
@@ -23,72 +23,43 @@
     pageSource = `${window.location.pathname}-encart-promotion-parcours-complet`;
   });
 
-  const fonctionnalites = [
+  const fonctionnalités = [
     {
       titre: 'Un programme complet',
       description:
         "Protégez-vous contre les 5 risques cyber les plus courants : perte de maîtrise, exposition, failles exploitées, usurpation d'identité, crise subie.",
-      id: 'modules',
-      rich: true,
+      illustration: modules,
     },
     {
       titre: 'Basé sur ReCyF',
       description:
         "Simplifiée et accompagnée d'explications pédagogiques, chaque mesure prend racine dans le Référentiel Cyber France (ReCyF).",
-      id: 'recyf',
-      rich: true,
+      illustration: recyf,
     },
     {
       titre: 'Suivez votre progression',
       description:
         'Avancez à votre rythme, module par module. Visualisez votre progression à tout moment et partagez vos résultats avec votre direction ou votre prestataire.',
-      id: 'progression',
-      rich: true,
+      illustration: progression,
     },
   ];
 </script>
 
+{#snippet modules()}
+  <IllustrationModules />
+{/snippet}
+
+{#snippet recyf()}
+  <IllustrationRecyf />
+{/snippet}
+
+{#snippet progression()}
+  <IllustrationProgression />
+{/snippet}
+
 <div class="dsfr-container">
-  <lab-anssi-fonctionnalites
-    {titre}
-    {description}
-    fonctionnalites={enPropriétéWebC(fonctionnalites)}
-    orientation-media={orientation}
-    cliquable
-    avec-cta
-    active-defilement
-  >
-    <div slot="hautentete">
-      {@render tags()}
-    </div>
-
-    <div slot="media-modules">
-      <IllustrationModules />
-    </div>
-
-    <div slot="media-recyf">
-      <IllustrationRecyf />
-    </div>
-
-    <div slot="media-progression">
-      <IllustrationProgression />
-    </div>
-
-    <div slot="media">
-      <div class="image-animee media-modules">
-        <IllustrationModules />
-      </div>
-
-      <div class="image-animee media-recyf">
-        <IllustrationRecyf />
-      </div>
-
-      <div class="image-animee media-progression">
-        <IllustrationProgression />
-      </div>
-    </div>
-
-    <div slot="cta">
+  <BlocFonctionnalites {titre} {description} {fonctionnalités} {tags} {orientation}>
+    {#snippet cta()}
       <Lien
         apparence="bouton"
         href={`/parcours-complet?pageSource=${pageSource}`}
@@ -96,37 +67,6 @@
         taille="lg"
         type="primaire"
       />
-    </div>
-  </lab-anssi-fonctionnalites>
+    {/snippet}
+  </BlocFonctionnalites>
 </div>
-
-<style lang="scss">
-  @use '../../../assets/styles/responsive.scss' as *;
-
-  [slot='media'] {
-    display: none;
-    max-width: 486px;
-    width: 100%;
-
-    @include a-partir-de(md) {
-      display: block;
-    }
-  }
-
-  .image-animee,
-  lab-anssi-fonctionnalites:not(:defined) [slot^='media'] {
-    display: none;
-  }
-
-  :global([data-active-item='modules']) .media-modules {
-    display: block;
-  }
-
-  :global([data-active-item='recyf']) .media-recyf {
-    display: block;
-  }
-
-  :global([data-active-item='progression']) .media-progression {
-    display: block;
-  }
-</style>
