@@ -1,11 +1,11 @@
 <script lang="ts">
-  import DsfrTag from '@lab-anssi/ui-kit/dsfr/DsfrTag.svelte';
   import axios from 'axios';
   import { onMount } from 'svelte';
 
   import CarteFinancement from '@financements/CarteFinancement.svelte';
   import type { RésuméFinancement } from '@financements/financement';
   import Lien from '@ui/Lien.svelte';
+  import Tag from '@ui/Tag.svelte';
   import { détecteRendu } from '@utils/rendu.svelte';
 
   import TitreDeSection from './TitreDeSection.svelte';
@@ -29,11 +29,10 @@
     </div>
 
     <div class="tag">
-      <DsfrTag
-        type="clickable"
+      <Tag
         href="/financements"
         accent="green-emeraude"
-        label={`${financements.length} disponible${financements.length > 1 ? 's' : ''}`}
+        libellé={`${financements.length} disponible${financements.length > 1 ? 's' : ''}`}
       />
     </div>
 

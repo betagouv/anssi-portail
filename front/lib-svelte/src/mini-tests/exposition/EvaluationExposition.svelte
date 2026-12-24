@@ -1,8 +1,7 @@
 <script lang="ts">
-  import DsfrTag from '@lab-anssi/ui-kit/dsfr/DsfrTag.svelte';
-
   import RésultatMiniTest from '@mini-tests/resultat-mini-test/ResultatMiniTest.svelte';
   import EnteteAutonome from '@ui/EnteteAutonome.svelte';
+  import Tag from '@ui/Tag.svelte';
 
   import PartageTest from '../PartageTest.svelte';
   import CarteRisqueExposition from './CarteRisqueExposition.svelte';
@@ -36,13 +35,7 @@
       <h2 class="fr-h6">Votre organisation présente des facteurs d'exposition aux cyber&shy;attaques</h2>
       <div class="badges">
         {#each menaces as menace (menace.id)}
-          <DsfrTag
-            label={menace.nom}
-            size="sm"
-            type="clickable"
-            accent="pink-macaron"
-            href={`#${ancreRisque(menace.id)}`}
-          ></DsfrTag>
+          <Tag libellé={menace.nom} taille="sm" accent="pink-macaron" href={`#${ancreRisque(menace.id)}`} />
         {/each}
       </div>
     </div>

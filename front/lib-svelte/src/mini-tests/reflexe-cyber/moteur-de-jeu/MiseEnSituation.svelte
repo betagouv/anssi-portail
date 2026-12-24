@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { clic } from '@directives/actions.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import MiseEnAvant from '@ui/MiseEnAvant.svelte';
+  import Tag from '@ui/Tag.svelte';
 
   import type { Rôle } from './roles';
   import type { Scénario } from './scenarios';
@@ -19,16 +19,6 @@
 
   const { scénario, rôle, surModificationScénario, surModificationRôle, surLancement, surMontage }: Props = $props();
 
-  const modifieScénario = (événement: MouseEvent | KeyboardEvent) => {
-    événement.preventDefault();
-    surModificationScénario();
-  };
-
-  const modifieRôle = (événement: MouseEvent | KeyboardEvent) => {
-    événement.preventDefault();
-    surModificationRôle();
-  };
-
   onMount(() => surMontage());
 </script>
 
@@ -37,24 +27,18 @@
     <div class="entete">
       <h2 class="fr-h2">Mise en situation</h2>
       <div class="tags">
-        <dsfr-tag
-          label={`Scénario\u00a0: ${scénario.titre}`}
-          type="clickable"
-          size="md"
-          href="#"
-          has-icon
-          icon="edit-fill"
-          use:clic={modifieScénario}
-        ></dsfr-tag>
-        <dsfr-tag
-          label={`Rôle\u00a0: ${rôle.nom}`}
-          type="clickable"
-          size="md"
-          href="#"
-          has-icon
-          icon="edit-fill"
-          use:clic={modifieRôle}
-        ></dsfr-tag>
+        <Tag
+          libellé={`Scénario\u00a0: ${scénario.titre}`}
+          icone="edit-fill"
+          sélectionné={false}
+          surSélection={surModificationScénario}
+        />
+        <Tag
+          libellé={`Rôle\u00a0: ${rôle.nom}`}
+          icone="edit-fill"
+          sélectionné={false}
+          surSélection={surModificationRôle}
+        />
       </div>
     </div>
 

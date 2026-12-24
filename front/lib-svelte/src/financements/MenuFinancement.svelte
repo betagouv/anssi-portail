@@ -1,5 +1,6 @@
 <script lang="ts">
   import SommaireMobile from '@ui/SommaireMobile.svelte';
+  import Tag from '@ui/Tag.svelte';
 
   interface Props {
     dictionnaireAncreLibelle: Record<string, string>;
@@ -33,9 +34,7 @@
     <p class="titreTags">tags</p>
     <div class="tags">
       {#each tags as tag (tag)}
-        <dsfr-tag type="accent" accent="yellow-tournesol" size="sm" label={tag}>
-          <span slot="seo">{tag}</span>
-        </dsfr-tag>
+        <Tag taille="sm" libellé={tag} />
       {/each}
     </div>
   </div>

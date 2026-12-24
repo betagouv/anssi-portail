@@ -15,6 +15,7 @@
   import LienHautDePage from '@ui/LienHautDePage.svelte';
   import { copieDansLePressePapier } from '@ui/presse-papier';
   import Separateur from '@ui/Separateur.svelte';
+  import Tag from '@ui/Tag.svelte';
 
   import { CollectionGuide, type Guide } from '../Guide.types';
   import { chargeGuidesDansLeStore, guidesStore } from '../stores/guides/guides.store';
@@ -218,7 +219,7 @@
         <div class="tags">
           <div class="contenu-tags">
             <span>TAGS</span>
-            <dsfr-tag label="ANSSI"></dsfr-tag>
+            <Tag libellé="ANSSI" />
           </div>
         </div>
       </div>
@@ -390,6 +391,7 @@
 
     .contenu-tags {
       display: flex;
+      align-items: flex-start;
       flex-direction: column;
       margin-top: 2rem;
     }
@@ -399,10 +401,6 @@
       font-size: 0.85rem;
       line-height: 1.5rem;
     }
-  }
-
-  dsfr-tag {
-    align-self: flex-start;
   }
 
   .presentation {
