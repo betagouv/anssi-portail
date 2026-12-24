@@ -2,7 +2,6 @@
   import axios from 'axios';
 
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
-  import { enPropriétéWebC } from '@plateforme/webComponent';
   import { profilStore, type Profil } from '@identification/profil.store';
   import CelluleExigenceNis2 from '@nis2/tableaux/CelluleExigenceNis2.svelte';
   import Page404 from '@ui/404.svelte';
@@ -12,6 +11,7 @@
   import Icone from '@ui/Icone.svelte';
   import Lien from '@ui/Lien.svelte';
   import MiseEnExergue from '@ui/MiseEnExergue.svelte';
+  import Onglets from '@ui/Onglets.svelte';
   import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';
 
   import InterlocuteursParcoursSecurisation from '../InterlocuteursParcoursSecurisation.svelte';
@@ -22,7 +22,7 @@
   import PriseEnCompteMesure from './PriseEnCompteMesure.svelte';
 
   let mesure: Mesure | undefined = $state();
-  let indexOngletActif: 0 | 1 = $state(0);
+  let indexOngletActif = $state(0);
   let divConteneur: HTMLElement | undefined = $state();
 
   const chargeMesure = async () => {
@@ -73,6 +73,7 @@
   <div class="dsfr-container">Chargement...</div>
 {:then}
   {#if mesure}
+    {@const mesureAffichée = mesure}
     <Heros
       {description}
       illustrationSource="/assets/images/parcours-securisation/mesure-{mesure.id}.avif"
@@ -89,68 +90,64 @@
           <PriseEnCompteMesure {mesure} />
         </div>
         <div class="contenu-principal">
-          <dsfr-tabs
-            tabs={enPropriétéWebC([
-              {
-                id: 'presentation-mesure',
-                label: 'Présentation mesure',
-              },
-              {
-                id: 'boite-à-outils',
-                label: 'Boîte à outils',
-              },
-            ])}
-            active-tab-index={indexOngletActif}
-            ontabchanged={(e: CustomEvent) => (indexOngletActif = e.detail.index)}
-          >
-            <div slot="panel-1">
-              <div class="contenu-section">
-                <h2>Présentation</h2>
+          {#snippet présentation()}
+            <div class="contenu-section">
+              <h2>Présentation</h2>
+              <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+              {@html aseptiseHtml(mesureAffichée.explications)}
+            </div>
+
+            <div class="contenu-section">
+              <h2>Les risques évités</h2>
+              <ul class="risques-list">
+                {#each mesureAffichée.risques as risque (risque.libelle)}
+                  <li>
+                    <strong>{risque.libelle}&nbsp;:</strong>
+                    {risque.description}
+                  </li>
+                {/each}
+              </ul>
+            </div>
+
+            <div class="contenu-section priorites">
+              <h2><span class="icone"><Icone nom="arrow-right-line" /></span>À faire en priorité</h2>
+              <div>
                 <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-                {@html aseptiseHtml(mesure.explications)}
+                <p>{@html aseptiseHtml(mesureAffichée.actionPrioritaire)}</p>
               </div>
-
-              <div class="contenu-section">
-                <h2>Les risques évités</h2>
-                <ul class="risques-list">
-                  {#each mesure.risques as risque (risque.libelle)}
-                    <li>
-                      <strong>{risque.libelle}&nbsp;:</strong>
-                      {risque.description}
-                    </li>
-                  {/each}
-                </ul>
-              </div>
-
-              <div class="contenu-section priorites">
-                <h2><span class="icone"><Icone nom="arrow-right-line" /></span>À faire en priorité</h2>
-                <div>
-                  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-                  <p>{@html aseptiseHtml(mesure.actionPrioritaire)}</p>
-                </div>
-                {#if mesure.actionFacileAFaire}
-                  <MiseEnExergue taille="md">
-                    {#snippet titre()}
-                      <h3 class="fr-h5">Bonne nouvelle&#8239;!</h3>
-                    {/snippet}
-                    <p>{mesure.actionFacileAFaire}</p>
-                  </MiseEnExergue>
-                {/if}
-                <CartesLiensProcédures {mesure} {surSélectionProcédure} />
-              </div>
-              {#if mesure.liens.length > 0}
-                <div class="liens">
-                  <p class="texte-article-lg">Fiche Pratique</p>
-                  {#each mesure.liens as lien (lien.libelle)}
-                    <Lien href={lien.url} libelle={lien.libelle} />
-                  {/each}
-                </div>
+              {#if mesureAffichée.actionFacileAFaire}
+                <MiseEnExergue taille="md">
+                  {#snippet titre()}
+                    <h3 class="fr-h5">Bonne nouvelle&#8239;!</h3>
+                  {/snippet}
+                  <p>{mesureAffichée.actionFacileAFaire}</p>
+                </MiseEnExergue>
               {/if}
+              <CartesLiensProcédures mesure={mesureAffichée} {surSélectionProcédure} />
             </div>
-            <div class="boite-a-outils" slot="panel-2">
-              <BoiteAOutils {mesure} />
+            {#if mesureAffichée.liens.length > 0}
+              <div class="liens">
+                <p class="texte-article-lg">Fiche Pratique</p>
+                {#each mesureAffichée.liens as lien (lien.libelle)}
+                  <Lien href={lien.url} libelle={lien.libelle} />
+                {/each}
+              </div>
+            {/if}
+          {/snippet}
+          {#snippet boîteÀOutils()}
+            <div class="boite-a-outils">
+              <BoiteAOutils mesure={mesureAffichée} />
             </div>
-          </dsfr-tabs>
+          {/snippet}
+          <div class="onglets">
+            <Onglets
+              bind:indexActif={indexOngletActif}
+              onglets={[
+                { id: 'presentation-mesure', libellé: 'Présentation mesure', contenu: présentation },
+                { id: 'boite-à-outils', libellé: 'Boîte à outils', contenu: boîteÀOutils },
+              ]}
+            />
+          </div>
 
           <div class="contenu-section avis-utilisateur">
             <div class="retour-utilisateur">
@@ -272,7 +269,7 @@
     }
   }
 
-  dsfr-tabs {
+  .onglets {
     margin-bottom: 1rem;
   }
 
