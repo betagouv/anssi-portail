@@ -2,6 +2,7 @@
   import { aseptiseHtml } from '@plateforme/aseptisationDuHtml';
   import Badge from '@ui/Badge.svelte';
   import Bouton from '@ui/Bouton.svelte';
+  import Carte from '@ui/Carte.svelte';
   import Modale from '@ui/Modale.svelte';
 
   import type { MenaceEvaluee } from './expositionCyberattaques';
@@ -18,27 +19,13 @@
 </script>
 
 <div id={ancre} class="carte-et-modale" tabindex="-1">
-  <dsfr-card
-    title={menace.nom}
-    has-description
-    description={menace.description}
-    has-buttons
-    has-detail-end
-    detail-end=""
-    has-badge={menace.renforce || undefined}
-    no-link
-    size="md"
-  >
-    <div slot="image" class={['icone', menace.couleurFond]}>
-      <img src={`${urlBase}${menace.icone}`} alt="" />
-    </div>
-    {#if menace.renforce}
-      <div slot="badgesgroup">
-        <Badge libellé="renforcée" statut="warning" taille="md" />
-      </div>
-    {/if}
+  {#snippet badges()}
+    <Badge libellé="renforcée" statut="warning" taille="md" />
+  {/snippet}
+
+  {#snippet complément()}
     {#if menace.resume}
-      <div slot="contentend" class="stats">
+      <div class="stats">
         <p class="pourcentage fr-h4">{menace.resume.indicateur}</p>
         {#if menace.resume.enHausse}
           <div class="badge">
@@ -53,15 +40,28 @@
         </p>
       </div>
     {/if}
-    <div slot="buttonsgroup">
+  {/snippet}
+
+  <Carte
+    complément={menace.resume ? complément : undefined}
+    badges={menace.renforce ? badges : undefined}
+    titre={menace.nom}
+    description={menace.description}
+  >
+    {#snippet illustration()}
+      <div class={['icone', menace.couleurFond]}>
+        <img src={`${urlBase}${menace.icone}`} alt="" />
+      </div>
+    {/snippet}
+    {#snippet actions()}
       <Bouton
         libelle="Afficher le détail"
         type="secondaire"
         icone="file-text-line"
         surClic={() => (détailOuvert = true)}
       />
-    </div>
-  </dsfr-card>
+    {/snippet}
+  </Carte>
 
   <Modale titre={menace.nom} bind:estOuverte={détailOuvert}>
     <p class="texte-standard-md">{menace.description}</p>
@@ -95,11 +95,6 @@
   .carte-et-modale {
     display: flex;
     scroll-margin-block-start: 1rem;
-
-    dsfr-card {
-      flex: 1;
-      min-inline-size: 0;
-    }
 
     .icone {
       align-items: center;

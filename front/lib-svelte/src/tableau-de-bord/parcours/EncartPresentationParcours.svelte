@@ -1,7 +1,7 @@
 <script lang="ts">
   import DsfrBadge from '@lab-anssi/ui-kit/dsfr/DsfrBadge.svelte';
-  import DsfrCard from '@lab-anssi/ui-kit/dsfr/DsfrCard.svelte';
 
+  import Carte from '@ui/Carte.svelte';
   import GroupeDeTags from '@ui/GroupeDeTags.svelte';
   import Lien from '@ui/Lien.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
@@ -34,28 +34,26 @@
     </p>
 
     <div class="test">
-      <DsfrCard
-        title="Empêchez un virus d’infecter votre organisation 🤚"
-        hasDescription
+      <Carte
+        titre="Empêchez un virus d’infecter votre organisation 🤚"
         description="Vérifier que la protection antivirus est active et à jour sur tous les postes de travail."
-        size="sm"
-        hasBadge
-        noLink
-        variations="no-border"
-        hasButtons
+        taille="sm"
+        sansBordure
       >
-        <div slot="badgesgroup">
+        {#snippet badges()}
           <DsfrBadge accent="yellow-moutarde" label="action recommandée pour démarrer" type="accent" size="sm" />
-        </div>
-        <div slot="buttonsgroup" class="action">
-          <Lien
-            apparence="bouton"
-            libelle="Passez à l'action"
-            href={`/mesures/MALWARE.3?pageSource=${pageSource}-allégé`}
-            etire
-          />
-        </div>
-      </DsfrCard>
+        {/snippet}
+        {#snippet actions()}
+          <div class="action">
+            <Lien
+              apparence="bouton"
+              libelle="Passez à l'action"
+              href={`/mesures/MALWARE.3?pageSource=${pageSource}-allégé`}
+              etire
+            />
+          </div>
+        {/snippet}
+      </Carte>
     </div>
     <Lien
       libelle="Accédez aux 12 mesures"
@@ -76,29 +74,27 @@
       failles exploitées, usurpation d'identité, crise subie.
     </p>
 
-    <DsfrCard
-      title="Prendre son Cyberdépart"
-      hasDescription
+    <Carte
+      titre="Prendre son Cyberdépart"
       description="Le socle de départ de la sécurisation d'une organisation&nbsp;: les mesures les plus accessibles et les plus rentables, peu coûteuses et rapides à déployer, à mettre en place avant toute protection avancée."
-      size="sm"
-      hasBadge
-      noLink
-      variations="no-border"
-      hasButtons
+      taille="sm"
+      sansBordure
     >
-      <div slot="badgesgroup">
+      {#snippet badges()}
         <DsfrBadge accent="green-bourgeon" label="premier module recommandé" type="accent" size="sm" />
-      </div>
-      <div slot="buttonsgroup" class="action">
-        <Lien
-          apparence="bouton"
-          libelle="Accéder aux mesures"
-          href={`/modules/1?pageSource=${pageSource}-complet&parcoursCible=complet`}
-          etire
-          type="secondaire"
-        />
-      </div>
-    </DsfrCard>
+      {/snippet}
+      {#snippet actions()}
+        <div class="action">
+          <Lien
+            apparence="bouton"
+            libelle="Accéder aux mesures"
+            href={`/modules/1?pageSource=${pageSource}-complet&parcoursCible=complet`}
+            etire
+            type="secondaire"
+          />
+        </div>
+      {/snippet}
+    </Carte>
     <Lien
       libelle="Accédez aux 6 modules"
       icone="arrow-right-line"

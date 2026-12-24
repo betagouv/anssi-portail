@@ -1,5 +1,6 @@
 <script lang="ts">
   import Badge from '@ui/Badge.svelte';
+  import Carte from '@ui/Carte.svelte';
 
   import type { Mesure } from './mesure';
 
@@ -22,34 +23,32 @@
 {#if aDesProcédures || aDesLiens}
   <div class="contenu-section">
     {#each mesure.procédures as tutoriel, index (index)}
-      <!-- La carte contient un vrai <button> (actionMarkup="button") : son clic, déclenché aussi au clavier, remonte jusqu'ici. -->
-      <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-      <dsfr-card
-        hasBadge
-        title={tutoriel.titre}
+      <Carte
+        titre={tutoriel.titre}
         horizontal
-        horizontalProportion="tier"
-        size="sm"
-        actionMarkup="button"
-        onclick={() => selectionneLaProcédure(index)}
+        proportionHorizontale="tier"
+        taille="sm"
+        surClic={() => selectionneLaProcédure(index)}
       >
-        <div slot="badgesgroup" class="badge">
-          <Badge libellé="Boite à outils" accent="purple-glycine" />
-        </div>
-      </dsfr-card>
+        {#snippet badges()}
+          <div class="badge">
+            <Badge libellé="Boite à outils" accent="purple-glycine" />
+          </div>
+        {/snippet}
+      </Carte>
     {/each}
   </div>
 {/if}
 
 <style lang="scss">
   .contenu-section {
-    dsfr-card {
-      min-height: 0;
-      margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 1rem;
 
-      .badge {
-        margin-bottom: 0.75rem;
-      }
+    .badge {
+      margin-bottom: 0.75rem;
     }
   }
 </style>

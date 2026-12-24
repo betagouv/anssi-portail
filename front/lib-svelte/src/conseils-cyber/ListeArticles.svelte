@@ -5,6 +5,7 @@
   import { récupèreRésumésDArticle, type RésuméArticleAPI } from '@passerelles/blog/articles';
   import { cheminDePage } from '@seo/cheminDePage';
   import { entréeDePage } from '@seo/donneesStructurees';
+  import Carte from '@ui/Carte.svelte';
   import type { PropriétésFilAriane } from '@ui/filAriane';
   import Heros from '@ui/Heros.svelte';
 
@@ -45,20 +46,7 @@
 <div class="dsfr-container">
   <div class="grille">
     {#each résumés as résumé (résumé.slug)}
-      <dsfr-card
-        actionMarkup="a"
-        enlarge="true"
-        href={`/conseils-cyber/${résumé.slug}`}
-        markup="h2"
-        title={résumé.titre}
-        size="sm"
-      >
-        <div slot="seo">
-          <h2>
-            <a href={`/conseils-cyber/${résumé.slug}`}>{résumé.titre}</a>
-          </h2>
-        </div>
-      </dsfr-card>
+      <Carte href={`/conseils-cyber/${résumé.slug}`} niveauTitre="h2" titre={résumé.titre} taille="sm" />
     {/each}
   </div>
 </div>
@@ -82,10 +70,6 @@
 
     @include a-partir-de(xl) {
       grid-template-columns: repeat(4, 1fr);
-    }
-
-    dsfr-card {
-      min-height: initial;
     }
   }
 </style>

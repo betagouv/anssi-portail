@@ -1,5 +1,6 @@
 <script lang="ts">
   import Badge from '@ui/Badge.svelte';
+  import Carte from '@ui/Carte.svelte';
   import Lien from '@ui/Lien.svelte';
 
   import Progression from '../Progression.svelte';
@@ -38,41 +39,41 @@
   {#each modules as module, index (module.titre)}
     <div class="carte" class:mise-en-avant={index === 0}>
       <p class="texte-standard-md">Notre sélection pour vous lancer</p>
-      <dsfr-card
-        description={module.description}
-        enlarge={false}
-        has-buttons={true}
-        has-description="true"
-        has-header-badge={estTerminé(module) || undefined}
-        no-link={true}
-        src={`/assets/images/parcours-securisation/module-${module.id}.svg`}
-        title={module.titre}
-        has-detail-end={true}
-        markup="h2"
-      >
-        <div slot="headerbadges">
-          <Badge accent="green-emeraude" icone="checkbox-circle-fill" libellé="Terminé" taille="md"></Badge>
-        </div>
-        <div class="progression" slot="contentend">
-          <Progression
-            actuel={module.nombreMesuresPrisesEnCompte}
-            max={module.nombreMesuresTotal}
-            cible={module.cibleBadge}
-            mode="compact"
-            libelle="Mesures prises en compte"
-          />
-        </div>
+      {#snippet badgesEnTête()}
+        <Badge accent="green-emeraude" icone="checkbox-circle-fill" libellé="Terminé" taille="md"></Badge>
+      {/snippet}
 
-        <div slot="buttonsgroup" class="actions-carte">
-          <Lien
-            apparence="bouton"
-            href={`/modules/${module.id}`}
-            type={typeLienCarte(module)}
-            libelle={libelléLienCarte(module)}
-            etire={true}
-          />
-        </div>
-      </dsfr-card>
+      <Carte
+        badgesEnTête={estTerminé(module) ? badgesEnTête : undefined}
+        description={module.description}
+        image={`/assets/images/parcours-securisation/module-${module.id}.svg`}
+        titre={module.titre}
+        niveauTitre="h2"
+      >
+        {#snippet complément()}
+          <div class="progression">
+            <Progression
+              actuel={module.nombreMesuresPrisesEnCompte}
+              max={module.nombreMesuresTotal}
+              cible={module.cibleBadge}
+              mode="compact"
+              libelle="Mesures prises en compte"
+            />
+          </div>
+        {/snippet}
+
+        {#snippet actions()}
+          <div class="actions-carte">
+            <Lien
+              apparence="bouton"
+              href={`/modules/${module.id}`}
+              type={typeLienCarte(module)}
+              libelle={libelléLienCarte(module)}
+              etire={true}
+            />
+          </div>
+        {/snippet}
+      </Carte>
     </div>
   {/each}
 </div>
@@ -91,9 +92,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    dsfr-card {
-      flex: 1;
-    }
     p {
       display: none;
     }
