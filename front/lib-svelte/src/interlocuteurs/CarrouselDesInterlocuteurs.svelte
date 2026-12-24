@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CarrouselTuiles from '@ui/CarrouselTuiles.svelte';
   import Tuile from '@ui/Tuile.svelte';
 
   const { mode = 'complet' }: { mode?: 'compact' | 'complet' } = $props();
@@ -8,44 +9,43 @@
 
 <h2 class="fr-h4 {mode}">Trouvez les interlocuteurs et dispositifs pour vous soutenir dans vos efforts.</h2>
 
-<lab-anssi-carrousel-tuiles
-  class={mode}
-  region-label="Trouvez les interlocuteurs et dispositifs pour vous soutenir dans vos efforts."
->
-  <Tuile
-    titre="Contacts cyber"
-    description="Des contacts cyber de proximité pour vous orienter et répondre à vos questions."
-    href="/contacts"
-    {compact}
-    élargi
-  >
-    {#snippet illustration()}
-      <img src="/assets/images/trois-mains-croisees.svg" width={tailleImage} height={tailleImage} alt="" />
-    {/snippet}
-  </Tuile>
-  <Tuile
-    titre="Prestataires qualifiés et labellisés"
-    description="Tous les prestataires de confiance et produits/services qualifiés et labellisés afin de vous accompagner sur vos différents enjeux cyber."
-    href="/prestataires-labellises"
-    {compact}
-    élargi
-  >
-    {#snippet illustration()}
-      <img src="/assets/images/coche-rouge-dans-cercle-bleu.svg" alt="" />
-    {/snippet}
-  </Tuile>
-  <Tuile
-    titre="Financements cyber"
-    description="Bénéficiez d'accompagnements financés ou de subventions pour renforcer la maturité cyber de votre organisation."
-    href="/financements"
-    {compact}
-    élargi
-  >
-    {#snippet illustration()}
-      <img src="/assets/images/piles-de-pieces.svg" width={tailleImage} height={tailleImage} alt="" />
-    {/snippet}
-  </Tuile>
-</lab-anssi-carrousel-tuiles>
+<div class="carrousel {mode}">
+  <CarrouselTuiles libellé="Trouvez les interlocuteurs et dispositifs pour vous soutenir dans vos efforts.">
+    <Tuile
+      titre="Contacts cyber"
+      description="Des contacts cyber de proximité pour vous orienter et répondre à vos questions."
+      href="/contacts"
+      {compact}
+      élargi
+    >
+      {#snippet illustration()}
+        <img src="/assets/images/trois-mains-croisees.svg" width={tailleImage} height={tailleImage} alt="" />
+      {/snippet}
+    </Tuile>
+    <Tuile
+      titre="Prestataires qualifiés et labellisés"
+      description="Tous les prestataires de confiance et produits/services qualifiés et labellisés afin de vous accompagner sur vos différents enjeux cyber."
+      href="/prestataires-labellises"
+      {compact}
+      élargi
+    >
+      {#snippet illustration()}
+        <img src="/assets/images/coche-rouge-dans-cercle-bleu.svg" alt="" />
+      {/snippet}
+    </Tuile>
+    <Tuile
+      titre="Financements cyber"
+      description="Bénéficiez d'accompagnements financés ou de subventions pour renforcer la maturité cyber de votre organisation."
+      href="/financements"
+      {compact}
+      élargi
+    >
+      {#snippet illustration()}
+        <img src="/assets/images/piles-de-pieces.svg" width={tailleImage} height={tailleImage} alt="" />
+      {/snippet}
+    </Tuile>
+  </CarrouselTuiles>
+</div>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive' as *;
@@ -63,7 +63,7 @@
     margin-bottom: 2rem;
   }
 
-  lab-anssi-carrousel-tuiles {
+  .carrousel {
     padding-block-end: 48px;
     margin-top: 24px;
 
