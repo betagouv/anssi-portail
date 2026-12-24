@@ -7,6 +7,7 @@
   import { référence } from '@seo/donneesStructurees';
   import BlocDiagnostic from '@ui/BlocDiagnostic.svelte';
   import Bouton from '@ui/Bouton.svelte';
+  import CarrouselTuiles from '@ui/CarrouselTuiles.svelte';
   import GroupeDeTags from '@ui/GroupeDeTags.svelte';
   import HeroLandingPage from '@ui/HeroLandingPage.svelte';
   import Lien from '@ui/Lien.svelte';
@@ -117,11 +118,11 @@
 
   <div class="section-tuiles">
     <div class="dsfr-container conteneur-tuiles">
-      <lab-anssi-carrousel-tuiles>
+      <CarrouselTuiles>
         <Tuile titre="Gratuit" taille="sm" niveauTitre={2} sansLien />
         <Tuile titre="Conçu par l'agence cyber de l'État" taille="sm" niveauTitre={2} sansLien />
         <Tuile titre="100% en ligne" taille="sm" niveauTitre={2} sansLien />
-      </lab-anssi-carrousel-tuiles>
+      </CarrouselTuiles>
     </div>
   </div>
 </div>
@@ -198,9 +199,6 @@
   .section-tuiles {
     .conteneur-tuiles {
       padding-block: 0;
-    }
-
-    lab-anssi-carrousel-tuiles {
       margin-block-start: -2.5rem;
     }
   }

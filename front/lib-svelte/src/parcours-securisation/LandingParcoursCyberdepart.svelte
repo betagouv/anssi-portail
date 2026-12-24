@@ -7,6 +7,7 @@
   import { référence } from '@seo/donneesStructurees';
   import BlocContenuLanding from '@ui/BlocContenuLanding.svelte';
   import BlocDiagnostic from '@ui/BlocDiagnostic.svelte';
+  import CarrouselTuiles from '@ui/CarrouselTuiles.svelte';
   import HeroLandingPage from '@ui/HeroLandingPage.svelte';
   import MotEnExergue from '@ui/MotEnExergue.svelte';
   import Tuile from '@ui/Tuile.svelte';
@@ -107,11 +108,11 @@
 
   <div class="section-tuiles">
     <div class="dsfr-container conteneur-tuiles">
-      <lab-anssi-carrousel-tuiles>
+      <CarrouselTuiles>
         <Tuile titre="Gratuit" taille="sm" niveauTitre={2} sansLien />
         <Tuile titre="Conçu par l'agence cyber de l'État" taille="sm" niveauTitre={2} sansLien />
         <Tuile titre="100% en ligne" taille="sm" niveauTitre={2} sansLien />
-      </lab-anssi-carrousel-tuiles>
+      </CarrouselTuiles>
     </div>
   </div>
 </div>
@@ -169,7 +170,7 @@
 
 <style lang="scss">
   .section-tuiles {
-    lab-anssi-carrousel-tuiles {
+    .conteneur-tuiles {
       margin-block-start: -2.5rem;
     }
   }
