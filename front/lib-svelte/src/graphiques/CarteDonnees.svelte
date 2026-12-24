@@ -2,9 +2,9 @@
   import type { Snippet } from 'svelte';
 
   import { enPropriétéWebC } from '@plateforme/webComponent';
+  import Bouton from '@ui/Bouton.svelte';
   import Icone from '@ui/Icone.svelte';
-
-  import Bouton from '../ui/Bouton.svelte';
+  import Infobulle from '@ui/Infobulle.svelte';
 
   export interface TableauDeDonnees {
     colonnes: Array<string>;
@@ -51,14 +51,15 @@
   <header>
     <svelte:element this={`h${niveauTitre}`} class="titre">{titre}</svelte:element>
     {#if infobulle}
-      <dsfr-tooltip id="infobulle-{id}" content={infobulle} type="hover">
+      <Infobulle id="infobulle-{id}" contenu={infobulle}>
         <Bouton
           libelle="Informations complémentaires sur {titre}"
+          idsDescription="infobulle-{id}"
           type="tertiaire-sans-bordure"
           taille="sm"
           preset="tooltip"
-        ></Bouton>
-      </dsfr-tooltip>
+        />
+      </Infobulle>
     {/if}
   </header>
   {#if description}
