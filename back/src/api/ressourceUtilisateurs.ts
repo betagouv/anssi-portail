@@ -49,20 +49,19 @@ const choisisSiret = async (
   return ontLeMêmeSiren(siretToken, siretFormulaire) ? siretFormulaire : siretToken;
 };
 
+const parcoursDepuisDestination = (redirectUrl: unknown) => {
+  if (typeof redirectUrl !== 'string') return;
+  const chemin = URL.parse(redirectUrl, 'https://origine-interne.invalid')?.pathname;
+  if (chemin === '/parcours-complet') return 'complet';
+  if (chemin === '/modules/1') return 'allégé';
+};
+
 const construitLeSuiviDepuisLaRequête = (
   requête: CorpsDeRequeteTypee<z.output<typeof schemaRessourceUtilisateurs>>
 ): CompteCree['suivi'] => {
   const { campagne, redirectUrl, pageSource } = requête.query;
 
-  const parcoursDestination = ((redirectUrl) => {
-    try {
-      const chemin = new URL(redirectUrl as string).pathname;
-      if (chemin === '/parcours-complet') return 'complet';
-      if (chemin === '/modules/1') return 'allégé';
-    } catch {
-      return undefined;
-    }
-  })(redirectUrl);
+  const parcoursDestination = parcoursDepuisDestination(redirectUrl);
 
   if (!campagne && !parcoursDestination && !pageSource) return undefined;
 
