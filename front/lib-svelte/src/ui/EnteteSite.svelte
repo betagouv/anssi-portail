@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SuiteCyber from '@lab-anssi/ui-kit/composants/suite-cyber/SuiteCyber.svelte';
+  import SuiteCyber from '@lab-anssi/ui-kit/composants/SuiteCyber.svelte';
   import DsfrHeaderUiKit from '@lab-anssi/ui-kit/dsfr/DsfrHeader.svelte';
   import DsfrSkipLink from '@lab-anssi/ui-kit/dsfr/DsfrSkipLink.svelte';
   import type { Component, ComponentProps, Snippet } from 'svelte';
