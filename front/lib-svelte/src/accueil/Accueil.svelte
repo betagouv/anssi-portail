@@ -6,6 +6,7 @@
   import EquipeBizDev from '@interlocuteurs/EquipeBizDev.svelte';
   import { référence } from '@seo/donneesStructurees';
   import CarrouselTuiles from '@ui/CarrouselTuiles.svelte';
+  import Carte from '@ui/Carte.svelte';
   import Lien from '@ui/Lien.svelte';
 
   import BarometreSimplifie from './BarometreSimplifie.svelte';
@@ -140,42 +141,33 @@
 
     <div class="carrousel">
       <CarrouselTuiles libellé="Rejoignez la communauté&#8239;!">
-        <dsfr-card
-          title="Échanger"
-          has-description
-          description="Directement avec vos pairs pour une collaboration facilitée"
-          no-link
-        >
-          <div class="illustration-container" slot="image">
-            <span class="illustration bleu">
-              <img src="/assets/images/emoji-bulle.svg" alt="" />
-            </span>
-          </div>
-        </dsfr-card>
-        <dsfr-card
-          title="Découvrir"
-          has-description
-          description="Les nouvelles fonctionnalités en avant-première"
-          no-link
-        >
-          <div class="illustration-container" slot="image">
-            <span class="illustration macaron">
-              <img src="/assets/images/emoji-ordinateur.svg" alt="" />
-            </span>
-          </div>
-        </dsfr-card>
-        <dsfr-card
-          title="Contribuer"
-          has-description
-          description="Partagez vos besoins et suggestions d'amélioration"
-          no-link
-        >
-          <div class="illustration-container" slot="image">
-            <span class="illustration bourgeon">
-              <img src="/assets/images/emoji-crayon.svg" alt="" />
-            </span>
-          </div>
-        </dsfr-card>
+        <Carte titre="Échanger" description="Directement avec vos pairs pour une collaboration facilitée">
+          {#snippet illustration()}
+            <div class="illustration-container">
+              <span class="illustration bleu">
+                <img src="/assets/images/emoji-bulle.svg" alt="" />
+              </span>
+            </div>
+          {/snippet}
+        </Carte>
+        <Carte titre="Découvrir" description="Les nouvelles fonctionnalités en avant-première">
+          {#snippet illustration()}
+            <div class="illustration-container">
+              <span class="illustration macaron">
+                <img src="/assets/images/emoji-ordinateur.svg" alt="" />
+              </span>
+            </div>
+          {/snippet}
+        </Carte>
+        <Carte titre="Contribuer" description="Partagez vos besoins et suggestions d'amélioration">
+          {#snippet illustration()}
+            <div class="illustration-container">
+              <span class="illustration bourgeon">
+                <img src="/assets/images/emoji-crayon.svg" alt="" />
+              </span>
+            </div>
+          {/snippet}
+        </Carte>
       </CarrouselTuiles>
     </div>
 
@@ -454,10 +446,6 @@
 
     .carrousel {
       width: 100%;
-    }
-
-    dsfr-card {
-      min-height: 0;
     }
 
     .illustration {

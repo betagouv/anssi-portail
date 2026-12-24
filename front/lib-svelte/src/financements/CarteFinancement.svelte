@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Badge } from '@ui/badge.type';
+  import Carte from '@ui/Carte.svelte';
   import GroupeDeBadges from '@ui/GroupeDeBadges.svelte';
   import GroupeDeTags from '@ui/GroupeDeTags.svelte';
 
@@ -13,36 +14,21 @@
   let { financement, baliseTitre = 'h3' }: Props = $props();
 
   const tags = $derived(financement.entitésÉligibles.map((e) => ({ label: e })));
-  const badges: Badge[] = $derived(
+  const badgesFinancement: Badge[] = $derived(
     financement.typesDeFinancement.map((t) => ({ label: t, accent: 'yellow-tournesol' }))
   );
 </script>
 
-<dsfr-card
-  detail-end={financement.financeur}
-  enlarge
-  has-detail-end
+<Carte
+  détailBas={financement.financeur}
   href={`/financements/${financement.id}`}
-  markup={baliseTitre}
-  title={financement.nom}
-  has-header-badge
-  has-badge
+  niveauTitre={baliseTitre}
+  titre={financement.nom}
 >
-  <div slot="seo">
-    <svelte:element this={baliseTitre}>
-      <a href={`/financements/${financement.id}`}>{financement.nom}</a>
-    </svelte:element>
-  </div>
-  <div slot="badgesgroup">
-    <GroupeDeBadges {badges} taille="sm" />
-  </div>
-  <div slot="contentend">
+  {#snippet badges()}
+    <GroupeDeBadges badges={badgesFinancement} taille="sm" />
+  {/snippet}
+  {#snippet complément()}
     <GroupeDeTags {tags} taille="sm" balise="div" />
-  </div>
-</dsfr-card>
-
-<style lang="scss">
-  dsfr-card {
-    min-height: unset;
-  }
-</style>
+  {/snippet}
+</Carte>

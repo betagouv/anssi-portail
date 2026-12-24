@@ -1,7 +1,7 @@
 <script lang="ts">
   import DsfrBadge from '@lab-anssi/ui-kit/dsfr/DsfrBadge.svelte';
-  import DsfrCard from '@lab-anssi/ui-kit/dsfr/DsfrCard.svelte';
 
+  import Carte from '@ui/Carte.svelte';
   import RetourUtilisateurSurContenu from '@ui/RetourUtilisateurSurContenu.svelte';
 
   import IllustrationOutil from './IllustrationOutil.svelte';
@@ -21,26 +21,18 @@
 </script>
 
 <div class="outil">
-  <DsfrCard
-    title={titre}
-    size="sm"
-    horizontal
-    download
-    {href}
-    enlarge
-    hasHeaderBadge
-    hasDetailEnd
-    hasDescription={!!description}
-    {description}
-    detailEnd={`${typeFichier} - ${taille}`}
-  >
-    <div slot="headerbadges" class="fr-badges-group">
-      <DsfrBadge label="Outil sécurisation" type="accent" accent="green-emeraude" size="sm"></DsfrBadge>
-    </div>
-    <div slot="image" class="image-outil">
-      <IllustrationOutil illustration={src} />
-    </div>
-  </DsfrCard>
+  <Carte {titre} taille="sm" horizontal téléchargement {href} {description} détailBas={`${typeFichier} - ${taille}`}>
+    {#snippet badgesEnTête()}
+      <div class="fr-badges-group">
+        <DsfrBadge label="Outil sécurisation" type="accent" accent="green-emeraude" size="sm"></DsfrBadge>
+      </div>
+    {/snippet}
+    {#snippet illustration()}
+      <div class="image-outil">
+        <IllustrationOutil illustration={src} />
+      </div>
+    {/snippet}
+  </Carte>
   <RetourUtilisateurSurContenu identifiantCible={identifiant} typeDeRetour="outil" mode="carte">
     <b>Cet outil vous a-t-il aidé&#8239;?</b>
   </RetourUtilisateurSurContenu>

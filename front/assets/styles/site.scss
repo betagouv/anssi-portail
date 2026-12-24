@@ -3,7 +3,6 @@
 @use './utilitaires';
 @use './typographie' as *;
 @use './formulaires' as *;
-@use './adaptations-ui-kit';
 @use './conteneur' as *;
 
 @include conteneurs-dsfr();

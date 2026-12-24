@@ -221,7 +221,7 @@ describe('Les données structurées rendues côté serveur', () => {
       },
       context: contexte('/catalogue'),
     });
-    expect([...body.matchAll(/<dsfr-card\b[^>]*\bdata-cible="([^"]*)"/g)].map(([, nom]) => nom)).toEqual([
+    expect([...body.matchAll(/<div\b[^>]*\bdata-cible="([^"]*)"/g)].map(([, nom]) => nom)).toEqual([
       autre.nom,
       item.nom,
     ]);
@@ -233,7 +233,8 @@ describe('Les données structurées rendues côté serveur', () => {
 
   it('déclare les cinq mini-tests', () => {
     const { head, body } = render(MiniTests, { context: contexte('/faire-le-test') });
-    const titres = [...body.matchAll(/<dsfr-card\b[^>]*\btitle="([^"]*)"/g)].map(([, titre]) => titre);
+    const html = body.replaceAll(/<!--[\s\S]*?-->/g, '');
+    const titres = [...html.matchAll(/<h2\b[^>]*>\s*<a\b[^>]*>([^<]*)/g)].map(([, titre]) => titre);
     expect(titres).toHaveLength(5);
     expect(titres.every((titre) => !titre.includes('&amp;'))).toBe(true);
     expect(titres[1]).toBe('Cyber\u00ADattaques\u00a0: saurez-vous démêler le vrai du faux\u00a0?');

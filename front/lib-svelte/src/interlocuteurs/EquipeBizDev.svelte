@@ -1,18 +1,17 @@
 <script lang="ts">
+  import Carte from '@ui/Carte.svelte';
+
   import IllustrationCompositionBizDev from './animation/IllustrationCompositionBizDev.svelte';
 </script>
 
 <div class="contenu-biz-dev">
-  <dsfr-card
-    title="Notre équipe est à votre écoute"
-    has-description
+  <Carte
+    titre="Notre équipe est à votre écoute"
     description="Une question sur MesServicesCyber, le parcours de sécurisation ou un autre sujet&#8239;? Notre équipe vous répond et vous aide à identifier les prochaines étapes pour protéger votre entité."
     href="https://aide.messervices.cyber.gouv.fr/fr/?chat=ouvert"
-    enlarge
-    no-icon
-    size="sm"
-  >
-  </dsfr-card>
+    sansIcône
+    taille="sm"
+  />
 
   <div class="visuel">
     <div class="illustration">
@@ -33,7 +32,7 @@
     gap: 1.5rem;
 
     @include a-partir-de(lg) {
-      flex-direction: row;
+      flex-direction: row-reverse;
     }
 
     .visuel {
@@ -56,14 +55,6 @@
     :global(.illustration-animee) {
       height: auto;
       max-width: 100%;
-    }
-
-    dsfr-card {
-      min-height: auto;
-      @include a-partir-de(lg) {
-        flex: 1;
-        order: 1;
-      }
     }
   }
 </style>

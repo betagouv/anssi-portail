@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
 
-  import { clic } from '@directives/actions.svelte';
   import Bouton from '@ui/Bouton.svelte';
+  import Carte from '@ui/Carte.svelte';
 
   import type { IdScénario, Scénario } from './scenarios';
 
@@ -53,18 +53,15 @@
       <div class="piste" bind:this={piste} role="radiogroup" aria-label="Scénario" onscroll={metÀJourFlèches}>
         {#each scénarios as scénario (scénario.id)}
           <div class="carte-scenario" data-carte-scenario>
-            <dsfr-card
-              title={scénario.titre}
+            <Carte
+              titre={scénario.titre}
               description={scénario.description}
-              has-description
-              src={scénario.image.src}
-              alt={scénario.image.alt}
-              size="md"
-              image-ratio="32x9"
-              action-markup="button"
-              enlarge
-              use:clic={() => surChoix(scénario.id)}
-            ></dsfr-card>
+              image={scénario.image.src}
+              texteAlternatif={scénario.image.alt}
+              ratioImage="32x9"
+              étendue
+              surClic={() => surChoix(scénario.id)}
+            />
           </div>
         {/each}
       </div>
@@ -127,11 +124,6 @@
       flex: 0 0 calc(100% - 3rem);
       max-width: $largeur-carte;
       scroll-snap-align: start;
-
-      dsfr-card {
-        flex: 1;
-        height: 100%;
-      }
     }
 
     .fleches {

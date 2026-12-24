@@ -2,6 +2,7 @@
   import type { Component, Snippet } from 'svelte';
 
   import Badge from '@ui/Badge.svelte';
+  import Carte from '@ui/Carte.svelte';
   import Lien from '@ui/Lien.svelte';
 
   import type { Mesure } from './mesures/mesure';
@@ -32,41 +33,45 @@
   });
 </script>
 
-<!-- svelte-ignore a11y_no_static_element_interactions -->
-<dsfr-card
-  {description}
-  enlarge={false}
-  has-badge={!!badges || undefined}
-  horizontal={horizontal || undefined}
-  has-buttons={true}
-  has-description="true"
-  has-header-badge={mesure.estPriseEnCompte || undefined}
-  no-link={true}
-  src={`/assets/images/parcours-securisation/mesure-${mesure.id}.avif`}
-  title={titre}
-  size="sm"
-  onmouseenter={() => (survol = true)}
-  onmouseleave={() => (survol = false)}
->
-  <div slot="headerbadges">
-    <Badge accent="green-emeraude" icone="checkbox-circle-fill" libellé="Prise en compte" taille="sm"></Badge>
-  </div>
-  {@render badges?.()}
-  <div slot="buttonsgroup" class="actions-carte">
-    <Lien apparence="bouton" href={`/mesures/${mesure.id}`} type={typeDeLien} libelle={libelleDeLien} etire={true}
-    ></Lien>
-  </div>
+{#snippet vignetteFixe()}
+  <img class="fr-responsive-img" src={`/assets/images/parcours-securisation/mesure-${mesure.id}.avif`} alt="" />
+{/snippet}
 
-  {#await vignetteAnimée}
-    Chargement…
-  {:then VignetteAnimée}
-    {#if VignetteAnimée}
-      <div slot="image" class="image" class:horizontal>
-        <VignetteAnimée {survol} />
-      </div>
-    {/if}
-  {/await}
-</dsfr-card>
+{#snippet badgesEnTête()}
+  <Badge accent="green-emeraude" icone="checkbox-circle-fill" libellé="Prise en compte" taille="sm"></Badge>
+{/snippet}
+
+<Carte
+  badgesEnTête={mesure.estPriseEnCompte ? badgesEnTête : undefined}
+  {description}
+  {badges}
+  {horizontal}
+  {titre}
+  taille="sm"
+  surEntrée={() => (survol = true)}
+  surSortie={() => (survol = false)}
+>
+  {#snippet actions()}
+    <div class="actions-carte">
+      <Lien apparence="bouton" href={`/mesures/${mesure.id}`} type={typeDeLien} libelle={libelleDeLien} etire={true}
+      ></Lien>
+    </div>
+  {/snippet}
+
+  {#snippet illustration()}
+    {#await vignetteAnimée}
+      {@render vignetteFixe()}
+    {:then VignetteAnimée}
+      {#if VignetteAnimée}
+        <div class="image" class:horizontal>
+          <VignetteAnimée {survol} />
+        </div>
+      {:else}
+        {@render vignetteFixe()}
+      {/if}
+    {/await}
+  {/snippet}
+</Carte>
 
 <style lang="scss">
   @use '../../../assets/styles/responsive.scss' as *;
