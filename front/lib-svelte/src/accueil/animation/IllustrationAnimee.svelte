@@ -63,6 +63,11 @@
   .illustration-animee {
     position: relative;
     width: 100%;
+
+    @media (min-width: 48em) {
+      max-width: var(--largeur-max-illustration, none);
+      margin-inline: auto;
+    }
   }
 
   .decor {
