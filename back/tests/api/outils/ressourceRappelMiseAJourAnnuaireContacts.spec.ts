@@ -57,7 +57,7 @@ describe("La ressource du rappel de mise à jour de l'annuaire des contacts", ()
     it('renvoi un évènement calendrier', async () => {
       const { text } = await récupèrelÉvènement();
 
-      const lignes = text.split('\r\n');
+      const lignes = text.replace(/\r\n[ \t]/g, '').split('\r\n');
       expect(lignes[0]).toBe('BEGIN:VCALENDAR');
       expect(lignes[1]).toBe('VERSION:2.0');
       expect(lignes[2]).toBe('CALSCALE:GREGORIAN');
@@ -65,28 +65,24 @@ describe("La ressource du rappel de mise à jour de l'annuaire des contacts", ()
       expect(lignes[4]).toBe('METHOD:PUBLISH');
       expect(lignes[5]).toBe('X-PUBLISHED-TTL:PT1H');
       expect(lignes[6]).toBe('BEGIN:VEVENT');
-      expect(lignes[8]).toBe("SUMMARY:MesServicesCyber - Mettre à jour l'annuaire de contacts en cas de c");
-      expect(lignes[9]).toBe('\trise cyber');
-      expect(lignes[13]).toBe('DESCRIPTION:Il y a un an\\, vous avez constitué votre annuaire de crise cybe');
-      expect(lignes[14]).toBe("\tr. En cas d'attaque\\, c'est ce document\\, imprimé et lisible sans réseau\\,");
-      expect(lignes[15]).toBe('\t qui vous permettra de joindre les bonnes personnes rapidement.\\n\\nPour qu');
-      expect(lignes[16]).toBe("\t'il reste fiable\\, prenez quelques minutes pour le vérifier :\\n\\n- Les per");
-      expect(lignes[17]).toBe('\tsonnes ont-elles changé (départ\\, arrivée\\, changement de poste) ?\\n\\n- Vo');
-      expect(lignes[18]).toBe('\ts prestataires et leurs contacts (informatique\\, hébergeur\\, assureur\\, ba');
-      expect(lignes[19]).toBe('\tnque) sont-ils toujours les mêmes ?\\n\\n- Les numéros et adresses e-mail so');
-      expect(lignes[20]).toBe('\tnt-ils toujours valides ?\\n\\n\\n\\nPensez ensuite à dater la nouvelle versio');
-      expect(lignes[21]).toBe('\tn\\, à réimprimer le document et à remplacer les anciens exemplaires\\, y co');
-      expect(lignes[22]).toBe('\tmpris ceux conservés hors du bureau.\\n\\n- Retrouvez le modèle et la mesure');
-      expect(lignes[23]).toBe('\t sur MesServicesCyber : https://messervices.cyber.gouv.fr');
-      expect(lignes[24]).toBe('RRULE:FREQ=YEARLY');
-      expect(lignes[25]).toBe('BEGIN:VALARM');
-      expect(lignes[26]).toBe('ACTION:DISPLAY');
-      expect(lignes[27]).toBe("DESCRIPTION:RAPPEL : mettre à jour l'annuaire de contacts en cas de crise c");
-      expect(lignes[28]).toBe('\tyber');
-      expect(lignes[29]).toBe('TRIGGER:PT0S');
-      expect(lignes[30]).toBe('END:VALARM');
-      expect(lignes[31]).toBe('END:VEVENT');
-      expect(lignes[32]).toBe('END:VCALENDAR');
+      expect(lignes[8]).toBe("SUMMARY:MesServicesCyber - Mettre à jour l'annuaire de contacts en cas de crise cyber");
+      expect(lignes[12]).toBe(
+        "DESCRIPTION:Il y a un an\\, vous avez constitué votre annuaire de crise cyber. En cas d'attaque\\, c'est ce document\\, imprimé et lisible sans réseau\\, qui vous permettra de joindre les bonnes personnes rapidement.\\n\\n" +
+          "Pour qu'il reste fiable\\, prenez quelques minutes pour le vérifier :\\n\\n" +
+          '- Les personnes ont-elles changé (départ\\, arrivée\\, changement de poste) ?\\n\\n' +
+          '- Vos prestataires et leurs contacts (informatique\\, hébergeur\\, assureur\\, banque) sont-ils toujours les mêmes ?\\n\\n' +
+          '- Les numéros et adresses e-mail sont-ils toujours valides ?\\n\\n\\n\\n' +
+          'Pensez ensuite à dater la nouvelle version\\, à réimprimer le document et à remplacer les anciens exemplaires\\, y compris ceux conservés hors du bureau.\\n\\n' +
+          '- Retrouvez le modèle et la mesure sur MesServicesCyber : https://messervices.cyber.gouv.fr'
+      );
+      expect(lignes[13]).toBe('RRULE:FREQ=YEARLY');
+      expect(lignes[14]).toBe('BEGIN:VALARM');
+      expect(lignes[15]).toBe('ACTION:DISPLAY');
+      expect(lignes[16]).toBe("DESCRIPTION:RAPPEL : mettre à jour l'annuaire de contacts en cas de crise cyber");
+      expect(lignes[17]).toBe('TRIGGER:PT0S');
+      expect(lignes[18]).toBe('END:VALARM');
+      expect(lignes[19]).toBe('END:VEVENT');
+      expect(lignes[20]).toBe('END:VCALENDAR');
     });
   });
 });

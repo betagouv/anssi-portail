@@ -57,7 +57,7 @@ describe('La ressource du rappel de mise à jour de la liste des activités', ()
     it('renvoi un évènement calendrier', async () => {
       const { text } = await récupèrelÉvènement();
 
-      const lignes = text.split('\r\n');
+      const lignes = text.replace(/\r\n[ \t]/g, '').split('\r\n');
       expect(lignes[0]).toBe('BEGIN:VCALENDAR');
       expect(lignes[1]).toBe('VERSION:2.0');
       expect(lignes[2]).toBe('CALSCALE:GREGORIAN');
@@ -66,28 +66,23 @@ describe('La ressource du rappel de mise à jour de la liste des activités', ()
       expect(lignes[5]).toBe('X-PUBLISHED-TTL:PT1H');
       expect(lignes[6]).toBe('BEGIN:VEVENT');
       expect(lignes[8]).toBe("SUMMARY:MesServicesCyber - Mettre à jour la liste d'activités");
-      expect(lignes[12]).toBe('DESCRIPTION:Il y a un an\\, vous avez recensé les activités et les systèmes ');
-      expect(lignes[13]).toBe('\tà protéger en priorité. C’est ce document\\, tenu à jour\\, qui vous permet ');
-      expect(lignes[14]).toBe('\tde savoir ce qui doit être sécurisé et remis en marche en premier en cas d');
-      expect(lignes[15]).toBe('\t’attaque.\\n\\n\\n\\nPour qu’il reste fiable\\, prenez quelques minutes pour le');
-      expect(lignes[16]).toBe('\t vérifier :\\n\\n- Les activités prioritaires sont-elles toujours les mêmes ');
-      expect(lignes[17]).toBe('\t(nouvelle activité\\, activité arrêtée ou devenue critique) ?\\n\\n- Les resp');
-      expect(lignes[18]).toBe('\tonsables de chaque activité ont-ils changé (départ\\, arrivée\\, changement ');
-      expect(lignes[19]).toBe('\tde poste) ?\\n\\n- Les outils\\, logiciels\\, équipements et services numériqu');
-      expect(lignes[20]).toBe('\tes utilisés sont-ils toujours les mêmes (nouvel outil\\, ancien serveur ou ');
-      expect(lignes[21]).toBe('\téquipement oublié\\, changement de prestataire) ?\\n\\n\\n\\nPensez ensuite à d');
-      expect(lignes[22]).toBe('\tater la nouvelle version et à remplacer l’ancienne\\, y compris les exempla');
-      expect(lignes[23]).toBe('\tires partagés avec vos collaborateurs.\\n\\n\\n\\nRetrouvez le modèle et la me');
-      expect(lignes[24]).toBe('\tsure sur MesServicesCyber : [https://messervicescyber.beta.gouv.fr](https:');
-      expect(lignes[25]).toBe('\t//messervicescyber.beta.gouv.fr)');
-      expect(lignes[26]).toBe('RRULE:FREQ=YEARLY');
-      expect(lignes[27]).toBe('BEGIN:VALARM');
-      expect(lignes[28]).toBe('ACTION:DISPLAY');
-      expect(lignes[29]).toBe("DESCRIPTION:RAPPEL : mettre à jour la liste d'activités");
-      expect(lignes[30]).toBe('TRIGGER:PT0S');
-      expect(lignes[31]).toBe('END:VALARM');
-      expect(lignes[32]).toBe('END:VEVENT');
-      expect(lignes[33]).toBe('END:VCALENDAR');
+      expect(lignes[12]).toBe(
+        'DESCRIPTION:Il y a un an\\, vous avez recensé les activités et les systèmes à protéger en priorité. C’est ce document\\, tenu à jour\\, qui vous permet de savoir ce qui doit être sécurisé et remis en marche en premier en cas d’attaque.\\n\\n\\n\\n' +
+          'Pour qu’il reste fiable\\, prenez quelques minutes pour le vérifier :\\n\\n' +
+          '- Les activités prioritaires sont-elles toujours les mêmes (nouvelle activité\\, activité arrêtée ou devenue critique) ?\\n\\n' +
+          '- Les responsables de chaque activité ont-ils changé (départ\\, arrivée\\, changement de poste) ?\\n\\n' +
+          '- Les outils\\, logiciels\\, équipements et services numériques utilisés sont-ils toujours les mêmes (nouvel outil\\, ancien serveur ou équipement oublié\\, changement de prestataire) ?\\n\\n\\n\\n' +
+          'Pensez ensuite à dater la nouvelle version et à remplacer l’ancienne\\, y compris les exemplaires partagés avec vos collaborateurs.\\n\\n\\n\\n' +
+          'Retrouvez le modèle et la mesure sur MesServicesCyber : [https://messervicescyber.beta.gouv.fr](https://messervicescyber.beta.gouv.fr)'
+      );
+      expect(lignes[13]).toBe('RRULE:FREQ=YEARLY');
+      expect(lignes[14]).toBe('BEGIN:VALARM');
+      expect(lignes[15]).toBe('ACTION:DISPLAY');
+      expect(lignes[16]).toBe("DESCRIPTION:RAPPEL : mettre à jour la liste d'activités");
+      expect(lignes[17]).toBe('TRIGGER:PT0S');
+      expect(lignes[18]).toBe('END:VALARM');
+      expect(lignes[19]).toBe('END:VEVENT');
+      expect(lignes[20]).toBe('END:VCALENDAR');
     });
   });
 });

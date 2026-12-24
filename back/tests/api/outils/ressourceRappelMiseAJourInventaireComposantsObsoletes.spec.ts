@@ -59,7 +59,7 @@ describe("La ressource du rappel de mise à jour de l'inventaire des composants 
     it('renvoi un évènement calendrier', async () => {
       const { text } = await récupèrelÉvènement();
 
-      const lignes = text.split('\r\n');
+      const lignes = text.replace(/\r\n[ \t]/g, '').split('\r\n');
       expect(lignes[0]).toBe('BEGIN:VCALENDAR');
       expect(lignes[1]).toBe('VERSION:2.0');
       expect(lignes[2]).toBe('CALSCALE:GREGORIAN');
@@ -68,18 +68,18 @@ describe("La ressource du rappel de mise à jour de l'inventaire des composants 
       expect(lignes[5]).toBe('X-PUBLISHED-TTL:PT1H');
       expect(lignes[6]).toBe('BEGIN:VEVENT');
       expect(lignes[8]).toBe("SUMMARY:MesServicesCyber - Revoir l'inventaire des composants obsolètes");
-      expect(lignes[12]).toBe("DESCRIPTION:Vérifier que l'inventaire des composants obsolètes est à jour :");
-      expect(lignes[13]).toBe('\t nouveaux composants\\, statuts\\, mesures de compensation et échéances de r');
-      expect(lignes[14]).toBe('\templacement.\\n\\n- Retrouvez le modèle et la mesure sur MesServicesCyber : ');
-      expect(lignes[15]).toBe('\thttps://messervices.cyber.gouv.fr');
-      expect(lignes[16]).toBe('RRULE:FREQ=YEARLY');
-      expect(lignes[17]).toBe('BEGIN:VALARM');
-      expect(lignes[18]).toBe('ACTION:DISPLAY');
-      expect(lignes[19]).toBe("DESCRIPTION:Rappel : revoir l'inventaire des composants obsolètes");
-      expect(lignes[20]).toBe('TRIGGER:PT0S');
-      expect(lignes[21]).toBe('END:VALARM');
-      expect(lignes[22]).toBe('END:VEVENT');
-      expect(lignes[23]).toBe('END:VCALENDAR');
+      expect(lignes[12]).toBe(
+        "DESCRIPTION:Vérifier que l'inventaire des composants obsolètes est à jour : nouveaux composants\\, statuts\\, mesures de compensation et échéances de remplacement.\\n\\n" +
+          '- Retrouvez le modèle et la mesure sur MesServicesCyber : https://messervices.cyber.gouv.fr'
+      );
+      expect(lignes[13]).toBe('RRULE:FREQ=YEARLY');
+      expect(lignes[14]).toBe('BEGIN:VALARM');
+      expect(lignes[15]).toBe('ACTION:DISPLAY');
+      expect(lignes[16]).toBe("DESCRIPTION:Rappel : revoir l'inventaire des composants obsolètes");
+      expect(lignes[17]).toBe('TRIGGER:PT0S');
+      expect(lignes[18]).toBe('END:VALARM');
+      expect(lignes[19]).toBe('END:VEVENT');
+      expect(lignes[20]).toBe('END:VCALENDAR');
     });
   });
 });
