@@ -172,7 +172,6 @@ export const fabriqueMiddleware = ({
             ...(process.env.SVELTE_DEV_LOCAL_AVEC_HOT_RELOAD === 'true' ? [`'nonce-${reponse.locals.nonce}'`] : []),
             'https://stats.beta.gouv.fr',
             'https://browser.sentry-cdn.com',
-            'https://lab-anssi-ui-kit-prod-s3-assets.cellar-c2.services.clever-cloud.com',
           ],
           styleSrc: [
             "'self'",
