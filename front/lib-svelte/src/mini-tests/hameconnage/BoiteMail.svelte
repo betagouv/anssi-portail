@@ -185,10 +185,6 @@
         display: flex;
         align-items: center;
         gap: 1.5rem;
-
-        :global(dsfr-button) {
-          min-height: 2rem;
-        }
       }
 
       &.non-lu {
