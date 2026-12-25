@@ -1,9 +1,9 @@
 <script lang="ts">
   import BandeauPage from '@lab-anssi/ui-kit/composants/BandeauPage.svelte';
-  import DsfrCard from '@lab-anssi/ui-kit/dsfr/DsfrCard.svelte';
   import { decodeHTML } from 'entities';
 
   import { Seo } from '@plateforme/seo';
+  import Carte from '@ui/Carte.svelte';
   import { fabriqueFilAriane } from '@ui/filAriane';
 
   import { prestataires } from './prestataires';
@@ -32,17 +32,13 @@
 <div class="dsfr-container prestataires-labellises">
   <div class="contenu-section">
     {#each prestataires as { name, url, description, domaine } (name)}
-      <DsfrCard
-        actionMarkup="a"
-        blank
+      <Carte
+        nouvelOnglet
         description={decodeHTML(description)}
-        detailEnd={domaine}
-        enlarge
-        hasDescription
-        hasDetailEnd
+        détailBas={domaine}
         href={url}
-        markup="h2"
-        title={name}
+        niveauTitre="h2"
+        titre={name}
       />
     {/each}
   </div>

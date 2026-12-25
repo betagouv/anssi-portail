@@ -1,6 +1,7 @@
 <script lang="ts">
   import { decodeEntiteHtml } from '@plateforme/aseptisationDuHtml';
   import BoutonFavori from '@favoris/BoutonFavori.svelte';
+  import Carte from '@ui/Carte.svelte';
   import GroupeDeTags from '@ui/GroupeDeTags.svelte';
 
   import type { ItemCyber } from './Catalogue.types';
@@ -23,7 +24,6 @@
   const aUnLienInterne = $derived(item.type === 'Guide' || item.contenuHtml !== undefined);
   const lien = $derived(aUnLienInterne ? item.id : (item as ItemCyber).lienExterne);
   const nouvelOnglet = $derived(!aUnLienInterne);
-  const sansLien = $derived(!lien);
 
   // Contenu de la carte
   const titre = $derived((estGuide ? item.nom : item.description).replaceAll('&nbsp;', '\u00A0'));
@@ -45,54 +45,48 @@
   const dataCible = $derived(item.nom);
 </script>
 
+{#snippet titreTronqué()}
+  <span aria-hidden="true">{titreCoupe}</span>
+  <span class="sr-only">{titre}</span>
+{/snippet}
+
 <div class="carte-item">
-  <dsfr-card
-    actionMarkup="a"
-    blank={nouvelOnglet}
-    data-cible={dataCible}
-    data-source={dataSource}
-    detailEnd={detailBas}
-    detailStart={detailHaut}
-    enlarge
-    hasDescription={false}
-    hasDetailEnd={!!detailBas || item.sources || item.tagsSpecifiques}
-    hasDetailStart={!!detailHaut}
-    hasHeaderBadge
+  {#snippet complément()}
+    {#if item.tagsSpecifiques}
+      <GroupeDeTags
+        tags={item.tagsSpecifiques.map((tag) => ({ label: tag, icon: 'government-line' }))}
+        taille="sm"
+        balise="div"
+      />
+    {/if}
+    {#if item.sources}
+      <GroupeDeTags tags={item.sources.map((source) => ({ label: source }))} taille="sm" balise="div" />
+    {/if}
+  {/snippet}
+
+  <Carte
+    complément={item.sources || item.tagsSpecifiques ? complément : undefined}
+    {nouvelOnglet}
+    cible={dataCible}
+    source={dataSource}
+    détailBas={detailBas}
+    détailHaut={detailHaut}
     href={lien}
-    markup={baliseTitre}
-    noLink={sansLien}
-    size="sm"
-    title={titreCoupe}
+    niveauTitre={baliseTitre}
+    taille="sm"
+    {titre}
+    titrePersonnalisé={titre !== titreCoupe ? titreTronqué : undefined}
   >
-    <div slot="headerbadges">
+    {#snippet badgesEnTête()}
       <HeaderBadge {item} />
-    </div>
+    {/snippet}
 
-    {#if image}
-      <img loading="lazy" src={image} alt="" slot="image" class="illustration" width="311" height="150" />
-    {/if}
-
-    <div slot="seo">
-      <svelte:element this={baliseTitre}>
-        <a href={lien}>{titre}</a>
-      </svelte:element>
-    </div>
-
-    {#if item.sources || item.tagsSpecifiques}
-      <div slot="contentend">
-        {#if item.tagsSpecifiques}
-          <GroupeDeTags
-            tags={item.tagsSpecifiques.map((tag) => ({ label: tag, icon: 'government-line' }))}
-            taille="sm"
-            balise="div"
-          />
-        {/if}
-        {#if item.sources}
-          <GroupeDeTags tags={item.sources.map((source) => ({ label: source }))} taille="sm" balise="div" />
-        {/if}
-      </div>
-    {/if}
-  </dsfr-card>
+    {#snippet illustration()}
+      {#if image}
+        <img loading="lazy" src={image} alt="" class="illustration" width="311" height="150" />
+      {/if}
+    {/snippet}
+  </Carte>
   {#if avecBoutonFavori}
     <div class="encart-actions">
       <BoutonFavori idItem={item.id} avecTexte taille="sm" />
@@ -104,10 +98,6 @@
   .carte-item {
     display: flex;
     flex-direction: column;
-
-    dsfr-card {
-      flex: 1;
-    }
 
     .illustration {
       width: 100%;
