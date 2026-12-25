@@ -1,4 +1,6 @@
-<script lang="ts"></script>
+<script lang="ts">
+  const uid = $props.id();
+</script>
 
 <svg viewBox="0 0 486 324" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path
@@ -47,7 +49,7 @@
     <rect x="253" y="45" width="185" height="178.06" rx="12" fill="white" />
     <rect x="253" y="45" width="185" height="178.06" rx="12" stroke="#6A6AF4" stroke-width="2" />
     <rect x="261" y="53" width="169" height="162.06" rx="4" fill="#E3E3FD" />
-    <g filter="url(#filter0_d_19252_42079)">
+    <g filter="url(#filter0-{uid})">
       <path
         d="M295.32 162.574C293.537 162.793 292.17 161.023 292.833 159.354L305.148 128.308C305.445 127.56 305.341 126.712 304.872 126.057L285.411 98.9133C284.365 97.4535 285.263 95.4059 287.046 95.187L371.8 84.7804C372.467 84.6985 373.137 84.9042 373.644 85.346L405.608 113.239C406.518 114.033 406.684 115.385 405.993 116.375L381.726 151.173C381.342 151.724 380.741 152.085 380.074 152.167L295.32 162.574Z"
         fill="#000091"
@@ -55,7 +57,7 @@
     </g>
     <path
       d="M302.922 156.636C301.497 156.811 300.405 155.399 300.931 154.064L311.29 127.777C311.643 126.882 311.518 125.87 310.96 125.087L294.549 102.088C293.716 100.92 294.434 99.2853 295.858 99.1101L368.324 90.2124C368.859 90.1468 369.397 90.3128 369.803 90.6684L397.09 114.607C397.813 115.242 397.945 116.318 397.397 117.108L376.712 146.938C376.404 147.381 375.922 147.673 375.387 147.738L302.922 156.636Z"
-      stroke="url(#paint0_linear_19252_42079)"
+      stroke="url(#paint0-{uid})"
       stroke-width="0.946244"
     />
     <path
@@ -179,7 +181,7 @@
   />
   <defs>
     <filter
-      id="filter0_d_19252_42079"
+      id="filter0-{uid}"
       x="279.974"
       y="80.0079"
       width="135.693"
@@ -201,14 +203,7 @@
       <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19252_42079" />
       <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19252_42079" result="shape" />
     </filter>
-    <linearGradient
-      id="paint0_linear_19252_42079"
-      x1="275.366"
-      y1="114.987"
-      x2="400.341"
-      y2="164.22"
-      gradientUnits="userSpaceOnUse"
-    >
+    <linearGradient id="paint0-{uid}" x1="275.366" y1="114.987" x2="400.341" y2="164.22" gradientUnits="userSpaceOnUse">
       <stop stop-color="white" />
       <stop offset="1" stop-color="white" stop-opacity="0" />
     </linearGradient>
