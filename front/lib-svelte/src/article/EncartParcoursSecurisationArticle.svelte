@@ -194,13 +194,9 @@
         background: url('/assets/images/parcours-securisation/animation/heros-parcours-basique.avif') center / cover
           no-repeat;
 
-        :global(dsfr-button) {
+        :global(.fr-btn) {
           background-color: white;
         }
-      }
-
-      :global(dsfr-button) {
-        min-height: initial;
       }
     }
 

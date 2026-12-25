@@ -187,12 +187,6 @@
       .texte-information-avis-utilisateur {
         margin-bottom: 0;
       }
-
-      .conteneur-emoji-avis {
-        :global(dsfr-button) {
-          min-height: initial;
-        }
-      }
     }
 
     &.page {

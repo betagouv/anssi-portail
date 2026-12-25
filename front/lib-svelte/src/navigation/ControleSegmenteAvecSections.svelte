@@ -63,22 +63,6 @@
   const sélecteurFocalisable =
     'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-  // Parcourt aussi le shadow DOM des web components et le contenu projeté dans leurs slots
-  const premierÉlémentFocalisable = (racine: Element | ShadowRoot): HTMLElement | undefined => {
-    const enfants =
-      racine instanceof HTMLSlotElement && racine.assignedElements().length > 0
-        ? racine.assignedElements({ flatten: true })
-        : Array.from(racine.children);
-    for (const enfant of enfants) {
-      if (enfant instanceof HTMLElement && enfant.matches(sélecteurFocalisable) && enfant.checkVisibility()) {
-        return enfant;
-      }
-      const trouvé = premierÉlémentFocalisable(enfant.shadowRoot ?? enfant);
-      if (trouvé) return trouvé;
-    }
-    return undefined;
-  };
-
   // Le contrôle sert à aller à une section : Tab mène au premier élément focalisable de la section
   // choisie, comme après un lien d'ancre, plutôt qu'au contenu de la première section
   const tabulationVersLaSection = (evenement: KeyboardEvent) => {
@@ -86,7 +70,10 @@
       return;
     }
     const section = sectionsDuComposant()?.[indexActif];
-    const cible = section ? premierÉlémentFocalisable(section) : undefined;
+    if (!section) return;
+    const cible = Array.from(section.querySelectorAll<HTMLElement>(sélecteurFocalisable)).find((élément) =>
+      élément.checkVisibility()
+    );
     if (!cible) return;
     evenement.preventDefault();
     cible.focus();
