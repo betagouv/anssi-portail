@@ -10,6 +10,7 @@
   import type { IdNiveau } from '@niveaux-maturite/NiveauxMaturite.type';
   import Bouton from '@ui/Bouton.svelte';
   import IllustrationDragonPasDeResultat from '@ui/IllustrationDragonPasDeResultat.svelte';
+  import Tag from '@ui/Tag.svelte';
 
   import RadarMaturite, { type SerieRadar } from '../../RadarMaturite.svelte';
   import type {
@@ -107,31 +108,25 @@
       </div>
       <div class="tags">
         {#if infosOrganisation.secteur}
-          <dsfr-tag
-            label={infosOrganisation.secteur.libelle}
-            type="pressable"
-            pressed={filtre.secteur}
-            onselected={() => basculeLeFiltre('secteur')}
-            onunselected={() => basculeLeFiltre('secteur')}
-          ></dsfr-tag>
+          <Tag
+            libellé={infosOrganisation.secteur.libelle}
+            sélectionné={filtre.secteur}
+            surSélection={() => basculeLeFiltre('secteur')}
+          />
         {/if}
         {#if infosOrganisation.trancheEffectif}
-          <dsfr-tag
-            label={infosOrganisation.trancheEffectif.libelle}
-            type="pressable"
-            pressed={filtre.taille}
-            onselected={() => basculeLeFiltre('taille')}
-            onunselected={() => basculeLeFiltre('taille')}
-          ></dsfr-tag>
+          <Tag
+            libellé={infosOrganisation.trancheEffectif.libelle}
+            sélectionné={filtre.taille}
+            surSélection={() => basculeLeFiltre('taille')}
+          />
         {/if}
         {#if infosOrganisation.region}
-          <dsfr-tag
-            label={infosOrganisation.region.libelle}
-            type="pressable"
-            pressed={filtre.region}
-            onselected={() => basculeLeFiltre('region')}
-            onunselected={() => basculeLeFiltre('region')}
-          ></dsfr-tag>
+          <Tag
+            libellé={infosOrganisation.region.libelle}
+            sélectionné={filtre.region}
+            surSélection={() => basculeLeFiltre('region')}
+          />
         {/if}
       </div>
       <p class="texte-mention-xs">

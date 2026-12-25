@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import type { Action } from 'svelte/action';
 
+  import Tag from '@ui/Tag.svelte';
   import { détecteRendu } from '@utils/rendu.svelte';
 
   import BoutonDeVote from './BoutonDeVote.svelte';
@@ -161,7 +162,9 @@
     style:--rotation={`${rotation}deg`}
     /* eslint-enable svelte/no-inline-styles */
   >
-    <dsfr-tag class="compte" size="md" label="{indexIdéeReçue + 1}/{nombreIdéesReçues}"></dsfr-tag>
+    <div class="compte">
+      <Tag libellé="{indexIdéeReçue + 1}/{nombreIdéesReçues}" />
+    </div>
     <p class="fr-h2">{emoji}</p>
     <h2 class="fr-h3">{question}</h2>
   </div>

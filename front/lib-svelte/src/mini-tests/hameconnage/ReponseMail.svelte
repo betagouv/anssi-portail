@@ -2,6 +2,7 @@
   import type { Component } from 'svelte';
 
   import Badge from '@ui/Badge.svelte';
+  import Tag from '@ui/Tag.svelte';
 
   import { mailOuvert } from './hameconnage.store';
 
@@ -26,7 +27,7 @@
       taille="md"
     />
     {#if bonneRéponse}
-      <dsfr-tag label="+ 1 pt" size="md"></dsfr-tag>
+      <Tag libellé="+ 1 pt" />
     {/if}
   </div>
 

@@ -5,6 +5,7 @@
   import { profilStore } from '@identification/profil.store';
   import Bouton from '@ui/Bouton.svelte';
   import Icone from '@ui/Icone.svelte';
+  import Infobulle from '@ui/Infobulle.svelte';
 
   import { évènementsDuParcours } from '../evenementsDuParcours';
   import type { Mesure, PriseEnCompteRéponseApi } from './mesure';
@@ -59,14 +60,14 @@
   </div>
 {:else}
   <div class="conteneur-non-pris-en-compte">
-    <dsfr-tooltip
-      class="aide"
-      content="Une recommandation prise en compte signifie que vous avez compris son intérêt, vous avez identifié si elle est pertinente pour votre organisation et si c'est le cas, vous allez désormais faire en sorte de l'appliquer."
-      id="tooltip"
-      type="hover"
-    >
-      <Bouton libelle="infobulle" preset="tooltip" />
-    </dsfr-tooltip>
+    <div class="aide">
+      <Infobulle
+        contenu="Une recommandation prise en compte signifie que vous avez compris son intérêt, vous avez identifié si elle est pertinente pour votre organisation et si c'est le cas, vous allez désormais faire en sorte de l'appliquer."
+        id="tooltip"
+      >
+        <Bouton libelle="infobulle" idsDescription="tooltip" type="tertiaire-sans-bordure" preset="tooltip" />
+      </Infobulle>
+    </div>
     <p class="texte-article-lg">Cette mesure est-elle prise en compte&#8239;?</p>
     <div class="action">
       <Bouton

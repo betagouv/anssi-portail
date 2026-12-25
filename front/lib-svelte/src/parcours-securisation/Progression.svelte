@@ -2,6 +2,8 @@
   import { cubicInOut } from 'svelte/easing';
   import { Tween } from 'svelte/motion';
 
+  import Infobulle from '@ui/Infobulle.svelte';
+
   interface Props {
     actuel: number;
     max: number;
@@ -49,14 +51,11 @@
     {#if cible}
       {#if actuel < cible}
         <div class="badge-recompense">
-          <dsfr-tooltip
-            content="Validez des actions pour accéder à votre Cyberdépart"
-            id="badge-infobulle"
-            class="badge-infobulle"
-            type="hover"
-          >
-            <div class="zone-survol"></div>
-          </dsfr-tooltip>
+          <div class="badge-infobulle">
+            <Infobulle contenu="Validez des actions pour accéder à votre Cyberdépart" id="badge-infobulle">
+              <span class="zone-survol"></span>
+            </Infobulle>
+          </div>
         </div>
       {:else}
         <div class="badge-recompense actif"></div>
