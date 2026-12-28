@@ -50,7 +50,7 @@
     hasToolLinks
     menuId="menu-burger-mobile"
     menuModalId="menu-principal-mobile"
-    hasNavigation={afficheNavigation}
+    hasNavigation
     navigationId="menu-principal"
   >
     {#snippet headerbadge()}
