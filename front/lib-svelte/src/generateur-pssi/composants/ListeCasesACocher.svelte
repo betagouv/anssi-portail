@@ -68,6 +68,7 @@
   }
 
   legend {
+    color: var(--text-label-grey);
     padding: 0;
     margin-bottom: 8px;
     float: left;

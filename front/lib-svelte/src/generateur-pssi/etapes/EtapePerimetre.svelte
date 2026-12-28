@@ -171,6 +171,7 @@
     }
 
     .titre {
+      color: var(--text-label-grey);
       font-size: 1rem;
       line-height: 1.5rem;
     }
