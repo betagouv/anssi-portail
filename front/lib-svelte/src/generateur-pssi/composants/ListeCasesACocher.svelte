@@ -31,10 +31,10 @@
         <CaseACocher id={`${id}-${index}`} libellé={élément.texte} {taille} bind:coché={élément.coché} />
         {#if élément.personnalisé}
           <Bouton
-            type="tertiaire-sans-bordure"
+            type="tertiaire"
             taille="sm"
-            libelle="Retirer"
-            titre={`Retirer\u00a0: ${élément.texte}`}
+            libelle="Supprimer"
+            titre={`Supprimer\u00a0: ${élément.texte}`}
             icone="delete-bin-line"
             surClic={() => EtatPssi.retireÉlément(éléments, index)}
           />
