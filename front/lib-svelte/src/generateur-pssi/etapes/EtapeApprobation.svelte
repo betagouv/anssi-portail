@@ -69,6 +69,7 @@
     />
   </div>
   <ListeCasesACocher
+    taille="sm"
     id="evenements-revue"
     légende="Sélectionnez les événements qui déclenchent une révision"
     aide="Ces événements entraînent une révision sans attendre la prochaine échéance."
