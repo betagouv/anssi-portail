@@ -18,7 +18,7 @@
     {#each $tousLesMails as mail (mail.id)}
       <button
         class={['mail', { lu: mail.réponseUtilisateur, 'non-lu': !mail.réponseUtilisateur }]}
-        use:clic={() => ouvreLeMail(mail)}
+        {@attach clic(() => ouvreLeMail(mail))}
       >
         <div class={['logo', mail.logo.couleurFond]}>
           <span class={mail.logo.couleurTexte}>

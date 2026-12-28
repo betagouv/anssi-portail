@@ -15,4 +15,4 @@
   };
 </script>
 
-<svelte:body use:clic={gereClic} />
+<svelte:body {@attach clic(gereClic)} />
