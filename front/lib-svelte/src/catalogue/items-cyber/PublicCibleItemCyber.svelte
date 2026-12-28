@@ -39,7 +39,7 @@
   </div>
   {#if vidéo}
     <DsfrModal id="modale-video" title="Présentation vidéo" size="lg" opened onclose={() => (vidéo = undefined)}>
-      <video controls autoplay>
+      <video controls autoplay muted>
         <source src={vidéo} />
       </video>
     </DsfrModal>
