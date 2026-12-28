@@ -125,7 +125,7 @@
   </div>
 
   <div class="alignement-debut">
-    <Bouton type="secondaire" libelle="Ajouter un rôle" icone="add-line" taille="sm" surClic={ajouteRôle} />
+    <Bouton type="secondaire" libelle="Ajouter un rôle" icone="add-line" taille="md" surClic={ajouteRôle} />
   </div>
 </CarteFormulaire>
 
