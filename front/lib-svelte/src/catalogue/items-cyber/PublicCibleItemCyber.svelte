@@ -24,7 +24,7 @@
         </div>
         <span>{lien.titre}</span>
       {/snippet}
-      <div class="carte lien" class:video={lien.video}>
+      <div class={['carte lien', { video: lien.video }]}>
         {#if lien.video}
           <button type="button" onclick={() => (vidéo = lien.lien)}>
             {@render contenuCarte()}

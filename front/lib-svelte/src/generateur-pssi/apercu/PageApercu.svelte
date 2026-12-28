@@ -25,12 +25,11 @@
 </script>
 
 <section
-  class="page"
-  class:etendue={étendue}
+  class={['page', { etendue: étendue }]}
   aria-label={numéro ? `Page ${numéro} sur ${total}` : undefined}
   bind:this={élément}
 >
-  <div class="contenu" class:libre={hauteurLibre} bind:this={élémentContenu}>
+  <div class={['contenu', { libre: hauteurLibre }]} bind:this={élémentContenu}>
     {@render children?.()}
   </div>
   {#if numéro}

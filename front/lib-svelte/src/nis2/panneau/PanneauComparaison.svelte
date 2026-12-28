@@ -43,7 +43,7 @@
   };
 </script>
 
-<div class="panneau-comparaison" class:bureau={estBureau}>
+<div class={['panneau-comparaison', { bureau: estBureau }]}>
   <div class="controles">
     <div class="conteneur">
       <div class="comparaison-libelle">
@@ -53,7 +53,7 @@
           référentiels.
         </p>
       </div>
-      <div class="selecteurs" class:inverse={sensComparaison === 'SOURCE_VERS_NIS2'}>
+      <div class={['selecteurs', { inverse: sensComparaison === 'SOURCE_VERS_NIS2' }]}>
         <div class="label-masque">
           <SelecteurSimple
             id="referentielNIS2"
@@ -86,7 +86,7 @@
         </div>
       </div>
     </div>
-    <div class:label-masque={estBureau}>
+    <div class={{ 'label-masque': estBureau }}>
       <SelecteurSimple
         id="langue"
         libelle="Sélectionner la langue"

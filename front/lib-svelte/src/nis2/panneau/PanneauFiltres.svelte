@@ -47,7 +47,7 @@
   ] satisfies Option<CyFun23NiveauAssurance>[];
 </script>
 
-<div class="panneau-filtres" class:bureau={estBureau}>
+<div class={['panneau-filtres', { bureau: estBureau }]}>
   {#if source === 'NIS2'}
     <SelecteurSimple
       id="filtre-entite-nis2"

@@ -2,7 +2,7 @@
   const { espacé = false }: { espacé?: boolean } = $props();
 </script>
 
-<p class="texte-mention-xs" class:espace={espacé}>
+<p class={['texte-mention-xs', { espace: espacé }]}>
   Ces contacts sont fournis à titre indicatif et leur pertinence peut varier selon les spécificités de votre
   organisation. Contactez toujours en priorité les personnes responsables au sein de votre organisation.
 </p>

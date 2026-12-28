@@ -7,7 +7,7 @@
   let { variante, filtreActif }: Props = $props();
 </script>
 
-<div class:bureau={variante === 'bureau'}>
+<div class={{ bureau: variante === 'bureau' }}>
   {#if filtreActif}
     <img src="/assets/images/icone-filtre-plein.svg" width="16" height="16" alt="" />
   {:else}

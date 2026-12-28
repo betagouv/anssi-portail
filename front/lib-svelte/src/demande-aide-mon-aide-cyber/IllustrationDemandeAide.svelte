@@ -16,7 +16,7 @@
   });
 </script>
 
-<div class="composition" class:large>
+<div class={['composition', { large }]}>
   <img class="illustration" src="/assets/images/homme-regardant-webinaire.avif" alt="" />
   <div class="annotation">
     <p class="fr-h5">+{statistiques?.démarchesDeSécurisationArrondies ?? 0}</p>

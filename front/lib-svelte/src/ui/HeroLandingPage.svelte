@@ -33,7 +33,7 @@
   const segmentsFilAriane = $derived(fabriqueFilAriane(propriétésFilAriane));
 </script>
 
-<div class={['section-hero', className]} class:avecFilAriane={!!segmentsFilAriane?.length}>
+<div class={['section-hero', className, { avecFilAriane: !!segmentsFilAriane?.length }]}>
   <div class="dsfr-container">
     {#if segmentsFilAriane?.length}
       <FilAriane segments={segmentsFilAriane} />

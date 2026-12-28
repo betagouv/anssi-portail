@@ -73,7 +73,7 @@
     <div class="nombre">{nombreMessagesAffichés}</div>
   </div>
   {#if défilementActif}
-    <div class="message" class:entre class:sors>
+    <div class={['message', { entre, sors }]}>
       <div class="sous-titre">
         <img src={messageAffiché.rôle.image.src} alt={messageAffiché.rôle.image.alt} />
         <p class="texte-standard-md">{messageAffiché.rôle.nom}</p>

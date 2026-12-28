@@ -22,7 +22,7 @@
   fill="none"
   role="img"
   aria-labelledby={`${id}-picto-title ${id}-picto-desc`}
-  class:animée
+  class={{ animée }}
 >
   <title id={`${id}-picto-title`}>Changer le mot de passe</title>
   <desc id={`${id}-picto-desc`}>

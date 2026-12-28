@@ -47,8 +47,7 @@
   bind:this={encart}
   onclose={fermeDialogue}
   popover="manual"
-  class="encart-audessus"
-  class:repli-visible={repliVisible}
+  class={['encart-audessus', { 'repli-visible': repliVisible }]}
 >
   <div class="conteneur">
     <div class="entete">

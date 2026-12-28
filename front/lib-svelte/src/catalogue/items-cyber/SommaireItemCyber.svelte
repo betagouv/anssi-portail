@@ -16,9 +16,9 @@
 </script>
 
 {#snippet liens()}
-  <ul class:mobile={replié}>
+  <ul class={{ mobile: replié }}>
     {#each sections as section (section.ancre)}
-      <li class:actif={section === sectionActive}>
+      <li class={{ actif: section === sectionActive }}>
         <a
           href={section.ancre}
           aria-current={section === sectionActive ? 'location' : undefined}

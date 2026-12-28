@@ -34,7 +34,7 @@
   });
 </script>
 
-<div class="panneau" class:bureau={estBureau}>
+<div class={['panneau', { bureau: estBureau }]}>
   {#if estBureau}
     <PanneauComparaison bind:sensComparaison bind:referentielSelectionne estBureau={true} bind:langueSelectionnee />
     {#if explications}

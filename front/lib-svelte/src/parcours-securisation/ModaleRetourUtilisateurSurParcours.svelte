@@ -118,8 +118,7 @@
         {/if}
 
         <fieldset
-          class="utilite"
-          class:erreur={erreurUtilité}
+          class={['utilite', { erreur: erreurUtilité }]}
           aria-describedby={erreurUtilité ? 'erreurs-avis-parcours' : undefined}
         >
           <legend>{questionUtilité}</legend>

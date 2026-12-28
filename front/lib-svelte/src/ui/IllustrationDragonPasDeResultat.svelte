@@ -6,7 +6,7 @@
   let { petit = false }: Props = $props();
 </script>
 
-<img src="/assets/images/illustration-dragon-aucun-resultat.svg" width="175" height="150" alt="" class:petit />
+<img src="/assets/images/illustration-dragon-aucun-resultat.svg" width="175" height="150" alt="" class={{ petit }} />
 
 <style lang="scss">
   .petit {

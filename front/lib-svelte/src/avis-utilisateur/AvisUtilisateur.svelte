@@ -136,7 +136,7 @@
             <Alerte type="erreur" taille="sm">Merci de compléter les champs avant d’envoyer votre avis.</Alerte>
           {/if}
           <div class="question">
-            <p class:erreur={erreurSatisfaction}>Le service MesServicesCyber répond-il à vos attentes&#8239;?</p>
+            <p class={{ erreur: erreurSatisfaction }}>Le service MesServicesCyber répond-il à vos attentes&#8239;?</p>
             <div class="satisfaction">
               <div class="niveaux-satisfaction">
                 {#each niveauxSatisfaction as niveau (niveau.valeur)}
@@ -153,7 +153,7 @@
             </div>
           </div>
           <div class="question">
-            <p class:erreur={erreurCommentaire}>Que pouvons-nous améliorer&#8239;?</p>
+            <p class={{ erreur: erreurCommentaire }}>Que pouvons-nous améliorer&#8239;?</p>
             <ZoneTexte bind:valeur={commentaire} enErreur={erreurCommentaire} />
           </div>
           <p class="mis-en-avant">

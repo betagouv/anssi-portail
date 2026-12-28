@@ -11,8 +11,8 @@
   let { légende, imbriqué = false, espacé = true, children }: Props = $props();
 </script>
 
-<fieldset class:imbrique={imbriqué} class:espace={espacé}>
-  <legend class:sr-only={imbriqué}>{légende}</legend>
+<fieldset class={{ imbrique: imbriqué, espace: espacé }}>
+  <legend class={{ 'sr-only': imbriqué }}>{légende}</legend>
   {@render children()}
 </fieldset>
 

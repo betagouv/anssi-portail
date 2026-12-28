@@ -21,7 +21,7 @@
     fill="none"
     role="img"
     aria-labelledby="title description"
-    class:animée
+    class={{ animée }}
   >
     <title id="title">Illustration interactive de maturité</title>
     <desc id="description">La plante grandit avec un léger rebond lorsque le pointeur la survole.</desc>

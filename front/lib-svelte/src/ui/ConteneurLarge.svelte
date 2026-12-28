@@ -9,7 +9,7 @@
   const { mode = 'STANDARD', children }: Props = $props();
 </script>
 
-<div class="dsfr-container" class:dsfr-container--fluid={mode === 'LARGE'}>
+<div class={['dsfr-container', { 'dsfr-container--fluid': mode === 'LARGE' }]}>
   {@render children()}
 </div>
 

@@ -69,7 +69,7 @@
     aideSaisie="ex&nbsp;: guide-pour-une-formation-sur-la-cybersecurite-des-systemes-industriels"
     autocomplete="off"
   />
-  <div class="liste-suggestions" class:visible={suggestionsVisibles}>
+  <div class={['liste-suggestions', { visible: suggestionsVisibles }]}>
     {#each suggestions as suggestion (suggestion)}
       <div
         class="option"

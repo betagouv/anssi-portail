@@ -10,7 +10,7 @@
   let { pleineLargeur = false, colonnesÉgales = false, children }: Props = $props();
 </script>
 
-<div class="rangee" class:pleine-largeur={pleineLargeur} class:colonnes-egales={colonnesÉgales}>
+<div class={['rangee', { 'pleine-largeur': pleineLargeur, 'colonnes-egales': colonnesÉgales }]}>
   {@render children()}
 </div>
 

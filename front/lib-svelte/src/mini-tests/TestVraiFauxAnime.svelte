@@ -13,13 +13,12 @@
 
 <div bind:this={conteneur}>
   <svg
-    class="cartes"
+    class={['cartes', { animée }]}
     viewBox="0 0 192 128"
     width="192"
     height="128"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    class:animée
   >
     <g class="piece p-false">
       <g transform="translate(34,37)">

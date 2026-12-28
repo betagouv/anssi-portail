@@ -26,7 +26,7 @@
 
 <div class="legende">
   {#each niveauxMaturite as niveau (niveau.id)}
-    <div class="ligne-legende ligne-legende-{niveau.id}" class:actif={actif === niveau.id}>
+    <div class={[`ligne-legende ligne-legende-${niveau.id}`, { actif: actif === niveau.id }]}>
       <span class="libelle">{niveau.label}</span>
     </div>
   {/each}

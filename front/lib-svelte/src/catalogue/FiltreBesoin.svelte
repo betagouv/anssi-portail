@@ -35,7 +35,7 @@
   ]);
 </script>
 
-<div class="conteneur-filtres" class:vertical>
+<div class={['conteneur-filtres', { vertical }]}>
   <FiltresCatalogue
     {filtres}
     legende="Filtrer par besoin"

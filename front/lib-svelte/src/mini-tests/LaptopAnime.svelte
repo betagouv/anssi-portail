@@ -21,7 +21,7 @@
     fill="none"
     role="img"
     aria-labelledby="reflexes-title reflexes-description"
-    class:animée
+    class={{ animée }}
   >
     <title id="reflexes-title">Pictogramme interactif des réflexes</title>
     <desc id="reflexes-description">

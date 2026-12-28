@@ -13,13 +13,12 @@
 
 <div bind:this={conteneur}>
   <svg
-    class="courriels"
+    class={['courriels', { animée }]}
     viewBox="0 0 192 128"
     width="192"
     height="128"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    class:animée
   >
     <g transform="translate(20.4076 -6)">
       <g transform="translate(0 45.8632)">

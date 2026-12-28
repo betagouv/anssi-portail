@@ -151,10 +151,14 @@
 <div class="conteneur-de-choix">
   <div
     use:glissementQuestion
-    class:en-glissement={glissementEnCours}
-    class:en-sortie={animationDeSortie}
-    class:sans-transition={repositionnementSansAnimation}
-    class="question"
+    class={[
+      'question',
+      {
+        'en-glissement': glissementEnCours,
+        'en-sortie': animationDeSortie,
+        'sans-transition': repositionnementSansAnimation,
+      },
+    ]}
     /* eslint-disable svelte/no-inline-styles */
     // Aucune erreur CSP en console d'où la désactivation
     style:--deplacement-x={`${déplacementX}px`}

@@ -22,7 +22,7 @@
   fill="none"
   role="img"
   aria-labelledby={`${id}-picto-title ${id}-picto-desc`}
-  class:animée
+  class={{ animée }}
 >
   <title id={`${id}-picto-title`}>Sensibilisation</title>
   <desc id={`${id}-picto-desc`}>

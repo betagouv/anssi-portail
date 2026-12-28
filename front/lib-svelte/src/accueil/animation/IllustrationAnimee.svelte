@@ -43,13 +43,13 @@
   });
 </script>
 
-<div bind:this={conteneur} class="illustration-animee" class:en-pause={figée} role="img" aria-label={étiquette}>
+<div bind:this={conteneur} class={['illustration-animee', { 'en-pause': figée }]} role="img" aria-label={étiquette}>
   {#if décor}
     <div class="decor">{@render décor(index, scènes.length)}</div>
   {/if}
   {#each scènes as scène, i (i)}
     {@const [Scène, props] = Array.isArray(scène) ? scène : [scène, {}]}
-    <div class="scene" class:active={i === index} class:gabarit={i === 0}>
+    <div class={['scene', { active: i === index, gabarit: i === 0 }]}>
       <Scène {...props} />
     </div>
   {/each}

@@ -35,7 +35,7 @@
   let origineComplète = $derived(campagne ? `${origine};${campagne}` : origine);
 </script>
 
-<div class="demande-diagnostic" class:autonome={mode === 'autonome'}>
+<div class={['demande-diagnostic', { autonome: mode === 'autonome' }]}>
   <div class="explications">
     <hgroup>
       <h2>{titre}</h2>

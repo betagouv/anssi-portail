@@ -21,7 +21,7 @@
   role={groupe ? 'group' : undefined}
   aria-labelledby={groupe ? idLibelle : undefined}
 >
-  <span id={idLibelle} class:requis>{libelle}</span>
+  <span id={idLibelle} class={{ requis }}>{libelle}</span>
   {#if sousTitre}<span class="sousTitre">{sousTitre}</span>{/if}
   <span class="contenu">
     {@render children?.()}

@@ -54,7 +54,7 @@
   const segmentsFilAriane = $derived(fabriqueFilAriane(propriétésFilAriane));
 </script>
 
-<div class="heros" class:pastel={theme === 'pastel'}>
+<div class={['heros', { pastel: theme === 'pastel' }]}>
   <BandeauPage
     {type}
     theme={theme === 'sombre' ? 'sombre' : 'clair'}

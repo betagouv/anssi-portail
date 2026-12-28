@@ -177,8 +177,8 @@
       <img src={rôle.image.src} alt={rôle.image.alt} />
       <h3 class="fr-h6">Sélectionnez le bon réflexe</h3>
     </div>
-    <div class="options" class:ordre-inverse={Math.random() < 0.5} role="radiogroup" aria-label="Réflexes proposés">
-      <label class:desactive={choixBonRéflexeDésactivé}>
+    <div class={['options', { 'ordre-inverse': Math.random() < 0.5 }]} role="radiogroup" aria-label="Réflexes proposés">
+      <label class={{ desactive: choixBonRéflexeDésactivé }}>
         <input
           type="radio"
           name="reflexe"
@@ -189,7 +189,7 @@
         />
         <span>{réflexe.proposition.bonRéflexe}</span>
       </label>
-      <label class:desactive={choixMauvaisRéflexeDésactivé}>
+      <label class={{ desactive: choixMauvaisRéflexeDésactivé }}>
         <input
           type="radio"
           name="reflexe"

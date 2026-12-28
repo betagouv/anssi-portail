@@ -21,7 +21,7 @@
 
 <svg
   bind:this={svgEl}
-  class:en-pause={enPause}
+  class={{ 'en-pause': enPause }}
   xmlns="http://www.w3.org/2000/svg"
   width="486"
   height="368"

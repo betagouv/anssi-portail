@@ -101,7 +101,7 @@
     aideSaisie="ex&nbsp;: 13261762000010, Agglomération de Mansart, Société Y"
     autocomplete="off"
   />
-  <div class="liste-suggestions" class:visible={suggestionsVisibles}>
+  <div class={['liste-suggestions', { visible: suggestionsVisibles }]}>
     {#each suggestions as suggestion (suggestion.siret)}
       <div
         class="option"
