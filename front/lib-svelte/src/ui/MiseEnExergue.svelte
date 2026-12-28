@@ -14,11 +14,14 @@
 
 {#if children}
   <DsfrHighlight size={taille}>
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="title">{@render titre?.()}</svelte:fragment>
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="text">{@render children()}</svelte:fragment>
   </DsfrHighlight>
 {:else}
   <DsfrHighlight text={texte} size={taille}>
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="title">{@render titre?.()}</svelte:fragment>
   </DsfrHighlight>
 {/if}

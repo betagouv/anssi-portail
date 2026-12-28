@@ -32,6 +32,7 @@
   text={texte}
   title={titre}
 >
+  <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
   <svelte:fragment slot="button">
     {#if bouton}
       {@render bouton()}

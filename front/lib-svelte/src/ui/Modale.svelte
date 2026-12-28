@@ -24,6 +24,7 @@
 {#if estOuverte}
   <DsfrModal title={titre} icon={icone} opened={estOuverte} footer={Boolean(actions)} onclose={ferme} {id}>
     {@render children()}
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="footer">
       {#if actions}
         <div class="actions">

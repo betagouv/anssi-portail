@@ -47,12 +47,15 @@
 
 {#if item.lienExterne}
   <BandeauPage {...propriétés}>
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="badgesgroup">
       {@render badge()}
     </svelte:fragment>
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="media">
       {@render illustration()}
     </svelte:fragment>
+    <!-- svelte-ignore slot_attribute_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <div slot="buttonsgroup">
       <Lien
         apparence="bouton"
@@ -68,9 +71,11 @@
   </BandeauPage>
 {:else}
   <BandeauPage {...propriétés}>
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="badgesgroup">
       {@render badge()}
     </svelte:fragment>
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="media">
       {@render illustration()}
     </svelte:fragment>

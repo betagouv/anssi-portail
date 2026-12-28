@@ -49,6 +49,7 @@
   status={enErreur ? 'error' : undefined}
 >
   {@render children?.()}
+  <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
   <svelte:fragment slot="hint">
     {#if astuce}
       {@render astuce()}

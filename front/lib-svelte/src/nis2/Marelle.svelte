@@ -53,8 +53,11 @@
 <Marelle titre="NIS&nbsp;2&nbsp;: Comment se lancer&#8239;?" baliseTitre="h2">
   {#each etapesMarelle as etape, index (index)}
     <Etape {index}>
+      <!-- svelte-ignore slot_attribute_deprecated (Le kit UI expose encore ce slot nommé.) -->
       <img slot="etape-illustration" src={etape.illustration.lien} alt={etape.illustration.alt} />
+      <!-- svelte-ignore slot_attribute_deprecated (Le kit UI expose encore ce slot nommé.) -->
       <h3 slot="etape-titre" class="fr-h4"><span class="sr-only">Étape {index + 1}&nbsp;: </span>{etape.titre}</h3>
+      <!-- svelte-ignore slot_attribute_deprecated (Le kit UI expose encore ce slot nommé.) -->
       <p slot="etape-description">
         {#if index === 2}
           Mettez en œuvre <Lien
@@ -66,6 +69,7 @@
           {etape.description}
         {/if}
       </p>
+      <!-- svelte-ignore slot_attribute_deprecated (Le kit UI expose encore ce slot nommé.) -->
       <div slot="etape-lien">
         <Lien libelle={etape.lien.texte} href={etape.lien.href} blank={etape.lien.target === '_blank'} />
       </div>

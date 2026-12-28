@@ -52,6 +52,7 @@
   dismissible={estRejetable}
   buttonCloseLabel={estRejetable ? 'Fermer cette alerte' : undefined}
 >
+  <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
   <svelte:fragment slot="description">
     {#if children}
       <p>{@render children()}</p>

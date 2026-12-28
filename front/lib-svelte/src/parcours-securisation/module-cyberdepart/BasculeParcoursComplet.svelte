@@ -23,6 +23,7 @@
   hasTitle
   hasButton
 >
+  <!-- svelte-ignore slot_attribute_deprecated (Le kit UI expose encore ce slot nommé.) -->
   <div slot="button">
     <Lien
       apparence="bouton"
