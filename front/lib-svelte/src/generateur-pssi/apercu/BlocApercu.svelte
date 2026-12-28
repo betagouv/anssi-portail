@@ -12,7 +12,7 @@
 
   const { bloc, plage, surChampÀCompléter }: Props = $props();
 
-  const partie = <T,>(éléments: T[]): T[] => (plage ? éléments.slice(plage.début, plage.fin) : éléments);
+  const partie = <T>(éléments: T[]): T[] => (plage ? éléments.slice(plage.début, plage.fin) : éléments);
 </script>
 
 {#snippet segments(liste: Segment[])}
