@@ -52,13 +52,6 @@
   $effect(() => {
     if (profilAppliqué || !$profilChargé) return;
     profilAppliqué = true;
-    const champs = préremplisDepuisProfil(état.données, $profilStore);
-    if (champs.length > 0) {
-      toasterStore.info(
-        'Informations préremplies',
-        'Le nom et le secteur de votre organisation viennent de votre profil. Vous pouvez les modifier.'
-      );
-    }
   });
 
   let minuteurSauvegarde: ReturnType<typeof setTimeout> | undefined;
