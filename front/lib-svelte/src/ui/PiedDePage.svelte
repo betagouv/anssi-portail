@@ -29,6 +29,7 @@
   partnerTitle=""
   bottomLinks={liensBas}
 >
+  <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
   <svelte:fragment slot="description">
     <p>
       MesServicesCyber est la plateforme pour faciliter l'accès de tous aux services et ressources de l'ANSSI et de ses

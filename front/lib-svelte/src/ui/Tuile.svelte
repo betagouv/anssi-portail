@@ -59,15 +59,19 @@
 <div class="tuile">
   {#if illustration && descriptionSnippet}
     <DsfrTile {...propriétés}>
+      <!-- svelte-ignore slot_attribute_deprecated (Le kit UI expose encore ce slot nommé.) -->
       <span slot="pictogram">{@render illustration()}</span>
+      <!-- svelte-ignore slot_attribute_deprecated (Le kit UI expose encore ce slot nommé.) -->
       <span slot="description">{@render descriptionSnippet()}</span>
     </DsfrTile>
   {:else if illustration}
     <DsfrTile {...propriétés}>
+      <!-- svelte-ignore slot_attribute_deprecated (Le kit UI expose encore ce slot nommé.) -->
       <span slot="pictogram">{@render illustration()}</span>
     </DsfrTile>
   {:else if descriptionSnippet}
     <DsfrTile {...propriétés}>
+      <!-- svelte-ignore slot_attribute_deprecated (Le kit UI expose encore ce slot nommé.) -->
       <span slot="description">{@render descriptionSnippet()}</span>
     </DsfrTile>
   {:else}

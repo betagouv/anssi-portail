@@ -67,21 +67,25 @@
     sansMention={cacheMentions}
     urlImage={illustrationSource}
   >
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="badgesgroup">
       {#if !cacheTags && tags}
         {@render tags()}
       {/if}
     </svelte:fragment>
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="buttonsgroup">
       {#if !cacheActions && actions}
         {@render actions()}
       {/if}
     </svelte:fragment>
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="mention">
       {#if !cacheMentions && children}
         {@render children()}
       {/if}
     </svelte:fragment>
+    <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
     <svelte:fragment slot="media">
       {#if !cacheIllustration}
         <picture class={['illustration', format === 'details' ? 'ombre' : '']}>

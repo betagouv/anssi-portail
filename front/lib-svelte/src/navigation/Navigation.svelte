@@ -85,6 +85,7 @@
 </script>
 
 <DsfrNavigation items={menu} id="barre-navigation" ariaLabel="Navigation principale">
+  <!-- svelte-ignore svelte_fragment_deprecated (Le kit UI expose encore ce slot nommé.) -->
   <svelte:fragment slot="afternavigation">
     {#if rendu.estBureau}
       <a href="/nis2" class="bouton-nis2">
