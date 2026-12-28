@@ -58,6 +58,7 @@
     {/snippet}
     {#snippet toolLinksSlot()}
       <ZoneIdentification />
+      <SuiteCyber sourceUtm="MesServicesCyber" />
     {/snippet}
     {#snippet modalToolLinks()}
       <LienObservatoire />
@@ -66,7 +67,6 @@
     {#snippet beforetoolslinks()}
       <div class="acces-rapides">
         <LienObservatoire />
-        <SuiteCyber sourceUtm="MesServicesCyber" />
       </div>
     {/snippet}
     {#snippet beforenavbarbuttons()}
