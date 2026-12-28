@@ -1,6 +1,6 @@
 <script lang="ts">
   import DsfrTabnav from '@lab-anssi/ui-kit/dsfr/DsfrTabnav.svelte';
-  import { onMount } from 'svelte';
+  import { tick } from 'svelte';
 
   import { extraisSegmentsDuFragment } from './fragmentDeNavigation.svelte';
 
@@ -22,12 +22,11 @@
     }
   };
 
-  onMount(() => {
-    changeLeLienCourant();
-    window.addEventListener('hashchange', changeLeLienCourant);
-    return () => window.removeEventListener('hashchange', changeLeLienCourant);
-  });
+  // L’hydratation commence sur l’onglet rendu par le serveur.
+  if (typeof window !== 'undefined') void tick().then(changeLeLienCourant);
 </script>
+
+<svelte:window onhashchange={changeLeLienCourant} />
 
 <DsfrTabnav
   centered={centré}
