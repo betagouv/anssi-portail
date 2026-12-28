@@ -69,95 +69,114 @@
 <p class="introduction">Définissez le périmètre de votre PSSI&nbsp;: entités, sites et activités à protéger.</p>
 
 <CarteFormulaire titre="Votre organisation">
-  <ChampTexte
-    id="nom-organisation"
-    nom="nom-organisation"
-    libelle="Nom de l’organisation"
-    bind:valeur={données.organisation.nom}
-  />
+  <div class="champs">
+    <ChampTexte
+      id="nom-organisation"
+      nom="nom-organisation"
+      libelle="Nom de l’organisation"
+      bind:valeur={données.organisation.nom}
+    />
 
-  <SelectionMultiple
-    id="secteurs-activite"
-    libelle="Secteurs d’activité"
-    aideSaisie="Sélectionner une ou plusieurs options"
-    options={optionsSecteurs}
-    bind:valeurs={données.organisation.secteurs}
-  />
-
-  {#key versionSélecteurRéglementations}
     <SelectionMultiple
-      id="reglementations"
-      libelle="Sélectionnez les réglementations applicables à votre organisation"
+      id="secteurs-activite"
+      libelle="Secteurs d’activité"
       aideSaisie="Sélectionner une ou plusieurs options"
-      options={optionsRéglementations}
-      bind:valeurs={() => valeursRéglementations, changeRéglementations}
+      options={optionsSecteurs}
+      bind:valeurs={données.organisation.secteurs}
     />
-  {/key}
 
-  <ChampAffichable
-    libelléBouton="Ajouter une réglementation spécifique"
-    déjàRenseigné={!!données.organisation.réglementations.autre}
-  >
-    <ChampTexteLong
-      id="reglementation-specifique"
-      libelle="Réglementation ou obligation spécifique"
-      sousTitre="Exigences contractuelles, normes sectorielles, exigences clients (ISO 27001, TISAX, PCI DSS…)"
-      lignes={2}
-      bind:valeur={données.organisation.réglementations.autre}
-    />
-  </ChampAffichable>
+    {#key versionSélecteurRéglementations}
+      <SelectionMultiple
+        id="reglementations"
+        libelle="Sélectionnez les réglementations applicables à votre organisation"
+        aideSaisie="Sélectionner une ou plusieurs options"
+        options={optionsRéglementations}
+        bind:valeurs={() => valeursRéglementations, changeRéglementations}
+      />
+    {/key}
+
+    <ChampAffichable
+      libelléBouton="Ajouter une réglementation spécifique"
+      déjàRenseigné={!!données.organisation.réglementations.autre}
+    >
+      <ChampTexteLong
+        id="reglementation-specifique"
+        libelle="Réglementation ou obligation spécifique"
+        sousTitre="Exigences contractuelles, normes sectorielles, exigences clients (ISO 27001, TISAX, PCI DSS…)"
+        lignes={2}
+        bind:valeur={données.organisation.réglementations.autre}
+      />
+    </ChampAffichable>
+  </div>
 </CarteFormulaire>
 
 <CarteFormulaire titre="Entités et activités couvertes">
-  <ChampTexteLong
-    id="entites-et-sites"
-    libelle="Entités et sites couverts"
-    sousTitre="Listez les entités et sites concernés, y compris le télétravail."
-    lignes={2}
-    bind:valeur={données.périmètre.entitésEtSites}
-  />
-
-  <div class="activités-critiques">
-    <div class="légende">
-      <p class="titre">Listez les activités critiques</p>
-      <p class="aide" id="aide-activites-critiques">
-        Retenez les activités dont l’arrêt aurait des conséquences graves pour votre organisation. Reprenez les
-        informations du fichier de la mesure
-        <Lien
-          href="https://messervices.cyber.gouv.fr/mesures/RECENSEMENT.1"
-          libelle="Lister les activités et les systèmes à protéger en priorité"
-          taille="sm"
-          blank
-        />.
-      </p>
-    </div>
+  <div class="champs">
     <ChampTexteLong
-      id="activites-critiques"
-      libelle="Listez les activités critiques"
-      libelleMasque
-      aideSaisie="Ex.&nbsp;: accueil des usagers, facturation, production"
-      lignes={5}
-      bind:valeur={données.périmètre.activitésCritiques}
-    />
-  </div>
-
-  <ChampAffichable
-    libelléBouton="Préciser ce qui est exclu du périmètre"
-    déjàRenseigné={!!données.périmètre.exclusions}
-  >
-    <ChampTexteLong
-      id="exclusions-perimetre"
-      libelle="Exclusions du périmètre"
-      sousTitre="Facultatif. Précisez ce qui n’est pas couvert et pourquoi."
+      id="entites-et-sites"
+      libelle="Entités et sites couverts"
+      sousTitre="Listez les entités et sites concernés, y compris le télétravail."
       lignes={2}
-      bind:valeur={données.périmètre.exclusions}
+      bind:valeur={données.périmètre.entitésEtSites}
     />
-  </ChampAffichable>
+
+    <div class="activités-critiques">
+      <div class="légende">
+        <p class="titre">Listez les activités critiques</p>
+        <p class="aide" id="aide-activites-critiques">
+          Retenez les activités dont l’arrêt aurait des conséquences graves pour votre organisation. Reprenez les
+          informations du fichier de la mesure
+          <Lien
+            href="https://messervices.cyber.gouv.fr/mesures/RECENSEMENT.1"
+            libelle="Lister les activités et les systèmes à protéger en priorité"
+            taille="sm"
+            blank
+          />.
+        </p>
+      </div>
+      <ChampTexteLong
+        id="activites-critiques"
+        libelle="Listez les activités critiques"
+        libelleMasque
+        aideSaisie="Ex.&nbsp;: accueil des usagers, facturation, production"
+        lignes={5}
+        bind:valeur={données.périmètre.activitésCritiques}
+      />
+    </div>
+
+    <ChampAffichable
+      libelléBouton="Préciser ce qui est exclu du périmètre"
+      déjàRenseigné={!!données.périmètre.exclusions}
+    >
+      <ChampTexteLong
+        id="exclusions-perimetre"
+        libelle="Exclusions du périmètre"
+        sousTitre="Facultatif. Précisez ce qui n’est pas couvert et pourquoi."
+        lignes={2}
+        bind:valeur={données.périmètre.exclusions}
+      />
+    </ChampAffichable>
+  </div>
 </CarteFormulaire>
 
 <style lang="scss">
   .introduction {
     margin: 0;
+  }
+
+  .champs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    > :global(.fr-select-group:not(:last-child)),
+    > :global(.fr-input-group:not(:last-child)) {
+      margin-bottom: 0;
+    }
+
+    > :global(.alignement-debut) {
+      align-self: flex-start;
+    }
   }
 
   .légende {
