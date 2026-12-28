@@ -38,7 +38,7 @@
   };
 </script>
 
-<div class="ajout-en-ligne alignement-debut" bind:this={conteneur}>
+<div class={['ajout-en-ligne', { 'alignement-debut': !affiché }]} bind:this={conteneur}>
   {#if affiché}
     <!-- svelte-ignore a11y_no_static_element_interactions -->
     <div class="saisie" onkeydown={surTouche}>
