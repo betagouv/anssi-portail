@@ -38,6 +38,7 @@
     bind:valeur={objectifs.stratégie}
   />
   <ListeCasesACocher
+    taille="sm"
     id="objectifs-strategiques"
     légende="Sélectionnez vos objectifs stratégiques en matière de sécurité numérique"
     aide="Ils traduisent les priorités retenues, en cohérence avec la stratégie globale de votre organisation. Ajoutez un objectif si nécessaire."

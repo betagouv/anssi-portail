@@ -60,6 +60,7 @@
           bind:valeur={gouvernance.dirigeant.responsabilités}
         />
         <ListeCasesACocher
+          taille="sm"
           id="engagements-dirigeant"
           légende="Sélectionnez les engagements du dirigeant"
           aide="Ajoutez un engagement si nécessaire."
