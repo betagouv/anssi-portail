@@ -171,7 +171,7 @@
     titre={decodeEntitesHtml(guide.nom)}
     description=""
     format="details"
-    propriétésFilAriane={!!$profilStore ? undefined : propriétésFilAriane}
+    {propriétésFilAriane}
     theme="clair"
     illustrationSource={guide.illustration.grande}
     cacheActions={guide.documents.length !== 1}
