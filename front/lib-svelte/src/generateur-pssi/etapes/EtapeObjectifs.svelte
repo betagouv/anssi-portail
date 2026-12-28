@@ -3,6 +3,7 @@
   import Bouton from '@ui/Bouton.svelte';
   import CaseACocher from '@ui/CaseACocher.svelte';
   import ChampTexte from '@ui/ChampTexte.svelte';
+  import { détecteMédia, requêteMédiaÀPartirDeSm } from '@utils/rendu.svelte';
 
   import ChampTexteLong from '../../ui/ChampTexteLong.svelte';
   import AjoutEnLigne from '../composants/AjoutEnLigne.svelte';
@@ -16,6 +17,7 @@
   };
 
   const { état }: Props = $props();
+  const àPartirDeSm = détecteMédia(requêteMédiaÀPartirDeSm);
 
   const { objectifs } = $derived(état.données);
 
@@ -89,29 +91,32 @@
         libelle={politique.intitulé || 'Nouvelle politique'}
         estOuvert={politique.id === idPolitiqueOuverte}
       >
-        <div class="contenu-accordeon">
-          <ChampTexte
-            id={`politique-personnalisee-${politique.id}-intitule`}
-            nom={`politique-personnalisee-${politique.id}-intitule`}
-            libelle="Intitulé de la politique"
-            aideSaisie="Ex.&nbsp;: Chiffrement des postes de travail"
-            bind:valeur={politique.intitulé}
-          />
-          <ChampTexteLong
-            id={`politique-personnalisee-${politique.id}-regles`}
-            libelle="Règles retenues"
-            sousTitre="Rédigez les règles que votre organisation s’engage à appliquer, une par ligne."
-            lignes={4}
-            bind:valeur={politique.règles}
-          />
-          <div class="alignement-debut">
+        <div class="politique-personnalisee">
+          <div class="suppression">
             <Bouton
-              type="tertiaire-sans-bordure"
-              taille="sm"
+              type="secondaire"
+              taille="md"
               libelle="Supprimer"
               titre={`Supprimer la politique\u00a0: ${politique.intitulé || 'Nouvelle politique'}`}
               icone="delete-bin-line"
+              iconeSeule={àPartirDeSm.correspond}
               surClic={() => état.retirePolitiquePersonnalisée(index)}
+            />
+          </div>
+          <div class="contenu-accordeon">
+            <ChampTexte
+              id={`politique-personnalisee-${politique.id}-intitule`}
+              nom={`politique-personnalisee-${politique.id}-intitule`}
+              libelle="Intitulé de la politique"
+              aideSaisie="Ex.&nbsp;: Chiffrement des postes de travail"
+              bind:valeur={politique.intitulé}
+            />
+            <ChampTexteLong
+              id={`politique-personnalisee-${politique.id}-regles`}
+              libelle="Règles retenues"
+              sousTitre="Rédigez les règles que votre organisation s’engage à appliquer, une par ligne."
+              lignes={4}
+              bind:valeur={politique.règles}
             />
           </div>
         </div>
@@ -129,6 +134,8 @@
 </CarteFormulaire>
 
 <style lang="scss">
+  @use '../../../../assets/styles/responsive.scss' as *;
+
   .introduction-carte {
     margin: 0;
   }
@@ -142,6 +149,28 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+  }
+
+  .politique-personnalisee {
+    display: grid;
+    grid-template-areas: 'suppression' 'champs';
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+
+    @include a-partir-de(sm) {
+      grid-template-areas: 'champs suppression';
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .contenu-accordeon {
+      grid-area: champs;
+    }
+  }
+
+  .suppression {
+    grid-area: suppression;
+    display: flex;
+    justify-content: flex-end;
   }
 
   .aide {

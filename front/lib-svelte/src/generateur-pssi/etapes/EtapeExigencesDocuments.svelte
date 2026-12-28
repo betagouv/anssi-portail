@@ -3,6 +3,7 @@
   import Bouton from '@ui/Bouton.svelte';
   import ChampTexte from '@ui/ChampTexte.svelte';
   import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
+  import { détecteMédia, requêteMédiaÀPartirDeSm } from '@utils/rendu.svelte';
 
   import ChampTexteLong from '../../ui/ChampTexteLong.svelte';
   import AjoutEnLigne from '../composants/AjoutEnLigne.svelte';
@@ -16,6 +17,7 @@
   };
 
   const { état }: Props = $props();
+  const àPartirDeSm = détecteMédia(requêteMédiaÀPartirDeSm);
 
   const { exigences, organisation } = $derived(état.données);
 
@@ -46,6 +48,17 @@
         estOuvert={document.id === idDocumentOuvert}
       >
         <div class="contenu-accordeon">
+          <div class="suppression">
+            <Bouton
+              type="secondaire"
+              taille="md"
+              libelle="Supprimer"
+              titre={`Supprimer le document\u00a0: ${document.intitulé}`}
+              icone="delete-bin-line"
+              iconeSeule={àPartirDeSm.correspond}
+              surClic={() => état.retireDocument(index)}
+            />
+          </div>
           <div class="trois-colonnes">
             <SelecteurSimple
               id={`document-${document.id}-statut`}
@@ -67,16 +80,6 @@
               libelle="Lien ou emplacement"
               aideSaisie="Ex.&nbsp;: intranet > Sécurité"
               bind:valeur={document.lien}
-            />
-          </div>
-          <div class="alignement-debut">
-            <Bouton
-              type="tertiaire-sans-bordure"
-              taille="sm"
-              libelle="Supprimer"
-              titre={`Supprimer le document\u00a0: ${document.intitulé}`}
-              icone="delete-bin-line"
-              surClic={() => état.retireDocument(index)}
             />
           </div>
         </div>
@@ -118,9 +121,25 @@
   }
 
   .contenu-accordeon {
+    display: grid;
+    grid-template-areas: 'suppression' 'champs';
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+
+    @include a-partir-de(sm) {
+      grid-template-areas: 'champs suppression';
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .trois-colonnes {
+      grid-area: champs;
+    }
+  }
+
+  .suppression {
+    grid-area: suppression;
     display: flex;
-    flex-direction: column;
-    gap: 16px;
+    justify-content: flex-end;
   }
 
   .trois-colonnes {
