@@ -180,6 +180,10 @@
       font-size: 0.75rem;
       line-height: 1.25rem;
       color: var(--text-mention-grey);
+
+      :global(a) {
+        font-size: 0.75rem;
+      }
     }
   }
 </style>
