@@ -2,6 +2,7 @@
   import { tick } from 'svelte';
 
   import { profilChargé, profilStore } from '@identification/profil.store';
+  import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import Etapier from '@ui/Etapier.svelte';
   import Heros from '@ui/Heros.svelte';
@@ -215,6 +216,10 @@
 
 <div class="page">
   <div class="dsfr-container">
+    <Alerte type="information" taille="sm" estRejetable>
+      Votre progression est enregistrée localement dans votre navigateur et aucune donnée sensible n’est sauvegardée sur
+      nos serveurs. Elle sera perdue si vous effacez les données de ce site.
+    </Alerte>
     <div class="disposition">
       <div class="formulaire">
         {#if !rendu.estBureau}
@@ -321,7 +326,13 @@
   @use '../../../assets/styles/responsive' as *;
 
   .page {
-    padding: 3rem 0 4.5rem;
+    padding-block: 2rem 3rem;
+
+    .dsfr-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
   }
 
   .disposition {
