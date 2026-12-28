@@ -9,7 +9,7 @@
 
 <svelte:head>
   {#if métadonnées}
-    {@const titre = titreAvecNomDuSite(métadonnées.titre)}
+    {const titre = $derived(titreAvecNomDuSite(métadonnées.titre))}
     <title>{titre}</title>
     {#if !métadonnées.pageIntrouvable}
       <link rel="canonical" href={métadonnées.url.href} />

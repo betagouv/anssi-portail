@@ -55,15 +55,15 @@
 <div class="radar">
   <svg id="radar" {viewBox} xmlns="http://www.w3.org/2000/svg">
     {#each new Array(6).fill(0).map((_, index) => index) as index (index)}
-      {@const theta = (index * 2 * Math.PI) / 6}
-      {@const coordonnees = polaireVersCartesien(tailleRadar, theta)}
+      {const theta = $derived((index * 2 * Math.PI) / 6)}
+      {const coordonnees = $derived(polaireVersCartesien(tailleRadar, theta))}
       <line x1="0" y1="0" x2={coordonnees.x} y2={coordonnees.y} stroke="#ddd" />
       {#each new Array(6).fill(0).map((_, index) => index) as index2 (index2)}
-        {@const theta = (index * 2 * Math.PI) / 6}
-        {@const thetaSuivant = ((index + 1) * 2 * Math.PI) / 6}
-        {@const decalage = (tailleRadar / 5) * index2}
-        {@const coordonneesActuelles = polaireVersCartesien(decalage, theta)}
-        {@const coordonneesSuivantes = polaireVersCartesien(decalage, thetaSuivant)}
+        {const theta = $derived((index * 2 * Math.PI) / 6)}
+        {const thetaSuivant = $derived(((index + 1) * 2 * Math.PI) / 6)}
+        {const decalage = $derived((tailleRadar / 5) * index2)}
+        {const coordonneesActuelles = $derived(polaireVersCartesien(decalage, theta))}
+        {const coordonneesSuivantes = $derived(polaireVersCartesien(decalage, thetaSuivant))}
         <line
           x1={coordonneesActuelles.x}
           y1={coordonneesActuelles.y}
@@ -75,7 +75,7 @@
     {/each}
 
     {#each series as serie (serie.id)}
-      {@const pointsDuPolygone = pointsDuPolygoneDeLaSerie(serie)}
+      {const pointsDuPolygone = $derived(pointsDuPolygoneDeLaSerie(serie))}
       <path
         class="serie"
         fill="none"
@@ -97,8 +97,8 @@
 
     {#each new Array(6).fill(0).map((_, index) => index) as index (index)}
       {#if index !== 0}
-        {@const r = (tailleRadar / 5) * index}
-        {@const y = -r * Math.cos(-Math.PI / 6)}
+        {const r = $derived((tailleRadar / 5) * index)}
+        {const y = $derived(-r * Math.cos(-Math.PI / 6))}
         <text
           x="0"
           {y}
@@ -116,7 +116,7 @@
     {/each}
 
     {#each rubriques as rubrique, index (rubrique.id)}
-      {@const coordonnees = polaireVersCartesien(tailleRadar * coefDistanceLibelle, (index * 2 * Math.PI) / 6)}
+      {const coordonnees = $derived(polaireVersCartesien(tailleRadar * coefDistanceLibelle, (index * 2 * Math.PI) / 6))}
       {#if affichageReduit && estPetitEcran}
         <text
           x={coordonnees.x}

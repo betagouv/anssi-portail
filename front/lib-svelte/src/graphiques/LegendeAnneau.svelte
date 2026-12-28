@@ -14,7 +14,7 @@
 
 <div class="legende" role="list">
   {#each pourcentages as pourcentage, index (index)}
-    {@const element = serie[index]}
+    {const element = $derived(serie[index])}
     <LegendeLigne
       actif={actif === element.libelle}
       {index}

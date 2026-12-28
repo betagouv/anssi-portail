@@ -25,7 +25,7 @@
   introduction="La sécurisation et l’homologation des systèmes d’information dans le secteur public."
 >
   {#if données}
-    {@const { services, mesuresFaites, homologations } = données}
+    {const { services, mesuresFaites, homologations } = $derived(données)}
     <Rangee>
       <ChiffreCle
         niveauTitre={3}

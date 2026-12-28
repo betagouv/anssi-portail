@@ -80,7 +80,7 @@
   <div class="decor"><Decor /></div>
 
   {#each cartes as { composant: Carte, niveau }, i (i)}
-    {@const position = positionDe(i)}
+    {const position = $derived(positionDe(i))}
     <div class={['carte', { sortie: i === sortante, saut: i === sautante }]} data-position={position} title={niveau}>
       <Carte />
     </div>

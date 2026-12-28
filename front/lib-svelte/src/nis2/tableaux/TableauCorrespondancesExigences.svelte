@@ -71,22 +71,22 @@
 </script>
 
 {#snippet colonneSourceNIS2(exigenceSource: Exigence)}
-  {@const exigence = exigenceSource as ExigenceNis2}
+  {const exigence = $derived(exigenceSource as ExigenceNis2)}
   <CelluleExigenceNis2 {exigence} />
 {/snippet}
 
 {#snippet colonneSourceISO(exigenceSource: Exigence)}
-  {@const exigence = exigenceSource as ExigenceISO}
+  {const exigence = $derived(exigenceSource as ExigenceISO)}
   <CelluleExigenceISO {exigence} />
 {/snippet}
 
 {#snippet colonneSourceAE(exigenceSource: Exigence)}
-  {@const exigence = exigenceSource as ExigenceAE}
+  {const exigence = $derived(exigenceSource as ExigenceAE)}
   <CelluleExigenceAE {exigence} />
 {/snippet}
 
 {#snippet colonneSourceCyFun23(exigenceSource: Exigence)}
-  {@const exigence = exigenceSource as ExigenceCyFun23}
+  {const exigence = $derived(exigenceSource as ExigenceCyFun23)}
   <CelluleExigenceCyFun23 {exigence} />
 {/snippet}
 

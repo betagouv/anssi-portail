@@ -22,8 +22,8 @@
   <p class="texte-article-lg">bonnes réponses</p>
   <div class="coches">
     {#each réponses as réponse, index (index)}
-      {@const src = sourceIllustration(réponse)}
-      {@const alt = commentaireIllustration(réponse, index + 1)}
+      {const src = $derived(sourceIllustration(réponse))}
+      {const alt = $derived(commentaireIllustration(réponse, index + 1))}
       <img {src} {alt} />
     {/each}
   </div>
