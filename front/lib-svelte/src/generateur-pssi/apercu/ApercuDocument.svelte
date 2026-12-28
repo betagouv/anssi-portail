@@ -178,7 +178,9 @@
   }
 
   .mesure {
+    height: 0;
     left: -200vw;
+    overflow: hidden;
     pointer-events: none;
     position: absolute;
     top: 0;
