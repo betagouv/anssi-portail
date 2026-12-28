@@ -62,8 +62,8 @@
       {const sélection = $derived(objectifs.politiques[politique.id])}
       <Accordeon id={`politique-${politique.id}`} libelle={politique.titre} estOuvert={indexPolitique === 0}>
         <div class="contenu-accordeon">
-          <p class="aide">{politique.aide}</p>
           <fieldset>
+            <p class="aide texte-mention-xs">{politique.aide}</p>
             <legend>Règles retenues</legend>
             {#each politique.règles as règle, indexRègle (indexRègle)}
               <CaseACocher
@@ -173,10 +173,8 @@
     justify-content: flex-end;
   }
 
-  .aide {
+  .texte-mention-xs {
     margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.5rem;
   }
 
   fieldset {
