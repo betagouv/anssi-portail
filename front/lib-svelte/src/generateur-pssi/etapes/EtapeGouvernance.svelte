@@ -173,6 +173,13 @@
 
     .champs {
       grid-area: champs;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      > :global(.fr-input-group:not(:last-child)) {
+        margin-bottom: 0;
+      }
     }
   }
 

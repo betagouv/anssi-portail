@@ -108,6 +108,11 @@
 <style lang="scss">
   @use '../../../../assets/styles/responsive.scss' as *;
 
+  :global(#input-group-diffusion-destinataires),
+  :global(#input-group-diffusion-moyens) {
+    margin-bottom: 0;
+  }
+
   .introduction,
   .introduction-carte {
     margin: 0;
