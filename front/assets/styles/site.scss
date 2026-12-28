@@ -8,6 +8,7 @@
 @include conteneurs-dsfr();
 @include titres-dsfr();
 @include textes-dsfr();
+@include erreur-champ-saisie();
 
 :root {
   --noir: #0d0c21;
@@ -98,8 +99,6 @@ a:where(:not(.fr-link, .fr-btn, .fr-connect, .fr-tabnav__link, .fr-footer a, .su
   width: 100%;
   max-width: var(--largeur-max-contenu);
 }
-
-@include erreur-champ-saisie();
 
 code {
   background: rgba(0, 0, 0, 0.1);
