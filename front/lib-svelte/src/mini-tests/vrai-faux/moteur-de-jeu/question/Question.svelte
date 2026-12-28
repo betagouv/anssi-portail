@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { Action } from 'svelte/action';
+  import type { Attachment } from 'svelte/attachments';
 
   import Tag from '@ui/Tag.svelte';
   import { détecteRendu } from '@utils/rendu.svelte';
@@ -128,29 +128,27 @@
     if (event.pointerId === pointeurActif) réinitialiseQuestion();
   };
 
-  const glissementQuestion: Action<HTMLDivElement> = (element) => {
+  const glissementQuestion: Attachment<HTMLDivElement> = (element) => {
     réfQuestion = element;
     element.addEventListener('pointerdown', commenceGlissement);
     element.addEventListener('pointermove', glisseQuestion);
     element.addEventListener('pointerup', termineGlissement);
     element.addEventListener('pointercancel', annuleGlissement);
 
-    return {
-      destroy() {
-        window.clearTimeout(délaiRéinitialisation);
-        window.cancelAnimationFrame(cadreRéapparition ?? 0);
-        element.removeEventListener('pointerdown', commenceGlissement);
-        element.removeEventListener('pointermove', glisseQuestion);
-        element.removeEventListener('pointerup', termineGlissement);
-        element.removeEventListener('pointercancel', annuleGlissement);
-      },
+    return () => {
+      window.clearTimeout(délaiRéinitialisation);
+      window.cancelAnimationFrame(cadreRéapparition ?? 0);
+      element.removeEventListener('pointerdown', commenceGlissement);
+      element.removeEventListener('pointermove', glisseQuestion);
+      element.removeEventListener('pointerup', termineGlissement);
+      element.removeEventListener('pointercancel', annuleGlissement);
     };
   };
 </script>
 
 <div class="conteneur-de-choix">
   <div
-    use:glissementQuestion
+    {@attach glissementQuestion}
     class={[
       'question',
       {

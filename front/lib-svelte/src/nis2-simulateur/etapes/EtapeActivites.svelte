@@ -101,10 +101,10 @@
             {#if avecDescription}
               <span
                 class="icone-activite"
-                use:clic={() => {
+                {@attach clic(() => {
                   if (descriptionsVisibles.has(activite)) descriptionsVisibles.delete(activite);
                   else descriptionsVisibles.add(activite);
-                }}
+                })}
               >
                 <Icone nom="information-line" taille="sm" />
               </span>

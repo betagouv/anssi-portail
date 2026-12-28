@@ -17,7 +17,7 @@
   const { libelle, niveauTitre = 3, id = idParDéfaut, onclick = () => {}, estOuvert, children }: Props = $props();
 </script>
 
-<div use:clic={onclick}>
+<div {@attach clic(onclick)}>
   <DsfrAccordion {id} titleMarkupLevel={niveauTitre} label={libelle} isExpanded={estOuvert}>
     {@render children?.()}
   </DsfrAccordion>

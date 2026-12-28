@@ -63,9 +63,9 @@
         class="option"
         role="button"
         tabindex="0"
-        use:clic={() => {
+        {@attach clic(() => {
           choisisDepartement(suggestion);
-        }}
+        })}
       >
         <div>{suggestion.nom} ({suggestion.code})</div>
       </div>

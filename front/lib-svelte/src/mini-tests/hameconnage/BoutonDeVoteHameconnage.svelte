@@ -16,7 +16,7 @@
 </script>
 
 <button
-  use:clic={surVote}
+  {@attach clic(surVote)}
   class={{ 'vote-hameconnage': réponse === 'Hameçonnage', 'vote-legitime': réponse === 'Légitime' }}
 >
   <Icone nom={icône} taille="lg" />

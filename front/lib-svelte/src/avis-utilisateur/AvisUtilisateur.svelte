@@ -116,13 +116,13 @@
 
 {#if encartOuvert}
   <div class="avis-utilisateur-cta" transition:fly={{ duration: 1000, x: 140, opacity: 1 }}>
-    <button class="zone-cliquable" use:clic={surCliqueCTA} tabindex={null}>
+    <button class="zone-cliquable" {@attach clic(surCliqueCTA)} tabindex={null}>
       <div class="illustration">
         <img src="/assets/images/dragon-coeur.svg" width="98" height="113" alt="" />
       </div>
       <p class="texte">Votre avis<br /> nous intéresse&#8239;!</p>
     </button>
-    <button use:clic={surFermetureCTA} tabindex={null} aria-label="Fermer" class="fermer">
+    <button {@attach clic(surFermetureCTA)} tabindex={null} aria-label="Fermer" class="fermer">
       <Icone nom="close-line" taille="sm" />
     </button>
   </div>

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { Action } from 'svelte/action';
+  import { untrack } from 'svelte';
+  import type { Attachment } from 'svelte/attachments';
   import { prefersReducedMotion } from 'svelte/motion';
   import { fly } from 'svelte/transition';
 
@@ -64,8 +65,8 @@
   const choixMauvaisRéflexeDésactivé = $derived(['bon', 'temps écoulé'].includes(statutRéflexe));
   const mouvementRéduit = $derived(prefersReducedMotion.current);
 
-  const machineÀÉcrire: Action<HTMLElement> = (nœud) => {
-    if (mouvementRéduit) return;
+  const machineÀÉcrire: Attachment<HTMLElement> = (nœud) => {
+    if (untrack(() => mouvementRéduit)) return;
     animationTexteEnCours = true;
 
     const éléments = nœud.querySelectorAll('*');
@@ -117,15 +118,17 @@
         indexNœud++;
         indexCaractère = 0;
       }
-      setTimeout(tic, vitesseDÉcriture);
+      tempsÉcoulé = setTimeout(tic, vitesseDÉcriture);
     };
 
-    const tempsÉcoulé = setTimeout(tic, vitesseDÉcriture);
+    // L'accélération modifie les prochaines frappes sans relancer l'animation.
+    let tempsÉcoulé = setTimeout(
+      tic,
+      untrack(() => vitesseDÉcriture)
+    );
 
-    return {
-      destroy() {
-        clearTimeout(tempsÉcoulé);
-      },
+    return () => {
+      clearTimeout(tempsÉcoulé);
     };
   };
 
@@ -155,8 +158,8 @@
   {#key évènement}
     <div
       class="texte-evenement fr-text--md"
-      use:machineÀÉcrire
-      use:clic={accélèreMachineÀÉcrire}
+      {@attach machineÀÉcrire}
+      {@attach clic(accélèreMachineÀÉcrire)}
       bind:this={divTexteÉvènement}
     >
       {#each évènement.contexte as élément (élément)}
@@ -185,7 +188,7 @@
           value="bon"
           bind:group={statutRéflexe}
           disabled={choixBonRéflexeDésactivé}
-          use:clic={termineSélection(surBonRéflexe)}
+          {@attach clic(termineSélection(surBonRéflexe))}
         />
         <span>{réflexe.proposition.bonRéflexe}</span>
       </label>
@@ -196,7 +199,7 @@
           value="mauvais"
           bind:group={statutRéflexe}
           disabled={choixMauvaisRéflexeDésactivé}
-          use:clic={termineSélection(surMauvaisRéflexe)}
+          {@attach clic(termineSélection(surMauvaisRéflexe))}
         />
         <span>{réflexe.proposition.mauvaisRéflexe}</span>
       </label>

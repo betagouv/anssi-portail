@@ -75,9 +75,9 @@
         class="option"
         role="button"
         tabindex="0"
-        use:clic={() => {
+        {@attach clic(() => {
           choisisIdentifiant(suggestion);
-        }}
+        })}
       >
         <div>{suggestion}</div>
       </div>

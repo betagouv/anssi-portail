@@ -107,9 +107,9 @@
         class="option"
         role="button"
         tabindex="0"
-        use:clic={() => {
+        {@attach clic(() => {
           choisisOrganisation(suggestion);
-        }}
+        })}
       >
         <div>{suggestion.label}</div>
       </div>
@@ -121,7 +121,7 @@
     bind:value={saisie}
     class="valeur-cache"
     required
-    use:validationChamp={'Ce champ est obligatoire. Veuillez sélectionner une entrée.'}
+    {@attach validationChamp('Ce champ est obligatoire. Veuillez sélectionner une entrée.')}
   />
 </div>
 
