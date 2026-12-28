@@ -48,7 +48,7 @@
     <div class="decor">{@render décor(index, scènes.length)}</div>
   {/if}
   {#each scènes as scène, i (i)}
-    {@const [Scène, props] = Array.isArray(scène) ? scène : [scène, {}]}
+    {const [Scène, props] = $derived(Array.isArray(scène) ? scène : [scène, {}])}
     <div class={['scene', { active: i === index, gabarit: i === 0 }]}>
       <Scène {...props} />
     </div>

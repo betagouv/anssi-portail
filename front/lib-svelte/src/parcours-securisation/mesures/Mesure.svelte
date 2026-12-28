@@ -73,7 +73,7 @@
   <div class="dsfr-container">Chargement...</div>
 {:then}
   {#if mesure}
-    {@const mesureAffichée = mesure}
+    {const mesureAffichée = $derived(mesure)}
     <Heros
       {description}
       illustrationSource="/assets/images/parcours-securisation/mesure-{mesure.id}.avif"

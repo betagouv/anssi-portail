@@ -121,7 +121,7 @@
   <div class="dsfr-container">
     <div class="blocs-contenu">
       {#each contenus as contenu, index (contenu.titre)}
-        {@const Illustration = contenu.illustration}
+        {const Illustration = $derived(contenu.illustration)}
         <BlocContenuLanding
           titre={contenu.titre}
           description={contenu.description}

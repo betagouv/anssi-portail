@@ -10,7 +10,7 @@
 
 <span class={['machine-a-ecrire', { 'en-pause': enPause }]}>
   {#each lettres as lettre, i (`${texte}-${i}`)}
-    {@const estDernièreLettre = i === lettres.length - 1}
+    {const estDernièreLettre = $derived(i === lettres.length - 1)}
     <span aria-hidden="true" class={['lettre', { curseur: estDernièreLettre }]}>
       {lettre}
     </span>

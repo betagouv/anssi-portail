@@ -56,7 +56,7 @@
 
   <div class="accordeons">
     {#each politiquesSécurité as politique, indexPolitique (politique.id)}
-      {@const sélection = objectifs.politiques[politique.id]}
+      {const sélection = $derived(objectifs.politiques[politique.id])}
       <Accordeon id={`politique-${politique.id}`} libelle={politique.titre} estOuvert={indexPolitique === 0}>
         <div class="contenu-accordeon">
           <p class="aide">{politique.aide}</p>

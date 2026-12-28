@@ -61,7 +61,7 @@
     <div class="avancement-par-module">
       <p class="texte-mention-xs">PROGRESSION PAR MODULE</p>
       {#each modules as module (module.id)}
-        {@const mesuresPriseEnCompteParModule = module.mesures.filter((m) => m.estPriseEnCompte).length}
+        {const mesuresPriseEnCompteParModule = $derived(module.mesures.filter((m) => m.estPriseEnCompte).length)}
         <div class="detail-module">
           <p class="texte-detail-sm">{module.nom}</p>
           <div class="progression-visuelle">

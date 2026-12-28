@@ -34,7 +34,7 @@
 
 <div class="accordeon">
   {#each niveauxMaturite as niveau (niveau.id)}
-    {@const libelle = `${niveau.label}${actif === niveau.id ? ' (votre niveau)' : ''}`}
+    {const libelle = $derived(`${niveau.label}${actif === niveau.id ? ' (votre niveau)' : ''}`)}
     <Accordeon {libelle}>
       <ol>
         {#each rubriquesTrieesParLettre as rubrique (rubrique.id)}

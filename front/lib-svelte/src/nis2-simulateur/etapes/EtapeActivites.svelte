@@ -87,7 +87,7 @@
     <div>
       <p><b>{libelleSecteurOuSousSecteur(s)}</b></p>
       {#each activitesParSecteurEtSousSecteur[s] as activite (activite)}
-        {@const avecDescription = listeDescriptionsActivites[activite].length > 0}
+        {const avecDescription = $derived(listeDescriptionsActivites[activite].length > 0)}
 
         <div class="ligne-activite">
           <div class="etage-checkbox">

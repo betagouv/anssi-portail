@@ -38,7 +38,7 @@
     <meta property="og:url" content={urlCanonique} />
   {/if}
   {#each Object.entries(variantesLinguistiques ?? {}) as [langue, chemin] (langue)}
-    {@const href = urlAbsolue(chemin, contexte?.url ?? location)}
+    {const href = $derived(urlAbsolue(chemin, contexte?.url ?? location))}
     {#if href}
       <link rel="alternate" hreflang={langue} {href} />
     {/if}

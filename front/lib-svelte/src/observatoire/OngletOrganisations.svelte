@@ -36,14 +36,14 @@
     Vous consultez&nbsp;: <strong>{résuméDesFiltres(filtres, référentiels)}</strong>
   </p>
   {#if données}
-    {@const {
+    {const {
       testsMaturité,
       testsSensibilisation,
       démarchesInitiées,
       diagnosticsCyberdépart,
       cyberdépartsValidés,
       complétions,
-    } = données}
+    } = $derived(données)}
     <SousSection
       titre="Baromètre de la maturité cyber"
       description="Répartition de la maturité cyber des organisations sur l’ensemble des tests de maturité réalisés."
@@ -63,7 +63,7 @@
             date={testsMaturité.date}
           />
         {:else}
-          {@const niveaux = testsMaturité.parNiveau}
+          {const niveaux = $derived(testsMaturité.parNiveau)}
           <ChiffreCle
             id="tests-maturite-realises"
             titre="Tests de maturité réalisés"
