@@ -14,7 +14,6 @@ import { AdaptateurEnvironnement } from '../adaptateurEnvironnement.js';
 import { ChargeurArticle } from './chargementProprietes/chargeurArticle.js';
 import { ChargeurContacts } from './chargementProprietes/chargeurContacts.js';
 import { ChargeurDeProps } from './chargementProprietes/chargeurDeProps.js';
-import { ChargeurEnteteSite } from './chargementProprietes/chargeurEnteteSite.js';
 import { ChargeurExigences } from './chargementProprietes/chargeurExigences.js';
 import { ChargeurFilAriane } from './chargementProprietes/chargeurFilAriane.js';
 import { ChargeurFinancements } from './chargementProprietes/chargeurFinancements.js';
@@ -126,7 +125,10 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
   }
 
   private async chargeProps(dom: JSDOM, routeDemandée: string) {
-    let props: Record<string, unknown> = {};
+    const entête = dom.window.document.getElementById('entete-site');
+    let props: Record<string, unknown> = {
+      ...(entête && { sansMenu: entête.hasAttribute('data-sans-menu') }),
+    };
     for (const chargeur of this.chargeursDeProps) {
       const partiel = await chargeur.charge(dom, routeDemandée);
       if (partiel) props = { ...props, ...partiel };
@@ -189,7 +191,6 @@ export const fabriqueAdaptateurEnrichissement = async (
     new ChargeurArticle(résolveurDePage, entrepôtArticle),
     new ChargeurItemCyber(résolveurDePage),
     new ChargeurFilAriane(),
-    new ChargeurEnteteSite(),
   ];
 
   return new AdaptateurEnrichissementSvelte(

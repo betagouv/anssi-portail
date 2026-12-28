@@ -86,6 +86,23 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     expect(rapporteur.erreur).toHaveBeenCalledOnce();
   });
 
+  it.each([
+    ['<div id="entete-site"></div>', 'false'],
+    ['<div id="entete-site" data-sans-menu></div>', 'true'],
+    ['<div id="accueil"></div>', 'undefined'],
+  ])('transmet sansMenu pour le HTML %s', async (html, attendu) => {
+    const composant = compile('<script>const props = $props();</script>{String(props.sansMenu)}', {
+      generate: 'server',
+    }).js.code.replace(/from '(svelte[^']*)'/g, (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom)));
+    vi.spyOn(fauxFournisseurDeChemin.front, 'composantSvelteCompilé').mockReturnValue(
+      'data:text/javascript,' + encodeURIComponent(composant)
+    );
+
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, '/');
+
+    expect(new JSDOM(rendu).window.document.body.textContent).toBe(attendu);
+  });
+
   it('transmet au navigateur les mêmes props que celles du rendu serveur', async () => {
     await entrepôtGuide.ajoute(guideDevsecops());
     const chargeur = new ChargeurRessourcesCyber(entrepôtItemsCyber, entrepôtGuide, fauxAdaptateurEnvironnement);
