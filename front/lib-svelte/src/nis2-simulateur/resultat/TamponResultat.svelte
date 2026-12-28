@@ -13,7 +13,7 @@
   let { resultat }: Props = $props();
 </script>
 
-<div class="tampon" class:eligible={resultat.regulation === 'Regule'}>
+<div class={['tampon', { eligible: resultat.regulation === 'Regule' }]}>
   <h2 class="resume fr-h4">
     {@html aseptiseHtml(titres[resultat.regulation][resultat.typeEntite])}
   </h2>

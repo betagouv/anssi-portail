@@ -49,9 +49,13 @@
 
 <div
   bind:this={conteneur}
-  class={['dsfr-container', 'conteneur', variante, className]}
-  class:avecMentionAdditionnelle={!!mentionAdditionnelle}
-  class:avecFilAriane={!!segmentsFilAriane?.length}
+  class={[
+    'dsfr-container',
+    'conteneur',
+    variante,
+    className,
+    { avecMentionAdditionnelle: !!mentionAdditionnelle, avecFilAriane: !!segmentsFilAriane?.length },
+  ]}
 >
   {#if segmentsFilAriane?.length}
     <FilAriane segments={segmentsFilAriane} />

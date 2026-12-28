@@ -21,7 +21,7 @@
     fill="none"
     role="img"
     aria-labelledby="cyber-title cyber-description"
-    class:animée
+    class={{ animée }}
   >
     <title id="cyber-title">Illustration interactive des cyberattaques</title>
     <desc id="cyber-description">Les symboles grandissent et le gradient tourne pendant le survol.</desc>

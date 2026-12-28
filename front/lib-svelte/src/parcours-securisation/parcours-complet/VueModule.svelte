@@ -37,7 +37,7 @@
 
 <div class="grille">
   {#each modules as module, index (module.titre)}
-    <div class="carte" class:mise-en-avant={index === 0}>
+    <div class={['carte', { 'mise-en-avant': index === 0 }]}>
       <p class="texte-standard-md">Notre sélection pour vous lancer</p>
       {#snippet badgesEnTête()}
         <Badge accent="green-emeraude" icone="checkbox-circle-fill" libellé="Terminé" taille="md"></Badge>

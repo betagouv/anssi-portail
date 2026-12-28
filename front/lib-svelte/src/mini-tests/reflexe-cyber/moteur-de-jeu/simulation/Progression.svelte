@@ -13,9 +13,8 @@
 >
   {#each Array(nombreÉvènementsTotaux) as _, index (index)}
     <span
-      class:active={index < numéroÉvènementCourant}
+      class={{ active: index < numéroÉvènementCourant, courant: index + 1 === numéroÉvènementCourant }}
       aria-hidden="true"
-      class:courant={index + 1 === numéroÉvènementCourant}
     ></span>
   {/each}
 </div>

@@ -38,8 +38,7 @@
 </script>
 
 <article
-  class={niveau}
-  class:avecOmbre
+  class={[niveau, { avecOmbre }]}
   transition:transitionConditionnelle|global={{
     fonction: glisse,
     depuis: 'right',

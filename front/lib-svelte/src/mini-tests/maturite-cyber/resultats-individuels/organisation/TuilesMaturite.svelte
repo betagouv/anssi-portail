@@ -54,8 +54,7 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (Permet de faire défiler la région au clavier.) -->
 <div
-  class="tuiles-niveau"
-  class:glissement-en-cours={!!glissement}
+  class={['tuiles-niveau', { 'glissement-en-cours': !!glissement }]}
   role="region"
   aria-label="Niveaux de maturité"
   tabindex="0"
@@ -68,10 +67,14 @@
 >
   {#each niveauxMaturite as niveau, index (index)}
     <div
-      class="tuile-niveau"
-      class:actif={index < indexNiveauCourant}
-      class:courant={index === indexNiveauCourant}
-      class:inactif={index > indexNiveauCourant}
+      class={[
+        'tuile-niveau',
+        {
+          actif: index < indexNiveauCourant,
+          courant: index === indexNiveauCourant,
+          inactif: index > indexNiveauCourant,
+        },
+      ]}
     >
       <span>{`${niveau.label} (${index + 1}/5)`}</span>
       <img

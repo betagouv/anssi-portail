@@ -63,7 +63,7 @@
       {@render vignetteFixe()}
     {:then VignetteAnimée}
       {#if VignetteAnimée}
-        <div class="image" class:horizontal>
+        <div class={['image', { horizontal }]}>
           <VignetteAnimée {survol} />
         </div>
       {:else}

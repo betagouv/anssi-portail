@@ -205,8 +205,7 @@
         <span class="icone"><Icone nom="error-warning-line" taille="lg" /></span>
         {#key nombreActualisationsBlocage}
           <strong
-            class="fr-h4"
-            class:valeur-actualisee={nombreActualisationsBlocage > 0 && !prefersReducedMotion.current}
+            class={['fr-h4', { 'valeur-actualisee': nombreActualisationsBlocage > 0 && !prefersReducedMotion.current }]}
           >
             {Math.round(valeurBlocage.current)}
           </strong>

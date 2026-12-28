@@ -85,7 +85,7 @@
       tabindex="-1"
     >
       {#each rôles as rôle (rôle.id)}
-        <label class="carte-role" class:selectionnee={rôleSélectionné === rôle.id} data-carte-role>
+        <label class={['carte-role', { selectionnee: rôleSélectionné === rôle.id }]} data-carte-role>
           <span class="media" aria-hidden="true">
             <img src={rôle.image.src} alt={rôle.image.alt} />
           </span>

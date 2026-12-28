@@ -82,7 +82,7 @@
 {/if}
 
 {#if mode === 'autonome' || lienActif === '#votre-organisation'}
-  <div class:conteneur-resultat={mode !== 'autonome'}>
+  <div class={{ 'conteneur-resultat': mode !== 'autonome' }}>
     <ResultatsMonOrganisation {dateRealisation} {idNiveau} {mode} {urlBase} />
   </div>
 {:else if lienActif === '#historique' && $profilStore}

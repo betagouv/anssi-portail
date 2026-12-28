@@ -17,14 +17,14 @@
 
 <button
   use:clic={surVote}
-  class:vote-hameconnage={réponse === 'Hameçonnage'}
-  class:vote-legitime={réponse === 'Légitime'}
+  class={{ 'vote-hameconnage': réponse === 'Hameçonnage', 'vote-legitime': réponse === 'Légitime' }}
 >
   <Icone nom={icône} taille="lg" />
   <p
-    class="texte-standard-md"
-    class:vote-hameconnage={réponse === 'Hameçonnage'}
-    class:vote-legitime={réponse === 'Légitime'}
+    class={[
+      'texte-standard-md',
+      { 'vote-hameconnage': réponse === 'Hameçonnage', 'vote-legitime': réponse === 'Légitime' },
+    ]}
   >
     {libellé}
   </p>

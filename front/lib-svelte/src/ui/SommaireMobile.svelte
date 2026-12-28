@@ -12,7 +12,7 @@
   let { titre, idTitre, accentué = false, ouvert = $bindable(false), children }: Props = $props();
 </script>
 
-<div class="sommaire sommaire-replie" class:accentue={accentué}>
+<div class={['sommaire sommaire-replie', { accentue: accentué }]}>
   <details bind:open={ouvert}>
     <summary>
       <img src="/assets/images/icone-menu-lateral.svg" width="16" height="16" alt="" />

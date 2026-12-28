@@ -19,12 +19,10 @@
 <button
   bind:this={réfBouton}
   onclick={surVote}
-  class:est-cible={estCible}
-  class:vote-faux={réponse === 'faux'}
-  class:vote-vrai={réponse === 'vrai'}
+  class={{ 'est-cible': estCible, 'vote-faux': réponse === 'faux', 'vote-vrai': réponse === 'vrai' }}
 >
   <Icone nom={icône} />
-  <p class="texte-standard-md" class:vote-faux={réponse === 'faux'} class:vote-vrai={réponse === 'vrai'}>
+  <p class={['texte-standard-md', { 'vote-faux': réponse === 'faux', 'vote-vrai': réponse === 'vrai' }]}>
     {libellé}
   </p>
 </button>

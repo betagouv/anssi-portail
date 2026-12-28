@@ -42,7 +42,7 @@
       {/each}
     </div>
 
-    <div class="lien" class:financementsSupplementaires={financements.length > nombreMaxDeCartesAffichées}>
+    <div class={['lien', { financementsSupplementaires: financements.length > nombreMaxDeCartesAffichées }]}>
       <Lien href="/financements" libelle="Accéder à tous mes financements" icone="arrow-right-line" iconeADroite />
     </div>
   </div>

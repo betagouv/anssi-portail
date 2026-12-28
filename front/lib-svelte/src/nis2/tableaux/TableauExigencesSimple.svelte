@@ -24,7 +24,7 @@
 {/snippet}
 
 {#if exigences.length > 0 || chargement}
-  <div class:chargement>
+  <div class={{ chargement }}>
     <Tableau
       id="table-nis2"
       titre="Exigences NIS&nbsp;2"

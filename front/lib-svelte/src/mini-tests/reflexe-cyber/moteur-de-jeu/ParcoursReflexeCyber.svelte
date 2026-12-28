@@ -86,10 +86,8 @@
 />
 
 <div
-  class="parcours-reflexe-cyber"
+  class={['parcours-reflexe-cyber', { simulation: étape === 'simulation', 'score-final': étape === 'score-final' }]}
   bind:this={conteneur}
-  class:simulation={étape === 'simulation'}
-  class:score-final={étape === 'score-final'}
 >
   {#if mode !== 'autonome'}
     <div class="dsfr-container">

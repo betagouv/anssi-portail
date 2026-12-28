@@ -8,10 +8,10 @@
   const lettres = $derived(texte.split('').concat('\u00A0'));
 </script>
 
-<span class="machine-a-ecrire" class:en-pause={enPause}>
+<span class={['machine-a-ecrire', { 'en-pause': enPause }]}>
   {#each lettres as lettre, i (`${texte}-${i}`)}
     {@const estDernièreLettre = i === lettres.length - 1}
-    <span aria-hidden="true" class="lettre" class:curseur={estDernièreLettre}>
+    <span aria-hidden="true" class={['lettre', { curseur: estDernièreLettre }]}>
       {lettre}
     </span>
   {/each}

@@ -73,8 +73,7 @@
 
 <div
   bind:this={conteneur}
-  class="carrousel"
-  class:en-pause={figé}
+  class={['carrousel', { 'en-pause': figé }]}
   role="img"
   aria-label="Cinq niveaux de maturité cyber, d’insuffisant à optimal, illustrés par une plante qui pousse."
 >
@@ -82,13 +81,7 @@
 
   {#each cartes as { composant: Carte, niveau }, i (i)}
     {@const position = positionDe(i)}
-    <div
-      class="carte"
-      data-position={position}
-      class:sortie={i === sortante}
-      class:saut={i === sautante}
-      title={niveau}
-    >
+    <div class={['carte', { sortie: i === sortante, saut: i === sautante }]} data-position={position} title={niveau}>
       <Carte />
     </div>
   {/each}

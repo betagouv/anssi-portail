@@ -52,7 +52,7 @@
   };
 </script>
 
-<form bind:this={formulaire} onsubmit={soumets} {id} novalidate class={classe} class:formulaireDuTiroir>
+<form bind:this={formulaire} onsubmit={soumets} {id} novalidate class={[classe, { formulaireDuTiroir }]}>
   {@render children?.()}
 </form>
 

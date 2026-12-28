@@ -29,7 +29,7 @@
 {#if bloc.type === 'titre'}
   <svelte:element this={`h${bloc.niveau}`} data-ancre={bloc.ancre}>{@render segments(bloc.segments)}</svelte:element>
 {:else if bloc.type === 'paragraphe'}
-  <p class:meta={bloc.variante === 'meta'}>{@render segments(bloc.segments)}</p>
+  <p class={{ meta: bloc.variante === 'meta' }}>{@render segments(bloc.segments)}</p>
 {:else if bloc.type === 'liste'}
   <ul>
     {#each partie(bloc.éléments) as élément, index (index)}
@@ -37,7 +37,7 @@
     {/each}
   </ul>
 {:else if bloc.type === 'tableau'}
-  <table class:cartouche={bloc.variante === 'cartouche'}>
+  <table class={{ cartouche: bloc.variante === 'cartouche' }}>
     <thead>
       <tr>
         {#each bloc.colonnes as colonne (colonne)}

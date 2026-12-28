@@ -11,7 +11,7 @@
 </script>
 
 <div class="dsfr-container fond-cafe-creme">
-  <div class="et-maintenant" class:regule={niveauDeRégulation === 'Regule'}>
+  <div class={['et-maintenant', { regule: niveauDeRégulation === 'Regule' }]}>
     <h2>Et <span class="point-interrogation">maintenant&#8239;?</span></h2>
     {#if niveauDeRégulation === 'Regule'}
       <ContenuRégulé />

@@ -57,7 +57,7 @@
     aideSaisie="ex&nbsp;: 33, Morbihan"
     autocomplete="off"
   />
-  <div class="liste-suggestions" class:visible={suggestionsVisibles} bind:this={suggestionsEl}>
+  <div class={['liste-suggestions', { visible: suggestionsVisibles }]} bind:this={suggestionsEl}>
     {#each suggestions as suggestion (suggestion.code)}
       <div
         class="option"

@@ -59,17 +59,17 @@
   <TitreDeSection libellé="Les contacts cyber pour vous guider" icône="customer-service-line" />
 
   {#snippet libelléSectoriels()}
-    Contacts sectoriels <span class="tab-tag" class:actif={indexOngletActif === 0}>
+    Contacts sectoriels <span class={['tab-tag', { actif: indexOngletActif === 0 }]}>
       <span>{contactSectoriel ? 1 : 0}</span>
     </span>
   {/snippet}
   {#snippet libelléRégionaux()}
-    Contacts régionaux <span class="tab-tag" class:actif={indexOngletActif === 1}>
+    Contacts régionaux <span class={['tab-tag', { actif: indexOngletActif === 1 }]}>
       <span>{nombreContactsRégionaux}</span>
     </span>
   {/snippet}
   {#snippet libelléNationaux()}
-    Contacts nationaux <span class="tab-tag" class:actif={indexOngletActif === 2}>
+    Contacts nationaux <span class={['tab-tag', { actif: indexOngletActif === 2 }]}>
       <span>{contactsNationaux.length}</span>
     </span>
   {/snippet}

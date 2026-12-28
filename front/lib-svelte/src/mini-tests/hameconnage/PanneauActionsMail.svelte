@@ -49,7 +49,7 @@
   const obtenirLeRésultat = () => ($scoreFinalAffiché = true);
 </script>
 
-<div class={['panneau', mode]} class:deja-repondu={$mailOuvert?.réponseUtilisateur}>
+<div class={['panneau', mode, { 'deja-repondu': $mailOuvert?.réponseUtilisateur }]}>
   {#if $mailOuvert?.réponseUtilisateur}
     {#if tousLesMailsOntUneRéponse}
       <Bouton libelle="Obtenir mon résultat" surClic={obtenirLeRésultat} etire />

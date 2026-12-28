@@ -16,9 +16,7 @@
 <div
   role="listitem"
   aria-label={`${libelle} ${pourcentageLisible}`}
-  class="ligne-legende ligne-legende-{index}"
-  class:actif
-  class:avec-valeur={valeur || pourcentage}
+  class={[`ligne-legende ligne-legende-${index}`, { actif, 'avec-valeur': valeur || pourcentage }]}
 >
   <span class="libelle">
     {libelle}
