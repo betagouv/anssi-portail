@@ -29,7 +29,7 @@
   import type { PropsRessourcesCyber } from './lisPropsRessourcesCyber';
   import { catalogueStore } from './stores/catalogue.store';
   import { catalogueFiltre } from './stores/catalogueFiltre.store';
-  import { chargeGuidesDansLeStore, guidesStore } from './stores/guides/guides.store';
+  import { guidesStore } from './stores/guides/guides.store';
   import { guidesFiltres } from './stores/guides/guidesFiltres.store';
   import { rechercheParCollection } from './stores/guides/rechercheParCollection.store';
   import { rechercheParLangue } from './stores/guides/rechercheParLangue.store';
@@ -99,24 +99,14 @@
     fragmentDeNavigation.actualise();
   });
 
-  // Gestion du chargement
-  let chargement = $state(false);
-
   const annonceNombreDeRésultats = $derived.by(() => {
-    if (chargement) return '';
     const nombre = élémentsDuCatalogue.length;
     if (nombre === 0) return 'Aucun résultat trouvé';
     return nombre === 1 ? '1 résultat' : `${nombre} résultats`;
   });
 
-  onMount(async () => {
+  onMount(() => {
     monté = true;
-    try {
-      chargement = true;
-      await chargeGuidesDansLeStore();
-    } finally {
-      chargement = false;
-    }
   });
 
   const élémentsDuCatalogue = $derived.by(() => {
@@ -230,12 +220,8 @@
           <div class="illustration">
             <IllustrationPasDeResultatDeRecherche />
           </div>
-          {#if chargement}
-            <p class="fr-h3">Chargement...</p>
-          {:else}
-            <p class="fr-h3">Désolé, aucun résultat trouvé</p>
-            <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} />
-          {/if}
+          <p class="fr-h3">Désolé, aucun résultat trouvé</p>
+          <Bouton libelle="Réinitialiser les filtres" surClic={reinitialiseFiltres} />
         </div>
       {/if}
     </div>
