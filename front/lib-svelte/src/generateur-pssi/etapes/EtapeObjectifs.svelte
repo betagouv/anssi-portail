@@ -31,6 +31,10 @@
   };
 </script>
 
+<p class="introduction">
+  Décrivez la stratégie de votre organisation et les objectifs qu'elle poursuit en matière de sécurité numérique.
+</p>
+
 <CarteFormulaire titre="Stratégie de l’organisation et objectifs stratégiques">
   <ChampTexteLong
     id="strategie"
@@ -135,6 +139,11 @@
 
 <style lang="scss">
   @use '../../../../assets/styles/responsive.scss' as *;
+
+  .introduction {
+    font-weight: bold;
+    margin: 0;
+  }
 
   .introduction-carte {
     margin: 0;

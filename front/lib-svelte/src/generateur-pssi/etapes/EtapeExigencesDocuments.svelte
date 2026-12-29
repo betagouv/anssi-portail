@@ -115,6 +115,10 @@
     margin: 0;
   }
 
+  .introduction {
+    font-weight: bold;
+  }
+
   .accordeons {
     display: flex;
     flex-direction: column;
