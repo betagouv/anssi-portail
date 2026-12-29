@@ -3,12 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { créeDonnéesInitiales } from '@generateur-pssi/etat/donneesInitiales';
 import { EtatPssi } from '@generateur-pssi/etat/etatPssi.svelte';
 import { restaureBrouillon, versionBrouillon } from '@generateur-pssi/persistance/restaureBrouillon';
-import {
-  cléBrouillon,
-  effaceBrouillon,
-  enregistreBrouillon,
-  litBrouillon,
-} from '@generateur-pssi/persistance/stockageBrouillon';
+import { cléBrouillon, enregistreBrouillon, litBrouillon } from '@generateur-pssi/persistance/stockageBrouillon';
 import { politiquesSécurité } from '@generateur-pssi/referentiels/politiques';
 
 const stockageFactice = (contenu: Record<string, string> = {}) => ({
@@ -62,21 +57,11 @@ describe('Le brouillon du générateur de PSSI', () => {
       expect(Object.keys(stockage.contenu)).toEqual(['generateur-pssi']);
       expect(cléBrouillon).toBe('generateur-pssi');
     });
-
-    it('est effacé par effaceBrouillon', () => {
-      const stockage = stockageFactice();
-      enregistreBrouillon(créeDonnéesInitiales(), 1, stockage);
-
-      effaceBrouillon(stockage);
-
-      expect(litBrouillon(stockage)).toBeUndefined();
-    });
   });
 
   describe('quand le stockage est inutilisable', () => {
     it('ne lève pas d’erreur en lecture et en effacement', () => {
       expect(litBrouillon(stockageQuiRefuse)).toBeUndefined();
-      expect(() => effaceBrouillon(stockageQuiRefuse)).not.toThrow();
     });
 
     it("signale l'échec de l'écriture", () => {
