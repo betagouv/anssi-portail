@@ -20,7 +20,6 @@ const rolldownOptions: NonNullable<UserConfig['build']>['rolldownOptions'] = {
     accueil: 'src/accueil/Accueil.svelte',
     'pied-de-page': 'src/ui/PiedDePage.svelte',
     connexion: 'src/connexion/Connexion.svelte',
-    inscription: 'src/connexion/Inscription.svelte',
     '403': 'src/ui/403.svelte',
     '404': 'src/ui/404.svelte',
     maintenance: 'src/maintenance/Maintenance.svelte',

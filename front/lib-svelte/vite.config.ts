@@ -107,7 +107,6 @@ export default defineConfig(({ command, mode }) => {
           'pied-de-page': 'src/points-d-entree/pied-de-page.ts',
           connexion: 'src/points-d-entree/connexion.ts',
           'metadonnees-connexion': 'src/points-d-entree/metadonnees-connexion.ts',
-          inscription: 'src/points-d-entree/inscription.ts',
           '403': 'src/points-d-entree/403.ts',
           '404': 'src/points-d-entree/404.ts',
           maintenance: 'src/points-d-entree/maintenance.ts',

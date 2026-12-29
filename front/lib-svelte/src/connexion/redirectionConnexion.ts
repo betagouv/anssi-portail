@@ -1,6 +1,6 @@
 import { stockageDeSession } from '@utils/stockageDeSession';
 
-export const paramètresRedirection = (urlRedirection: string | null) =>
+const paramètresRedirection = (urlRedirection: string | null) =>
   urlRedirection ? '?' + new URLSearchParams({ urlRedirection }) : '';
 
 export const lienConnexionOIDC = (destination: string | null = null) =>

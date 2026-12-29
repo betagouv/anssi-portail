@@ -15,7 +15,6 @@ const routesStatiquesIndexables = [
   'accessibilite',
   'securite',
   'statistiques',
-  'inscription',
   'cyberdepart/diagnostic-gratuit',
   'session-groupe',
   'prestataires-labellises',
@@ -50,7 +49,7 @@ const routesStatiquesHorsSitemap = [
   'hameconnage/test',
 ];
 
-export const pagesIndexables = ['', 'financements', ...routesStatiquesIndexables];
+export const pagesIndexables = ['', 'financements', 'connexion', ...routesStatiquesIndexables];
 
 export const enregistreLesRoutesStatiques = (app: Express, configurationServeur: ConfigurationServeur) => {
   const enregistreRoute = enregistreRouteDansExpress(app);
