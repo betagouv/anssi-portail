@@ -1,7 +1,14 @@
 import type { ConfigurationServeur } from '@api/configurationServeur.js';
 
+import type { DonnéesParChargeur } from '../../../../front/lib-svelte/src/donneesChargeurs.js';
 import { guidePresentation } from '../../presentation/guides/guidePresentation.js';
 import { RésolveurDePage } from './resolveurDePage.js';
+
+type Chargeurs = {
+  [Clé in keyof DonnéesParChargeur]: (...args: ParamètresChargeur<Clé>) => Promise<DonnéesParChargeur[Clé] | undefined>;
+};
+
+type ParamètresChargeur<Clé> = Clé extends 'itemsCyber' | 'guidesCatalogue' | 'exigences' ? [] : [route: string];
 
 type DépendancesChargeurs = Pick<
   ConfigurationServeur,
@@ -93,5 +100,5 @@ export const fabriqueChargeurs = ({
 
       return { item };
     },
-  };
+  } satisfies Chargeurs;
 };

@@ -1,4 +1,4 @@
-import type { CodeRegion } from './contacts.type';
+import type { CodeRegion } from './donneesContacts';
 
 // Complète « Contacts » dans le titre des pages régionales : « Contacts de Bretagne »
 export const libellesRegionsContacts: Record<CodeRegion, string> = {
