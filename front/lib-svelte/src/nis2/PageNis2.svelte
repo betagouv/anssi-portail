@@ -17,7 +17,7 @@
   import Presentation from './Presentation.svelte';
   import Solutions from './Solutions.svelte';
 
-  const { itemsCyber, exigences = undefined, guides = undefined } = $props();
+  const { itemsCyber, exigences = undefined } = $props();
 
   const liens = [
     { label: 'Présentation NIS 2', fragment: '#presentation' },
@@ -113,7 +113,7 @@
   <ExigencesNis2 {exigences} />
 {/if}
 {#if estServeur || lienActif === '#solutions'}
-  <Solutions {itemsCyber} {guides} />
+  <Solutions {itemsCyber} />
 {/if}
 {#if estServeur || lienActif === '#documentation'}
   <DocumentationNis2 />

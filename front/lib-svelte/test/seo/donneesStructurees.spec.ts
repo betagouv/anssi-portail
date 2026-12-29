@@ -508,7 +508,7 @@ describe('Les données structurées rendues côté serveur', () => {
 
   it('déclare la page collectivités', () => {
     const { head } = render(PresentationCollectivites, {
-      props: { itemsCyber: [], guides: [] },
+      props: { itemsCyber: [] },
       context: contexte('/collectivites'),
     });
     expect(lisScripts(head)[0]['@type']).toBe('WebPage');
@@ -516,7 +516,7 @@ describe('Les données structurées rendues côté serveur', () => {
 
   it('déclare la législation NIS2', () => {
     const { head } = render(PageNis2, {
-      props: { itemsCyber: [], exigences: [], guides: [] },
+      props: { itemsCyber: [], exigences: [] },
       context: contexte('/nis2'),
     });
     expect(lisScripts(head)[2]).toMatchObject({ '@type': 'Legislation', legislationIdentifier: '2022/2555' });

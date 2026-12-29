@@ -6,10 +6,13 @@ import { guidePourCarteItem } from '../../guides/guide';
 
 const { subscribe, set } = writable<Guide[]>([]);
 
-export const chargeGuidesDansLeStore = async () => {
+export const récupèreGuides = async () => {
   const reponseGuides = await axios.get<Guide[]>('/api/guides');
-  const guides = reponseGuides.data.map(guidePourCarteItem);
-  guidesStore.initialise(guides);
+  return reponseGuides.data.map(guidePourCarteItem);
+};
+
+export const chargeGuidesDansLeStore = async () => {
+  guidesStore.initialise(await récupèreGuides());
 };
 
 export const guidesStore = {
