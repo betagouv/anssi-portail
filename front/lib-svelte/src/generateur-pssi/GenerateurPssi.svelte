@@ -2,7 +2,7 @@
   import axios from 'axios';
   import { onMount, tick } from 'svelte';
 
-  import { profilChargé } from '@identification/profil.store';
+  import { profilChargé, profilStore } from '@identification/profil.store';
   import type { Mesure } from '@parcours-securisation/mesures/mesure';
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
@@ -26,6 +26,7 @@
   import type { DonnéesPssi, NuméroÉtape } from './etat/etatPssi.types';
   import { signaleLeTéléchargementDeLaPssi } from './evenements/signaleLeTelechargement';
   import { enregistreBrouillon, litBrouillon } from './persistance/stockageBrouillon';
+  import { préremplisDepuisProfil } from './preremplissage/preremplisDepuisProfil';
   import { nombreÉtapes, titresÉtapes } from './referentiels/etapes';
 
   const titre = 'Formaliser une PSSI';
@@ -75,6 +76,7 @@
   $effect(() => {
     if (profilAppliqué || !$profilChargé) return;
     profilAppliqué = true;
+    préremplisDepuisProfil(état.données, $profilStore);
   });
 
   let minuteurSauvegarde: ReturnType<typeof setTimeout> | undefined;
