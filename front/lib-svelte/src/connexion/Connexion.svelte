@@ -37,6 +37,7 @@
   @use '../../../assets/styles/responsive' as *;
 
   .connexion {
+    flex-grow: 1;
     text-align: center;
     padding-block: 2rem;
   }
