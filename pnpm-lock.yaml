@@ -184,8 +184,8 @@ settings:
 catalogs:
   default:
     '@lab-anssi/ui-kit':
-      specifier: 2.7.0
-      version: 2.7.0
+      specifier: 2.7.2
+      version: 2.7.2
     '@types/node':
       specifier: ^26.0.0
       version: 26.6.12
@@ -534,7 +534,7 @@ importers:
         version: 2.1.1
       '@lab-anssi/ui-kit':
         specifier: 'catalog:'
-        version: 2.7.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))
+        version: 2.7.2(svelte@5.63.0(@typescript-eslint/types@8.77.0))
       '@pdfme/pdf-lib':
         specifier: ^6.2.8
         version: 6.2.8
@@ -1579,9 +1579,9 @@ packages:
       '@playwright/test':
         optional: true
 
-  '@lab-anssi/ui-kit@2.7.0':
-    resolution: {integrity: sha512-+ceVjbrhvMbIL/urFW1hf1ahw4ZEMw6kNv6F5/Q5ejMZbQIU5hTZMwYYzFWaOLwI8xPYfJp0Myoaz/okP/bIdQ==}
-    engines: {node: '>=26.15.0'}
+  '@lab-anssi/ui-kit@2.7.2':
+    resolution: {integrity: sha512-h5CO5KeimH5cNn5Qu3PkiNSYxEGa2m7Gi80xsX9sfP6nT1fPYlnKTq/N/ka9u7mdROT+vJW3eRMXpqMtl+Qnow==}
+    engines: {node: '>=26.15.1'}
     peerDependencies:
       svelte: ^5.61.1
 
@@ -6128,7 +6128,7 @@ snapshots:
       - debug
       - supports-color
 
-  '@lab-anssi/ui-kit@2.7.0(svelte@5.63.0(@typescript-eslint/types@8.77.0))':
+  '@lab-anssi/ui-kit@2.7.2(svelte@5.63.0(@typescript-eslint/types@8.77.0))':
     dependencies:
       svelte: 5.63.0(@typescript-eslint/types@8.77.0)
 
