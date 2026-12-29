@@ -2,7 +2,14 @@ import { Express, NextFunction, Request, Response } from 'express';
 
 import { HttpStatusCode } from '@anssi-portail/axios';
 
+import { corpsVide, valideCorpsRequete } from '../../zod.js';
+
 export const enregistreLesRedirections = (app: Express) => {
+  app.get('/inscription', valideCorpsRequete(corpsVide), (requête, réponse) => {
+    const paramètres = requête.originalUrl.slice(requête.path.length);
+    réponse.redirect(HttpStatusCode.MovedPermanently, '/connexion' + paramètres);
+  });
+
   [
     ['/ressources/malette-cyber', '/ressources/mallette-cyber'],
     ['/ressources/malette-cyber.html', '/ressources/mallette-cyber'],

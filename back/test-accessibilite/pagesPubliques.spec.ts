@@ -14,7 +14,6 @@ const pages = [
   { nom: 'Accessibilité', url: '/accessibilite' },
   { nom: 'Sécurité', url: '/securite' },
   { nom: 'Statistiques', url: '/statistiques' },
-  { nom: 'Inscription', url: '/inscription' },
   { nom: 'Connexion', url: '/connexion' },
   { nom: 'Observatoire / menace', url: '/observatoire#menace-cyber' },
   { nom: 'Observatoire / organisations', url: '/observatoire#organisations' },
