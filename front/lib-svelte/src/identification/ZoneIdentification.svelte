@@ -9,18 +9,18 @@
 
 <div class="conteneur-zone-indentification">
   {#if $profilStore === undefined}
-    <Lien apparence="bouton" type="tertiaire-sans-bordure" href="/inscription" taille="sm" libelle="S’inscrire" />
     <Lien
       apparence="bouton"
       type="tertiaire-sans-bordure"
       href="/connexion"
       taille="sm"
       libelle="Se connecter"
-      icone="user-line"
+      icone="account-circle-fill"
     />
   {:else}
     <DsfrUser
       buttonKind="tertiary-no-outline"
+      buttonIcon="account-circle-fill"
       buttonLabel="{$profilStore.prenom} {$profilStore.nom}"
       id={`utilisateur-${id}`}
       buttonId={`utilisateur-btn-${id}`}
