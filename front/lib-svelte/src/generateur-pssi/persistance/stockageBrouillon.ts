@@ -37,11 +37,3 @@ export const enregistreBrouillon = (
     return false;
   }
 };
-
-export const effaceBrouillon = (stockage: Stockage | undefined = stockageLocal()): void => {
-  try {
-    stockage?.removeItem(cléBrouillon);
-  } catch {
-    // Rien à effacer si le stockage est inaccessible.
-  }
-};
