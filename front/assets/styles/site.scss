@@ -59,6 +59,22 @@ body {
   margin: 0;
 }
 
+body:has(#connexion) {
+  min-height: 100dvh;
+
+  &,
+  #contenu,
+  #connexion {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #contenu,
+  #connexion {
+    flex-grow: 1;
+  }
+}
+
 button {
   font-family: var(--fonts);
   color: var(--noir);
