@@ -7,7 +7,6 @@ import {
   AdaptateurEnrichissement,
   fabriqueAdaptateurEnrichissement,
 } from '@infra/enrichissement/adaptateurEnrichissement.js';
-import { ChargeurRessourcesCyber } from '@infra/enrichissement/chargementProprietes/chargeurRessourcesCyber.js';
 import { PageIntrouvable } from '@infra/enrichissement/resolveurDePage.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
 import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
@@ -23,6 +22,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   let rapporteur: { erreur: (erreur: unknown, message?: string) => void };
   let adaptateurEnrichissement: AdaptateurEnrichissement;
   let entrepôtGuide: EntrepotGuideMemoire;
+  let entrepôtExigence: EntrepotExigenceMemoire;
   let entrepôtFinancement: EntrepotFinancementMemoire;
   let entrepôtArticle: EntrepôtArticleMémoire;
   let entrepôtItemsCyber: EntrepôtItemsCyber;
@@ -30,6 +30,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
   beforeEach(async () => {
     rapporteur = { erreur: vi.fn() };
     entrepôtGuide = new EntrepotGuideMemoire();
+    entrepôtExigence = new EntrepotExigenceMemoire();
     entrepôtFinancement = new EntrepotFinancementMemoire();
     entrepôtArticle = new EntrepôtArticleMémoire();
     entrepôtItemsCyber = new EntrepôtItemsCyberStatique();
@@ -37,7 +38,7 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       fauxAdaptateurEnvironnement,
       fauxFournisseurDeChemin,
       entrepôtGuide,
-      new EntrepotExigenceMemoire(),
+      entrepôtExigence,
       entrepôtFinancement,
       entrepôtArticle,
       new EntrepôtContactStatique(),
@@ -86,30 +87,49 @@ describe("L'adaptateur qui enrichie le html servi", () => {
     expect(rapporteur.erreur).toHaveBeenCalledOnce();
   });
 
-  it('transmet au navigateur les mêmes props que celles du rendu serveur', async () => {
+  it.each([
+    ['<div id="entete-site"></div>', 'false'],
+    ['<div id="entete-site" data-sans-menu></div>', 'true'],
+    ['<div id="accueil"></div>', 'undefined'],
+  ])('transmet sansMenu pour le HTML %s', async (html, attendu) => {
+    const composant = compile('<script>const props = $props();</script>{String(props.sansMenu)}', {
+      generate: 'server',
+    }).js.code.replace(/from '(svelte[^']*)'/g, (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom)));
+    vi.spyOn(fauxFournisseurDeChemin.front, 'composantSvelteCompilé').mockReturnValue(
+      'data:text/javascript,' + encodeURIComponent(composant)
+    );
+
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, '/');
+
+    expect(new JSDOM(rendu).window.document.body.textContent).toBe(attendu);
+  });
+
+  it('charge les données du catalogue dans l’ordre éditorial', async () => {
     await entrepôtGuide.ajoute(guideDevsecops());
-    const chargeur = new ChargeurRessourcesCyber(entrepôtItemsCyber, entrepôtGuide, fauxAdaptateurEnvironnement);
-    const dom = new JSDOM('<div id="catalogue"></div>');
+    const composant = compile('<div></div>', { generate: 'server' }).js.code.replace(
+      /from '(svelte[^']*)'/g,
+      (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom))
+    );
+    vi.spyOn(fauxFournisseurDeChemin.front, 'composantSvelteCompilé').mockReturnValue(
+      'data:text/javascript,' + encodeURIComponent(composant)
+    );
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants('<div id="catalogue"></div>', '/catalogue');
+    const cible = new JSDOM(rendu).window.document.getElementById('catalogue')!;
+    const props = JSON.parse(cible.getAttribute('data-props')!);
 
-    const props = await chargeur.charge(dom);
-    const { document } = new JSDOM(dom.serialize()).window;
-
-    expect(props?.itemsCyber).toHaveLength(43);
-    expect(props?.guides).toHaveLength(1);
-    expect(props?.ordreParBesoin).toEqual(await entrepôtItemsCyber.ordreParBesoin());
-    expect(props?.itemsCyber.slice(0, 3).map(({ id }) => id)).toEqual([
+    expect(props.itemsCyber).toHaveLength(43);
+    expect(props.guides).toHaveLength(1);
+    expect(props.ordreParBesoin).toEqual(await entrepôtItemsCyber.ordreParBesoin());
+    expect(props.itemsCyber.slice(0, 3).map(({ id }: { id: string }) => id)).toEqual([
       '/ressources/reflexes-cyber',
       '/ressources/risques-cyber',
       '/services/mon-aide-cyber',
     ]);
-    expect(props?.ordreParBesoin?.SECURISER.slice(0, 3)).toEqual([
+    expect(props.ordreParBesoin?.SECURISER.slice(0, 3)).toEqual([
       '/ressources/reflexes-cyber',
       '/services/mon-aide-cyber',
       '/services/mon-aide-cyber-aidants',
     ]);
-    expect(JSON.parse(document.getElementById('catalogue')!.getAttribute('data-props')!)).toEqual(
-      JSON.parse(JSON.stringify(props))
-    );
   });
 
   it.each([{ utilisateurConnecté: true }, { utilisateurConnecté: false }])(
@@ -123,6 +143,26 @@ describe("L'adaptateur qui enrichie le html servi", () => {
       expect(document.body.hasAttribute('data-utilisateur-connecte')).toBe(utilisateurConnecté);
     }
   );
+
+  it('transmet les ressources à chaque composant et charge les exigences NIS2 même si le catalogue apparaît en premier', async () => {
+    await entrepôtGuide.ajoute(guideDevsecops());
+    const composant = compile('<div></div>', { generate: 'server' }).js.code.replace(
+      /from '(svelte[^']*)'/g,
+      (_import, nom) => 'from ' + JSON.stringify(import.meta.resolve(nom))
+    );
+    vi.spyOn(fauxFournisseurDeChemin.front, 'composantSvelteCompilé').mockReturnValue(
+      'data:text/javascript,' + encodeURIComponent(composant)
+    );
+    const exigences = vi.spyOn(entrepôtExigence, 'parReferentiel');
+    const html = '<div id="catalogue"></div><div id="page-directive-nis2"></div>';
+    const rendu = await adaptateurEnrichissement.enrichisAvecComposants(html, '/');
+    const document = new JSDOM(rendu).window.document;
+
+    expect(exigences).toHaveBeenCalledWith('NIS2');
+    const catalogue = document.getElementById('catalogue')!.getAttribute('data-props')!;
+    expect(JSON.parse(catalogue).guides).toHaveLength(1);
+    expect(document.getElementById('page-directive-nis2')!.getAttribute('data-props')).toBe(catalogue);
+  });
 
   it('transmet les items au tableau de bord sans charger les guides', async () => {
     const tousLesGuides = vi.spyOn(entrepôtGuide, 'tous');
