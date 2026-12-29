@@ -1,25 +1,21 @@
 <script lang="ts">
-  import { onMount, untrack } from 'svelte';
+  import { onMount } from 'svelte';
 
   import type { ItemCyber } from '@catalogue/Catalogue.types';
   import type { Guide } from '@catalogue/Guide.types';
-  import { guidePourCarteItem } from '@catalogue/guides/guide';
-  import { chargeGuidesDansLeStore, guidesStore } from '@catalogue/stores/guides/guides.store';
+  import { récupèreGuides } from '@catalogue/stores/guides/guides.store';
   import ControleSegmenteAvecSections from '@navigation/ControleSegmenteAvecSections.svelte';
   import ActionParcoursAvecItems from '@parcours/ActionParcoursAvecItems.svelte';
   import { versItemsCyberOuGuide } from '@parcours/itemDuParcours';
 
-  type Props = {
-    itemsCyber: ItemCyber[];
-    guides?: Guide[];
-  };
-  let { itemsCyber, guides = [] }: Props = $props();
+  const { itemsCyber }: { itemsCyber: ItemCyber[] } = $props();
+  let guides = $state<Guide[]>([]);
 
-  guidesStore.initialise(untrack(() => guides.map(guidePourCarteItem)));
+  onMount(async () => {
+    guides = await récupèreGuides();
+  });
 
-  onMount(chargeGuidesDansLeStore);
-
-  const versMesItems = $derived(versItemsCyberOuGuide(itemsCyber, $guidesStore));
+  const versMesItems = $derived(versItemsCyberOuGuide(itemsCyber, guides));
 
   export type Actions = {
     id: string;

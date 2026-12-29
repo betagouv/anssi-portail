@@ -13,7 +13,7 @@
   import Proteger from '../Proteger.svelte';
   import Solutions from './Solutions.svelte';
 
-  let { itemsCyber, guides = [] } = $props();
+  const { itemsCyber } = $props();
 
   const liens = [
     {
@@ -58,7 +58,7 @@
 
 {#if estServeur}
   <Proteger />
-  <Solutions {itemsCyber} {guides} />
+  <Solutions {itemsCyber} />
 {:else if lienActif === '#proteger'}
   <Proteger />
 {:else}
