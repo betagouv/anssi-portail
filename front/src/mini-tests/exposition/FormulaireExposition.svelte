@@ -1,0 +1,174 @@
+<script lang="ts">
+  import { publieRéponseQuestionnaireExposition } from '@passerelles/mini-tests/publicationReponses';
+  import Bouton from '@ui/Bouton.svelte';
+  import SelecteurSimple from '@ui/formulaire/SelecteurSimple.svelte';
+  import GroupeDeBoutonsRadio from '@ui/GroupeDeBoutonsRadio.svelte';
+  import GroupeDeCasesACocher from '@ui/GroupeDeCasesACocher.svelte';
+  import Icone from '@ui/Icone.svelte';
+
+  import {
+    FACTEURS_AGGRAVANTS,
+    secteurDisponiblePour,
+    SECTEURS,
+    TYPES_ORGANISATION,
+    type FacteurAggravant,
+    type ReponsesExposition,
+    type Secteur,
+    type TypeOrganisation,
+  } from './expositionCyberattaques';
+
+  interface Props {
+    onévaluer: (reponses: ReponsesExposition) => void;
+    urlBase?: string;
+  }
+
+  let { onévaluer, urlBase = '' }: Props = $props();
+
+  let typeOrganisation: TypeOrganisation | undefined = $state();
+  let secteur: Secteur | undefined = $state();
+  let facteurs: FacteurAggravant[] = $state([]);
+
+  const radiosType = TYPES_ORGANISATION.map(({ value, label }) => ({
+    id: `type-${value}`,
+    libellé: label,
+    valeur: value,
+  }));
+  const optionsSecteur = SECTEURS.map(({ value, label }) => ({ valeur: value, libelle: label }));
+
+  const secteurDisponible = $derived(secteurDisponiblePour(typeOrganisation));
+  const texteAideSecteur = $derived(
+    secteurDisponible
+      ? "Facultatif, mais affine l'évaluation"
+      : 'Disponible uniquement pour les TPE / PME / ETI et les grands groupes'
+  );
+
+  $effect(() => {
+    if (!secteurDisponible) secteur = undefined;
+  });
+
+  const choisisFacteurs = (evenements: string[]) => {
+    facteurs = evenements as FacteurAggravant[];
+  };
+
+  const valide = async () => {
+    if (!typeOrganisation) return;
+    onévaluer({ type: typeOrganisation, secteur, facteurs });
+    await publieRéponseQuestionnaireExposition({ facteursAggravant: facteurs, typeOrganisation, secteur }, { urlBase });
+  };
+</script>
+
+<div class="dsfr-container">
+  <div class="formulaire-exposition">
+    <div class="section section--profil">
+      <div class="entete">
+        <Icone nom="building-line" taille="lg" />
+        <h2 class="texte-chapo-xl">Profil de votre organisation</h2>
+      </div>
+
+      <GroupeDeBoutonsRadio
+        id="type-organisation"
+        nom="type-organisation"
+        légende="Type d'organisation"
+        riche
+        radios={radiosType}
+        bind:valeur={typeOrganisation}
+      />
+
+      <SelecteurSimple
+        id="secteur-activite"
+        libelle="Secteur d'activité"
+        texteAide={texteAideSecteur}
+        optionDefautSelectionnable
+        desactive={!secteurDisponible}
+        options={optionsSecteur}
+        bind:valeurSelectionnee={() => secteur ?? '', (valeur) => (secteur = valeur || undefined)}
+      />
+    </div>
+
+    <div class="section section--facteurs">
+      <div class="entete">
+        <Icone nom="crosshair-2-line" taille="lg" />
+        <h2 class="texte-chapo-xl">Facteurs aggravants d’exposition</h2>
+      </div>
+
+      <GroupeDeCasesACocher
+        id="facteurs-aggravants"
+        légende="Sélectionnez un ou plusieurs facteurs aggravants"
+        casesÀCocher={FACTEURS_AGGRAVANTS}
+        surChangement={choisisFacteurs}
+      ></GroupeDeCasesACocher>
+    </div>
+
+    <Bouton libelle="Évaluer mon exposition" surClic={valide} taille="lg" desactive={!typeOrganisation} />
+
+    <p class="texte-mention-xs">
+      Strictement indicatif. Ce simulateur mesure des facteurs d'exposition à l'appui de cas de cyber&shy;attaques
+      signalés en 2025 à l'ANSSI (Panorama de la cyber&shy;menace) et à Cybermalveillance.gouv.fr (rapport d'activité et
+      demandes d'assistance adressées). Il ne préjuge en rien de la probabilité de survenue d'une cyber&shy;attaque pour
+      une organisation particulière, celle-ci dépendant de plusieurs facteurs, dont son niveau de maturité cyber.
+    </p>
+  </div>
+</div>
+
+<style lang="scss">
+  @use '../../../assets/styles/responsive' as *;
+  @use '../../../assets/styles/grille' as *;
+
+  .dsfr-container {
+    padding-bottom: 4rem;
+    padding-top: 3.5rem;
+  }
+
+  .formulaire-exposition {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 0 auto;
+    align-items: center;
+
+    @include a-partir-de(md) {
+      max-width: taille-pour-colonnes(10);
+    }
+
+    @include a-partir-de(xl) {
+      max-width: taille-pour-colonnes(6);
+    }
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2.5rem;
+    width: 100%;
+    box-sizing: border-box;
+
+    &--profil {
+      background-color: var(--background-alt-pink-macaron);
+    }
+
+    &--facteurs {
+      background-color: var(--background-alt-blue-france);
+    }
+
+    :global(.fr-fieldset),
+    :global(.fr-fieldset__element:nth-last-child(1 of .fr-fieldset__element)) {
+      margin-bottom: 0;
+    }
+  }
+
+  .entete {
+    align-items: center;
+    color: var(--artwork-major-blue-france);
+    display: flex;
+    gap: 1rem;
+
+    h2 {
+      margin-bottom: 0;
+    }
+  }
+
+  .texte-mention-xs {
+    margin-bottom: 0;
+  }
+</style>

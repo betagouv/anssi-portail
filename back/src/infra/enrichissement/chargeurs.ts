@@ -1,6 +1,6 @@
 import type { ConfigurationServeur } from '@api/configurationServeur.js';
 
-import type { DonnéesParChargeur } from '../../../../front/lib-svelte/src/donneesChargeurs.js';
+import type { DonnéesParChargeur } from '../../../../front/src/donneesChargeurs.js';
 import { guidePresentation } from '../../presentation/guides/guidePresentation.js';
 import { RésolveurDePage } from './resolveurDePage.js';
 
