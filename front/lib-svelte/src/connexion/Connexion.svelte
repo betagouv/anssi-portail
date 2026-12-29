@@ -20,7 +20,7 @@
 <div class="dsfr-container connexion">
   <div class="contenu-section">
     <div class="contenu-principal">
-      <h1>Connectez-vous ou créez votre compte</h1>
+      <h1>Connectez-vous ou <br />créez votre compte</h1>
       <p>
         Rejoignez notre programme d'accompagnement gratuit et protégez dès maintenant votre organisation contre les
         risques cyber les plus courants.
