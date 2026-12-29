@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { profilStore } from '@identification/profil.store';
+  import { profilChargé, profilStore } from '@identification/profil.store';
 
   import AjoutDocument from './AjoutDocument.svelte';
   import ListeDesDocuments, { type Document } from './ListeDesDocuments.svelte';
@@ -39,7 +39,7 @@
     </div>
     <ListeDesDocuments {identifiantGuide} bind:nouveauxDocuments />
     <AjoutDocument {identifiantGuide} {surAjout} />
-  {:else}
+  {:else if $profilChargé}
     <p>Vous n'avez pas les droits nécessaires à cette opération</p>
   {/if}
 </div>
