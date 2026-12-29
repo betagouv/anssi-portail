@@ -16,7 +16,9 @@
 <div class="conteneur-externe">
   <div class="dsfr-container">
     <div class="conteneur-interne">
-      <h1>Bonjour {$profilStore?.prenom},</h1>
+      {#if $profilStore?.prenom}
+        <h1>Bonjour {$profilStore.prenom},</h1>
+      {/if}
 
       <Parcours />
 
