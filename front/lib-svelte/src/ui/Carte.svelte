@@ -102,7 +102,8 @@
 </div>
 
 <style>
-  .carte-dsfr {
+  /* Le carrousel fixe sa propre largeur minimale sur mobile. */
+  :where(.carte-dsfr) {
     display: flex;
     flex-direction: column;
     flex: 1;
