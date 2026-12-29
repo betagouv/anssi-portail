@@ -118,6 +118,10 @@
     margin: 0;
   }
 
+  .introduction {
+    font-weight: bold;
+  }
+
   .deux-colonnes,
   .trois-colonnes {
     display: grid;

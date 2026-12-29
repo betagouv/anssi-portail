@@ -152,6 +152,7 @@
   @use '../../../../assets/styles/responsive.scss' as *;
 
   .introduction {
+    font-weight: bold;
     margin: 0;
   }
 

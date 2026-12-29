@@ -161,6 +161,7 @@
 
 <style lang="scss">
   .introduction {
+    font-weight: bold;
     margin: 0;
   }
 
