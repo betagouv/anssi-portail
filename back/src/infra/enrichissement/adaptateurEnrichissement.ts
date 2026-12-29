@@ -18,8 +18,9 @@ import { ChargeurExigences } from './chargementProprietes/chargeurExigences.js';
 import { ChargeurFilAriane } from './chargementProprietes/chargeurFilAriane.js';
 import { ChargeurFinancements } from './chargementProprietes/chargeurFinancements.js';
 import { ChargeurGuide } from './chargementProprietes/chargeurGuides.js';
+import { ChargeurGuidesCatalogue } from './chargementProprietes/chargeurGuidesCatalogue.js';
 import { ChargeurItemCyber } from './chargementProprietes/chargeurItemCyber.js';
-import { ChargeurRessourcesCyber } from './chargementProprietes/chargeurRessourcesCyber.js';
+import { ChargeurItemsCyber } from './chargementProprietes/chargeurItemsCyber.js';
 import { composantsAutorisés } from './composantsAutorises.genere.js';
 import { PageIntrouvable, RésolveurDePage } from './resolveurDePage.js';
 
@@ -40,6 +41,8 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
     private readonly adaptateurEnvironnement: AdaptateurEnvironnement,
     private readonly composantsAutorisés: string[],
     private readonly fournisseurDeChemin: FournisseurChemin,
+    private readonly chargeurItemsCyber: ChargeurItemsCyber,
+    private readonly chargeurGuidesCatalogue: ChargeurGuidesCatalogue,
     private readonly chargeursDeProps: ChargeurDeProps[],
     private readonly rapporteur: Rapporteur
   ) {}
@@ -125,8 +128,22 @@ class AdaptateurEnrichissementSvelte implements AdaptateurEnrichissement {
   }
 
   private async chargeProps(dom: JSDOM, routeDemandée: string) {
-    const entête = dom.window.document.getElementById('entete-site');
+    const document = dom.window.document;
+    const ciblesRessources = document.querySelectorAll(
+      '#catalogue, #collectivites, #page-directive-nis2, #favoris, #favoris-partages, #tableau-de-bord'
+    );
+    const guides = document.getElementById('catalogue') ? await this.chargeurGuidesCatalogue.charge() : { guides: [] };
+    const ressourcesCyber = ciblesRessources.length
+      ? { ...guides, ...(await this.chargeurItemsCyber.charge()) }
+      : undefined;
+    if (ressourcesCyber) {
+      const données = JSON.stringify(ressourcesCyber).replaceAll('<', '\\u003c');
+      for (const cible of ciblesRessources) cible.setAttribute('data-props', données);
+    }
+
+    const entête = document.getElementById('entete-site');
     let props: Record<string, unknown> = {
+      ...ressourcesCyber,
       ...(entête && { sansMenu: entête.hasAttribute('data-sans-menu') }),
     };
     for (const chargeur of this.chargeursDeProps) {
@@ -183,7 +200,6 @@ export const fabriqueAdaptateurEnrichissement = async (
   const résolveurDePage = new RésolveurDePage(entrepotGuide, entrepôtFinancement, entrepôtArticle, entrepôtItemsCyber);
 
   const chargeursDeProps: ChargeurDeProps[] = [
-    new ChargeurRessourcesCyber(entrepôtItemsCyber, entrepotGuide, adaptateurEnvironnement),
     new ChargeurGuide(résolveurDePage, adaptateurEnvironnement),
     new ChargeurExigences(entrepôtExigence),
     new ChargeurFinancements(résolveurDePage, entrepôtFinancement),
@@ -197,6 +213,8 @@ export const fabriqueAdaptateurEnrichissement = async (
     adaptateurEnvironnement,
     composantsAutorisés,
     fournisseurDeChemin,
+    new ChargeurItemsCyber(entrepôtItemsCyber),
+    new ChargeurGuidesCatalogue(entrepotGuide, adaptateurEnvironnement),
     chargeursDeProps,
     rapporteur
   );
