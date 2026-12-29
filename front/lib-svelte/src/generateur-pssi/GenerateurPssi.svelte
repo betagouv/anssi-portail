@@ -1,7 +1,9 @@
 <script lang="ts">
-  import { tick } from 'svelte';
+  import axios from 'axios';
+  import { onMount, tick } from 'svelte';
 
   import { profilChargé, profilStore } from '@identification/profil.store';
+  import type { Mesure } from '@parcours-securisation/mesures/mesure';
   import Alerte from '@ui/Alerte.svelte';
   import Bouton from '@ui/Bouton.svelte';
   import Etapier from '@ui/Etapier.svelte';
@@ -27,6 +29,30 @@
   import { effaceBrouillon, enregistreBrouillon, litBrouillon } from './persistance/stockageBrouillon';
   import { préremplisDepuisProfil } from './preremplissage/preremplisDepuisProfil';
   import { nombreÉtapes, titresÉtapes } from './referentiels/etapes';
+
+  const titre = 'Formaliser une PSSI';
+  let mesurePssi = $state<Mesure>();
+  const propriétésFilAriane = $derived(
+    mesurePssi
+      ? {
+          parents: [
+            { nom: 'Protéger mon organisation', lien: '/parcours-complet' },
+            { nom: mesurePssi.nomModule, lien: `/modules/${mesurePssi.idModule}` },
+            { nom: mesurePssi.phraseAccroche || mesurePssi.titre, lien: '/mesures/PSSI.1' },
+          ],
+          feuille: titre,
+        }
+      : { feuille: titre }
+  );
+
+  onMount(async () => {
+    try {
+      const réponse = await axios.get<Mesure>('/api/mesures/PSSI.1');
+      mesurePssi = réponse.data;
+    } catch {
+      // Le générateur reste utilisable si la mesure est indisponible.
+    }
+  });
 
   const état = new EtatPssi();
   // La page est montée côté client uniquement : le brouillon peut être lu avant le premier affichage.
@@ -202,9 +228,9 @@
 <Heros
   format="banniere"
   theme="clair"
-  titre="Formaliser une PSSI"
+  {titre}
   description="Une PSSI est un document court, signé par le dirigeant, qui fixe la gouvernance, les objectifs et les engagements de l’organisation en matière de sécurité numérique."
-  propriétésFilAriane={{ feuille: 'Formaliser une PSSI' }}
+  {propriétésFilAriane}
 />
 
 <div class="page">
