@@ -10,6 +10,8 @@
   import LienObservatoire from '@navigation/LienObservatoire.svelte';
   import Navigation from '@navigation/Navigation.svelte';
 
+  import type { Page } from '../page';
+
   const marque = {
     id: 'haut-de-page',
     brandLinkHref: '/',
@@ -30,10 +32,8 @@
   >;
   const DsfrHeader = DsfrHeaderUiKit as unknown as Component<ComponentProps<typeof DsfrHeaderUiKit> & SnippetsEntete>;
 
-  const { sansMenu = false, utilisateurConnecté = false }: { sansMenu?: boolean; utilisateurConnecté?: boolean } =
-    $props();
-
-  const afficheNavigation = $derived($profilChargé ? !$profilStore : !utilisateurConnecté);
+  const { layout, utilisateurConnecté }: { layout?: Page['layout']; utilisateurConnecté: boolean } = $props();
+  const avecNavigation = $derived($profilChargé ? !$profilStore : !utilisateurConnecté);
 </script>
 
 <DsfrSkipLink
@@ -42,7 +42,7 @@
     { label: 'Pied de page', href: '#pied' },
   ]}
 />
-{#if sansMenu}
+{#if layout === 'sans-menu'}
   <DsfrHeaderUiKit {...marque} />
 {:else}
   <DsfrHeader
@@ -75,7 +75,7 @@
       </div>
     {/snippet}
     {#snippet navigation()}
-      {#if afficheNavigation}
+      {#if avecNavigation}
         <div id="navigation">
           <Navigation />
         </div>

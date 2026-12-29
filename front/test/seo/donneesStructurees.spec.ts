@@ -4,12 +4,10 @@ import { describe, expect, it } from 'vitest';
 
 import { construitPage, type MétadonnéesSeo } from '@seo/donneesStructurees';
 import Seo from '@seo/Seo.svelte';
-import SeoCommun from '@seo/SeoCommun.svelte';
 import SeoPage from '@seo/SeoPage.svelte';
 import SeoSite from '@seo/SeoSite.svelte';
 
 import Article from '../../src/article/Article.svelte';
-import { Article as ModèleArticle } from '../../src/article/article.type';
 import Catalogue from '../../src/catalogue/Catalogue.svelte';
 import { DroitAcces, Typologie, type ItemCyber as DonnéesItemCyber } from '../../src/catalogue/Catalogue.types';
 import { Langue } from '../../src/catalogue/Guide.types';
@@ -54,17 +52,15 @@ const contexte = (route: string) =>
     ['location', new URL('https://example.test' + route)],
   ]);
 
-describe('Les données structurées rendues côté serveur', () => {
-  it.each([true, false])(
-    'rend le SEO commun avec les données du site selon le type de page (%s)',
-    (avecDonnéesSite) => {
-      const { head } = render(SeoCommun, { props: { avecDonnéesSite }, context: contexte('/partage-cyberdepart') });
-      expect(head).toContain('<title>Titre | MesServicesCyber</title>');
-      expect(head).toContain('rel="canonical" href="https://example.test/partage-cyberdepart"');
-      expect(lisScripts(head)).toHaveLength(avecDonnéesSite ? 2 : 0);
-    }
-  );
+const rendAvecMétadonnées = <P extends Record<string, unknown>>(
+  composant: Component<P>,
+  options: { props: P; context: Map<string, unknown> }
+) => {
+  const { body, head } = render(composant, options);
+  return { body, head: render(SeoPage, { context: options.context }).head + head };
+};
 
+describe('Les données structurées rendues côté serveur', () => {
   it.each([
     { environnement: 'production', noindex: false, robots: false },
     { environnement: 'production', noindex: true, robots: true },
@@ -94,7 +90,7 @@ describe('Les données structurées rendues côté serveur', () => {
   });
 
   it('conserve le noindex sans URL canonique ni URL de partage sur la page 404', () => {
-    const seo = { ...métadonnées('/404.html'), environnement: 'production', noindex: true, pageIntrouvable: true };
+    const seo = { ...métadonnées('/404.html'), environnement: 'production', noindex: true, pageErreur: true };
     const { head } = render(SeoPage, { context: new Map([['seo', seo]]) });
 
     expect(head).toContain('name="robots" content="noindex, nofollow"');
@@ -136,7 +132,7 @@ describe('Les données structurées rendues côté serveur', () => {
   });
 
   it('utilise les métadonnées spécifiques de la page pour le head et le JSON-LD', () => {
-    const { head } = render(Seo, {
+    const { head } = rendAvecMétadonnées(Seo, {
       props: {
         titre: 'Titre spécifique',
         cheminCanonique: '/page-canonique',
@@ -174,7 +170,7 @@ describe('Les données structurées rendues côté serveur', () => {
   };
 
   it('déclare la fiche cyber et son service', () => {
-    const { head } = render(ItemCyber, { props: { item }, context: contexte('/fiche-item-cyber') });
+    const { head } = rendAvecMétadonnées(ItemCyber, { props: { item }, context: contexte('/fiche-item-cyber') });
     const [page, filAriane, service] = lisScripts(head);
     expect(head).toContain('<title>Service | MesServicesCyber</title>');
     expect(head).toContain('rel="canonical" href="https://example.test/services/mon-service"');
@@ -282,7 +278,7 @@ describe('Les données structurées rendues côté serveur', () => {
     contenu: '<p>Contenu</p>',
     description: 'Description',
     dateDePublication: undefined,
-    dateDeMiseÀJour: new Date('2026-01-01'),
+    dateDeMiseÀJour: '2026-01-01',
     tableDesMatières: [],
   };
 
@@ -290,7 +286,7 @@ describe('Les données structurées rendues côté serveur', () => {
     const route = '/guides/devsecops';
     const contexteGuide = contexte(route + '/?utm_source=test');
     contexteGuide.set('seo', métadonnées('/guides'));
-    const { head } = render(Guide, { props: { guideInitial: guide }, context: contexteGuide });
+    const { head } = rendAvecMétadonnées(Guide, { props: { guideInitial: guide }, context: contexteGuide });
     expect(head).toContain('rel="canonical" href="https://example.test' + route + '"');
     expect(head).toContain('property="og:url" content="https://example.test' + route + '"');
     const [page, , document] = lisScripts(head);
@@ -309,11 +305,11 @@ describe('Les données structurées rendues côté serveur', () => {
   });
 
   it('référence les traductions et les variantes linguistiques dans les deux sens', () => {
-    const français = render(Guide, {
+    const français = rendAvecMétadonnées(Guide, {
       props: { guideInitial: guide, cheminTraduction: '/guides/en-devsecops' },
       context: contexte('/guides/devsecops?utm_source=test'),
     });
-    const anglais = render(Guide, {
+    const anglais = rendAvecMétadonnées(Guide, {
       props: {
         guideInitial: { ...guide, id: 'en-devsecops', langue: Langue.EN },
         cheminTraduction: '/guides/devsecops',
@@ -340,7 +336,7 @@ describe('Les données structurées rendues côté serveur', () => {
   it('déclare le financement et sa collection', () => {
     const contexteFinancement = contexte('/financements/1');
     contexteFinancement.set('seo', métadonnées('/financements'));
-    const { head } = render(Financements, {
+    const { head } = rendAvecMétadonnées(Financements, {
       props: { financementInitial: financement },
       context: contexteFinancement,
     });
@@ -354,7 +350,7 @@ describe('Les données structurées rendues côté serveur', () => {
       funder: { name: 'BPI France' },
       areaServed: ['France'],
     });
-    const liste = render(Financements, {
+    const liste = rendAvecMétadonnées(Financements, {
       props: { financementsInitiaux: [financement] },
       context: contexte('/financements'),
     });
@@ -364,10 +360,13 @@ describe('Les données structurées rendues côté serveur', () => {
   it('déclare un article de conseils cyber sans doublon', () => {
     const contexteArticle = contexte('/conseils-cyber/article');
     contexteArticle.set('seo', métadonnées('/conseils-cyber'));
-    const conseil = render(ConseilsCyber, {
-      props: { articlePréchargé: article },
+    const conseil = rendAvecMétadonnées(ConseilsCyber, {
+      props: { slug: 'article', articlePréchargé: article },
       context: contexteArticle,
     });
+    expect(conseil.body).toContain('Cet article vous a-t-il aidé');
+    expect(conseil.body).toContain('Partager la page');
+    expect(conseil.body).toContain('https://example.test/conseils-cyber/article');
     expect(conseil.head).toContain('<title>Article | MesServicesCyber</title>');
     expect(conseil.head).toContain('rel="canonical" href="https://example.test/conseils-cyber/article"');
     expect(conseil.head).toContain('property="og:url" content="https://example.test/conseils-cyber/article"');
@@ -378,14 +377,20 @@ describe('Les données structurées rendues côté serveur', () => {
   });
 
   it('déclare le Kit Relais', () => {
-    const kit = render(Article, {
-      props: { articlePréchargé: new ModèleArticle(article) },
+    const kit = rendAvecMétadonnées(Article, {
+      props: { articlePréchargé: article },
       context: contexte('/kit-relais'),
     });
+    expect(kit.body).not.toContain('Cet article vous a-t-il aidé');
+    expect(kit.body).not.toContain('Partager la page');
     expect(kit.head).toContain('<title>Article | MesServicesCyber</title>');
     expect(kit.head).toContain('name="description" content="Description"');
     expect(lisScripts(kit.head)[0]).toMatchObject({ name: 'Article', description: 'Description' });
-    expect(lisScripts(kit.head)[2]).toMatchObject({ '@type': 'Article', headline: 'Article' });
+    expect(lisScripts(kit.head)[2]).toMatchObject({
+      '@type': 'Article',
+      headline: 'Article',
+      dateModified: '2026-01-01T00:00:00.000Z',
+    });
   });
 
   it('déclare la page des contacts', () => {
@@ -402,7 +407,7 @@ describe('Les données structurées rendues côté serveur', () => {
       sectoriels: {},
       nationaux: [],
     };
-    const région = render(Contacts, {
+    const région = rendAvecMétadonnées(Contacts, {
       props: { contactsInitiaux: contactsInitiaux as never, regionInitiale: 'FR-BRE' },
       context: contexteRégion,
     });
@@ -462,13 +467,15 @@ describe('Les données structurées rendues côté serveur', () => {
     ['/services/pix', Typologie.SERVICE, 'Service'],
   ] as const)('décrit la nature de %s', (route, typologie, type) => {
     const service = { ...item, id: route, typologie, sources: route === '/services/pix' ? [] : ['ANSSI'] };
-    const données = lisScripts(render(ItemCyber, { props: { item: service }, context: contexte(route) }).head);
+    const données = lisScripts(
+      rendAvecMétadonnées(ItemCyber, { props: { item: service }, context: contexte(route) }).head
+    );
     expect(données[2]['@type']).toEqual(type);
     if (route === '/services/pix') expect(données[2].provider).toBeUndefined();
   });
 
   it('déclare la liste des conseils cyber', () => {
-    const { head } = render(ConseilsCyber, {
+    const { head } = rendAvecMétadonnées(ConseilsCyber, {
       props: { résumésPréchargés: [{ id: '1', slug: 'article', titre: 'Article' }] },
       context: contexte('/conseils-cyber'),
     });

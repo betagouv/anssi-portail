@@ -1,14 +1,13 @@
 import { Request, Response, Router } from 'express';
 
-import { HttpStatusCode } from '@anssi-portail/axios';
-
-import { ConfigurationServeur } from './configurationServeur.js';
+import type { ConfigurationServeur } from './configurationServeur.js';
 import { filetRouteAsynchrone } from './middlewares/middleware.js';
 import { destinationAprèsConnexion } from './routesPagesConnectees.js';
 import { detruisSession } from './session.js';
 import { corpsVide, valideCorpsRequete } from './zod.js';
 
-const ressourcePageConnexion = ({ fournisseurChemin }: ConfigurationServeur): Router => {
+const ressourcePageConnexion = (pages: ConfigurationServeur['pages']): Router => {
+  const destinationAutorisée = destinationAprèsConnexion(pages);
   const routeur = Router();
 
   routeur.get(
@@ -16,16 +15,13 @@ const ressourcePageConnexion = ({ fournisseurChemin }: ConfigurationServeur): Ro
     valideCorpsRequete(corpsVide),
     filetRouteAsynchrone(async (requete: Request, reponse: Response) => {
       const urlRedirection = requete.query.urlRedirection;
-      if (urlRedirection !== undefined && !destinationAprèsConnexion(urlRedirection)) {
+      if (urlRedirection !== undefined && !destinationAutorisée(urlRedirection)) {
         reponse.redirect('/connexion');
         return;
       }
 
       detruisSession(requete, reponse);
-      await reponse
-        .contentType('text/html')
-        .status(HttpStatusCode.Ok)
-        .envoieFichierEnrichi(fournisseurChemin.jekyll.page('connexion'));
+      await reponse.envoiePage('/connexion');
     })
   );
 

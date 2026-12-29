@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto';
 import fs from 'node:fs';
-import matter from '@11ty/gray-matter';
 import { Request, Response, Router } from 'express';
 import { SitemapStream, streamToPromise } from 'sitemap';
 
@@ -12,51 +11,22 @@ interface LienSitemap {
   modifiéLe?: string;
 }
 
-const récupèreLiens = (pages: string[], { fournisseurChemin }: ConfigurationServeur): LienSitemap[] => {
-  const pagesRenommées = {
-    '/cyberdepart/diagnostic-gratuit.html': '/diagnostic-gratuit.html',
-    '/prestataires-labellises.html': '/prestataires.html',
-    '/faire-le-test.html': '/mini-tests.html',
-    '/vrai-faux.html': '/mini-test-vrai-faux.html',
-    '/vrai-faux/quiz.html': '/mini-test-vrai-faux-quiz.html',
-    '/reflexes-cyber-en-ligne.html': '/mini-test-reflexe-cyber.html',
-    '/reflexes-cyber-en-ligne/parcours.html': '/mini-test-reflexe-cyber-parcours.html',
-    '/hameconnage.html': '/mini-test-hameconnage.html',
-    '/hameconnage/test.html': '/mini-test-hameconnage-test.html',
-  };
-
-  return pages.map((page): LienSitemap => {
-    const cheminFichier = fournisseurChemin.jekyll.page(page);
-    let cheminOriginel = cheminFichier
-      .replace('/_site/', '/pages/')
-      .replace('/index.html', page ? '.html' : '/accueil.html');
-    for (const [pageRenomméParJekyll, nomFichierOriginel] of Object.entries(pagesRenommées)) {
-      if (cheminOriginel.endsWith(pageRenomméParJekyll)) {
-        cheminOriginel = cheminOriginel.replace(pageRenomméParJekyll, nomFichierOriginel);
-        break;
-      }
-    }
-
-    const données = matter(fs.readFileSync(cheminOriginel, 'utf-8')).data;
-    return {
-      url: page,
-      modifiéLe: données.modifiéLe ? new Date(données.modifiéLe).toISOString() : undefined,
-    };
-  });
-};
-
-const génèreSitemapXml = async (
-  fichier: string,
-  pagesStatiques: string[],
-  configurationServeur: ConfigurationServeur
-) => {
+const génèreSitemapXml = async (fichier: string, configurationServeur: ConfigurationServeur) => {
   try {
     const items = await configurationServeur.entrepôtItemsCyber.tous();
     const liensItems = items.flatMap((item) =>
       item.contenuHtml !== undefined ? [{ url: item.id, modifiéLe: new Date(item.modifiéLe).toISOString() }] : []
     );
     const liens = [
-      ...récupèreLiens(pagesStatiques, configurationServeur),
+      ...configurationServeur.pages
+        .filter(({ route, noindex }) => {
+          if (noindex) return false;
+          return route === 'publique' || (typeof route === 'object' && route.inclureDansSitemap);
+        })
+        .map((page) => ({
+          url: page.slug,
+          modifiéLe: page.modifiéLe ? new Date(page.modifiéLe).toISOString() : undefined,
+        })),
       ...(await construitRoutesDynamiques(configurationServeur)),
       ...liensItems,
     ];
@@ -77,10 +47,10 @@ const génèreSitemapXml = async (
   }
 };
 
-export const ressourceSitemapXml = (pagesStatiques: string[], configurationServeur: ConfigurationServeur) => {
+export const ressourceSitemapXml = (configurationServeur: ConfigurationServeur) => {
   const cheminVersSitemapXml = configurationServeur.fournisseurChemin.front.sitemapXml();
   if (!cheminVersSitemapXml) return () => {};
-  void génèreSitemapXml(cheminVersSitemapXml, pagesStatiques, configurationServeur);
+  void génèreSitemapXml(cheminVersSitemapXml, configurationServeur);
 
   const routeur = Router();
   routeur.get('', valideCorpsRequete(corpsVide), (_requete: Request, reponse: Response) => {

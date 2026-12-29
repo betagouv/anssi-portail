@@ -43,6 +43,7 @@
   };
 
   onMount(async () => {
+    if (financementsInitiaux) return;
     try {
       chargement = true;
       const reponse = await axios.get<RésuméFinancement[]>('/api/financements');

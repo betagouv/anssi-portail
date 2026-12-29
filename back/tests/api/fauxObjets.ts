@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { join } from 'path';
 import { ErrorRequestHandler } from 'express';
 
@@ -32,7 +33,7 @@ import { AdaptateurProfilAnssi } from '@infra/adaptateurProfilAnssi.js';
 import { AdaptateurRechercheEntreprise } from '@infra/adaptateurRechercheEntreprise.js';
 import { AdaptateurStatistiqueMiniTestsMémoire } from '@infra/adaptateurStatistiqueMiniTestsMemoire.js';
 import { AdaptateurStatistiqueParcoursMémoire } from '@infra/adaptateurStatistiqueParcoursMemoire.js';
-import { AdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
+import { AdaptateurRenduPage } from '@infra/enrichissement/adaptateurRenduPage.js';
 import { EntrepôtContactStatique } from '@infra/entrepotContactStatique.js';
 import { EntrepôtItemsCyberStatique } from '@infra/items-cyber/entrepotItemsCyberStatique.js';
 import { AdaptateurObservatoireMACMemoire } from '@infra/observatoireDesDonnees/adaptateurObservatoireMACMemoire.js';
@@ -67,17 +68,18 @@ export const fauxRapporteur: Rapporteur = {
   erreur: () => {},
 };
 
-export const ressourceFactice = (): string => join(process.cwd(), 'tests', 'ressources', 'factice.html');
+const ressourceFactice = (): string => join(process.cwd(), 'tests', 'ressources', 'factice.html');
 export const typstFactice = (): string => join(process.cwd(), 'tests', 'ressources', 'factice.typ');
 export const fauxFournisseurDeChemin: FournisseurChemin = {
   front: {
     sitemapXml: () => '',
     police: (nomDePolice: string) => join(process.cwd(), '..', 'front', 'assets', 'fonts', nomDePolice),
-    assets: () => ressourceFactice(),
-    client: () => ressourceFactice(),
-    composantSvelteCompilé: (_nom: string) => ressourceFactice(),
     robotsTxt: () => ressourceFactice(),
     llmsTxt: () => ressourceFactice(),
+    serveur: () => ressourceFactice(),
+
+    assets: () => ressourceFactice(),
+    client: () => ressourceFactice(),
     favicon: () => ressourceFactice(),
   },
   back: {
@@ -154,12 +156,6 @@ export const fauxFournisseurDeChemin: FournisseurChemin = {
     modèleSuiviDesDéparts: () =>
       join(process.cwd(), 'src', 'api', 'outils', 'modeleSuiviDesDeparts', 'modele-suivi-des-departs.docx'),
   },
-  jekyll: {
-    page403: () => ressourceFactice(),
-    page404: () => ressourceFactice(),
-    pageMaintenance: () => ressourceFactice(),
-    page: (_nom: string) => ressourceFactice(),
-  },
 };
 
 export const fauxAdaptateurOIDC: AdaptateurOIDC = {
@@ -189,8 +185,16 @@ export const fauxAdaptateurJWT: AdaptateurJWT = {
   decode: (_: string) => ({}),
 };
 
-export const fauxAdaptateurEnrichissement: AdaptateurEnrichissement = {
-  enrichisAvecComposants: async (contenuPage) => contenuPage,
+export const fauxAdaptateurRenduPage: AdaptateurRenduPage = {
+  pages: process.env.VITEST
+    ? Object.values(
+        import.meta.glob<AdaptateurRenduPage['pages'][number]>('../../../front/src/**/*.page.ts', {
+          eager: true,
+          import: 'default',
+        })
+      )
+    : [],
+  rend: async (slug) => slug,
 };
 
 const fausseOrganisation = {
@@ -238,7 +242,10 @@ const entrepotUtilisateur = new EntrepotUtilisateurMemoire();
 const CINQ_MINUTES = Temporal.Duration.from({ minutes: 5 });
 
 export const fauxAdaptateurEnvironnement: AdaptateurEnvironnement = {
-  versionDeConstruction: () => '',
+  vite: {
+    actif: () => false,
+    port: () => 3001,
+  },
   chiffrement: {
     cleChaCha20Hex: () => 'uneCléCha20Hex',
   },
@@ -348,14 +355,14 @@ export const fauxAdaptateurEnvironnement: AdaptateurEnvironnement = {
 };
 
 const vraiMiddleware = fabriqueMiddleware({
+  rapporteur: fauxRapporteur,
   adaptateurJWT: fauxAdaptateurJWT,
-  fournisseurChemin: fauxFournisseurDeChemin,
   adaptateurEnvironnement: fauxAdaptateurEnvironnement,
-  adaptateurEnrichissement: fauxAdaptateurEnrichissement,
+  adaptateurRenduPage: fauxAdaptateurRenduPage,
 });
 
 export const fauxMiddleware: Middleware = {
-  ajouteMethodeEnrichissement: vraiMiddleware.ajouteMethodeEnrichissement,
+  ajouteMethodeRendu: vraiMiddleware.ajouteMethodeRendu,
   positionneLesCsp: () => async (_, __, suite) => {
     suite();
   },
@@ -512,6 +519,7 @@ export const configurationDeTestDuServeur: ConfigurationServeur = {
   fournisseurChemin: fauxFournisseurDeChemin,
   generateurCodeSessionDeGroupe: fauxGenerateurCodeSessionDeGroupe,
   messagerieInstantanee: fausseMessagerieInstantanee,
+  pages: fauxAdaptateurRenduPage.pages,
   middleware: vraiMiddleware,
   reseau: {
     trustProxy: 0,

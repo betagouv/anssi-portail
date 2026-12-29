@@ -1,16 +1,22 @@
+import type { ItemCyber } from '@metier/items-cyber/itemCyber.js';
+import type { CodeRégion } from '@metier/referentielRegions.js';
+import { traductionDuGuide } from '@metier/traductionsGuides.js';
 import type { ConfigurationServeur } from '@api/configurationServeur.js';
 
-import type { DonnéesParChargeur } from '../../../../front/src/donneesChargeurs.js';
+import type { CléChargeur, DonnéesParChargeur } from '../../../../front/src/contratRendu.js';
 import { guidePresentation } from '../../presentation/guides/guidePresentation.js';
-import { RésolveurDePage } from './resolveurDePage.js';
 
-type Chargeurs = {
-  [Clé in keyof DonnéesParChargeur]: (...args: ParamètresChargeur<Clé>) => Promise<DonnéesParChargeur[Clé] | undefined>;
+export type ParamètresPage = {
+  slug?: string;
+  regionInitiale?: CodeRégion;
+  idFinancement?: number;
+  item?: ItemCyber;
 };
 
-type ParamètresChargeur<Clé> = Clé extends 'itemsCyber' | 'guidesCatalogue' | 'exigences' ? [] : [route: string];
+export class PageIntrouvable extends Error {}
 
-type DépendancesChargeurs = Pick<
+type Chargeurs = { [Clé in CléChargeur]: (paramètres: ParamètresPage) => Promise<DonnéesParChargeur[Clé]> };
+export type DépendancesChargeurs = Pick<
   ConfigurationServeur,
   | 'adaptateurEnvironnement'
   | 'entrepotGuide'
@@ -29,76 +35,61 @@ export const fabriqueChargeurs = ({
   entrepôtArticle,
   entrepôtContact,
   entrepôtItemsCyber,
-}: DépendancesChargeurs) => {
-  const résolveur = new RésolveurDePage(entrepotGuide, entrepotFinancement, entrepôtArticle, entrepôtItemsCyber);
-  return {
-    itemsCyber: async () => ({
-      itemsCyber: await entrepôtItemsCyber.tous(),
-      ordreParBesoin: await entrepôtItemsCyber.ordreParBesoin(),
-    }),
-    guidesCatalogue: async () => {
-      const guides = await entrepotGuide.tous();
+}: DépendancesChargeurs) =>
+  ({
+    itemCyber: async ({ item }) => {
+      if (!item) throw new Error('Item cyber manquant');
+      return { item };
+    },
+    itemsCyber: async () => ({ itemsCyber: await entrepôtItemsCyber.tous() }),
+    catalogue: async () => {
+      const itemsCyber = await entrepôtItemsCyber.tous();
+      const guidesAvecImages = (await entrepotGuide.tous())
+        .filter((guide) => guide.estPublie())
+        .map(guidePresentation(adaptateurEnvironnement));
+
       return {
-        guides: guides.filter((guide) => guide.estPublie()).map(guidePresentation(adaptateurEnvironnement)),
+        itemsCyber,
+        guides: guidesAvecImages,
+        ordreParBesoin: await entrepôtItemsCyber.ordreParBesoin(),
       };
     },
-    guide: async (routeDemandée: string) => {
-      const guideTrouvé = await résolveur.guide(routeDemandée);
-      if (!guideTrouvé) {
-        return;
-      }
-
-      const { guide, traduction, guidesDeMemesCollections } = guideTrouvé;
+    kitRelais: async () => ({ articlePréchargé: await entrepôtArticle.kitRelais() }),
+    article: async ({ slug }) => {
+      if (!slug) return { résumésPréchargés: await entrepôtArticle.tousLesArticlesDeBlog() };
+      const articlePréchargé = await entrepôtArticle.articleDeBlogParSlug(slug);
+      if (!articlePréchargé) throw new PageIntrouvable(slug);
+      return { slug, articlePréchargé };
+    },
+    guide: async ({ slug }) => {
+      if (!slug) throw new PageIntrouvable();
+      const guides = await entrepotGuide.tous();
+      const guide = guides.find((g) => g.id === slug);
+      if (!guide) throw new PageIntrouvable(slug);
+      const traduction = traductionDuGuide(guide, guides);
       const guideInitial = guidePresentation(adaptateurEnvironnement)(guide);
       return {
         guideInitial,
         cheminTraduction: traduction ? `/guides/${traduction.id}` : undefined,
-        guidesDeMemesCollections: guidesDeMemesCollections.map(guidePresentation(adaptateurEnvironnement)),
+        guidesDeMemesCollections: (await guide.deMemesCollections(entrepotGuide)).map(
+          guidePresentation(adaptateurEnvironnement)
+        ),
       };
     },
-    exigences: async () => {
-      return { exigences: await entrepotExigence.parReferentiel('NIS2') };
+    exigences: async () => ({ exigences: await entrepotExigence.parReferentiel('NIS2') }),
+    financements: async ({ idFinancement }) => {
+      if (idFinancement === undefined) return { financementsInitiaux: await entrepotFinancement.tous() };
+      if (!Number.isSafeInteger(idFinancement)) throw new PageIntrouvable();
+      const financementInitial = await entrepotFinancement.parId(idFinancement);
+      if (!financementInitial) throw new PageIntrouvable(String(idFinancement));
+      return { financementInitial };
     },
-    financements: async (routeDemandée: string) => {
-      if (routeDemandée === '/financements') {
-        const financementsInitiaux = await entrepotFinancement.tous();
-        return { financementsInitiaux };
-      }
-
-      const financementInitial = await résolveur.financement(routeDemandée);
-      if (financementInitial) {
-        return { financementInitial };
-      }
-    },
-    contacts: async (routeDemandée: string) => {
-      if (!routeDemandée.match(/\/contacts(\/[^/]*)?\/?$/)) {
-        return;
-      }
-
+    contacts: async ({ regionInitiale }) => {
       const contactsInitiaux = {
         regionaux: await entrepôtContact.régionaux(),
         sectoriels: await entrepôtContact.sectoriels(),
         nationaux: await entrepôtContact.nationaux(),
       };
-      const codeRegion = résolveur.codeRegionContact(routeDemandée);
-      return codeRegion ? { contactsInitiaux, regionInitiale: codeRegion } : { contactsInitiaux };
+      return regionInitiale ? { contactsInitiaux, regionInitiale } : { contactsInitiaux };
     },
-    article: async (routeDemandée: string) => {
-      if (routeDemandée === '/conseils-cyber') {
-        const résumésPréchargés = await entrepôtArticle.tousLesArticlesDeBlog();
-        return { résumésPréchargés };
-      }
-
-      const articlePréchargé = await résolveur.article(routeDemandée);
-      if (articlePréchargé) {
-        return { articlePréchargé };
-      }
-    },
-    itemCyber: async (routeDemandée: string) => {
-      const item = await résolveur.itemsCyber(routeDemandée);
-      if (!item) return;
-
-      return { item };
-    },
-  } satisfies Chargeurs;
-};
+  }) satisfies Chargeurs;

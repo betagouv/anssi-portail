@@ -11,7 +11,7 @@ description: >-
 # Animer une illustration
 
 Toutes les illustrations animées partagent un composant orchestrateur,
-`front/lib-svelte/src/accueil/animation/IllustrationAnimee.svelte`, et une
+`front/src/accueil/animation/IllustrationAnimee.svelte`, et une
 convention de nommage de calques. Une scène est un SVG inliné dont les calques
 portent des classes ; l'orchestrateur y accroche la chorégraphie.
 
@@ -42,7 +42,7 @@ vectorisé. Un aplat ne peut pas se dessiner progressivement.
 ```bash
 python3 .agents/skills/animer-illustration/scripts/preparer_illustration.py <export.svg> \
   --composant SectionMachin \
-  --sortie front/lib-svelte/src/<domaine>/animation \
+  --sortie front/src/<domaine>/animation \
   --images front/assets/images/<domaine>/animation
 ```
 
@@ -58,7 +58,7 @@ Puis formater et contrôler :
 
 ```bash
 pnpm --filter @anssi-portail/svelte exec prettier --write <composant>
-python3 .agents/skills/animer-illustration/scripts/auditer_traces.py front/lib-svelte/src
+python3 .agents/skills/animer-illustration/scripts/auditer_traces.py front/src
 ```
 
 ### 3. Créer le composant enveloppe
@@ -102,7 +102,7 @@ scènes. Une cinématique d'entrée jouée une fois n'en a pas besoin.
 - vérifier si l'image statique remplacée sert ailleurs avant de la supprimer.
 
 ```bash
-grep -rn "<nom-image>" front back --include="*.svelte" --include="*.html" | grep -v /_site/
+grep -rn "<nom-image>" front back --include="*.svelte" --include="*.html"
 git status --porcelain   # aucun .svg source ne doit rester indexé
 ```
 
@@ -124,6 +124,6 @@ réduit.
 Contrôle minimal avant de rendre la main :
 
 ```bash
-python3 .agents/skills/animer-illustration/scripts/auditer_traces.py front/lib-svelte/src
+python3 .agents/skills/animer-illustration/scripts/auditer_traces.py front/src
 pnpm lint && pnpm --filter @anssi-portail/svelte build
 ```

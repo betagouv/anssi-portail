@@ -15,5 +15,8 @@ export const seConnecte = async (page: Page, email = donneesTestsAccessibilite.u
       sameSite: 'Lax',
     },
   ]);
-  await page.goto(`/oidc/apres-authentification?email=${encodeURIComponent(email)}`);
+  const réponse = await page.goto(`/oidc/apres-authentification?email=${encodeURIComponent(email)}`);
+  if (réponse?.ok() && new URL(réponse.url()).pathname === '/oidc/apres-authentification') {
+    await page.waitForURL('/tableau-de-bord');
+  }
 };

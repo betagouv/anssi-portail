@@ -17,12 +17,10 @@ find . -path '*/node_modules/@lab-anssi/ui-kit/dist/ui-kit-components.json' -pri
 Pour chaque composant, vérifier `tagName`, `props`, nom d'attribut HTML,
 événements, slots et exemple. Ne jamais inventer tag ou propriété.
 
-Web components sont chargés globalement par `front/_layouts/defaut.html`. Version
-vient de `front/lib-svelte/package.json`, lue par
-`front/_plugins/package_json.rb` et exposée comme `site.version_lab_ui_kit`.
+Le document SSR dans `front/src/serveur.ts` charge le UI Kit avec la version installée par pnpm, lue par Vite.
 
 Si élément Figma ne correspond à aucun composant manifeste, utiliser HTML natif,
-SVG/image ou composant existant dans `front/lib-svelte/src/ui/`.
+SVG/image ou composant existant dans `front/src/ui/`.
 
 ## Tokens CSS locaux
 
@@ -53,9 +51,9 @@ Breakpoints définis dans `front/assets/styles/responsive.scss` : `xs` 320 px,
 
 Inspecter signatures actuelles avant usage :
 
-- `front/lib-svelte/src/ui/Heros.svelte` pour formats `banniere`, `heros`,
+- `front/src/ui/Heros.svelte` pour formats `banniere`, `heros`,
   `heros-centre`, `details` ;
-- `front/lib-svelte/src/ui/HerosRiche.svelte` pour variantes `bleu-clair`,
+- `front/src/ui/HerosRiche.svelte` pour variantes `bleu-clair`,
   `vert-clair`, `cafe-creme`.
 
 ## Assets

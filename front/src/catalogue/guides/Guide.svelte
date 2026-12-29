@@ -28,12 +28,13 @@
   import PopoverLienVersParcoursComplet from './PopoverLienVersParcoursComplet.svelte';
 
   type Props = {
+    slug?: string;
     guideInitial?: Guide;
     cheminTraduction?: string;
     guidesDeMemesCollections?: Guide[];
   };
 
-  const { guideInitial, cheminTraduction, guidesDeMemesCollections }: Props = $props();
+  const { slug, guideInitial, cheminTraduction, guidesDeMemesCollections }: Props = $props();
   let itemMenuActif = $state('#presentation');
 
   let guide = $state<Guide | undefined>(
@@ -51,11 +52,11 @@
   }
 
   onMount(async () => {
+    if (guideInitial || !slug) return;
     try {
       chargementEnCours = true;
-      const idGuideACharger = new URL(window.location.href).pathname;
       await chargeGuidesDansLeStore();
-      guide = $guidesStore.find((g) => g.id === idGuideACharger);
+      guide = $guidesStore.find((g) => g.id === '/guides/' + slug);
     } finally {
       chargementEnCours = false;
     }

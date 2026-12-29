@@ -185,6 +185,7 @@ describe('La ressource apres authentification OIDC', () => {
       const reponse = await requeteGet();
 
       expect(reponse.status).toBe(HttpStatusCode.Forbidden);
+      expect(reponse.text).toBe('/403');
     });
 
     it("jette une erreur 401 si le cookie AgentConnectInfo n'est pas défini", async () => {

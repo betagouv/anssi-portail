@@ -6,22 +6,22 @@ import { creeServeur } from '@api/msc/index.js';
 
 import {
   configurationDeTestDuServeur,
-  fauxAdaptateurEnrichissement,
   fauxAdaptateurEnvironnement,
   fauxAdaptateurJWT,
-  fauxFournisseurDeChemin,
+  fauxAdaptateurRenduPage,
+  fauxRapporteur,
 } from './fauxObjets.js';
 
 describe('Lorsque l’application est en maintenance', () => {
   it('sers les ressources statiques', async () => {
     const middleware = fabriqueMiddleware({
+      rapporteur: fauxRapporteur,
       adaptateurJWT: fauxAdaptateurJWT,
-      fournisseurChemin: fauxFournisseurDeChemin,
       adaptateurEnvironnement: {
         ...fauxAdaptateurEnvironnement,
         maintenance: { actif: () => true, detailsPreparation: () => undefined },
       },
-      adaptateurEnrichissement: fauxAdaptateurEnrichissement,
+      adaptateurRenduPage: fauxAdaptateurRenduPage,
     });
     const configurationServeur = {
       ...configurationDeTestDuServeur,

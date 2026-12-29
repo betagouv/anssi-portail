@@ -63,7 +63,9 @@
   $effect(() => {
     const charge = async () => {
       chargement = true;
-      await recupereLesExigences();
+      if (exigencesInitiales && source === 'NIS2' && !cible && langueSelectionnee === 'FR') {
+        $exigencesStore = exigencesInitiales;
+      } else await recupereLesExigences();
 
       chargement = false;
       if (!referentielSelectionne) {

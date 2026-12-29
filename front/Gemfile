@@ -1,6 +1,0 @@
-source "https://rubygems.org"
-gem "jekyll", "~> 4.4.1"
-gem 'jekyll-dotenv'
-gem 'jekyll-environment-variables'
-gem 'csv', '3.3.8'
-gem 'base64'

@@ -1,58 +1,34 @@
 <script lang="ts">
-  import { getContext } from 'svelte';
+  import { getContext, untrack } from 'svelte';
 
   import {
     construitPage,
     sérialiseScriptsJsonLd,
     texte,
-    titreAvecNomDuSite,
     urlAbsolue,
     type MétadonnéesSeo,
     type PropriétésSeo,
   } from './donneesStructurees';
 
   const { titre, description, cheminCanonique, variantesLinguistiques, donnéesStructurées }: PropriétésSeo = $props();
-  const contexte = getContext<MétadonnéesSeo | undefined>('seo');
-  const location = getContext<URL | undefined>('location');
-  const urlCanonique = $derived(cheminCanonique ? urlAbsolue(cheminCanonique, contexte?.url ?? location) : undefined);
-  const titreComplet = $derived(titre ? titreAvecNomDuSite(texte(titre)) : undefined);
-  const descriptionSeo = $derived(description ? texte(description) : undefined);
-  const métadonnées = $derived(
-    contexte
-      ? {
-          ...contexte,
-          url: urlCanonique ? new URL(urlCanonique) : contexte.url,
-          titre: titre ? texte(titre) : contexte.titre,
-          description: descriptionSeo ?? contexte.description,
-        }
-      : undefined
-  );
-  const définition = $derived(métadonnées ? donnéesStructurées(métadonnées) : undefined);
-  const données = $derived(métadonnées && définition ? construitPage(métadonnées, définition) : []);
-  const scriptsJsonLd = $derived(sérialiseScriptsJsonLd(données));
+  const métadonnées = getContext<MétadonnéesSeo>('seo');
+  untrack(() => {
+    const canonique = urlAbsolue(cheminCanonique, métadonnées.url);
+    if (canonique) métadonnées.url = new URL(canonique);
+    if (titre) métadonnées.titre = texte(titre);
+    if (description) métadonnées.description = texte(description);
+  });
+  const définition = $derived(donnéesStructurées(métadonnées));
+  const scriptsJsonLd = $derived(sérialiseScriptsJsonLd(définition ? construitPage(métadonnées, définition) : []));
 </script>
 
 <svelte:head>
-  {#if urlCanonique}
-    <link rel="canonical" href={urlCanonique} />
-    <meta property="og:url" content={urlCanonique} />
-  {/if}
   {#each Object.entries(variantesLinguistiques ?? {}) as [langue, chemin] (langue)}
-    {const href = $derived(urlAbsolue(chemin, contexte?.url ?? location))}
+    {const href = $derived(urlAbsolue(chemin, métadonnées.url))}
     {#if href}
       <link rel="alternate" hreflang={langue} {href} />
     {/if}
   {/each}
-  {#if titreComplet}
-    <title>{titreComplet}</title>
-    <meta property="og:title" content={titreComplet} />
-    <meta name="twitter:title" content={titreComplet} />
-  {/if}
-  {#if descriptionSeo}
-    <meta name="description" content={descriptionSeo} />
-    <meta property="og:description" content={descriptionSeo} />
-    <meta name="twitter:description" content={descriptionSeo} />
-  {/if}
   <!-- eslint-disable-next-line svelte/no-at-html-tags -->
   {@html scriptsJsonLd}
 </svelte:head>

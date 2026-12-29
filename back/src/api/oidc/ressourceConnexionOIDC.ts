@@ -7,14 +7,15 @@ import { corpsVide, valideCorpsRequete } from '../zod.js';
 
 const DEUX_MINUTES = Temporal.Duration.from({ minutes: 2 });
 
-const ressourceConnexionOIDC = ({ adaptateurOIDC }: ConfigurationServeur) => {
+const ressourceConnexionOIDC = ({ adaptateurOIDC, pages }: ConfigurationServeur) => {
   const routeur = Router();
+  const destinationAutorisée = destinationAprèsConnexion(pages);
   routeur.get(
     '/',
     valideCorpsRequete(corpsVide),
     filetRouteAsynchrone(async (requete, reponse) => {
       const { url, state, nonce } = await adaptateurOIDC.genereDemandeAutorisation();
-      const urlRedirection = destinationAprèsConnexion(requete.query.urlRedirection);
+      const urlRedirection = destinationAutorisée(requete.query.urlRedirection);
       // Une destination trop longue ne doit pas empêcher le navigateur de conserver le nonce et le state.
       const infos = { state, nonce, urlRedirection };
       if (encodeURIComponent(JSON.stringify(infos)).length > 4000) infos.urlRedirection = undefined;

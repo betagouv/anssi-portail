@@ -9,7 +9,7 @@ import { corpsVide, valideCorpsRequete } from './zod.js';
 
 export const ressourcePageItemCyber = (
   typologies: ItemCyber['typologie'][],
-  { fournisseurChemin, entrepôtItemsCyber }: ConfigurationServeur
+  { entrepôtItemsCyber }: ConfigurationServeur
 ): Router => {
   const routeur = Router();
 
@@ -20,10 +20,10 @@ export const ressourcePageItemCyber = (
       const item = await entrepôtItemsCyber.parNom(String(requête.params.id));
 
       if (!item || !typologies.includes(item.typologie)) {
-        return erreurPageNonTrouvée(réponse, fournisseurChemin);
+        return erreurPageNonTrouvée(réponse);
       }
 
-      await réponse.type('html').envoieFichierEnrichi(fournisseurChemin.jekyll.page('fiche-item-cyber'));
+      await réponse.envoiePage('/fiche-item-cyber', { item });
     })
   );
 

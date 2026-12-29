@@ -10,7 +10,7 @@ describe('Le chargeur de props des contacts', () => {
   const { contacts } = fabriqueChargeurs({ ...configurationDeTestDuServeur, entrepôtContact });
 
   it('fournit tous les contacts sur /contacts', async () => {
-    const props = await contacts('/contacts');
+    const props = await contacts({});
 
     expect(props).toStrictEqual({
       contactsInitiaux: {
@@ -22,12 +22,8 @@ describe('Le chargeur de props des contacts', () => {
   });
 
   it('fournit aussi la région demandée sur /contacts/fr-bre', async () => {
-    const props = await contacts('/contacts/fr-bre');
+    const props = await contacts({ regionInitiale: 'FR-BRE' });
 
     expect(props).toMatchObject({ regionInitiale: 'FR-BRE' });
-  });
-
-  it('ne fournit rien pour une autre page', async () => {
-    expect(await contacts('/financements')).toBeUndefined();
   });
 });

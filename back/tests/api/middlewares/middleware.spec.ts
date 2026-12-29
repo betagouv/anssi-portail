@@ -8,20 +8,18 @@ import { HttpStatusCode } from '@anssi-portail/axios';
 
 import { Utilisateur } from '@metier/utilisateur.js';
 import { AdaptateurJWT } from '@api/adaptateurJWT.js';
-import { FournisseurChemin } from '@api/fournisseurChemin.js';
 import { fabriqueMiddleware, Middleware } from '@api/middlewares/middleware.js';
 import { AdaptateurEnvironnement } from '@infra/adaptateurEnvironnement.js';
 import { AdaptateurHachage } from '@infra/adaptateurHachage.js';
-import { AdaptateurEnrichissement } from '@infra/enrichissement/adaptateurEnrichissement.js';
+import { AdaptateurRenduPage } from '@infra/enrichissement/adaptateurRenduPage.js';
+import { PageIntrouvable } from '@infra/enrichissement/chargeurs.js';
 
 import { EntrepotUtilisateurMemoire } from '../../persistance/entrepotUtilisateurMemoire.js';
 import {
-  fauxAdaptateurEnrichissement,
   fauxAdaptateurEnvironnement,
   fauxAdaptateurHachage,
   fauxAdaptateurJWT,
-  fauxFournisseurDeChemin,
-  ressourceFactice,
+  fauxAdaptateurRenduPage,
 } from '../fauxObjets.js';
 import { jeanneDupont } from '../objetsPretsALEmploi.js';
 
@@ -35,25 +33,26 @@ describe('Le middleware', () => {
   let reponse: Response;
   let middleware: Middleware;
   let adaptateurJWT: AdaptateurJWT;
-  let fournisseurChemin: FournisseurChemin;
   let entrepotUtilisateur: EntrepotUtilisateurMemoire;
   let adaptateurEnvironnement: AdaptateurEnvironnement;
-  let adaptateurEnrichissement: AdaptateurEnrichissement;
+  let adaptateurRenduPage: AdaptateurRenduPage;
+
+  const rapporteur = { erreur: vi.fn() };
 
   beforeEach(() => {
+    rapporteur.erreur.mockClear();
     adaptateurJWT = { ...fauxAdaptateurJWT };
     requete = createRequest();
     reponse = createResponse();
-    reponse.envoieFichierEnrichi = async () => {};
-    fournisseurChemin = { ...fauxFournisseurDeChemin };
+    reponse.envoiePage = async () => {};
     entrepotUtilisateur = new EntrepotUtilisateurMemoire();
     adaptateurEnvironnement = { ...fauxAdaptateurEnvironnement };
-    adaptateurEnrichissement = { ...fauxAdaptateurEnrichissement };
+    adaptateurRenduPage = { ...fauxAdaptateurRenduPage };
     middleware = fabriqueMiddleware({
+      rapporteur,
       adaptateurJWT,
-      fournisseurChemin,
       adaptateurEnvironnement,
-      adaptateurEnrichissement,
+      adaptateurRenduPage,
     });
   });
 
@@ -164,80 +163,103 @@ describe('Le middleware', () => {
     });
   });
 
-  describe("sur demande d'ajout de la méthode envoieFichierEnrichi", () => {
-    it('permet de substituer la variable du nonce par une valeur aléatoire', async () => {
-      const leVraiSend = reponse.send;
-      let aAppeleSend = false;
-      reponse.send = (contenu: string) => {
-        aAppeleSend = true;
-        expect(contenu).toMatch(/<script nonce="[a-zA-Z0-9+/]{22}=="/);
-        return leVraiSend(contenu);
-      };
-
-      await middleware.ajouteMethodeEnrichissement(requete, reponse, () => {
-        expect(reponse.envoieFichierEnrichi).toBeDefined();
-        reponse.envoieFichierEnrichi(ressourceFactice());
-      });
-
-      expect(true).toBe(aAppeleSend);
-    });
-
-    it('permet de substituer la variable de version par la version de construction', async () => {
-      adaptateurEnvironnement.versionDeConstruction = () => '12345';
-      const leVraiSend = reponse.send;
-      let aAppeleSend = false;
-      let contenuEnvoye: string = '';
-      reponse.send = (contenu: string) => {
-        aAppeleSend = true;
-        contenuEnvoye = contenu;
-        return leVraiSend(contenu);
-      };
-
-      await middleware.ajouteMethodeEnrichissement(requete, reponse, () => {
-        expect(reponse.envoieFichierEnrichi).toBeDefined();
-        reponse.envoieFichierEnrichi(ressourceFactice());
-      });
-
-      expect(true).toBe(aAppeleSend);
-      expect(contenuEnvoye).toMatch(/<script src="\/un-script\.js\?version=12345"><\/script>/);
-    });
-
+  describe("sur demande d'ajout de la méthode envoiePage", () => {
     it.each([
       { token: 'token-valide', attendu: true },
       { token: 'token-invalide', attendu: false },
       { token: undefined, attendu: false },
-    ])("indique à l'enrichissement si la session est connectée (token : $token)", async ({ token, attendu }) => {
-      const enrichisAvecComposants = vi.fn().mockResolvedValue('<html></html>');
-      middleware = fabriqueMiddleware({
-        adaptateurJWT,
-        fournisseurChemin,
-        adaptateurEnvironnement,
-        adaptateurEnrichissement: { enrichisAvecComposants },
-      });
+    ])('indique au rendu si la session est connectée (token : $token)', async ({ token, attendu }) => {
+      const rend = vi.spyOn(adaptateurRenduPage, 'rend');
       adaptateurJWT.decode = (jeton: string) => {
         if (jeton !== 'token-valide') throw new JsonWebTokenError('erreur de token');
         return { email: 'jeanne@example.com' };
       };
       requete.session = { token } as unknown as Request['session'];
 
-      await middleware.ajouteMethodeEnrichissement(requete, reponse, () => {
-        reponse.envoieFichierEnrichi(ressourceFactice());
+      await middleware.ajouteMethodeRendu(requete, reponse, () => reponse.envoiePage('/catalogue'));
+
+      expect(rend).toHaveBeenCalledWith(
+        '/catalogue',
+        expect.objectContaining({ utilisateurConnecté: attendu }),
+        undefined
+      );
+    });
+    it('transmet le nonce sans origine Vite quand le rechargement à chaud est désactivé', async () => {
+      const rend = vi.spyOn(adaptateurRenduPage, 'rend');
+      await middleware.ajouteMethodeRendu(requete, reponse, () => reponse.envoiePage('/catalogue'));
+      expect(reponse.locals.nonce).toMatch(/^[a-zA-Z0-9+/]{22}==$/);
+      expect(rend).toHaveBeenCalledWith(
+        '/catalogue',
+        expect.objectContaining({ nonce: reponse.locals.nonce, origineVite: undefined }),
+        undefined
+      );
+    });
+    it('utilise le même hôte et le même port Vite pour le rendu et la CSP', async () => {
+      adaptateurEnvironnement.vite = { actif: () => true, port: () => 3100 };
+      const middlewareDev = fabriqueMiddleware({
+        adaptateurJWT,
+        adaptateurEnvironnement,
+        adaptateurRenduPage,
+        rapporteur,
+      });
+      const requête = createRequest({ headers: { host: '192.168.1.42:3000' } });
+      const rend = vi.spyOn(adaptateurRenduPage, 'rend');
+
+      await middlewareDev.ajouteMethodeRendu(requête, reponse, () => {});
+      await middlewareDev.positionneLesCsp()(requête, reponse, () => reponse.envoiePage('/catalogue'));
+
+      expect(rend).toHaveBeenCalledWith(
+        '/catalogue',
+        expect.objectContaining({ origineVite: 'http://192.168.1.42:3100' }),
+        undefined
+      );
+      expect(reponse.getHeader('Content-Security-Policy')).toContain('ws://192.168.1.42:3100');
+    });
+    it('renvoie la page 404 si la page demandée est inconnue', async () => {
+      const rend = vi.spyOn(adaptateurRenduPage, 'rend').mockRejectedValueOnce(new PageIntrouvable());
+
+      await middleware.ajouteMethodeRendu(requete, reponse, async () => {
+        expect(reponse.envoiePage).toBeDefined();
+        return reponse.envoiePage('/inconnue');
       });
 
-      expect(enrichisAvecComposants).toHaveBeenCalledWith(expect.any(String), expect.any(String), {
-        utilisateurConnecté: attendu,
-      });
+      expect(reponse.statusCode).toBe(HttpStatusCode.NotFound);
+      expect(rend).toHaveBeenLastCalledWith('/404', expect.any(Object), undefined);
+      expect(rapporteur.erreur).not.toHaveBeenCalled();
     });
 
-    it("renvoi un 404 si la fichier n'existe pas", async () => {
-      const page404 = vi.spyOn(fournisseurChemin.jekyll, 'page404').mockReturnValue(ressourceFactice());
+    it('signale une panne et rend la page 500', async () => {
+      const erreur = new Error('lecture impossible');
+      const rend = vi.spyOn(adaptateurRenduPage, 'rend').mockRejectedValueOnce(erreur);
+      await middleware.ajouteMethodeRendu(requete, reponse, () => reponse.envoiePage('/catalogue'));
 
-      await middleware.ajouteMethodeEnrichissement(requete, reponse, () => {
-        expect(reponse.envoieFichierEnrichi).toBeDefined();
-        reponse.envoieFichierEnrichi('/services/inexistant.html');
-      });
+      expect(reponse.statusCode).toBe(HttpStatusCode.InternalServerError);
+      expect(rend).toHaveBeenLastCalledWith('/500', expect.any(Object), undefined);
+      expect(rapporteur.erreur).toHaveBeenCalledWith(erreur, 'Erreur lors du rendu Svelte');
+    });
 
-      expect(page404).toHaveBeenCalledOnce();
+    it('renvoie du HTML minimal si la page 500 échoue aussi', async () => {
+      const erreur = new Error('lecture impossible');
+      const rend = vi.spyOn(adaptateurRenduPage, 'rend').mockRejectedValue(erreur);
+      const réponse = createResponse();
+      await middleware.ajouteMethodeRendu(requete, réponse, () => réponse.envoiePage('/catalogue'));
+
+      expect(réponse.statusCode).toBe(HttpStatusCode.InternalServerError);
+      expect(réponse._getData()).toContain('Réessayer');
+      expect(réponse._getData()).not.toContain(erreur.message);
+      expect(rend).toHaveBeenCalledTimes(2);
+    });
+
+    it('préserve le statut si le rendu de la 404 échoue', async () => {
+      const rend = vi
+        .spyOn(adaptateurRenduPage, 'rend')
+        .mockRejectedValueOnce(new PageIntrouvable())
+        .mockRejectedValueOnce(new Error());
+      await middleware.ajouteMethodeRendu(requete, reponse, () => reponse.envoiePage('/guides'));
+
+      expect(reponse.statusCode).toBe(HttpStatusCode.NotFound);
+      expect(rend).toHaveBeenCalledTimes(2);
+      expect(rapporteur.erreur).toHaveBeenCalledOnce();
     });
   });
 
@@ -366,12 +388,12 @@ describe('Le middleware', () => {
         detailsPreparation: () => undefined,
       };
 
-      const pageMaintenance = vi.spyOn(fournisseurChemin.jekyll, 'pageMaintenance').mockReturnValue(ressourceFactice());
+      const envoiePage = vi.spyOn(reponse, 'envoiePage');
 
       await middleware.verifieModeMaintenance(requete, reponse, () => {});
 
       expect(reponse.statusCode).toBe(HttpStatusCode.ServiceUnavailable);
-      expect(pageMaintenance).toHaveBeenCalledOnce();
+      expect(envoiePage).toHaveBeenCalledExactlyOnceWith('/maintenance');
     });
 
     it('appelle la suite lorsque le mode est inactif', async () => {
