@@ -348,7 +348,7 @@ importers:
         version: 2.6.1
       ics:
         specifier: ^3.12.1
-        version: 3.13.3
+        version: 3.14.0
       isomorphic-dompurify:
         specifier: 'catalog:'
         version: 4.10.0(@napi-rs/canvas@1.2.1)(@noble/hashes@1.8.0)
@@ -3586,8 +3586,8 @@ packages:
     resolution: {integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==}
     engines: {node: '>=0.10.0'}
 
-  ics@3.13.3:
-    resolution: {integrity: sha512-zfHnWsZFNfjMPLIKkUw1ASkSlHoAsvmIU2Sqc2jR1+1aZo4rQDaft7/5ZjJnckEDUaSeUXh1N6drX+UAW0A3qw==}
+  ics@3.14.0:
+    resolution: {integrity: sha512-m59ZYuv1SSLg1vk7d+fmQHyb92jYo/vGWjDyU02YJSnQqaXa90MsY3QgRNI0Ar1beifOHmH++wTBKTImoc3MOA==}
 
   ieee754@1.2.1:
     resolution: {integrity: sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==}
@@ -7981,7 +7981,7 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  ics@3.13.3:
+  ics@3.14.0:
     dependencies:
       nanoid: 3.3.20
       runes2: 1.1.10
